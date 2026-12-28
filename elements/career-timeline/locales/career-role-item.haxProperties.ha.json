@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Take"
+        "title": "Take",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Ranar Farawa"
+        "title": "Ranar Farawa",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Ranar Ƙarewa (Na Zaɓi)"
+        "title": "Ranar Ƙarewa (Na Zaɓi)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Ƙwarewa Masu Alaƙa",
-        "description": "Zaɓi maɓallin + don fara ƙara ƙwarewa"
+        "description": "Zaɓi maɓallin + don fara ƙara ƙwarewa",
+        "properties": [
+          {
+            "title": "Ƙwarewa",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

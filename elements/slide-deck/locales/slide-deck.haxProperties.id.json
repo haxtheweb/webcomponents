@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifes dek",
-        "description": "Letakkan file .pptx dan file tersebut otomatis dikonversi menjadi dek slide. Kolom ini diatur ke jalur deck.json yang dihasilkan."
+        "description": "Letakkan file .pptx dan file tersebut otomatis dikonversi menjadi dek slide. Kolom ini diatur ke jalur deck.json yang dihasilkan.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narasi",
-        "description": "Rekam atau unggah apa yang Anda ucapkan pada setiap slide, dengan file teks WebVTT opsional. Biarkan slide kosong jika sudah jelas dengan sendirinya."
+        "description": "Rekam atau unggah apa yang Anda ucapkan pada setiap slide, dengan file teks WebVTT opsional. Biarkan slide kosong jika sudah jelas dengan sendirinya.",
+        "properties": [
+          {
+            "title": "Slide",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "Rekam di sini atau unggah mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "File teks (WebVTT)",
+            "description": "Opsional: teks berwaktu dari file .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Detik pada slide tanpa narasi",
-        "description": "Berapa lama slide tanpa rekaman tetap tampil saat kuliah diputar. 10 jika dibiarkan kosong."
+        "description": "Berapa lama slide tanpa rekaman tetap tampil saat kuliah diputar. 10 jika dibiarkan kosong.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Tata letak narasi",
         "description": "Letak pemutar narasi: di bawah slide, atau di sampingnya pada layar lebar dan layar penuh. Pelajar dapat mengubahnya dari Tata letak.",
         "options": {
           "below": "Di bawah slide",
           "side": "Di samping slide"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID dek",
-        "description": "Hanya diperlukan jika satu halaman berisi lebih dari satu dek, agar tautan slide tetap berbeda"
+        "description": "Hanya diperlukan jika satu halaman berisi lebih dari satu dek, agar tautan slide tetap berbeda",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Izinkan unduhan",
-        "description": "Tampilkan tombol unduh untuk file PowerPoint asli di kontrol pemutar"
+        "description": "Tampilkan tombol unduh untuk file PowerPoint asli di kontrol pemutar",
+        "property": "downloadable"
       }
     ]
   }

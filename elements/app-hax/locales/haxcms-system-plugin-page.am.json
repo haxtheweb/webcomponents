@@ -36,5 +36,9 @@
   "close": "ዝጋ",
   "levelInfo": "መረጃ",
   "levelWarn": "ማስጠንቀቂያ",
-  "levelError": "ስህተት"
+  "levelError": "ስህተት",
+  "leaveTitle": "ካልተቀመጡ ለውጦች ጋር ይውጡ?",
+  "leaveText": "በዚህ ማያ ገጽ ላይ የቀየሩት አልተቀመጠም።",
+  "stay": "ቆይ",
+  "discardAndLeave": "ለውጦችን አስወግድ"
 }

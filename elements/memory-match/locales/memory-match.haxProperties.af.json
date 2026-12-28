@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Die opdrag wat in die opskrif gewys word, byvoorbeeld: Pas die term by sy taak."
+        "description": "Die opdrag wat in die opskrif gewys word, byvoorbeeld: Pas die term by sy taak.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pare",
-        "description": "Elke paar is twee kaarte wat bymekaar hoort, gewoonlik 'n term en sy betekenis. 'n Kant benodig teks, 'n beeld, of albei."
+        "description": "Elke paar is twee kaarte wat bymekaar hoort, gewoonlik 'n term en sy betekenis. 'n Kant benodig teks, 'n beeld, of albei.",
+        "properties": [
+          {
+            "title": "Teks van eerste kaart",
+            "description": "Byvoorbeeld die term.",
+            "property": "a"
+          },
+          {
+            "title": "Prent van eerste kaart",
+            "description": "Opsionele klein prent.",
+            "property": "aImage"
+          },
+          {
+            "title": "Beskrywing van eerste kaart se prent",
+            "description": "Alternatiewe teks vir die prent. Nodig wanneer die kaart geen teks het nie.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Teks van tweede kaart",
+            "description": "Byvoorbeeld die betekenis.",
+            "property": "b"
+          },
+          {
+            "title": "Prent van tweede kaart",
+            "description": "Opsionele klein prent.",
+            "property": "bImage"
+          },
+          {
+            "title": "Beskrywing van tweede kaart se prent",
+            "description": "Alternatiewe teks vir die prent. Nodig wanneer die kaart geen teks het nie.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Aksentkleur",
-        "description": "Opsionele kleur vir die opskrifskyfie, die kaartagterkante en die knoppie."
+        "description": "Opsionele kleur vir die opskrifskyfie, die kaartagterkante en die knoppie.",
+        "property": "accentColor"
       }
     ]
   }

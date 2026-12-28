@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Bilde",
-        "description": "Legg til et bilde i attesten."
+        "description": "Legg til et bilde i attesten.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Fullt navn",
-        "description": "Navnet på personen som gir attesten."
+        "description": "Navnet på personen som gir attesten.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Stilling eller tittel",
-        "description": "Personens stilling eller tittel."
+        "description": "Personens stilling eller tittel.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Sitat",
-        "description": "Sitat fra forfatteren av attesten."
+        "description": "Sitat fra forfatteren av attesten.",
+        "slot": ""
+      },
+      {
+        "title": "Stjerner",
+        "description": "Stjerner personen ga, fra 1 til 5. La stå tomt for ingen.",
+        "property": "rating"
+      },
+      {
+        "title": "Hvor det kommer fra",
+        "description": "Nettstedet eller avisen sitatet er hentet fra.",
+        "property": "source"
+      },
+      {
+        "title": "Lenke til originalen",
+        "description": "Adressen til sitatet der det først ble publisert.",
+        "property": "link"
       }
     ]
   }

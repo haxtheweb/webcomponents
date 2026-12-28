@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Kay maskana {title}-paq hap'isqan allichaykunaqa qichusqa kanqa. Waqaychasqa p'anqaqa kasqan hinallam qhipakun.",
   "keptEditsDiscarded": "{title}-pa mana waqaychasqa allichayninkuna wikch'usqa",
   "pageNotSaved": "Kay p'anqaqa mana waqaychasqachu: serviduqa mana waqaychayta atirqanchu. Allichayniykikunaqa kay maskanapi hap'isqa kachkan.",
-  "pageNotSavedReason": "Kay p'anqaqa mana waqaychasqachu: {reason} Allichayniykikunaqa kay maskanapi hap'isqa kachkan."
+  "pageNotSavedReason": "Kay p'anqaqa mana waqaychasqachu: {reason} Allichayniykikunaqa kay maskanapi hap'isqa kachkan.",
+  "createdPages": "{count} panqakuna kamarisqa",
+  "pageMovedUp": "Panqa hanayman astasqa",
+  "pageMovedDown": "Panqa urayman astasqa",
+  "pageMovedIn": "Panqa huk pata ukhuman astasqa",
+  "pageMovedOut": "Panqa huk pata hawaman astasqa",
+  "pageMoved": "Panqa astasqa",
+  "regionsNotShown": "{theme} manam kay suyukunata rikuchinchu: {regions}. Ukhunpi kaqkunaqa waqaychasqam, chay suyuyuq temapi hukmanta rikukunqa.",
+  "seeRegions": "Suyukunata qhaway"
 }

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "サイトのダウンロードが停止しました",
   "jobProgress": "{title}: 進行状況",
   "nothingShownHidden": "対応が必要なものはありません ({count} 件非表示)",
-  "onlyNews": "対応が必要なものはありません。新着情報の新着: {count}"
+  "onlyNews": "対応が必要なものはありません。新着情報の新着: {count}",
+  "stalePages": "{days}日間保存されていないページが{count}件あります",
+  "stalePagesOne": "{days}日間保存されていないページが1件あります",
+  "brokenLinks": "{count}件の外部リンクが機能しなくなりました",
+  "brokenLinksOne": "1件の外部リンクが機能しなくなりました"
 }

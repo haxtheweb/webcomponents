@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "标题",
-        "description": "标题里显示个提示，比方：拿术语搭伊个作用配起来。"
+        "description": "标题里显示个提示，比方：拿术语搭伊个作用配起来。",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "对子",
-        "description": "每对是属于一道个两张牌，通常是术语搭伊个意思。每面要有文字、图片，或者两样侪有。"
+        "description": "每对是属于一道个两张牌，通常是术语搭伊个意思。每面要有文字、图片，或者两样侪有。",
+        "properties": [
+          {
+            "title": "第一张卡片个文字",
+            "description": "比方讲术语。",
+            "property": "a"
+          },
+          {
+            "title": "第一张卡片个图片",
+            "description": "可以勿放个小图片。",
+            "property": "aImage"
+          },
+          {
+            "title": "第一张卡片个图片说明",
+            "description": "图片个替代文字。卡片呒没文字个说话一定要填。",
+            "property": "aAlt"
+          },
+          {
+            "title": "第二张卡片个文字",
+            "description": "比方讲意思。",
+            "property": "b"
+          },
+          {
+            "title": "第二张卡片个图片",
+            "description": "可以勿放个小图片。",
+            "property": "bImage"
+          },
+          {
+            "title": "第二张卡片个图片说明",
+            "description": "图片个替代文字。卡片呒没文字个说话一定要填。",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "强调色",
-        "description": "标题标签、牌背搭按钮个可选颜色。"
+        "description": "标题标签、牌背搭按钮个可选颜色。",
+        "property": "accentColor"
       }
     ]
   }

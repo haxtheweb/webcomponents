@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Термін",
-        "description": "Слово або фраза, яку читачі клацають, щоб побачити визначення."
+        "description": "Слово або фраза, яку читачі клацають, щоб побачити визначення.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Визначення",
-        "description": "Визначення, показане при клацанні на термін."
+        "description": "Визначення, показане при клацанні на термін.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Спливне вікно",
-        "description": "Показувати визначення у спливному вікні, а не в тексті."
+        "description": "Показувати визначення у спливному вікні, а не в тексті.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Посилання",
-        "description": "Список додаткових посилань, пов'язаних із цим терміном."
+        "description": "Список додаткових посилань, пов'язаних із цим терміном.",
+        "properties": [
+          {
+            "title": "Назва посилання",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

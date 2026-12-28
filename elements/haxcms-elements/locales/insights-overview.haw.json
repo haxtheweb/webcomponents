@@ -56,8 +56,19 @@
   "folderFlagged": "Nānā",
   "folderFlaggedLabel": "nā ʻaoʻao ʻaʻole i loko o kekahi waihona i kapa ʻia",
   "noFolders": "ʻAʻohe ʻaoʻao e hoʻopūʻulu ai i kēia manawa.",
-  "laterTitle": "Ma hope, me kahi mea hoʻolako ʻike ma ka ʻaoʻao mea lawelawe",
-  "laterHistory": "Nā hopena a me ka moʻolelo i mālama ʻia",
-  "laterSchedule": "Nā nānā hou i hoʻonohonoho ʻia",
-  "laterCli": "Ka hōʻike like mai ka laina kauoha"
+  "laterTitle": "Ma hope",
+  "laterHistory": "Nā nānā ʻana i hala",
+  "laterSchedule": "Nānā hou ʻana iā ia iho",
+  "laterCli": "Ka hōʻike like mai ka laina kauoha",
+  "needsServer": "Pono i kikowaena",
+  "pastScans": "Nā nānā ʻana i hala",
+  "pastScansHint": "Nā huina o kēlā me kēia nānā kahua holoʻokoʻa, hoʻokahi i ka lā",
+  "measureScore": "Olakino pūnaewele",
+  "measureFix": "Nānā ʻaoʻao: e hoʻoponopono ai",
+  "rescanLabel": "E nānā hou",
+  "rescanHelp": "Holo ma hope ke wehe kekahi i kēia kahua e hoʻoponopono ai a ua kēia kahiko ka nānā hope.",
+  "rescanOff": "Ke noi wale au",
+  "rescanDay": "Ma hope o hoʻokahi lā",
+  "rescanWeek": "Ma hope o hoʻokahi pule",
+  "rescanMonth": "Ma hope o 30 lā"
 }

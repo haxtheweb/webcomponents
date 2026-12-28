@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Slika",
-        "description": "Slika koju polaznici pretražuju."
+        "description": "Slika koju polaznici pretražuju.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternativni tekst",
-        "description": "Opisuje sliku za osobe koje je ne mogu vidjeti. Nikad se ne prikazuje kao naslov."
+        "description": "Opisuje sliku za osobe koje je ne mogu vidjeti. Nikad se ne prikazuje kao naslov.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Naslov",
-        "description": "Kratak vidljivi naslov prikazan iznad slike."
+        "description": "Kratak vidljivi naslov prikazan iznad slike.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pitanje",
-        "description": "Što polaznici trebaju pronaći na slici."
+        "description": "Što polaznici trebaju pronaći na slici.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Odgovori",
-        "description": "Svaki odgovor je imenovani oval na slici. Položaj i veličina su postoci slike, mjereni od njezina gornjeg lijevog kuta. Tijekom uređivanja svaki je odgovor obrubljen na slici."
+        "description": "Svaki odgovor je imenovani oval na slici. Položaj i veličina su postoci slike, mjereni od njezina gornjeg lijevog kuta. Tijekom uređivanja svaki je odgovor obrubljen na slici.",
+        "properties": [
+          {
+            "title": "Ime",
+            "description": "Najavljuje se kada polaznik pronađe ili odabere ovo područje.",
+            "property": "label"
+          },
+          {
+            "title": "Lijevo (%)",
+            "description": "Lijevi rub područja.",
+            "property": "x"
+          },
+          {
+            "title": "Gore (%)",
+            "description": "Gornji rub područja.",
+            "property": "y"
+          },
+          {
+            "title": "Širina (%)",
+            "description": "Koliko je područje široko.",
+            "property": "width"
+          },
+          {
+            "title": "Visina (%)",
+            "description": "Koliko je područje visoko.",
+            "property": "height"
+          },
+          {
+            "title": "Točka koju treba pronaći",
+            "description": "Uključeno: polaznici moraju pronaći ovo područje. Isključeno: imenovani mamac koji se broji kao promašaj.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pokušaji",
-        "description": "Koliko puta polaznik može pokušati. 0 znači neograničeno."
+        "description": "Koliko puta polaznik može pokušati. 0 znači neograničeno.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Dopušteni promašaji",
-        "description": "Koliko promašaja završava pokušaj. 0 znači neograničeno, a polaznici dobivaju gumb Završi."
+        "description": "Koliko promašaja završava pokušaj. 0 znači neograničeno, a polaznici dobivaju gumb Završi.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Sklopivo",
-        "description": "Prikaži ovo pitanje kao redak koji se otvara i zatvara. Otvaranje jednog zatvara ostala sklopiva pitanja pokraj njega."
+        "description": "Prikaži ovo pitanje kao redak koji se otvara i zatvara. Otvaranje jednog zatvara ostala sklopiva pitanja pokraj njega.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Počni sklopljeno",
-        "description": "Kad je sklopivo, počni kao zatvoreni redak koji prikazuje samo pitanje i njegov status."
+        "description": "Kad je sklopivo, počni kao zatvoreni redak koji prikazuje samo pitanje i njegov status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format ocjenjivanja",
-        "description": "OER Schema: format ocjenjivanja za ovu provjeru (npr. bodovi, slovo, postotak, dovršenost)."
+        "description": "OER Schema: format ocjenjivanja za ovu provjeru (npr. bodovi, slovo, postotak, dovršenost).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ishod učenja",
-        "description": "OER Schema: ishod učenja povezan s ovom provjerom."
+        "description": "OER Schema: ishod učenja povezan s ovom provjerom.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naziv kviza",
-        "description": "Naziv kviza koji se prosljeđuje za upotrebu u okruženjima temeljenima na xAPI-ju radi identifikacije ove stavke"
+        "description": "Naziv kviza koji se prosljeđuje za upotrebu u okruženjima temeljenima na xAPI-ju radi identifikacije ove stavke",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Tečaj",
-        "description": "OER Schema: tečaj kojemu je ova provjera namijenjena."
+        "description": "OER Schema: tečaj kojemu je ova provjera namijenjena.",
+        "property": "forCourse"
       }
     ]
   }

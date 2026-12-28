@@ -56,8 +56,19 @@
   "folderFlagged": "Pārbaudīt",
   "folderFlaggedLabel": "lapas, kas nav nosauktā mapē",
   "noFolders": "Vēl nav lapu, ko grupēt.",
-  "laterTitle": "Vēlāk, ar servera puses ieskatu nodrošinātāju",
-  "laterHistory": "Saglabāti rezultāti un vēsture",
-  "laterSchedule": "Ieplānotas atkārtotas skenēšanas",
-  "laterCli": "Tas pats pārskats no komandrindas"
+  "laterTitle": "Vēlāk",
+  "laterHistory": "Iepriekšējie skenējumi",
+  "laterSchedule": "Automātiska atkārtota skenēšana",
+  "laterCli": "Tas pats pārskats no komandrindas",
+  "needsServer": "Nepieciešams serveris",
+  "pastScans": "Iepriekšējie skenējumi",
+  "pastScansHint": "Katra visas vietnes skenējuma kopsummas, pa vienam dienā",
+  "measureScore": "Vietnes stāvoklis",
+  "measureFix": "Lapu pārbaude: jālabo",
+  "rescanLabel": "Skenēt vēlreiz",
+  "rescanHelp": "Darbojas fonā, kad kāds atver šo vietni rediģēšanai un pēdējais skenējums ir tik vecs.",
+  "rescanOff": "Tikai kad palūdzu",
+  "rescanDay": "Pēc dienas",
+  "rescanWeek": "Pēc nedēļas",
+  "rescanMonth": "Pēc 30 dienām"
 }

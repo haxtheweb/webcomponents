@@ -149,5 +149,10 @@
   "yesterday": "I går",
   "restoreRecordedMessage": "Sidversion återställd: {title}, versionen från {when}",
   "savedWithOtherPages": "Sparad tillsammans med ändringar på andra sidor",
-  "pageNotInSite": "En sida som inte längre finns på webbplatsen"
+  "pageNotInSite": "En sida som inte längre finns på webbplatsen",
+  "opFile": "Filändring",
+  "addedWordsOne": "+1 ord",
+  "removedWordsOne": "−1 ord",
+  "addedLinesOne": "+1 rad",
+  "removedLinesOne": "−1 rad"
 }

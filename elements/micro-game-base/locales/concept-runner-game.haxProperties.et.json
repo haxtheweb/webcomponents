@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Ülesande pealkiri"
+        "title": "Ülesande pealkiri",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Ülesanne",
-        "description": "Alguskuval kuvatav viip."
+        "description": "Alguskuval kuvatav viip.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Mõisted",
-        "description": "Head püütakse, halbadest hüpatakse üle."
+        "description": "Head püütakse, halbadest hüpatakse üle.",
+        "properties": [
+          {
+            "title": "Nimi",
+            "property": "label"
+          },
+          {
+            "title": "Hea või halb",
+            "options": {
+              "good": "Hea",
+              "bad": "Halb"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Miks see on hea või halb",
+            "description": "Kuvatakse, kui tegelane sellega kohtub, ja uuesti kokkuvõttes.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Jooksu pikkus sekundites",
-        "description": "Umbes kui kaua jooks tavakiirusel kestab."
+        "description": "Umbes kui kaua jooks tavakiirusel kestab.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Pärast mängu",
-        "description": "Valikuline. Asendab lõpupaneelil viiba kopeerimise kasti sinu enda sisuga, näiteks järgmise sammu või lingiga."
+        "description": "Valikuline. Asendab lõpupaneelil viiba kopeerimise kasti sinu enda sisuga, näiteks järgmise sammu või lingiga.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Lisanupud pärast mängu",
-        "description": "Valikuline. Lõpupaneelil nupu Mängi uuesti kõrval kuvatavad nupud või lingid."
+        "description": "Valikuline. Lõpupaneelil nupu Mängi uuesti kõrval kuvatavad nupud või lingid.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Tegelase seeme",
-        "description": "Mis tahes tekst. Sama seeme loob alati sama tegelase. See on sama seeme, mida kasutab HAX-i avatar."
+        "description": "Mis tahes tekst. Sama seeme loob alati sama tegelase. See on sama seeme, mida kasutab HAX-i avatar.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Kasuta sisselogitud isiku tegelast",
-        "description": "Kui keegi on HAX-i sisse logitud, näeb tegelane välja nagu tema enda avatar. Kõik teised näevad ülaltoodud seemet."
+        "description": "Kui keegi on HAX-i sisse logitud, näeb tegelane välja nagu tema enda avatar. Kõik teised näevad ülaltoodud seemet.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Tegelase müts",
         "options": {
           "none": "Puudub",
@@ -62,40 +80,41 @@
           "party": "Pidu",
           "pirate": "Piraat",
           "watermelon": "Arbuus"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Läbimise skoor",
-        "description": "Arv vahemikus 0 kuni 1. Saadetakse lõpetatud edenemissündmusega edukuse lävena."
+        "description": "Arv vahemikus 0 kuni 1. Saadetakse lõpetatud edenemissündmusega edukuse lävena.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Lõpu pealkiri"
+        "title": "Lõpu pealkiri",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Lõpu sõnum"
+        "title": "Lõpu sõnum",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Rida viiba kohal"
+        "title": "Rida viiba kohal",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Kopeeritav viip"
+        "title": "Kopeeritav viip",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Mängu nimi",
-        "description": "Annab sellele mängule nime edenemissündmustes ja OER Schema märgistuses."
+        "description": "Annab sellele mängule nime edenemissündmustes ja OER Schema märgistuses.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Mängu ID",
-        "description": "Valikuline. Eristab selle mängu lehel olevatest teistest edenemissündmustes."
+        "description": "Valikuline. Eristab selle mängu lehel olevatest teistest edenemissündmustes.",
+        "property": "gameId"
       }
     ]
   }

@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "العنوان",
-        "description": "اسم القائمة. يُقرأ بصوت عالٍ بوصفه تسمية مجموعة مربعات الاختيار."
+        "description": "اسم القائمة. يُقرأ بصوت عالٍ بوصفه تسمية مجموعة مربعات الاختيار.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "العناصر",
-        "description": "كل عنصر مربع اختيار. لا يمكن للقرّاء تغيير العناصر المحددة أو المعطّلة."
+        "description": "كل عنصر مربع اختيار. لا يمكن للقرّاء تغيير العناصر المحددة أو المعطّلة.",
+        "properties": [
+          {
+            "title": "التسمية",
+            "property": "label"
+          },
+          {
+            "title": "محدد مسبقًا",
+            "description": "يظهر كمنجز ومقفل.",
+            "property": "checked"
+          },
+          {
+            "title": "معطَّل",
+            "description": "يظهر لكن لا يمكن للقراء تغييره.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "مرقّمة",
-        "description": "اعرض قائمة مرقّمة بدلًا من القائمة النقطية."
+        "description": "اعرض قائمة مرقّمة بدلًا من القائمة النقطية.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "الحالة",
         "description": "يغيّر الألوان لتطابق stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "تأكيد",
           "warning": "تحذير",
           "stop": "توقف"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "معرّف التخزين",
-        "description": "معرّف فريد يُستخدم لتذكّر تقدم القارئ على جهازه. يُولَّد تلقائيًا؛ غيّره فقط لمشاركة التقدم بين القوائم أو للبدء من جديد."
+        "description": "معرّف فريد يُستخدم لتذكّر تقدم القارئ على جهازه. يُولَّد تلقائيًا؛ غيّره فقط لمشاركة التقدم بين القوائم أو للبدء من جديد.",
+        "property": "storageId"
       }
     ]
   }

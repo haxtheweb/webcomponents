@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galerie obrázků",
-    "description": "Galerie, která zobrazuje obrázky v mřížce, zděném rozvržení nebo prezentaci."
+    "description": "Galerie, která zobrazuje obrázky v mřížce, mozaice, plných řádcích nebo jako prezentaci."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Režim zobrazení",
         "description": "Jak zobrazit obrázky v galerii.",
         "options": {
           "grid": "Mřížka",
           "masonry": "Zděné rozvržení",
+          "rows": "Plné řádky",
           "gallery": "Galerie"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktivní index",
-        "description": "Index aktivního obrázku, kterým se v režimu galerie začne."
+        "description": "Index aktivního obrázku, kterým se v režimu galerie začne.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Obrázky",
-        "description": "Obrázky v galerii. Zde se neupravují: osnova stránky je používá, aby věděla, které bloky lze vložit."
+        "description": "Obrázky v galerii. Zde se neupravují: osnova stránky je používá, aby věděla, které bloky lze vložit.",
+        "slot": ""
       }
     ]
   }

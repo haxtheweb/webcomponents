@@ -37,6 +37,7 @@
   "schema": "Mga kontrata ng schema",
   "rel": "Mga relasyon",
   "dragHint": "I-drag para mag-pan · i-pinch o Ctrl + scroll para mag-zoom",
+  "tileKeys": "Lumilipat ang mga arrow key mula tile papunta sa tile",
   "prerelease": "Paunang release",
   "planned": "Nakaplano",
   "gap": "Puwang",

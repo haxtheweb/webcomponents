@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "المصطلح",
-        "description": "الكلمة أو العبارة التي ينقر عليها القرّاء لرؤية تعريفها."
+        "description": "الكلمة أو العبارة التي ينقر عليها القرّاء لرؤية تعريفها.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "التعريف",
-        "description": "التعريف المعروض عند النقر على المصطلح."
+        "description": "التعريف المعروض عند النقر على المصطلح.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "نافذة منبثقة",
-        "description": "عرض التعريف في نافذة منبثقة بدلًا من عرضه ضمن النص."
+        "description": "عرض التعريف في نافذة منبثقة بدلًا من عرضه ضمن النص.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "الروابط",
-        "description": "قائمة روابط إضافية مرتبطة بهذا المصطلح."
+        "description": "قائمة روابط إضافية مرتبطة بهذا المصطلح.",
+        "properties": [
+          {
+            "title": "عنوان الرابط",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

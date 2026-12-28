@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Kas loobuda tegelase muudatustest?",
   "discardCharacterMessage": "Sinu tegelasel on salvestamata muudatusi. Kui praegu sulged, jääb see endiseks.",
   "discardChanges": "Loobu muudatustest",
-  "keepEditing": "Jätka muutmist"
+  "keepEditing": "Jätka muutmist",
+  "language": "Keel",
+  "workbenchLanguage": "Töölaua keel",
+  "languageHelp": "Töölaud järgib sinu brauseri keelt, kui sa siin teist ei vali. Iga sait säilitab oma keele, mis määratakse selle SEO-seadetes.",
+  "languageFollowing": "Järgitakse sinu brauseri keelt.",
+  "useBrowserLanguage": "Kasuta minu brauseri keelt"
 }

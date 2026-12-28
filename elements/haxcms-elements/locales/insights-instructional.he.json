@@ -59,8 +59,20 @@
   "showFewer": "הצגת פחות",
   "comingSoon": "בקרוב",
   "thresholds": "ספים",
-  "thresholdsTitle": "הספים קבועים כרגע.",
+  "thresholdsTitle": "מה נחשב ארוך מדי, דל מדי או ישן מדי",
   "thresholdsInUse": "בחומת טקסט יש יותר מ-{perHeading} פסקאות לכל כותרת; בדף ארוך יש {longPage} פסקאות או יותר; בדף דל יש פחות מ-{thinWords} מילים.",
   "thresholdsBody": "יהיה אפשר לכוונן אותם לכל אתר.",
-  "noWeeks": "אין מקטעים שנקראים כשבועות."
+  "noWeeks": "אין מקטעים שנקראים כשבועות.",
+  "needsServer": "דורש שרת",
+  "changeThresholds": "שינוי",
+  "perHeadingLabel": "פסקאות לכל כותרת",
+  "perHeadingHelp": "יותר מזה הוא קיר של טקסט",
+  "longPageLabel": "פסקאות בדף ארוך",
+  "longPageHelp": "המספר הזה או יותר",
+  "thinLabel": "מילים בדף דל",
+  "thinHelp": "פחות מזה",
+  "oldLabel": "שנים עד שדף נחשב ישן",
+  "oldHelp": "בשימוש ב„עדכניות”",
+  "veryOldLabel": "שנים עד שדף נחשב ישן מאוד",
+  "veryOldHelp": "לא לפני „ישן”"
 }

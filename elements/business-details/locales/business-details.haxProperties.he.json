@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "פרטי העסק",
+    "description": "שעות, כתובת, טלפון וקישור להזמנות של עסק קטן. הציבו אותו פעם אחת בכותרת התחתונה והוא יוצג בכל דף."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "שם העסק",
+        "description": "השם שעל השלט.",
+        "property": "name"
+      },
+      {
+        "title": "סוג העסק",
+        "description": "מסביר למנועי חיפוש מה הוא.",
+        "options": {
+          "LocalBusiness": "עסק מקומי",
+          "Restaurant": "מסעדה",
+          "CafeOrCoffeeShop": "בית קפה",
+          "Bakery": "מאפייה",
+          "BarOrPub": "בר או פאב",
+          "Store": "חנות",
+          "HairSalon": "מספרה",
+          "AutoRepair": "מוסך",
+          "ExerciseGym": "חדר כושר או סטודיו",
+          "HomeAndConstructionBusiness": "שירותים לבית",
+          "ProfessionalService": "שירות מקצועי"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "שעות פתיחה",
+        "description": "ימים ואחריהם שעות, עם נקודה-פסיק בין הרשומות: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. לשתי פתיחות באותו יום השתמשו בפסיק.",
+        "property": "hours"
+      },
+      {
+        "title": "אזור זמן",
+        "description": "האזור שלפיו נקבעות השעות, כגון America/New_York. משמש כדי לציין אם העסק פתוח כעת.",
+        "property": "timeZone"
+      },
+      {
+        "title": "טלפון",
+        "description": "מוצג כפי שנכתב, ומחייג בהקשה.",
+        "property": "phone"
+      },
+      {
+        "title": "דוא\"ל",
+        "description": "כתובת שאנשים יכולים לכתוב אליה.",
+        "property": "email"
+      },
+      {
+        "title": "כתובת רחוב",
+        "description": "רחוב ומספר.",
+        "property": "street"
+      },
+      {
+        "title": "עיר",
+        "description": "יישוב או עיר.",
+        "property": "city"
+      },
+      {
+        "title": "מדינה או מחוז",
+        "description": "כפי שנכתב על דואר.",
+        "property": "region"
+      },
+      {
+        "title": "מיקוד",
+        "description": "מיקוד או קוד ZIP.",
+        "property": "postalCode"
+      },
+      {
+        "title": "קישור להזמנה או לשריון מקום",
+        "description": "המקום שבו אנשים מזמינים או משריינים.",
+        "property": "orderLink"
+      },
+      {
+        "title": "טקסט כפתור ההזמנה",
+        "description": "כגון „להזמנה מקוונת” או „להזמנת שולחן”.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "קישור לביקורות",
+        "description": "המקום שבו אנשים קוראים וכותבים ביקורות עליכם, כגון הדף שלכם ב-Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "אתר הביקורות",
+        "description": "שם האתר הזה, כגון Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

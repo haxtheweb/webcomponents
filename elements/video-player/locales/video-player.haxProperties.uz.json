@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manba",
-        "description": "Ushbu media URL manzili."
+        "description": "Ushbu media URL manzili.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Sarlavha",
-        "description": "Video ostida koʻrsatiladigan sarlavha."
+        "description": "Video ostida koʻrsatiladigan sarlavha.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Poster rasmi",
-        "description": "Poster rasmi URL manzili."
+        "description": "Poster rasmi URL manzili.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Subtitrlar",
+        "description": "Subtitrlar faylining URL manzili. Boshqa tillarni qoʻshish uchun buni tozalang, videoni qayta tanlang va Matn treklari boʻlimida barcha fayllarni kiriting.",
+        "property": "track"
+      },
+      {
         "title": "Matn treklari",
-        "description": "Video uchun yopiq subtitrlar, subtitrlar, tavsiflar va boshqa matn treklari."
+        "description": "Video uchun yopiq subtitrlar, subtitrlar, tavsiflar va boshqa matn treklari.",
+        "properties": [
+          {
+            "title": "Trek fayli",
+            "description": "Trek faylining URL manzili (WebVTT formati).",
+            "property": "src"
+          },
+          {
+            "title": "Yorliq",
+            "description": "Trek uchun yorliq (masalan, 'Ingliz tili', 'Ispan tili', 'Audio tavsif').",
+            "property": "label"
+          },
+          {
+            "title": "Til kodi",
+            "description": "Ikki harfli til kodi (masalan, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Trek turi",
+            "description": "Matn treki turi.",
+            "options": {
+              "subtitles": "Subtitrlar",
+              "captions": "Taglavhalar",
+              "descriptions": "Tavsiflar",
+              "chapters": "Boblar",
+              "metadata": "Metama’lumotlar"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Boshlanish vaqti",
-        "description": "Videoni muayyan vaqtdan boshlash (soniyalarda)."
+        "description": "Videoni muayyan vaqtdan boshlash (soniyalarda).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Tugash vaqti",
-        "description": "Videoni muayyan vaqtda tugatish (soniyalarda), boshlanish vaqti talab qilinadi."
+        "description": "Videoni muayyan vaqtda tugatish (soniyalarda), boshlanish vaqti talab qilinadi.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Oʻquv rejimini yoqish",
-        "description": "Oldinga va orqaga oʻtkazishni oʻchiradi."
+        "description": "Oldinga va orqaga oʻtkazishni oʻchiradi.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube’da ochish tugmasini olib tashlash",
-        "description": "Videoni YouTube’da ochish tugmasini olib tashlaydi."
+        "description": "Videoni YouTube’da ochish tugmasini olib tashlaydi.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Ulashish havolasi qoʻshilsinmi?",
-        "description": "Videoni ulashish uchun havola beradi."
+        "description": "Videoni ulashish uchun havola beradi.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Vaqt belgilarini yashirish",
-        "description": "Transkriptdagi vaqt belgilarini yashirish."
+        "description": "Transkriptdagi vaqt belgilarini yashirish.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Transkriptni yashirish",
-        "description": "Transkriptni standart holatda yashirish."
+        "description": "Transkriptni standart holatda yashirish.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Audio tavsif treki",
-        "description": "Vizual elementlarni ovozli izohlab beruvchi audio tavsif trekining (MP3 fayl) URL manzili."
+        "description": "Vizual elementlarni ovozli izohlab beruvchi audio tavsif trekining (MP3 fayl) URL manzili.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Urgʻu rangi",
-        "description": "(eskirgan) Pleyer uchun urgʻu rangini tanlang."
+        "description": "(eskirgan) Pleyer uchun urgʻu rangini tanlang.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS dan foydalanish kerakligini bildiradi.",
         "options": {
+          "": "",
           "anonymous": "anonim",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Fonda ijro etishga ruxsat berish",
-        "description": "Brauzer tabi fokusni yoʻqotganda ijroni davom ettirish."
+        "description": "Brauzer tabi fokusni yoʻqotganda ijroni davom ettirish.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Transkript uchun qorongʻi mavzu",
-        "description": "Transkript uchun qorongʻi mavzuni yoqish."
+        "description": "Transkript uchun qorongʻi mavzuni yoqish.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Interaktivlikni oʻchirish",
-        "description": "Transkriptni bosiladigan qiladigan interaktiv rejimni oʻchirish."
+        "description": "Transkriptni bosiladigan qiladigan interaktiv rejimni oʻchirish.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Til",
-        "description": "Media tili."
+        "description": "Media tili.",
+        "property": "lang"
       }
     ]
   }

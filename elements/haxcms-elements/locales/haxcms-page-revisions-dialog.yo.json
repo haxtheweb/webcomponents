@@ -149,5 +149,10 @@
   "yesterday": "Àná",
   "restoreRecordedMessage": "A ti dá àtúnyẹ̀wò ojú-ìwé padà: {title}, ẹ̀yà láti {when}",
   "savedWithOtherPages": "A fi pamọ́ pẹ̀lú àwọn àyípadà sí àwọn ojú-ìwé mìíràn",
-  "pageNotInSite": "Ojú-ìwé kan tí kò sí nínú ojú-òpó mọ́"
+  "pageNotInSite": "Ojú-ìwé kan tí kò sí nínú ojú-òpó mọ́",
+  "opFile": "Àyípadà fáìlì",
+  "addedWordsOne": "+1 ọ̀rọ̀",
+  "removedWordsOne": "−1 ọ̀rọ̀",
+  "addedLinesOne": "+1 ìlà",
+  "removedLinesOne": "−1 ìlà"
 }

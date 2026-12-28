@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Onyonyo",
-        "description": "Foto ndị mmụta na-achọ n'ime ya."
+        "description": "Foto ndị mmụta na-achọ n'ime ya.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Ederede nnọchi",
-        "description": "Na-akọwa foto ahụ maka ndị na-enweghị ike ịhụ ya. A naghị egosi ya dịka aha ma ọlị."
+        "description": "Na-akọwa foto ahụ maka ndị na-enweghị ike ịhụ ya. A naghị egosi ya dịka aha ma ọlị.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Aha",
-        "description": "Aha dị mkpụmkpụ a na-ahụ anya e gosiri n'elu foto ahụ."
+        "description": "Aha dị mkpụmkpụ a na-ahụ anya e gosiri n'elu foto ahụ.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Ajụjụ",
-        "description": "Ihe a na-ajụ ndị mmụta ka ha chọta na foto ahụ."
+        "description": "Ihe a na-ajụ ndị mmụta ka ha chọta na foto ahụ.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Azịza",
-        "description": "Azịza ọ bụla bụ oval nwere aha na foto ahụ. Ọnọdụ na nha bụ pasentị nke foto ahụ, a tụrụ site na nkuku elu aka ekpe ya. Mgbe a na-edezi, a na-akpụchi azịza ọ bụla na foto ahụ."
+        "description": "Azịza ọ bụla bụ oval nwere aha na foto ahụ. Ọnọdụ na nha bụ pasentị nke foto ahụ, a tụrụ site na nkuku elu aka ekpe ya. Mgbe a na-edezi, a na-akpụchi azịza ọ bụla na foto ahụ.",
+        "properties": [
+          {
+            "title": "Aha",
+            "description": "A na-akpọsa ya mgbe onye mmụta chọtara ma ọ bụ họrọ mpaghara a.",
+            "property": "label"
+          },
+          {
+            "title": "Aka ekpe (%)",
+            "description": "Ọnụ aka ekpe nke mpaghara ahụ.",
+            "property": "x"
+          },
+          {
+            "title": "Elu (%)",
+            "description": "Ọnụ elu nke mpaghara ahụ.",
+            "property": "y"
+          },
+          {
+            "title": "Obosara (%)",
+            "description": "Etu mpaghara ahụ si saa mbara.",
+            "property": "width"
+          },
+          {
+            "title": "Ogologo elu (%)",
+            "description": "Etu mpaghara ahụ si dị elu.",
+            "property": "height"
+          },
+          {
+            "title": "Ebe ọkụ ị ga-achọta",
+            "description": "Gbanyere: ndị mmụta ga-achọta mpaghara a. Agbanyụrụ: ọnyà nwere aha nke a na-agụ dị ka njehie.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Ngbalị",
-        "description": "Ugboro ole onye mmụta nwere ike ịnwa. 0 pụtara enweghị oke."
+        "description": "Ugboro ole onye mmụta nwere ike ịnwa. 0 pụtara enweghị oke.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Ntụfu ekwere",
-        "description": "Ntụfu ole na-akwụsị ngbalị. 0 pụtara enweghị oke, ndị mmụta na-enwetakwa bọtịnụ Mechaa."
+        "description": "Ntụfu ole na-akwụsị ngbalị. 0 pụtara enweghị oke, ndị mmụta na-enwetakwa bọtịnụ Mechaa.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Enwere ike ịkpachi",
-        "description": "Gosi ajụjụ a dịka ahịrị na-emeghe ma na-emechi. Imeghe otu na-emechi ajụjụ ndị ọzọ enwere ike ịkpachi dị n'akụkụ ya."
+        "description": "Gosi ajụjụ a dịka ahịrị na-emeghe ma na-emechi. Imeghe otu na-emechi ajụjụ ndị ọzọ enwere ike ịkpachi dị n'akụkụ ya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Malite emechiri emechi",
-        "description": "Mgbe enwere ike ịkpachi, malite dịka ahịrị emechiri emechi na-egosi naanị ajụjụ na ọnọdụ ya."
+        "description": "Mgbe enwere ike ịkpachi, malite dịka ahịrị emechiri emechi na-egosi naanị ajụjụ na ọnọdụ ya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Ụdị akara",
-        "description": "OER Schema: ụdị akara maka nyocha a (dịka akara, mkpụrụedemede, pasentị, mmecha)."
+        "description": "OER Schema: ụdị akara maka nyocha a (dịka akara, mkpụrụedemede, pasentị, mmecha).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ebumnuche mmụta",
-        "description": "OER Schema: ebumnuche mmụta metụtara nyocha a."
+        "description": "OER Schema: ebumnuche mmụta metụtara nyocha a.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Aha ajụjụ ule",
-        "description": "Aha ajụjụ ule enyere maka ojiji na gburugburu xAPI iji chọpụta ihe a"
+        "description": "Aha ajụjụ ule enyere maka ojiji na gburugburu xAPI iji chọpụta ihe a",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ọmụmụ",
-        "description": "OER Schema: ọmụmụ e bu n'obi maka nyocha a."
+        "description": "OER Schema: ọmụmụ e bu n'obi maka nyocha a.",
+        "property": "forCourse"
       }
     ]
   }

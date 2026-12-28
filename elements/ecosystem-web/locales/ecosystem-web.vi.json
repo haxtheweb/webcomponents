@@ -37,6 +37,7 @@
   "schema": "Hợp đồng lược đồ",
   "rel": "Mối quan hệ",
   "dragHint": "Kéo để di chuyển · chụm hoặc Ctrl + cuộn để thu phóng",
+  "tileKeys": "Dùng phím mũi tên để đi từ ô này sang ô khác",
   "prerelease": "Tiền phát hành",
   "planned": "Đã lên kế hoạch",
   "gap": "Khoảng trống",

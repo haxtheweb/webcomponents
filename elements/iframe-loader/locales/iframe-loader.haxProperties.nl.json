@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Bron-URL",
-        "description": "Adres van de webpagina die je wilt insluiten."
+        "description": "Adres van de webpagina die je wilt insluiten.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Hoogte",
-        "description": "Hoogte van de ingesloten pagina."
+        "description": "Hoogte van de ingesloten pagina.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Breedte",
-        "description": "Breedte van de ingesloten pagina."
+        "description": "Breedte van de ingesloten pagina.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Bestand van lableverancier",
+        "description": "Voor een browserlab: het bestand van de leverancier, een adres dat eindigt op /.well-known/lab-supplier.json. Gebruik daarna Labs controleren in het blok om er een te kiezen. Leerlingen zien wat het lab nodig heeft en starten het zelf.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Wordt ingevuld wanneer je een lab in het blok kiest.",
+        "property": "lab"
+      },
+      {
+        "title": "Labversie",
+        "description": "Houd het lab op één versie, zoals 1.2.0. Laat leeg voor de huidige versie.",
+        "property": "version"
+      },
+      {
         "title": "Formulieren toestaan",
-        "description": "Laat de ingesloten pagina formulieren verzenden."
+        "description": "Laat de ingesloten pagina formulieren verzenden.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Pop-ups toestaan",
-        "description": "Laat de ingesloten pagina pop-ups en nieuwe tabbladen openen."
+        "description": "Laat de ingesloten pagina pop-ups en nieuwe tabbladen openen.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Dialoogvensters toestaan",
-        "description": "Laat de ingesloten pagina waarschuwings-, bevestigings- en afdrukvensters tonen."
+        "description": "Laat de ingesloten pagina waarschuwings-, bevestigings- en afdrukvensters tonen.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Downloads toestaan",
-        "description": "Laat de ingesloten pagina bestanden downloaden."
+        "description": "Laat de ingesloten pagina bestanden downloaden.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Apps op deze computer toestaan",
-        "description": "Laat de ingesloten pagina vragen om apps op de eigen computer of het eigen netwerk van de bezoeker te bereiken, zoals een lokale AI. De browser vraagt het eerst aan de bezoeker."
+        "description": "Laat de ingesloten pagina vragen om apps op de eigen computer of het eigen netwerk van de bezoeker te bereiken, zoals een lokale AI. De browser vraagt het eerst aan de bezoeker.",
+        "property": "localNetwork"
       }
     ]
   }

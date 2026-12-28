@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Maawa ebhizinisi",
+    "description": "Kana pakavhurwa izvozvi, uye vhiki rose. Inotevera bhuroko reRuzivo rwebhizinisi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Musoro",
+        "description": "Unoratidzwa pamusoro pemaawa.",
+        "property": "heading"
+      },
+      {
+        "title": "Kuvhurwa kana kuvharwa izvozvi chete",
+        "description": "Siya vhiki kunze.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Nedlastingen av nettstedet stoppet",
   "jobProgress": "{title}: fremdrift",
   "nothingShownHidden": "Ingenting trenger oppmerksomheten din ({count} skjult)",
-  "onlyNews": "Ingenting trenger oppmerksomheten din. Nytt i Hva er nytt: {count}"
+  "onlyNews": "Ingenting trenger oppmerksomheten din. Nytt i Hva er nytt: {count}",
+  "stalePages": "{count} sider er ikke lagret på {days} dager",
+  "stalePagesOne": "1 side er ikke lagret på {days} dager",
+  "brokenLinks": "{count} eksterne lenker har sluttet å virke",
+  "brokenLinksOne": "1 ekstern lenke har sluttet å virke"
 }

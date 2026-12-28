@@ -59,5 +59,13 @@
   "titleGeneric": "Umum",
   "titleOk": "Tampak baik",
   "filesList": "Daftar file situs",
-  "inFilesList": "Di daftar file situs"
+  "inFilesList": "Di daftar file situs",
+  "rebuilding": "Membangun ulang…",
+  "rebuildDone": "Selesai dibangun ulang. {n} halaman berubah.",
+  "rebuildDoneOne": "Selesai dibangun ulang. 1 halaman berubah.",
+  "rebuildSame": "Daftar setiap halaman sudah benar.",
+  "rebuildFailed": "Indeks tidak dapat dibangun ulang.",
+  "minutesNote": "{n} dari {total} video YouTube",
+  "minutesNotAsked": "Video YouTube belum dicari",
+  "noYoutube": "Tidak ada video YouTube untuk dicari"
 }

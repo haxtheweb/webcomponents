@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "ርዕስ",
-        "description": "በገጽታው እና በመጀመሪያው ርዕስ ውስጥ የሚታይ ርዕስ።"
+        "description": "በገጽታው እና በመጀመሪያው ርዕስ ውስጥ የሚታይ ርዕስ።",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "ዓይነት",
         "description": "ምስላዊ የገጽ ዐውድ መለያ።",
         "options": {
@@ -41,98 +40,100 @@
           "research": "ምርምር",
           "watch": "ተመልከቱ",
           "write": "ጻፉ"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "መለያዎች",
-        "description": "በኮማ የተለዩ መለያዎች ዝርዝር።"
+        "description": "በኮማ የተለዩ መለያዎች ዝርዝር።",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "የአገናኝ URL",
-        "description": "በገጹ ይዘት ፋንታ የሚታይ የማዘዋወሪያ URL።"
+        "description": "በገጹ ይዘት ፋንታ የሚታይ የማዘዋወሪያ URL።",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "የአገናኝ ዒላማ",
         "description": "አገናኞችን በተመሳሳይ መስኮት ወይም በአዲስ መስኮት ክፈት።",
         "options": {
           "_self": "ተመሳሳይ መስኮት",
           "_blank": "አዲስ መስኮት"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "የታተመ",
-        "description": "ጎብኚዎች የሚያዩት የታተሙ ገጾችን ብቻ ነው። ህትመቱን መሰረዝ ይህን ገጽ እና ከሥሩ ያሉትን ገጾች ሁሉ፣ ምናሌዎችን ጨምሮ፣ ከጎብኚዎች ይደብቃል፤ የገቡ አርታዒዎች አሁንም ያዩታል።"
+        "description": "ጎብኚዎች የሚያዩት የታተሙ ገጾችን ብቻ ነው። ህትመቱን መሰረዝ ይህን ገጽ እና ከሥሩ ያሉትን ገጾች ሁሉ፣ ምናሌዎችን ጨምሮ፣ ከጎብኚዎች ይደብቃል፤ የገቡ አርታዒዎች አሁንም ያዩታል።",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "በምናሌ ውስጥ ደብቅ",
-        "description": "ይህን ገጽ ከምናሌዎች እና ከአሰሳ ያስወጡ። ከህትመት ማውረድ በተለየ፣ ገጹ ይፋዊ ሆኖ ይቆያል እና URLሉን ላለው ማንኛውም ሰው ይከፈታል።"
+        "description": "ይህን ገጽ ከምናሌዎች እና ከአሰሳ ያስወጡ። ከህትመት ማውረድ በተለየ፣ ገጹ ይፋዊ ሆኖ ይቆያል እና URLሉን ላለው ማንኛውም ሰው ይከፈታል።",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "ገጽ ቆልፍ",
-        "description": "ገጹ እስኪከፈት ድረስ በዚህ ገጽ ላይ ለውጦችን (ይዘት፣ የህትመት ሁኔታ፣ መሰረዝ) ያግዱ። ማን ሊያየው እንደሚችል አይቀይርም።"
+        "description": "ገጹ እስኪከፈት ድረስ በዚህ ገጽ ላይ ለውጦችን (ይዘት፣ የህትመት ሁኔታ፣ መሰረዝ) ያግዱ። ማን ሊያየው እንደሚችል አይቀይርም።",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "ራስ-ሰር slugን ሻር",
-        "description": "slugን በርዕስ ወይም በወላጅ ላይ ተመሥርቶ ከሚደረጉ ራስ-ሰር ዝማኔዎች ቆልፍ።"
+        "description": "slugን በርዕስ ወይም በወላጅ ላይ ተመሥርቶ ከሚደረጉ ራስ-ሰር ዝማኔዎች ቆልፍ።",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "መንገድ",
-        "description": "ለዚህ ገጽ የURL slug።"
+        "description": "ለዚህ ገጽ የURL slug።",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "መግለጫ",
-        "description": "በስብስቦች እና በፍለጋ ሞተር ማመቻቸት ውስጥ የሚያገለግል መግለጫ።"
+        "description": "በስብስቦች እና በፍለጋ ሞተር ማመቻቸት ውስጥ የሚያገለግል መግለጫ።",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "ሚዲያ",
-        "description": "ገጹን የሚወክል ሚዲያ፣ በአንዳንድ ገጽታዎች እና እይታዎች ውስጥ ጥቅም ላይ ይውላል።"
+        "description": "ገጹን የሚወክል ሚዲያ፣ በአንዳንድ ገጽታዎች እና እይታዎች ውስጥ ጥቅም ላይ ይውላል።",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "የገጽ ርዕስን ደብቅ",
-        "description": "የገጹ ርዕስ በነባሪ ይታያል። ገጹ በራሱ ርዕስ፣ ለምሳሌ በዋና ባነር፣ ሲጀምር ይደብቁት።"
-      },
-      {
-        "property": "icon",
-        "title": "አዶ",
-        "description": "በጣቢያው ውስጥ ከዚህ ገጽ ጋር የተያያዘ አዶ።"
-      },
-      {
-        "property": "accentColor",
-        "title": "የአጽንዖት ቀለም",
-        "description": "በጣቢያው ውስጥ ከዚህ ገጽ ጋር የተያያዘ ቀለም።"
-      },
-      {
-        "property": "noderefs",
-        "title": "ተዛማጅ ይዘት",
-        "description": "ከዚህ ገጽ ጋር የሚዛመዱ ገጾች።"
-      },
-      {
-        "property": "parent",
-        "title": "ወላጅ",
-        "description": "የወላጅ ገጹ መንገድ።"
-      },
-      {
-        "property": "imageFraming",
         "title": "የባነር ክፈፍ",
-        "description": "ሚዲያውን እንደ ባነር በሚያሳዩ ገጽታዎች ውስጥ፣ በእያንዳንዱ የማያ ገጽ መጠን ሚዲያው በገጽታው ባነር ውስጥ እንዴት እንደሚቀመጥ።"
+        "description": "ሚዲያውን እንደ ባነር በሚያሳዩ ገጽታዎች ውስጥ፣ በእያንዳንዱ የማያ ገጽ መጠን ሚዲያው በገጽታው ባነር ውስጥ እንዴት እንደሚቀመጥ።",
+        "property": "imageFraming"
+      },
+      {
+        "title": "የገጽ ርዕስን ደብቅ",
+        "description": "የገጹ ርዕስ በነባሪ ይታያል። ገጹ በራሱ ርዕስ፣ ለምሳሌ በዋና ባነር፣ ሲጀምር ይደብቁት።",
+        "property": "hideTitle"
+      },
+      {
+        "title": "አዶ",
+        "description": "በጣቢያው ውስጥ ከዚህ ገጽ ጋር የተያያዘ አዶ።",
+        "property": "icon"
+      },
+      {
+        "title": "የአጽንዖት ቀለም",
+        "description": "በጣቢያው ውስጥ ከዚህ ገጽ ጋር የተያያዘ ቀለም።",
+        "property": "accentColor"
+      },
+      {
+        "title": "ተዛማጅ ይዘት",
+        "description": "ከዚህ ገጽ ጋር የሚዛመዱ ገጾች።",
+        "properties": [
+          {
+            "title": "ገጽ",
+            "description": "ተዛማጅ ገጽ።",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "የአካል ዓይነት",
         "description": "ሌላ ካልተዘጋጀ በነባሪ ገጽ ነው።",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "የምድብ ስርዓት",
           "taxonomyTerm": "የምድብ ስርዓት ቃል",
           "region": "ክልል"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "የገጽ ገጽታ",
-        "description": "ለዚህ ገጽ ብቻ ገጽታውን ሻር።"
+        "description": "ለዚህ ገጽ ብቻ ገጽታውን ሻር።",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "ደራሲ",
-        "description": "ይህን ገጽ ለመጨረሻ ጊዜ ያሻሻለው ሰው የተጠቃሚ ስም።"
-      },
-      {
-        "property": "description",
-        "title": "መግለጫ",
-        "description": "በስብስቦች እና በፍለጋ ሞተር ማመቻቸት ውስጥ የሚውል መግለጫ።"
-      },
-      {
-        "property": "icon",
-        "title": "አዶ",
-        "description": "በጣቢያው ውስጥ ከዚህ ገጽ ጋር የተያያዘ አዶ።"
-      },
-      {
-        "property": "accentColor",
-        "title": "የአጽንዖት ቀለም",
-        "description": "በጣቢያው ውስጥ ከዚህ ገጽ ጋር የተያያዘ ቀለም።"
-      },
-      {
-        "property": "hideInMenu",
-        "title": "በምናሌ ውስጥ ደብቅ",
-        "description": "URLውን እየጠበቅክ ይህን ገጽ ከምናሌዎች ደብቅ።"
-      },
-      {
-        "property": "order",
-        "title": "ቅደም ተከተል",
-        "description": "ከወንድም እህት ገጾች አንጻር ቅደም ተከተል።"
+        "description": "ይህን ገጽ ለመጨረሻ ጊዜ ያሻሻለው ሰው የተጠቃሚ ስም።",
+        "property": "author"
       }
     ]
   }

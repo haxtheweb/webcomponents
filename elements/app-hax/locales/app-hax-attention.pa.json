@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "ਸਾਈਟ ਡਾਊਨਲੋਡ ਰੁਕ ਗਿਆ",
   "jobProgress": "{title}: ਪ੍ਰਗਤੀ",
   "nothingShownHidden": "ਕਿਸੇ ਚੀਜ਼ ਨੂੰ ਤੁਹਾਡੇ ਧਿਆਨ ਦੀ ਲੋੜ ਨਹੀਂ ({count} ਲੁਕੇ ਹੋਏ)",
-  "onlyNews": "ਕਿਸੇ ਚੀਜ਼ ਨੂੰ ਤੁਹਾਡੇ ਧਿਆਨ ਦੀ ਲੋੜ ਨਹੀਂ। ਨਵਾਂ ਕੀ ਹੈ ਵਿੱਚ ਨਵੇਂ: {count}"
+  "onlyNews": "ਕਿਸੇ ਚੀਜ਼ ਨੂੰ ਤੁਹਾਡੇ ਧਿਆਨ ਦੀ ਲੋੜ ਨਹੀਂ। ਨਵਾਂ ਕੀ ਹੈ ਵਿੱਚ ਨਵੇਂ: {count}",
+  "stalePages": "{count} ਪੰਨੇ {days} ਦਿਨਾਂ ਤੋਂ ਸੰਭਾਲੇ ਨਹੀਂ ਗਏ",
+  "stalePagesOne": "1 ਪੰਨਾ {days} ਦਿਨਾਂ ਤੋਂ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ",
+  "brokenLinks": "{count} ਬਾਹਰੀ ਲਿੰਕ ਕੰਮ ਕਰਨੇ ਬੰਦ ਹੋ ਗਏ",
+  "brokenLinksOne": "1 ਬਾਹਰੀ ਲਿੰਕ ਕੰਮ ਕਰਨਾ ਬੰਦ ਹੋ ਗਿਆ"
 }

@@ -21,5 +21,6 @@
   "demoSaved": "{region} bu demoda ýatda saklandy. Hiç zat iberilmeýär.",
   "saveFailed": "{region} ýatda saklanmady: {reason}",
   "nameRequired": "Her mazmun bölegine at gerek.",
-  "hiddenUnreadable": "bu sahypanyň görkezmeýän mazmunyny ýerini saklamak üçin okap bolmady"
+  "hiddenUnreadable": "bu sahypanyň görkezmeýän mazmunyny ýerini saklamak üçin okap bolmady",
+  "noConnection": "serwere birigip bolmady. Birikmäňizi barlaň, soň ýene ýatda saklaň."
 }

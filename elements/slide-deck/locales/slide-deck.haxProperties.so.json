@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Faylka sharraxa bandhigga",
-        "description": "Halkan ku rid fayl .pptx ah waxaana si toos ah loogu beddelayaa bandhig sawirro. Goobtan waxaa loo dhigayaa jidka deck.json ee ka dhasha."
+        "description": "Halkan ku rid fayl .pptx ah waxaana si toos ah loogu beddelayaa bandhig sawirro. Goobtan waxaa loo dhigayaa jidka deck.json ee ka dhasha.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Sharraxaad cod ah",
-        "description": "Duub ama soo geli waxaad ka sheegto slaydh kasta, oo leh fayl qoraal-hoosaad WebVTT ikhtiyaari ah. Slaydh ka tag madhan haddii uu isagu is sharxayo."
+        "description": "Duub ama soo geli waxaad ka sheegto slaydh kasta, oo leh fayl qoraal-hoosaad WebVTT ikhtiyaari ah. Slaydh ka tag madhan haddii uu isagu is sharxayo.",
+        "properties": [
+          {
+            "title": "Sawir-bandhig",
+            "property": "title"
+          },
+          {
+            "title": "Cod",
+            "description": "Halkan ku duub ama shub mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Faylka qoraallada hoose (WebVTT)",
+            "description": "Ikhtiyaari: qoraallo hoose oo waqtiyeysan oo ka yimid fayl .vtt ah.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Ilbiriqsiyada slaydhyada aan lahayn sheeko",
-        "description": "Inta uu slaydh aan wax lagu duubin muuqdo marka casharku socdo. 10 haddii la dhaafo madhan."
+        "description": "Inta uu slaydh aan wax lagu duubin muuqdo marka casharku socdo. 10 haddii la dhaafo madhan.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Qaabka sheekada",
         "description": "Halka uu ciyaaraha sheekadu fadhiyo: slaydhka hoostiisa, ama dhinaciisa shaashadaha ballaaran iyo shaashad buuxda. Ardaydu waxay ka beddeli karaan Qaabka.",
         "options": {
           "below": "Slaydhka hoostiisa",
           "side": "Slaydhka dhinaciisa"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Aqoonsiga bandhigga",
-        "description": "Kaliya ayaa loo baahan yahay marka boggu leeyahay wax ka badan hal bandhig, si xiriiriyeyaasha slaydhku u kala duwanaadaan"
+        "description": "Kaliya ayaa loo baahan yahay marka boggu leeyahay wax ka badan hal bandhig, si xiriiriyeyaasha slaydhku u kala duwanaadaan",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Oggolow soo dejinta",
-        "description": "Muuji badhan lagu soo dejiyo faylka asalka ah ee PowerPoint ee ku jira kontaroolada ciyaariyaha"
+        "description": "Muuji badhan lagu soo dejiyo faylka asalka ah ee PowerPoint ee ku jira kontaroolada ciyaariyaha",
+        "property": "downloadable"
       }
     ]
   }

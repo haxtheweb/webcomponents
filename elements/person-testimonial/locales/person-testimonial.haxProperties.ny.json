@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Chithunzi",
-        "description": "Onjezani chithunzi ku umboniwo."
+        "description": "Onjezani chithunzi ku umboniwo.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Dzina Lonse",
-        "description": "Dzina la munthu wopereka umboni."
+        "description": "Dzina la munthu wopereka umboni.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Udindo kapena Dzina la Ntchito",
-        "description": "Udindo kapena dzina la ntchito la munthuyo."
+        "description": "Udindo kapena dzina la ntchito la munthuyo.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Mawu ogwidwa",
-        "description": "Mawu ochokera kwa wopereka umboni."
+        "description": "Mawu ochokera kwa wopereka umboni.",
+        "slot": ""
+      },
+      {
+        "title": "Nyenyezi",
+        "description": "Nyenyezi zimene munthuyo anapereka, kuyambira 1 mpaka 5. Siyani popanda kanthu ngati palibe.",
+        "property": "rating"
+      },
+      {
+        "title": "Kumene zachokera",
+        "description": "Webusayiti kapena pepala kumene mawu ogwidwawo achokera.",
+        "property": "source"
+      },
+      {
+        "title": "Ulalo wa choyambirira",
+        "description": "Adiresi ya mawu ogwidwawo pamene anaikidwa koyamba.",
+        "property": "link"
       }
     ]
   }

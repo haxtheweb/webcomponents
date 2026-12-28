@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Watsar da canje-canjen halinka?",
   "discardCharacterMessage": "Halinka yana da canje-canjen da ba a ajiye ba. Rufewa yanzu zai bar shi yadda yake.",
   "discardChanges": "Watsar da canje-canje",
-  "keepEditing": "Ci gaba da gyarawa"
+  "keepEditing": "Ci gaba da gyarawa",
+  "language": "Harshe",
+  "workbenchLanguage": "Harshen teburin aiki",
+  "languageHelp": "Teburin aiki yana bin harshen burauzarka sai dai idan ka zaɓi wani a nan. Kowane gidan yanar gizo yana riƙe harshensa, wanda ake saitawa a saitunan SEO nasa.",
+  "languageFollowing": "Ana bin harshen burauzarka.",
+  "useBrowserLanguage": "Yi amfani da harshen burauzata"
 }

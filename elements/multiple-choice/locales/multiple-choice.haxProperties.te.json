@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "ప్రశ్న",
-        "description": "వినియోగదారులు సమాధానం ఇవ్వాల్సిన ప్రశ్న."
+        "description": "వినియోగదారులు సమాధానం ఇవ్వాల్సిన ప్రశ్న.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "యాదృచ్ఛికం",
-        "description": "సమాధానాలను డైనమిక్‌గా యాదృచ్ఛిక క్రమంలో చూపండి."
+        "description": "సమాధానాలను డైనమిక్‌గా యాదృచ్ఛిక క్రమంలో చూపండి.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "ఒకే సమాధానం",
-        "description": "ఒక సమాధానాన్ని మాత్రమే అనుమతించండి."
+        "description": "ఒక సమాధానాన్ని మాత్రమే అనుమతించండి.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "సమాధానాలు"
+        "title": "సమాధానాలు",
+        "properties": [
+          {
+            "title": "సమాధానం",
+            "property": "label"
+          },
+          {
+            "title": "సరైనది",
+            "description": "ఈ సమాధానం సరైనదా కాదా.",
+            "property": "correct"
+          },
+          {
+            "title": "చిత్రం",
+            "description": "ఈ సమాధానంతో చూపే చిత్రం.",
+            "property": "image"
+          },
+          {
+            "title": "చిత్రం ప్రత్యామ్నాయ వచనం",
+            "description": "చిత్రం కోసం ప్రత్యామ్నాయ వచనం.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "మడవగలిగేది",
-        "description": "ఈ ప్రశ్నను తెరుచుకునే, మూసుకునే వరుసగా చూపండి. ఒకదాన్ని తెరిస్తే దాని పక్కన ఉన్న ఇతర మడవగలిగే ప్రశ్నలు మూసుకుంటాయి."
+        "description": "ఈ ప్రశ్నను తెరుచుకునే, మూసుకునే వరుసగా చూపండి. ఒకదాన్ని తెరిస్తే దాని పక్కన ఉన్న ఇతర మడవగలిగే ప్రశ్నలు మూసుకుంటాయి.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "మడిచి ప్రారంభించు",
-        "description": "మడవగలిగేది అయినప్పుడు, ప్రశ్న మరియు దాని స్థితిని మాత్రమే చూపే మూసిన వరుసగా ప్రారంభించండి."
+        "description": "మడవగలిగేది అయినప్పుడు, ప్రశ్న మరియు దాని స్థితిని మాత్రమే చూపే మూసిన వరుసగా ప్రారంభించండి.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "గ్రేడింగ్ ఫార్మాట్",
-        "description": "OER Schema: ఈ మూల్యాంకనం కోసం గ్రేడింగ్ ఫార్మాట్ (ఉదా. పాయింట్లు, అక్షర గ్రేడ్, శాతం, పూర్తి)."
+        "description": "OER Schema: ఈ మూల్యాంకనం కోసం గ్రేడింగ్ ఫార్మాట్ (ఉదా. పాయింట్లు, అక్షర గ్రేడ్, శాతం, పూర్తి).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "అభ్యాస లక్ష్యం",
-        "description": "OER Schema: ఈ మూల్యాంకనంతో అనుబంధించిన అభ్యాస లక్ష్యం."
+        "description": "OER Schema: ఈ మూల్యాంకనంతో అనుబంధించిన అభ్యాస లక్ష్యం.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "క్విజ్ పేరు",
-        "description": "విశ్లేషణ వ్యవస్థలలో xAPI గుర్తింపు కోసం ఉపయోగించే క్విజ్ పేరు."
+        "description": "విశ్లేషణ వ్యవస్థలలో xAPI గుర్తింపు కోసం ఉపయోగించే క్విజ్ పేరు.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "కోర్సు",
-        "description": "OER Schema: ఈ మూల్యాంకనం ఉద్దేశించిన కోర్సు."
+        "description": "OER Schema: ఈ మూల్యాంకనం ఉద్దేశించిన కోర్సు.",
+        "property": "forCourse"
       }
     ]
   }

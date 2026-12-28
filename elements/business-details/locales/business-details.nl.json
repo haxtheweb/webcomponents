@@ -1,0 +1,15 @@
+{
+  "hours": "Openingstijden",
+  "visit": "Bezoek",
+  "contact": "Contact",
+  "openUntil": "Open tot {time}",
+  "opensToday": "Gesloten, opent om {time}",
+  "opensTomorrow": "Gesloten, opent morgen om {time}",
+  "opensOn": "Gesloten, opent {day} om {time}",
+  "closed": "Gesloten",
+  "getDirections": "Routebeschrijving",
+  "mapOf": "Kaart van {place}",
+  "nothingYet": "Voeg een blok Bedrijfsgegevens toe aan deze pagina of aan de voettekst, dan verschijnen de gegevens hier.",
+  "readReviews": "Lees onze recensies",
+  "readReviewsOn": "Lees onze recensies op {site}"
+}

@@ -188,5 +188,7 @@
   "selectedOnSave": "தேர்ந்தெடுக்கப்பட்டது, சேமிக்கும்போது பொருந்தும்",
   "nothingAtAddressBefore": "இந்த முகவரியில் தளமோ பக்கமோ இல்லை:",
   "nothingAtAddressAfter": ". அது தவறாகத் தட்டச்சு செய்யப்பட்டிருக்கலாம், அல்லது தளம் காப்பகப்படுத்தப்பட்டிருக்கலாம். உங்கள் தளங்கள் கீழே உள்ளன.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "தளத்தின் முகவரியை மாற்று…",
+  "changeASiteAddressName": "தளத்தின் முகவரியை மாற்று"
 }

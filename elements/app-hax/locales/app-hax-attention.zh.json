@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "站点下载已停止",
   "jobProgress": "{title}：进度",
   "nothingShownHidden": "没有需要你处理的事项（已隐藏 {count} 项）",
-  "onlyNews": "没有需要你处理的事项。“新功能”中的新内容：{count}"
+  "onlyNews": "没有需要你处理的事项。“新功能”中的新内容：{count}",
+  "stalePages": "{count} 个页面已有 {days} 天未保存",
+  "stalePagesOne": "1 个页面已有 {days} 天未保存",
+  "brokenLinks": "{count} 个外部链接已失效",
+  "brokenLinksOne": "1 个外部链接已失效"
 }

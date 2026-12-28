@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontroller av de lagrede sidene og nettstedsinnstillingene",
   "wcag22Caption": "WCAG 2.2 AA-suksesskriterier",
   "fileMissing": "Fil mangler",
-  "fileMissingReason": "Bildefilen ble ikke funnet på denne adressen. Last den opp i Filer eller rett adressen på siden."
+  "fileMissingReason": "Bildefilen ble ikke funnet på denne adressen. Last den opp i Filer eller rett adressen på siden.",
+  "captionsYoutubeNote": "videoer med teksting; sjekk de automatiske",
+  "captionsNotAsked": "ikke slått opp ennå",
+  "noYoutube": "ingen YouTube-videoer å slå opp"
 }

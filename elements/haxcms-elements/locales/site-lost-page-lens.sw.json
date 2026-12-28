@@ -13,5 +13,10 @@
   "sendHelpSite": "Inafungua suala jipya kwenye hazina ya tovuti hii. Unaweza kulikagua kabla halijatumwa.",
   "sendHelpHax": "Inafungua suala jipya katika haxtheweb/issues. Unaweza kulikagua kabla halijatumwa.",
   "already": "Tayari imeripotiwa?",
-  "picked": "Kilichochaguliwa: {what}"
+  "picked": "Kilichochaguliwa: {what}",
+  "move": "Sogeza paneli hii",
+  "moveHelp": "Buruta ili kusogeza. Vitufe vya vishale pia huisogeza; Home huirudisha.",
+  "collapse": "Kunja paneli hii",
+  "expand": "Panua paneli hii",
+  "lensesOff": "Lenzi zimezimwa, kwa hiyo ukurasa unafanya kazi kama kawaida. Washa lenzi ili kuchagua sehemu za ukurasa."
 }

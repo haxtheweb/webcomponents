@@ -8,5 +8,18 @@
   "search": "Эзләү",
   "toggleDarkMode": "Караңгы режимны күчерү",
   "pageNavigation": "Бит навигациясе",
-  "lastUpdated": "Соңгы яңарту"
+  "lastUpdated": "Соңгы яңарту",
+  "viewFullPhoto": "Тулы фотоны карау",
+  "moreFrom": "{title} буенча тагын",
+  "filterLinks": "Сылтамаларны сөзү",
+  "noMatches": "Туры килгән сылтама юк.",
+  "slideLeft": "Алдагы слайд",
+  "slideRight": "Киләсе слайд",
+  "slideUp": "Бер дәрәҗә өскә",
+  "slideDown": "Бер дәрәҗә аска",
+  "slideCount": "{of} слайдның {at}-слайды",
+  "linkedFrom": "Сылтаган битләр",
+  "linksTo": "Сылтанган битләр",
+  "noLinks": "Әлегә бернәрсә юк.",
+  "connections": "Бәйләнешләр"
 }

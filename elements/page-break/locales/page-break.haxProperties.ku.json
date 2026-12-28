@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Sernav",
-        "description": "Sernavê ku di mijarê û sernivîsa yekem de tê nîşandan."
+        "description": "Sernavê ku di mijarê û sernivîsa yekem de tê nîşandan.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Cure",
         "description": "Etîketa çarçoveya dîtbarî ya rûpelê.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Lêkolîn",
           "watch": "Temaşe bike",
           "write": "Binivîse"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Etîket",
-        "description": "Lîsteya etîketan a bi bêhnokan veqetandî."
+        "description": "Lîsteya etîketan a bi bêhnokan veqetandî.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL ya Girêdanê",
-        "description": "URL ya beralîkirinê ku li şûna naveroka rûpelê tê nîşandan."
+        "description": "URL ya beralîkirinê ku li şûna naveroka rûpelê tê nîşandan.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Armanca Girêdanê",
         "description": "Girêdanan di heman pencereyê an pencereyeke nû de veke.",
         "options": {
           "_self": "Heman pencere",
           "_blank": "Pencereya nû"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Weşandî",
-        "description": "Mêvan tenê rûpelên weşandî dibînin. Rakirina weşanê vê rûpelê û hemû rûpelên di bin wê de ji mêvanan vedişêre, di menuyan de jî; edîtorên têketî hîn jî wê dibînin."
+        "description": "Mêvan tenê rûpelên weşandî dibînin. Rakirina weşanê vê rûpelê û hemû rûpelên di bin wê de ji mêvanan vedişêre, di menuyan de jî; edîtorên têketî hîn jî wê dibînin.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Di menuyê de veşêre",
-        "description": "Vê rûpelê ji menu û navîgasyonê derxe. Berevajî rakirina weşanê, rûpel giştî dimîne û ji bo her kesê ku URL'ya wê heye vedibe."
+        "description": "Vê rûpelê ji menu û navîgasyonê derxe. Berevajî rakirina weşanê, rûpel giştî dimîne û ji bo her kesê ku URL'ya wê heye vedibe.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Rûpelê kilît bike",
-        "description": "Heta ku kilîda wê neyê vekirin, rê li ber guhertinên vê rûpelê (naverok, rewşa weşanê, jêbirin) digire. Naguherîne ka kî dikare wê bibîne."
+        "description": "Heta ku kilîda wê neyê vekirin, rê li ber guhertinên vê rûpelê (naverok, rewşa weşanê, jêbirin) digire. Naguherîne ka kî dikare wê bibîne.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Slug a otomatîk derbas bike",
-        "description": "Slug ji nûkirinên otomatîk ên li gorî sernav an dêûbavê kilît bike."
+        "description": "Slug ji nûkirinên otomatîk ên li gorî sernav an dêûbavê kilît bike.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Rê",
-        "description": "Slug a URL ji bo vê rûpelê."
+        "description": "Slug a URL ji bo vê rûpelê.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Danasîn",
-        "description": "Danasîna ku di berhevokan û baştirkirina motorên lêgerînê de tê bikaranîn."
+        "description": "Danasîna ku di berhevokan û baştirkirina motorên lêgerînê de tê bikaranîn.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Medya",
-        "description": "Medyaya ku rûpelê temsîl dike, di hin mijar û dîtinan de tê bikaranîn."
+        "description": "Medyaya ku rûpelê temsîl dike, di hin mijar û dîtinan de tê bikaranîn.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Sernavê rûpelê veşêre",
-        "description": "Sernavê rûpelê bi xwerû tê nîşandan. Dema rûpel bi sernavê xwe dest pê dike, wekî hero, wê veşêre."
-      },
-      {
-        "property": "icon",
-        "title": "Îkon",
-        "description": "Îkona ku li malperê bi vê rûpelê ve girêdayî ye."
-      },
-      {
-        "property": "accentColor",
-        "title": "Rengê berbiçav",
-        "description": "Rengê ku li malperê bi vê rûpelê ve girêdayî ye."
-      },
-      {
-        "property": "noderefs",
-        "title": "Naveroka têkildar",
-        "description": "Rûpelên bi vê rûpelê re têkildar."
-      },
-      {
-        "property": "parent",
-        "title": "Dêûbav",
-        "description": "Rêya rûpela dêûbav."
-      },
-      {
-        "property": "imageFraming",
         "title": "Çarçoveya bannerê",
-        "description": "Medya di bannera temayê de li her mezinahiya ekranê çawa cih digire, di temayên ku wê wekî banner nîşan didin de."
+        "description": "Medya di bannera temayê de li her mezinahiya ekranê çawa cih digire, di temayên ku wê wekî banner nîşan didin de.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Sernavê rûpelê veşêre",
+        "description": "Sernavê rûpelê bi xwerû tê nîşandan. Dema rûpel bi sernavê xwe dest pê dike, wekî hero, wê veşêre.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Îkon",
+        "description": "Îkona ku li malperê bi vê rûpelê ve girêdayî ye.",
+        "property": "icon"
+      },
+      {
+        "title": "Rengê berbiçav",
+        "description": "Rengê ku li malperê bi vê rûpelê ve girêdayî ye.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Naveroka têkildar",
+        "description": "Rûpelên bi vê rûpelê re têkildar.",
+        "properties": [
+          {
+            "title": "Rûpel",
+            "description": "Rûpela têkildar.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Cureyê Hebûnê",
         "description": "Heta ku bi awayekî din neyê diyarkirin, xwerû rûpel e.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomî",
           "taxonomyTerm": "Têgeha taksonomiyê",
           "region": "Herêm"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Mijara rûpelê",
-        "description": "Mijarê tenê ji bo vê rûpelê biguherîne."
+        "description": "Mijarê tenê ji bo vê rûpelê biguherîne.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Nivîskar",
-        "description": "Navê bikarhêner ê kesê dawî ku ev rûpel guhertiye."
-      },
-      {
-        "property": "description",
-        "title": "Danasîn",
-        "description": "Danasîna ku di berhevokan û SEO de tê bikaranîn."
-      },
-      {
-        "property": "icon",
-        "title": "Îkon",
-        "description": "Îkona bi vê rûpelê re di malperê de girêdayî."
-      },
-      {
-        "property": "accentColor",
-        "title": "Rengê balkêş",
-        "description": "Rengê bi vê rûpelê re di malperê de girêdayî."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Di menuyê de veşêre",
-        "description": "Vê rûpelê ji menuyan veşêre û URL ya wê biparêze."
-      },
-      {
-        "property": "order",
-        "title": "Rêz",
-        "description": "Rêz li gorî rûpelên xwişk."
+        "description": "Navê bikarhêner ê kesê dawî ku ev rûpel guhertiye.",
+        "property": "author"
       }
     ]
   }

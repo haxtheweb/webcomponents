@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Taken tarihin aiki",
-        "description": "Take don jadawalin lokaci."
+        "description": "Take don jadawalin lokaci.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Bayanin Jadawalin Lokaci",
-        "description": "Rubutu na zaɓi da ke bayyana jadawalin lokaci."
+        "description": "Rubutu na zaɓi da ke bayyana jadawalin lokaci.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Abubuwan Jadawalin Lokaci",
-        "description": "Abubuwan da suka faru a jadawalin lokaci"
+        "description": "Abubuwan da suka faru a jadawalin lokaci",
+        "properties": [
+          {
+            "title": "Kanun labarin taron",
+            "description": "Kanun labari na taron.",
+            "property": "heading"
+          },
+          {
+            "title": "Bayanan taron",
+            "description": "Babban rubutu mai ɗauke da bayanan taron.",
+            "property": "details"
+          },
+          {
+            "title": "Hoton taron",
+            "description": "Hanyar hoton.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Madadin rubutun hoton taron",
+            "description": "Madadin rubutun hoton (don samun dama).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Launin Ƙawa",
-        "description": "Launin ƙawa na zaɓi."
+        "description": "Launin ƙawa na zaɓi.",
+        "property": "accentColor"
       }
     ]
   }

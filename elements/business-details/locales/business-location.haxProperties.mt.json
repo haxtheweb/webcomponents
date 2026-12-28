@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Post tan-negozju",
+    "description": "L-indirizz, link għad-direzzjonijiet u mappa. Isegwi l-blokk Dettalji tan-negozju."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Intestatura",
+        "description": "Jidher fuq l-indirizz.",
+        "property": "heading"
+      },
+      {
+        "title": "Ħalli l-mappa barra",
+        "description": "Uri biss l-indirizz u d-direzzjonijiet.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

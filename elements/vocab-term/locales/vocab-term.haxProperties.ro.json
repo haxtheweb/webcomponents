@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termen",
-        "description": "Cuvântul sau expresia pe care cititorii fac clic pentru a-i vedea definiția."
+        "description": "Cuvântul sau expresia pe care cititorii fac clic pentru a-i vedea definiția.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definiție",
-        "description": "Definiția afișată la clic pe termen."
+        "description": "Definiția afișată la clic pe termen.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Fereastră pop-over",
-        "description": "Afișează definiția într-o fereastră pop-over în loc de în text."
+        "description": "Afișează definiția într-o fereastră pop-over în loc de în text.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Linkuri",
-        "description": "Listă de linkuri suplimentare asociate acestui termen."
+        "description": "Listă de linkuri suplimentare asociate acestui termen.",
+        "properties": [
+          {
+            "title": "Titlul linkului",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

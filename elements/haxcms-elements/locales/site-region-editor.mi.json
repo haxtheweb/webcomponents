@@ -21,5 +21,6 @@
   "demoSaved": "Kua tiakina {region} i tēnei whakaaturanga. Kāore he mea e tukuna.",
   "saveFailed": "Kāore i tiakina {region}: {reason}",
   "nameRequired": "Me whai ingoa ia wāhanga ihirangi.",
-  "hiddenUnreadable": "kāore i taea te pānui i te ihirangi kāore e whakaaturia e tēnei whārangi hei pupuri i tōna wāhi"
+  "hiddenUnreadable": "kāore i taea te pānui i te ihirangi kāore e whakaaturia e tēnei whārangi hei pupuri i tōna wāhi",
+  "noConnection": "kāore i taea te toro atu ki te tūmau. Arowhaitia tō hononga, ka tiaki anō ai."
 }

@@ -87,5 +87,13 @@
   "remindersText": "Promemoria per le pagine non toccate da {days} giorni.",
   "remindersTextYear": "Promemoria per le pagine non toccate da un anno.",
   "timelineDatesHint": "Da quando ogni pagina è stata creata e modificata l'ultima volta",
-  "noDatedChanges": "Ancora nessuna modifica datata"
+  "noDatedChanges": "Ancora nessuna modifica datata",
+  "needsServer": "Richiede un server",
+  "remindersHelp": "La campanella nel banco di lavoro ti avvisa quando pagine pubblicate non vengono salvate da così tanto tempo.",
+  "remindLabel": "Ricordami le pagine non salvate da",
+  "remindOff": "Mai",
+  "remind90": "3 mesi",
+  "remind180": "6 mesi",
+  "remind365": "Un anno",
+  "remind730": "2 anni"
 }

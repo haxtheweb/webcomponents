@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL zdroja",
-        "description": "Adresa webovej stránky, ktorú chcete vložiť."
+        "description": "Adresa webovej stránky, ktorú chcete vložiť.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Výška",
-        "description": "Výška vloženej stránky."
+        "description": "Výška vloženej stránky.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Šírka",
-        "description": "Šírka vloženej stránky."
+        "description": "Šírka vloženej stránky.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Súbor dodávateľa laboratórií",
+        "description": "Pre laboratórium v prehliadači: súbor dodávateľa, teda adresa končiaca sa na /.well-known/lab-supplier.json. Potom v bloku použite Skontrolovať laboratóriá a jedno vyberte. Žiaci uvidia, čo laboratórium potrebuje, a sami ho spustia.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laboratórium",
+        "description": "Vyplní sa, keď v bloku vyberiete laboratórium.",
+        "property": "lab"
+      },
+      {
+        "title": "Verzia laboratória",
+        "description": "Ponechať laboratórium na jednej verzii, napríklad 1.2.0. Ak chcete aktuálnu verziu, nechajte prázdne.",
+        "property": "version"
+      },
+      {
         "title": "Povoliť formuláre",
-        "description": "Povoliť vloženej stránke odosielať formuláre."
+        "description": "Povoliť vloženej stránke odosielať formuláre.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Povoliť vyskakovacie okná",
-        "description": "Povoliť vloženej stránke otvárať vyskakovacie okná a nové karty."
+        "description": "Povoliť vloženej stránke otvárať vyskakovacie okná a nové karty.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Povoliť dialógy",
-        "description": "Povoliť vloženej stránke zobrazovať dialógy upozornenia, potvrdenia a tlače."
+        "description": "Povoliť vloženej stránke zobrazovať dialógy upozornenia, potvrdenia a tlače.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Povoliť sťahovanie",
-        "description": "Povoliť vloženej stránke sťahovať súbory."
+        "description": "Povoliť vloženej stránke sťahovať súbory.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Povoliť aplikácie v tomto počítači",
-        "description": "Povoliť vloženej stránke žiadať o prístup k aplikáciám v počítači alebo sieti návštevníka, napríklad k lokálnej AI. Prehliadač sa najprv opýta návštevníka."
+        "description": "Povoliť vloženej stránke žiadať o prístup k aplikáciám v počítači alebo sieti návštevníka, napríklad k lokálnej AI. Prehliadač sa najprv opýta návštevníka.",
+        "property": "localNetwork"
       }
     ]
   }

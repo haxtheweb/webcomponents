@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Fråga",
-        "description": "Vad eleverna ska hitta i texten."
+        "description": "Vad eleverna ska hitta i texten.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Aktivitet",
         "description": "Flagga belägg: eleverna sätter varje flagga vid belägget för den. Välj ett: eleverna väljer det enda avsnitt som bäst besvarar frågan.",
         "options": {
           "flag": "Flagga belägg",
           "one": "Välj ett"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Eleverna markerar",
         "description": "Vad en elev pekar på i texten. Figurer kan alltid markeras.",
         "options": {
           "sentence": "Meningar",
           "paragraph": "Stycken",
           "figure": "Endast figurer"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Flaggor",
-        "description": "Etiketterna som eleverna placerar. Använd Markera svar i blockmenyn för att välja var var och en hör hemma."
+        "description": "Etiketterna som eleverna placerar. Använd Markera svar i blockmenyn för att välja var var och en hör hemma.",
+        "properties": [
+          {
+            "title": "Flagga",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Text",
-        "description": "Texten som eleverna arbetar i. Valfri HTML: rubriker, stycken, listor och figurer."
+        "description": "Texten som eleverna arbetar i. Valfri HTML: rubriker, stycken, listor och figurer.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Försök",
-        "description": "Hur många gånger en elev kan kontrollera. 0 betyder obegränsat."
+        "description": "Hur många gånger en elev kan kontrollera. 0 betyder obegränsat.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Hopfällbar",
-        "description": "Visa den här frågan som en rad som öppnas och stängs. När du öppnar en stängs de andra hopfällbara frågorna bredvid."
+        "description": "Visa den här frågan som en rad som öppnas och stängs. När du öppnar en stängs de andra hopfällbara frågorna bredvid.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Börja hopfälld",
-        "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status."
+        "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bedömningsformat",
-        "description": "OER Schema: bedömningsformat för den här bedömningen (t.ex. poäng, betyg, procent, slutförande)."
+        "description": "OER Schema: bedömningsformat för den här bedömningen (t.ex. poäng, betyg, procent, slutförande).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lärandemål",
-        "description": "OER Schema: lärandemål som hör till den här bedömningen."
+        "description": "OER Schema: lärandemål som hör till den här bedömningen.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Quizets namn",
-        "description": "Quiznamn som skickas med för att identifiera objektet i xAPI-drivna miljöer"
+        "description": "Quiznamn som skickas med för att identifiera objektet i xAPI-drivna miljöer",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs som den här bedömningen är avsedd för."
+        "description": "OER Schema: kurs som den här bedömningen är avsedd för.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Kiʻi",
-        "description": "E hoʻohui i kekahi kiʻi i ka hōʻike."
+        "description": "E hoʻohui i kekahi kiʻi i ka hōʻike.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Inoa Piha",
-        "description": "Inoa o ke kanaka e hāʻawi ana i ka hōʻike."
+        "description": "Inoa o ke kanaka e hāʻawi ana i ka hōʻike.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Kūlana a Poʻo Inoa ʻOihana paha",
-        "description": "Kūlana a poʻo inoa ʻoihana paha o ke kanaka."
+        "description": "Kūlana a poʻo inoa ʻoihana paha o ke kanaka.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "ʻŌlelo",
-        "description": "ʻŌlelo mai ka mea nāna ka hōʻike."
+        "description": "ʻŌlelo mai ka mea nāna ka hōʻike.",
+        "slot": ""
+      },
+      {
+        "title": "Nā hōkū",
+        "description": "Nā hōkū a ke kanaka i hāʻawi ai, mai 1 a i 5. E waiho hakahaka inā ʻaʻohe.",
+        "property": "rating"
+      },
+      {
+        "title": "Kahi i loaʻa mai ai",
+        "description": "Ke kahua a pepa paha no laila mai ka ʻōlelo.",
+        "property": "source"
+      },
+      {
+        "title": "Loulou i ke kumu",
+        "description": "Helu wahi o ka ʻōlelo ma kahi i paʻi mua ʻia ai.",
+        "property": "link"
       }
     ]
   }

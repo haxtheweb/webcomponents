@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Afbeelding",
-        "description": "De afbeelding die leerlingen doorzoeken."
+        "description": "De afbeelding die leerlingen doorzoeken.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatieve tekst",
-        "description": "Beschrijft de afbeelding voor mensen die haar niet kunnen zien. Wordt nooit als titel getoond."
+        "description": "Beschrijft de afbeelding voor mensen die haar niet kunnen zien. Wordt nooit als titel getoond.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Titel",
-        "description": "Een korte zichtbare titel boven de afbeelding."
+        "description": "Een korte zichtbare titel boven de afbeelding.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Wat leerlingen in de afbeelding moeten vinden."
+        "description": "Wat leerlingen in de afbeelding moeten vinden.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Antwoorden",
-        "description": "Elk antwoord is een benoemd ovaal op de afbeelding. Positie en grootte zijn percentages van de afbeelding, gemeten vanaf de linkerbovenhoek. Tijdens het bewerken is elk antwoord op de afbeelding omlijnd."
+        "description": "Elk antwoord is een benoemd ovaal op de afbeelding. Positie en grootte zijn percentages van de afbeelding, gemeten vanaf de linkerbovenhoek. Tijdens het bewerken is elk antwoord op de afbeelding omlijnd.",
+        "properties": [
+          {
+            "title": "Naam",
+            "description": "Wordt aangekondigd wanneer een leerling dit gebied vindt of selecteert.",
+            "property": "label"
+          },
+          {
+            "title": "Links (%)",
+            "description": "Linkerrand van het gebied.",
+            "property": "x"
+          },
+          {
+            "title": "Boven (%)",
+            "description": "Bovenrand van het gebied.",
+            "property": "y"
+          },
+          {
+            "title": "Breedte (%)",
+            "description": "Hoe breed het gebied is.",
+            "property": "width"
+          },
+          {
+            "title": "Hoogte (%)",
+            "description": "Hoe hoog het gebied is.",
+            "property": "height"
+          },
+          {
+            "title": "Te vinden hotspot",
+            "description": "Aan: leerlingen moeten dit gebied vinden. Uit: een benoemde afleider die als misser telt.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pogingen",
-        "description": "Hoe vaak een leerling het kan proberen. 0 betekent onbeperkt."
+        "description": "Hoe vaak een leerling het kan proberen. 0 betekent onbeperkt.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Toegestane missers",
-        "description": "Hoeveel missers een poging beëindigen. 0 betekent onbeperkt, en leerlingen krijgen een knop Afronden."
+        "description": "Hoeveel missers een poging beëindigen. 0 betekent onbeperkt, en leerlingen krijgen een knop Afronden.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Inklapbaar",
-        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
+        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ingeklapt beginnen",
-        "description": "Als ze inklapbaar is, begin dan als een gesloten rij die alleen de vraag en de status toont."
+        "description": "Als ze inklapbaar is, begin dan als een gesloten rij die alleen de vraag en de status toont.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Beoordelingsformaat",
-        "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing)."
+        "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leerdoel",
-        "description": "OER Schema: leerdoel dat bij deze toets hoort."
+        "description": "OER Schema: leerdoel dat bij deze toets hoort.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van de quiz",
-        "description": "Quiznaam die wordt doorgegeven ter identificatie van dit item in xAPI-gestuurde omgevingen"
+        "description": "Quiznaam die wordt doorgegeven ter identificatie van dit item in xAPI-gestuurde omgevingen",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cursus",
-        "description": "OER Schema: cursus waarvoor deze toets bedoeld is."
+        "description": "OER Schema: cursus waarvoor deze toets bedoeld is.",
+        "property": "forCourse"
       }
     ]
   }

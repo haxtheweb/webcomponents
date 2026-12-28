@@ -87,5 +87,13 @@
   "remindersText": "Przypomnienia o stronach nieruszanych od {days} dni.",
   "remindersTextYear": "Przypomnienia o stronach nieruszanych od roku.",
   "timelineDatesHint": "Na podstawie dat utworzenia i ostatniej zmiany każdej strony",
-  "noDatedChanges": "Brak jeszcze zmian z datą"
+  "noDatedChanges": "Brak jeszcze zmian z datą",
+  "needsServer": "Wymaga serwera",
+  "remindersHelp": "Dzwonek w warsztacie informuje, gdy opublikowane strony nie były zapisywane przez tak długi czas.",
+  "remindLabel": "Przypominaj o stronach niezapisywanych od",
+  "remindOff": "Nigdy",
+  "remind90": "3 miesięcy",
+  "remind180": "6 miesięcy",
+  "remind365": "Roku",
+  "remind730": "2 lat"
 }

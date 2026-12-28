@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Prenos spletnega mesta se je ustavil",
   "jobProgress": "{title}: napredek",
   "nothingShownHidden": "Nič ne potrebuje vaše pozornosti (skritih: {count})",
-  "onlyNews": "Nič ne potrebuje vaše pozornosti. Novo v razdelku Novosti: {count}"
+  "onlyNews": "Nič ne potrebuje vaše pozornosti. Novo v razdelku Novosti: {count}",
+  "stalePages": "Strani, neshranjene {days} dni: {count}",
+  "stalePagesOne": "1 stran ni bila shranjena {days} dni",
+  "brokenLinks": "Nedelujoče zunanje povezave: {count}",
+  "brokenLinksOne": "1 zunanja povezava je prenehala delovati"
 }

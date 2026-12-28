@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Нэр томьёо",
-        "description": "Уншигчид тодорхойлолтыг нь харахын тулд дардаг үг эсвэл хэллэг."
+        "description": "Уншигчид тодорхойлолтыг нь харахын тулд дардаг үг эсвэл хэллэг.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Тодорхойлолт",
-        "description": "Нэр томьёо дээр дарахад харуулах тодорхойлолт."
+        "description": "Нэр томьёо дээр дарахад харуулах тодорхойлолт.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Гарч ирэх цонх",
-        "description": "Тодорхойлолтыг шугам дотор биш гарч ирэх цонхонд харуулах."
+        "description": "Тодорхойлолтыг шугам дотор биш гарч ирэх цонхонд харуулах.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Холбоосууд",
-        "description": "Энэ нэр томьёотой холбоотой нэмэлт холбоосуудын жагсаалт."
+        "description": "Энэ нэр томьёотой холбоотой нэмэлт холбоосуудын жагсаалт.",
+        "properties": [
+          {
+            "title": "Холбоосын гарчиг",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

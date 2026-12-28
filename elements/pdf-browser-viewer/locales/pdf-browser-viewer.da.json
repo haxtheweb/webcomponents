@@ -6,5 +6,7 @@
   "exitFullScreen": "Afslut fuld skærm",
   "notSupported": "Det ser ud til, at din webbrowser ikke er indstillet til at vise PDF-filer. Det er ikke noget problem,",
   "notSupportedLink": "klik her for at downloade PDF-filen.",
-  "download": "Download"
+  "download": "Download",
+  "opensOutside": "Denne PDF åbnes på sin egen side.",
+  "openPdf": "Åbn PDF"
 }

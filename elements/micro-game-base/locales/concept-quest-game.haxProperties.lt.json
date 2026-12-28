@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Misijos antraštė"
+        "title": "Misijos antraštė",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Misija",
-        "description": "Tekstas pradžios ekrane. Pasakyk žaidėjui, kam skirta kelionė."
+        "description": "Tekstas pradžios ekrane. Pasakyk žaidėjui, kam skirta kelionė.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Sąvokos",
-        "description": "Kiekviena sąvoka yra namas su pabaisa."
+        "description": "Kiekviena sąvoka yra namas su pabaisa.",
+        "properties": [
+          {
+            "title": "Pavadinimas",
+            "property": "label"
+          },
+          {
+            "title": "Trumpa frazė, rodoma atrakinus",
+            "property": "link"
+          },
+          {
+            "title": "Kas tai",
+            "description": "Rodoma, kai namas atrakinamas, ir kartojimo sąraše.",
+            "property": "text"
+          },
+          {
+            "title": "Klausimas",
+            "description": "Klausiama, kai sąvoka jus suranda. Palikite tuščią, kad būtų klausiama, kuris aprašymas jai priklauso.",
+            "property": "question"
+          },
+          {
+            "title": "Pasirinkimai, po vieną eilutėje",
+            "description": "TEISINGĄ atsakymą įrašykite pirmoje eilutėje. Žaidimas juos sumaišo.",
+            "property": "choices"
+          },
+          {
+            "title": "Užuomina po neteisingo atsakymo",
+            "property": "hint"
+          },
+          {
+            "title": "Nuoroda sužinoti daugiau",
+            "description": "Neprivaloma. Prasideda https:// arba /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Centro užrašas",
-        "description": "Idėja, į kurią susilieja visos sąvokos."
+        "description": "Idėja, į kurią susilieja visos sąvokos.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Po žaidimo",
-        "description": "Neprivaloma. Pabaigos skydelyje pakeičia užklausos kopijavimo langelį tavo turiniu, pavyzdžiui, kitu žingsniu ar nuoroda."
+        "description": "Neprivaloma. Pabaigos skydelyje pakeičia užklausos kopijavimo langelį tavo turiniu, pavyzdžiui, kitu žingsniu ar nuoroda.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Papildomi mygtukai po žaidimo",
-        "description": "Neprivaloma. Mygtukai ar nuorodos, rodomi šalia Žaisti dar kartą pabaigos skydelyje."
+        "description": "Neprivaloma. Mygtukai ar nuorodos, rodomi šalia Žaisti dar kartą pabaigos skydelyje.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Širdelės",
-        "description": "Neteisingi atsakymai, kol sąvoka dar nepabėgo."
+        "description": "Neteisingi atsakymai, kol sąvoka dar nepabėgo.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Veikėjo sėkla",
-        "description": "Bet koks tekstas. Ta pati sėkla visada sukuria tą patį veikėją. Tai ta pati sėkla, kurią naudoja HAX avataras."
+        "description": "Bet koks tekstas. Ta pati sėkla visada sukuria tą patį veikėją. Tai ta pati sėkla, kurią naudoja HAX avataras.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Naudoti prisijungusio asmens veikėją",
-        "description": "Kai kas nors prisijungęs prie HAX, veikėjas atrodo kaip jo avataras. Visi kiti mato aukščiau nurodytą sėklą."
+        "description": "Kai kas nors prisijungęs prie HAX, veikėjas atrodo kaip jo avataras. Visi kiti mato aukščiau nurodytą sėklą.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Veikėjo skrybėlė",
         "options": {
           "none": "Jokios",
@@ -67,37 +100,38 @@
           "party": "Šventė",
           "pirate": "Piratas",
           "watermelon": "Arbūzas"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Pabaigos antraštė"
+        "title": "Pabaigos antraštė",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Pabaigos žinutė"
+        "title": "Pabaigos žinutė",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Eilutė virš užklausos",
-        "description": "Palik tuščią, jei nori numatytosios eilutės."
+        "description": "Palik tuščią, jei nori numatytosios eilutės.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Užklausa kopijuoti",
-        "description": "Rodoma pabaigos skydelyje su kopijavimo mygtuku. Ištrink, kad paslėptum langelį."
+        "description": "Rodoma pabaigos skydelyje su kopijavimo mygtuku. Ištrink, kad paslėptum langelį.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Žaidimo pavadinimas",
-        "description": "Įvardija šį žaidimą eigos įvykiuose ir OER Schema žymėjime."
+        "description": "Įvardija šį žaidimą eigos įvykiuose ir OER Schema žymėjime.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Žaidimo ID",
-        "description": "Neprivaloma. Eigos įvykiuose atskiria šį žaidimą nuo kitų puslapyje."
+        "description": "Neprivaloma. Eigos įvykiuose atskiria šį žaidimą nuo kitų puslapyje.",
+        "property": "gameId"
       }
     ]
   }

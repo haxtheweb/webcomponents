@@ -19,5 +19,7 @@
   "noScreen": "Acest ecran nu este încă disponibil.",
   "scannedKept": "{pages} pagini scanate în browserul dvs. {when}. Acest raport nu este păstrat; cardul site-ului păstrează verificarea paginilor.",
   "scannedOneKept": "1 pagină scanată în browserul dvs. {when}. Acest raport nu este păstrat; cardul site-ului păstrează verificarea paginilor.",
-  "pageCheckTotals": "Verificarea acestor pagini, numărată de cardul site-ului: {fix} de corectat, {check} de revizuit"
+  "pageCheckTotals": "Verificarea acestor pagini, numărată de cardul site-ului: {fix} de corectat, {check} de revizuit",
+  "scannedSaved": "{pages} pagini scanate în browserul tău {when}. Totalurile sunt salvate în scanările anterioare ale site-ului.",
+  "scannedOneSaved": "1 pagină scanată în browserul tău {when}. Totalurile sunt salvate în scanările anterioare ale site-ului."
 }

@@ -89,7 +89,7 @@
   "info": "정보",
   "comingSoon": "출시 예정",
   "systemSettings": "시스템 설정",
-  "systemSettingsDescription": "실행 상태, 키트, 테마, 허용된 블록, 통합, 미디어 기본값, 구성 기본값, 전역 사용자 지정 코드를 관리하는 시스템 수준 설정입니다.",
+  "systemSettingsDescription": "런타임 상태, 키트, 테마, 허용 블록, 미디어 기본값, 구성 기본값, 전역 사용자 지정 코드를 시스템 수준에서 관리합니다.",
   "loadingSkeletonOptions": "키트 옵션 불러오는 중…",
   "dragDropSkeleton": "키트 JSON 파일을 끌어다 놓아 사용자 키트에 추가하세요.",
   "uploadEndpointUnavailable": "이 백엔드에서는 업로드 엔드포인트를 사용할 수 없습니다.",

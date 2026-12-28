@@ -1,0 +1,9 @@
+{
+  "save": "Londoloza",
+  "saving": "Iyalondoloza…",
+  "useDefaults": "Sebenzisa okuzenzakalelayo",
+  "saved": "Kulondoloziwe",
+  "saveFailed": "Lezi zilungiselelo azikwazanga ukulondolozwa.",
+  "wholeNumber": "{label}: inombolo ephelele kusuka ku-{min} kuya ku-{max}",
+  "daysOption": "Izinsuku ezingu-{n}"
+}

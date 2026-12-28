@@ -107,5 +107,8 @@
   "wcagChecksHint": "保存済みのページとサイト設定のチェック",
   "wcag22Caption": "WCAG 2.2 AA 達成基準",
   "fileMissing": "ファイルがありません",
-  "fileMissingReason": "このアドレスに画像ファイルが見つかりませんでした。ファイルでアップロードするか、ページ上のアドレスを修正してください。"
+  "fileMissingReason": "このアドレスに画像ファイルが見つかりませんでした。ファイルでアップロードするか、ページ上のアドレスを修正してください。",
+  "captionsYoutubeNote": "本の動画に字幕あり。自動字幕は内容を確認してください",
+  "captionsNotAsked": "件は未調査",
+  "noYoutube": "調べる YouTube 動画はありません"
 }

@@ -13,5 +13,10 @@
   "sendHelpSite": "Opent een nieuwe issue in de repository van deze site. Je kunt die bekijken voordat hij wordt verzonden.",
   "sendHelpHax": "Opent een nieuwe issue in haxtheweb/issues. Je kunt die bekijken voordat hij wordt verzonden.",
   "already": "Al gemeld?",
-  "picked": "Gekozen: {what}"
+  "picked": "Gekozen: {what}",
+  "move": "Dit paneel verplaatsen",
+  "moveHelp": "Sleep om te verplaatsen. Ook de pijltjestoetsen verplaatsen het; Home zet het terug.",
+  "collapse": "Dit paneel inklappen",
+  "expand": "Dit paneel uitklappen",
+  "lensesOff": "De lenzen staan uit, dus de pagina werkt zoals gewoonlijk. Zet de lenzen aan om delen van de pagina te kiezen."
 }

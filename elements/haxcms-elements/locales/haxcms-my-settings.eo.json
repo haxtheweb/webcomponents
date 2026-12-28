@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Ĉu forĵeti la ŝanĝojn de via rolulo?",
   "discardCharacterMessage": "Via rolulo havas nekonservitajn ŝanĝojn. Fermi nun lasas ĝin kia ĝi estis.",
   "discardChanges": "Forĵeti ŝanĝojn",
-  "keepEditing": "Daŭrigi redakti"
+  "keepEditing": "Daŭrigi redakti",
+  "language": "Lingvo",
+  "workbenchLanguage": "Lingvo de la laborbenko",
+  "languageHelp": "La laborbenko sekvas la lingvon de via retumilo, se vi ne elektas alian ĉi tie. Ĉiu retejo konservas sian propran lingvon, agorditan en siaj SEO-agordoj.",
+  "languageFollowing": "Sekvante la lingvon de via retumilo.",
+  "useBrowserLanguage": "Uzi la lingvon de mia retumilo"
 }

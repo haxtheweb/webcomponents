@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Téra",
-        "description": "Téra térã porandu ojehechaukáva ñe'ẽ kurusu ári."
+        "description": "Téra térã porandu ojehechaukáva ñe'ẽ kurusu ári.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Ñe'ẽkuéra",
-        "description": "Peteĩteĩ ñe'ẽ ha ipytyvõ. Kuadrícula ojejapo ko lista guive: ñe'ẽ ipukuvéva oñemoĩ raẽ ha ambuekuéra ohasa hese tai ojeguerekóvape."
+        "description": "Peteĩteĩ ñe'ẽ ha ipytyvõ. Kuadrícula ojejapo ko lista guive: ñe'ẽ ipukuvéva oñemoĩ raẽ ha ambuekuéra ohasa hese tai ojeguerekóvape.",
+        "properties": [
+          {
+            "title": "Ñe'ẽ",
+            "description": "Mbohovái. Pa'ũ ha kyta noñemoingéi cuadrícula-pe.",
+            "property": "label"
+          },
+          {
+            "title": "Kuaarã",
+            "description": "Mba'épa temimbo'e omoñe'ẽ ojuhu hag̃ua ñe'ẽ.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Ñeha'ãkuéra",
-        "description": "Mboy jey temimbo'e ikatu ohechajey. 0 he'ise ndaipóri ñemboja'i."
+        "description": "Mboy jey temimbo'e ikatu ohechajey. 0 he'ise ndaipóri ñemboja'i.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Sa'y mbohesakãha",
-        "description": "Sa'y ojeiporavokuaáva iñakã chip, ñe'ẽ hendýva ha tembiapo botõkuéra peg̃uarã."
+        "description": "Sa'y ojeiporavokuaáva iñakã chip, ñe'ẽ hendýva ha tembiapo botõkuéra peg̃uarã.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Ikatúva oñemboty",
-        "description": "Ehechauka ko ñe'ẽ kurusu tysýi ramo ojepe'a ha oñembotýva. Peteĩ jepe'a omboty ambue porandu ikatúva oñemboty hi'ykére oĩva."
+        "description": "Ehechauka ko ñe'ẽ kurusu tysýi ramo ojepe'a ha oñembotýva. Peteĩ jepe'a omboty ambue porandu ikatúva oñemboty hi'ykére oĩva.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Eñepyrũ oñembotývo",
-        "description": "Ikatúramo oñemboty, eñepyrũ tysýi oñembotýva ramo ohechaukáva téra ha hekotee añoite."
+        "description": "Ikatúramo oñemboty, eñepyrũ tysýi oñembotýva ramo ohechaukáva téra ha hekotee añoite.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Kytã reko",
-        "description": "OER Schema: kytã reko ko jeha'ãme g̃uarã (techapyrã kytã, tai, porcentaje, ñemohu'ã)."
+        "description": "OER Schema: kytã reko ko jeha'ãme g̃uarã (techapyrã kytã, tai, porcentaje, ñemohu'ã).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Jehekombo'e jehupytyrã",
-        "description": "OER Schema: jehekombo'e jehupytyrã ojoajúva ko jeha'ã rehe."
+        "description": "OER Schema: jehekombo'e jehupytyrã ojoajúva ko jeha'ã rehe.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Porandupy réra",
-        "description": "Porandupy réra ojeipurúva xAPI jehechakuaápe análisis sistema-pe."
+        "description": "Porandupy réra ojeipurúva xAPI jehechakuaápe análisis sistema-pe.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curso",
-        "description": "OER Schema: curso ko jeha'ã oñembosako'ihápe."
+        "description": "OER Schema: curso ko jeha'ã oñembosako'ihápe.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Framløgulýsing",
-        "description": "Slepp eini .pptx-fílu, og hon verður sjálvvirkandi umskapað til eina rennimyndaframløgu. Teigurin verður settur til slóðina á deck.json, sum kemur burturúr."
+        "description": "Slepp eini .pptx-fílu, og hon verður sjálvvirkandi umskapað til eina rennimyndaframløgu. Teigurin verður settur til slóðina á deck.json, sum kemur burturúr.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Upplestur",
-        "description": "Tak upp ella legg upp tað, tú sigur yvir hvørja glæru, við valfríari WebVTT-tekstingarfílu. Lat eina glæru vera tóma, um hon greiðir seg sjálv."
+        "description": "Tak upp ella legg upp tað, tú sigur yvir hvørja glæru, við valfríari WebVTT-tekstingarfílu. Lat eina glæru vera tóma, um hon greiðir seg sjálv.",
+        "properties": [
+          {
+            "title": "Glæra",
+            "property": "title"
+          },
+          {
+            "title": "Ljóð",
+            "description": "Tak tað upp her ella send eina mp3 upp.",
+            "property": "audio"
+          },
+          {
+            "title": "Undirtekstafíla (WebVTT)",
+            "description": "Valfrítt: tíðarsettir undirtekstir úr eini .vtt-fílu.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekund á glærum uttan frásøgn",
-        "description": "Hvussu leingi ein glæra uttan upptøku verður verandi, tá fyrilesturin spælir. 10, um tómt."
+        "description": "Hvussu leingi ein glæra uttan upptøku verður verandi, tá fyrilesturin spælir. 10, um tómt.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Uppseting av frásøgn",
         "description": "Hvar frásagnarspælarin er: undir glæruni, ella við síðuna av henni á breiðum skíggjum og í fullum skíggja. Lærandi kunnu broyta tað frá Uppseting.",
         "options": {
           "below": "Undir glæruni",
           "side": "Við síðuna av glæruni"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Framløgu-id",
-        "description": "Bert neyðugt, tá ein síða hevur fleiri enn eina framløgu, so glæruleinkini verða ymisk"
+        "description": "Bert neyðugt, tá ein síða hevur fleiri enn eina framløgu, so glæruleinkini verða ymisk",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Loyv niðurtøku",
-        "description": "Vís ein knøtt at taka upprunaligu PowerPoint-fíluna niður í stýringunum á spælaranum"
+        "description": "Vís ein knøtt at taka upprunaligu PowerPoint-fíluna niður í stýringunum á spælaranum",
+        "property": "downloadable"
       }
     ]
   }

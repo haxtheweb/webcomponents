@@ -1,0 +1,15 @@
+{
+  "hours": "Åpningstider",
+  "visit": "Besøk oss",
+  "contact": "Kontakt",
+  "openUntil": "Åpent til {time}",
+  "opensToday": "Stengt, åpner {time}",
+  "opensTomorrow": "Stengt, åpner i morgen {time}",
+  "opensOn": "Stengt, åpner {day} {time}",
+  "closed": "Stengt",
+  "getDirections": "Få veibeskrivelse",
+  "mapOf": "Kart over {place}",
+  "nothingYet": "Legg til en blokk med bedriftsopplysninger på denne siden eller i bunnteksten, så vises opplysningene her.",
+  "readReviews": "Les omtalene våre",
+  "readReviewsOn": "Les omtalene våre på {site}"
+}

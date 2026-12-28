@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Listino prezzi",
+    "description": "Cose e quanto costano, impaginate come un menu stampato."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Intestazione",
+        "description": "Il nome di questa parte dell’elenco, ad esempio Pizze.",
+        "property": "heading"
+      },
+      {
+        "title": "Riga sotto l’intestazione",
+        "description": "Qualcosa che vale per tutto ciò che contiene, ad esempio Tutte le pizze sono da 14 pollici.",
+        "property": "intro"
+      },
+      {
+        "title": "Colonne",
+        "description": "Due colonne sugli schermi larghi.",
+        "options": {
+          "1": "Una",
+          "2": "Due"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

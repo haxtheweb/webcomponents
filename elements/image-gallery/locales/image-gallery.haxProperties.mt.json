@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Gallerija tal-immaġni",
-    "description": "Gallerija li tippreżenta l-immaġni fi grilja, masonry jew slideshow."
+    "description": "Gallerija li turi immaġnijiet f’tqassim ta’ gradilja, masonry, ringiela sħiħa, jew slideshow."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Modalità tal-wiri",
         "description": "Kif jiġu ppreżentati l-immaġni fil-gallerija.",
         "options": {
           "grid": "Grilja",
           "masonry": "Masonry",
+          "rows": "Ringieli sħaħ",
           "gallery": "Gallerija"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Indiċi attiv",
-        "description": "Indiċi tal-immaġni attiva li biha tibda fil-modalità tal-gallerija."
+        "description": "Indiċi tal-immaġni attiva li biha tibda fil-modalità tal-gallerija.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Stampi",
-        "description": "L-istampi fil-gallerija. Mhux editjat hawn: il-qafas tal-paġna jużah biex ikun jaf liema blokki jistgħu jitqiegħdu ġewwa."
+        "description": "L-istampi fil-gallerija. Mhux editjat hawn: il-qafas tal-paġna jużah biex ikun jaf liema blokki jistgħu jitqiegħdu ġewwa.",
+        "slot": ""
       }
     ]
   }

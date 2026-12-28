@@ -149,5 +149,10 @@
   "yesterday": "ມື້ວານນີ້",
   "restoreRecordedMessage": "ກູ້ຄືນສະບັບແກ້ໄຂໜ້າແລ້ວ: {title}, ເວີຊັນຈາກ {when}",
   "savedWithOtherPages": "ບັນທຶກພ້ອມກັບການປ່ຽນແປງໃນໜ້າອື່ນ",
-  "pageNotInSite": "ໜ້າທີ່ບໍ່ຢູ່ໃນເວັບໄຊອີກແລ້ວ"
+  "pageNotInSite": "ໜ້າທີ່ບໍ່ຢູ່ໃນເວັບໄຊອີກແລ້ວ",
+  "opFile": "ການປ່ຽນແປງໄຟລ໌",
+  "addedWordsOne": "+1 ຄຳ",
+  "removedWordsOne": "−1 ຄຳ",
+  "addedLinesOne": "+1 ແຖວ",
+  "removedLinesOne": "−1 ແຖວ"
 }

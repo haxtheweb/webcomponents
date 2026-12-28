@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "عنوان",
-        "description": "تھیم اور پہلی سرخی میں دکھایا جانے والا عنوان۔"
+        "description": "تھیم اور پہلی سرخی میں دکھایا جانے والا عنوان۔",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "قسم",
         "description": "صفحے کے سیاق کا بصری لیبل۔",
         "options": {
@@ -41,98 +40,100 @@
           "research": "تحقیق کریں",
           "watch": "دیکھیں",
           "write": "لکھیں"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "ٹیگز",
-        "description": "کوما سے الگ ٹیگز کی فہرست۔"
+        "description": "کوما سے الگ ٹیگز کی فہرست۔",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "لنک URL",
-        "description": "صفحے کے مواد کے بجائے دکھایا جانے والا ری ڈائریکٹ URL۔"
+        "description": "صفحے کے مواد کے بجائے دکھایا جانے والا ری ڈائریکٹ URL۔",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "لنک کا ہدف",
         "description": "لنکس اسی ونڈو یا نئی ونڈو میں کھولیں۔",
         "options": {
           "_self": "وہی ونڈو",
           "_blank": "نئی ونڈو"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "شائع شدہ",
-        "description": "ملاحظہ کرنے والوں کو صرف شائع شدہ صفحات نظر آتے ہیں۔ اشاعت ختم کرنے سے یہ صفحہ اور اس کے تحت تمام صفحات ان سے چھپ جاتے ہیں، مینوز میں بھی؛ لاگ ان ایڈیٹرز کو یہ پھر بھی نظر آتا ہے۔"
+        "description": "ملاحظہ کرنے والوں کو صرف شائع شدہ صفحات نظر آتے ہیں۔ اشاعت ختم کرنے سے یہ صفحہ اور اس کے تحت تمام صفحات ان سے چھپ جاتے ہیں، مینوز میں بھی؛ لاگ ان ایڈیٹرز کو یہ پھر بھی نظر آتا ہے۔",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "مینو میں چھپائیں",
-        "description": "اس صفحے کو مینوز اور نیویگیشن سے باہر رکھیں۔ غیر شائع کرنے کے برعکس، صفحہ عوامی رہتا ہے اور اس کا URL رکھنے والے ہر شخص کے لیے کھلتا ہے۔"
+        "description": "اس صفحے کو مینوز اور نیویگیشن سے باہر رکھیں۔ غیر شائع کرنے کے برعکس، صفحہ عوامی رہتا ہے اور اس کا URL رکھنے والے ہر شخص کے لیے کھلتا ہے۔",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "صفحہ مقفل کریں",
-        "description": "غیر مقفل ہونے تک اس صفحے میں تبدیلیاں (مواد، اشاعت کی حالت، حذف کرنا) روکیں۔ اس سے یہ نہیں بدلتا کہ اسے کون دیکھ سکتا ہے۔"
+        "description": "غیر مقفل ہونے تک اس صفحے میں تبدیلیاں (مواد، اشاعت کی حالت، حذف کرنا) روکیں۔ اس سے یہ نہیں بدلتا کہ اسے کون دیکھ سکتا ہے۔",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "خودکار slug کو اوور رائیڈ کریں",
-        "description": "عنوان یا والد صفحے کی بنیاد پر slug کی خودکار تبدیلی روکیں۔"
+        "description": "عنوان یا والد صفحے کی بنیاد پر slug کی خودکار تبدیلی روکیں۔",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "پاتھ",
-        "description": "اس صفحے کا URL slug۔"
+        "description": "اس صفحے کا URL slug۔",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "تفصیل",
-        "description": "مجموعوں اور سرچ انجن آپٹیمائزیشن میں استعمال ہونے والی تفصیل۔"
+        "description": "مجموعوں اور سرچ انجن آپٹیمائزیشن میں استعمال ہونے والی تفصیل۔",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "میڈیا",
-        "description": "صفحے کی نمائندگی کرنے والا میڈیا، جو کچھ تھیمز اور ویوز میں استعمال ہوتا ہے۔"
+        "description": "صفحے کی نمائندگی کرنے والا میڈیا، جو کچھ تھیمز اور ویوز میں استعمال ہوتا ہے۔",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "صفحے کا عنوان چھپائیں",
-        "description": "صفحے کا عنوان بطورِ طے شدہ دکھایا جاتا ہے۔ جب صفحہ اپنی سرخی، جیسے ہیرو، سے شروع ہو تو اسے چھپائیں۔"
-      },
-      {
-        "property": "icon",
-        "title": "آئیکن",
-        "description": "سائٹ میں اس صفحے سے منسلک آئیکن۔"
-      },
-      {
-        "property": "accentColor",
-        "title": "نمایاں رنگ",
-        "description": "سائٹ میں اس صفحے سے منسلک رنگ۔"
-      },
-      {
-        "property": "noderefs",
-        "title": "متعلقہ مواد",
-        "description": "اس صفحے سے متعلقہ صفحات۔"
-      },
-      {
-        "property": "parent",
-        "title": "والد",
-        "description": "والد صفحے کا پاتھ۔"
-      },
-      {
-        "property": "imageFraming",
         "title": "بینر فریمنگ",
-        "description": "جن تھیمز میں میڈیا بینر کے طور پر دکھایا جاتا ہے، ان میں ہر اسکرین سائز پر تھیم کے بینر میں میڈیا کیسے بیٹھتا ہے۔"
+        "description": "جن تھیمز میں میڈیا بینر کے طور پر دکھایا جاتا ہے، ان میں ہر اسکرین سائز پر تھیم کے بینر میں میڈیا کیسے بیٹھتا ہے۔",
+        "property": "imageFraming"
+      },
+      {
+        "title": "صفحے کا عنوان چھپائیں",
+        "description": "صفحے کا عنوان بطورِ طے شدہ دکھایا جاتا ہے۔ جب صفحہ اپنی سرخی، جیسے ہیرو، سے شروع ہو تو اسے چھپائیں۔",
+        "property": "hideTitle"
+      },
+      {
+        "title": "آئیکن",
+        "description": "سائٹ میں اس صفحے سے منسلک آئیکن۔",
+        "property": "icon"
+      },
+      {
+        "title": "نمایاں رنگ",
+        "description": "سائٹ میں اس صفحے سے منسلک رنگ۔",
+        "property": "accentColor"
+      },
+      {
+        "title": "متعلقہ مواد",
+        "description": "اس صفحے سے متعلقہ صفحات۔",
+        "properties": [
+          {
+            "title": "صفحہ",
+            "description": "متعلقہ صفحہ۔",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "اینٹیٹی کی قسم",
         "description": "جب تک کچھ اور مقرر نہ ہو، طے شدہ قدر صفحہ ہے۔",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "درجہ بندی",
           "taxonomyTerm": "درجہ بندی کی اصطلاح",
           "region": "علاقہ"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "صفحے کی تھیم",
-        "description": "صرف اس صفحے کے لیے تھیم اوور رائیڈ کریں۔"
+        "description": "صرف اس صفحے کے لیے تھیم اوور رائیڈ کریں۔",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "مصنف",
-        "description": "اس صفحے میں آخری تبدیلی کرنے والے شخص کا صارف نام۔"
-      },
-      {
-        "property": "description",
-        "title": "تفصیل",
-        "description": "کلیکشنز اور سرچ انجن آپٹیمائزیشن (SEO) میں استعمال ہونے والی تفصیل۔"
-      },
-      {
-        "property": "icon",
-        "title": "آئیکن",
-        "description": "سائٹ میں اس صفحے سے وابستہ آئیکن۔"
-      },
-      {
-        "property": "accentColor",
-        "title": "نمایاں رنگ",
-        "description": "سائٹ میں اس صفحے سے وابستہ رنگ۔"
-      },
-      {
-        "property": "hideInMenu",
-        "title": "مینو میں چھپائیں",
-        "description": "URL برقرار رکھتے ہوئے اس صفحے کو مینوز سے چھپائیں۔"
-      },
-      {
-        "property": "order",
-        "title": "ترتیب",
-        "description": "ہم سطح صفحات کے لحاظ سے ترتیب۔"
+        "description": "اس صفحے میں آخری تبدیلی کرنے والے شخص کا صارف نام۔",
+        "property": "author"
       }
     ]
   }

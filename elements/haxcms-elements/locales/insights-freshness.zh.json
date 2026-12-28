@@ -87,5 +87,13 @@
   "remindersText": "为 {days} 天内未改动的页面设置提醒。",
   "remindersTextYear": "为一年内未改动的页面设置提醒。",
   "timelineDatesHint": "根据每个页面的创建时间和最后修改时间",
-  "noDatedChanges": "尚无带日期的更改"
+  "noDatedChanges": "尚无带日期的更改",
+  "needsServer": "需要服务器",
+  "remindersHelp": "当已发布页面超过这么久未保存时，工作台上的铃铛会提醒你。",
+  "remindLabel": "提醒我以下时长内未保存的页面",
+  "remindOff": "从不",
+  "remind90": "3 个月",
+  "remind180": "6 个月",
+  "remind365": "一年",
+  "remind730": "2 年"
 }

@@ -59,5 +59,13 @@
   "titleGeneric": "Waliigalaa",
   "titleOk": "Gaarii fakkaata",
   "filesList": "Tarreeffama faayiloota marsariitii",
-  "inFilesList": "Tarreeffama faayiloota marsariitii keessatti"
+  "inFilesList": "Tarreeffama faayiloota marsariitii keessatti",
+  "rebuilding": "Irra deebi'ee ijaaraa jira…",
+  "rebuildDone": "Irra deebi'ee ijaarameera. Fuulonni {n} jijjiiramaniiru.",
+  "rebuildDoneOne": "Irra deebi'ee ijaarameera. Fuulli 1 jijjiirameera.",
+  "rebuildSame": "Tarreen fuula hundaa duraanuu sirrii ture.",
+  "rebuildFailed": "Baafatni irra deebi'ee ijaaramuu hin dandeenye.",
+  "minutesNote": "Viidiyoowwan YouTube {total} keessaa {n}",
+  "minutesNotAsked": "Viidiyoowwan YouTube ammallee hin barbaadamne",
+  "noYoutube": "Viidiyoon YouTube barbaadamu hin jiru"
 }

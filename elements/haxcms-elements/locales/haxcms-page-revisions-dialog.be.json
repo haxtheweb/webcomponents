@@ -149,5 +149,10 @@
   "yesterday": "Учора",
   "restoreRecordedMessage": "Версія старонкі адноўлена: {title}, версія ад {when}",
   "savedWithOtherPages": "Захавана разам са зменамі іншых старонак",
-  "pageNotInSite": "Старонка, якой больш няма на сайце"
+  "pageNotInSite": "Старонка, якой больш няма на сайце",
+  "opFile": "Змяненне файла",
+  "addedWordsOne": "+1 слова",
+  "removedWordsOne": "−1 слова",
+  "addedLinesOne": "+1 радок",
+  "removedLinesOne": "−1 радок"
 }

@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Naslov odprave"
+        "title": "Naslov odprave",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Odprava",
-        "description": "Poziv na začetnem zaslonu. Povej igralcu, čemu je namenjeno potovanje."
+        "description": "Poziv na začetnem zaslonu. Povej igralcu, čemu je namenjeno potovanje.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Pojmi",
-        "description": "Vsak pojem je ploščica na zemljevidu."
+        "description": "Vsak pojem je ploščica na zemljevidu.",
+        "properties": [
+          {
+            "title": "Ime",
+            "property": "label"
+          },
+          {
+            "title": "Črke na ploščici",
+            "description": "Največ 3 znaki na ploščici. Pustite prazno za uporabo prve črke.",
+            "property": "glyph"
+          },
+          {
+            "title": "Kratka fraza, prikazana po najdbi",
+            "property": "link"
+          },
+          {
+            "title": "Kaj je to",
+            "description": "En ali dva stavka, prikazana, ko se jih lik dotakne.",
+            "property": "text"
+          },
+          {
+            "title": "Povezava »Več o tem«",
+            "description": "Neobvezno. Spletni naslov, ki se začne s https:// ali /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Oznaka v sredini",
-        "description": "Zamisel, ki jo sestavljajo vsi pojmi."
+        "description": "Zamisel, ki jo sestavljajo vsi pojmi.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Po igri",
-        "description": "Neobvezno. Polje za kopiranje poziva na končni plošči zamenja z lastno vsebino, na primer naslednjim korakom ali povezavo."
+        "description": "Neobvezno. Polje za kopiranje poziva na končni plošči zamenja z lastno vsebino, na primer naslednjim korakom ali povezavo.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Dodatni gumbi po igri",
-        "description": "Neobvezno. Gumbi ali povezave ob gumbu Igraj znova na končni plošči."
+        "description": "Neobvezno. Gumbi ali povezave ob gumbu Igraj znova na končni plošči.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Seme lika",
-        "description": "Poljubno besedilo. Isto seme vedno ustvari istega lika. To je isto seme, ki ga uporablja avatar HAX."
+        "description": "Poljubno besedilo. Isto seme vedno ustvari istega lika. To je isto seme, ki ga uporablja avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Uporabi lik prijavljene osebe",
-        "description": "Ko je nekdo prijavljen v HAX, lik izgleda kot njegov avatar. Vsi drugi vidijo zgornje seme."
+        "description": "Ko je nekdo prijavljen v HAX, lik izgleda kot njegov avatar. Vsi drugi vidijo zgornje seme.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Klobuk lika",
         "options": {
           "none": "Brez",
@@ -62,37 +86,38 @@
           "party": "Zabava",
           "pirate": "Pirat",
           "watermelon": "Lubenica"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Naslov ob koncu"
+        "title": "Naslov ob koncu",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Sporočilo ob koncu"
+        "title": "Sporočilo ob koncu",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Vrstica nad pozivom",
-        "description": "Pusti prazno za privzeto vrstico."
+        "description": "Pusti prazno za privzeto vrstico.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Poziv za kopiranje",
-        "description": "Prikazano na končni plošči z gumbom za kopiranje. Počisti, da skriješ polje."
+        "description": "Prikazano na končni plošči z gumbom za kopiranje. Počisti, da skriješ polje.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Ime igre",
-        "description": "Poimenuje to igro v dogodkih napredka in oznakah OER Schema."
+        "description": "Poimenuje to igro v dogodkih napredka in oznakah OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID igre",
-        "description": "Neobvezno. V dogodkih napredka loči to igro od drugih na strani."
+        "description": "Neobvezno. V dogodkih napredka loči to igro od drugih na strani.",
+        "property": "gameId"
       }
     ]
   }

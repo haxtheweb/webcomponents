@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "用語",
-        "description": "読者がクリックすると定義が表示される単語または語句。"
+        "description": "読者がクリックすると定義が表示される単語または語句。",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "定義",
-        "description": "用語をクリックしたときに表示される定義。"
+        "description": "用語をクリックしたときに表示される定義。",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "ポップオーバー",
-        "description": "定義をインラインではなくポップオーバーで表示します。"
+        "description": "定義をインラインではなくポップオーバーで表示します。",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "リンク",
-        "description": "この用語に関連する補足リンクのリスト。"
+        "description": "この用語に関連する補足リンクのリスト。",
+        "properties": [
+          {
+            "title": "リンクのタイトル",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

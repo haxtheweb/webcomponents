@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Indawo yebhizinisi",
+    "description": "Ikheli, isixhumanisi seziqondiso zendlela nemephu. Ilandela ibhulokhi yemininingwane yebhizinisi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isihloko",
+        "description": "Kuboniswa ngaphezu kwekheli.",
+        "property": "heading"
+      },
+      {
+        "title": "Shiya imephu ngaphandle",
+        "description": "Bonisa ikheli neziqondiso zendlela kuphela.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "عنوان مأموریت"
+        "title": "عنوان مأموریت",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "مأموریت",
-        "description": "پیام صفحه شروع."
+        "description": "پیام صفحه شروع.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "مفهوم‌ها",
-        "description": "خوب‌ها گرفته می‌شوند، بدها پریده می‌شوند."
+        "description": "خوب‌ها گرفته می‌شوند، بدها پریده می‌شوند.",
+        "properties": [
+          {
+            "title": "نام",
+            "property": "label"
+          },
+          {
+            "title": "خوب یا بد",
+            "options": {
+              "good": "خوب",
+              "bad": "بد"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "چرا خوب یا بد است",
+            "description": "وقتی شخصیت به آن برمی‌خورد و دوباره در جمع‌بندی نمایش داده می‌شود.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "مدت دویدن به ثانیه",
-        "description": "تقریباً چقدر دویدن با سرعت عادی طول می‌کشد."
+        "description": "تقریباً چقدر دویدن با سرعت عادی طول می‌کشد.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "بعد از بازی",
-        "description": "اختیاری. به‌جای کادر کپی پرامپت در پنل پایان، محتوای خودت را می‌گذارد، مثلاً گام بعدی یا یک پیوند."
+        "description": "اختیاری. به‌جای کادر کپی پرامپت در پنل پایان، محتوای خودت را می‌گذارد، مثلاً گام بعدی یا یک پیوند.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "دکمه‌های اضافی بعد از بازی",
-        "description": "اختیاری. دکمه‌ها یا پیوندهایی که کنار «بازی دوباره» در پنل پایان نشان داده می‌شوند."
+        "description": "اختیاری. دکمه‌ها یا پیوندهایی که کنار «بازی دوباره» در پنل پایان نشان داده می‌شوند.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "بذر شخصیت",
-        "description": "هر متنی. یک بذر همیشه یک شخصیت یکسان می‌سازد. این همان بذری است که آواتار HAX استفاده می‌کند."
+        "description": "هر متنی. یک بذر همیشه یک شخصیت یکسان می‌سازد. این همان بذری است که آواتار HAX استفاده می‌کند.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "از شخصیت فرد واردشده استفاده کن",
-        "description": "وقتی کسی در HAX وارد شده باشد، شخصیت شبیه آواتار خودش است. بقیه بذر بالا را می‌بینند."
+        "description": "وقتی کسی در HAX وارد شده باشد، شخصیت شبیه آواتار خودش است. بقیه بذر بالا را می‌بینند.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "کلاه شخصیت",
         "options": {
           "none": "هیچ",
@@ -62,40 +80,41 @@
           "party": "جشن",
           "pirate": "دزد دریایی",
           "watermelon": "هندوانه"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "نمره قبولی",
-        "description": "عددی از ۰ تا ۱. همراه رویداد پیشرفت کامل‌شده به‌عنوان آستانه موفقیت فرستاده می‌شود."
+        "description": "عددی از ۰ تا ۱. همراه رویداد پیشرفت کامل‌شده به‌عنوان آستانه موفقیت فرستاده می‌شود.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "عنوان پایان"
+        "title": "عنوان پایان",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "پیام پایان"
+        "title": "پیام پایان",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "خط بالای پرامپت"
+        "title": "خط بالای پرامپت",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "پرامپت برای کپی"
+        "title": "پرامپت برای کپی",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "نام بازی",
-        "description": "این بازی را در رویدادهای پیشرفت و نشانه‌گذاری OER Schema نام‌گذاری می‌کند."
+        "description": "این بازی را در رویدادهای پیشرفت و نشانه‌گذاری OER Schema نام‌گذاری می‌کند.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "شناسه بازی",
-        "description": "اختیاری. در رویدادهای پیشرفت، این بازی را از بازی‌های دیگر صفحه جدا می‌کند."
+        "description": "اختیاری. در رویدادهای پیشرفت، این بازی را از بازی‌های دیگر صفحه جدا می‌کند.",
+        "property": "gameId"
       }
     ]
   }

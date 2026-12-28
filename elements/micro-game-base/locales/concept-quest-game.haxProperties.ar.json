@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "عنوان المهمة"
+        "title": "عنوان المهمة",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "المهمة",
-        "description": "النص المعروض في شاشة البداية. أخبر اللاعب بهدف الرحلة."
+        "description": "النص المعروض في شاشة البداية. أخبر اللاعب بهدف الرحلة.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "المفاهيم",
-        "description": "كل مفهوم هو منزل فيه وحش."
+        "description": "كل مفهوم هو منزل فيه وحش.",
+        "properties": [
+          {
+            "title": "الاسم",
+            "property": "label"
+          },
+          {
+            "title": "عبارة قصيرة تظهر بعد فتح قفله",
+            "property": "link"
+          },
+          {
+            "title": "ما هو",
+            "description": "تظهر عندما يُفتح قفل البيت وفي قائمة المراجعة.",
+            "property": "text"
+          },
+          {
+            "title": "السؤال",
+            "description": "يُطرح عندما يعثر عليك المفهوم. اتركه فارغًا ليُسأل عن الوصف الذي يخصه.",
+            "property": "question"
+          },
+          {
+            "title": "الخيارات، خيار في كل سطر",
+            "description": "ضع الإجابة الصحيحة في السطر الأول. تخلط اللعبة ترتيبها.",
+            "property": "choices"
+          },
+          {
+            "title": "تلميح بعد إجابة خاطئة",
+            "property": "hint"
+          },
+          {
+            "title": "رابط لمعرفة المزيد",
+            "description": "اختياري. يبدأ بـ https:// أو /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "تسمية المركز",
-        "description": "الفكرة التي تجتمع فيها كل المفاهيم."
+        "description": "الفكرة التي تجتمع فيها كل المفاهيم.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "بعد اللعبة",
-        "description": "اختياري. يستبدل مربع نسخ الموجّه في لوحة النهاية بمحتواك الخاص، مثل خطوة تالية أو رابط."
+        "description": "اختياري. يستبدل مربع نسخ الموجّه في لوحة النهاية بمحتواك الخاص، مثل خطوة تالية أو رابط.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "أزرار إضافية بعد اللعبة",
-        "description": "اختياري. أزرار أو روابط تظهر بجانب العب مجددًا في لوحة النهاية."
+        "description": "اختياري. أزرار أو روابط تظهر بجانب العب مجددًا في لوحة النهاية.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "القلوب",
-        "description": "الإجابات الخاطئة قبل أن يهرب المفهوم."
+        "description": "الإجابات الخاطئة قبل أن يهرب المفهوم.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "بذرة الشخصية",
-        "description": "أي نص. البذرة نفسها تنتج الشخصية نفسها دائمًا. هذه هي البذرة نفسها التي يستخدمها الصورة الرمزية في HAX."
+        "description": "أي نص. البذرة نفسها تنتج الشخصية نفسها دائمًا. هذه هي البذرة نفسها التي يستخدمها الصورة الرمزية في HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "استخدم شخصية الشخص المسجّل دخوله",
-        "description": "عندما يسجّل شخص دخوله إلى HAX، تبدو الشخصية مثل صورته الرمزية. يرى الآخرون البذرة أعلاه."
+        "description": "عندما يسجّل شخص دخوله إلى HAX، تبدو الشخصية مثل صورته الرمزية. يرى الآخرون البذرة أعلاه.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "قبعة الشخصية",
         "options": {
           "none": "بدون",
@@ -67,37 +100,38 @@
           "party": "حفلة",
           "pirate": "قرصان",
           "watermelon": "بطيخ"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "عنوان النهاية"
+        "title": "عنوان النهاية",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "رسالة النهاية"
+        "title": "رسالة النهاية",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "السطر فوق الموجّه",
-        "description": "اتركه فارغًا لاستخدام السطر الافتراضي."
+        "description": "اتركه فارغًا لاستخدام السطر الافتراضي.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "الموجّه المراد نسخه",
-        "description": "يظهر في لوحة النهاية مع زر نسخ. امسحه لإخفاء المربع."
+        "description": "يظهر في لوحة النهاية مع زر نسخ. امسحه لإخفاء المربع.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "اسم اللعبة",
-        "description": "يسمّي هذه اللعبة في أحداث التقدم ووسوم OER Schema."
+        "description": "يسمّي هذه اللعبة في أحداث التقدم ووسوم OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "معرّف اللعبة",
-        "description": "اختياري. يميّز هذه اللعبة عن غيرها في الصفحة ضمن أحداث التقدم."
+        "description": "اختياري. يميّز هذه اللعبة عن غيرها في الصفحة ضمن أحداث التقدم.",
+        "property": "gameId"
       }
     ]
   }

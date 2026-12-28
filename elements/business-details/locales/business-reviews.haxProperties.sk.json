@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Recenzie firmy",
+    "description": "Čo povedali zákazníci, vedľa seba, s odkazom na všetky vaše recenzie. Riadi sa blokom Údaje o firme."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nadpis",
+        "description": "Zobrazí sa nad recenziami.",
+        "property": "heading"
+      }
+    ]
+  }
+}

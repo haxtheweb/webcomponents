@@ -59,5 +59,13 @@
   "titleGeneric": "Ogólny",
   "titleOk": "Wygląda dobrze",
   "filesList": "Lista plików witryny",
-  "inFilesList": "Na liście plików witryny"
+  "inFilesList": "Na liście plików witryny",
+  "rebuilding": "Przebudowywanie…",
+  "rebuildDone": "Przebudowano. Zmienione strony: {n}.",
+  "rebuildDoneOne": "Przebudowano. Zmieniono 1 stronę.",
+  "rebuildSame": "Listy na wszystkich stronach były już poprawne.",
+  "rebuildFailed": "Nie udało się przebudować indeksu.",
+  "minutesNote": "{n} z {total} filmów z YouTube",
+  "minutesNotAsked": "Filmy z YouTube jeszcze niesprawdzone",
+  "noYoutube": "Brak filmów z YouTube do sprawdzenia"
 }

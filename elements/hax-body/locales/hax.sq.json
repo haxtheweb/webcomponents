@@ -152,6 +152,8 @@
   "typeForQuickActions": "Shkruaj '/' për veprime të shpejta",
   "addBlockHere": "Shto një bllok këtu (/)",
   "leaveEditingHint": "Në redaktim. Tab e zhvendos tekstin brenda. Për të dalë nga zona e redaktimit, shtyp Escape, pastaj Tab.",
+  "blockAdded": "U shtua {block}",
+  "blocksAdded": "Blloqe të shtuara: {count}",
   "uploadSuccessful": "Ngarkimi u krye me sukses!",
   "cantHandleLinkType": "Na vjen keq, HAX nuk di ende si ta trajtojë këtë lloj lidhjeje.",
   "pickHowToPresent": "Zgjidh si ta paraqesësh këtë {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Shablloni \"{title}\" u ruajt me 1 skedar ({where})",
   "templateSavedInWithFiles": "Shablloni \"{title}\" u ruajt me {count} skedarë ({where})",
   "templateSavedInWithoutFiles": "Shablloni \"{title}\" u ruajt ({where}), por jo skedarët e tij: {message}",
-  "uploadTooLarge": "skedari është {size} MB, dhe ky sajt pranon skedarë deri në {max} MB"
+  "uploadTooLarge": "skedari është {size} MB, dhe ky sajt pranon skedarë deri në {max} MB",
+  "whatShouldHappenWithImages": "Çfarë të ndodhë me këto imazhe?",
+  "imagesDropCancelled": "Imazhet u ngarkuan te skedarët e sajtit tuaj, por nuk u vendosën në faqe.",
+  "noBlocksMatch": "Asnjë bllok nuk përputhet me \"{text}\"",
+  "blocksShown": "Blloqe të shfaqura: {count}",
+  "openFolderTitle": "Hap dosjen",
+  "openFolder": "Hap dosjen {name}",
+  "folderEmpty": "Kjo dosje është bosh. Lëshoni skedarë më sipër për t’i ngarkuar këtu.",
+  "folderFiles": "{n} skedarë",
+  "uploadToFolder": "Ngarko në dosje"
 }

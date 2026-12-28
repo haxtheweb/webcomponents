@@ -89,7 +89,7 @@
   "info": "Informacija",
   "comingSoon": "Kmalu",
   "systemSettings": "Sistemske nastavitve",
-  "systemSettingsDescription": "Sistemski kontrolniki za stanje izvajalnega okolja, komplete, teme, dovoljene bloke, integracije, privzete nastavitve predstavnosti, privzete nastavitve konfiguracije in globalno kodo po meri.",
+  "systemSettingsDescription": "Sistemski nadzor za stanje delovanja, komplete, teme, dovoljene bloke, privzete nastavitve medijev in konfiguracije ter globalno kodo po meri.",
   "loadingSkeletonOptions": "Nalaganje možnosti kompletov …",
   "dragDropSkeleton": "Povlecite in spustite datoteko JSON kompleta, da jo dodate med uporabniške komplete.",
   "uploadEndpointUnavailable": "Končna točka za nalaganje za to zaledje ni na voljo.",

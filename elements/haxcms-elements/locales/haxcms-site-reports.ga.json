@@ -19,5 +19,7 @@
   "noScreen": "Níl an scáileán seo ar fáil fós.",
   "scannedKept": "Scanadh {pages} leathanach i do bhrabhsálaí {when}. Ní choinnítear an tuairisc seo; coinníonn cárta do shuímh a sheiceáil leathanach.",
   "scannedOneKept": "Scanadh 1 leathanach i do bhrabhsálaí {when}. Ní choinnítear an tuairisc seo; coinníonn cárta do shuímh a sheiceáil leathanach.",
-  "pageCheckTotals": "Seiceáil leathanach ar na leathanaigh seo, a chomhaireann cárta do shuímh: {fix} le deisiú, {check} le hathbhreithniú"
+  "pageCheckTotals": "Seiceáil leathanach ar na leathanaigh seo, a chomhaireann cárta do shuímh: {fix} le deisiú, {check} le hathbhreithniú",
+  "scannedSaved": "Scanadh {pages} leathanach i do bhrabhsálaí {when}. Sábháiltear na hiomláin le scanadh roimhe seo an tsuímh.",
+  "scannedOneSaved": "Scanadh 1 leathanach i do bhrabhsálaí {when}. Sábháiltear na hiomláin le scanadh roimhe seo an tsuímh."
 }

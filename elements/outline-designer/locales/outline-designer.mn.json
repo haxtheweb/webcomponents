@@ -138,5 +138,7 @@
   "undoAction": "Буцаах: {action}",
   "undone": "Буцаалаа: {action}",
   "unlockedPage": "{title}-ийн түгжээг тайллаа",
-  "withSubpages": "{count} дэд хуудастай"
+  "withSubpages": "{count} дэд хуудастай",
+  "pageCountOne": "1 хуудас",
+  "unpublished": "Нийтлээгүй"
 }

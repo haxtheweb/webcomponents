@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Στοιχεία επιχείρησης",
+    "description": "Ωράριο, διεύθυνση, τηλέφωνο και σύνδεσμος παραγγελίας μιας μικρής επιχείρησης. Τοποθετήστε το μία φορά στο υποσέλιδο και θα εμφανίζεται σε κάθε σελίδα."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Όνομα επιχείρησης",
+        "description": "Το όνομα στην επιγραφή.",
+        "property": "name"
+      },
+      {
+        "title": "Είδος επιχείρησης",
+        "description": "Ενημερώνει τις μηχανές αναζήτησης τι είναι.",
+        "options": {
+          "LocalBusiness": "Τοπική επιχείρηση",
+          "Restaurant": "Εστιατόριο",
+          "CafeOrCoffeeShop": "Καφέ ή καφετέρια",
+          "Bakery": "Αρτοποιείο",
+          "BarOrPub": "Μπαρ ή παμπ",
+          "Store": "Κατάστημα",
+          "HairSalon": "Κομμωτήριο ή κουρείο",
+          "AutoRepair": "Συνεργείο αυτοκινήτων",
+          "ExerciseGym": "Γυμναστήριο ή στούντιο",
+          "HomeAndConstructionBusiness": "Υπηρεσίες για το σπίτι",
+          "ProfessionalService": "Επαγγελματική υπηρεσία"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Ωράριο",
+        "description": "Ημέρες και μετά ώρες, με «;» ανάμεσα στις καταχωρίσεις: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Χρησιμοποιήστε κόμμα για δύο ανοίγματα μέσα στην ημέρα.",
+        "property": "hours"
+      },
+      {
+        "title": "Ζώνη ώρας",
+        "description": "Η ζώνη στην οποία ισχύει το ωράριο, π.χ. America/New_York. Χρησιμοποιείται για να φαίνεται αν είναι ανοιχτά τώρα.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Τηλέφωνο",
+        "description": "Εμφανίζεται όπως είναι γραμμένο και καλεί με ένα πάτημα.",
+        "property": "phone"
+      },
+      {
+        "title": "Email",
+        "description": "Μια διεύθυνση στην οποία μπορεί κανείς να γράψει.",
+        "property": "email"
+      },
+      {
+        "title": "Οδός και αριθμός",
+        "description": "Αριθμός και οδός.",
+        "property": "street"
+      },
+      {
+        "title": "Πόλη",
+        "description": "Πόλη ή κωμόπολη.",
+        "property": "city"
+      },
+      {
+        "title": "Περιφέρεια ή νομός",
+        "description": "Όπως γράφεται στην αλληλογραφία.",
+        "property": "region"
+      },
+      {
+        "title": "Ταχυδρομικός κώδικας",
+        "description": "ZIP ή ταχυδρομικός κώδικας.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Σύνδεσμος παραγγελίας ή κράτησης",
+        "description": "Πού γίνονται παραγγελίες και κρατήσεις.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Κείμενο κουμπιού παραγγελίας",
+        "description": "Π.χ. «Παραγγείλτε online» ή «Κλείστε τραπέζι».",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Σύνδεσμος κριτικών",
+        "description": "Πού διαβάζει και αφήνει ο κόσμος κριτικές για εσάς, π.χ. η σελίδα σας στο Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Ιστότοπος κριτικών",
+        "description": "Πώς λέγεται αυτός ο ιστότοπος, π.χ. Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

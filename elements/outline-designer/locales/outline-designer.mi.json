@@ -138,5 +138,7 @@
   "undoAction": "Wetekina: {action}",
   "undone": "I wetekina: {action}",
   "unlockedPage": "Kua wewetekia a {title}",
-  "withSubpages": "me ōna whārangi-iti {count}"
+  "withSubpages": "me ōna whārangi-iti {count}",
+  "pageCountOne": "1 whārangi",
+  "unpublished": "Kāore i whakaputaina"
 }

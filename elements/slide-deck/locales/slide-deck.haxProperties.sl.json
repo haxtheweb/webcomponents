@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifest predstavitve",
-        "description": "Spustite datoteko .pptx in samodejno se pretvori v predstavitev. Polje se nastavi na pot do nastale datoteke deck.json."
+        "description": "Spustite datoteko .pptx in samodejno se pretvori v predstavitev. Polje se nastavi na pot do nastale datoteke deck.json.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Pripoved",
-        "description": "Posnemite ali naložite, kar poveste ob vsakem diapozitivu, z izbirno datoteko podnapisov WebVTT. Diapozitiv pustite prazen, če je samoumeven."
+        "description": "Posnemite ali naložite, kar poveste ob vsakem diapozitivu, z izbirno datoteko podnapisov WebVTT. Diapozitiv pustite prazen, če je samoumeven.",
+        "properties": [
+          {
+            "title": "Prosojnica",
+            "property": "title"
+          },
+          {
+            "title": "Zvok",
+            "description": "Posnemite ga tukaj ali naložite datoteko mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Datoteka podnapisov (WebVTT)",
+            "description": "Neobvezno: časovno usklajeni podnapisi iz datoteke .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekunde na diapozitivih brez pripovedi",
-        "description": "Kako dolgo ostane prikazan diapozitiv brez posnetka, ko se predavanje predvaja. 10, če je prazno."
+        "description": "Kako dolgo ostane prikazan diapozitiv brez posnetka, ko se predavanje predvaja. 10, če je prazno.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Postavitev pripovedi",
         "description": "Kje je predvajalnik pripovedi: pod diapozitivom ali ob njem na širokih zaslonih in v celozaslonskem načinu. Učenci to lahko spremenijo v Postavitvi.",
         "options": {
           "below": "Pod diapozitivom",
           "side": "Ob diapozitivu"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID predstavitve",
-        "description": "Potrebno le, ko stran vsebuje več predstavitev, da povezave do diapozitivov ostanejo ločene"
+        "description": "Potrebno le, ko stran vsebuje več predstavitev, da povezave do diapozitivov ostanejo ločene",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Dovoli prenos",
-        "description": "V kontrolnikih predvajalnika prikaži gumb za prenos izvirne datoteke PowerPoint"
+        "description": "V kontrolnikih predvajalnika prikaži gumb za prenos izvirne datoteke PowerPoint",
+        "property": "downloadable"
       }
     ]
   }

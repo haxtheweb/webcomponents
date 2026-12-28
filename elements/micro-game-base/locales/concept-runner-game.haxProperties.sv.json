@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Rubrik för uppdraget"
+        "title": "Rubrik för uppdraget",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Uppdrag",
-        "description": "Texten på startskärmen."
+        "description": "Texten på startskärmen.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Begrepp",
-        "description": "De bra tas, de dåliga hoppas över."
+        "description": "De bra tas, de dåliga hoppas över.",
+        "properties": [
+          {
+            "title": "Namn",
+            "property": "label"
+          },
+          {
+            "title": "Bra eller dåligt",
+            "options": {
+              "good": "Bra",
+              "bad": "Dåligt"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Varför det är bra eller dåligt",
+            "description": "Visas när figuren möter det och igen i sammanfattningen.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Rundans längd i sekunder",
-        "description": "Ungefär hur länge rundan varar i normal hastighet."
+        "description": "Ungefär hur länge rundan varar i normal hastighet.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Efter spelet",
-        "description": "Valfritt. Ersätter rutan med prompt att kopiera på slutpanelen med ditt eget innehåll, till exempel ett nästa steg eller en länk."
+        "description": "Valfritt. Ersätter rutan med prompt att kopiera på slutpanelen med ditt eget innehåll, till exempel ett nästa steg eller en länk.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Extra knappar efter spelet",
-        "description": "Valfritt. Knappar eller länkar som visas bredvid Spela igen på slutpanelen."
+        "description": "Valfritt. Knappar eller länkar som visas bredvid Spela igen på slutpanelen.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Figurens frö",
-        "description": "Valfri text. Samma frö ger alltid samma figur. Det är samma frö som HAX-avataren använder."
+        "description": "Valfri text. Samma frö ger alltid samma figur. Det är samma frö som HAX-avataren använder.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Använd den inloggade personens figur",
-        "description": "När någon är inloggad i HAX ser figuren ut som personens egen avatar. Alla andra ser fröet ovan."
+        "description": "När någon är inloggad i HAX ser figuren ut som personens egen avatar. Alla andra ser fröet ovan.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Figurens hatt",
         "options": {
           "none": "Ingen",
@@ -62,40 +80,41 @@
           "party": "Fest",
           "pirate": "Pirat",
           "watermelon": "Vattenmelon"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Godkänd poäng",
-        "description": "Ett tal från 0 till 1. Skickas med händelsen för slutfört förlopp som tröskel för lyckat resultat."
+        "description": "Ett tal från 0 till 1. Skickas med händelsen för slutfört förlopp som tröskel för lyckat resultat.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Rubrik vid slutet"
+        "title": "Rubrik vid slutet",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Slutmeddelande"
+        "title": "Slutmeddelande",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Rad ovanför prompten"
+        "title": "Rad ovanför prompten",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Prompt att kopiera"
+        "title": "Prompt att kopiera",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spelets namn",
-        "description": "Namnger spelet i förloppshändelser och OER Schema-markering."
+        "description": "Namnger spelet i förloppshändelser och OER Schema-markering.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spel-id",
-        "description": "Valfritt. Skiljer spelet från andra på sidan i förloppshändelser."
+        "description": "Valfritt. Skiljer spelet från andra på sidan i förloppshändelser.",
+        "property": "gameId"
       }
     ]
   }

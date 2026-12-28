@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Maoni ya biashara",
+    "description": "Walichosema wateja, bega kwa bega, pamoja na kiungo cha maoni yako yote. Hufuata kizuizi cha Maelezo ya biashara."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kichwa",
+        "description": "Huonyeshwa juu ya maoni.",
+        "property": "heading"
+      }
+    ]
+  }
+}

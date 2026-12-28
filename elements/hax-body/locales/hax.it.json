@@ -152,6 +152,8 @@
   "typeForQuickActions": "Digita '/' per le azioni rapide",
   "addBlockHere": "Aggiungi un blocco qui (/)",
   "leaveEditingHint": "In modifica. Tab rientra il testo. Per uscire dall'area di modifica, premi Esc, poi Tab.",
+  "blockAdded": "{block} aggiunto",
+  "blocksAdded": "Blocchi aggiunti: {count}",
   "uploadSuccessful": "Caricamento riuscito!",
   "cantHandleLinkType": "Spiacenti, HAX non sa ancora gestire questo tipo di link.",
   "pickHowToPresent": "Scegli come presentare questo {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Modello \"{title}\" salvato con 1 file ({where})",
   "templateSavedInWithFiles": "Modello \"{title}\" salvato con {count} file ({where})",
   "templateSavedInWithoutFiles": "Modello \"{title}\" salvato ({where}), ma non i suoi file: {message}",
-  "uploadTooLarge": "il file è di {size} MB e questo sito accetta file fino a {max} MB"
+  "uploadTooLarge": "il file è di {size} MB e questo sito accetta file fino a {max} MB",
+  "whatShouldHappenWithImages": "Cosa fare con queste immagini?",
+  "imagesDropCancelled": "Le immagini sono state caricate nei file del sito, ma non inserite nella pagina.",
+  "noBlocksMatch": "Nessun blocco corrisponde a “{text}”",
+  "blocksShown": "Blocchi mostrati: {count}",
+  "openFolderTitle": "Apri cartella",
+  "openFolder": "Apri la cartella {name}",
+  "folderEmpty": "Questa cartella è vuota. Trascina i file qui sopra per caricarli.",
+  "folderFiles": "{n} file",
+  "uploadToFolder": "Carica nella cartella"
 }

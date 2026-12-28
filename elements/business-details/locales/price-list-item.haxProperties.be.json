@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Пазіцыя прайс-ліста",
+    "description": "Адна пазіцыя і яе цана."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Імя",
+        "description": "Як гэта называецца.",
+        "property": "name"
+      },
+      {
+        "title": "Цана",
+        "description": "Як павінна чытацца: $14, ад $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Нататка",
+        "description": "Некалькі слоў пасля назвы, напрыклад «вегетарыянскае» або «вострае».",
+        "property": "note"
+      },
+      {
+        "title": "Распрададзена",
+        "description": "Застаецца ў спісе, але закрэслена.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

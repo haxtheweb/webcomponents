@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Názov",
-        "description": "Čo majú študenti nájsť, zobrazené v záhlaví."
+        "description": "Čo majú študenti nájsť, zobrazené v záhlaví.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Slová",
-        "description": "Slová na skrytie. Medzery a interpunkcia sa z mriežky vynechajú. Slová, ktoré sa nezmestia, sa počas úprav vypíšu a pre študentov vynechajú."
+        "description": "Slová na skrytie. Medzery a interpunkcia sa z mriežky vynechajú. Slová, ktoré sa nezmestia, sa počas úprav vypíšu a pre študentov vynechajú.",
+        "properties": [
+          {
+            "title": "Slovo",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Veľkosť mriežky",
-        "description": "Písmen na stranu, 4 až 16. Ak chcete prispôsobiť najdlhšiemu slovu (do 12), nechajte prázdne. Viac ako 12 sa na telefóne posúva do strany."
+        "description": "Písmen na stranu, 4 až 16. Ak chcete prispôsobiť najdlhšiemu slovu (do 12), nechajte prázdne. Viac ako 12 sa na telefóne posúva do strany.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Uhlopriečne slová",
-        "description": "Skrývať slová aj uhlopriečne. Ťažšie."
+        "description": "Skrývať slová aj uhlopriečne. Ťažšie.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Slová odzadu",
-        "description": "Skrývať aj slová napísané odzadu. Ťažšie."
+        "description": "Skrývať aj slová napísané odzadu. Ťažšie.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Farba zvýraznenia",
-        "description": "Voliteľná farba štítka v záhlaví, zvoleného prvého písmena a tlačidla."
+        "description": "Voliteľná farba štítka v záhlaví, zvoleného prvého písmena a tlačidla.",
+        "property": "accentColor"
       }
     ]
   }

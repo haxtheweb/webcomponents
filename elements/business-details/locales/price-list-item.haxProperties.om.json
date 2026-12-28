@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Wanta tarree gatii",
+    "description": "Waan tokko fi gatii isaa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Maqaa",
+        "description": "Maal akka waamamu.",
+        "property": "name"
+      },
+      {
+        "title": "Gatii",
+        "description": "Akka dubbifamuu qabutti: $14, $30 irraa, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Yaadannoo",
+        "description": "Jechoota gabaabaa maqaa booda, kan akka foon hin qabu ykn mimmixa qaba.",
+        "property": "note"
+      },
+      {
+        "title": "Gurgurameera",
+        "description": "Bakka isaa tarree irratti eeggata, sararri irra darbee.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

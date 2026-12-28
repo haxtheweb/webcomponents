@@ -89,7 +89,7 @@
   "info": "信息",
   "comingSoon": "就要来了",
   "systemSettings": "系统设置",
-  "systemSettingsDescription": "系统级控件：运行时状态、套件、主题、允许个区块、集成、媒体默认值、配置默认值搭全局自定义代码。",
+  "systemSettingsDescription": "系统级个控制：运行状态、套件、主题、允许个区块、媒体默认值、配置默认值搭全局自定义代码。",
   "loadingSkeletonOptions": "套件选项载入当中…",
   "dragDropSkeleton": "拖放套件 JSON 文件，拿伊加到用户套件里。",
   "uploadEndpointUnavailable": "搿只后端个上传端点用勿来。",

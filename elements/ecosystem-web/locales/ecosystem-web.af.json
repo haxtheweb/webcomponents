@@ -37,6 +37,7 @@
   "schema": "Skemakontrakte",
   "rel": "Verhoudings",
   "dragHint": "Sleep om te pan · knyp of Ctrl + rol om te zoem",
+  "tileKeys": "Pyltjiesleutels gaan van teël tot teël",
   "prerelease": "Voorvrystelling",
   "planned": "Beplan",
   "gap": "Gaping",

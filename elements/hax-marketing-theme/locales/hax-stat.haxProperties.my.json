@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "ရေတွက်မည့် ဂဏန်း"
+        "title": "ရေတွက်မည့် ဂဏန်း",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "ဂဏန်းမတိုင်မီ"
+        "title": "ဂဏန်းမတိုင်မီ",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "ဂဏန်းနောက်တွင်"
+        "title": "ဂဏန်းနောက်တွင်",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "ဂဏန်းအစား စကားလုံး"
+        "title": "ထောင်ဂဏန်း ခြားသင်္ကေတ (ဥပမာ comma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "၎င်းရေတွက်သည့်အရာ"
+        "title": "ဂဏန်းအစား စကားလုံး",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud ရှိ ဇာတ်လမ်းလိပ်စာ (stories/ee450a19)"
+        "title": "၎င်းရေတွက်သည့်အရာ",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud ရှိ ဇာတ်လမ်းလိပ်စာ (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

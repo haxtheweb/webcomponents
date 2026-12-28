@@ -152,6 +152,8 @@
   "typeForQuickActions": "Escribe '/' para acciones rápidas",
   "addBlockHere": "Añadir un bloque aquí (/)",
   "leaveEditingHint": "Edición. Tab sangra el texto. Para salir del área de edición, pulsa Esc y luego Tab.",
+  "blockAdded": "{block} añadido",
+  "blocksAdded": "Bloques añadidos: {count}",
   "uploadSuccessful": "¡Subida correcta!",
   "cantHandleLinkType": "Lo sentimos, HAX aún no sabe cómo gestionar ese tipo de enlace.",
   "pickHowToPresent": "Elige cómo presentar este {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Plantilla \"{title}\" guardada con 1 archivo ({where})",
   "templateSavedInWithFiles": "Plantilla \"{title}\" guardada con {count} archivos ({where})",
   "templateSavedInWithoutFiles": "Plantilla \"{title}\" guardada ({where}), pero no sus archivos: {message}",
-  "uploadTooLarge": "el archivo pesa {size} MB y este sitio acepta archivos de hasta {max} MB"
+  "uploadTooLarge": "el archivo pesa {size} MB y este sitio acepta archivos de hasta {max} MB",
+  "whatShouldHappenWithImages": "¿Qué hacemos con estas imágenes?",
+  "imagesDropCancelled": "Las imágenes se subieron a los archivos del sitio, pero no se colocaron en la página.",
+  "noBlocksMatch": "Ningún bloque coincide con «{text}»",
+  "blocksShown": "Bloques mostrados: {count}",
+  "openFolderTitle": "Abrir carpeta",
+  "openFolder": "Abrir la carpeta {name}",
+  "folderEmpty": "Esta carpeta está vacía. Suelta archivos arriba para subirlos aquí.",
+  "folderFiles": "{n} archivos",
+  "uploadToFolder": "Subir a la carpeta"
 }

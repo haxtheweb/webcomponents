@@ -89,7 +89,7 @@
   "info": "Informācija",
   "comingSoon": "Drīzumā",
   "systemSettings": "Sistēmas iestatījumi",
-  "systemSettingsDescription": "Sistēmas līmeņa vadīklas izpildlaika statusam, komplektiem, motīviem, atļautajiem blokiem, integrācijām, multivides noklusējumiem, konfigurācijas noklusējumiem un globālajam pielāgotajam kodam.",
+  "systemSettingsDescription": "Sistēmas līmeņa vadīklas: izpildlaika statuss, komplekti, motīvi, atļautie bloki, multivides noklusējumi, konfigurācijas noklusējumi un globālais pielāgotais kods.",
   "loadingSkeletonOptions": "Ielādē komplektu opcijas…",
   "dragDropSkeleton": "Velciet un nometiet komplekta JSON failu, lai pievienotu to lietotāja komplektiem.",
   "uploadEndpointUnavailable": "Šai aizmugursistēmai augšupielādes galapunkts nav pieejams.",

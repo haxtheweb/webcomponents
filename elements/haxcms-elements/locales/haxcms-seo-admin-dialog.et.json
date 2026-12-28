@@ -1,5 +1,6 @@
 {
   "author": "Autor",
+  "audits": "Auditid",
   "description": "Kirjeldus",
   "descriptionDescription": "Saidi lihtne kirjeldus",
   "favicon": "Favicon",

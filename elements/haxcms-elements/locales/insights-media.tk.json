@@ -59,5 +59,13 @@
   "titleGeneric": "Umumy",
   "titleOk": "Kadaly görünýär",
   "filesList": "Saýtyň faýllar sanawy",
-  "inFilesList": "Saýtyň faýllar sanawynda"
+  "inFilesList": "Saýtyň faýllar sanawynda",
+  "rebuilding": "Täzeden gurulýar…",
+  "rebuildDone": "Täzeden guruldy. {n} sahypa üýtgedi.",
+  "rebuildDoneOne": "Täzeden guruldy. 1 sahypa üýtgedi.",
+  "rebuildSame": "Her sahypanyň sanawy eýýäm dogrudy.",
+  "rebuildFailed": "Indeksi täzeden gurup bolmady.",
+  "minutesNote": "{n} / {total} YouTube wideosy",
+  "minutesNotAsked": "Entek gözlenmedik YouTube wideolary",
+  "noYoutube": "Gözlemeli YouTube wideosy ýok"
 }

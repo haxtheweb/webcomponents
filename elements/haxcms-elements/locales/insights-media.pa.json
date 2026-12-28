@@ -59,5 +59,13 @@
   "titleGeneric": "ਆਮ",
   "titleOk": "ਠੀਕ ਲੱਗਦਾ ਹੈ",
   "filesList": "ਸਾਈਟ ਦੀ ਫ਼ਾਈਲਾਂ ਦੀ ਸੂਚੀ",
-  "inFilesList": "ਸਾਈਟ ਦੀ ਫ਼ਾਈਲਾਂ ਦੀ ਸੂਚੀ ਵਿੱਚ"
+  "inFilesList": "ਸਾਈਟ ਦੀ ਫ਼ਾਈਲਾਂ ਦੀ ਸੂਚੀ ਵਿੱਚ",
+  "rebuilding": "ਦੁਬਾਰਾ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…",
+  "rebuildDone": "ਦੁਬਾਰਾ ਬਣਾਇਆ ਗਿਆ। {n} ਪੰਨੇ ਬਦਲੇ।",
+  "rebuildDoneOne": "ਦੁਬਾਰਾ ਬਣਾਇਆ ਗਿਆ। 1 ਪੰਨਾ ਬਦਲਿਆ।",
+  "rebuildSame": "ਹਰ ਪੰਨੇ ਦੀ ਸੂਚੀ ਪਹਿਲਾਂ ਹੀ ਸਹੀ ਸੀ।",
+  "rebuildFailed": "ਇੰਡੈਕਸ ਦੁਬਾਰਾ ਨਹੀਂ ਬਣਾਇਆ ਜਾ ਸਕਿਆ।",
+  "minutesNote": "{total} ਵਿੱਚੋਂ {n} YouTube ਵੀਡੀਓ",
+  "minutesNotAsked": "YouTube ਵੀਡੀਓ ਹਾਲੇ ਖੋਜੇ ਨਹੀਂ ਗਏ",
+  "noYoutube": "ਖੋਜਣ ਲਈ ਕੋਈ YouTube ਵੀਡੀਓ ਨਹੀਂ"
 }

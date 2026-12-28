@@ -59,8 +59,20 @@
   "showFewer": "لږ وښیئ",
   "comingSoon": "ژر راځي",
   "thresholds": "حدونه",
-  "thresholdsTitle": "حدونه اوس مهال ثابت دي.",
+  "thresholdsTitle": "څه ډېر اوږد، ډېر لنډ یا ډېر زوړ شمېرل کېږي",
   "thresholdsInUse": "د متن دېوال په هر سرلیک له {perHeading} زیات پراګرافونه لري؛ اوږده پاڼه {longPage} یا ډېر پراګرافونه لري؛ نرۍ پاڼه له {thinWords} کلمو کمې لري.",
   "thresholdsBody": "دا به د هر سایټ لپاره د بدلون وړ وي.",
-  "noWeeks": "هېڅ برخه د اونیو په نوم نه ده نومول شوې."
+  "noWeeks": "هېڅ برخه د اونیو په نوم نه ده نومول شوې.",
+  "needsServer": "سرور ته اړتیا لري",
+  "changeThresholds": "بدلول",
+  "perHeadingLabel": "په هر سرلیک پراګرافونه",
+  "perHeadingHelp": "له دې زیات د متن دېوال دی",
+  "longPageLabel": "په اوږده پاڼه پراګرافونه",
+  "longPageHelp": "دومره یا زیات",
+  "thinLabel": "په لنډه پاڼه کلمې",
+  "thinHelp": "له دې لږ",
+  "oldLabel": "کلونه تر هغې چې پاڼه زړه شي",
+  "oldHelp": "په تازګۍ کې کارول کېږي",
+  "veryOldLabel": "کلونه تر هغې چې پاڼه ډېره زړه شي",
+  "veryOldHelp": "له «زړې» مخکې نه"
 }

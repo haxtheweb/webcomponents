@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Taitara rārangi wā",
-        "description": "He taitara mō te rārangi wā."
+        "description": "He taitara mō te rārangi wā.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Whakaahuatanga Rārangi Wā",
-        "description": "Kuputuhi kōwhiringa e whakaahua ana i te rārangi wā."
+        "description": "Kuputuhi kōwhiringa e whakaahua ana i te rārangi wā.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Ngā Takahanga Rārangi Wā",
-        "description": "Ngā takahanga i te rārangi wā"
+        "description": "Ngā takahanga i te rārangi wā",
+        "properties": [
+          {
+            "title": "Upoko takahanga",
+            "description": "Te upoko mō te takahanga.",
+            "property": "heading"
+          },
+          {
+            "title": "Taipitopito takahanga",
+            "description": "Te tinana kuputuhi me ngā taipitopito mō te takahanga.",
+            "property": "details"
+          },
+          {
+            "title": "Whakaahua takahanga",
+            "description": "Te ara o te whakaahua.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Kupu alt o te whakaahua takahanga",
+            "description": "Te kupu alt o te whakaahua (mō te whakaurunga).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Tae Arotahi",
-        "description": "He tae arotahi kōwhiri."
+        "description": "He tae arotahi kōwhiri.",
+        "property": "accentColor"
       }
     ]
   }

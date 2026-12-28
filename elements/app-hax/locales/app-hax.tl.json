@@ -188,5 +188,7 @@
   "selectedOnSave": "Napili, ilalapat kapag nag-save ka",
   "nothingAtAddressBefore": "Walang site o pahina sa",
   "nothingAtAddressAfter": ". Maaaring mali ang pagkaka-type, o maaaring naka-archive ang site. Nasa ibaba ang iyong mga site.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Palitan ang address ng isang site…",
+  "changeASiteAddressName": "Palitan ang address ng isang site"
 }

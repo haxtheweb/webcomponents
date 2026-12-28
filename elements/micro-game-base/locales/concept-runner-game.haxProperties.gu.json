@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "ક્વેસ્ટ શીર્ષક"
+        "title": "ક્વેસ્ટ શીર્ષક",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "ક્વેસ્ટ",
-        "description": "શરૂઆતની સ્ક્રીન પરનો પ્રોમ્પ્ટ."
+        "description": "શરૂઆતની સ્ક્રીન પરનો પ્રોમ્પ્ટ.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "વિભાવનાઓ",
-        "description": "સારા લેવાય છે, ખરાબ પરથી કૂદાય છે."
+        "description": "સારા લેવાય છે, ખરાબ પરથી કૂદાય છે.",
+        "properties": [
+          {
+            "title": "નામ",
+            "property": "label"
+          },
+          {
+            "title": "સારું કે ખરાબ",
+            "options": {
+              "good": "સારું",
+              "bad": "ખરાબ"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "તે સારું કે ખરાબ કેમ છે",
+            "description": "પાત્ર તેને મળે ત્યારે અને અંતે સારાંશમાં ફરી બતાવાય છે.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "દોડની લંબાઈ સેકન્ડમાં",
-        "description": "સામાન્ય ઝડપે દોડ લગભગ કેટલી ચાલે છે."
+        "description": "સામાન્ય ઝડપે દોડ લગભગ કેટલી ચાલે છે.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "રમત પછી",
-        "description": "વૈકલ્પિક. સમાપ્તિ પેનલ પરના કૉપિ-પ્રોમ્પ્ટ બૉક્સની જગ્યાએ તમારી પોતાની સામગ્રી મૂકે છે, જેમ કે આગલું પગલું અથવા લિંક."
+        "description": "વૈકલ્પિક. સમાપ્તિ પેનલ પરના કૉપિ-પ્રોમ્પ્ટ બૉક્સની જગ્યાએ તમારી પોતાની સામગ્રી મૂકે છે, જેમ કે આગલું પગલું અથવા લિંક.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "રમત પછીના વધારાના બટનો",
-        "description": "વૈકલ્પિક. સમાપ્તિ પેનલ પર ફરી રમો ની બાજુમાં બતાવાતા બટનો અથવા લિંક."
+        "description": "વૈકલ્પિક. સમાપ્તિ પેનલ પર ફરી રમો ની બાજુમાં બતાવાતા બટનો અથવા લિંક.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "પાત્રનું સીડ",
-        "description": "કોઈ પણ લખાણ. એ જ સીડ હંમેશા એ જ પાત્ર બનાવે છે. આ એ જ સીડ છે જે HAX અવતાર વાપરે છે."
+        "description": "કોઈ પણ લખાણ. એ જ સીડ હંમેશા એ જ પાત્ર બનાવે છે. આ એ જ સીડ છે જે HAX અવતાર વાપરે છે.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "સાઇન ઇન કરેલ વ્યક્તિનું પાત્ર વાપરો",
-        "description": "જ્યારે કોઈ HAX માં સાઇન ઇન હોય, ત્યારે પાત્ર તેના પોતાના અવતાર જેવું દેખાય છે. બીજા બધાને ઉપરનું સીડ દેખાય છે."
+        "description": "જ્યારે કોઈ HAX માં સાઇન ઇન હોય, ત્યારે પાત્ર તેના પોતાના અવતાર જેવું દેખાય છે. બીજા બધાને ઉપરનું સીડ દેખાય છે.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "પાત્રની ટોપી",
         "options": {
           "none": "કોઈ નહીં",
@@ -62,40 +80,41 @@
           "party": "પાર્ટી",
           "pirate": "ચાંચિયો",
           "watermelon": "તરબૂચ"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "પાસ થવાનો સ્કોર",
-        "description": "0 થી 1 વચ્ચેનો આંકડો. સફળતાની મર્યાદા તરીકે પૂર્ણ પ્રગતિ ઇવેન્ટ સાથે મોકલાય છે."
+        "description": "0 થી 1 વચ્ચેનો આંકડો. સફળતાની મર્યાદા તરીકે પૂર્ણ પ્રગતિ ઇવેન્ટ સાથે મોકલાય છે.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "સમાપ્તિ શીર્ષક"
+        "title": "સમાપ્તિ શીર્ષક",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "સમાપ્તિ સંદેશ"
+        "title": "સમાપ્તિ સંદેશ",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "પ્રોમ્પ્ટની ઉપરની લીટી"
+        "title": "પ્રોમ્પ્ટની ઉપરની લીટી",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "કૉપિ કરવાનો પ્રોમ્પ્ટ"
+        "title": "કૉપિ કરવાનો પ્રોમ્પ્ટ",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "રમતનું નામ",
-        "description": "પ્રગતિ ઇવેન્ટ અને OER Schema માર્કઅપમાં આ રમતને નામ આપે છે."
+        "description": "પ્રગતિ ઇવેન્ટ અને OER Schema માર્કઅપમાં આ રમતને નામ આપે છે.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "રમત id",
-        "description": "વૈકલ્પિક. પ્રગતિ ઇવેન્ટમાં પેજ પરની બીજી રમતોથી આને અલગ પાડે છે."
+        "description": "વૈકલ્પિક. પ્રગતિ ઇવેન્ટમાં પેજ પરની બીજી રમતોથી આને અલગ પાડે છે.",
+        "property": "gameId"
       }
     ]
   }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "የንግድ ቦታ",
+    "description": "አድራሻው፣ የአቅጣጫ አገናኝ እና ካርታ። የንግድ ዝርዝሮች ብሎክን ይከተላል።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ርዕስ",
+        "description": "ከአድራሻው በላይ ይታያል።",
+        "property": "heading"
+      },
+      {
+        "title": "ካርታውን ተው",
+        "description": "አድራሻውንና አቅጣጫውን ብቻ አሳይ።",
+        "property": "noMap"
+      }
+    ]
+  }
+}

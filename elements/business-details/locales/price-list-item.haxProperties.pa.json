@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ਕੀਮਤ ਸੂਚੀ ਦੀ ਚੀਜ਼",
+    "description": "ਇੱਕ ਚੀਜ਼ ਅਤੇ ਉਸਦੀ ਕੀਮਤ।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ਨਾਮ",
+        "description": "ਇਸਨੂੰ ਕੀ ਕਿਹਾ ਜਾਂਦਾ ਹੈ।",
+        "property": "name"
+      },
+      {
+        "title": "ਕੀਮਤ",
+        "description": "ਜਿਵੇਂ ਪੜ੍ਹਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ: $14, $30 ਤੋਂ, $4 / $6।",
+        "property": "price"
+      },
+      {
+        "title": "ਨੋਟ",
+        "description": "ਨਾਮ ਤੋਂ ਬਾਅਦ ਕੁਝ ਛੋਟੇ ਸ਼ਬਦ, ਜਿਵੇਂ ਸ਼ਾਕਾਹਾਰੀ ਜਾਂ ਤਿੱਖਾ।",
+        "property": "note"
+      },
+      {
+        "title": "ਵਿਕ ਗਿਆ",
+        "description": "ਸੂਚੀ ਵਿੱਚ ਆਪਣੀ ਥਾਂ ਰੱਖਦਾ ਹੈ, ਕੱਟਿਆ ਹੋਇਆ।",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Demando",
-        "description": "Kion la lernantoj devas trovi en la teksto."
+        "description": "Kion la lernantoj devas trovi en la teksto.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Aktivaĵo",
         "description": "Flagi pruvojn: lernantoj algluas ĉiun flageton apud ĝia pruvo. Elekti unu: lernantoj elektas la solan eltiraĵon kiu plej bone respondas la demandon.",
         "options": {
           "flag": "Marki pruvojn",
           "one": "Elekti unu"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Lernantoj elektas",
         "description": "Kion lernanto montras en la teksto. Figuroj ĉiam elekteblas.",
         "options": {
           "sentence": "Frazoj",
           "paragraph": "Alineoj",
           "figure": "Nur figuroj"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Flagetoj",
-        "description": "La etikedoj kiujn lernantoj metas. Uzu Marki respondojn en la bloka menuo por elekti kie apartenas ĉiu."
+        "description": "La etikedoj kiujn lernantoj metas. Uzu Marki respondojn en la bloka menuo por elekti kie apartenas ĉiu.",
+        "properties": [
+          {
+            "title": "Flago",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Teksto",
-        "description": "La teksto en kiu lernantoj laboras. Ajna HTML: titoloj, alineoj, listoj kaj figuroj."
+        "description": "La teksto en kiu lernantoj laboras. Ajna HTML: titoloj, alineoj, listoj kaj figuroj.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Provoj",
-        "description": "Kiom da fojoj lernanto povas kontroli. 0 signifas senlime."
+        "description": "Kiom da fojoj lernanto povas kontroli. 0 signifas senlime.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Faldebla",
-        "description": "Montru ĉi tiun demandon kiel vicon, kiu malfermiĝas kaj fermiĝas. Malfermo de unu fermas la aliajn faldeblajn demandojn apude."
+        "description": "Montru ĉi tiun demandon kiel vicon, kiu malfermiĝas kaj fermiĝas. Malfermo de unu fermas la aliajn faldeblajn demandojn apude.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Komenci faldita",
-        "description": "Kiam faldebla, komenci kiel fermita vico, kiu montras nur la demandon kaj ĝian staton."
+        "description": "Kiam faldebla, komenci kiel fermita vico, kiu montras nur la demandon kaj ĝian staton.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Taksa formato",
-        "description": "OER Schema: taksa formato por ĉi tiu takso (ekz. poentoj, litero, procento, kompletigo)."
+        "description": "OER Schema: taksa formato por ĉi tiu takso (ekz. poentoj, litero, procento, kompletigo).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lerncelo",
-        "description": "OER Schema: lerncelo asociita kun ĉi tiu takso."
+        "description": "OER Schema: lerncelo asociita kun ĉi tiu takso.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nomo de la kvizo",
-        "description": "Nomo de la kvizo transdonata por uzo en xAPI-medioj por identigi ĉi tiun elementon"
+        "description": "Nomo de la kvizo transdonata por uzo en xAPI-medioj por identigi ĉi tiun elementon",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurso",
-        "description": "OER Schema: kurso, por kiu ĉi tiu takso estas celita."
+        "description": "OER Schema: kurso, por kiu ĉi tiu takso estas celita.",
+        "property": "forCourse"
       }
     ]
   }

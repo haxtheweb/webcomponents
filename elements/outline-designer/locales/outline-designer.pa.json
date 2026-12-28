@@ -138,5 +138,7 @@
   "undoAction": "ਵਾਪਸ ਕਰੋ: {action}",
   "undone": "ਵਾਪਸ ਕੀਤਾ: {action}",
   "unlockedPage": "{title} ਅਨਲਾਕ ਕੀਤਾ",
-  "withSubpages": "{count} ਉਪ-ਪੰਨਿਆਂ ਸਮੇਤ"
+  "withSubpages": "{count} ਉਪ-ਪੰਨਿਆਂ ਸਮੇਤ",
+  "pageCountOne": "1 ਪੰਨਾ",
+  "unpublished": "ਅਪ੍ਰਕਾਸ਼ਿਤ"
 }

@@ -59,8 +59,20 @@
   "showFewer": "Mostrar menos",
   "comingSoon": "Proximamente",
   "thresholds": "Limiares",
-  "thresholdsTitle": "Polo de agora os limiares son fixos.",
+  "thresholdsTitle": "Que se considera demasiado longo, demasiado escaso ou demasiado antigo",
   "thresholdsInUse": "Un muro de texto ten máis de {perHeading} parágrafos por encabezado; unha páxina longa ten {longPage} parágrafos ou máis; unha páxina escasa ten menos de {thinWords} palabras.",
   "thresholdsBody": "Poderanse axustar para cada sitio.",
-  "noWeeks": "Ningunha sección ten nome de semana."
+  "noWeeks": "Ningunha sección ten nome de semana.",
+  "needsServer": "Necesita un servidor",
+  "changeThresholds": "Cambiar",
+  "perHeadingLabel": "Parágrafos por título",
+  "perHeadingHelp": "Máis ca isto é un muro de texto",
+  "longPageLabel": "Parágrafos nunha páxina longa",
+  "longPageHelp": "Esta cantidade ou máis",
+  "thinLabel": "Palabras nunha páxina escasa",
+  "thinHelp": "Menos ca isto",
+  "oldLabel": "Anos para que unha páxina sexa antiga",
+  "oldHelp": "Úsase en Actualidade",
+  "veryOldLabel": "Anos para que unha páxina sexa moi antiga",
+  "veryOldHelp": "Non antes que antiga"
 }

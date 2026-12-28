@@ -56,8 +56,19 @@
   "folderFlagged": "Suriin",
   "folderFlaggedLabel": "mga pahinang wala sa may-pangalang folder",
   "noFolders": "Wala pang pahinang maigugrupo.",
-  "laterTitle": "Mamaya, gamit ang server-side na provider ng insights",
-  "laterHistory": "Mga na-save na resulta at kasaysayan",
-  "laterSchedule": "Mga nakaiskedyul na muling pag-scan",
-  "laterCli": "Ang parehong ulat mula sa command line"
+  "laterTitle": "Sa susunod",
+  "laterHistory": "Mga nakaraang scan",
+  "laterSchedule": "Kusang pag-scan muli",
+  "laterCli": "Ang parehong ulat mula sa command line",
+  "needsServer": "Kailangan ng server",
+  "pastScans": "Mga nakaraang scan",
+  "pastScansHint": "Ang mga kabuuan ng bawat scan ng buong site, isa bawat araw",
+  "measureScore": "Kalusugan ng site",
+  "measureFix": "Pagsusuri ng pahina: aayusin",
+  "rescanLabel": "I-scan muli",
+  "rescanHelp": "Tumatakbo sa background kapag may nagbukas ng site na ito para i-edit at ganito na katagal ang huling scan.",
+  "rescanOff": "Kapag hiniling ko lang",
+  "rescanDay": "Pagkalipas ng isang araw",
+  "rescanWeek": "Pagkalipas ng isang linggo",
+  "rescanMonth": "Pagkalipas ng 30 araw"
 }

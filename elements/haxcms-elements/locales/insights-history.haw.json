@@ -1,0 +1,11 @@
+{
+  "noScans": "ʻAʻohe nānā ʻana i mālama ʻia. E nānā i ke kahua holoʻokoʻa e mālama i ka mea mua.",
+  "oneScan": "Ua mālama ʻia ka nānā mua i {date}. Hōʻike ʻia nā loli ma hope o kahi nānā ʻana ma kekahi lā ʻē aʻe.",
+  "since": "mai {date}",
+  "noChange": "ʻAʻohe loli",
+  "better": "ʻoi aku ka maikaʻi",
+  "worse": "ʻoi aku ka ʻino",
+  "table": "Nā nānā ʻana a pau i mālama ʻia",
+  "tableRecent": "Nā nānā ʻana hope {n} i mālama ʻia",
+  "date": "Lā"
+}

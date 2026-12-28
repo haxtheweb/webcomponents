@@ -2,6 +2,7 @@
   "keyNumbers": "Nyckeltal",
   "flow": "Flöde",
   "flowNote": "av de fem delarna, över {n} lektioner",
+  "flowNoteOne": "av de fem delarna, i 1 lektion",
   "cadences": "Lektioner som avslutas",
   "cadencesNote": "slutar på en hel kadens",
   "rests": "Pauser",

@@ -1,0 +1,9 @@
+{
+  "save": "Salvar",
+  "saving": "Salvando…",
+  "useDefaults": "Usar padrões",
+  "saved": "Salvo",
+  "saveFailed": "Não foi possível salvar estas configurações.",
+  "wholeNumber": "{label}: um número inteiro de {min} a {max}",
+  "daysOption": "{n} dias"
+}

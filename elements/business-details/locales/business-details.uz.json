@@ -1,0 +1,15 @@
+{
+  "hours": "Ish vaqti",
+  "visit": "Bizga keling",
+  "contact": "Aloqa",
+  "openUntil": "{time} gacha ochiq",
+  "opensToday": "Yopiq, {time} da ochiladi",
+  "opensTomorrow": "Yopiq, ertaga {time} da ochiladi",
+  "opensOn": "Yopiq, {day} kuni {time} da ochiladi",
+  "closed": "Yopiq",
+  "getDirections": "Yoʻl koʻrsatkichini olish",
+  "mapOf": "{place} xaritasi",
+  "nothingYet": "Bu sahifaga yoki pastki qismga Biznes tafsilotlari blokini qoʻshing, shunda tafsilotlar shu yerda koʻrinadi.",
+  "readReviews": "Sharhlarimizni oʻqing",
+  "readReviewsOn": "{site} saytida sharhlarimizni oʻqing"
+}

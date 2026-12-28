@@ -21,5 +21,6 @@
   "demoSaved": "{region} sábháilte sa taispeántas seo. Ní sheoltar aon rud.",
   "saveFailed": "Níor sábháladh {region}: {reason}",
   "nameRequired": "Teastaíonn ainm ó gach píosa ábhair.",
-  "hiddenUnreadable": "níorbh fhéidir ábhar nach dtaispeánann an leathanach seo a léamh chun a áit a choinneáil"
+  "hiddenUnreadable": "níorbh fhéidir ábhar nach dtaispeánann an leathanach seo a léamh chun a áit a choinneáil",
+  "noConnection": "níorbh fhéidir an freastalaí a bhaint amach. Seiceáil do nasc, ansin sábháil arís."
 }

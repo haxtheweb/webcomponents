@@ -56,8 +56,19 @@
   "folderFlagged": "Kontrolearje",
   "folderFlaggedLabel": "siden dy't net yn in neamde map steane",
   "noFolders": "Noch gjin siden om te groepearjen.",
-  "laterTitle": "Letter, mei in analyseprovider oan de serverkant",
-  "laterHistory": "Bewarre resultaten en skiednis",
-  "laterSchedule": "Plande nije scans",
-  "laterCli": "Itselde rapport fan de kommandorigel"
+  "laterTitle": "Letter",
+  "laterHistory": "Eardere skans",
+  "laterSchedule": "Ut himsels nochris skanne",
+  "laterCli": "Itselde rapport fan de kommandorigel",
+  "needsServer": "Hat in server nedich",
+  "pastScans": "Eardere skans",
+  "pastScansHint": "De totalen fan elke skan fan de hiele webstek, ien per dei",
+  "measureScore": "Sûnens fan de webstek",
+  "measureFix": "Sidekontrôle: te ferbetterjen",
+  "rescanLabel": "Nochris skanne",
+  "rescanHelp": "Draait op de eftergrûn as immen dizze webstek iepenet om te bewurkjen en de lêste skan sa âld is.",
+  "rescanOff": "Allinnich as ik it freegje",
+  "rescanDay": "Nei in dei",
+  "rescanWeek": "Nei in wike",
+  "rescanMonth": "Nei 30 dagen"
 }

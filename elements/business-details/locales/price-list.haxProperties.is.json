@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Verðlisti",
+    "description": "Hlutir og hvað þeir kosta, sett upp eins og prentaður matseðill."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Fyrirsögn",
+        "description": "Heiti þessa hluta listans, til dæmis Pítsur.",
+        "property": "heading"
+      },
+      {
+        "title": "Lína undir fyrirsögninni",
+        "description": "Eitthvað sem á við um allt í listanum, til dæmis Allar pítsur eru 14 tommur.",
+        "property": "intro"
+      },
+      {
+        "title": "Dálkar",
+        "description": "Tveir dálkar á breiðum skjám.",
+        "options": {
+          "1": "Einn",
+          "2": "Tveir"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

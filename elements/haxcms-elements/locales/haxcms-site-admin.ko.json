@@ -108,5 +108,6 @@
   "stay": "머물기",
   "discardAndLeave": "변경 사항 취소 후 나가기",
   "saveAndLeave": "저장 후 나가기",
-  "toolbar": "도구 모음"
+  "toolbar": "도구 모음",
+  "pluginScreenDescription": "이 사이트의 플러그인이 추가함"
 }

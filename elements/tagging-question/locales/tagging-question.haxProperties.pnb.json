@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "سوال",
-        "description": "صارفاں دے جواب دین لئی سوال۔"
+        "description": "صارفاں دے جواب دین لئی سوال۔",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "جواب"
+        "title": "جواب",
+        "properties": [
+          {
+            "title": "ٹھیک",
+            "description": "کیہ ایہہ جواب ٹھیک اے۔",
+            "property": "correct"
+          },
+          {
+            "title": "جواب",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "سمیٹن جوگا",
-        "description": "ایس سوال نوں اک قطار دے طور تے وکھاؤ جیہڑی کھلدی تے بند ہوندی اے۔ اک نوں کھولن نال اوہدے کول دے ہور سمیٹن جوگے سوال بند ہو جاندے نیں۔"
+        "description": "ایس سوال نوں اک قطار دے طور تے وکھاؤ جیہڑی کھلدی تے بند ہوندی اے۔ اک نوں کھولن نال اوہدے کول دے ہور سمیٹن جوگے سوال بند ہو جاندے نیں۔",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمٹیا ہویا شروع کرو",
-        "description": "جدوں سمیٹن جوگا ہووے، اک بند قطار دے طور تے شروع کرو جیہڑی صرف سوال تے اوہدی حالت وکھاوے۔"
+        "description": "جدوں سمیٹن جوگا ہووے، اک بند قطار دے طور تے شروع کرو جیہڑی صرف سوال تے اوہدی حالت وکھاوے۔",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "گریڈنگ فارمیٹ",
-        "description": "OER Schema: ایس جائزے دا گریڈنگ فارمیٹ (جیویں پوائنٹ، حرف، فیصد، تکمیل)۔"
+        "description": "OER Schema: ایس جائزے دا گریڈنگ فارمیٹ (جیویں پوائنٹ، حرف، فیصد، تکمیل)۔",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "سکھݨ دا مقصد",
-        "description": "OER Schema: ایس جائزے نال جڑیا سکھݨ دا مقصد۔"
+        "description": "OER Schema: ایس جائزے نال جڑیا سکھݨ دا مقصد۔",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "کوئز دا ناں",
-        "description": "تجزیاتی سسٹماں وچ xAPI شناخت لئی ورتیا جاوݨ والا کوئز دا ناں۔"
+        "description": "تجزیاتی سسٹماں وچ xAPI شناخت لئی ورتیا جاوݨ والا کوئز دا ناں۔",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: اوہ کورس جیہدے لئی ایہہ جائزہ اے۔"
+        "description": "OER Schema: اوہ کورس جیہدے لئی ایہہ جائزہ اے۔",
+        "property": "forCourse"
       }
     ]
   }

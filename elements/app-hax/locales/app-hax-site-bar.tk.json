@@ -56,5 +56,7 @@
   "siteArchived": "Saýt arhiwlendi: {title}",
   "restoreSiteTitle": "{title} dikeldilsinmi?",
   "restoreSiteMessage": "{title} işjeň saýtlaryňyza gaýdyp gelýär.",
-  "restoreSiteConfirm": "Saýty dikelt"
+  "restoreSiteConfirm": "Saýty dikelt",
+  "changeAddress": "Salgyny üýtget",
+  "siteAddressChanged": "Salgy üýtgedildi: {title}"
 }

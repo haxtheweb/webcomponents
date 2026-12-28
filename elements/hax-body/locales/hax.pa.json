@@ -152,6 +152,8 @@
   "typeForQuickActions": "ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ ਲਈ '/' ਟਾਈਪ ਕਰੋ",
   "addBlockHere": "ਇੱਥੇ ਬਲਾਕ ਜੋੜੋ (/)",
   "leaveEditingHint": "ਸੋਧ ਜਾਰੀ। Tab ਟੈਕਸਟ ਨੂੰ ਅੰਦਰ ਕਰਦਾ ਹੈ। ਸੋਧ ਖੇਤਰ ਛੱਡਣ ਲਈ Escape, ਫਿਰ Tab ਦਬਾਓ।",
+  "blockAdded": "{block} ਜੋੜਿਆ ਗਿਆ",
+  "blocksAdded": "ਜੋੜੇ ਗਏ ਬਲਾਕ: {count}",
   "uploadSuccessful": "ਅੱਪਲੋਡ ਸਫਲ!",
   "cantHandleLinkType": "ਮਾਫ਼ ਕਰਨਾ, HAX ਨੂੰ ਹਾਲੇ ਇਸ ਕਿਸਮ ਦੇ ਲਿੰਕ ਨੂੰ ਸੰਭਾਲਣਾ ਨਹੀਂ ਆਉਂਦਾ।",
   "pickHowToPresent": "ਚੁਣੋ ਕਿ ਇਸ {type} ਨੂੰ ਕਿਵੇਂ ਪੇਸ਼ ਕਰਨਾ ਹੈ",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "ਟੈਂਪਲੇਟ \"{title}\" 1 ਫਾਈਲ ਨਾਲ ਸੰਭਾਲਿਆ ਗਿਆ ({where})",
   "templateSavedInWithFiles": "ਟੈਂਪਲੇਟ \"{title}\" {count} ਫਾਈਲਾਂ ਨਾਲ ਸੰਭਾਲਿਆ ਗਿਆ ({where})",
   "templateSavedInWithoutFiles": "ਟੈਂਪਲੇਟ \"{title}\" ਸੰਭਾਲਿਆ ਗਿਆ ({where}), ਪਰ ਇਸ ਦੀਆਂ ਫਾਈਲਾਂ ਨਹੀਂ: {message}",
-  "uploadTooLarge": "ਫ਼ਾਈਲ {size} MB ਦੀ ਹੈ, ਅਤੇ ਇਹ ਸਾਈਟ {max} MB ਤੱਕ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਲੈਂਦੀ ਹੈ"
+  "uploadTooLarge": "ਫ਼ਾਈਲ {size} MB ਦੀ ਹੈ, ਅਤੇ ਇਹ ਸਾਈਟ {max} MB ਤੱਕ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਲੈਂਦੀ ਹੈ",
+  "whatShouldHappenWithImages": "ਇਨ੍ਹਾਂ ਤਸਵੀਰਾਂ ਦਾ ਕੀ ਕੀਤਾ ਜਾਵੇ?",
+  "imagesDropCancelled": "ਤਸਵੀਰਾਂ ਤੁਹਾਡੀ ਸਾਈਟ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਅੱਪਲੋਡ ਹੋ ਗਈਆਂ ਪਰ ਪੰਨੇ 'ਤੇ ਨਹੀਂ ਰੱਖੀਆਂ ਗਈਆਂ।",
+  "noBlocksMatch": "“{text}” ਨਾਲ ਕੋਈ ਬਲਾਕ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ",
+  "blocksShown": "ਦਿਖਾਏ ਗਏ ਬਲਾਕ: {count}",
+  "openFolderTitle": "ਫੋਲਡਰ ਖੋਲ੍ਹੋ",
+  "openFolder": "{name} ਫੋਲਡਰ ਖੋਲ੍ਹੋ",
+  "folderEmpty": "ਇਹ ਫੋਲਡਰ ਖਾਲੀ ਹੈ। ਇੱਥੇ ਅੱਪਲੋਡ ਕਰਨ ਲਈ ਉੱਪਰ ਫ਼ਾਈਲਾਂ ਸੁੱਟੋ।",
+  "folderFiles": "{n} ਫਾਈਲਾਂ",
+  "uploadToFolder": "ਫੋਲਡਰ ਵਿੱਚ ਅੱਪਲੋਡ ਕਰੋ"
 }

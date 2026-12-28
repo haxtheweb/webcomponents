@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Iwwerschrëft vun der Quest"
+        "title": "Iwwerschrëft vun der Quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Quest",
-        "description": "De Prompt um Startbildschierm."
+        "description": "De Prompt um Startbildschierm.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Konzepter",
-        "description": "Déi gutt ginn gepackt, iwwer déi schlecht gëtt gesprongen."
+        "description": "Déi gutt ginn gepackt, iwwer déi schlecht gëtt gesprongen.",
+        "properties": [
+          {
+            "title": "Numm",
+            "property": "label"
+          },
+          {
+            "title": "Gutt oder schlecht",
+            "options": {
+              "good": "Gutt",
+              "bad": "Schlecht"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Firwat et gutt oder schlecht ass",
+            "description": "Gëtt ugewisen, wann d'Figur drop trëfft, an nach eng Kéier am Réckbléck.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Längt vum Laf a Sekonnen",
-        "description": "Ongeféier wéi laang de Laf bei normaler Vitess dauert."
+        "description": "Ongeféier wéi laang de Laf bei normaler Vitess dauert.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Nom Spill",
-        "description": "Optional. Ersetzt d'Këscht fir e Prompt ze kopéieren um Schlusspanel duerch däin eegenen Inhalt, zum Beispill e nächste Schrëtt oder e Link."
+        "description": "Optional. Ersetzt d'Këscht fir e Prompt ze kopéieren um Schlusspanel duerch däin eegenen Inhalt, zum Beispill e nächste Schrëtt oder e Link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Zousätzlech Knäppercher nom Spill",
-        "description": "Optional. Knäpper oder Linken, déi niewent Nach eng Kéier spillen um Schlusspanel ugewise ginn."
+        "description": "Optional. Knäpper oder Linken, déi niewent Nach eng Kéier spillen um Schlusspanel ugewise ginn.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Seed vum Charakter",
-        "description": "Iergendeen Text. Dee selwechte Seed mécht ëmmer dee selwechte Charakter. Dëst ass deen selwechte Seed, deen och den HAX-Avatar benotzt."
+        "description": "Iergendeen Text. Dee selwechte Seed mécht ëmmer dee selwechte Charakter. Dëst ass deen selwechte Seed, deen och den HAX-Avatar benotzt.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Charakter vun der ugemellter Persoun benotzen",
-        "description": "Wann een bei HAX ugemellt ass, gesäit de Charakter aus wéi säin eegenen Avatar. Jiddereen anescht gesäit de Seed hei uewen."
+        "description": "Wann een bei HAX ugemellt ass, gesäit de Charakter aus wéi säin eegenen Avatar. Jiddereen anescht gesäit de Seed hei uewen.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hutt vum Charakter",
         "options": {
           "none": "Keen",
@@ -62,40 +80,41 @@
           "party": "Party",
           "pirate": "Piratt",
           "watermelon": "Waassermeloun"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Bestanen-Score",
-        "description": "Eng Zuel vun 0 bis 1. Gëtt mam ofgeschlossene Fortschrëttsevenement als Erfolgsschwell geschéckt."
+        "description": "Eng Zuel vun 0 bis 1. Gëtt mam ofgeschlossene Fortschrëttsevenement als Erfolgsschwell geschéckt.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Iwwerschrëft um Enn"
+        "title": "Iwwerschrëft um Enn",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Message um Enn"
+        "title": "Message um Enn",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Zeil iwwer dem Prompt"
+        "title": "Zeil iwwer dem Prompt",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Prompt zum Kopéieren"
+        "title": "Prompt zum Kopéieren",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Numm vum Spill",
-        "description": "Benennt dëst Spill an de Fortschrëttsevenementer a bei der OER Schema-Markéierung."
+        "description": "Benennt dëst Spill an de Fortschrëttsevenementer a bei der OER Schema-Markéierung.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spill-ID",
-        "description": "Optional. Ënnerscheet dëst Spill vun anere Spiller op der Säit an de Fortschrëttsevenementer."
+        "description": "Optional. Ënnerscheet dëst Spill vun anere Spiller op der Säit an de Fortschrëttsevenementer.",
+        "property": "gameId"
       }
     ]
   }

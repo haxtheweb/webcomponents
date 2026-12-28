@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "价目表",
+    "description": "物事搭价钿，排得像印出来个菜单。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "标题",
+        "description": "列表里搿一部分个名字，比方讲披萨。",
+        "property": "heading"
+      },
+      {
+        "title": "标题下头个一行字",
+        "description": "里向样样侪适用个说明，比方讲“所有披萨侪是 14 寸”。",
+        "property": "intro"
+      },
+      {
+        "title": "栏",
+        "description": "阔屏幕浪分两栏。",
+        "options": {
+          "1": "一栏",
+          "2": "两栏"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

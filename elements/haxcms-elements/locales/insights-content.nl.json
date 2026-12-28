@@ -63,5 +63,10 @@
   "comingSoon": "Binnenkort",
   "trendsTitle": "Trends",
   "trendsBody": "Woorden en pagina's door de tijd, en wat er sinds de laatste scan is veranderd.",
-  "byTopPageHint": "Pagina's bovenaan de structuur, met alles eronder"
+  "byTopPageHint": "Pagina's bovenaan de structuur, met alles eronder",
+  "needsServer": "Heeft een server nodig",
+  "trendsHint": "Veranderingen tussen scans van de hele site, één per dag",
+  "measurePages": "Pagina's",
+  "measureWords": "Woorden",
+  "measureParagraphs": "Alinea's"
 }

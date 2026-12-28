@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Cwestiwn",
-        "description": "Yr hyn a ofynnir i ddysgwyr. Ysgrifennwch enw newidyn mewn cromfachau cyrliog, fel {d}, i ddangos ei werth."
+        "description": "Yr hyn a ofynnir i ddysgwyr. Ysgrifennwch enw newidyn mewn cromfachau cyrliog, fel {d}, i ddangos ei werth.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Uned",
-        "description": "Wedi'i ddangos fel testun wrth ymyl maes yr ateb, er enghraifft km/h."
+        "description": "Wedi'i ddangos fel testun wrth ymyl maes yr ateb, er enghraifft km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Ateb",
-        "description": "Y rhif cywir. Gadewch yn wag pan fydd fformiwla'n cyfrifo'r ateb."
+        "description": "Y rhif cywir. Gadewch yn wag pan fydd fformiwla'n cyfrifo'r ateb.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Fformiwla",
-        "description": "Yn cyfrifo'r ateb o'r newidynnau, er enghraifft d / (t / 60). Gall ddefnyddio + - * / ^, cromfachau, sqrt() ac abs(). Fe'i defnyddir yn lle'r ateb pan gaiff ei osod."
+        "description": "Yn cyfrifo'r ateb o'r newidynnau, er enghraifft d / (t / 60). Gall ddefnyddio + - * / ^, cromfachau, sqrt() ac abs(). Fe'i defnyddir yn lle'r ateb pan gaiff ei osod.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Newidynnau",
-        "description": "Rhifau y mae'r fformiwla a'r cwestiwn yn eu defnyddio. Mae pob un yn cymryd gwerth rhwng ei isaf a'i uchaf, fesul cam."
+        "description": "Rhifau y mae'r fformiwla a'r cwestiwn yn eu defnyddio. Mae pob un yn cymryd gwerth rhwng ei isaf a'i uchaf, fesul cam.",
+        "properties": [
+          {
+            "title": "Enw",
+            "description": "Llythrennau, digidau a thanlinellau, gan ddechrau â llythyren.",
+            "property": "name"
+          },
+          {
+            "title": "Isaf",
+            "property": "min"
+          },
+          {
+            "title": "Uchaf",
+            "property": "max"
+          },
+          {
+            "title": "Cam",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Goddefiant",
-        "description": "Pa mor bell o'r union ateb sy'n dal i gyfrif. Mae 0 yn golygu union, neu wedi'i dalgrynnu i'r lleoedd degol isod."
+        "description": "Pa mor bell o'r union ateb sy'n dal i gyfrif. Mae 0 yn golygu union, neu wedi'i dalgrynnu i'r lleoedd degol isod.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Math o oddefiant",
         "description": "Absoliwt: plws neu finws y goddefiant. Canran: plws neu finws y ganran honno o'r union ateb.",
         "options": {
           "absolute": "Absoliwt",
           "percent": "Canran"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Lleoedd degol",
-        "description": "Gofynnir i ddysgwyr dalgrynnu i'r nifer hwn o leoedd, a dangosir yr ateb wedi'i dalgrynnu iddo. Gadewch yn wag am ddim talgrynnu."
+        "description": "Gofynnir i ddysgwyr dalgrynnu i'r nifer hwn o leoedd, a dangosir yr ateb wedi'i dalgrynnu iddo. Gadewch yn wag am ddim talgrynnu.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Ymgeisiau",
-        "description": "Sawl gwaith y gall dysgwr wirio. Mae 0 yn golygu diderfyn."
+        "description": "Sawl gwaith y gall dysgwr wirio. Mae 0 yn golygu diderfyn.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Rhifau newydd bob tro",
-        "description": "Tynnu gwerthoedd newidyn newydd bob tro y bydd dysgwr yn rhoi cynnig arall. Ni ddangosir eu hateb cynharach pan fyddant yn dod yn ôl, dim ond a gawsant ef yn gywir."
+        "description": "Tynnu gwerthoedd newidyn newydd bob tro y bydd dysgwr yn rhoi cynnig arall. Ni ddangosir eu hateb cynharach pan fyddant yn dod yn ôl, dim ond a gawsant ef yn gywir.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Plygadwy",
-        "description": "Dangos y cwestiwn hwn fel rhes sy'n agor ac yn cau. Mae agor un yn cau'r cwestiynau plygadwy eraill wrth ei ymyl."
+        "description": "Dangos y cwestiwn hwn fel rhes sy'n agor ac yn cau. Mae agor un yn cau'r cwestiynau plygadwy eraill wrth ei ymyl.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Dechrau wedi'i blygu",
-        "description": "Pan fydd yn blygadwy, dechrau fel rhes gaeedig sy'n dangos y cwestiwn a'i statws yn unig."
+        "description": "Pan fydd yn blygadwy, dechrau fel rhes gaeedig sy'n dangos y cwestiwn a'i statws yn unig.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Enw'r cwis",
-        "description": "Enw'r cwis a ddefnyddir ar gyfer adnabod xAPI mewn systemau dadansoddeg."
+        "description": "Enw'r cwis a ddefnyddir ar gyfer adnabod xAPI mewn systemau dadansoddeg.",
+        "property": "quizName"
       }
     ]
   }

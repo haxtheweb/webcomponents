@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Hylätäänkö hahmosi muutokset?",
   "discardCharacterMessage": "Hahmossasi on tallentamattomia muutoksia. Sulkeminen nyt jättää sen ennalleen.",
   "discardChanges": "Hylkää muutokset",
-  "keepEditing": "Jatka muokkaamista"
+  "keepEditing": "Jatka muokkaamista",
+  "language": "Kieli",
+  "workbenchLanguage": "Työpöydän kieli",
+  "languageHelp": "Työpöytä käyttää selaimesi kieltä, ellet valitse kieltä tässä. Kukin sivusto säilyttää oman kielensä, joka määritetään sen SEO-asetuksissa.",
+  "languageFollowing": "Käytetään selaimesi kieltä.",
+  "useBrowserLanguage": "Käytä selaimeni kieltä"
 }

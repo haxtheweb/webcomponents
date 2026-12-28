@@ -21,5 +21,6 @@
   "demoSaved": "{region} yasungidwa mu chiwonetsero ichi. Palibe chomwe chatumizidwa.",
   "saveFailed": "{region} sinasungidwe: {reason}",
   "nameRequired": "Chinthu chilichonse chimafunika dzina.",
-  "hiddenUnreadable": "zinthu zomwe tsamba ili silikuwonetsa sizinathe kuwerengedwa kuti zisunge malo ake"
+  "hiddenUnreadable": "zinthu zomwe tsamba ili silikuwonetsa sizinathe kuwerengedwa kuti zisunge malo ake",
+  "noConnection": "seva sinathe kufikiridwa. Onani kulumikizidwa kwanu, kenako sunganinso."
 }

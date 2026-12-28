@@ -8,5 +8,18 @@
   "search": "لټون",
   "toggleDarkMode": "تیاره حالت بدل کړئ",
   "pageNavigation": "د پاڼې لارښود",
-  "lastUpdated": "وروستی تازه‌کول"
+  "lastUpdated": "وروستی تازه‌کول",
+  "viewFullPhoto": "بشپړ عکس وګورئ",
+  "moreFrom": "له {title} څخه نور",
+  "filterLinks": "لینکونه فلټر کړئ",
+  "noMatches": "هېڅ لینک سمون نه خوري.",
+  "slideLeft": "مخکینۍ سلایډ",
+  "slideRight": "بله سلایډ",
+  "slideUp": "یوه کچه پورته",
+  "slideDown": "یوه کچه لاندې",
+  "slideCount": "سلایډ {at} له {of}",
+  "linkedFrom": "له دې ځایونو ورته لینک شوی",
+  "linksTo": "دې ته لینک لري",
+  "noLinks": "لا هېڅ نشته.",
+  "connections": "اړیکې"
 }

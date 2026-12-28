@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Títol"
+        "title": "Títol",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Data d'inici"
+        "title": "Data d'inici",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Data de finalització (opcional)"
+        "title": "Data de finalització (opcional)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Habilitats associades",
-        "description": "Selecciona el botó + per començar a afegir habilitats"
+        "description": "Selecciona el botó + per començar a afegir habilitats",
+        "properties": [
+          {
+            "title": "Habilitat",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Gaaffii",
-        "description": "Gaaffii fayyadamtoonni deebisan."
+        "description": "Gaaffii fayyadamtoonni deebisan.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Ibsa",
-        "description": "Ibsa gara sochii jechoota mallatteessuutti jijjiiramu."
+        "description": "Ibsa gara sochii jechoota mallatteessuutti jijjiiramu.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Deebiiwwan"
+        "title": "Deebiiwwan",
+        "properties": [
+          {
+            "title": "Sirrii",
+            "description": "Kun sirrii dhaa",
+            "property": "correct"
+          },
+          {
+            "title": "Deebii",
+            "property": "label"
+          },
+          {
+            "title": "Duub deebii, yoo filatame",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Duub deebii, yoo hin filatamne",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Maramuu danda'u",
-        "description": "Gaaffii kana akka sarara banamuu fi cufamu agarsiisi. Tokko banuun gaaffilee maramuu danda'an biroo isa bira jiran ni cufa."
+        "description": "Gaaffii kana akka sarara banamuu fi cufamu agarsiisi. Tokko banuun gaaffilee maramuu danda'an biroo isa bira jiran ni cufa.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Maramee jalqabi",
-        "description": "Yeroo maramuu danda'u, akka sarara cufamee gaaffii fi haala isaa qofa agarsiisu jalqabi."
+        "description": "Yeroo maramuu danda'u, akka sarara cufamee gaaffii fi haala isaa qofa agarsiisu jalqabi.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Akkaataa qabxii kennuu",
-        "description": "OER Schema: akkaataa qabxii kennuu madaallii kanaa (fkn. qabxii, qubee, dhibbeentaa, xumuruu)."
+        "description": "OER Schema: akkaataa qabxii kennuu madaallii kanaa (fkn. qabxii, qubee, dhibbeentaa, xumuruu).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Kaayyoo barnootaa",
-        "description": "OER Schema: kaayyoo barnootaa madaallii kana wajjin walqabatu."
+        "description": "OER Schema: kaayyoo barnootaa madaallii kana wajjin walqabatu.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Maqaa qormaata gabaabaa",
-        "description": "Maqaa qormaata gabaabaa naannoo xAPI tiin oofamu keessatti wanta kana addaan baasuuf darbu"
+        "description": "Maqaa qormaata gabaabaa naannoo xAPI tiin oofamu keessatti wanta kana addaan baasuuf darbu",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Koorsii",
-        "description": "OER Schema: koorsii madaalliin kun itti yaadame."
+        "description": "OER Schema: koorsii madaalliin kun itti yaadame.",
+        "property": "forCourse"
       }
     ]
   }

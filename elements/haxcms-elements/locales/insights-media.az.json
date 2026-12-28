@@ -59,5 +59,13 @@
   "titleGeneric": "Ümumi",
   "titleOk": "Qaydasındadır",
   "filesList": "Saytın fayl siyahısı",
-  "inFilesList": "Saytın fayl siyahısında"
+  "inFilesList": "Saytın fayl siyahısında",
+  "rebuilding": "Yenidən qurulur…",
+  "rebuildDone": "Yenidən quruldu. {n} səhifə dəyişdi.",
+  "rebuildDoneOne": "Yenidən quruldu. 1 səhifə dəyişdi.",
+  "rebuildSame": "Hər səhifənin siyahısı artıq düzgün idi.",
+  "rebuildFailed": "İndeksi yenidən qurmaq mümkün olmadı.",
+  "minutesNote": "{n} / {total} YouTube videosu",
+  "minutesNotAsked": "Hələ axtarılmamış YouTube videoları",
+  "noYoutube": "Axtarılacaq YouTube videosu yoxdur"
 }

@@ -1,0 +1,15 @@
+{
+  "hours": "کھلن دا ویلا",
+  "visit": "ساڈے کول آؤ",
+  "contact": "رابطہ",
+  "openUntil": "{time} تیکر کھلا",
+  "opensToday": "بند، {time} تے کھلے گا",
+  "opensTomorrow": "بند، کل {time} تے کھلے گا",
+  "opensOn": "بند، {day} نوں {time} تے کھلے گا",
+  "closed": "بند",
+  "getDirections": "راہ لبھو",
+  "mapOf": "{place} دا نقشہ",
+  "nothingYet": "ایس صفحے یا فوٹر وچ کاروبار دی تفصیل والا بلاک پاؤ، تے اوہدی تفصیل ایتھے دسے گی۔",
+  "readReviews": "ساڈے بارے رائیاں پڑھو",
+  "readReviewsOn": "{site} تے ساڈے بارے رائیاں پڑھو"
+}

@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "عنوان المهمة"
+        "title": "عنوان المهمة",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "المهمة",
-        "description": "النص في شاشة البداية."
+        "description": "النص في شاشة البداية.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "المفاهيم",
-        "description": "يتم التقاط الجيد وتجاوز السيئ بالقفز."
+        "description": "يتم التقاط الجيد وتجاوز السيئ بالقفز.",
+        "properties": [
+          {
+            "title": "الاسم",
+            "property": "label"
+          },
+          {
+            "title": "جيد أم سيئ",
+            "options": {
+              "good": "جيدة",
+              "bad": "سيئة"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "لماذا هو جيد أو سيئ",
+            "description": "يظهر عندما تصادفه الشخصية ومرة أخرى في الملخص.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "مدة الجري بالثواني",
-        "description": "المدة التقريبية للجري بالسرعة العادية."
+        "description": "المدة التقريبية للجري بالسرعة العادية.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "بعد اللعبة",
-        "description": "اختياري. يستبدل مربع نسخ الموجّه في لوحة النهاية بمحتواك الخاص، مثل خطوة تالية أو رابط."
+        "description": "اختياري. يستبدل مربع نسخ الموجّه في لوحة النهاية بمحتواك الخاص، مثل خطوة تالية أو رابط.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "أزرار إضافية بعد اللعبة",
-        "description": "اختياري. أزرار أو روابط تظهر بجانب العب مجددًا في لوحة النهاية."
+        "description": "اختياري. أزرار أو روابط تظهر بجانب العب مجددًا في لوحة النهاية.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "بذرة الشخصية",
-        "description": "أي نص. البذرة نفسها تنتج الشخصية نفسها دائمًا. هذه هي البذرة نفسها التي يستخدمها الصورة الرمزية في HAX."
+        "description": "أي نص. البذرة نفسها تنتج الشخصية نفسها دائمًا. هذه هي البذرة نفسها التي يستخدمها الصورة الرمزية في HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "استخدم شخصية الشخص المسجّل دخوله",
-        "description": "عندما يسجّل شخص دخوله إلى HAX، تبدو الشخصية مثل صورته الرمزية. يرى الآخرون البذرة أعلاه."
+        "description": "عندما يسجّل شخص دخوله إلى HAX، تبدو الشخصية مثل صورته الرمزية. يرى الآخرون البذرة أعلاه.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "قبعة الشخصية",
         "options": {
           "none": "بدون",
@@ -62,40 +80,41 @@
           "party": "حفلة",
           "pirate": "قرصان",
           "watermelon": "بطيخ"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "درجة النجاح",
-        "description": "رقم من 0 إلى 1. يُرسل مع حدث اكتمال التقدم بوصفه حد النجاح."
+        "description": "رقم من 0 إلى 1. يُرسل مع حدث اكتمال التقدم بوصفه حد النجاح.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "عنوان النهاية"
+        "title": "عنوان النهاية",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "رسالة النهاية"
+        "title": "رسالة النهاية",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "السطر فوق الموجّه"
+        "title": "السطر فوق الموجّه",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "الموجّه المراد نسخه"
+        "title": "الموجّه المراد نسخه",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "اسم اللعبة",
-        "description": "يسمّي هذه اللعبة في أحداث التقدم ووسوم OER Schema."
+        "description": "يسمّي هذه اللعبة في أحداث التقدم ووسوم OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "معرّف اللعبة",
-        "description": "اختياري. يميّز هذه اللعبة عن غيرها في الصفحة ضمن أحداث التقدم."
+        "description": "اختياري. يميّز هذه اللعبة عن غيرها في الصفحة ضمن أحداث التقدم.",
+        "property": "gameId"
       }
     ]
   }

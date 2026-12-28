@@ -149,5 +149,10 @@
   "yesterday": "গতকাল",
   "restoreRecordedMessage": "পৃষ্ঠার সংশোধন পুনরুদ্ধার হয়েছে: {title}, {when}-এর সংস্করণ",
   "savedWithOtherPages": "অন্যান্য পৃষ্ঠার পরিবর্তনের সাথে একসাথে সংরক্ষিত",
-  "pageNotInSite": "যে পৃষ্ঠা আর সাইটে নেই"
+  "pageNotInSite": "যে পৃষ্ঠা আর সাইটে নেই",
+  "opFile": "ফাইল পরিবর্তন",
+  "addedWordsOne": "+1টি শব্দ",
+  "removedWordsOne": "−1টি শব্দ",
+  "addedLinesOne": "+1টি লাইন",
+  "removedLinesOne": "−1টি লাইন"
 }

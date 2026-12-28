@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Umbuzo",
-        "description": "Umbuzo abasebenzisi okufanele bawuphendule."
+        "description": "Umbuzo abasebenzisi okufanele bawuphendule.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Izimpendulo Ezingaba Khona"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Igama lemibuzo",
-        "description": "Igama lemibuzo elidluliselwayo ukuze lisetshenziswe ezindaweni eziqhutshwa yi-xAPI ukuhlonza le nto"
+        "title": "Izimpendulo Ezingaba Khona",
+        "properties": [
+          {
+            "title": "Impendulo",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Iyagoqeka",
-        "description": "Bonisa lombuzo njengomugqa ovulekayo futhi uvaleke. Ukuvula owodwa kuvala eminye imibuzo egoqekayo eduze kwawo."
-      },
-      {
-        "property": "collapsed",
-        "title": "Qala igoqiwe",
-        "description": "Uma igoqeka, qala njengomugqa ovaliwe obonisa umbuzo nesimo sawo kuphela."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Fihla izimpendulo ekhasini",
-        "description": "Okokuzijwayeza kuphela. Ilondoloza impendulo ngayinye njenge-hash ukuze ingabi semthonjeni wekhasi. Abafundi basengaqagela izimpendulo eqoqweni elincane, ngakho ungalokothi usebenzise lokhu emsebenzini onikezwa amamaki. Izimpendulo ezilondoloziwe zibonakala njengamachashazi kusihleli; thayipha impendulo entsha ukuze uthathe indawo yeyodwa."
+        "description": "Okokuzijwayeza kuphela. Ilondoloza impendulo ngayinye njenge-hash ukuze ingabi semthonjeni wekhasi. Abafundi basengaqagela izimpendulo eqoqweni elincane, ngakho ungalokothi usebenzise lokhu emsebenzini onikezwa amamaki. Izimpendulo ezilondoloziwe zibonakala njengamachashazi kusihleli; thayipha impendulo entsha ukuze uthathe indawo yeyodwa.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Iyagoqeka",
+        "description": "Bonisa lombuzo njengomugqa ovulekayo futhi uvaleke. Ukuvula owodwa kuvala eminye imibuzo egoqekayo eduze kwawo.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Qala igoqiwe",
+        "description": "Uma igoqeka, qala njengomugqa ovaliwe obonisa umbuzo nesimo sawo kuphela.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Igama lemibuzo",
+        "description": "Igama lemibuzo elidluliselwayo ukuze lisetshenziswe ezindaweni eziqhutshwa yi-xAPI ukuhlonza le nto",
+        "property": "quizName"
       }
     ]
   }

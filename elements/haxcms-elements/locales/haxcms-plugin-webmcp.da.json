@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "En agent i denne fane beder om at gøre dette på dit websted.",
+  "webmcpDelete": "Dette kan slette eller omorganisere indhold.",
+  "webmcpAllow": "Tillad én gang",
+  "webmcpRefuse": "Tillad ikke",
+  "webmcpMore": "og {count} mere"
+}

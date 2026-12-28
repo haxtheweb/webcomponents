@@ -138,5 +138,7 @@
   "undoAction": "Cealaigh: {action}",
   "undone": "Cealaíodh: {action}",
   "unlockedPage": "Díghlasáladh {title}",
-  "withSubpages": "le {count} fo-leathanach"
+  "withSubpages": "le {count} fo-leathanach",
+  "pageCountOne": "1 leathanach",
+  "unpublished": "Neamhfhoilsithe"
 }

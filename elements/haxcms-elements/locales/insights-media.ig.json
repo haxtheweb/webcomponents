@@ -59,5 +59,13 @@
   "titleGeneric": "N'ozuzu",
   "titleOk": "Ọ dị mma",
   "filesList": "Ndepụta faịlụ nke saịtị ahụ",
-  "inFilesList": "Na ndepụta faịlụ nke saịtị ahụ"
+  "inFilesList": "Na ndepụta faịlụ nke saịtị ahụ",
+  "rebuilding": "Na-ewughachi…",
+  "rebuildDone": "Ewughachiri. Ibe {n} gbanwere.",
+  "rebuildDoneOne": "Ewughachiri. Ibe 1 gbanwere.",
+  "rebuildSame": "Ndepụta ibe ọ bụla ezilarịrị ezi.",
+  "rebuildFailed": "Enweghị ike iwughachi ndeksi ahụ.",
+  "minutesNote": "{n} n'ime vidiyo YouTube {total}",
+  "minutesNotAsked": "Achọbeghị vidiyo YouTube",
+  "noYoutube": "Enweghị vidiyo YouTube ị ga-achọ"
 }

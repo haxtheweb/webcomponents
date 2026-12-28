@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titolo",
-        "description": "Cosa viene chiesto agli studenti di trovare, mostrato nell'intestazione."
+        "description": "Cosa viene chiesto agli studenti di trovare, mostrato nell'intestazione.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Parole",
-        "description": "Le parole da nascondere. Spazi e punteggiatura vengono esclusi dalla griglia. Le parole che non entrano vengono elencate durante la modifica ed escluse per gli studenti."
+        "description": "Le parole da nascondere. Spazi e punteggiatura vengono esclusi dalla griglia. Le parole che non entrano vengono elencate durante la modifica ed escluse per gli studenti.",
+        "properties": [
+          {
+            "title": "Parola",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Dimensione della griglia",
-        "description": "Lettere per lato, da 4 a 16. Lascia vuoto per adattarla alla parola più lunga (fino a 12). Oltre 12 scorre lateralmente su un telefono."
+        "description": "Lettere per lato, da 4 a 16. Lascia vuoto per adattarla alla parola più lunga (fino a 12). Oltre 12 scorre lateralmente su un telefono.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Parole in diagonale",
-        "description": "Nascondi anche parole in diagonale. Più difficile."
+        "description": "Nascondi anche parole in diagonale. Più difficile.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Parole al contrario",
-        "description": "Nascondi anche parole scritte al contrario. Più difficile."
+        "description": "Nascondi anche parole scritte al contrario. Più difficile.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Colore di accento",
-        "description": "Colore facoltativo per l'etichetta dell'intestazione, la prima lettera scelta e il pulsante."
+        "description": "Colore facoltativo per l'etichetta dell'intestazione, la prima lettera scelta e il pulsante.",
+        "property": "accentColor"
       }
     ]
   }

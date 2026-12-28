@@ -21,5 +21,6 @@
   "demoSaved": "I-{region} ilondolozwe kule demo. Akukho okuthunyelwayo.",
   "saveFailed": "I-{region} ayilondolozwanga: {reason}",
   "nameRequired": "Ingxenye ngayinye yokuqukethwe idinga igama.",
-  "hiddenUnreadable": "okuqukethwe leli khasi elingakuboniswa akukwazanga ukufundwa ukuze kugcinwe indawo yakho"
+  "hiddenUnreadable": "okuqukethwe leli khasi elingakuboniswa akukwazanga ukufundwa ukuze kugcinwe indawo yakho",
+  "noConnection": "iseva ayikwazanga ukufinyelelwa. Hlola uxhumano lwakho, bese ulondoloza futhi."
 }

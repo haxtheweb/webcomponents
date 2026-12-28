@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Tanong",
-        "description": "Header ng tanong."
+        "description": "Header ng tanong.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Layout",
         "description": "Listahan: nakasalansan ang mga sagot sa mga hilera. Mga image card: isang hilera ng mga card na lumilipat sa susunod na linya, bawat isa ay may sariling larawan at mga button para ilipat nang mas maaga / mas huli.",
         "options": {
           "": "Listahan",
           "cards": "Mga image card"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Mga sagot",
-        "description": "Ang pagkakasunod-sunod ng mga sagot ang tumutukoy sa tamang pagkakasunod-sunod."
+        "description": "Ang pagkakasunod-sunod ng mga sagot ang tumutukoy sa tamang pagkakasunod-sunod.",
+        "properties": [
+          {
+            "title": "Sagot",
+            "property": "label"
+          },
+          {
+            "title": "Larawan",
+            "description": "Larawang ipinapakita kasama ng sagot na ito.",
+            "property": "image"
+          },
+          {
+            "title": "Alt text ng larawan",
+            "description": "Alternatibong teksto para sa larawan.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Natitiklop",
-        "description": "Ipakita ang tanong na ito bilang hilera na bumubukas at sumasara. Kapag may binuksan, magsasara ang iba pang natitiklop na tanong sa tabi nito."
+        "description": "Ipakita ang tanong na ito bilang hilera na bumubukas at sumasara. Kapag may binuksan, magsasara ang iba pang natitiklop na tanong sa tabi nito.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Magsimulang nakatiklop",
-        "description": "Kapag natitiklop, magsimula bilang saradong hilera na nagpapakita lamang ng tanong at ng katayuan nito."
+        "description": "Kapag natitiklop, magsimula bilang saradong hilera na nagpapakita lamang ng tanong at ng katayuan nito.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format ng pagmamarka",
-        "description": "OER Schema: format ng pagmamarka para sa pagtatasang ito (hal. puntos, letra, porsyento, pagkumpleto)."
+        "description": "OER Schema: format ng pagmamarka para sa pagtatasang ito (hal. puntos, letra, porsyento, pagkumpleto).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Layunin sa pagkatuto",
-        "description": "OER Schema: layunin sa pagkatuto na kaugnay ng pagtatasang ito."
+        "description": "OER Schema: layunin sa pagkatuto na kaugnay ng pagtatasang ito.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Pangalan ng quiz",
-        "description": "Pangalan ng quiz na ginagamit para sa pagkakakilanlan sa xAPI sa mga analytics system."
+        "description": "Pangalan ng quiz na ginagamit para sa pagkakakilanlan sa xAPI sa mga analytics system.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurso",
-        "description": "OER Schema: kursong pinaglalaanan ng pagtatasang ito."
+        "description": "OER Schema: kursong pinaglalaanan ng pagtatasang ito.",
+        "property": "forCourse"
       }
     ]
   }

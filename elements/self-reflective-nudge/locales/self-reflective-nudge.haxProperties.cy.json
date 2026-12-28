@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Math o fewnbwn",
         "description": "Sut mae'r myfyriwr yn adrodd sut mae'n gwneud. Mae'r ddau'n defnyddio graddfa 0 i 4 (gradd: F=0, D=1, C=2, B=3, A=4; hwyliau: isel iawn=0 i wych=4).",
         "options": {
           "grade": "Gradd llythyren",
           "mood": "Hwyliau"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Anogwr",
-        "description": "Cwestiwn i'r myfyriwr. Gadewch yn wag i ddefnyddio'r rhagosodiad ar gyfer y math o fewnbwn."
+        "description": "Cwestiwn i'r myfyriwr. Gadewch yn wag i ddefnyddio'r rhagosodiad ar gyfer y math o fewnbwn.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Hwbiau",
-        "description": "Adborth a ddangosir ar gyfer ystod o ymatebion. Defnyddir yr ystod gyntaf sy'n cyfateb."
+        "description": "Adborth a ddangosir ar gyfer ystod o ymatebion. Defnyddir yr ystod gyntaf sy'n cyfateb.",
+        "properties": [
+          {
+            "title": "Gwerth isaf",
+            "description": "Yr ymateb isaf (0 i 4) y mae'r anogaeth hon yn berthnasol iddo. Gadewch yn wag am ddim terfyn isaf.",
+            "property": "minValue"
+          },
+          {
+            "title": "Gwerth uchaf",
+            "description": "Yr ymateb uchaf (0 i 4) y mae'r anogaeth hon yn berthnasol iddo. Gadewch yn wag am ddim terfyn uchaf.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Anogaeth",
+            "description": "Adborth neu awgrym a ddangosir i'r myfyriwr.",
+            "property": "nudge"
+          },
+          {
+            "title": "Dolen",
+            "description": "Tudalen ddewisol i'w hadolygu, fel node/15 neu URL llawn.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

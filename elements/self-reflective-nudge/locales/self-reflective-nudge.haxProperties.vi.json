@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Kiểu nhập",
         "description": "Cách học viên báo cáo tình hình học của mình. Cả hai đều dùng thang từ 0 đến 4 (điểm: F=0, D=1, C=2, B=3, A=4; tâm trạng: rất thấp=0 đến tuyệt vời=4).",
         "options": {
           "grade": "Điểm chữ",
           "mood": "Tâm trạng"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Câu hỏi",
-        "description": "Câu hỏi dành cho học viên. Để trống để dùng mặc định theo kiểu nhập."
+        "description": "Câu hỏi dành cho học viên. Để trống để dùng mặc định theo kiểu nhập.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Lời nhắc",
-        "description": "Phản hồi hiển thị cho một khoảng câu trả lời. Khoảng khớp đầu tiên sẽ được dùng."
+        "description": "Phản hồi hiển thị cho một khoảng câu trả lời. Khoảng khớp đầu tiên sẽ được dùng.",
+        "properties": [
+          {
+            "title": "Giá trị nhỏ nhất",
+            "description": "Câu trả lời thấp nhất (0 đến 4) áp dụng lời nhắc này. Để trống nếu không giới hạn dưới.",
+            "property": "minValue"
+          },
+          {
+            "title": "Giá trị lớn nhất",
+            "description": "Câu trả lời cao nhất (0 đến 4) áp dụng lời nhắc này. Để trống nếu không giới hạn trên.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Lời nhắc nhẹ",
+            "description": "Phản hồi hoặc gợi ý hiển thị cho học sinh.",
+            "property": "nudge"
+          },
+          {
+            "title": "Liên kết",
+            "description": "Trang nên xem lại, không bắt buộc, ví dụ node/15 hoặc URL đầy đủ.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

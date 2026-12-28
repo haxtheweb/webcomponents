@@ -87,5 +87,13 @@
   "remindersText": "Muistutukset sivuista, joihin ei ole koskettu {days} päivään.",
   "remindersTextYear": "Muistutukset sivuista, joihin ei ole koskettu vuoteen.",
   "timelineDatesHint": "Sen perusteella, milloin kukin sivu luotiin ja muutettiin viimeksi",
-  "noDatedChanges": "Ei vielä päivättyjä muutoksia"
+  "noDatedChanges": "Ei vielä päivättyjä muutoksia",
+  "needsServer": "Vaatii palvelimen",
+  "remindersHelp": "Työpöydän kello kertoo, kun julkaistuja sivuja ei ole tallennettu näin pitkään aikaan.",
+  "remindLabel": "Muistuta sivuista, joita ei ole tallennettu",
+  "remindOff": "Ei koskaan",
+  "remind90": "3 kuukauteen",
+  "remind180": "6 kuukauteen",
+  "remind365": "Vuoteen",
+  "remind730": "2 vuoteen"
 }

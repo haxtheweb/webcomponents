@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Elemento de lista de precios",
+    "description": "Una cosa y lo que cuesta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nombre",
+        "description": "Cómo se llama.",
+        "property": "name"
+      },
+      {
+        "title": "Precio",
+        "description": "Tal como debe leerse: $14, desde $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Nota",
+        "description": "Pocas palabras tras el nombre, como vegetariano o picante.",
+        "property": "note"
+      },
+      {
+        "title": "Agotado",
+        "description": "Mantiene su lugar en la lista, tachado.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

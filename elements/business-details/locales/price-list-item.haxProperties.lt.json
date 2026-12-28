@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kainoraščio įrašas",
+    "description": "Vienas dalykas ir jo kaina."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pavadinimas",
+        "description": "Kaip tai vadinama.",
+        "property": "name"
+      },
+      {
+        "title": "Kaina",
+        "description": "Kaip turi būti rodoma: $14, nuo $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Pastaba",
+        "description": "Trumpi žodžiai po pavadinimo, pvz., vegetariška ar aštru.",
+        "property": "note"
+      },
+      {
+        "title": "Išparduota",
+        "description": "Lieka sąraše perbraukta.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

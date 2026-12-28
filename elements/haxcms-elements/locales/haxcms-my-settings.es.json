@@ -15,5 +15,10 @@
   "discardCharacterTitle": "¿Descartar los cambios de tu personaje?",
   "discardCharacterMessage": "Tu personaje tiene cambios sin guardar. Si cierras ahora, se quedará como estaba.",
   "discardChanges": "Descartar cambios",
-  "keepEditing": "Seguir editando"
+  "keepEditing": "Seguir editando",
+  "language": "Idioma",
+  "workbenchLanguage": "Idioma del banco de trabajo",
+  "languageHelp": "El banco de trabajo usa el idioma de tu navegador a menos que elijas uno aquí. Cada sitio conserva su propio idioma, definido en sus ajustes de SEO.",
+  "languageFollowing": "Siguiendo el idioma de tu navegador.",
+  "useBrowserLanguage": "Usar el idioma de mi navegador"
 }

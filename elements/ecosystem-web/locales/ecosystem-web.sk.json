@@ -37,6 +37,7 @@
   "schema": "Kontrakty schém",
   "rel": "Vzťahy",
   "dragHint": "Ťahaním posúvajte · priblížte roztiahnutím prstov alebo Ctrl + rolovaním",
+  "tileKeys": "Šípkami sa prechádza z dlaždice na dlaždicu",
   "prerelease": "Predbežná verzia",
   "planned": "Plánované",
   "gap": "Medzera",

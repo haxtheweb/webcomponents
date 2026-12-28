@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Àkọlé ìlà-àkókò",
-        "description": "Àkọlé fún ìlà àkókò."
+        "description": "Àkọlé fún ìlà àkókò.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Àpèjúwe Ìlà Àkókò",
-        "description": "Ọ̀rọ̀ (àṣàyàn) tó ṣàpèjúwe ìlà àkókò."
+        "description": "Ọ̀rọ̀ (àṣàyàn) tó ṣàpèjúwe ìlà àkókò.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Àwọn Ìṣẹ̀lẹ̀ Ìlà Àkókò",
-        "description": "Àwọn ìṣẹ̀lẹ̀ nínú ìlà àkókò"
+        "description": "Àwọn ìṣẹ̀lẹ̀ nínú ìlà àkókò",
+        "properties": [
+          {
+            "title": "Àkọlé ìṣẹ̀lẹ̀",
+            "description": "Àkọlé fún ìṣẹ̀lẹ̀ náà.",
+            "property": "heading"
+          },
+          {
+            "title": "Àlàyé ìṣẹ̀lẹ̀",
+            "description": "Ọ̀rọ̀ ara tí ó ní àlàyé nípa ìṣẹ̀lẹ̀ náà.",
+            "property": "details"
+          },
+          {
+            "title": "Àwòrán ìṣẹ̀lẹ̀",
+            "description": "Ipa ọ̀nà àwòrán náà.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Ọ̀rọ̀ alt àwòrán ìṣẹ̀lẹ̀",
+            "description": "Ọ̀rọ̀ alt àwòrán náà (fún ìráyèsí).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Àwọ̀ Ìtẹnumọ́",
-        "description": "Àwọ̀ ìtẹnumọ́ àṣàyàn."
+        "description": "Àwọ̀ ìtẹnumọ́ àṣàyàn.",
+        "property": "accentColor"
       }
     ]
   }

@@ -6,5 +6,7 @@
   "exitFullScreen": "Tam ekrandan çıx",
   "notSupported": "Görünür, veb brauzeriniz PDF fayllarını göstərmək üçün konfiqurasiya olunmayıb. Problem deyil, sadəcə",
   "notSupportedLink": "PDF faylını yükləmək üçün bura klikləyin.",
-  "download": "Yüklə"
+  "download": "Yüklə",
+  "opensOutside": "Bu PDF öz səhifəsində açılır.",
+  "openPdf": "PDF-i aç"
 }

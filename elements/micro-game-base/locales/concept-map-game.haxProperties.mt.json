@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Titlu tal-missjoni"
+        "title": "Titlu tal-missjoni",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Missjoni",
-        "description": "Il-prompt li jidher fuq l-iskrin tal-bidu. Għid lill-plejer għal xiex hi l-vjaġġ."
+        "description": "Il-prompt li jidher fuq l-iskrin tal-bidu. Għid lill-plejer għal xiex hi l-vjaġġ.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Kunċetti",
-        "description": "Kull kunċett huwa madum fuq il-mappa."
+        "description": "Kull kunċett huwa madum fuq il-mappa.",
+        "properties": [
+          {
+            "title": "Isem",
+            "property": "label"
+          },
+          {
+            "title": "Ittri tal-madum",
+            "description": "Sa 3 karattri fuq il-madum. Ħalli vojt biex tuża l-ewwel ittra.",
+            "property": "glyph"
+          },
+          {
+            "title": "Frażi qasira li tidher wara li jinstab",
+            "property": "link"
+          },
+          {
+            "title": "X’inhu",
+            "description": "Sentenza jew tnejn li jidhru meta l-karattru jmissu.",
+            "property": "text"
+          },
+          {
+            "title": "Link biex titgħallem aktar",
+            "description": "Mhux obbligatorju. Indirizz web li jibda b’https:// jew /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Tikketta taċ-ċentru",
-        "description": "L-idea li fiha jinġabru l-kunċetti kollha."
+        "description": "L-idea li fiha jinġabru l-kunċetti kollha.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Wara l-logħba",
-        "description": "Mhux obbligatorju. Jissostitwixxi l-kaxxa tal-prompt biex tikkopja fuq il-pannell tat-tmiem bil-kontenut tiegħek, bħal pass li jmiss jew link."
+        "description": "Mhux obbligatorju. Jissostitwixxi l-kaxxa tal-prompt biex tikkopja fuq il-pannell tat-tmiem bil-kontenut tiegħek, bħal pass li jmiss jew link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Buttuni żejda wara l-logħba",
-        "description": "Mhux obbligatorju. Buttuni jew links li jidhru ħdejn Ilgħab terġa' fuq il-pannell tat-tmiem."
+        "description": "Mhux obbligatorju. Buttuni jew links li jidhru ħdejn Ilgħab terġa' fuq il-pannell tat-tmiem.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Żerriegħa tal-karattru",
-        "description": "Kwalunkwe test. L-istess żerriegħa dejjem tagħmel l-istess karattru. Din hija l-istess żerriegħa li juża l-avatar tal-HAX."
+        "description": "Kwalunkwe test. L-istess żerriegħa dejjem tagħmel l-istess karattru. Din hija l-istess żerriegħa li juża l-avatar tal-HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Uża l-karattru tal-persuna rreġistrata",
-        "description": "Meta xi ħadd ikun daħal f'HAX, il-karattru jidher bħall-avatar tiegħu stess. Kulħadd ieħor jara ż-żerriegħa ta' hawn fuq."
+        "description": "Meta xi ħadd ikun daħal f'HAX, il-karattru jidher bħall-avatar tiegħu stess. Kulħadd ieħor jara ż-żerriegħa ta' hawn fuq.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Kappell tal-karattru",
         "options": {
           "none": "L-ebda wieħed",
@@ -62,37 +86,38 @@
           "party": "Festa",
           "pirate": "Pirata",
           "watermelon": "Bettieħ aħmar"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Titlu tat-tmiem"
+        "title": "Titlu tat-tmiem",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Messaġġ tat-tmiem"
+        "title": "Messaġġ tat-tmiem",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Linja fuq il-prompt",
-        "description": "Ħalliha vojta għal-linja standard."
+        "description": "Ħalliha vojta għal-linja standard.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt biex tikkopja",
-        "description": "Jidher fuq il-pannell tat-tmiem b'buttuna tal-kopja. Neħħih biex taħbi l-kaxxa."
+        "description": "Jidher fuq il-pannell tat-tmiem b'buttuna tal-kopja. Neħħih biex taħbi l-kaxxa.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Isem il-logħba",
-        "description": "Jagħti isem lil din il-logħba fl-avvenimenti tal-progress u fil-markup tal-OER Schema."
+        "description": "Jagħti isem lil din il-logħba fl-avvenimenti tal-progress u fil-markup tal-OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID tal-logħba",
-        "description": "Mhux obbligatorju. Jiddistingwi din il-logħba minn oħrajn fuq il-paġna fl-avvenimenti tal-progress."
+        "description": "Mhux obbligatorju. Jiddistingwi din il-logħba minn oħrajn fuq il-paġna fl-avvenimenti tal-progress.",
+        "property": "gameId"
       }
     ]
   }

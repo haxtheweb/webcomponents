@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Số cần đếm tới"
+        "title": "Số cần đếm tới",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Trước con số"
+        "title": "Trước con số",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Sau con số"
+        "title": "Sau con số",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Chữ thay cho con số"
+        "title": "Dấu phân cách hàng nghìn (ví dụ dấu phẩy)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Nó đếm gì"
+        "title": "Chữ thay cho con số",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Địa chỉ câu chuyện trên hax.cloud (stories/ee450a19)"
+        "title": "Nó đếm gì",
+        "property": "label"
+      },
+      {
+        "title": "Địa chỉ câu chuyện trên hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

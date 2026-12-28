@@ -188,5 +188,7 @@
   "selectedOnSave": "Valgt, træder i kraft, når du gemmer",
   "nothingAtAddressBefore": "Der er intet websted eller nogen side på",
   "nothingAtAddressAfter": ". Adressen kan være stavet forkert, eller webstedet kan være arkiveret. Dine websteder står nedenfor.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Skift et websteds adresse…",
+  "changeASiteAddressName": "Skift et websteds adresse"
 }

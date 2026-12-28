@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Назва хронології",
-        "description": "Назва хронології."
+        "description": "Назва хронології.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Опис хронології",
-        "description": "Необов'язковий текст, що описує хронологію."
+        "description": "Необов'язковий текст, що описує хронологію.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Події хронології",
-        "description": "Події на хронології"
+        "description": "Події на хронології",
+        "properties": [
+          {
+            "title": "Заголовок події",
+            "description": "Заголовок цієї події.",
+            "property": "heading"
+          },
+          {
+            "title": "Подробиці події",
+            "description": "Основний текст із подробицями про подію.",
+            "property": "details"
+          },
+          {
+            "title": "Зображення події",
+            "description": "Шлях до зображення.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Альтернативний текст зображення події",
+            "description": "Альтернативний текст зображення (для доступності).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Акцентний колір",
-        "description": "Необов'язковий акцентний колір."
+        "description": "Необов'язковий акцентний колір.",
+        "property": "accentColor"
       }
     ]
   }

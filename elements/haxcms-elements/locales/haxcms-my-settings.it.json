@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Annullare le modifiche al personaggio?",
   "discardCharacterMessage": "Il tuo personaggio ha modifiche non salvate. Chiudendo ora resterà com'era.",
   "discardChanges": "Annulla modifiche",
-  "keepEditing": "Continua a modificare"
+  "keepEditing": "Continua a modificare",
+  "language": "Lingua",
+  "workbenchLanguage": "Lingua del banco di lavoro",
+  "languageHelp": "Il banco di lavoro segue la lingua del browser, a meno che tu non ne scelga una qui. Ogni sito mantiene la propria lingua, impostata nelle impostazioni SEO.",
+  "languageFollowing": "Si segue la lingua del tuo browser.",
+  "useBrowserLanguage": "Usa la lingua del mio browser"
 }

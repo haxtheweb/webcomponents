@@ -1,0 +1,11 @@
+{
+  "noScans": "Hali saqlangan skanerlash yoʻq. Birinchisini saqlash uchun butun saytni skanerlang.",
+  "oneScan": "Birinchi skanerlash {date} sanasida saqlandi. Oʻzgarishlar boshqa kundagi skanerlashdan keyin koʻrinadi.",
+  "since": "{date} dan beri",
+  "noChange": "Oʻzgarish yoʻq",
+  "better": "yaxshiroq",
+  "worse": "yomonroq",
+  "table": "Barcha saqlangan skanerlashlar",
+  "tableRecent": "Oxirgi {n} ta saqlangan skanerlash",
+  "date": "Sana"
+}

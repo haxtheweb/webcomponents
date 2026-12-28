@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Bydd y golygiadau a gadwodd y porwr hwn ar gyfer {title} yn cael eu tynnu. Mae'r dudalen a gadwyd yn aros fel y mae.",
   "keptEditsDiscarded": "Wedi taflu'r golygiadau heb eu cadw i {title}",
   "pageNotSaved": "Ni chadwyd y dudalen hon: doedd y gweinydd ddim yn gallu ei chadw. Mae eich golygiadau'n cael eu cadw yn y porwr hwn.",
-  "pageNotSavedReason": "Ni chadwyd y dudalen hon: {reason} Mae eich golygiadau'n cael eu cadw yn y porwr hwn."
+  "pageNotSavedReason": "Ni chadwyd y dudalen hon: {reason} Mae eich golygiadau'n cael eu cadw yn y porwr hwn.",
+  "createdPages": "Crëwyd {count} tudalen",
+  "pageMovedUp": "Symudwyd y dudalen i fyny",
+  "pageMovedDown": "Symudwyd y dudalen i lawr",
+  "pageMovedIn": "Symudwyd y dudalen i mewn un lefel",
+  "pageMovedOut": "Symudwyd y dudalen allan un lefel",
+  "pageMoved": "Symudwyd y dudalen",
+  "regionsNotShown": "Dydy {theme} ddim yn dangos y rhanbarthau hyn: {regions}. Cedwir yr hyn sydd ynddynt, ac mae'n ymddangos eto mewn thema sydd â nhw.",
+  "seeRegions": "Gweld rhanbarthau"
 }

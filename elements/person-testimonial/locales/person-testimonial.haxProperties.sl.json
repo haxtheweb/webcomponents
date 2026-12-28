@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Slika",
-        "description": "Dodaj sliko k pričevanju."
+        "description": "Dodaj sliko k pričevanju.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Polno ime",
-        "description": "Ime osebe, ki podaja pričevanje."
+        "description": "Ime osebe, ki podaja pričevanje.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Položaj ali naziv delovnega mesta",
-        "description": "Položaj ali naziv delovnega mesta osebe."
+        "description": "Položaj ali naziv delovnega mesta osebe.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citat",
-        "description": "Citat avtorja pričevanja."
+        "description": "Citat avtorja pričevanja.",
+        "slot": ""
+      },
+      {
+        "title": "Zvezdice",
+        "description": "Zvezdice, ki jih je dala oseba, od 1 do 5. Pustite prazno, če jih ni.",
+        "property": "rating"
+      },
+      {
+        "title": "Od kod je",
+        "description": "Spletišče ali časopis, iz katerega je citat.",
+        "property": "source"
+      },
+      {
+        "title": "Povezava do izvirnika",
+        "description": "Naslov citata, kjer je bil prvič objavljen.",
+        "property": "link"
       }
     ]
   }

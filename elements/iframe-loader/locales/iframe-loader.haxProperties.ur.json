@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "وسیلے کا URL",
-        "description": "ایمبیڈ کیے جانے والے ویب صفحے کا پتا۔"
+        "description": "ایمبیڈ کیے جانے والے ویب صفحے کا پتا۔",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "اونچائی",
-        "description": "ایمبیڈ کیے گئے صفحے کی اونچائی۔"
+        "description": "ایمبیڈ کیے گئے صفحے کی اونچائی۔",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "چوڑائی",
-        "description": "ایمبیڈ کیے گئے صفحے کی چوڑائی۔"
+        "description": "ایمبیڈ کیے گئے صفحے کی چوڑائی۔",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "لیب فراہم کنندہ کی فائل",
+        "description": "براؤزر لیب کے لیے: فراہم کنندہ کی فائل، ایسا پتہ جو /.well-known/lab-supplier.json پر ختم ہو۔ پھر بلاک میں «لیبز جانچیں» سے ایک منتخب کریں۔ سیکھنے والے دیکھتے ہیں کہ لیب کو کیا درکار ہے اور خود اسے شروع کرتے ہیں۔",
+        "property": "manifest"
+      },
+      {
+        "title": "لیب",
+        "description": "بلاک میں لیب منتخب کرنے پر خود بھر جاتا ہے۔",
+        "property": "lab"
+      },
+      {
+        "title": "لیب کا ورژن",
+        "description": "لیب کو ایک ورژن پر رکھیں، جیسے 1.2.0۔ موجودہ ورژن کے لیے خالی چھوڑیں۔",
+        "property": "version"
+      },
+      {
         "title": "فارمز کی اجازت دیں",
-        "description": "ایمبیڈ شدہ صفحے کو فارم جمع کرانے دیں۔"
+        "description": "ایمبیڈ شدہ صفحے کو فارم جمع کرانے دیں۔",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "پاپ اپس کی اجازت دیں",
-        "description": "ایمبیڈ شدہ صفحے کو پاپ اپس اور نئے ٹیبز کھولنے دیں۔"
+        "description": "ایمبیڈ شدہ صفحے کو پاپ اپس اور نئے ٹیبز کھولنے دیں۔",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "ڈائیلاگز کی اجازت دیں",
-        "description": "ایمبیڈ شدہ صفحے کو الرٹ، تصدیق اور پرنٹ ڈائیلاگ دکھانے دیں۔"
+        "description": "ایمبیڈ شدہ صفحے کو الرٹ، تصدیق اور پرنٹ ڈائیلاگ دکھانے دیں۔",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "ڈاؤن لوڈز کی اجازت دیں",
-        "description": "ایمبیڈ شدہ صفحے کو فائلیں ڈاؤن لوڈ کرنے دیں۔"
+        "description": "ایمبیڈ شدہ صفحے کو فائلیں ڈاؤن لوڈ کرنے دیں۔",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "اس کمپیوٹر کی ایپس کی اجازت دیں",
-        "description": "ایمبیڈ شدہ صفحے کو وزیٹر کے اپنے کمپیوٹر یا نیٹ ورک پر موجود ایپس، جیسے مقامی AI، تک رسائی کی درخواست کرنے دیں۔ براؤزر پہلے وزیٹر سے پوچھتا ہے۔"
+        "description": "ایمبیڈ شدہ صفحے کو وزیٹر کے اپنے کمپیوٹر یا نیٹ ورک پر موجود ایپس، جیسے مقامی AI، تک رسائی کی درخواست کرنے دیں۔ براؤزر پہلے وزیٹر سے پوچھتا ہے۔",
+        "property": "localNetwork"
       }
     ]
   }

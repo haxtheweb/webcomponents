@@ -59,8 +59,20 @@
   "showFewer": "Onetsani zochepa",
   "comingSoon": "Zikubwera posachedwa",
   "thresholds": "Malire",
-  "thresholdsTitle": "Malire ndi okhazikika pakadali pano.",
+  "thresholdsTitle": "Zimene zimawerengedwa kuti ndi zazitali kwambiri, zochepa kwambiri kapena zakale kwambiri",
   "thresholdsInUse": "Khoma la mawu lili ndi ndime zoposa {perHeading} pa mutu uliwonse; tsamba lalitali lili ndi ndime {longPage} kapena kupitirira; tsamba lochepa lili ndi mawu ochepera {thinWords}.",
   "thresholdsBody": "Adzasinthika pa webusayiti iliyonse.",
-  "noWeeks": "Palibe magawo otchulidwa ngati masabata."
+  "noWeeks": "Palibe magawo otchulidwa ngati masabata.",
+  "needsServer": "Ikufunika seva",
+  "changeThresholds": "Sinthani",
+  "perHeadingLabel": "Ndime pa mutu uliwonse",
+  "perHeadingHelp": "Kuposa apa ndi chikhoma cha mawu",
+  "longPageLabel": "Ndime pa tsamba lalitali",
+  "longPageHelp": "Chiwerengero ichi kapena kuposa",
+  "thinLabel": "Mawu pa tsamba lochepa",
+  "thinHelp": "Osakwana chiwerengero ichi",
+  "oldLabel": "Zaka kuti tsamba likhale lakale",
+  "oldHelp": "Imagwiritsidwa ntchito mu Kutsopano",
+  "veryOldLabel": "Zaka kuti tsamba likhale lakale kwambiri",
+  "veryOldHelp": "Osati msanga kuposa lakale"
 }

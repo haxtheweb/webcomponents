@@ -4,5 +4,6 @@
   "rotateRight": "Roter til høyre",
   "mirrorImage": "Speilvend bilde",
   "openInNewWindow": "Åpne i nytt vindu",
-  "imageTools": "Bildeverktøy"
+  "imageTools": "Bildeverktøy",
+  "imageViewer": "Bilde: piltastene flytter, pluss og minus zoomer"
 }

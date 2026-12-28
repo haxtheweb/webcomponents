@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "مشن کا عنوان"
+        "title": "مشن کا عنوان",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "مشن",
-        "description": "شروع کی اسکرین پر دکھایا جانے والا پرومپٹ۔ کھلاڑی کو بتائیں کہ یہ سفر کس لیے ہے۔"
+        "description": "شروع کی اسکرین پر دکھایا جانے والا پرومپٹ۔ کھلاڑی کو بتائیں کہ یہ سفر کس لیے ہے۔",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "تصورات",
-        "description": "ہر تصور ایک گھر ہے جس میں ایک عفریت ہے۔"
+        "description": "ہر تصور ایک گھر ہے جس میں ایک عفریت ہے۔",
+        "properties": [
+          {
+            "title": "نام",
+            "property": "label"
+          },
+          {
+            "title": "کھلنے کے بعد دکھایا جانے والا مختصر فقرہ",
+            "property": "link"
+          },
+          {
+            "title": "یہ کیا ہے",
+            "description": "گھر کھلنے پر اور نظرِ ثانی کی فہرست میں دکھایا جاتا ہے۔",
+            "property": "text"
+          },
+          {
+            "title": "سوال",
+            "description": "جب تصور آپ کو ڈھونڈ لے تو پوچھا جاتا ہے۔ خالی چھوڑیں تو پوچھا جائے گا کہ کون سی وضاحت اس کی ہے۔",
+            "property": "question"
+          },
+          {
+            "title": "انتخاب، ہر سطر میں ایک",
+            "description": "درست جواب پہلی سطر میں رکھیں۔ کھیل ان کی ترتیب بدل دیتا ہے۔",
+            "property": "choices"
+          },
+          {
+            "title": "غلط جواب کے بعد اشارہ",
+            "property": "hint"
+          },
+          {
+            "title": "مزید جاننے کا لنک",
+            "description": "اختیاری۔ https:// یا / سے شروع ہوتا ہے",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "مرکزی لیبل",
-        "description": "وہ خیال جس میں تمام تصورات مل جاتے ہیں۔"
+        "description": "وہ خیال جس میں تمام تصورات مل جاتے ہیں۔",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "گیم کے بعد",
-        "description": "اختیاری۔ اختتامی پینل پر پرومپٹ کاپی کرنے والے باکس کی جگہ آپ کا اپنا مواد رکھتا ہے، جیسے اگلا قدم یا لنک۔"
+        "description": "اختیاری۔ اختتامی پینل پر پرومپٹ کاپی کرنے والے باکس کی جگہ آپ کا اپنا مواد رکھتا ہے، جیسے اگلا قدم یا لنک۔",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "گیم کے بعد اضافی بٹن",
-        "description": "اختیاری۔ اختتامی پینل پر دوبارہ کھیلیں کے ساتھ دکھائے جانے والے بٹن یا لنکس۔"
+        "description": "اختیاری۔ اختتامی پینل پر دوبارہ کھیلیں کے ساتھ دکھائے جانے والے بٹن یا لنکس۔",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "دل",
-        "description": "تصور کے بچ نکلنے سے پہلے غلط جوابات۔"
+        "description": "تصور کے بچ نکلنے سے پہلے غلط جوابات۔",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "کردار کا سیڈ",
-        "description": "کوئی بھی متن۔ ایک ہی سیڈ ہمیشہ ایک ہی کردار بناتا ہے۔ یہ وہی سیڈ ہے جو HAX اوتار استعمال کرتا ہے۔"
+        "description": "کوئی بھی متن۔ ایک ہی سیڈ ہمیشہ ایک ہی کردار بناتا ہے۔ یہ وہی سیڈ ہے جو HAX اوتار استعمال کرتا ہے۔",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "سائن ان شخص کا کردار استعمال کریں",
-        "description": "جب کوئی HAX میں سائن ان ہو تو کردار اس کے اپنے اوتار جیسا نظر آتا ہے۔ باقی سب کو اوپر والا سیڈ نظر آتا ہے۔"
+        "description": "جب کوئی HAX میں سائن ان ہو تو کردار اس کے اپنے اوتار جیسا نظر آتا ہے۔ باقی سب کو اوپر والا سیڈ نظر آتا ہے۔",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "کردار کی ٹوپی",
         "options": {
           "none": "کوئی نہیں",
@@ -67,37 +100,38 @@
           "party": "پارٹی",
           "pirate": "قزاق",
           "watermelon": "تربوز"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "اختتامی عنوان"
+        "title": "اختتامی عنوان",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "اختتامی پیغام"
+        "title": "اختتامی پیغام",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "پرومپٹ کے اوپر کی سطر",
-        "description": "ڈیفالٹ سطر کے لیے خالی چھوڑیں۔"
+        "description": "ڈیفالٹ سطر کے لیے خالی چھوڑیں۔",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "کاپی کرنے کا پرومپٹ",
-        "description": "کاپی بٹن کے ساتھ اختتامی پینل پر دکھایا جاتا ہے۔ باکس چھپانے کے لیے اسے صاف کریں۔"
+        "description": "کاپی بٹن کے ساتھ اختتامی پینل پر دکھایا جاتا ہے۔ باکس چھپانے کے لیے اسے صاف کریں۔",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "گیم کا نام",
-        "description": "پیش رفت کے ایونٹس اور OER Schema مارک اپ میں اس گیم کو نام دیتا ہے۔"
+        "description": "پیش رفت کے ایونٹس اور OER Schema مارک اپ میں اس گیم کو نام دیتا ہے۔",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "گیم آئی ڈی",
-        "description": "اختیاری۔ پیش رفت کے ایونٹس میں اس گیم کو صفحے کی دوسری گیمز سے الگ پہچاننے میں مدد دیتی ہے۔"
+        "description": "اختیاری۔ پیش رفت کے ایونٹس میں اس گیم کو صفحے کی دوسری گیمز سے الگ پہچاننے میں مدد دیتی ہے۔",
+        "property": "gameId"
       }
     ]
   }

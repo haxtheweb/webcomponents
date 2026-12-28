@@ -37,6 +37,7 @@
   "schema": "Kontrakty schémat",
   "rel": "Vztahy",
   "dragHint": "Tažením posunete · sevřením prstů nebo Ctrl + kolečkem přiblížíte",
+  "tileKeys": "Šipkami se přechází z dlaždice na dlaždici",
   "prerelease": "Předběžné vydání",
   "planned": "Plánováno",
   "gap": "Mezera",

@@ -152,6 +152,8 @@
   "typeForQuickActions": "Ierakstiet “/” ātrajām darbībām",
   "addBlockHere": "Pievienot bloku šeit (/)",
   "leaveEditingHint": "Rediģēšana. Tab atkāpina tekstu. Lai izietu no rediģēšanas apgabala, nospiediet Escape, tad Tab.",
+  "blockAdded": "Pievienots: {block}",
+  "blocksAdded": "Pievienotie bloki: {count}",
   "uploadSuccessful": "Augšupielāde veiksmīga!",
   "cantHandleLinkType": "Diemžēl HAX vēl nezina, kā apstrādāt šāda veida saiti.",
   "pickHowToPresent": "Izvēlieties, kā attēlot šo: {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Veidne “{title}” saglabāta ar 1 failu ({where})",
   "templateSavedInWithFiles": "Veidne “{title}” saglabāta, failu skaits: {count} ({where})",
   "templateSavedInWithoutFiles": "Veidne “{title}” saglabāta ({where}), bet bez tās failiem: {message}",
-  "uploadTooLarge": "fails ir {size} MB, bet šī vietne pieņem failus līdz {max} MB"
+  "uploadTooLarge": "fails ir {size} MB, bet šī vietne pieņem failus līdz {max} MB",
+  "whatShouldHappenWithImages": "Ko darīt ar šiem attēliem?",
+  "imagesDropCancelled": "Attēli tika augšupielādēti jūsu vietnes failos, bet netika ievietoti lapā.",
+  "noBlocksMatch": "Neviens bloks neatbilst „{text}”",
+  "blocksShown": "Parādītie bloki: {count}",
+  "openFolderTitle": "Atvērt mapi",
+  "openFolder": "Atvērt mapi {name}",
+  "folderEmpty": "Šī mape ir tukša. Nometiet failus augstāk, lai tos augšupielādētu šeit.",
+  "folderFiles": "Faili: {n}",
+  "uploadToFolder": "Augšupielādēt mapē"
 }

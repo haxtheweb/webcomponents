@@ -152,6 +152,8 @@
   "typeForQuickActions": "Մուտքագրեք '/' արագ գործողությունների համար",
   "addBlockHere": "Ավելացնել բլոկ այստեղ (/)",
   "leaveEditingHint": "Խմբագրում։ Tab-ը նահանջ է անում։ Խմբագրման տարածքից դուրս գալու համար սեղմեք Escape, ապա Tab։",
+  "blockAdded": "{block} բլոկն ավելացվեց",
+  "blocksAdded": "Ավելացված բլոկներ՝ {count}",
   "uploadSuccessful": "Վերբեռնումը հաջողվեց։",
   "cantHandleLinkType": "Ներողություն, HAX-ը դեռ չգիտի, թե ինչպես մշակել այդ տեսակի հղումը.",
   "pickHowToPresent": "Ընտրեք, թե ինչպես ներկայացնել այս {type}-ը",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "«{title}» ձևանմուշը պահված է 1 ֆայլով ({where})",
   "templateSavedInWithFiles": "«{title}» ձևանմուշը պահված է {count} ֆայլով ({where})",
   "templateSavedInWithoutFiles": "«{title}» ձևանմուշը պահված է ({where}), բայց առանց իր ֆայլերի՝ {message}",
-  "uploadTooLarge": "ֆայլը {size} ՄԲ է, իսկ այս կայքն ընդունում է մինչև {max} ՄԲ ֆայլեր"
+  "uploadTooLarge": "ֆայլը {size} ՄԲ է, իսկ այս կայքն ընդունում է մինչև {max} ՄԲ ֆայլեր",
+  "whatShouldHappenWithImages": "Ի՞նչ անել այս պատկերների հետ",
+  "imagesDropCancelled": "Պատկերները վերբեռնվեցին ձեր կայքի ֆայլերի մեջ, բայց չտեղադրվեցին էջում։",
+  "noBlocksMatch": "«{text}» որոնմանը համապատասխան բլոկներ չկան",
+  "blocksShown": "Ցուցադրված բլոկներ՝ {count}",
+  "openFolderTitle": "Բացել թղթապանակը",
+  "openFolder": "Բացել {name} թղթապանակը",
+  "folderEmpty": "Այս թղթապանակը դատարկ է։ Ֆայլերը գցեք վերևում՝ այստեղ վերբեռնելու համար։",
+  "folderFiles": "{n} ֆայլ",
+  "uploadToFolder": "Վերբեռնել թղթապանակ"
 }

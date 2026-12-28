@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Irudia",
-        "description": "Gehitu irudi bat testigantzari."
+        "description": "Gehitu irudi bat testigantzari.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Izen osoa",
-        "description": "Testigantza ematen duen pertsonaren izena."
+        "description": "Testigantza ematen duen pertsonaren izena.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Kargua edo lanpostua",
-        "description": "Pertsonaren kargua edo lanpostua."
+        "description": "Pertsonaren kargua edo lanpostua.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Aipua",
-        "description": "Testigantzaren egilearen aipua."
+        "description": "Testigantzaren egilearen aipua.",
+        "slot": ""
+      },
+      {
+        "title": "Izarrak",
+        "description": "Pertsonak emandako izarrak, 1etik 5era. Utzi hutsik bat ere ez jartzeko.",
+        "property": "rating"
+      },
+      {
+        "title": "Nondik datorren",
+        "description": "Aipua hartu den gunea edo egunkaria.",
+        "property": "source"
+      },
+      {
+        "title": "Jatorrizkorako esteka",
+        "description": "Aipua lehen aldiz argitaratu zen helbidea.",
+        "property": "link"
       }
     ]
   }

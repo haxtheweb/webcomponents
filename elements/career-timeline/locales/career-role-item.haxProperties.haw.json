@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Poʻo inoa"
+        "title": "Poʻo inoa",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Lā hoʻomaka"
+        "title": "Lā hoʻomaka",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Lā pau (Koho)"
+        "title": "Lā pau (Koho)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Nā mākau pili",
-        "description": "Koho i ka pihi + e hoʻomaka ai i ka hoʻohui ʻana i nā mākau"
+        "description": "Koho i ka pihi + e hoʻomaka ai i ka hoʻohui ʻana i nā mākau",
+        "properties": [
+          {
+            "title": "Akamai",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

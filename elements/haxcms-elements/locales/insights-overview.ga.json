@@ -56,8 +56,19 @@
   "folderFlagged": "Seiceáil",
   "folderFlaggedLabel": "leathanaigh nach bhfuil i bhfillteán ainmnithe",
   "noFolders": "Níl aon leathanaigh le grúpáil fós.",
-  "laterTitle": "Níos déanaí, le soláthraí léargas ar thaobh an fhreastalaí",
-  "laterHistory": "Torthaí sábháilte agus stair",
-  "laterSchedule": "Athscanadh sceidealaithe",
-  "laterCli": "An tuairisc chéanna ón líne ordaithe"
+  "laterTitle": "Níos déanaí",
+  "laterHistory": "Scanadh roimhe seo",
+  "laterSchedule": "Scanadh arís as a stuaim féin",
+  "laterCli": "An tuairisc chéanna ón líne ordaithe",
+  "needsServer": "Teastaíonn freastalaí",
+  "pastScans": "Scanadh roimhe seo",
+  "pastScansHint": "Iomláin gach scanta den suíomh iomlán, ceann in aghaidh an lae",
+  "measureScore": "Sláinte an tsuímh",
+  "measureFix": "Seiceáil leathanaigh: le deisiú",
+  "rescanLabel": "Scan arís",
+  "rescanHelp": "Ritheann sé sa chúlra nuair a osclaíonn duine an suíomh seo lena chur in eagar agus an scanadh deireanach chomh sean seo.",
+  "rescanOff": "Nuair a iarraim amháin",
+  "rescanDay": "Tar éis lae",
+  "rescanWeek": "Tar éis seachtaine",
+  "rescanMonth": "Tar éis 30 lá"
 }

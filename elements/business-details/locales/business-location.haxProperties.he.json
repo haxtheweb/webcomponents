@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "מיקום העסק",
+    "description": "הכתובת, קישור להוראות הגעה ומפה. מתעדכן לפי הבלוק „פרטי העסק”."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "כותרת",
+        "description": "מוצגת מעל הכתובת.",
+        "property": "heading"
+      },
+      {
+        "title": "בלי המפה",
+        "description": "הצגת הכתובת והוראות ההגעה בלבד.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

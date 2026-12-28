@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL resursă",
-        "description": "Adresa paginii web de încorporat."
+        "description": "Adresa paginii web de încorporat.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Înălțime",
-        "description": "Înălțimea paginii încorporate."
+        "description": "Înălțimea paginii încorporate.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Lățime",
-        "description": "Lățimea paginii încorporate."
+        "description": "Lățimea paginii încorporate.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fișierul furnizorului de laboratoare",
+        "description": "Pentru un laborator în browser: fișierul furnizorului, o adresă care se termină cu /.well-known/lab-supplier.json. Apoi folosește Verifică laboratoarele din bloc pentru a alege unul. Cursanții văd de ce are nevoie laboratorul și îl pornesc singuri.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laborator",
+        "description": "Se completează când alegi un laborator în bloc.",
+        "property": "lab"
+      },
+      {
+        "title": "Versiunea laboratorului",
+        "description": "Păstrează laboratorul la o singură versiune, de exemplu 1.2.0. Lasă gol pentru versiunea actuală.",
+        "property": "version"
+      },
+      {
         "title": "Permite formulare",
-        "description": "Permite paginii încorporate să trimită formulare."
+        "description": "Permite paginii încorporate să trimită formulare.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Permite ferestre pop-up",
-        "description": "Permite paginii încorporate să deschidă ferestre pop-up și file noi."
+        "description": "Permite paginii încorporate să deschidă ferestre pop-up și file noi.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Permite dialoguri",
-        "description": "Permite paginii încorporate să afișeze dialoguri de alertă, confirmare și imprimare."
+        "description": "Permite paginii încorporate să afișeze dialoguri de alertă, confirmare și imprimare.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Permite descărcări",
-        "description": "Permite paginii încorporate să descarce fișiere."
+        "description": "Permite paginii încorporate să descarce fișiere.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Permite aplicațiile de pe acest computer",
-        "description": "Permite paginii încorporate să ceară acces la aplicații de pe computerul sau rețeaua vizitatorului, cum ar fi un AI local. Browserul îl întreabă mai întâi pe vizitator."
+        "description": "Permite paginii încorporate să ceară acces la aplicații de pe computerul sau rețeaua vizitatorului, cum ar fi un AI local. Browserul îl întreabă mai întâi pe vizitator.",
+        "property": "localNetwork"
       }
     ]
   }

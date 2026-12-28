@@ -1,0 +1,15 @@
+{
+  "hours": "Waktu operasi",
+  "visit": "Kunjungi kami",
+  "contact": "Hubungi",
+  "openUntil": "Buka sehingga {time}",
+  "opensToday": "Tutup, dibuka pada {time}",
+  "opensTomorrow": "Tutup, dibuka esok pada {time}",
+  "opensOn": "Tutup, dibuka {day} pada {time}",
+  "closed": "Tutup",
+  "getDirections": "Dapatkan arah",
+  "mapOf": "Peta {place}",
+  "nothingYet": "Tambah blok Butiran perniagaan pada halaman ini atau pada pengaki, dan butirannya dipaparkan di sini.",
+  "readReviews": "Baca ulasan tentang kami",
+  "readReviewsOn": "Baca ulasan tentang kami di {site}"
+}

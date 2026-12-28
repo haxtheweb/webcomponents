@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "د پلټنې سرلیک"
+        "title": "د پلټنې سرلیک",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "پلټنه",
-        "description": "هغه پرامپټ چې د پیل پر پرده ښکاري. لوبغاړي ته ووایاست چې دا سفر د څه لپاره دی."
+        "description": "هغه پرامپټ چې د پیل پر پرده ښکاري. لوبغاړي ته ووایاست چې دا سفر د څه لپاره دی.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "مفهومونه",
-        "description": "هر مفهوم په نقشه کې یو ټایل دی."
+        "description": "هر مفهوم په نقشه کې یو ټایل دی.",
+        "properties": [
+          {
+            "title": "نوم",
+            "property": "label"
+          },
+          {
+            "title": "د ټایل توري",
+            "description": "په ټایل تر ۳ تورو پورې. د لومړي توري کارولو لپاره یې خالي پرېږدئ.",
+            "property": "glyph"
+          },
+          {
+            "title": "لنډه جمله چې له موندلو وروسته ښودل کېږي",
+            "property": "link"
+          },
+          {
+            "title": "دا څه دي",
+            "description": "یوه یا دوه جملې چې کله کرکټر ورسره ولګېږي ښودل کېږي.",
+            "property": "text"
+          },
+          {
+            "title": "د نورو معلوماتو لینک",
+            "description": "اختیاري. ویب پته چې په https:// یا / پیلېږي",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "منځنی لیبل",
-        "description": "هغه نظر چې ټول مفهومونه ورته رسېږي."
+        "description": "هغه نظر چې ټول مفهومونه ورته رسېږي.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "د لوبې وروسته",
-        "description": "اختیاري. د پای په پینل کې د پرامپټ کاپي بکس ستاسو د خپلو منځپانګې سره بدلوي، لکه بل ګام یا لینک."
+        "description": "اختیاري. د پای په پینل کې د پرامپټ کاپي بکس ستاسو د خپلو منځپانګې سره بدلوي، لکه بل ګام یا لینک.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "د لوبې وروسته اضافي تڼۍ",
-        "description": "اختیاري. تڼۍ یا لینکونه چې د پای په پینل کې د بیا لوبه وکړئ سره ښکاري."
+        "description": "اختیاري. تڼۍ یا لینکونه چې د پای په پینل کې د بیا لوبه وکړئ سره ښکاري.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "د کرکټر تخم",
-        "description": "هر متن. ورته تخم تل ورته کرکټر جوړوي. دا همغه تخم دی چې HAX اوتار یې کاروي."
+        "description": "هر متن. ورته تخم تل ورته کرکټر جوړوي. دا همغه تخم دی چې HAX اوتار یې کاروي.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "د ننوتلي کس کرکټر وکاروئ",
-        "description": "کله چې څوک HAX ته ننوتلی وي، کرکټر د هغه د خپل اوتار په څېر ښکاري. نور ټول پورتنی تخم ګوري."
+        "description": "کله چې څوک HAX ته ننوتلی وي، کرکټر د هغه د خپل اوتار په څېر ښکاري. نور ټول پورتنی تخم ګوري.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "د کرکټر خولۍ",
         "options": {
           "none": "هیڅ",
@@ -62,37 +86,38 @@
           "party": "محفل",
           "pirate": "سمندري ډاکو",
           "watermelon": "تربوز"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "د پای سرلیک"
+        "title": "د پای سرلیک",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "د پای پیغام"
+        "title": "د پای پیغام",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "د پرامپټ پورتنۍ کرښه",
-        "description": "د ډیفالټ کرښې لپاره یې خالي پرېږدئ."
+        "description": "د ډیفالټ کرښې لپاره یې خالي پرېږدئ.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "د کاپي کولو پرامپټ",
-        "description": "د پای په پینل کې د کاپي تڼۍ سره ښودل کېږي. د بکس د پټولو لپاره یې پاک کړئ."
+        "description": "د پای په پینل کې د کاپي تڼۍ سره ښودل کېږي. د بکس د پټولو لپاره یې پاک کړئ.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "د لوبې نوم",
-        "description": "دا لوبه د پرمختګ پېښو او د OER Schema مارک اپ کې نومولو لپاره."
+        "description": "دا لوبه د پرمختګ پېښو او د OER Schema مارک اپ کې نومولو لپاره.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "د لوبې ID",
-        "description": "اختیاري. دا لوبه د پرمختګ په پېښو کې د پاڼې له نورو لوبو جلا کوي."
+        "description": "اختیاري. دا لوبه د پرمختګ په پېښو کې د پاڼې له نورو لوبو جلا کوي.",
+        "property": "gameId"
       }
     ]
   }

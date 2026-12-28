@@ -6,6 +6,9 @@
   "next": "ቀጣይ",
   "nextSites": "ቀጣይ ድረ-ገጾች",
   "viewNextSites": "በካሩሰሉ ውስጥ ቀጣይ ድረ-ገጾችን ተመልከት",
+  "sitesShown": "የሚታዩ ድረ-ገጾች፦ {count}",
+  "sitesFailed": "ድረ-ገጾችዎ ሊጫኑ አልቻሉም።",
+  "tryAgain": "እንደገና ሞክር",
   "noResults": "ምንም ውጤቶች የሉም",
   "noResultsCreateNewSite": "ምንም ውጤቶች የሉም፣ አዲስ ድረ-ገጽ ይፍጠሩ!",
   "noArchivedSites": "በማኅደር የተቀመጡ ጣቢያዎች የሉም"

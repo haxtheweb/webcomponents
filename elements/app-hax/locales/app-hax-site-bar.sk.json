@@ -56,5 +56,7 @@
   "siteArchived": "Stránka archivovaná: {title}",
   "restoreSiteTitle": "Obnoviť {title}?",
   "restoreSiteMessage": "{title} sa vráti medzi vaše aktívne stránky.",
-  "restoreSiteConfirm": "Obnoviť stránku"
+  "restoreSiteConfirm": "Obnoviť stránku",
+  "changeAddress": "Zmeniť adresu",
+  "siteAddressChanged": "Adresa zmenená: {title}"
 }

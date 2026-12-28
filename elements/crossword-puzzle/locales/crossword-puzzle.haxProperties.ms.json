@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Tajuk",
-        "description": "Tajuk atau soalan yang dipaparkan di atas silang kata."
+        "description": "Tajuk atau soalan yang dipaparkan di atas silang kata.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Perkataan",
-        "description": "Setiap perkataan dan klunya. Grid dijana daripada senarai ini: perkataan terpanjang diletakkan dahulu dan yang lain menyilanginya pada huruf yang dikongsi."
+        "description": "Setiap perkataan dan klunya. Grid dijana daripada senarai ini: perkataan terpanjang diletakkan dahulu dan yang lain menyilanginya pada huruf yang dikongsi.",
+        "properties": [
+          {
+            "title": "Perkataan",
+            "description": "Jawapannya. Ruang dan tanda baca tidak dimasukkan ke dalam grid.",
+            "property": "label"
+          },
+          {
+            "title": "Klu",
+            "description": "Apa yang dibaca pelajar untuk meneka perkataan itu.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Cubaan",
-        "description": "Berapa kali pelajar boleh menyemak. 0 bermaksud tanpa had."
+        "description": "Berapa kali pelajar boleh menyemak. 0 bermaksud tanpa had.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Warna aksen",
-        "description": "Warna pilihan untuk cip pengepala, perkataan aktif dan butang tindakan."
+        "description": "Warna pilihan untuk cip pengepala, perkataan aktif dan butang tindakan.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Boleh dilipat",
-        "description": "Tunjukkan silang kata ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya."
+        "description": "Tunjukkan silang kata ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Mula dalam keadaan dilipat",
-        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan tajuk dan statusnya."
+        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan tajuk dan statusnya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format penggredan",
-        "description": "OER Schema: format penggredan untuk penilaian ini (cth. mata, huruf, peratus, penyiapan)."
+        "description": "OER Schema: format penggredan untuk penilaian ini (cth. mata, huruf, peratus, penyiapan).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objektif pembelajaran",
-        "description": "OER Schema: objektif pembelajaran yang dikaitkan dengan penilaian ini."
+        "description": "OER Schema: objektif pembelajaran yang dikaitkan dengan penilaian ini.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nama kuiz",
-        "description": "Nama kuiz yang digunakan untuk pengenalan xAPI dalam sistem analitik."
+        "description": "Nama kuiz yang digunakan untuk pengenalan xAPI dalam sistem analitik.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus yang dimaksudkan untuk penilaian ini."
+        "description": "OER Schema: kursus yang dimaksudkan untuk penilaian ini.",
+        "property": "forCourse"
       }
     ]
   }

@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Senarai harga",
+    "description": "Barang dan harganya, disusun seperti menu bercetak."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Tajuk",
+        "description": "Nama bahagian senarai ini, seperti Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Baris di bawah tajuk",
+        "description": "Sesuatu yang benar tentang semua di dalamnya, seperti Semua piza berukuran 14 inci.",
+        "property": "intro"
+      },
+      {
+        "title": "Lajur",
+        "description": "Dua lajur pada skrin lebar.",
+        "options": {
+          "1": "Satu",
+          "2": "Dua"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

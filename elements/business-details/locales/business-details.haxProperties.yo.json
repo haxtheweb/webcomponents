@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Àlàyé ìṣòwò",
+    "description": "Wákàtí, àdírẹ́sì, fóònù àti ìjápọ̀ ìbéèrè ọjà ti ìṣòwò kékeré. Fi sí ìsàlẹ̀ ojú-ìwé lẹ́ẹ̀kan, yóò sì hàn lórí gbogbo ojú-ìwé."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Orúkọ ìṣòwò",
+        "description": "Orúkọ tó wà lórí àmì ìkọ̀wé ilé ìtajà.",
+        "property": "name"
+      },
+      {
+        "title": "Irú ìṣòwò",
+        "description": "Ó ń sọ fún àwọn ẹ̀rọ ìwádìí ohun tó jẹ́.",
+        "options": {
+          "LocalBusiness": "Ìṣòwò àdúgbò",
+          "Restaurant": "Ilé oúnjẹ",
+          "CafeOrCoffeeShop": "Káfè tàbí ilé kọfí",
+          "Bakery": "Ilé búrẹ́dì",
+          "BarOrPub": "Ilé ọtí",
+          "Store": "Ilé ìtajà",
+          "HairSalon": "Ilé ìṣerun tàbí onígbàjámọ̀",
+          "AutoRepair": "Àtúnṣe ọkọ̀",
+          "ExerciseGym": "Ilé eré ìdárayá",
+          "HomeAndConstructionBusiness": "Iṣẹ́ ilé",
+          "ProfessionalService": "Iṣẹ́ amọṣẹ́dunjú"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Àwọn wákàtí iṣẹ́",
+        "description": "Àwọn ọjọ́, lẹ́yìn náà àkókò, pẹ̀lú àmì semicolon láàárín wọn: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Lo kọ́mà fún ìṣílẹ̀ méjì ní ọjọ́ kan.",
+        "property": "hours"
+      },
+      {
+        "title": "Agbègbè àkókò",
+        "description": "Ibi tí a ti ń ka wákàtí, bíi America/New_York. A ń lò ó láti sọ bóyá ó ṣí báyìí.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Fóònù",
+        "description": "A fi hàn bí a ṣe kọ ọ́, yóò sì pè é tí a bá tẹ̀ ẹ́.",
+        "property": "phone"
+      },
+      {
+        "title": "Ímeèlì",
+        "description": "Àdírẹ́sì tí ènìyàn lè kọ̀wé sí.",
+        "property": "email"
+      },
+      {
+        "title": "Àdírẹ́sì òpópónà",
+        "description": "Nọ́mbà àti òpópónà.",
+        "property": "street"
+      },
+      {
+        "title": "Ìlú",
+        "description": "Ìlú kékeré tàbí ńlá.",
+        "property": "city"
+      },
+      {
+        "title": "Ìpínlẹ̀ tàbí ẹkùn",
+        "description": "Bí a ṣe ń kọ ọ́ lórí lẹ́tà.",
+        "property": "region"
+      },
+      {
+        "title": "Kóòdù ìfìwéránṣẹ́",
+        "description": "ZIP tàbí kóòdù ìfìwéránṣẹ́.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Ìjápọ̀ ìbéèrè ọjà tàbí ìforúkọsílẹ̀",
+        "description": "Ibi tí ènìyàn ti ń béèrè ọjà, fi àyè pamọ́ tàbí forúkọsílẹ̀.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Ọ̀rọ̀ bọ́tìnnì ìbéèrè ọjà",
+        "description": "Bíi Béèrè lórí ayélujára tàbí Fi tábìlì pamọ́.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Ìjápọ̀ àgbéyẹ̀wò",
+        "description": "Ibi tí ènìyàn ti ń ka àti fi àgbéyẹ̀wò sílẹ̀ nípa rẹ, bíi ojú-ìwé rẹ lórí Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Ojú-òpó àgbéyẹ̀wò",
+        "description": "Orúkọ ojú-òpó yẹn, bíi Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

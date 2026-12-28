@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Suti"
+        "title": "Suti",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Qallariy P'unchaw"
+        "title": "Qallariy P'unchaw",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Tukukuy P'unchaw (Munaspalla)"
+        "title": "Tukukuy P'unchaw (Munaspalla)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Tupaq Atiykuna",
-        "description": "+ botonta akllay atiykunata yapayta qallarinapaq"
+        "description": "+ botonta akllay atiykunata yapayta qallarinapaq",
+        "properties": [
+          {
+            "title": "Yachay",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

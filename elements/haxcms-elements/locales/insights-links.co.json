@@ -101,5 +101,14 @@
   "result": "Risultatu",
   "noProblems": "Ogni ligame esternu verificatu hà rispostu.",
   "noOutsideToCheck": "Nisunu ligame esternu à verificà.",
-  "linkFindingsHint": "Da i liami di ogni pagina è l'indirizzi di e pagine di u situ"
+  "linkFindingsHint": "Da i liami di ogni pagina è l'indirizzi di e pagine di u situ",
+  "needsServer": "Richiede un servitore",
+  "recheckLabel": "Verificà torna i ligami esterni",
+  "recheckHelp": "Gira in sfondulu quandu qualchissia chì pò mudificà stu situ l’apre. I ligami chì funziunavanu è anu piantatu si mostranu in a campana di u tavulinu di cumandu.",
+  "recheckOff": "Mai",
+  "recheck7": "Ogni settimana",
+  "recheck30": "Ogni mese",
+  "recheck90": "Ogni 3 mesi",
+  "lastChecked": "Ultima verificazione u {date}",
+  "stoppedOn": "Ùn funziona più dapoi u {date}"
 }

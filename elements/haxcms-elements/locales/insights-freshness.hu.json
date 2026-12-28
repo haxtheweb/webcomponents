@@ -87,5 +87,13 @@
   "remindersText": "Emlékeztetők a(z) {days} napja nem érintett oldalakhoz.",
   "remindersTextYear": "Emlékeztetők az egy éve nem érintett oldalakhoz.",
   "timelineDatesHint": "Az oldalak létrehozásának és utolsó módosításának időpontja alapján",
-  "noDatedChanges": "Még nincsenek dátummal ellátott módosítások"
+  "noDatedChanges": "Még nincsenek dátummal ellátott módosítások",
+  "needsServer": "Szervert igényel",
+  "remindersHelp": "A munkapadon lévő csengő jelzi, ha közzétett oldalakat ennyi ideje nem mentettek.",
+  "remindLabel": "Emlékeztessen az ennyi ideje nem mentett oldalakra",
+  "remindOff": "Soha",
+  "remind90": "3 hónap",
+  "remind180": "6 hónap",
+  "remind365": "Egy év",
+  "remind730": "2 év"
 }

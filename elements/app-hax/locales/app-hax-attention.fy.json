@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "It downloaden fan de side is stoppe",
   "jobProgress": "{title}: fuortgong",
   "nothingShownHidden": "Neat hat jo omtinken nedich ({count} ferburgen)",
-  "onlyNews": "Neat hat jo omtinken nedich. Nij yn Wat is der nij: {count}"
+  "onlyNews": "Neat hat jo omtinken nedich. Nij yn Wat is der nij: {count}",
+  "stalePages": "{count} siden al {days} dagen net bewarre",
+  "stalePagesOne": "1 side al {days} dagen net bewarre",
+  "brokenLinks": "{count} eksterne keppelings wurkje net mear",
+  "brokenLinksOne": "1 eksterne keppeling wurket net mear"
 }

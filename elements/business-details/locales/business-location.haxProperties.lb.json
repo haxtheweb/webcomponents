@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Standuert vum Geschäft",
+    "description": "D'Adress, e Link fir de Wee an eng Kaart. Folgt dem Block „Geschäftsdetailer“."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Iwwerschrëft",
+        "description": "Gëtt iwwer der Adress ugewisen.",
+        "property": "heading"
+      },
+      {
+        "title": "Kaart ewechloossen",
+        "description": "Nëmmen d'Adress an de Wee weisen.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

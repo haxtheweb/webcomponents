@@ -1,0 +1,15 @@
+{
+  "hours": "Iiyure zokuvula",
+  "visit": "Sindwendwele",
+  "contact": "Qhagamshelana nathi",
+  "openUntil": "Kuvuliwe kude kube ngu-{time}",
+  "opensToday": "Kuvaliwe, kuvulwa ngo-{time}",
+  "opensTomorrow": "Kuvaliwe, kuvulwa ngomso ngo-{time}",
+  "opensOn": "Kuvaliwe, kuvulwa nge-{day} ngo-{time}",
+  "closed": "Kuvaliwe",
+  "getDirections": "Fumana indlela eya khona",
+  "mapOf": "Imephu ye-{place}",
+  "nothingYet": "Yongeza ibhloko yeenkcukacha zeshishini kweli phepha okanye kunyawo lwephepha, iinkcukacha zayo ziya kubonakala apha.",
+  "readReviews": "Funda izimvo ngathi",
+  "readReviewsOn": "Funda izimvo ngathi ku-{site}"
+}

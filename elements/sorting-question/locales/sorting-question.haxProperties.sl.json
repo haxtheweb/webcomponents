@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vprašanje",
-        "description": "Glava vprašanja."
+        "description": "Glava vprašanja.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Postavitev",
         "description": "Seznam: odgovori, zloženi v vrstice. Slikovne kartice: vrsta kartic, ki se prelomi, vsaka s svojo sliko in gumboma za premik prej / pozneje.",
         "options": {
           "": "Seznam",
           "cards": "Slikovne kartice"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Odgovori",
-        "description": "Vrstni red odgovorov določa pravilno zaporedje."
+        "description": "Vrstni red odgovorov določa pravilno zaporedje.",
+        "properties": [
+          {
+            "title": "Odgovor",
+            "property": "label"
+          },
+          {
+            "title": "Slika",
+            "description": "Slika, prikazana ob tem odgovoru.",
+            "property": "image"
+          },
+          {
+            "title": "Nadomestno besedilo slike",
+            "description": "Nadomestno besedilo za sliko.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Zložljivo",
-        "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Ko odprete eno, se druga zložljiva vprašanja ob njej zaprejo."
+        "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Ko odprete eno, se druga zložljiva vprašanja ob njej zaprejo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Začni zloženo",
-        "description": "Če je zložljivo, začni kot zaprto vrstico, ki prikazuje samo vprašanje in njegovo stanje."
+        "description": "Če je zložljivo, začni kot zaprto vrstico, ki prikazuje samo vprašanje in njegovo stanje.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Oblika ocenjevanja",
-        "description": "OER Schema: oblika ocenjevanja za to preverjanje (npr. točke, ocena, odstotki, dokončanje)."
+        "description": "OER Schema: oblika ocenjevanja za to preverjanje (npr. točke, ocena, odstotki, dokončanje).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Učni cilj",
-        "description": "OER Schema: učni cilj, povezan s tem preverjanjem."
+        "description": "OER Schema: učni cilj, povezan s tem preverjanjem.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ime kviza",
-        "description": "Ime kviza, uporabljeno za identifikacijo xAPI v analitičnih sistemih."
+        "description": "Ime kviza, uporabljeno za identifikacijo xAPI v analitičnih sistemih.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Tečaj",
-        "description": "OER Schema: tečaj, za katerega je to preverjanje namenjeno."
+        "description": "OER Schema: tečaj, za katerega je to preverjanje namenjeno.",
+        "property": "forCourse"
       }
     ]
   }

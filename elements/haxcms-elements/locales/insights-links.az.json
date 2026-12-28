@@ -101,5 +101,14 @@
   "result": "Nəticə",
   "noProblems": "Yoxlanılan hər xarici keçid cavab verdi.",
   "noOutsideToCheck": "Yoxlanılacaq xarici keçid yoxdur.",
-  "linkFindingsHint": "Hər səhifədəki keçidlərdən və saytın səhifələrinin ünvanlarından"
+  "linkFindingsHint": "Hər səhifədəki keçidlərdən və saytın səhifələrinin ünvanlarından",
+  "needsServer": "Server tələb edir",
+  "recheckLabel": "Xarici keçidləri yenidən yoxla",
+  "recheckHelp": "Bu saytı redaktə edə bilən biri onu açdıqda arxa fonda işləyir. Əvvəl işləyib dayanmış keçidlər idarə panelindəki zəngdə görünür.",
+  "recheckOff": "Heç vaxt",
+  "recheck7": "Hər həftə",
+  "recheck30": "Hər ay",
+  "recheck90": "Hər 3 aydan bir",
+  "lastChecked": "Son yoxlama: {date}",
+  "stoppedOn": "İşləmədiyi tarix: {date}"
 }

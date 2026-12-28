@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "כותרת המשימה"
+        "title": "כותרת המשימה",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "משימה",
-        "description": "ההנחיה במסך הפתיחה."
+        "description": "ההנחיה במסך הפתיחה.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "מושגים",
-        "description": "את הטובים תופסים, מעל הרעים קופצים."
+        "description": "את הטובים תופסים, מעל הרעים קופצים.",
+        "properties": [
+          {
+            "title": "שם",
+            "property": "label"
+          },
+          {
+            "title": "טוב או רע",
+            "options": {
+              "good": "טוב",
+              "bad": "רע"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "למה זה טוב או רע",
+            "description": "מוצג כשהדמות פוגשת אותו ושוב בסיכום.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "משך הריצה בשניות",
-        "description": "בערך כמה זמן נמשכת הריצה במהירות רגילה."
+        "description": "בערך כמה זמן נמשכת הריצה במהירות רגילה.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "אחרי המשחק",
-        "description": "אופציונלי. מחליף את תיבת העתקת ההנחיה בלוח הסיום בתוכן משלכם, כמו צעד הבא או קישור."
+        "description": "אופציונלי. מחליף את תיבת העתקת ההנחיה בלוח הסיום בתוכן משלכם, כמו צעד הבא או קישור.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "כפתורים נוספים אחרי המשחק",
-        "description": "אופציונלי. כפתורים או קישורים שמוצגים לצד לשחק שוב בלוח הסיום."
+        "description": "אופציונלי. כפתורים או קישורים שמוצגים לצד לשחק שוב בלוח הסיום.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "זרע הדמות",
-        "description": "כל טקסט. אותו זרע תמיד יוצר את אותה דמות. זה אותו זרע שבו משתמש האווטאר של HAX."
+        "description": "כל טקסט. אותו זרע תמיד יוצר את אותה דמות. זה אותו זרע שבו משתמש האווטאר של HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "שימוש בדמות של האדם המחובר",
-        "description": "כשמישהו מחובר ל-HAX, הדמות נראית כמו האווטאר שלו. כל השאר רואים את הזרע שלמעלה."
+        "description": "כשמישהו מחובר ל-HAX, הדמות נראית כמו האווטאר שלו. כל השאר רואים את הזרע שלמעלה.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "כובע הדמות",
         "options": {
           "none": "ללא",
@@ -62,40 +80,41 @@
           "party": "מסיבה",
           "pirate": "פיראט",
           "watermelon": "אבטיח"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "ציון עובר",
-        "description": "מספר בין 0 ל-1. נשלח עם אירוע ההתקדמות של סיום המשחק כסף ההצלחה."
+        "description": "מספר בין 0 ל-1. נשלח עם אירוע ההתקדמות של סיום המשחק כסף ההצלחה.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "כותרת הסיום"
+        "title": "כותרת הסיום",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "הודעת הסיום"
+        "title": "הודעת הסיום",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "שורה מעל ההנחיה"
+        "title": "שורה מעל ההנחיה",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "הנחיה להעתקה"
+        "title": "הנחיה להעתקה",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "שם המשחק",
-        "description": "נותן שם למשחק הזה באירועי התקדמות ובסימון OER Schema."
+        "description": "נותן שם למשחק הזה באירועי התקדמות ובסימון OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "מזהה המשחק",
-        "description": "אופציונלי. מבדיל בין המשחק הזה לאחרים בדף באירועי התקדמות."
+        "description": "אופציונלי. מבדיל בין המשחק הזה לאחרים בדף באירועי התקדמות.",
+        "property": "gameId"
       }
     ]
   }

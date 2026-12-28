@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Taipitopito pakihi",
+    "description": "Ngā hāora, te wāhitau, te waea me te hono ota o tētahi pakihi iti. Whakanohoia ki te hiku kotahi noa iho, ā, ka puta ki ia whārangi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ingoa pakihi",
+        "description": "Te ingoa kei runga i te tohu.",
+        "property": "name"
+      },
+      {
+        "title": "Momo pakihi",
+        "description": "Ka kī atu ki ngā pūkaha rapu he aha tēnei mea.",
+        "options": {
+          "LocalBusiness": "Pakihi ā-rohe",
+          "Restaurant": "Wharekai",
+          "CafeOrCoffeeShop": "Toa kawhe",
+          "Bakery": "Whare hanga parāoa",
+          "BarOrPub": "Pāparakāuta",
+          "Store": "Toa",
+          "HairSalon": "Toa kuti makawe",
+          "AutoRepair": "Whakatika waka",
+          "ExerciseGym": "Whare whakapakari tinana",
+          "HomeAndConstructionBusiness": "Ratonga ā-kāinga",
+          "ProfessionalService": "Ratonga ngaio"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Ngā hāora",
+        "description": "Ngā rā, kātahi ngā wā, me te tohu piko-kopi i waenga i ngā tāurunga: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Whakamahia te piko mō ngā whakatuwheratanga e rua i te rā kotahi.",
+        "property": "hours"
+      },
+      {
+        "title": "Rohe wā",
+        "description": "Te wāhi e puritia ana ngā hāora, pēnei i America/New_York. Ka whakamahia hei kī mēnā kei te tuwhera ināianei.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Waea",
+        "description": "Ka whakaaturia pērā i te tuhinga, ā, ka waea ina pāngia.",
+        "property": "phone"
+      },
+      {
+        "title": "Īmēra",
+        "description": "He wāhitau e taea ai e te tangata te tuhi mai.",
+        "property": "email"
+      },
+      {
+        "title": "Wāhitau tiriti",
+        "description": "Tau me te tiriti.",
+        "property": "street"
+      },
+      {
+        "title": "Tāone",
+        "description": "Tāone nui, iti rānei.",
+        "property": "city"
+      },
+      {
+        "title": "Te takiwā, te porowini rānei",
+        "description": "Pērā i te tuhinga ki te mēra.",
+        "property": "region"
+      },
+      {
+        "title": "Waehere poutāpeta",
+        "description": "ZIP, waehere poutāpeta rānei.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Hono ota, pukapuka tūru rānei",
+        "description": "Te wāhi e ota ai, e rāhui ai te tangata.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Kupu pātene ota",
+        "description": "Pēnei i te Ota tuihono, Rāhuitia he tēpu rānei.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Hono arotake",
+        "description": "Te wāhi e pānui ai, e waiho arotake ai te tangata mōu, pēnei i tō whārangi i Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Pae arotake",
+        "description": "Te ingoa o taua pae, pēnei i a Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

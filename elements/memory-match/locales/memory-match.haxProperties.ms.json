@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tajuk",
-        "description": "Gesaan yang dipaparkan dalam pengepala, contohnya: Padankan istilah dengan tugasnya."
+        "description": "Gesaan yang dipaparkan dalam pengepala, contohnya: Padankan istilah dengan tugasnya.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pasangan",
-        "description": "Setiap pasangan ialah dua kad yang sepadan, biasanya istilah dan maknanya. Satu sisi memerlukan teks, imej, atau kedua-duanya."
+        "description": "Setiap pasangan ialah dua kad yang sepadan, biasanya istilah dan maknanya. Satu sisi memerlukan teks, imej, atau kedua-duanya.",
+        "properties": [
+          {
+            "title": "Teks kad pertama",
+            "description": "Contohnya istilah.",
+            "property": "a"
+          },
+          {
+            "title": "Imej kad pertama",
+            "description": "Imej kecil pilihan.",
+            "property": "aImage"
+          },
+          {
+            "title": "Penerangan imej kad pertama",
+            "description": "Teks alternatif untuk imej. Diperlukan apabila kad tiada teks.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Teks kad kedua",
+            "description": "Contohnya maksud.",
+            "property": "b"
+          },
+          {
+            "title": "Imej kad kedua",
+            "description": "Imej kecil pilihan.",
+            "property": "bImage"
+          },
+          {
+            "title": "Penerangan imej kad kedua",
+            "description": "Teks alternatif untuk imej. Diperlukan apabila kad tiada teks.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Warna aksen",
-        "description": "Warna pilihan untuk cip pengepala, belakang kad dan butang."
+        "description": "Warna pilihan untuk cip pengepala, belakang kad dan butang.",
+        "property": "accentColor"
       }
     ]
   }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "术语",
-        "description": "读者点来看定义个词或者短语。"
+        "description": "读者点来看定义个词或者短语。",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "定义",
-        "description": "点术语辰光显示个定义。"
+        "description": "点术语辰光显示个定义。",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "弹出框",
-        "description": "用弹出框显示定义，勿内嵌。"
+        "description": "用弹出框显示定义，勿内嵌。",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "链接",
-        "description": "搭搿只术语相关个补充链接列表。"
+        "description": "搭搿只术语相关个补充链接列表。",
+        "properties": [
+          {
+            "title": "链接标题",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

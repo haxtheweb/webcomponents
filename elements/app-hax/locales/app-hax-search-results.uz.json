@@ -6,6 +6,9 @@
   "next": "Keyingi",
   "nextSites": "Keyingi saytlar",
   "viewNextSites": "Karuselda keyingi saytlarni koʻrish",
+  "sitesShown": "Koʻrsatilgan saytlar: {count}",
+  "sitesFailed": "Saytlaringizni yuklab boʻlmadi.",
+  "tryAgain": "Qayta urinish",
   "noResults": "Natija yoʻq",
   "noResultsCreateNewSite": "Natija yoʻq, yangi sayt yarating!",
   "noArchivedSites": "Arxivlangan saytlar yoʻq"

@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ñemuha ñe'ẽme'ẽ",
+    "description": "Mba'épa he'i cliente-kuéra, peteĩ ambue ykére, joaju reheve opaite ne ñe'ẽme'ẽme. Osegui bloque Ñemuha mba'emimi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Moakãha",
+        "description": "Ojehechauka ñe'ẽme'ẽ ári.",
+        "property": "heading"
+      }
+    ]
+  }
+}

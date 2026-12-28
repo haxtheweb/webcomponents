@@ -101,5 +101,14 @@
   "result": "Resultado",
   "noProblems": "Todas as ligazóns externas comprobadas responderon.",
   "noOutsideToCheck": "Non hai ligazóns externas que comprobar.",
-  "linkFindingsHint": "A partir das ligazóns de cada páxina e dos enderezos das páxinas do sitio"
+  "linkFindingsHint": "A partir das ligazóns de cada páxina e dos enderezos das páxinas do sitio",
+  "needsServer": "Necesita un servidor",
+  "recheckLabel": "Volver comprobar as ligazóns externas",
+  "recheckHelp": "Execútase en segundo plano cando alguén que pode editar este sitio o abre. As ligazóns que funcionaban e deixaron de facelo aparecen na campá do panel.",
+  "recheckOff": "Nunca",
+  "recheck7": "Cada semana",
+  "recheck30": "Cada mes",
+  "recheck90": "Cada 3 meses",
+  "lastChecked": "Última comprobación o {date}",
+  "stoppedOn": "Deixou de funcionar o {date}"
 }

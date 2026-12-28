@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Pilt",
-        "description": "Pilt, millele õppijad sildid paigutavad."
+        "description": "Pilt, millele õppijad sildid paigutavad.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatiivtekst",
-        "description": "Kirjeldab pilti inimestele, kes seda näha ei saa. Ära reeda, kuhu sildid käivad."
+        "description": "Kirjeldab pilti inimestele, kes seda näha ei saa. Ära reeda, kuhu sildid käivad.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Pildi pealkiri",
-        "description": "Lühike nähtav pealkiri pildile, kuvatakse selle kohal."
+        "description": "Lühike nähtav pealkiri pildile, kuvatakse selle kohal.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Küsimus",
-        "description": "Mida õppijatel palutakse siltidega teha."
+        "description": "Mida õppijatel palutakse siltidega teha.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Sildid ja alad",
-        "description": "Iga üksus on silt, mida õppijad saavad paigutada. Anna sildile ala nimi, et panna selle ala pildile; ala nimeta silt on üleliigne ja ei kuulu kuhugi. Ala numbrid on protsendid pildist."
+        "description": "Iga üksus on silt, mida õppijad saavad paigutada. Anna sildile ala nimi, et panna selle ala pildile; ala nimeta silt on üleliigne ja ei kuulu kuhugi. Ala numbrid on protsendid pildist.",
+        "properties": [
+          {
+            "title": "Silt",
+            "description": "Tekst, mille õppijad paigutavad.",
+            "property": "label"
+          },
+          {
+            "title": "Tsooni nimi",
+            "description": "Kuidas ekraanilugerid selle sildi tsooni nimetavad, näiteks Ülemine riba. Kirjelda, kus see asub, mitte seda, mis sinna käib. Lisasildi puhul jäta tühjaks.",
+            "property": "zone"
+          },
+          {
+            "title": "Vasakult (%)",
+            "description": "Tsooni kaugus pildi vasakust servast.",
+            "property": "x"
+          },
+          {
+            "title": "Ülalt (%)",
+            "description": "Tsooni kaugus pildi ülemisest servast.",
+            "property": "y"
+          },
+          {
+            "title": "Laius (%)",
+            "description": "Tsooni laius.",
+            "property": "width"
+          },
+          {
+            "title": "Kõrgus (%)",
+            "description": "Tsooni kõrgus.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Pildiallkiri",
-        "description": "Valikuline pildiallkiri, mis kuvatakse pildi all."
+        "description": "Valikuline pildiallkiri, mis kuvatakse pildi all.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Katsed",
-        "description": "Mitu korda õppija saab kontrollida. 0 tähendab piiramatut."
+        "description": "Mitu korda õppija saab kontrollida. 0 tähendab piiramatut.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Sega sildid",
-        "description": "Näita silte igal külastusel erinevas järjekorras."
+        "description": "Näita silte igal külastusel erinevas järjekorras.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Kokkupandav",
-        "description": "Näita seda küsimust reana, mis avaneb ja sulgub. Ühe avamine sulgeb kõrvalolevad teised kokkupandavad küsimused."
+        "description": "Näita seda küsimust reana, mis avaneb ja sulgub. Ühe avamine sulgeb kõrvalolevad teised kokkupandavad küsimused.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Alusta kokkupandult",
-        "description": "Kokkupandavana alusta suletud reana, mis näitab ainult küsimust ja olekut."
+        "description": "Kokkupandavana alusta suletud reana, mis näitab ainult küsimust ja olekut.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Hindamisvorming",
-        "description": "OER Schema: selle hindamise hindamisvorming (nt punktid, täht, protsent, sooritus)."
+        "description": "OER Schema: selle hindamise hindamisvorming (nt punktid, täht, protsent, sooritus).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Õpieesmärk",
-        "description": "OER Schema: selle hindamisega seotud õpieesmärk."
+        "description": "OER Schema: selle hindamisega seotud õpieesmärk.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Viktoriini nimi",
-        "description": "Viktoriini nimi, mida kasutatakse xAPI-tuvastuseks analüütikasüsteemides."
+        "description": "Viktoriini nimi, mida kasutatakse xAPI-tuvastuseks analüütikasüsteemides.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus, mille jaoks see hindamine on mõeldud."
+        "description": "OER Schema: kursus, mille jaoks see hindamine on mõeldud.",
+        "property": "forCourse"
       }
     ]
   }

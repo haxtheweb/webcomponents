@@ -87,5 +87,13 @@
   "remindersText": "በ{days} ቀናት ውስጥ ላልተነኩ ገጾች አስታዋሾች።",
   "remindersTextYear": "በአንድ ዓመት ውስጥ ላልተነኩ ገጾች አስታዋሾች።",
   "timelineDatesHint": "እያንዳንዱ ገጽ ከተሰራበትና ለመጨረሻ ጊዜ ከተለወጠበት ጊዜ",
-  "noDatedChanges": "እስካሁን ቀን ያላቸው ለውጦች የሉም"
+  "noDatedChanges": "እስካሁን ቀን ያላቸው ለውጦች የሉም",
+  "needsServer": "አገልጋይ ያስፈልገዋል",
+  "remindersHelp": "የታተሙ ገጾች ለዚህን ያህል ጊዜ ካልተቀመጡ በሥራ ጠረጴዛዎ ላይ ያለው ደወል ይነግርዎታል።",
+  "remindLabel": "ለዚህን ያህል ጊዜ ስላልተቀመጡ ገጾች አስታውሰኝ",
+  "remindOff": "በፍጹም",
+  "remind90": "3 ወር",
+  "remind180": "6 ወር",
+  "remind365": "አንድ ዓመት",
+  "remind730": "2 ዓመት"
 }

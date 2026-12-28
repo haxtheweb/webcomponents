@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Dəst manifesti",
-        "description": ".pptx faylını buraya atın və o, avtomatik olaraq slayd dəstinə çevriləcək. Sahə alınan deck.json yoluna təyin olunur."
+        "description": ".pptx faylını buraya atın və o, avtomatik olaraq slayd dəstinə çevriləcək. Sahə alınan deck.json yoluna təyin olunur.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Səsləndirmə",
-        "description": "Hər slayd üzərində dediklərinizi yazın və ya yükləyin, istəyə bağlı WebVTT altyazı faylı ilə. Slayd özünü izah edirsə, onu boş qoyun."
+        "description": "Hər slayd üzərində dediklərinizi yazın və ya yükləyin, istəyə bağlı WebVTT altyazı faylı ilə. Slayd özünü izah edirsə, onu boş qoyun.",
+        "properties": [
+          {
+            "title": "Slayd",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "Burada yazın və ya mp3 yükləyin.",
+            "property": "audio"
+          },
+          {
+            "title": "Altyazı faylı (WebVTT)",
+            "description": "İstəyə bağlı: .vtt faylından vaxtlı altyazılar.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Səsləndirməsiz slaydlarda saniyələr",
-        "description": "Mühazirə oxunanda heç nə yazılmamış slaydın ekranda nə qədər qaldığı. Boş qaldıqda 10."
+        "description": "Mühazirə oxunanda heç nə yazılmamış slaydın ekranda nə qədər qaldığı. Boş qaldıqda 10.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Səsləndirmə düzümü",
         "description": "Səsləndirmə pleyerinin yeri: slaydın altında, və ya geniş ekranlarda və tam ekranda onun yanında. Öyrənənlər bunu Düzüm bölməsindən dəyişə bilər.",
         "options": {
           "below": "Slaydın altında",
           "side": "Slaydın yanında"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Slayd dəsti ID-si",
-        "description": "Yalnız səhifədə birdən çox slayd dəsti olduqda lazımdır ki, slayd keçidləri fərqli qalsın"
+        "description": "Yalnız səhifədə birdən çox slayd dəsti olduqda lazımdır ki, slayd keçidləri fərqli qalsın",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Endirməyə icazə ver",
-        "description": "Pleyer idarəetmələrində orijinal PowerPoint faylı üçün endirmə düyməsini göstərin"
+        "description": "Pleyer idarəetmələrində orijinal PowerPoint faylı üçün endirmə düyməsini göstərin",
+        "property": "downloadable"
       }
     ]
   }

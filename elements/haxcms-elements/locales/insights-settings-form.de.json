@@ -1,0 +1,9 @@
+{
+  "save": "Speichern",
+  "saving": "Wird gespeichert…",
+  "useDefaults": "Standardwerte verwenden",
+  "saved": "Gespeichert",
+  "saveFailed": "Diese Einstellungen konnten nicht gespeichert werden.",
+  "wholeNumber": "{label}: eine ganze Zahl von {min} bis {max}",
+  "daysOption": "{n} Tage"
+}

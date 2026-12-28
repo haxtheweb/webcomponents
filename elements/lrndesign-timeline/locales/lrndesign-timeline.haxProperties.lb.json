@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titel vum Zäitstrahl",
-        "description": "En Titel fir d'Zäitlinn."
+        "description": "En Titel fir d'Zäitlinn.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Beschreiwung vun der Zäitlinn",
-        "description": "Optionalen Text, deen d'Zäitlinn beschreift."
+        "description": "Optionalen Text, deen d'Zäitlinn beschreift.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Evenementer vun der Zäitlinn",
-        "description": "D'Evenementer an der Zäitlinn"
+        "description": "D'Evenementer an der Zäitlinn",
+        "properties": [
+          {
+            "title": "Iwwerschrëft vum Evenement",
+            "description": "D'Iwwerschrëft fir d'Evenement.",
+            "property": "heading"
+          },
+          {
+            "title": "Detailer vum Evenement",
+            "description": "Den Haapttext mat den Detailer vum Evenement.",
+            "property": "details"
+          },
+          {
+            "title": "Bild vum Evenement",
+            "description": "De Wee vum Bild.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alt-Text vum Bild vum Evenement",
+            "description": "Den Alt-Text vum Bild (fir d'Accessibilitéit).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Akzentfaarf",
-        "description": "Eng optional Akzentfaarf."
+        "description": "Eng optional Akzentfaarf.",
+        "property": "accentColor"
       }
     ]
   }

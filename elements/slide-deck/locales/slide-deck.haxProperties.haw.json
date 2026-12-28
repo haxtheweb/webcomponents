@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Papa kuhikuhi puʻu",
-        "description": "E hāʻule i kekahi faila .pptx a hoʻololi ʻakomi ʻia i puʻu paʻi kiʻi. Hoʻonoho ʻia ke kahua i ke ala deck.json i loaʻa."
+        "description": "E hāʻule i kekahi faila .pptx a hoʻololi ʻakomi ʻia i puʻu paʻi kiʻi. Hoʻonoho ʻia ke kahua i ke ala deck.json i loaʻa.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Ka haʻi ʻōlelo",
-        "description": "Hoʻopaʻa a hoʻouka paha i kāu e ʻōlelo ai ma luna o kēlā me kēia kiʻi paheʻe, me kahi faila kākau lepe WebVTT koho. Waiho hakahaka i kekahi kiʻi paheʻe inā wehewehe ʻo ia iā ia iho."
+        "description": "Hoʻopaʻa a hoʻouka paha i kāu e ʻōlelo ai ma luna o kēlā me kēia kiʻi paheʻe, me kahi faila kākau lepe WebVTT koho. Waiho hakahaka i kekahi kiʻi paheʻe inā wehewehe ʻo ia iā ia iho.",
+        "properties": [
+          {
+            "title": "Paheʻe",
+            "property": "title"
+          },
+          {
+            "title": "Leo",
+            "description": "E hoʻopaʻa ma ʻaneʻi a i ʻole e hoʻouka i kahi mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Faila kāpena (WebVTT)",
+            "description": "Koho: nā kāpena me ka manawa mai kahi faila .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Nā kekona ma nā paheʻe me ka haʻi ʻole",
-        "description": "Ka lōʻihi e kū ai kahi paheʻe me ka mea i hoʻopaʻa ʻole ʻia i ka wā e pāʻani ana ka haʻiʻōlelo. 10 inā waiho hakahaka ʻia."
+        "description": "Ka lōʻihi e kū ai kahi paheʻe me ka mea i hoʻopaʻa ʻole ʻia i ka wā e pāʻani ana ka haʻiʻōlelo. 10 inā waiho hakahaka ʻia.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Hoʻonohonoho o ka haʻi",
         "description": "Kahi e noho ai ka mea pāʻani haʻi: ma lalo o ka paheʻe, a i ʻole ma kona ʻaoʻao ma nā pale ākea a ma ka pale piha. Hiki i nā haumāna ke hoʻololi mai Hoʻonohonoho.",
         "options": {
           "below": "Ma lalo o ka paheʻe",
           "side": "Ma ka ʻaoʻao o ka paheʻe"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID o ka pūʻulu paheʻe",
-        "description": "Pono wale nō inā he ʻoi aku ma mua o hoʻokahi pūʻulu paheʻe ma kahi ʻaoʻao, i mau ʻokoʻa nā loulou paheʻe"
+        "description": "Pono wale nō inā he ʻoi aku ma mua o hoʻokahi pūʻulu paheʻe ma kahi ʻaoʻao, i mau ʻokoʻa nā loulou paheʻe",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "ʻAe i ka hoʻoiho",
-        "description": "Hōʻike i ke pihi hoʻoiho no ka faila PowerPoint kumu ma nā mana hoʻokele o ka mea hoʻokani"
+        "description": "Hōʻike i ke pihi hoʻoiho no ka faila PowerPoint kumu ma nā mana hoʻokele o ka mea hoʻokani",
+        "property": "downloadable"
       }
     ]
   }

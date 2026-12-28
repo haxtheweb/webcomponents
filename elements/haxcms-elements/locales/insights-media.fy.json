@@ -59,5 +59,13 @@
   "titleGeneric": "Algemien",
   "titleOk": "Liket goed",
   "filesList": "De bestânslist fan de side",
-  "inFilesList": "Yn de bestânslist fan de side"
+  "inFilesList": "Yn de bestânslist fan de side",
+  "rebuilding": "Wurdt opnij opboud…",
+  "rebuildDone": "Opnij opboud. {n} siden feroare.",
+  "rebuildDoneOne": "Opnij opboud. 1 side feroare.",
+  "rebuildSame": "De list fan elke side kloppe al.",
+  "rebuildFailed": "De yndeks koe net opnij opboud wurde.",
+  "minutesNote": "{n} fan {total} YouTube-fideo's",
+  "minutesNotAsked": "YouTube-fideo's noch net opsocht",
+  "noYoutube": "Gjin YouTube-fideo's om op te sykjen"
 }

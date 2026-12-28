@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Fraach",
-        "description": "Wat learlingen frege wurdt. Skriuw in fariabelenamme tusken akkolades, lykas {d}, om de wearde sjen te litten."
+        "description": "Wat learlingen frege wurdt. Skriuw in fariabelenamme tusken akkolades, lykas {d}, om de wearde sjen te litten.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Ienheid",
-        "description": "Toand as tekst neist it antwurdfjild, bygelyks km/h."
+        "description": "Toand as tekst neist it antwurdfjild, bygelyks km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Antwurd",
-        "description": "It goede getal. Lit leech as in formule it antwurd útrekkenet."
+        "description": "It goede getal. Lit leech as in formule it antwurd útrekkenet.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formule",
-        "description": "Rekkenet it antwurd út fan de fariabelen, bygelyks d / (t / 60). Kin + - * / ^, heakjes, sqrt() en abs() brûke. Wurdt ynstee fan it antwurd brûkt as it ynsteld is."
+        "description": "Rekkenet it antwurd út fan de fariabelen, bygelyks d / (t / 60). Kin + - * / ^, heakjes, sqrt() en abs() brûke. Wurdt ynstee fan it antwurd brûkt as it ynsteld is.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Fariabelen",
-        "description": "Getallen dy't de formule en de fraach brûke. Elk nimt in wearde tusken it leechste en heechste, yn stappen."
+        "description": "Getallen dy't de formule en de fraach brûke. Elk nimt in wearde tusken it leechste en heechste, yn stappen.",
+        "properties": [
+          {
+            "title": "Namme",
+            "description": "Letters, sifers en ûnderstreekjes, begjinnend mei in letter.",
+            "property": "name"
+          },
+          {
+            "title": "Leechste",
+            "property": "min"
+          },
+          {
+            "title": "Heechste",
+            "property": "max"
+          },
+          {
+            "title": "Stap",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolerânsje",
-        "description": "Hoe fier fan it krekte antwurd ôf noch telt. 0 betsjut krekt, of ôfrûne op de desimalen hjirûnder."
+        "description": "Hoe fier fan it krekte antwurd ôf noch telt. 0 betsjut krekt, of ôfrûne op de desimalen hjirûnder.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Tolerânsjetype",
         "description": "Absolút: plus of min de tolerânsje. Persintaazje: plus of min dat persintaazje fan it krekte antwurd.",
         "options": {
           "absolute": "Absolút",
           "percent": "Persintaazje"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Desimalen",
-        "description": "Learlingen wurdt frege ôf te rûnen op safolle desimalen, en it antwurd wurdt dêrop ôfrûne toand. Lit leech foar gjin ôfrûning."
+        "description": "Learlingen wurdt frege ôf te rûnen op safolle desimalen, en it antwurd wurdt dêrop ôfrûne toand. Lit leech foar gjin ôfrûning.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Pogingen",
-        "description": "Hoefolle kear in learling kontrolearje kin. 0 betsjut ûnbeheind."
+        "description": "Hoefolle kear in learling kontrolearje kin. 0 betsjut ûnbeheind.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nije getallen by elke poging",
-        "description": "Nije fariabelewearden lûke elke kear dat in learling it opnij besiket. Harren eardere antwurd wurdt dan net toand as se weromkomme, allinnich oft se it goed hiene."
+        "description": "Nije fariabelewearden lûke elke kear dat in learling it opnij besiket. Harren eardere antwurd wurdt dan net toand as se weromkomme, allinnich oft se it goed hiene.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Ynklapber",
-        "description": "Dizze fraach sjen litte as in rige dy't iepen en ticht giet. As jo der ien iepenje, slute de oare ynklapbere fragen dêrneist."
+        "description": "Dizze fraach sjen litte as in rige dy't iepen en ticht giet. As jo der ien iepenje, slute de oare ynklapbere fragen dêrneist.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ynklapt begjinne",
-        "description": "As it ynklapber is, begjinne as in sletten rige dy't allinnich de fraach en de status toant."
+        "description": "As it ynklapber is, begjinne as in sletten rige dy't allinnich de fraach en de status toant.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Namme fan de kwis",
-        "description": "Kwisnamme dy't brûkt wurdt foar xAPI-identifikaasje yn analysesystemen."
+        "description": "Kwisnamme dy't brûkt wurdt foar xAPI-identifikaasje yn analysesystemen.",
+        "property": "quizName"
       }
     ]
   }

@@ -87,5 +87,11 @@
   "value_default": "Lehenetsia",
   "value_roomy": "Espazio handikoa",
   "value_html": "HTML",
-  "value_markdown": "Markdown"
+  "value_markdown": "Markdown",
+  "pref_app_hax_attention_hidden": "Baztertu dituzun jakinarazpenak",
+  "pref_hax_language": "Lan-mahaiaren hizkuntza",
+  "pref_reading_bionic": "Hitz-hasiera lodiak",
+  "pref_reading_voice": "Ozen irakurtzeko ahotsa",
+  "pref_reading_autoNext": "Jarraitu irakurtzen hurrengo orrira",
+  "pref_hax_upload_field_folders": "Igoeretarako erabilitako azken karpeta"
 }

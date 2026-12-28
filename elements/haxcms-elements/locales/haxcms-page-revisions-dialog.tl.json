@@ -149,5 +149,10 @@
   "yesterday": "Kahapon",
   "restoreRecordedMessage": "Na-restore ang rebisyon ng pahina: {title}, ang bersyon mula {when}",
   "savedWithOtherPages": "Na-save kasama ng mga pagbabago sa ibang pahina",
-  "pageNotInSite": "Pahinang wala na sa site"
+  "pageNotInSite": "Pahinang wala na sa site",
+  "opFile": "Pagbabago sa file",
+  "addedWordsOne": "+1 salita",
+  "removedWordsOne": "−1 salita",
+  "addedLinesOne": "+1 linya",
+  "removedLinesOne": "−1 linya"
 }

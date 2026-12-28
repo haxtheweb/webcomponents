@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "De bewerkingen die deze browser voor {title} heeft bewaard, worden verwijderd. De opgeslagen pagina blijft zoals hij is.",
   "keptEditsDiscarded": "Niet-opgeslagen bewerkingen aan {title} verworpen",
   "pageNotSaved": "Deze pagina is niet opgeslagen: de server kon hem niet opslaan. Je bewerkingen worden in deze browser bewaard.",
-  "pageNotSavedReason": "Deze pagina is niet opgeslagen: {reason} Je bewerkingen worden in deze browser bewaard."
+  "pageNotSavedReason": "Deze pagina is niet opgeslagen: {reason} Je bewerkingen worden in deze browser bewaard.",
+  "createdPages": "{count} pagina's gemaakt",
+  "pageMovedUp": "Pagina omhoog verplaatst",
+  "pageMovedDown": "Pagina omlaag verplaatst",
+  "pageMovedIn": "Pagina een niveau dieper verplaatst",
+  "pageMovedOut": "Pagina een niveau hoger verplaatst",
+  "pageMoved": "Pagina verplaatst",
+  "regionsNotShown": "{theme} toont deze regio's niet: {regions}. De inhoud ervan blijft bewaard en verschijnt weer in een thema dat ze heeft.",
+  "seeRegions": "Regio's bekijken"
 }

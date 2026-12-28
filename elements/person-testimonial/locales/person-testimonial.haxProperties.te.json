@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "చిత్రం",
-        "description": "టెస్టిమోనియల్‌కు చిత్రాన్ని జోడించండి."
+        "description": "టెస్టిమోనియల్‌కు చిత్రాన్ని జోడించండి.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "పూర్తి పేరు",
-        "description": "టెస్టిమోనియల్ ఇస్తున్న వ్యక్తి పేరు."
+        "description": "టెస్టిమోనియల్ ఇస్తున్న వ్యక్తి పేరు.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "హోదా లేదా ఉద్యోగ శీర్షిక",
-        "description": "వ్యక్తి హోదా లేదా ఉద్యోగ శీర్షిక."
+        "description": "వ్యక్తి హోదా లేదా ఉద్యోగ శీర్షిక.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "ఉల్లేఖన",
-        "description": "టెస్టిమోనియల్ రచయిత నుండి ఉల్లేఖన."
+        "description": "టెస్టిమోనియల్ రచయిత నుండి ఉల్లేఖన.",
+        "slot": ""
+      },
+      {
+        "title": "స్టార్‌లు",
+        "description": "వ్యక్తి ఇచ్చిన స్టార్‌లు, 1 నుండి 5 వరకు. ఏవీ లేకపోతే ఖాళీగా ఉంచండి.",
+        "property": "rating"
+      },
+      {
+        "title": "ఇది ఎక్కడి నుండి వచ్చింది",
+        "description": "ఉల్లేఖన ఉన్న సైట్ లేదా పత్రిక.",
+        "property": "source"
+      },
+      {
+        "title": "అసలుదానికి లింక్",
+        "description": "ఉల్లేఖన మొదట పోస్ట్ చేసిన చోటి చిరునామా.",
+        "property": "link"
       }
     ]
   }

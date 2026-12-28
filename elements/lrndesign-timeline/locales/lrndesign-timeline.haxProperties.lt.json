@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Laiko juostos pavadinimas",
-        "description": "Laiko juostos pavadinimas."
+        "description": "Laiko juostos pavadinimas.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Laiko juostos aprašas",
-        "description": "Neprivalomas laiko juostą aprašantis tekstas."
+        "description": "Neprivalomas laiko juostą aprašantis tekstas.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Laiko juostos įvykiai",
-        "description": "Laiko juostos įvykiai"
+        "description": "Laiko juostos įvykiai",
+        "properties": [
+          {
+            "title": "Įvykio antraštė",
+            "description": "Įvykio antraštė.",
+            "property": "heading"
+          },
+          {
+            "title": "Įvykio informacija",
+            "description": "Pagrindinis tekstas su įvykio informacija.",
+            "property": "details"
+          },
+          {
+            "title": "Įvykio vaizdas",
+            "description": "Vaizdo kelias.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Įvykio vaizdo alternatyvusis tekstas",
+            "description": "Vaizdo alternatyvusis tekstas (prieinamumui).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Akcento spalva",
-        "description": "Pasirenkama akcento spalva."
+        "description": "Pasirenkama akcento spalva.",
+        "property": "accentColor"
       }
     ]
   }

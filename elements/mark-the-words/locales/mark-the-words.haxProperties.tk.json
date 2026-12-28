@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Sorag",
-        "description": "Ulanyjylaryň jogap bermeli soragy."
+        "description": "Ulanyjylaryň jogap bermeli soragy.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Sözlem",
-        "description": "Sözleri belläň täsirleşmesine öwrüljek sözlem."
+        "description": "Sözleri belläň täsirleşmesine öwrüljek sözlem.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Jogaplar"
+        "title": "Jogaplar",
+        "properties": [
+          {
+            "title": "Dogry",
+            "description": "Bu dogrumy",
+            "property": "correct"
+          },
+          {
+            "title": "Jogap",
+            "property": "label"
+          },
+          {
+            "title": "Seslenme, saýlananda",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Seslenme, saýlanmanda",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Epilýän",
-        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkeziň. Birini açmak, ýanyndaky beýleki epilýän soraglary ýapýar."
+        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkeziň. Birini açmak, ýanyndaky beýleki epilýän soraglary ýapýar.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Epilen başla",
-        "description": "Epilýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaň."
+        "description": "Epilýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaň.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Baha beriş formaty",
-        "description": "OER Schema: bu baha beriş üçin baha formaty (meselem, ballar, harp, göterim, tamamlama)."
+        "description": "OER Schema: bu baha beriş üçin baha formaty (meselem, ballar, harp, göterim, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Okuw maksady",
-        "description": "OER Schema: bu baha beriş bilen baglanyşykly okuw maksady."
+        "description": "OER Schema: bu baha beriş bilen baglanyşykly okuw maksady.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testiň ady",
-        "description": "Bu elementi kesgitlemek üçin xAPI esasly gurşawlarda ulanylýan testiň ady"
+        "description": "Bu elementi kesgitlemek üçin xAPI esasly gurşawlarda ulanylýan testiň ady",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: bu baha berişiň niýetlenen kursy."
+        "description": "OER Schema: bu baha berişiň niýetlenen kursy.",
+        "property": "forCourse"
       }
     ]
   }

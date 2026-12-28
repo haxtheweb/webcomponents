@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Kainoraštis",
+    "description": "Dalykai ir jų kainos, išdėstyti kaip spausdintame meniu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Antraštė",
+        "description": "Šios sąrašo dalies pavadinimas, pvz., „Picos“.",
+        "property": "heading"
+      },
+      {
+        "title": "Eilutė po antrašte",
+        "description": "Kas nors, kas galioja viskam šioje dalyje, pvz., „Visos picos yra 14 colių“.",
+        "property": "intro"
+      },
+      {
+        "title": "Stulpeliai",
+        "description": "Du stulpeliai plačiuose ekranuose.",
+        "options": {
+          "1": "Vienas",
+          "2": "Du"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "A descarga do sitio detívose",
   "jobProgress": "{title}: progreso",
   "nothingShownHidden": "Nada precisa a túa atención ({count} agochados)",
-  "onlyNews": "Nada precisa a túa atención. Novo en Novidades: {count}"
+  "onlyNews": "Nada precisa a túa atención. Novo en Novidades: {count}",
+  "stalePages": "{count} páxinas sen gardar desde hai {days} días",
+  "stalePagesOne": "1 páxina sen gardar desde hai {days} días",
+  "brokenLinks": "{count} ligazóns externas deixaron de funcionar",
+  "brokenLinksOne": "1 ligazón externa deixou de funcionar"
 }

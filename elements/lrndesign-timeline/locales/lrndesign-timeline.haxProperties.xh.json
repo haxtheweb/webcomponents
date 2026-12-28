@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Isihloko somgca wexesha",
-        "description": "Isihloko somgca wexesha."
+        "description": "Isihloko somgca wexesha.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Inkcazo yoMgca weXesha",
-        "description": "Umbhalo ongenyanzelekanga ochaza umgca wexesha."
+        "description": "Umbhalo ongenyanzelekanga ochaza umgca wexesha.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Iziganeko zoMgca weXesha",
-        "description": "Iziganeko kumgca wexesha"
+        "description": "Iziganeko kumgca wexesha",
+        "properties": [
+          {
+            "title": "Isihloko soMsitho",
+            "description": "Isihloko somsitho.",
+            "property": "heading"
+          },
+          {
+            "title": "Iinkcukacha zoMsitho",
+            "description": "Umbhalo ongundoqo oneenkcukacha zomsitho.",
+            "property": "details"
+          },
+          {
+            "title": "Umfanekiso woMsitho",
+            "description": "Indlela yomfanekiso.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Umbhalo we-alt woMfanekiso woMsitho",
+            "description": "Umbhalo we-alt womfanekiso (ukuze ufikeleleke).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Umbala Ogqamisayo",
-        "description": "Umbala ogqamisayo okhethwayo."
+        "description": "Umbala ogqamisayo okhethwayo.",
+        "property": "accentColor"
       }
     ]
   }

@@ -1,0 +1,11 @@
+{
+  "noScans": "Għad m’hemmx skans issejvjati. Skennja s-sit kollu biex tissejvja l-ewwel wieħed.",
+  "oneScan": "L-ewwel skan ġie ssejvjat fi {date}. Il-bidliet jidhru wara skan f’jum ieħor.",
+  "since": "minn {date}",
+  "noChange": "Ebda bidla",
+  "better": "aħjar",
+  "worse": "agħar",
+  "table": "L-iskans issejvjati kollha",
+  "tableRecent": "L-aħħar {n} skans issejvjati",
+  "date": "Data"
+}

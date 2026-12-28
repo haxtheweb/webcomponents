@@ -138,5 +138,7 @@
   "undoAction": "पूर्ववत करा: {action}",
   "undone": "पूर्ववत केले: {action}",
   "unlockedPage": "{title} अनलॉक केले",
-  "withSubpages": "{count} उप-पृष्ठांसह"
+  "withSubpages": "{count} उप-पृष्ठांसह",
+  "pageCountOne": "1 पृष्ठ",
+  "unpublished": "अप्रकाशित"
 }

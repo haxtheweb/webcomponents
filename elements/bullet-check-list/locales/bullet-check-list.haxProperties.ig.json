@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Aha",
-        "description": "Aha ndepụta ahụ. A na-agụpụta ya dịka akara aha otu igbe nlele ahụ."
+        "description": "Aha ndepụta ahụ. A na-agụpụta ya dịka akara aha otu igbe nlele ahụ.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Ihe",
-        "description": "Ihe ọ bụla bụ igbe nlele. Ndị na-agụ akwụkwọ enweghị ike ịgbanwe ihe akaralarị ma ọ bụ ndị agbanyụrụ."
+        "description": "Ihe ọ bụla bụ igbe nlele. Ndị na-agụ akwụkwọ enweghị ike ịgbanwe ihe akaralarị ma ọ bụ ndị agbanyụrụ.",
+        "properties": [
+          {
+            "title": "Akara aha",
+            "property": "label"
+          },
+          {
+            "title": "Atụọlarị akara",
+            "description": "Egosiri dị ka emechara ma kpọchie ya.",
+            "property": "checked"
+          },
+          {
+            "title": "Agbanyụrụ",
+            "description": "A na-egosi ya mana ndị na-agụ enweghị ike ịgbanwe ya.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Nwere nọmba",
-        "description": "Gosi ndepụta nwere nọmba kama nke nwere ntụpọ."
+        "description": "Gosi ndepụta nwere nọmba kama nke nwere ntụpọ.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Ọnọdụ",
         "description": "Na-agbanwe agba ka o kwekọọ na stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Nkwenye",
           "warning": "Ịdọ aka na ntị",
           "stop": "Kwụsị"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Id nchekwa",
-        "description": "Id pụrụ iche e ji echeta ọganihu onye na-agụ akwụkwọ na ngwaọrụ ya. Emepụtara ya na-akpaghị aka; gbanwee ya naanị iji kekọrịta ọganihu n'etiti ndepụta ma ọ bụ ịmalite ọhụrụ."
+        "description": "Id pụrụ iche e ji echeta ọganihu onye na-agụ akwụkwọ na ngwaọrụ ya. Emepụtara ya na-akpaghị aka; gbanwee ya naanị iji kekọrịta ọganihu n'etiti ndepụta ma ọ bụ ịmalite ọhụrụ.",
+        "property": "storageId"
       }
     ]
   }

@@ -6,5 +6,7 @@
   "exitFullScreen": "Irten pantaila osotik",
   "notSupported": "Dirudienez, zure web-nabigatzailea ez dago PDF fitxategiak erakusteko konfiguratuta. Ez kezkatu, besterik gabe",
   "notSupportedLink": "egin klik hemen PDF fitxategia deskargatzeko.",
-  "download": "Deskargatu"
+  "download": "Deskargatu",
+  "opensOutside": "PDF hau bere orrian irekitzen da.",
+  "openPdf": "Ireki PDF fitxategia"
 }

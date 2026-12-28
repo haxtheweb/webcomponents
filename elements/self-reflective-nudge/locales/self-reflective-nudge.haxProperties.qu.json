@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Yaykuchiy laya",
         "description": "Yachaqa imayna kasqanmanta imaynatas willan. Iskayninpas 0 manta 4 kama tupuyta llamk'achin (nota: F=0, D=1, C=2, B=3, A=4; sonqo: anchata uray=0 manta anchata allin=4).",
         "options": {
           "grade": "Qillqawan nota",
           "mood": "Sonqo"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Tapukuy",
-        "description": "Yachaqapaq tapukuy. Yaykuchiy layapaq kikin churasqata llamk'achinaykipaq ch'usaqta saqey."
+        "description": "Yachaqapaq tapukuy. Yaykuchiy layapaq kikin churasqata llamk'achinaykipaq ch'usaqta saqey.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Kallpachaykuna",
-        "description": "Kutichiykunapa huk kamachisqanpaq rikuchisqa yanapay. Ñawpaq tupaq kamachisqa llamk'achisqa kanqa."
+        "description": "Kutichiykunapa huk kamachisqanpaq rikuchisqa yanapay. Ñawpaq tupaq kamachisqa llamk'achisqa kanqa.",
+        "properties": [
+          {
+            "title": "Aswan uchuy chanin",
+            "description": "Kay yuyarichiypaq aswan uray kutichiy (0-manta 4-kama). Uray limite mana kaptinqa ch'usaqta saqiy.",
+            "property": "minValue"
+          },
+          {
+            "title": "Aswan hatun chanin",
+            "description": "Kay yuyarichiypaq aswan hanaq kutichiy (0-manta 4-kama). Hanaq limite mana kaptinqa ch'usaqta saqiy.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Llamp'u yuyarichiy",
+            "description": "Yachakuqman rikuchisqa kutichiy willakuy utaq yuyaychay.",
+            "property": "nudge"
+          },
+          {
+            "title": "T'inki",
+            "description": "Munaspa qhawapana panqa, kayhina node/15 utaq hunt'asqa URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

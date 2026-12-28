@@ -56,8 +56,19 @@
   "folderFlagged": "Ṣàyẹ̀wò",
   "folderFlaggedLabel": "àwọn ojú-ìwé tí kò sí nínú fódà olórúkọ",
   "noFolders": "Kò tíì sí ojú-ìwé láti kó jọ.",
-  "laterTitle": "Lẹ́yìn náà, pẹ̀lú olùpèsè òye ní ẹ̀gbẹ́ olùpèsè",
-  "laterHistory": "Àwọn àbájáde tí a fi pamọ́ àti ìtàn",
-  "laterSchedule": "Àwọn àtúnyẹ̀wò tí a ṣètò",
-  "laterCli": "Ìjábọ̀ kan náà láti ìlà àṣẹ"
+  "laterTitle": "Nígbà tó yá",
+  "laterHistory": "Àwọn àyẹ̀wò àtẹ̀yìnwá",
+  "laterSchedule": "Ṣíṣe àyẹ̀wò lẹ́ẹ̀kan sí i fúnra rẹ̀",
+  "laterCli": "Ìjábọ̀ kan náà láti ìlà àṣẹ",
+  "needsServer": "Ó nílò olùpèsè",
+  "pastScans": "Àwọn àyẹ̀wò àtẹ̀yìnwá",
+  "pastScansHint": "Àpapọ̀ àyẹ̀wò gbogbo ojú-òpó kọ̀ọ̀kan, ọ̀kan lójúmọ́",
+  "measureScore": "Ìlera ojú-òpó",
+  "measureFix": "Àyẹ̀wò ojú-ìwé: láti ṣàtúnṣe",
+  "rescanLabel": "Tún ṣàyẹ̀wò",
+  "rescanHelp": "Ó ń ṣiṣẹ́ lábẹ́lẹ̀ nígbà tí ẹnìkan bá ṣí ojú-òpó yìí láti ṣàtúnṣe rẹ̀, tí àyẹ̀wò ìkẹyìn sì ti pẹ́ tó báyìí.",
+  "rescanOff": "Nígbà tí mo bá béèrè nìkan",
+  "rescanDay": "Lẹ́yìn ọjọ́ kan",
+  "rescanWeek": "Lẹ́yìn ọ̀sẹ̀ kan",
+  "rescanMonth": "Lẹ́yìn ọjọ́ 30"
 }

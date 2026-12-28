@@ -56,5 +56,7 @@
   "siteArchived": "අඩවිය සංරක්ෂණය කරන ලදී: {title}",
   "restoreSiteTitle": "{title} ප්‍රතිසාධනය කරන්නද?",
   "restoreSiteMessage": "{title} ඔබේ සක්‍රිය අඩවි වෙත නැවත යයි.",
-  "restoreSiteConfirm": "අඩවිය ප්‍රතිසාධනය කරන්න"
+  "restoreSiteConfirm": "අඩවිය ප්‍රතිසාධනය කරන්න",
+  "changeAddress": "ලිපිනය වෙනස් කරන්න",
+  "siteAddressChanged": "ලිපිනය වෙනස් විය: {title}"
 }

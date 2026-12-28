@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Сведения о компании",
+    "description": "Часы работы, адрес, телефон и ссылка для заказа небольшой компании. Разместите один раз в подвале, и блок будет на каждой странице."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Название компании",
+        "description": "Название на вывеске.",
+        "property": "name"
+      },
+      {
+        "title": "Вид компании",
+        "description": "Сообщает поисковым системам, что это за компания.",
+        "options": {
+          "LocalBusiness": "Местная компания",
+          "Restaurant": "Ресторан",
+          "CafeOrCoffeeShop": "Кафе или кофейня",
+          "Bakery": "Пекарня",
+          "BarOrPub": "Бар или паб",
+          "Store": "Магазин",
+          "HairSalon": "Парикмахерская или барбершоп",
+          "AutoRepair": "Автосервис",
+          "ExerciseGym": "Спортзал или студия",
+          "HomeAndConstructionBusiness": "Бытовые услуги",
+          "ProfessionalService": "Профессиональные услуги"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Часы работы",
+        "description": "Сначала дни, затем время, записи разделяются точкой с запятой: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Если в день два периода работы, разделите их запятой.",
+        "property": "hours"
+      },
+      {
+        "title": "Часовой пояс",
+        "description": "Пояс, по которому указаны часы работы, например America/New_York. Нужен, чтобы показывать, открыто ли сейчас.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Телефон",
+        "description": "Показывается как написано; при касании набирается номер.",
+        "property": "phone"
+      },
+      {
+        "title": "Эл. почта",
+        "description": "Адрес, на который можно написать.",
+        "property": "email"
+      },
+      {
+        "title": "Улица и дом",
+        "description": "Улица и номер дома.",
+        "property": "street"
+      },
+      {
+        "title": "Город",
+        "description": "Город или населённый пункт.",
+        "property": "city"
+      },
+      {
+        "title": "Регион или штат",
+        "description": "Как пишется в почтовом адресе.",
+        "property": "region"
+      },
+      {
+        "title": "Почтовый индекс",
+        "description": "Почтовый индекс (ZIP).",
+        "property": "postalCode"
+      },
+      {
+        "title": "Ссылка для заказа или бронирования",
+        "description": "Где люди заказывают, резервируют или бронируют.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Текст кнопки заказа",
+        "description": "Например, «Заказать онлайн» или «Забронировать столик».",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Ссылка на отзывы",
+        "description": "Где люди читают и оставляют отзывы о вас, например ваша страница в Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Сайт с отзывами",
+        "description": "Название этого сайта, например Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

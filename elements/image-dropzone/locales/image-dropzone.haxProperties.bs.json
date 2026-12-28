@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Slika",
-        "description": "Slika na koju učenici postavljaju oznake."
+        "description": "Slika na koju učenici postavljaju oznake.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternativni tekst",
-        "description": "Opisuje sliku za ljude koji je ne mogu vidjeti. Ne otkrivajte gdje idu oznake."
+        "description": "Opisuje sliku za ljude koji je ne mogu vidjeti. Ne otkrivajte gdje idu oznake.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Naslov slike",
-        "description": "Kratak vidljiv naslov slike, prikazan iznad nje."
+        "description": "Kratak vidljiv naslov slike, prikazan iznad nje.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pitanje",
-        "description": "Šta se od učenika traži da urade s oznakama."
+        "description": "Šta se od učenika traži da urade s oznakama.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Oznake i zone",
-        "description": "Svaka stavka je oznaka koju učenici mogu postaviti. Dajte oznaci naziv zone da njenu zonu postavite na sliku; oznaka bez naziva zone je višak koji nigdje ne pripada. Brojevi zona su postoci slike."
+        "description": "Svaka stavka je oznaka koju učenici mogu postaviti. Dajte oznaci naziv zone da njenu zonu postavite na sliku; oznaka bez naziva zone je višak koji nigdje ne pripada. Brojevi zona su postoci slike.",
+        "properties": [
+          {
+            "title": "Oznaka",
+            "description": "Tekst koji učenici postavljaju.",
+            "property": "label"
+          },
+          {
+            "title": "Naziv zone",
+            "description": "Kako čitači ekrana nazivaju zonu ove oznake, npr. Gornja traka. Opišite gdje se nalazi, a ne šta ide tamo. Ostavite prazno za dodatnu oznaku.",
+            "property": "zone"
+          },
+          {
+            "title": "Lijevo (%)",
+            "description": "Udaljenost zone od lijevog ruba slike.",
+            "property": "x"
+          },
+          {
+            "title": "Gore (%)",
+            "description": "Udaljenost zone od gornjeg ruba slike.",
+            "property": "y"
+          },
+          {
+            "title": "Širina (%)",
+            "description": "Širina zone.",
+            "property": "width"
+          },
+          {
+            "title": "Visina (%)",
+            "description": "Visina zone.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Potpis",
-        "description": "Opcionalni potpis prikazan ispod slike."
+        "description": "Opcionalni potpis prikazan ispod slike.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pokušaji",
-        "description": "Koliko puta učenik može provjeriti. 0 znači neograničeno."
+        "description": "Koliko puta učenik može provjeriti. 0 znači neograničeno.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Promiješaj oznake",
-        "description": "Prikaži oznake drugačijim redoslijedom pri svakoj posjeti."
+        "description": "Prikaži oznake drugačijim redoslijedom pri svakoj posjeti.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Sklopivo",
-        "description": "Prikaži ovo pitanje kao red koji se otvara i zatvara. Otvaranje jednog zatvara druga sklopiva pitanja pored njega."
+        "description": "Prikaži ovo pitanje kao red koji se otvara i zatvara. Otvaranje jednog zatvara druga sklopiva pitanja pored njega.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Počni sklopljeno",
-        "description": "Kad je sklopivo, počni kao zatvoreni red koji prikazuje samo pitanje i status."
+        "description": "Kad je sklopivo, počni kao zatvoreni red koji prikazuje samo pitanje i status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format ocjenjivanja",
-        "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovo, postotak, završenost)."
+        "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovo, postotak, završenost).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cilj učenja",
-        "description": "OER Schema: cilj učenja povezan s ovom procjenom."
+        "description": "OER Schema: cilj učenja povezan s ovom procjenom.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naziv kviza",
-        "description": "Naziv kviza koji se koristi za xAPI identifikaciju u analitičkim sistemima."
+        "description": "Naziv kviza koji se koristi za xAPI identifikaciju u analitičkim sistemima.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs kojem je ova procjena namijenjena."
+        "description": "OER Schema: kurs kojem je ova procjena namijenjena.",
+        "property": "forCourse"
       }
     ]
   }

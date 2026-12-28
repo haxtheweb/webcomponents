@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pregunta",
-        "description": "Què han de trobar els estudiants a la lectura."
+        "description": "Què han de trobar els estudiants a la lectura.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Activitat",
         "description": "Marcar evidències: els estudiants enganxen cada bandereta al costat de la seva evidència. Seleccionar-ne un: els estudiants trien l'únic fragment que millor respon la pregunta.",
         "options": {
           "flag": "Marca les evidències",
           "one": "Selecciona'n una"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Els estudiants seleccionen",
         "description": "Allò que un estudiant assenyala a la lectura. Les figures sempre es poden seleccionar.",
         "options": {
           "sentence": "Frases",
           "paragraph": "Paràgrafs",
           "figure": "Només figures"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Banderetes",
-        "description": "Les etiquetes que col·loquen els estudiants. Fes servir Marca les respostes al menú del bloc per triar on va cadascuna."
+        "description": "Les etiquetes que col·loquen els estudiants. Fes servir Marca les respostes al menú del bloc per triar on va cadascuna.",
+        "properties": [
+          {
+            "title": "Marca",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Lectura",
-        "description": "La lectura amb què treballen els estudiants. Qualsevol HTML: encapçalaments, paràgrafs, llistes i figures."
+        "description": "La lectura amb què treballen els estudiants. Qualsevol HTML: encapçalaments, paràgrafs, llistes i figures.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Intents",
-        "description": "Quantes vegades pot comprovar un estudiant. 0 vol dir sense límit."
+        "description": "Quantes vegades pot comprovar un estudiant. 0 vol dir sense límit.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Plegable",
-        "description": "Mostra aquesta pregunta com una fila que s'obre i es tanca. En obrir-ne una, es tanquen les altres preguntes plegables que tingui al costat."
+        "description": "Mostra aquesta pregunta com una fila que s'obre i es tanca. En obrir-ne una, es tanquen les altres preguntes plegables que tingui al costat.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Comença plegat",
-        "description": "Quan és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat."
+        "description": "Quan és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de qualificació",
-        "description": "OER Schema: format de qualificació d'aquesta avaluació (p. ex. punts, lletra, percentatge, compleció)."
+        "description": "OER Schema: format de qualificació d'aquesta avaluació (p. ex. punts, lletra, percentatge, compleció).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objectiu d'aprenentatge",
-        "description": "OER Schema: objectiu d'aprenentatge associat a aquesta avaluació."
+        "description": "OER Schema: objectiu d'aprenentatge associat a aquesta avaluació.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nom del qüestionari",
-        "description": "Nom del qüestionari que es passa per identificar aquest element en entorns basats en xAPI"
+        "description": "Nom del qüestionari que es passa per identificar aquest element en entorns basats en xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curs",
-        "description": "OER Schema: curs al qual s'adreça aquesta avaluació."
+        "description": "OER Schema: curs al qual s'adreça aquesta avaluació.",
+        "property": "forCourse"
       }
     ]
   }

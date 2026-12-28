@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Presentationsmanifest",
-        "description": "Släpp en .pptx-fil så konverteras den automatiskt till ett bildspel. Fältet sätts till sökvägen för den resulterande deck.json."
+        "description": "Släpp en .pptx-fil så konverteras den automatiskt till ett bildspel. Fältet sätts till sökvägen för den resulterande deck.json.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Berättarröst",
-        "description": "Spela in eller ladda upp det du säger över varje bild, med en valfri WebVTT-undertextfil. Lämna en bild tom om den förklarar sig själv."
+        "description": "Spela in eller ladda upp det du säger över varje bild, med en valfri WebVTT-undertextfil. Lämna en bild tom om den förklarar sig själv.",
+        "properties": [
+          {
+            "title": "Bild",
+            "property": "title"
+          },
+          {
+            "title": "Ljud",
+            "description": "Spela in här eller ladda upp en mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Undertextfil (WebVTT)",
+            "description": "Valfritt: tidsatta undertexter från en .vtt-fil.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekunder på bilder utan berättarröst",
-        "description": "Hur länge en bild utan inspelning visas när föreläsningen spelas. 10 om fältet lämnas tomt."
+        "description": "Hur länge en bild utan inspelning visas när föreläsningen spelas. 10 om fältet lämnas tomt.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Layout för berättarröst",
         "description": "Var berättarspelaren placeras: under bilden, eller bredvid den på breda skärmar och i helskärm. Elever kan ändra det under Layout.",
         "options": {
           "below": "Under bilden",
           "side": "Bredvid bilden"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Bildspels-id",
-        "description": "Behövs bara när en sida innehåller mer än ett bildspel, så att bildlänkar förblir unika"
+        "description": "Behövs bara när en sida innehåller mer än ett bildspel, så att bildlänkar förblir unika",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Tillåt nedladdning",
-        "description": "Visa en nedladdningsknapp för den ursprungliga PowerPoint-filen i spelarens kontroller"
+        "description": "Visa en nedladdningsknapp för den ursprungliga PowerPoint-filen i spelarens kontroller",
+        "property": "downloadable"
       }
     ]
   }

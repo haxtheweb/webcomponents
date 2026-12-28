@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Pealkiri",
-        "description": "Teemas ja esimeses pealkirjas kuvatav pealkiri."
+        "description": "Teemas ja esimeses pealkirjas kuvatav pealkiri.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tüüp",
         "description": "Lehe konteksti visuaalne silt.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Uuri",
           "watch": "Vaata",
           "write": "Kirjuta"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Sildid",
-        "description": "Komadega eraldatud siltide loend."
+        "description": "Komadega eraldatud siltide loend.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Lingi URL",
-        "description": "Ümbersuunamise URL, mida kuvatakse lehe sisu asemel."
+        "description": "Ümbersuunamise URL, mida kuvatakse lehe sisu asemel.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Lingi sihtkoht",
         "description": "Ava lingid samas või uues aknas.",
         "options": {
           "_self": "Samas aknas",
           "_blank": "Uus aken"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Avaldatud",
-        "description": "Külastajad näevad ainult avaldatud lehti. Avaldamise tühistamine peidab selle lehe ja kõik selle all olevad lehed külastajate eest, ka menüüdes; sisse logitud toimetajad näevad seda endiselt."
+        "description": "Külastajad näevad ainult avaldatud lehti. Avaldamise tühistamine peidab selle lehe ja kõik selle all olevad lehed külastajate eest, ka menüüdes; sisse logitud toimetajad näevad seda endiselt.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Peida menüüs",
-        "description": "Jäta see leht menüüdest ja navigeerimisest välja. Erinevalt avaldamise tühistamisest jääb leht avalikuks ja avaneb kõigile, kellel on selle URL."
+        "description": "Jäta see leht menüüdest ja navigeerimisest välja. Erinevalt avaldamise tühistamisest jääb leht avalikuks ja avaneb kõigile, kellel on selle URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Lukusta leht",
-        "description": "Peata selle lehe muutmine (sisu, avaldamise olek, kustutamine), kuni see lukust avatakse. Ei muuda seda, kes lehte näeb."
+        "description": "Peata selle lehe muutmine (sisu, avaldamise olek, kustutamine), kuni see lukust avatakse. Ei muuda seda, kes lehte näeb.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Alista automaatne lühinimi",
-        "description": "Takista lühinime automaatset uuendamist pealkirja või ülemlehe põhjal."
+        "description": "Takista lühinime automaatset uuendamist pealkirja või ülemlehe põhjal.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Tee",
-        "description": "Selle lehe URL-i lühinimi."
+        "description": "Selle lehe URL-i lühinimi.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Kirjeldus",
-        "description": "Kogumikes ja otsingumootorite optimeerimises kasutatav kirjeldus."
+        "description": "Kogumikes ja otsingumootorite optimeerimises kasutatav kirjeldus.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Meedia",
-        "description": "Lehte esindav meedia, mida kasutatakse mõnes teemas ja vaates."
+        "description": "Lehte esindav meedia, mida kasutatakse mõnes teemas ja vaates.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Peida lehe pealkiri",
-        "description": "Lehe pealkiri kuvatakse vaikimisi. Peida see, kui leht algab oma pealkirjaga, näiteks hero-plokiga."
-      },
-      {
-        "property": "icon",
-        "title": "Ikoon",
-        "description": "Selle lehega saidil seotud ikoon."
-      },
-      {
-        "property": "accentColor",
-        "title": "Rõhuvärv",
-        "description": "Selle lehega saidil seotud värv."
-      },
-      {
-        "property": "noderefs",
-        "title": "Seotud sisu",
-        "description": "Selle lehega seotud lehed."
-      },
-      {
-        "property": "parent",
-        "title": "Ülemleht",
-        "description": "Ülemlehe tee."
-      },
-      {
-        "property": "imageFraming",
         "title": "Bänneri kadreerimine",
-        "description": "Kuidas meedia paikneb teema bänneris igal ekraanisuurusel, teemades, mis näitavad seda bännerina."
+        "description": "Kuidas meedia paikneb teema bänneris igal ekraanisuurusel, teemades, mis näitavad seda bännerina.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Peida lehe pealkiri",
+        "description": "Lehe pealkiri kuvatakse vaikimisi. Peida see, kui leht algab oma pealkirjaga, näiteks hero-plokiga.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikoon",
+        "description": "Selle lehega saidil seotud ikoon.",
+        "property": "icon"
+      },
+      {
+        "title": "Rõhuvärv",
+        "description": "Selle lehega saidil seotud värv.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Seotud sisu",
+        "description": "Selle lehega seotud lehed.",
+        "properties": [
+          {
+            "title": "Leht",
+            "description": "Seotud leht.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Olemi tüüp",
         "description": "Vaikimisi leht, kui pole määratud teisiti.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonoomia",
           "taxonomyTerm": "Taksonoomia termin",
           "region": "Piirkond"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Lehe teema",
-        "description": "Alista teema ainult selle lehe jaoks."
+        "description": "Alista teema ainult selle lehe jaoks.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autor",
-        "description": "Selle lehe viimase muutja kasutajanimi."
-      },
-      {
-        "property": "description",
-        "title": "Kirjeldus",
-        "description": "Kirjeldus, mida kasutatakse kogumikes ja otsingumootoritele optimeerimisel."
-      },
-      {
-        "property": "icon",
-        "title": "Ikoon",
-        "description": "Selle lehega saidil seotud ikoon."
-      },
-      {
-        "property": "accentColor",
-        "title": "Rõhuvärv",
-        "description": "Selle lehega saidil seotud värv."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Peida menüüs",
-        "description": "Peida see leht menüüdest, säilitades selle URL-i."
-      },
-      {
-        "property": "order",
-        "title": "Järjekord",
-        "description": "Järjekord samal tasemel olevate lehtede suhtes."
+        "description": "Selle lehe viimase muutja kasutajanimi.",
+        "property": "author"
       }
     ]
   }

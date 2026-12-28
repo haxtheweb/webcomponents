@@ -36,5 +36,9 @@
   "close": "关闭",
   "levelInfo": "信息",
   "levelWarn": "警告",
-  "levelError": "错误"
+  "levelError": "错误",
+  "leaveTitle": "有未保存的更改，仍要离开吗？",
+  "leaveText": "你在此界面上所做的更改尚未保存。",
+  "stay": "留下",
+  "discardAndLeave": "放弃更改"
 }

@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Ajụjụ",
-        "description": "Ihe a na-ajụ ndị mmụta. Dee aha mgbanwe n'ime akara mkpọchi, dịka {d}, iji gosi uru ya."
+        "description": "Ihe a na-ajụ ndị mmụta. Dee aha mgbanwe n'ime akara mkpọchi, dịka {d}, iji gosi uru ya.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Nkeji",
-        "description": "E gosiri dịka ederede n'akụkụ ebe azịza, dịka km/h."
+        "description": "E gosiri dịka ederede n'akụkụ ebe azịza, dịka km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Azịza",
-        "description": "Ọnụọgụ ziri ezi. Hapụ ya efu mgbe usoro na-agbakọ azịza ya."
+        "description": "Ọnụọgụ ziri ezi. Hapụ ya efu mgbe usoro na-agbakọ azịza ya.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Usoro",
-        "description": "Na-agbakọ azịza site na mgbanwe, dịka d / (t / 60). Nwere ike iji + - * / ^, akara mkpọchi, sqrt() na abs(). A na-eji ya kama azịza mgbe etọrọ ya."
+        "description": "Na-agbakọ azịza site na mgbanwe, dịka d / (t / 60). Nwere ike iji + - * / ^, akara mkpọchi, sqrt() na abs(). A na-eji ya kama azịza mgbe etọrọ ya.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Mgbanwe",
-        "description": "Ọnụọgụ usoro na ajụjụ na-eji. Nke ọ bụla na-ewere uru n'etiti nke kacha ala ya na nke kacha elu ya, na nzọụkwụ."
+        "description": "Ọnụọgụ usoro na ajụjụ na-eji. Nke ọ bụla na-ewere uru n'etiti nke kacha ala ya na nke kacha elu ya, na nzọụkwụ.",
+        "properties": [
+          {
+            "title": "Aha",
+            "description": "Mkpụrụedemede, ọnụọgụ na underscore, na-amalite na mkpụrụedemede.",
+            "property": "name"
+          },
+          {
+            "title": "Kacha ala",
+            "property": "min"
+          },
+          {
+            "title": "Kacha elu",
+            "property": "max"
+          },
+          {
+            "title": "Nzọụkwụ",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Oke ndidi",
-        "description": "Otu o si dị anya site na azịza ziri ezi ma ka na-agụ. 0 pụtara kpọmkwem, ma ọ bụ e mere ka ọ bụrụ ebe ntụpọ dị n'okpuru."
+        "description": "Otu o si dị anya site na azịza ziri ezi ma ka na-agụ. 0 pụtara kpọmkwem, ma ọ bụ e mere ka ọ bụrụ ebe ntụpọ dị n'okpuru.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Ụdị oke ndidi",
         "description": "Zuru oke: gbakwunye ma ọ bụ wepụ oke ndidi. Pasentị: gbakwunye ma ọ bụ wepụ pasentị ahụ nke azịza ziri ezi.",
         "options": {
           "absolute": "Zuru oke",
           "percent": "Pasentị"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Ebe ntụpọ",
-        "description": "A na-ajụ ndị mmụta ka ha mee ka ọ bụrụ ebe ndị a, a na-egosikwa azịza ahụ dịka ya. Hapụ ya efu maka enweghị mgbanwe."
+        "description": "A na-ajụ ndị mmụta ka ha mee ka ọ bụrụ ebe ndị a, a na-egosikwa azịza ahụ dịka ya. Hapụ ya efu maka enweghị mgbanwe.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Ngbalị",
-        "description": "Ugboro ole onye mmụta nwere ike ilele. 0 pụtara enweghị oke."
+        "description": "Ugboro ole onye mmụta nwere ike ilele. 0 pụtara enweghị oke.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Ọnụọgụ ọhụrụ na ngbalị ọ bụla",
-        "description": "Wepụta uru mgbanwe ọhụrụ oge ọ bụla onye mmụta nwara ọzọ. A naghị egosi azịza ya gara aga mgbe ọ lọghachiri, naanị ma ọ ziri ezi."
+        "description": "Wepụta uru mgbanwe ọhụrụ oge ọ bụla onye mmụta nwara ọzọ. A naghị egosi azịza ya gara aga mgbe ọ lọghachiri, naanị ma ọ ziri ezi.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Enwere ike ịkpachi",
-        "description": "Gosi ajụjụ a dịka ahịrị na-emeghe ma na-emechi. Imeghe otu na-emechi ajụjụ ndị ọzọ enwere ike ịkpachi dị n'akụkụ ya."
+        "description": "Gosi ajụjụ a dịka ahịrị na-emeghe ma na-emechi. Imeghe otu na-emechi ajụjụ ndị ọzọ enwere ike ịkpachi dị n'akụkụ ya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Malite emechiri emechi",
-        "description": "Mgbe enwere ike ịkpachi, malite dịka ahịrị emechiri emechi na-egosi naanị ajụjụ na ọnọdụ ya."
+        "description": "Mgbe enwere ike ịkpachi, malite dịka ahịrị emechiri emechi na-egosi naanị ajụjụ na ọnọdụ ya.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Aha ajụjụ ule",
-        "description": "Aha ajụjụ ule e ji maka njirimara xAPI na sistemụ nyocha data."
+        "description": "Aha ajụjụ ule e ji maka njirimara xAPI na sistemụ nyocha data.",
+        "property": "quizName"
       }
     ]
   }

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Kiti uraqachiyqa sayarqan",
   "jobProgress": "{title}: ñawpariy",
   "nothingShownHidden": "Manam imapas qhawarinaykita munanchu ({count} pakasqa)",
-  "onlyNews": "Manam imapas qhawarinaykita munanchu. Musuqkunapi musuq: {count}"
+  "onlyNews": "Manam imapas qhawarinaykita munanchu. Musuqkunapi musuq: {count}",
+  "stalePages": "{count} panqakuna {days} p'unchawpi mana waqaychasqachu",
+  "stalePagesOne": "1 panqa {days} p'unchawpi mana waqaychasqachu",
+  "brokenLinks": "{count} hawa t'inkikuna manañam llamk'anchu",
+  "brokenLinksOne": "1 hawa t'inki manañam llamk'anchu"
 }

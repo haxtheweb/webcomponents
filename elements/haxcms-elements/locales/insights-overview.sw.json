@@ -56,8 +56,19 @@
   "folderFlagged": "Kagua",
   "folderFlaggedLabel": "kurasa ambazo haziko katika folda yenye jina",
   "noFolders": "Bado hakuna kurasa za kupanga katika vikundi.",
-  "laterTitle": "Baadaye, kwa mtoa huduma wa maarifa upande wa seva",
-  "laterHistory": "Matokeo yaliyohifadhiwa na historia",
-  "laterSchedule": "Uchanganuzi upya uliopangwa",
-  "laterCli": "Ripoti hiyo hiyo kutoka kwenye mstari wa amri"
+  "laterTitle": "Baadaye",
+  "laterHistory": "Changanuzi za awali",
+  "laterSchedule": "Kuchanganua tena yenyewe",
+  "laterCli": "Ripoti hiyo hiyo kutoka kwenye mstari wa amri",
+  "needsServer": "Inahitaji seva",
+  "pastScans": "Changanuzi za awali",
+  "pastScansHint": "Majumuisho ya kila uchanganuzi wa tovuti nzima, mmoja kwa siku",
+  "measureScore": "Afya ya tovuti",
+  "measureFix": "Ukaguzi wa ukurasa: ya kurekebisha",
+  "rescanLabel": "Changanua tena",
+  "rescanHelp": "Hufanya kazi chinichini mtu anapofungua tovuti hii ili kuihariri na uchanganuzi wa mwisho ni wa zamani kiasi hiki.",
+  "rescanOff": "Ninapoomba tu",
+  "rescanDay": "Baada ya siku moja",
+  "rescanWeek": "Baada ya wiki moja",
+  "rescanMonth": "Baada ya siku 30"
 }

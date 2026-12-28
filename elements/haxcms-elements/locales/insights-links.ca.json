@@ -101,5 +101,14 @@
   "result": "Resultat",
   "noProblems": "Tots els enllaços externs comprovats han respost.",
   "noOutsideToCheck": "No hi ha enllaços externs per comprovar.",
-  "linkFindingsHint": "A partir dels enllaços de cada pàgina i de les adreces de les pàgines del lloc"
+  "linkFindingsHint": "A partir dels enllaços de cada pàgina i de les adreces de les pàgines del lloc",
+  "needsServer": "Cal un servidor",
+  "recheckLabel": "Torna a comprovar els enllaços externs",
+  "recheckHelp": "S'executa en segon pla quan algú que pot editar aquest lloc l'obre. Els enllaços que funcionaven i han deixat de fer-ho es mostren a la campana del tauler.",
+  "recheckOff": "Mai",
+  "recheck7": "Cada setmana",
+  "recheck30": "Cada mes",
+  "recheck90": "Cada 3 mesos",
+  "lastChecked": "Darrera comprovació el {date}",
+  "stoppedOn": "Va deixar de funcionar el {date}"
 }

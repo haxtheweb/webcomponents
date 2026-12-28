@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "سائيٽ جو ڊائونلوڊ بند ٿي ويو",
   "jobProgress": "{title}: پيشرفت",
   "nothingShownHidden": "ڪنهن به شيءِ کي توهان جي توجه جي ضرورت ناهي ({count} لڪيل)",
-  "onlyNews": "ڪنهن به شيءِ کي توهان جي توجه جي ضرورت ناهي. نئين ڇا آهي ۾ نوان: {count}"
+  "onlyNews": "ڪنهن به شيءِ کي توهان جي توجه جي ضرورت ناهي. نئين ڇا آهي ۾ نوان: {count}",
+  "stalePages": "{count} صفحا {days} ڏينهن کان محفوظ نه ٿيا آهن",
+  "stalePagesOne": "1 صفحو {days} ڏينهن کان محفوظ نه ٿيو آهي",
+  "brokenLinks": "{count} ٻاهرين لنڪن ڪم ڪرڻ ڇڏي ڏنو",
+  "brokenLinksOne": "1 ٻاهرين لنڪ ڪم ڪرڻ ڇڏي ڏنو"
 }

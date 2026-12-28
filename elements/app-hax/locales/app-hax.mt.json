@@ -188,5 +188,7 @@
   "selectedOnSave": "Magħżula, tapplika meta tissejvja",
   "nothingAtAddressBefore": "M'hemm l-ebda sit jew paġna f'",
   "nothingAtAddressAfter": ". Forsi nkiteb ħażin, jew is-sit jista' jkun arkivjat. Is-siti tiegħek huma hawn taħt.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Ibdel l-indirizz ta’ sit…",
+  "changeASiteAddressName": "Ibdel l-indirizz ta’ sit"
 }

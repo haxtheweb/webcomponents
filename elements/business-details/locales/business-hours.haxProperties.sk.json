@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Prevádzkové hodiny",
+    "description": "Či je práve otvorené a rozpis na týždeň. Riadi sa blokom Údaje o firme."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nadpis",
+        "description": "Zobrazí sa nad hodinami.",
+        "property": "heading"
+      },
+      {
+        "title": "Len či je práve otvorené alebo zatvorené",
+        "description": "Vynechať týždenný rozpis.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

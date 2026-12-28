@@ -56,5 +56,7 @@
   "siteArchived": "האתר הועבר לארכיון: {title}",
   "restoreSiteTitle": "לשחזר את {title}?",
   "restoreSiteMessage": "{title} חוזר לאתרים הפעילים שלך.",
-  "restoreSiteConfirm": "שחזור האתר"
+  "restoreSiteConfirm": "שחזור האתר",
+  "changeAddress": "שינוי כתובת",
+  "siteAddressChanged": "הכתובת שונתה: {title}"
 }

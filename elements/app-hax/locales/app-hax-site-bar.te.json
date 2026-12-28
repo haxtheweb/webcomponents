@@ -56,5 +56,7 @@
   "siteArchived": "సైట్ ఆర్కైవ్ చేయబడింది: {title}",
   "restoreSiteTitle": "{title}ను పునరుద్ధరించాలా?",
   "restoreSiteMessage": "{title} మీ సక్రియ సైట్‌లకు తిరిగి వస్తుంది.",
-  "restoreSiteConfirm": "సైట్‌ను పునరుద్ధరించండి"
+  "restoreSiteConfirm": "సైట్‌ను పునరుద్ధరించండి",
+  "changeAddress": "చిరునామా మార్చు",
+  "siteAddressChanged": "చిరునామా మారింది: {title}"
 }

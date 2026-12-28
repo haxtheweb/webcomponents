@@ -149,5 +149,10 @@
   "yesterday": "Kaleessa",
   "restoreRecordedMessage": "Fooyya'iinsi fuulaa deebi'e: {title}, vershinii {when}",
   "savedWithOtherPages": "Jijjiirama fuulota biroo waliin olkaa'ame",
-  "pageNotInSite": "Fuula kana booda marsariitii keessa hin jirre"
+  "pageNotInSite": "Fuula kana booda marsariitii keessa hin jirre",
+  "opFile": "Jijjiirama faayilii",
+  "addedWordsOne": "Jecha +1",
+  "removedWordsOne": "Jecha −1",
+  "addedLinesOne": "Sarara +1",
+  "removedLinesOne": "Sarara −1"
 }

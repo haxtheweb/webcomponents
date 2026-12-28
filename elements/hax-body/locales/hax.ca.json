@@ -152,6 +152,8 @@
   "typeForQuickActions": "Escriu «/» per a accions ràpides",
   "addBlockHere": "Afegeix un bloc aquí (/)",
   "leaveEditingHint": "Editant. Tab sagna el text. Per sortir de l'àrea d'edició, prem Esc i després Tab.",
+  "blockAdded": "S'ha afegit {block}",
+  "blocksAdded": "Blocs afegits: {count}",
   "uploadSuccessful": "Pujada correcta!",
   "cantHandleLinkType": "Ho sentim, HAX encara no sap com gestionar aquest tipus d'enllaç.",
   "pickHowToPresent": "Tria com presentar aquest {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Plantilla \"{title}\" desada amb 1 fitxer ({where})",
   "templateSavedInWithFiles": "Plantilla \"{title}\" desada amb {count} fitxers ({where})",
   "templateSavedInWithoutFiles": "Plantilla \"{title}\" desada ({where}), però no els seus fitxers: {message}",
-  "uploadTooLarge": "el fitxer fa {size} MB, i aquest lloc accepta fitxers de fins a {max} MB"
+  "uploadTooLarge": "el fitxer fa {size} MB, i aquest lloc accepta fitxers de fins a {max} MB",
+  "whatShouldHappenWithImages": "Què vols fer amb aquestes imatges?",
+  "imagesDropCancelled": "Les imatges s'han pujat als fitxers del lloc, però no s'han col·locat a la pàgina.",
+  "noBlocksMatch": "Cap bloc coincideix amb «{text}»",
+  "blocksShown": "Blocs mostrats: {count}",
+  "openFolderTitle": "Obre la carpeta",
+  "openFolder": "Obre la carpeta {name}",
+  "folderEmpty": "Aquesta carpeta és buida. Deixa anar fitxers a sobre per pujar-los aquí.",
+  "folderFiles": "{n} fitxers",
+  "uploadToFolder": "Puja a la carpeta"
 }

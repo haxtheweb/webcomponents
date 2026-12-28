@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "제목"
+        "title": "제목",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "시작일"
+        "title": "시작일",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "종료일 (선택 사항)"
+        "title": "종료일 (선택 사항)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "관련 기술",
-        "description": "+ 버튼을 선택하여 기술 추가를 시작하세요"
+        "description": "+ 버튼을 선택하여 기술 추가를 시작하세요",
+        "properties": [
+          {
+            "title": "기술",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

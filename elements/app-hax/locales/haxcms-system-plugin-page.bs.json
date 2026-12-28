@@ -36,5 +36,9 @@
   "close": "Zatvori",
   "levelInfo": "Informacija",
   "levelWarn": "Upozorenje",
-  "levelError": "Greška"
+  "levelError": "Greška",
+  "leaveTitle": "Napustiti s nesačuvanim promjenama?",
+  "leaveText": "Ono što ste promijenili na ovom ekranu nije sačuvano.",
+  "stay": "Ostani",
+  "discardAndLeave": "Odbaci promjene"
 }

@@ -101,5 +101,14 @@
   "result": "Sonuç",
   "noProblems": "Denetlenen her dış bağlantı yanıt verdi.",
   "noOutsideToCheck": "Denetlenecek dış bağlantı yok.",
-  "linkFindingsHint": "Her sayfadaki bağlantılardan ve sitenin sayfa adreslerinden"
+  "linkFindingsHint": "Her sayfadaki bağlantılardan ve sitenin sayfa adreslerinden",
+  "needsServer": "Sunucu gerektirir",
+  "recheckLabel": "Dış bağlantıları yeniden denetle",
+  "recheckHelp": "Bu siteyi düzenleyebilen biri onu açtığında arka planda çalışır. Daha önce çalışıp artık çalışmayan bağlantılar panodaki zilde görünür.",
+  "recheckOff": "Hiçbir zaman",
+  "recheck7": "Her hafta",
+  "recheck30": "Her ay",
+  "recheck90": "3 ayda bir",
+  "lastChecked": "Son denetim: {date}",
+  "stoppedOn": "Çalışmayı bıraktığı tarih: {date}"
 }

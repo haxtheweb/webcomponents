@@ -59,5 +59,13 @@
   "titleGeneric": "Opći",
   "titleOk": "Izgleda u redu",
   "filesList": "Spisak datoteka stranice",
-  "inFilesList": "U spisku datoteka stranice"
+  "inFilesList": "U spisku datoteka stranice",
+  "rebuilding": "Ponovna izgradnja…",
+  "rebuildDone": "Ponovo izgrađeno. Izmijenjeno stranica: {n}.",
+  "rebuildDoneOne": "Ponovo izgrađeno. Izmijenjena 1 stranica.",
+  "rebuildSame": "Lista na svakoj stranici već je bila ispravna.",
+  "rebuildFailed": "Indeks nije bilo moguće ponovo izgraditi.",
+  "minutesNote": "YouTube videozapisi: {n} od {total}",
+  "minutesNotAsked": "YouTube videozapisi još nisu potraženi",
+  "noYoutube": "Nema YouTube videozapisa za provjeru"
 }

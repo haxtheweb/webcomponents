@@ -149,5 +149,10 @@
   "yesterday": "Í gær",
   "restoreRecordedMessage": "Útgáfa síðu endurheimt: {title}, útgáfan frá {when}",
   "savedWithOtherPages": "Vistað ásamt breytingum á öðrum síðum",
-  "pageNotInSite": "Síða sem er ekki lengur á vefnum"
+  "pageNotInSite": "Síða sem er ekki lengur á vefnum",
+  "opFile": "Skráarbreyting",
+  "addedWordsOne": "+1 orð",
+  "removedWordsOne": "−1 orð",
+  "addedLinesOne": "+1 lína",
+  "removedLinesOne": "−1 lína"
 }

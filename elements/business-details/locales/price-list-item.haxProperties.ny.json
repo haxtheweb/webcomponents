@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Chinthu cha pa mndandanda wa mitengo",
+    "description": "Chinthu chimodzi ndi mtengo wake."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Dzina",
+        "description": "Dzina lake.",
+        "property": "name"
+      },
+      {
+        "title": "Mtengo",
+        "description": "Monga ziyenera kuwerengedwera: $14, kuyambira $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Cholemba",
+        "description": "Mawu ochepa pambuyo pa dzina, monga opanda nyama kapena wowawasa ndi tsabola.",
+        "property": "note"
+      },
+      {
+        "title": "Zatha",
+        "description": "Imakhalabe pa malo ake mu mndandanda, atadulidwa ndi mzere.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

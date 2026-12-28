@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Renunțați la modificările personajului?",
   "discardCharacterMessage": "Personajul are modificări nesalvate. Dacă închideți acum, rămâne cum era.",
   "discardChanges": "Renunțați la modificări",
-  "keepEditing": "Continuați editarea"
+  "keepEditing": "Continuați editarea",
+  "language": "Limbă",
+  "workbenchLanguage": "Limba bancului de lucru",
+  "languageHelp": "Bancul de lucru urmează limba browserului, dacă nu alegi una aici. Fiecare site își păstrează limba proprie, stabilită în setările SEO.",
+  "languageFollowing": "Se folosește limba browserului tău.",
+  "useBrowserLanguage": "Folosește limba browserului meu"
 }

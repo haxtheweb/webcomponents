@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "Selle vahekaardi AI-agent küsib luba teha seda sinu saidil.",
+  "webmcpDelete": "See võib sisu kustutada või ümber korraldada.",
+  "webmcpAllow": "Luba üks kord",
+  "webmcpRefuse": "Ära luba",
+  "webmcpMore": "ja veel {count}"
+}

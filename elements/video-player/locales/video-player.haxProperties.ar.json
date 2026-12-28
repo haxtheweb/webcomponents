@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "المصدر",
-        "description": "URL هذه الوسائط."
+        "description": "URL هذه الوسائط.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "العنوان",
-        "description": "العنوان المعروض أسفل الفيديو."
+        "description": "العنوان المعروض أسفل الفيديو.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "صورة الملصق",
-        "description": "URL صورة الملصق."
+        "description": "URL صورة الملصق.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "الترجمة المصاحبة",
+        "description": "URL لملف الترجمة المصاحبة. لإضافة لغات أخرى، امسح هذا الحقل، ثم حدد الفيديو مرة أخرى وأدرج كل الملفات في المسارات النصية.",
+        "property": "track"
+      },
+      {
         "title": "المسارات النصية",
-        "description": "الترجمة المصاحبة والترجمات والأوصاف والمسارات النصية الأخرى للفيديو."
+        "description": "الترجمة المصاحبة والترجمات والأوصاف والمسارات النصية الأخرى للفيديو.",
+        "properties": [
+          {
+            "title": "ملف المسار",
+            "description": "URL لملف المسار (بتنسيق WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "التسمية",
+            "description": "تسمية المسار (مثل 'الإنجليزية'، 'الإسبانية'، 'الوصف الصوتي').",
+            "property": "label"
+          },
+          {
+            "title": "رمز اللغة",
+            "description": "رمز لغة من حرفين (مثل 'en'، 'es'، 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "نوع المسار",
+            "description": "نوع المسار النصي.",
+            "options": {
+              "subtitles": "الترجمات",
+              "captions": "الترجمة المصاحبة",
+              "descriptions": "الأوصاف",
+              "chapters": "الفصول",
+              "metadata": "البيانات الوصفية"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "وقت البدء",
-        "description": "بدء الفيديو عند وقت محدد (بالثواني)."
+        "description": "بدء الفيديو عند وقت محدد (بالثواني).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "وقت الانتهاء",
-        "description": "إنهاء الفيديو عند وقت محدد (بالثواني)، يتطلب وقت بدء."
+        "description": "إنهاء الفيديو عند وقت محدد (بالثواني)، يتطلب وقت بدء.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "تفعيل وضع التعلّم",
-        "description": "يعطّل التقديم السريع والترجيع."
+        "description": "يعطّل التقديم السريع والترجيع.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "إزالة زر الفتح على YouTube",
-        "description": "يزيل زر فتح الفيديو على YouTube."
+        "description": "يزيل زر فتح الفيديو على YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "تضمين رابط مشاركة؟",
-        "description": "يوفر رابطًا لمشاركة الفيديو."
+        "description": "يوفر رابطًا لمشاركة الفيديو.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "إخفاء الطوابع الزمنية",
-        "description": "إخفاء الطوابع الزمنية في النص المكتوب."
+        "description": "إخفاء الطوابع الزمنية في النص المكتوب.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "إخفاء النص المكتوب",
-        "description": "إخفاء النص المكتوب افتراضيًا."
+        "description": "إخفاء النص المكتوب افتراضيًا.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "مسار الوصف الصوتي",
-        "description": "URL لمسار وصف صوتي (ملف MP3) يقدم سردًا للعناصر المرئية."
+        "description": "URL لمسار وصف صوتي (ملف MP3) يقدم سردًا للعناصر المرئية.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "لون التمييز",
-        "description": "(مُهمل) اختر لون التمييز للمشغّل."
+        "description": "(مُهمل) اختر لون التمييز للمشغّل.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "يشير إلى ما إذا كان سيتم استخدام CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "السماح بالتشغيل في الخلفية",
-        "description": "مواصلة التشغيل عندما تفقد علامة تبويب المتصفح التركيز."
+        "description": "مواصلة التشغيل عندما تفقد علامة تبويب المتصفح التركيز.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "سمة داكنة للنص المكتوب",
-        "description": "تفعيل السمة الداكنة للنص المكتوب."
+        "description": "تفعيل السمة الداكنة للنص المكتوب.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "تعطيل التفاعل",
-        "description": "تعطيل الوضع التفاعلي الذي يجعل النص المكتوب قابلًا للنقر."
+        "description": "تعطيل الوضع التفاعلي الذي يجعل النص المكتوب قابلًا للنقر.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "اللغة",
-        "description": "لغة الوسائط."
+        "description": "لغة الوسائط.",
+        "property": "lang"
       }
     ]
   }

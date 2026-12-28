@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "سرناواں"
+        "title": "سرناواں",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "شروع دی تاریخ"
+        "title": "شروع دی تاریخ",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "مُکن دی تاریخ (اختیاری)"
+        "title": "مُکن دی تاریخ (اختیاری)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "جڑے ہنر",
-        "description": "ہنر پاؤݨا شروع کرن لئی + بٹن چݨو"
+        "description": "ہنر پاؤݨا شروع کرن لئی + بٹن چݨو",
+        "properties": [
+          {
+            "title": "ہنر",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -13,5 +13,10 @@
   "sendHelpSite": "Wuxuu arrin cusub ka furayaa kaydka goobtan. Waad dib u eegi kartaa ka hor inta aan la dirin.",
   "sendHelpHax": "Wuxuu arrin cusub ka furayaa haxtheweb/issues. Waad dib u eegi kartaa ka hor inta aan la dirin.",
   "already": "Horay ma loo soo sheegay?",
-  "picked": "La doortay: {what}"
+  "picked": "La doortay: {what}",
+  "move": "Wareeji guddigan yar",
+  "moveHelp": "Jiid si aad u wareejiso. Furayaasha fallaartuna way wareejiyaan; Home ayaa dib u celiya.",
+  "collapse": "Laab guddigan yar",
+  "expand": "Fidi guddigan yar",
+  "lensesOff": "Muraayadaha waa dansan yihiin, markaa boggu si caadi ah ayuu u shaqeeyaa. Shid muraayadaha si aad qaybaha bogga u doorato."
 }

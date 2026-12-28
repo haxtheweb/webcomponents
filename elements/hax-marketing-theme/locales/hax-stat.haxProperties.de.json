@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Zahl, bis zu der gezählt wird"
+        "title": "Zahl, bis zu der gezählt wird",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Vor der Zahl"
+        "title": "Vor der Zahl",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Nach der Zahl"
+        "title": "Nach der Zahl",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Wörter statt einer Zahl"
+        "title": "Tausendertrennzeichen (zum Beispiel ein Komma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Was gezählt wird"
+        "title": "Wörter statt einer Zahl",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adresse der Geschichte auf hax.cloud (stories/ee450a19)"
+        "title": "Was gezählt wird",
+        "property": "label"
+      },
+      {
+        "title": "Adresse der Geschichte auf hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

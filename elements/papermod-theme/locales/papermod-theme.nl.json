@@ -8,5 +8,18 @@
   "search": "Zoeken",
   "toggleDarkMode": "Donkere modus aan/uit",
   "pageNavigation": "Paginanavigatie",
-  "lastUpdated": "Laatst bijgewerkt"
+  "lastUpdated": "Laatst bijgewerkt",
+  "viewFullPhoto": "Volledige foto bekijken",
+  "moreFrom": "Meer van {title}",
+  "filterLinks": "Links filteren",
+  "noMatches": "Geen links komen overeen.",
+  "slideLeft": "Vorige dia",
+  "slideRight": "Volgende dia",
+  "slideUp": "Een niveau omhoog",
+  "slideDown": "Een niveau omlaag",
+  "slideCount": "Dia {at} van {of}",
+  "linkedFrom": "Gelinkt vanuit",
+  "linksTo": "Linkt naar",
+  "noLinks": "Nog niets.",
+  "connections": "Verbindingen"
 }

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "ছবি",
-        "description": "প্রশংসাপত্রে একটি ছবি যোগ করুন।"
+        "description": "প্রশংসাপত্রে একটি ছবি যোগ করুন।",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "পূর্ণ নাম",
-        "description": "প্রশংসাপত্র প্রদানকারী ব্যক্তির নাম।"
+        "description": "প্রশংসাপত্র প্রদানকারী ব্যক্তির নাম।",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "পদ বা পদবি",
-        "description": "ব্যক্তির পদ বা পদবি।"
+        "description": "ব্যক্তির পদ বা পদবি।",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "উদ্ধৃতি",
-        "description": "প্রশংসাপত্র লেখকের উদ্ধৃতি।"
+        "description": "প্রশংসাপত্র লেখকের উদ্ধৃতি।",
+        "slot": ""
+      },
+      {
+        "title": "তারকা",
+        "description": "ব্যক্তিটির দেওয়া তারকা, 1 থেকে 5। না থাকলে খালি রাখুন।",
+        "property": "rating"
+      },
+      {
+        "title": "কোথা থেকে এসেছে",
+        "description": "যে সাইট বা পত্রিকা থেকে উদ্ধৃতিটি নেওয়া।",
+        "property": "source"
+      },
+      {
+        "title": "মূল উৎসের লিংক",
+        "description": "যেখানে উদ্ধৃতিটি প্রথম পোস্ট হয়েছিল তার ঠিকানা।",
+        "property": "link"
       }
     ]
   }

@@ -56,8 +56,19 @@
   "folderFlagged": "Skontrolovať",
   "folderFlaggedLabel": "stránky mimo pomenovaného priečinka",
   "noFolders": "Zatiaľ žiadne stránky na zoskupenie.",
-  "laterTitle": "Neskôr, s poskytovateľom prehľadov na strane servera",
-  "laterHistory": "Uložené výsledky a história",
-  "laterSchedule": "Plánované opakované skenovania",
-  "laterCli": "Rovnaká správa z príkazového riadka"
+  "laterTitle": "Neskôr",
+  "laterHistory": "Predchádzajúce kontroly",
+  "laterSchedule": "Samočinná opakovaná kontrola",
+  "laterCli": "Rovnaká správa z príkazového riadka",
+  "needsServer": "Vyžaduje server",
+  "pastScans": "Predchádzajúce kontroly",
+  "pastScansHint": "Súčty z každej kontroly celého webu, jedna denne",
+  "measureScore": "Stav webu",
+  "measureFix": "Kontrola stránok: na opravu",
+  "rescanLabel": "Skontrolovať znova",
+  "rescanHelp": "Spustí sa na pozadí, keď niekto otvorí web na úpravu a posledná kontrola je takto stará.",
+  "rescanOff": "Len keď o to požiadam",
+  "rescanDay": "Po jednom dni",
+  "rescanWeek": "Po týždni",
+  "rescanMonth": "Po 30 dňoch"
 }

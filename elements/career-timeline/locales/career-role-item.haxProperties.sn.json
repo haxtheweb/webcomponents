@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Musoro"
+        "title": "Musoro",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Zuva Rekutanga"
+        "title": "Zuva Rekutanga",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Zuva Rekupedzisira (Hazvimanikidzwe)"
+        "title": "Zuva Rekupedzisira (Hazvimanikidzwe)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Unyanzvi Hwakabatana",
-        "description": "Sarudza bhatani + kuti utange kuwedzera unyanzvi"
+        "description": "Sarudza bhatani + kuti utange kuwedzera unyanzvi",
+        "properties": [
+          {
+            "title": "Hunyanzvi",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

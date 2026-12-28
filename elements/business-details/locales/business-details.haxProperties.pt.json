@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Dados do negócio",
+    "description": "Horários, endereço, telefone e link de pedidos de um pequeno negócio. Coloque uma vez no rodapé e aparece em todas as páginas."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nome do negócio",
+        "description": "O nome que está na fachada.",
+        "property": "name"
+      },
+      {
+        "title": "Tipo de negócio",
+        "description": "Informa aos buscadores o que ele é.",
+        "options": {
+          "LocalBusiness": "Negócio local",
+          "Restaurant": "Restaurante",
+          "CafeOrCoffeeShop": "Café ou cafeteria",
+          "Bakery": "Padaria",
+          "BarOrPub": "Bar ou pub",
+          "Store": "Loja",
+          "HairSalon": "Salão de beleza ou barbearia",
+          "AutoRepair": "Oficina mecânica",
+          "ExerciseGym": "Academia ou estúdio",
+          "HomeAndConstructionBusiness": "Serviços para o lar",
+          "ProfessionalService": "Serviço profissional"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Horários",
+        "description": "Dias e depois horários, com ponto e vírgula entre as entradas: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Use uma vírgula para dois períodos de abertura no mesmo dia.",
+        "property": "hours"
+      },
+      {
+        "title": "Fuso horário",
+        "description": "O fuso em que os horários valem, como America/New_York. Serve para dizer se está aberto agora.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefone",
+        "description": "Aparece como foi escrito e faz a ligação ao ser tocado.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mail",
+        "description": "Um endereço para o qual as pessoas possam escrever.",
+        "property": "email"
+      },
+      {
+        "title": "Endereço",
+        "description": "Número e rua.",
+        "property": "street"
+      },
+      {
+        "title": "Cidade",
+        "description": "Município ou cidade.",
+        "property": "city"
+      },
+      {
+        "title": "Estado ou província",
+        "description": "Como se escreve nas correspondências.",
+        "property": "region"
+      },
+      {
+        "title": "Código postal",
+        "description": "CEP ou código postal.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Link de pedidos ou reservas",
+        "description": "Onde as pessoas fazem pedidos ou reservas.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Texto do botão de pedido",
+        "description": "Por exemplo, Peça on-line ou Reserve uma mesa.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link de avaliações",
+        "description": "Onde as pessoas leem e deixam avaliações sobre você, como sua página no Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Site de avaliações",
+        "description": "Como esse site se chama, por exemplo, Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

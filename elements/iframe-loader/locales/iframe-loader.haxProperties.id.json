@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL Sumber Daya",
-        "description": "Alamat halaman web yang akan disematkan."
+        "description": "Alamat halaman web yang akan disematkan.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Tinggi",
-        "description": "Tinggi halaman yang disematkan."
+        "description": "Tinggi halaman yang disematkan.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Lebar",
-        "description": "Lebar halaman yang disematkan."
+        "description": "Lebar halaman yang disematkan.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "File pemasok lab",
+        "description": "Untuk lab peramban: file pemasok, berupa alamat yang diakhiri /.well-known/lab-supplier.json. Lalu gunakan Periksa lab di blok untuk memilih satu. Pelajar melihat kebutuhan lab dan memulainya sendiri.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Terisi saat Anda memilih lab di blok.",
+        "property": "lab"
+      },
+      {
+        "title": "Versi lab",
+        "description": "Pertahankan lab pada satu versi, seperti 1.2.0. Kosongkan untuk versi saat ini.",
+        "property": "version"
+      },
+      {
         "title": "Izinkan formulir",
-        "description": "Izinkan halaman sematan mengirim formulir."
+        "description": "Izinkan halaman sematan mengirim formulir.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Izinkan pop-up",
-        "description": "Izinkan halaman sematan membuka pop-up dan tab baru."
+        "description": "Izinkan halaman sematan membuka pop-up dan tab baru.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Izinkan dialog",
-        "description": "Izinkan halaman sematan menampilkan dialog peringatan, konfirmasi, dan cetak."
+        "description": "Izinkan halaman sematan menampilkan dialog peringatan, konfirmasi, dan cetak.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Izinkan unduhan",
-        "description": "Izinkan halaman sematan mengunduh file."
+        "description": "Izinkan halaman sematan mengunduh file.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Izinkan aplikasi di komputer ini",
-        "description": "Izinkan halaman sematan meminta akses ke aplikasi di komputer atau jaringan pengunjung sendiri, seperti AI lokal. Browser menanyakan pengunjung terlebih dahulu."
+        "description": "Izinkan halaman sematan meminta akses ke aplikasi di komputer atau jaringan pengunjung sendiri, seperti AI lokal. Browser menanyakan pengunjung terlebih dahulu.",
+        "property": "localNetwork"
       }
     ]
   }

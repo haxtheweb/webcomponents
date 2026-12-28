@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Ìbéèrè",
-        "description": "Ìbéèrè tí àwọn olùlò yóò dáhùn."
+        "description": "Ìbéèrè tí àwọn olùlò yóò dáhùn.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Dàpọ̀ láìròtẹ́lẹ̀",
-        "description": "Da àwọn ìdáhùn pọ̀ láìròtẹ́lẹ̀."
+        "description": "Da àwọn ìdáhùn pọ̀ láìròtẹ́lẹ̀.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Ìdáhùn kan ṣoṣo",
-        "description": "Gba ìdáhùn kan ṣoṣo láàyè."
+        "description": "Gba ìdáhùn kan ṣoṣo láàyè.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Àwọn ìdáhùn"
+        "title": "Àwọn ìdáhùn",
+        "properties": [
+          {
+            "title": "Ìdáhùn",
+            "property": "label"
+          },
+          {
+            "title": "Ó tọ́",
+            "description": "Bóyá ìdáhùn yìí tọ́.",
+            "property": "correct"
+          },
+          {
+            "title": "Àwòrán",
+            "description": "Àwòrán tí a fi hàn pẹ̀lú ìdáhùn yìí.",
+            "property": "image"
+          },
+          {
+            "title": "Ọ̀rọ̀ alt àwòrán",
+            "description": "Ọ̀rọ̀ àfirọ́pò fún àwòrán náà.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Tó ṣeé ká",
-        "description": "Fi ìbéèrè yìí hàn bí ìlà tó ń ṣí tó sì ń padé. Ṣíṣí ọ̀kan yóò pa àwọn ìbéèrè míì tó ṣeé ká tó wà lẹ́gbẹ̀ẹ́ rẹ̀."
+        "description": "Fi ìbéèrè yìí hàn bí ìlà tó ń ṣí tó sì ń padé. Ṣíṣí ọ̀kan yóò pa àwọn ìbéèrè míì tó ṣeé ká tó wà lẹ́gbẹ̀ẹ́ rẹ̀.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Bẹ̀rẹ̀ ní ká",
-        "description": "Nígbà tó bá ṣeé ká, bẹ̀rẹ̀ bí ìlà tí a ti pa tó ń fi ìbéèrè àti ipò rẹ̀ nìkan hàn."
+        "description": "Nígbà tó bá ṣeé ká, bẹ̀rẹ̀ bí ìlà tí a ti pa tó ń fi ìbéèrè àti ipò rẹ̀ nìkan hàn.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Ọ̀nà ìfúnmáàkì",
-        "description": "OER Schema: ọ̀nà ìfúnmáàkì fún ìgbéléwọ̀n yìí (fún àpẹẹrẹ máàkì, lẹ́tà, ìdá-ọgọ́rùn-ún, ìparí)."
+        "description": "OER Schema: ọ̀nà ìfúnmáàkì fún ìgbéléwọ̀n yìí (fún àpẹẹrẹ máàkì, lẹ́tà, ìdá-ọgọ́rùn-ún, ìparí).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Àfojúsùn ẹ̀kọ́",
-        "description": "OER Schema: àfojúsùn ẹ̀kọ́ tí ó jẹmọ́ ìgbéléwọ̀n yìí."
+        "description": "OER Schema: àfojúsùn ẹ̀kọ́ tí ó jẹmọ́ ìgbéléwọ̀n yìí.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Orúkọ ìdánwò kékeré náà",
-        "description": "Orúkọ ìdánwò kékeré tí a lò fún ìdánimọ̀ xAPI nínú àwọn ètò ìtúpalẹ̀."
+        "description": "Orúkọ ìdánwò kékeré tí a lò fún ìdánimọ̀ xAPI nínú àwọn ètò ìtúpalẹ̀.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kọ́ọ̀sì",
-        "description": "OER Schema: kọ́ọ̀sì tí a pète ìgbéléwọ̀n yìí fún."
+        "description": "OER Schema: kọ́ọ̀sì tí a pète ìgbéléwọ̀n yìí fún.",
+        "property": "forCourse"
       }
     ]
   }

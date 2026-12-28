@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "সাইট ডাউনলোড থেমে গেছে",
   "jobProgress": "{title}: অগ্রগতি",
   "nothingShownHidden": "আপনার মনোযোগ দরকার এমন কিছু নেই ({count}টি লুকানো)",
-  "onlyNews": "আপনার মনোযোগ দরকার এমন কিছু নেই। নতুন কী-তে নতুন: {count}"
+  "onlyNews": "আপনার মনোযোগ দরকার এমন কিছু নেই। নতুন কী-তে নতুন: {count}",
+  "stalePages": "{count}টি পৃষ্ঠা {days} দিনে সংরক্ষণ করা হয়নি",
+  "stalePagesOne": "1টি পৃষ্ঠা {days} দিনে সংরক্ষণ করা হয়নি",
+  "brokenLinks": "{count}টি বাইরের লিংক কাজ করা বন্ধ করেছে",
+  "brokenLinksOne": "1টি বাইরের লিংক কাজ করা বন্ধ করেছে"
 }

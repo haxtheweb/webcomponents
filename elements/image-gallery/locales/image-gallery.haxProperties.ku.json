@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galeriya Wêneyan",
-    "description": "Galeriyek ku wêneyan bi rûpelsazkirina tor, mason an pêşandana slaytan pêşkêş dike."
+    "description": "Galeriyek ku wêneyan di torê, masonry, rêzên tijî an pêşandana slaytan de nîşan dide."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Moda nîşandanê",
         "description": "Wêne di galeriyê de çawa werin pêşkêşkirin.",
         "options": {
           "grid": "Tor",
           "masonry": "Mason",
+          "rows": "Rêzên tijî",
           "gallery": "Galerî"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Endeksa çalak",
-        "description": "Endeksa wêneyê çalak ku di moda galeriyê de pê dest pê bike."
+        "description": "Endeksa wêneyê çalak ku di moda galeriyê de pê dest pê bike.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Wêne",
-        "description": "Wêneyên di galeriyê de. Li vir nayê sererastkirin: xêzkirina rûpelê wê bi kar tîne da ku bizane kîjan blok dikarin têkevin hundir."
+        "description": "Wêneyên di galeriyê de. Li vir nayê sererastkirin: xêzkirina rûpelê wê bi kar tîne da ku bizane kîjan blok dikarin têkevin hundir.",
+        "slot": ""
       }
     ]
   }

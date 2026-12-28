@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pyetja",
-        "description": "Pyetja të cilës përdoruesit duhet t'i përgjigjen."
+        "description": "Pyetja të cilës përdoruesit duhet t'i përgjigjen.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Përgjigjet e mundshme"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Emri i kuizit",
-        "description": "Emri i kuizit që përcillet për përdorim në mjedise të drejtuara nga xAPI për identifikimin e këtij elementi"
+        "title": "Përgjigjet e mundshme",
+        "properties": [
+          {
+            "title": "Përgjigjja",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "I palosshëm",
-        "description": "Shfaqe këtë pyetje si një rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj."
-      },
-      {
-        "property": "collapsed",
-        "title": "Fillo e palosur",
-        "description": "Kur është i palosshëm, fillo si rresht i mbyllur që tregon vetëm pyetjen dhe statusin e saj."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Fshihi përgjigjet në faqe",
-        "description": "Vetëm për praktikë. Ruan çdo përgjigje si hash që të mos jetë në burimin e faqes. Nxënësit mund t'i hamendësojnë ende përgjigjet nga një grup i vogël, prandaj mos e përdorni kurrë për punë që vlerësohet. Përgjigjet e ruajtura shfaqen si pika në redaktues; shkruani një përgjigje të re për të zëvendësuar një."
+        "description": "Vetëm për praktikë. Ruan çdo përgjigje si hash që të mos jetë në burimin e faqes. Nxënësit mund t'i hamendësojnë ende përgjigjet nga një grup i vogël, prandaj mos e përdorni kurrë për punë që vlerësohet. Përgjigjet e ruajtura shfaqen si pika në redaktues; shkruani një përgjigje të re për të zëvendësuar një.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "I palosshëm",
+        "description": "Shfaqe këtë pyetje si një rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Fillo e palosur",
+        "description": "Kur është i palosshëm, fillo si rresht i mbyllur që tregon vetëm pyetjen dhe statusin e saj.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Emri i kuizit",
+        "description": "Emri i kuizit që përcillet për përdorim në mjedise të drejtuara nga xAPI për identifikimin e këtij elementi",
+        "property": "quizName"
       }
     ]
   }

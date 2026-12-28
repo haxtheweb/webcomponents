@@ -59,5 +59,13 @@
   "titleGeneric": "Wamba",
   "titleOk": "Zikuwoneka bwino",
   "filesList": "Mndandanda wa mafayilo a webusayiti",
-  "inFilesList": "Mu mndandanda wa mafayilo a webusayiti"
+  "inFilesList": "Mu mndandanda wa mafayilo a webusayiti",
+  "rebuilding": "Ikumanganso…",
+  "rebuildDone": "Yamangidwanso. Masamba {n} asintha.",
+  "rebuildDoneOne": "Yamangidwanso. Tsamba 1 lasintha.",
+  "rebuildSame": "Mndandanda wa tsamba lililonse unali wolondola kale.",
+  "rebuildFailed": "Ndandanda sinathe kumangidwanso.",
+  "minutesNote": "{n} mwa makanema a YouTube {total}",
+  "minutesNotAsked": "Makanema a YouTube amene sanafufuzidwe panobe",
+  "noYoutube": "Palibe makanema a YouTube oti afufuzidwe"
 }

@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Zmiany zachowane przez tę przeglądarkę dla {title} zostaną usunięte. Zapisana strona pozostanie bez zmian.",
   "keptEditsDiscarded": "Odrzucono niezapisane zmiany w {title}",
   "pageNotSaved": "Ta strona nie została zapisana: serwer nie mógł jej zapisać. Twoje zmiany są zachowane w tej przeglądarce.",
-  "pageNotSavedReason": "Ta strona nie została zapisana: {reason} Twoje zmiany są zachowane w tej przeglądarce."
+  "pageNotSavedReason": "Ta strona nie została zapisana: {reason} Twoje zmiany są zachowane w tej przeglądarce.",
+  "createdPages": "Utworzone strony: {count}",
+  "pageMovedUp": "Przeniesiono stronę w górę",
+  "pageMovedDown": "Przeniesiono stronę w dół",
+  "pageMovedIn": "Przeniesiono stronę poziom głębiej",
+  "pageMovedOut": "Przeniesiono stronę poziom wyżej",
+  "pageMoved": "Przeniesiono stronę",
+  "regionsNotShown": "Motyw {theme} nie pokazuje tych regionów: {regions}. Ich zawartość jest zachowana i pojawi się ponownie w motywie, który je ma.",
+  "seeRegions": "Zobacz regiony"
 }

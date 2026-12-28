@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifest ng deck",
-        "description": "Mag-drop ng .pptx file at awtomatiko itong iko-convert sa slide deck. Itatakda ang field sa path ng nabuong deck.json."
+        "description": "Mag-drop ng .pptx file at awtomatiko itong iko-convert sa slide deck. Itatakda ang field sa path ng nabuong deck.json.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Pagsasalaysay",
-        "description": "I-record o i-upload ang sinasabi mo sa bawat slide, kasama ang opsyonal na WebVTT captions file. Iwanang blangko ang slide kung maliwanag na ito sa sarili."
+        "description": "I-record o i-upload ang sinasabi mo sa bawat slide, kasama ang opsyonal na WebVTT captions file. Iwanang blangko ang slide kung maliwanag na ito sa sarili.",
+        "properties": [
+          {
+            "title": "Slide",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "I-record ito rito o mag-upload ng mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "File ng caption (WebVTT)",
+            "description": "Opsyonal: mga caption na may oras mula sa .vtt file.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Mga segundo sa mga slide na walang narasyon",
-        "description": "Gaano katagal nananatili ang slide na walang na-record kapag tumutugtog ang lektyur. 10 kapag iniwang walang laman."
+        "description": "Gaano katagal nananatili ang slide na walang na-record kapag tumutugtog ang lektyur. 10 kapag iniwang walang laman.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Layout ng narasyon",
         "description": "Kung saan nakapuwesto ang player ng narasyon: sa ibaba ng slide, o sa tabi nito sa malalapad na screen at sa full screen. Mababago ito ng mga mag-aaral mula sa Layout.",
         "options": {
           "below": "Sa ibaba ng slide",
           "side": "Sa tabi ng slide"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID ng deck",
-        "description": "Kailangan lang kapag may higit sa isang deck ang isang pahina, para manatiling magkakaiba ang mga link ng slide"
+        "description": "Kailangan lang kapag may higit sa isang deck ang isang pahina, para manatiling magkakaiba ang mga link ng slide",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Payagan ang pag-download",
-        "description": "Magpakita ng button para i-download ang orihinal na PowerPoint file sa mga kontrol ng player"
+        "description": "Magpakita ng button para i-download ang orihinal na PowerPoint file sa mga kontrol ng player",
+        "property": "downloadable"
       }
     ]
   }

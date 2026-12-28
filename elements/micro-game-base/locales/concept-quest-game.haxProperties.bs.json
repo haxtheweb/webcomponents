@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Naslov zadatka"
+        "title": "Naslov zadatka",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Zadatak",
-        "description": "Upit prikazan na početnom ekranu. Reci igraču čemu služi putovanje."
+        "description": "Upit prikazan na početnom ekranu. Reci igraču čemu služi putovanje.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Pojmovi",
-        "description": "Svaki pojam je kuća sa čudovištem."
+        "description": "Svaki pojam je kuća sa čudovištem.",
+        "properties": [
+          {
+            "title": "Ime",
+            "property": "label"
+          },
+          {
+            "title": "Kratka fraza koja se prikazuje nakon otključavanja",
+            "property": "link"
+          },
+          {
+            "title": "Šta je to",
+            "description": "Prikazuje se kada se kuća otključa i na listi za ponavljanje.",
+            "property": "text"
+          },
+          {
+            "title": "Pitanje",
+            "description": "Postavlja se kada vas pojam pronađe. Ostavite prazno da se pita koji opis mu pripada.",
+            "property": "question"
+          },
+          {
+            "title": "Ponuđeni odgovori, jedan po redu",
+            "description": "TAČAN odgovor stavite u prvi red. Igra ih miješa.",
+            "property": "choices"
+          },
+          {
+            "title": "Pomoć nakon pogrešnog odgovora",
+            "property": "hint"
+          },
+          {
+            "title": "Link za više informacija",
+            "description": "Neobavezno. Počinje sa https:// ili /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Oznaka u sredini",
-        "description": "Ideja u koju se svi pojmovi slažu."
+        "description": "Ideja u koju se svi pojmovi slažu.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Nakon igre",
-        "description": "Neobavezno. Zamjenjuje okvir za kopiranje upita na završnom panelu vlastitim sadržajem, npr. sljedećim korakom ili linkom."
+        "description": "Neobavezno. Zamjenjuje okvir za kopiranje upita na završnom panelu vlastitim sadržajem, npr. sljedećim korakom ili linkom.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Dodatna dugmad nakon igre",
-        "description": "Neobavezno. Dugmad ili linkovi prikazani pored Igraj ponovo na završnom panelu."
+        "description": "Neobavezno. Dugmad ili linkovi prikazani pored Igraj ponovo na završnom panelu.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Srca",
-        "description": "Pogrešni odgovori prije nego što pojam pobjegne."
+        "description": "Pogrešni odgovori prije nego što pojam pobjegne.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Sjeme lika",
-        "description": "Bilo koji tekst. Isto sjeme uvijek daje istog lika. Ovo je isto sjeme koje koristi HAX avatar."
+        "description": "Bilo koji tekst. Isto sjeme uvijek daje istog lika. Ovo je isto sjeme koje koristi HAX avatar.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Koristi lik prijavljene osobe",
-        "description": "Kad je neko prijavljen u HAX, lik izgleda kao njegov avatar. Svi ostali vide gornje sjeme."
+        "description": "Kad je neko prijavljen u HAX, lik izgleda kao njegov avatar. Svi ostali vide gornje sjeme.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Šešir lika",
         "options": {
           "none": "Nema",
@@ -67,37 +100,38 @@
           "party": "Žurka",
           "pirate": "Pirat",
           "watermelon": "Lubenica"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Završni naslov"
+        "title": "Završni naslov",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Završna poruka"
+        "title": "Završna poruka",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Red iznad upita",
-        "description": "Ostavi prazno za zadani red."
+        "description": "Ostavi prazno za zadani red.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Upit za kopiranje",
-        "description": "Prikazuje se na završnom panelu s dugmetom za kopiranje. Obriši da sakriješ okvir."
+        "description": "Prikazuje se na završnom panelu s dugmetom za kopiranje. Obriši da sakriješ okvir.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Naziv igre",
-        "description": "Imenuje ovu igru u događajima napretka i OER Schema oznakama."
+        "description": "Imenuje ovu igru u događajima napretka i OER Schema oznakama.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID igre",
-        "description": "Neobavezno. Razlikuje ovu igru od drugih na stranici u događajima napretka."
+        "description": "Neobavezno. Razlikuje ovu igru od drugih na stranici u događajima napretka.",
+        "property": "gameId"
       }
     ]
   }

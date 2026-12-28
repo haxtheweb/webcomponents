@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Opgaveteksten vist i overskriften, for eksempel: Match begrebet med dets funktion."
+        "description": "Opgaveteksten vist i overskriften, for eksempel: Match begrebet med dets funktion.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Par",
-        "description": "Hvert par er to kort, der hører sammen, normalt et begreb og dets betydning. En side skal have tekst, et billede eller begge dele."
+        "description": "Hvert par er to kort, der hører sammen, normalt et begreb og dets betydning. En side skal have tekst, et billede eller begge dele.",
+        "properties": [
+          {
+            "title": "Tekst på det første kort",
+            "description": "F.eks. begrebet.",
+            "property": "a"
+          },
+          {
+            "title": "Billede på det første kort",
+            "description": "Valgfrit lille billede.",
+            "property": "aImage"
+          },
+          {
+            "title": "Beskrivelse af billedet på det første kort",
+            "description": "Alternativ tekst til billedet. Påkrævet, når kortet ikke har tekst.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Tekst på det andet kort",
+            "description": "F.eks. betydningen.",
+            "property": "b"
+          },
+          {
+            "title": "Billede på det andet kort",
+            "description": "Valgfrit lille billede.",
+            "property": "bImage"
+          },
+          {
+            "title": "Beskrivelse af billedet på det andet kort",
+            "description": "Alternativ tekst til billedet. Påkrævet, når kortet ikke har tekst.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Accentfarve",
-        "description": "Valgfri farve til overskriftsmærket, kortenes bagsider og knappen."
+        "description": "Valgfri farve til overskriftsmærket, kortenes bagsider og knappen.",
+        "property": "accentColor"
       }
     ]
   }

@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Abbandunà i cambiamenti di u vostru persunaghju?",
   "discardCharacterMessage": "U vostru persunaghju hà cambiamenti micca arregistrati. Chjudendu avà, ferma cum'ellu era.",
   "discardChanges": "Abbandunà i cambiamenti",
-  "keepEditing": "Cuntinuà à mudificà"
+  "keepEditing": "Cuntinuà à mudificà",
+  "language": "Lingua",
+  "workbenchLanguage": "Lingua di u bancu di travagliu",
+  "languageHelp": "U bancu di travagliu seguita a lingua di u vostru navigatore, salvu s’è vo ne sceglite una quì. Ogni situ guarda a so lingua, definita in e so preferenze SEO.",
+  "languageFollowing": "Seguita a lingua di u vostru navigatore.",
+  "useBrowserLanguage": "Aduprà a lingua di u mo navigatore"
 }

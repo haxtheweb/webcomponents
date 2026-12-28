@@ -59,8 +59,20 @@
   "showFewer": "Hiện ít hơn",
   "comingSoon": "Sắp ra mắt",
   "thresholds": "Ngưỡng",
-  "thresholdsTitle": "Hiện tại các ngưỡng là cố định.",
+  "thresholdsTitle": "Thế nào là quá dài, quá sơ sài hoặc quá cũ",
   "thresholdsInUse": "Khối chữ dày đặc có hơn {perHeading} đoạn văn mỗi tiêu đề; trang dài có từ {longPage} đoạn văn trở lên; trang ít nội dung có dưới {thinWords} từ.",
   "thresholdsBody": "Sau này có thể điều chỉnh theo từng trang web.",
-  "noWeeks": "Không có phần nào được đặt tên theo tuần."
+  "noWeeks": "Không có phần nào được đặt tên theo tuần.",
+  "needsServer": "Cần máy chủ",
+  "changeThresholds": "Thay đổi",
+  "perHeadingLabel": "Số đoạn văn cho mỗi tiêu đề",
+  "perHeadingHelp": "Nhiều hơn mức này là một khối chữ dày đặc",
+  "longPageLabel": "Số đoạn văn trên một trang dài",
+  "longPageHelp": "Từ số này trở lên",
+  "thinLabel": "Số từ trên một trang sơ sài",
+  "thinHelp": "Ít hơn mức này",
+  "oldLabel": "Số năm để một trang bị coi là cũ",
+  "oldHelp": "Dùng trong mục Độ mới",
+  "veryOldLabel": "Số năm để một trang bị coi là rất cũ",
+  "veryOldHelp": "Không sớm hơn mức cũ"
 }

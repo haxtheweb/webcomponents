@@ -63,5 +63,10 @@
   "comingSoon": "Dhowaan ayuu imanayaa",
   "trendsTitle": "Isbeddellada",
   "trendsBody": "Ereyada iyo bogagga waqti ka dib, iyo waxa isbeddelay tan iyo baadhitaankii ugu dambeeyay.",
-  "byTopPageHint": "Bogagga ku yaal xagga sare ee dulmarka, iyo wax kasta oo ka hooseeya"
+  "byTopPageHint": "Bogagga ku yaal xagga sare ee dulmarka, iyo wax kasta oo ka hooseeya",
+  "needsServer": "Wuxuu u baahan yahay server",
+  "trendsHint": "Isbeddellada u dhexeeya baaritaannada goobta oo dhan, maalintii mid",
+  "measurePages": "Bogag",
+  "measureWords": "Erayada",
+  "measureParagraphs": "Baaragaraafyo"
 }

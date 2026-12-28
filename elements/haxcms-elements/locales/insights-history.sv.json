@@ -1,0 +1,11 @@
+{
+  "noScans": "Inga skanningar sparade än. Skanna hela webbplatsen för att spara den första.",
+  "oneScan": "Första skanningen sparad {date}. Ändringar visas efter en skanning en annan dag.",
+  "since": "sedan {date}",
+  "noChange": "Ingen ändring",
+  "better": "bättre",
+  "worse": "sämre",
+  "table": "Alla sparade skanningar",
+  "tableRecent": "De senaste {n} sparade skanningarna",
+  "date": "Datum"
+}

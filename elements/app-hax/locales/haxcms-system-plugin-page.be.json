@@ -36,5 +36,9 @@
   "close": "Закрыць",
   "levelInfo": "Звесткі",
   "levelWarn": "Папярэджанне",
-  "levelError": "Памылка"
+  "levelError": "Памылка",
+  "leaveTitle": "Выйсці без захавання змен?",
+  "leaveText": "Змены на гэтым экране не захаваны.",
+  "stay": "Застацца",
+  "discardAndLeave": "Адхіліць змены"
 }

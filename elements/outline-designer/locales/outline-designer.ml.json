@@ -138,5 +138,7 @@
   "undoAction": "പഴയപടിയാക്കുക: {action}",
   "undone": "പഴയപടിയാക്കി: {action}",
   "unlockedPage": "{title} അൺലോക്ക് ചെയ്തു",
-  "withSubpages": "{count} ഉപപേജുകൾ സഹിതം"
+  "withSubpages": "{count} ഉപപേജുകൾ സഹിതം",
+  "pageCountOne": "1 പേജ്",
+  "unpublished": "പ്രസിദ്ധീകരിക്കാത്തത്"
 }

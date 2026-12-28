@@ -8,5 +8,18 @@
   "search": "ძიება",
   "toggleDarkMode": "მუქი რეჟიმის გადართვა",
   "pageNavigation": "გვერდის ნავიგაცია",
-  "lastUpdated": "ბოლოს განახლდა"
+  "lastUpdated": "ბოლოს განახლდა",
+  "viewFullPhoto": "ფოტოს სრულად ნახვა",
+  "moreFrom": "მეტი აქედან: {title}",
+  "filterLinks": "ბმულების გაფილტვრა",
+  "noMatches": "შესაბამისი ბმულები არ არის.",
+  "slideLeft": "წინა სლაიდი",
+  "slideRight": "შემდეგი სლაიდი",
+  "slideUp": "ერთი დონით ზემოთ",
+  "slideDown": "ერთი დონით ქვემოთ",
+  "slideCount": "სლაიდი {at} / {of}",
+  "linkedFrom": "აქ მიუთითებს",
+  "linksTo": "მიუთითებს აქ",
+  "noLinks": "ჯერ არაფერია.",
+  "connections": "კავშირები"
 }

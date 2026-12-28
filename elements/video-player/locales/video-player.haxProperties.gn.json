@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Reñoiha",
-        "description": "URL ko momarandu ñemyasãime g̃uarã."
+        "description": "URL ko momarandu ñemyasãime g̃uarã.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Téra",
-        "description": "Téra ojehechaukáva ta'angambyry guýpe."
+        "description": "Téra ojehechaukáva ta'angambyry guýpe.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Póster ta'ãnga",
-        "description": "Póster ta'ãnga URL."
+        "description": "Póster ta'ãnga URL.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Subtítulo",
+        "description": "Subtítulo marandurenda URL. Embojoapy hag̃ua ambue ñe'ẽ, emopotĩ kóva, eiporavo jey ta'ãngamýi ha emoĩ rysýipe opaite marandurenda Moñe'ẽrã rape-pe.",
+        "property": "track"
+      },
+      {
         "title": "Moñe'ẽrã rape",
-        "description": "Subtítulo, myesakã ha ambue moñe'ẽrã rape ta'ãngamýi rehegua."
+        "description": "Subtítulo, myesakã ha ambue moñe'ẽrã rape ta'ãngamýi rehegua.",
+        "properties": [
+          {
+            "title": "Rape marandurenda",
+            "description": "URL rape marandurenda rehegua (WebVTT reko).",
+            "property": "src"
+          },
+          {
+            "title": "Teramoĩ",
+            "description": "Rape teramoĩ (techapyrã: 'Inglyesñe'ẽ', 'Karaiñe'ẽ', 'Myesakã ñe'ẽme').",
+            "property": "label"
+          },
+          {
+            "title": "Ñe'ẽ rechaukaha",
+            "description": "Ñe'ẽ rechaukaha mokõi taíva (techapyrã: 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Rape mba'ichagua",
+            "description": "Moñe'ẽrã rape mba'ichagua.",
+            "options": {
+              "subtitles": "Subtítulo",
+              "captions": "Subtítulo ñe'ẽpu reheve",
+              "descriptions": "Myesakã",
+              "chapters": "Vore",
+              "metadata": "Mba'ekuaarã rehegua"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Ñepyrũ aravo",
-        "description": "Eñepyrũ ta'angambyry peteĩ aravo ojeporavóvape (aravo'ive)."
+        "description": "Eñepyrũ ta'angambyry peteĩ aravo ojeporavóvape (aravo'ive).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Paha aravo",
-        "description": "Emohu'ã ta'angambyry peteĩ aravo ojeporavóvape (aravo'ive), oikotevẽ ñepyrũ aravo."
+        "description": "Emohu'ã ta'angambyry peteĩ aravo ojeporavóvape (aravo'ive), oikotevẽ ñepyrũ aravo.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Emyendy jeikuaa reko",
-        "description": "Ombogue tenonde pya'e ha jevy pya'e."
+        "description": "Ombogue tenonde pya'e ha jevy pya'e.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Embogue YouTube-pe jeike votõ",
-        "description": "Omboguete votõ ombojurujáva ta'angambyry YouTube-pe."
+        "description": "Omboguete votõ ombojurujáva ta'angambyry YouTube-pe.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Emoingépa joajuha moherakuãrã?",
-        "description": "Ome'ẽ joajuha emoherakuã hag̃ua ta'angambyry."
+        "description": "Ome'ẽ joajuha emoherakuã hag̃ua ta'angambyry.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Emokañy aravo techaukaha",
-        "description": "Emokañy aravo techaukaha transcripción-pe."
+        "description": "Emokañy aravo techaukaha transcripción-pe.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Emokañy Transcripción",
-        "description": "Emokañy transcripción ypyguáva ramo."
+        "description": "Emokañy transcripción ypyguáva ramo.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Myesakã ñe'ẽme rape",
-        "description": "URL peteĩ myesakã ñe'ẽme rape (marandurenda MP3) omombe'úva mba'e ojehecháva."
+        "description": "URL peteĩ myesakã ñe'ẽme rape (marandurenda MP3) omombe'úva mba'e ojehecháva.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Sa'y ojehechaukavéva",
-        "description": "(ojeporuvéma'ỹva) Eiporavo sa'y jehechaukaha mboguatahápe g̃uarã."
+        "description": "(ojeporuvéma'ỹva) Eiporavo sa'y jehechaukaha mboguatahápe g̃uarã.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Ohechauka ojepurútapa CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Emoneĩ ñemboguata tapykuépe",
-        "description": "Eku'ejey ñemboguata kundahára tendayke ohejávo jeporavo."
+        "description": "Eku'ejey ñemboguata kundahára tendayke ohejávo jeporavo.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Jeguakaha ypytũ transcripción-pe g̃uarã",
-        "description": "Emyendy jeguakaha ypytũ transcripción-pe g̃uarã."
+        "description": "Emyendy jeguakaha ypytũ transcripción-pe g̃uarã.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Embogue Ojoapykuéva",
-        "description": "Embogue reko ojoapykuéva ojapóva transcripción ikatu hag̃uáicha ojejopy."
+        "description": "Embogue reko ojoapykuéva ojapóva transcripción ikatu hag̃uáicha ojejopy.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Ñe'ẽ",
-        "description": "Momarandu ñemyasãi ñe'ẽ."
+        "description": "Momarandu ñemyasãi ñe'ẽ.",
+        "property": "lang"
       }
     ]
   }

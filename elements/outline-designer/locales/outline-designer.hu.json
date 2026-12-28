@@ -138,5 +138,7 @@
   "undoAction": "Visszavonás: {action}",
   "undone": "Visszavonva: {action}",
   "unlockedPage": "{title} feloldva",
-  "withSubpages": "{count} aloldallal"
+  "withSubpages": "{count} aloldallal",
+  "pageCountOne": "1 oldal",
+  "unpublished": "Nem közzétett"
 }

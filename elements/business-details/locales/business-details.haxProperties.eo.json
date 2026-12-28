@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Entreprenaj detaloj",
+    "description": "Malfermhoroj, adreso, telefono kaj mendligilo de malgranda entrepreno. Metu ĝin unufoje en la piedlinion, kaj ĝi aperos en ĉiu paĝo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nomo de la entrepreno",
+        "description": "La nomo sur la ŝildo.",
+        "property": "name"
+      },
+      {
+        "title": "Speco de entrepreno",
+        "description": "Diras al serĉiloj, kio ĝi estas.",
+        "options": {
+          "LocalBusiness": "Loka entrepreno",
+          "Restaurant": "Restoracio",
+          "CafeOrCoffeeShop": "Kafejo",
+          "Bakery": "Bakejo",
+          "BarOrPub": "Drinkejo aŭ taverno",
+          "Store": "Vendejo",
+          "HairSalon": "Frizejo aŭ barbirejo",
+          "AutoRepair": "Aŭtoriparejo",
+          "ExerciseGym": "Gimnastikejo aŭ studio",
+          "HomeAndConstructionBusiness": "Hejmaj servoj",
+          "ProfessionalService": "Profesia servo"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Malfermhoroj",
+        "description": "Tagoj, poste horoj, kun punktokomo inter la eroj: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Uzu komon por du malfermoj en unu tago.",
+        "property": "hours"
+      },
+      {
+        "title": "Horzono",
+        "description": "La loko, laŭ kiu la horoj validas, ekzemple America/New_York. Uzata por diri, ĉu estas malfermite nun.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefono",
+        "description": "Montrata kiel skribite, kaj telefonas kiam oni tuŝetas ĝin.",
+        "property": "phone"
+      },
+      {
+        "title": "Retpoŝto",
+        "description": "Adreso, al kiu homoj povas skribi.",
+        "property": "email"
+      },
+      {
+        "title": "Stratadreso",
+        "description": "Numero kaj strato.",
+        "property": "street"
+      },
+      {
+        "title": "Urbo",
+        "description": "Urbeto aŭ urbo.",
+        "property": "city"
+      },
+      {
+        "title": "Ŝtato aŭ provinco",
+        "description": "Kiel ĝi estas skribata sur poŝtaĵoj.",
+        "property": "region"
+      },
+      {
+        "title": "Poŝtkodo",
+        "description": "ZIP-kodo aŭ poŝtkodo.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Ligilo por mendi aŭ rezervi",
+        "description": "Kie homoj mendas aŭ rezervas.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Teksto de la menda butono",
+        "description": "Ekzemple Mendi rete aŭ Rezervi tablon.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Ligilo al recenzoj",
+        "description": "Kie homoj legas kaj lasas recenzojn pri vi, ekzemple via paĝo ĉe Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Recenza retejo",
+        "description": "Kiel tiu retejo nomiĝas, ekzemple Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

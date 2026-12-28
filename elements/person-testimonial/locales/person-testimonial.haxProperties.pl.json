@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Obraz",
-        "description": "Dodaj obraz do opinii."
+        "description": "Dodaj obraz do opinii.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Imię i nazwisko",
-        "description": "Imię i nazwisko osoby wystawiającej opinię."
+        "description": "Imię i nazwisko osoby wystawiającej opinię.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Stanowisko lub tytuł zawodowy",
-        "description": "Stanowisko lub tytuł zawodowy osoby."
+        "description": "Stanowisko lub tytuł zawodowy osoby.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Cytat",
-        "description": "Cytat autora opinii."
+        "description": "Cytat autora opinii.",
+        "slot": ""
+      },
+      {
+        "title": "Gwiazdki",
+        "description": "Liczba gwiazdek od tej osoby, od 1 do 5. Zostaw puste, aby nie pokazywać żadnej.",
+        "property": "rating"
+      },
+      {
+        "title": "Źródło",
+        "description": "Witryna lub gazeta, z której pochodzi cytat.",
+        "property": "source"
+      },
+      {
+        "title": "Link do oryginału",
+        "description": "Adres cytatu w miejscu pierwszej publikacji.",
+        "property": "link"
       }
     ]
   }

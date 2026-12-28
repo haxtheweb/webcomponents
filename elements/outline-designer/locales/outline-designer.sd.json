@@ -138,5 +138,7 @@
   "undoAction": "واپس ڪريو: {action}",
   "undone": "واپس ڪيو ويو: {action}",
   "unlockedPage": "{title} کوليو ويو",
-  "withSubpages": "{count} ذيلي صفحن سان"
+  "withSubpages": "{count} ذيلي صفحن سان",
+  "pageCountOne": "1 صفحو",
+  "unpublished": "غير شايع ٿيل"
 }

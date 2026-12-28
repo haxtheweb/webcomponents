@@ -89,7 +89,7 @@
   "info": "Zambiri",
   "comingSoon": "Zikubwera posachedwa",
   "systemSettings": "Zokonda za dongosolo",
-  "systemSettingsDescription": "Zowongolera za dongosolo za mkhalidwe wa kagwiridwe ntchito, Makiti, mitu ya mawonekedwe, zigawo zololedwa, zolumikizana, zokhazikika za media, zokhazikika za kakonzedwe, ndi code ya mwamakonda ya dongosolo lonse.",
+  "systemSettingsDescription": "Zowongolera za mulingo wa dongosolo za momwe likugwirira ntchito, Makiti, mawonekedwe, mabuloko ololedwa, zosankha zoyambirira za zofalitsa, zosankha zoyambirira za kakonzedwe, ndi khodi yapadera ya dongosolo lonse.",
   "loadingSkeletonOptions": "Ikutsegula zosankha za Kiti…",
   "dragDropSkeleton": "Kokerani ndi kuponya fayilo ya JSON ya Kiti kuti muiwonjezere ku Makiti a ogwiritsa ntchito.",
   "uploadEndpointUnavailable": "Malo okwezera sakupezeka pa kumbuyo uku.",

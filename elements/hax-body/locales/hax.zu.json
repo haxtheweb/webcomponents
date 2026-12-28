@@ -152,6 +152,8 @@
   "typeForQuickActions": "Thayipha '/' ukuthola izenzo ezisheshayo",
   "addBlockHere": "Engeza ibhlokhi lapha (/)",
   "leaveEditingHint": "Kuyahlelwa. U-Tab uhlehlisa umbhalo. Ukuze uphume endaweni yokuhlela, cindezela u-Escape, bese u-Tab.",
+  "blockAdded": "{block} kwengeziwe",
+  "blocksAdded": "Amabhulokhi engeziwe: {count}",
   "uploadSuccessful": "Ukulayisha kuphumelele!",
   "cantHandleLinkType": "Uxolo, i-HAX ayikakwazi ukuphatha lolo hlobo lwesixhumanisi.",
   "pickHowToPresent": "Khetha ukuthi le {type} iboniswa kanjani",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Isifanekiso \"{title}\" silondolozwe nefayela eli-1 ({where})",
   "templateSavedInWithFiles": "Isifanekiso \"{title}\" silondolozwe namafayela angu-{count} ({where})",
   "templateSavedInWithoutFiles": "Isifanekiso \"{title}\" silondoloziwe ({where}), kodwa hhayi amafayela aso: {message}",
-  "uploadTooLarge": "ifayela lingu-{size} MB, futhi leli sayithi lamukela amafayela afika ku-{max} MB"
+  "uploadTooLarge": "ifayela lingu-{size} MB, futhi leli sayithi lamukela amafayela afika ku-{max} MB",
+  "whatShouldHappenWithImages": "Yini okufanele yenzeke ngalezi zithombe?",
+  "imagesDropCancelled": "Izithombe zilayishwe kumafayela esayithi lakho kodwa azibekwanga ekhasini.",
+  "noBlocksMatch": "Awekho amabhulokhi afana no-\"{text}\"",
+  "blocksShown": "Amabhulokhi aboniswayo: {count}",
+  "openFolderTitle": "Vula ifolda",
+  "openFolder": "Vula ifolda {name}",
+  "folderEmpty": "Le folda ayinalutho. Phonsa amafayela ngenhla ukuze uwalayishe lapha.",
+  "folderFiles": "amafayela angu-{n}",
+  "uploadToFolder": "Layisha efolda"
 }

@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Numm vun der Lëscht. Gëtt als Bezeechnung vun der Grupp vu Kontrollkëschtercher virgelies."
+        "description": "Numm vun der Lëscht. Gëtt als Bezeechnung vun der Grupp vu Kontrollkëschtercher virgelies.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Elementer",
-        "description": "All Element ass e Kontrollkëschtchen. Ugekräizt oder desaktivéiert Elementer kënnen d'Lieser net änneren."
+        "description": "All Element ass e Kontrollkëschtchen. Ugekräizt oder desaktivéiert Elementer kënnen d'Lieser net änneren.",
+        "properties": [
+          {
+            "title": "Bezeechnung",
+            "property": "label"
+          },
+          {
+            "title": "Scho ugekräizt",
+            "description": "Gëtt als erleedegt a gespaart ugewisen.",
+            "property": "checked"
+          },
+          {
+            "title": "Desaktivéiert",
+            "description": "Gëtt ugewisen, mee d'Lieser kënnen et net änneren.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Nummeréiert",
-        "description": "Eng nummeréiert Lëscht amplaz enger Lëscht mat Punkte weisen."
+        "description": "Eng nummeréiert Lëscht amplaz enger Lëscht mat Punkte weisen.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Ännert d'Faarwen, fir zu stop-note ze passen.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Bestätegung",
           "warning": "Warnung",
           "stop": "Stopp"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Späicher-ID",
-        "description": "Eendeiteg ID, fir de Fortschrëtt vum Lieser op sengem Apparat ze späicheren. Automatesch generéiert; ännert se just, fir de Fortschrëtt tëscht Lëschten ze deelen oder fir nei unzefänken."
+        "description": "Eendeiteg ID, fir de Fortschrëtt vum Lieser op sengem Apparat ze späicheren. Automatesch generéiert; ännert se just, fir de Fortschrëtt tëscht Lëschten ze deelen oder fir nei unzefänken.",
+        "property": "storageId"
       }
     ]
   }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termin",
-        "description": "Słowo lub wyrażenie, które czytelnicy klikają, aby zobaczyć jego definicję."
+        "description": "Słowo lub wyrażenie, które czytelnicy klikają, aby zobaczyć jego definicję.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definicja",
-        "description": "Definicja wyświetlana po kliknięciu terminu."
+        "description": "Definicja wyświetlana po kliknięciu terminu.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Dymek",
-        "description": "Wyświetl definicję w dymku zamiast w tekście."
+        "description": "Wyświetl definicję w dymku zamiast w tekście.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Linki",
-        "description": "Lista dodatkowych linków powiązanych z tym terminem."
+        "description": "Lista dodatkowych linków powiązanych z tym terminem.",
+        "properties": [
+          {
+            "title": "Tytuł linku",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

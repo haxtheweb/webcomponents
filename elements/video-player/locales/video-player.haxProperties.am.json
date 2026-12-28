@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "ምንጭ",
-        "description": "የዚህ ሚዲያ URL።"
+        "description": "የዚህ ሚዲያ URL።",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "ርዕስ",
-        "description": "ከቪዲዮው በታች የሚታይ ርዕስ።"
+        "description": "ከቪዲዮው በታች የሚታይ ርዕስ።",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "የፖስተር ምስል",
-        "description": "የፖስተር ምስል URL።"
+        "description": "የፖስተር ምስል URL።",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "የተዘጉ መግለጫ ጽሑፎች",
+        "description": "የመግለጫ ጽሑፍ ፋይሉ URL። ተጨማሪ ቋንቋዎችን ለማከል ይህን ያጽዱ፣ ቪዲዮውን እንደገና ይምረጡ እና እያንዳንዱን ፋይል በጽሑፍ ትራኮች ውስጥ ይዘርዝሩ።",
+        "property": "track"
+      },
+      {
         "title": "የጽሑፍ ትራኮች",
-        "description": "ለቪዲዮው የተዘጉ መግለጫ ጽሑፎች፣ ንዑስ ርዕሶች፣ መግለጫዎች እና ሌሎች የጽሑፍ ትራኮች።"
+        "description": "ለቪዲዮው የተዘጉ መግለጫ ጽሑፎች፣ ንዑስ ርዕሶች፣ መግለጫዎች እና ሌሎች የጽሑፍ ትራኮች።",
+        "properties": [
+          {
+            "title": "የትራክ ፋይል",
+            "description": "የትራክ ፋይሉ URL (WebVTT ቅርጸት)።",
+            "property": "src"
+          },
+          {
+            "title": "መለያ",
+            "description": "የትራኩ መለያ (ለምሳሌ 'English'፣ 'Spanish'፣ 'Audio Description')።",
+            "property": "label"
+          },
+          {
+            "title": "የቋንቋ ኮድ",
+            "description": "ባለሁለት ፊደል የቋንቋ ኮድ (ለምሳሌ 'en'፣ 'es'፣ 'fr')።",
+            "property": "srclang"
+          },
+          {
+            "title": "የትራክ ዓይነት",
+            "description": "የጽሑፍ ትራኩ ዓይነት።",
+            "options": {
+              "subtitles": "ንዑስ ርዕሶች",
+              "captions": "መግለጫ ጽሑፎች",
+              "descriptions": "መግለጫዎች",
+              "chapters": "ምዕራፎች",
+              "metadata": "ሜታዳታ"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "የመጀመሪያ ጊዜ",
-        "description": "ቪዲዮውን በተወሰነ ጊዜ (ሰከንዶች) ጀምር።"
+        "description": "ቪዲዮውን በተወሰነ ጊዜ (ሰከንዶች) ጀምር።",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "የማብቂያ ጊዜ",
-        "description": "ቪዲዮውን በተወሰነ ጊዜ (ሰከንዶች) አቁም፤ የመጀመሪያ ጊዜ ያስፈልገዋል።"
+        "description": "ቪዲዮውን በተወሰነ ጊዜ (ሰከንዶች) አቁም፤ የመጀመሪያ ጊዜ ያስፈልገዋል።",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "የመማሪያ ሁነታን አንቃ",
-        "description": "በፍጥነት ወደፊት መሄድን እና ወደኋላ መመለስን ያሰናክላል።"
+        "description": "በፍጥነት ወደፊት መሄድን እና ወደኋላ መመለስን ያሰናክላል።",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "የYouTube ላይ ክፈት አዝራርን አስወግድ",
-        "description": "ቪዲዮውን በYouTube ላይ ለመክፈት የሚያገለግለውን አዝራር ያስወግዳል።"
+        "description": "ቪዲዮውን በYouTube ላይ ለመክፈት የሚያገለግለውን አዝራር ያስወግዳል።",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "የማጋሪያ አገናኝ ይካተት?",
-        "description": "ቪዲዮውን ለማጋራት አገናኝ ያቀርባል።"
+        "description": "ቪዲዮውን ለማጋራት አገናኝ ያቀርባል።",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "የጊዜ ማህተሞችን ደብቅ",
-        "description": "በግልባጩ ላይ ያሉትን የጊዜ ማህተሞች ደብቅ።"
+        "description": "በግልባጩ ላይ ያሉትን የጊዜ ማህተሞች ደብቅ።",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "ግልባጭን ደብቅ",
-        "description": "ግልባጩን በነባሪ ደብቅ።"
+        "description": "ግልባጩን በነባሪ ደብቅ።",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "የድምፅ መግለጫ ትራክ",
-        "description": "የእይታ ክፍሎችን የሚተርክ የድምፅ መግለጫ ትራክ (MP3 ፋይል) URL።"
+        "description": "የእይታ ክፍሎችን የሚተርክ የድምፅ መግለጫ ትራክ (MP3 ፋይል) URL።",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "የአጽንዖት ቀለም",
-        "description": "(ጊዜው ያለፈበት) ለአጫዋቹ የአጽንዖት ቀለም ይምረጡ።"
+        "description": "(ጊዜው ያለፈበት) ለአጫዋቹ የአጽንዖት ቀለም ይምረጡ።",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS ጥቅም ላይ እንደሚውል ያመለክታል።",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "የዳራ ማጫወትን ፍቀድ",
-        "description": "የአሳሹ ትር ትኩረት ሲያጣ መጫወቱን ቀጥል።"
+        "description": "የአሳሹ ትር ትኩረት ሲያጣ መጫወቱን ቀጥል።",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "ለግልባጩ የጨለማ ገጽታ",
-        "description": "ለግልባጩ የጨለማ ገጽታን አንቃ።"
+        "description": "ለግልባጩ የጨለማ ገጽታን አንቃ።",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "በይነተገናኝን አሰናክል",
-        "description": "ግልባጩን ጠቅ ሊደረግ የሚችል የሚያደርገውን በይነተገናኝ ሁነታ አሰናክል።"
+        "description": "ግልባጩን ጠቅ ሊደረግ የሚችል የሚያደርገውን በይነተገናኝ ሁነታ አሰናክል።",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "ቋንቋ",
-        "description": "የሚዲያው ቋንቋ።"
+        "description": "የሚዲያው ቋንቋ።",
+        "property": "lang"
       }
     ]
   }

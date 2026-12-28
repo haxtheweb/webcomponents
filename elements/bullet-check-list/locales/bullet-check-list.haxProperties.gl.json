@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Título",
-        "description": "Nome da lista. Lese en voz alta como etiqueta do grupo de caixas de verificación."
+        "description": "Nome da lista. Lese en voz alta como etiqueta do grupo de caixas de verificación.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Elementos",
-        "description": "Cada elemento é unha caixa de verificación. Os lectores non poden cambiar os elementos marcados ou desactivados."
+        "description": "Cada elemento é unha caixa de verificación. Os lectores non poden cambiar os elementos marcados ou desactivados.",
+        "properties": [
+          {
+            "title": "Etiqueta",
+            "property": "label"
+          },
+          {
+            "title": "Xa marcado",
+            "description": "Móstrase como feito e bloqueado.",
+            "property": "checked"
+          },
+          {
+            "title": "Desactivado",
+            "description": "Móstrase, pero os lectores non o poden cambiar.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numerada",
-        "description": "Mostrar unha lista numerada en vez dunha con viñetas."
+        "description": "Mostrar unha lista numerada en vez dunha con viñetas.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Estado",
         "description": "Cambia as cores para que coincidan con stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Confirmación",
           "warning": "Advertencia",
           "stop": "Alto"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Id de almacenamento",
-        "description": "Id único usado para lembrar o progreso do lector no seu dispositivo. Xérase automaticamente; cámbiao só para compartir progreso entre listas ou para comezar de cero."
+        "description": "Id único usado para lembrar o progreso do lector no seu dispositivo. Xérase automaticamente; cámbiao só para compartir progreso entre listas ou para comezar de cero.",
+        "property": "storageId"
       }
     ]
   }

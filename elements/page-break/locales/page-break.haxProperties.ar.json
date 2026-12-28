@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "العنوان",
-        "description": "العنوان المعروض في السمة وفي العنوان الأول."
+        "description": "العنوان المعروض في السمة وفي العنوان الأول.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "النوع",
         "description": "تسمية مرئية لسياق الصفحة.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "ابحث",
           "watch": "شاهِد",
           "write": "اكتب"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "الوسوم",
-        "description": "قائمة وسوم مفصولة بفواصل."
+        "description": "قائمة وسوم مفصولة بفواصل.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL الرابط",
-        "description": "URL إعادة توجيه يُعرض بدلًا من محتوى الصفحة."
+        "description": "URL إعادة توجيه يُعرض بدلًا من محتوى الصفحة.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "هدف الرابط",
         "description": "فتح الروابط في النافذة نفسها أو في نافذة جديدة.",
         "options": {
           "_self": "النافذة نفسها",
           "_blank": "نافذة جديدة"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "منشور",
-        "description": "لا يرى الزوار سوى الصفحات المنشورة. يؤدي إلغاء النشر إلى إخفاء هذه الصفحة وكل الصفحات التي تحتها عن الزوار، بما في ذلك من القوائم؛ ويظل المحرّرون المسجّلون يرونها."
+        "description": "لا يرى الزوار سوى الصفحات المنشورة. يؤدي إلغاء النشر إلى إخفاء هذه الصفحة وكل الصفحات التي تحتها عن الزوار، بما في ذلك من القوائم؛ ويظل المحرّرون المسجّلون يرونها.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "إخفاء في القائمة",
-        "description": "استبعد هذه الصفحة من القوائم والتنقل. على عكس إلغاء النشر، تبقى الصفحة عامة وتُفتح لأي شخص لديه URL الخاص بها."
+        "description": "استبعد هذه الصفحة من القوائم والتنقل. على عكس إلغاء النشر، تبقى الصفحة عامة وتُفتح لأي شخص لديه URL الخاص بها.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "قفل الصفحة",
-        "description": "يمنع التغييرات على هذه الصفحة (المحتوى وحالة النشر والحذف) إلى أن يُلغى قفلها. لا يغيّر من يمكنه رؤيتها."
+        "description": "يمنع التغييرات على هذه الصفحة (المحتوى وحالة النشر والحذف) إلى أن يُلغى قفلها. لا يغيّر من يمكنه رؤيتها.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "تجاوز المسار التلقائي",
-        "description": "قفل المسار من التحديثات التلقائية المبنية على العنوان أو الصفحة الأم."
+        "description": "قفل المسار من التحديثات التلقائية المبنية على العنوان أو الصفحة الأم.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "المسار",
-        "description": "مسار URL لهذه الصفحة."
+        "description": "مسار URL لهذه الصفحة.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "الوصف",
-        "description": "وصف يُستخدم في المجموعات وتحسين محركات البحث."
+        "description": "وصف يُستخدم في المجموعات وتحسين محركات البحث.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "الوسائط",
-        "description": "الوسائط التي تمثل الصفحة، وتُستخدم في بعض السمات وطرق العرض."
+        "description": "الوسائط التي تمثل الصفحة، وتُستخدم في بعض السمات وطرق العرض.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "إخفاء عنوان الصفحة",
-        "description": "يظهر عنوان الصفحة افتراضيًا. أخفِه عندما تبدأ الصفحة بعنوانها الخاص، مثل لافتة رئيسية."
-      },
-      {
-        "property": "icon",
-        "title": "أيقونة",
-        "description": "الأيقونة المرتبطة بهذه الصفحة في الموقع."
-      },
-      {
-        "property": "accentColor",
-        "title": "لون التمييز",
-        "description": "اللون المرتبط بهذه الصفحة في الموقع."
-      },
-      {
-        "property": "noderefs",
-        "title": "محتوى ذو صلة",
-        "description": "صفحات ذات صلة بهذه الصفحة."
-      },
-      {
-        "property": "parent",
-        "title": "الصفحة الأم",
-        "description": "مسار الصفحة الأم."
-      },
-      {
-        "property": "imageFraming",
         "title": "تأطير اللافتة",
-        "description": "كيفية ظهور الوسائط في لافتة السمة عند كل حجم شاشة، في السمات التي تعرضها كلافتة."
+        "description": "كيفية ظهور الوسائط في لافتة السمة عند كل حجم شاشة، في السمات التي تعرضها كلافتة.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "إخفاء عنوان الصفحة",
+        "description": "يظهر عنوان الصفحة افتراضيًا. أخفِه عندما تبدأ الصفحة بعنوانها الخاص، مثل لافتة رئيسية.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "أيقونة",
+        "description": "الأيقونة المرتبطة بهذه الصفحة في الموقع.",
+        "property": "icon"
+      },
+      {
+        "title": "لون التمييز",
+        "description": "اللون المرتبط بهذه الصفحة في الموقع.",
+        "property": "accentColor"
+      },
+      {
+        "title": "محتوى ذو صلة",
+        "description": "صفحات ذات صلة بهذه الصفحة.",
+        "properties": [
+          {
+            "title": "الصفحة",
+            "description": "صفحة ذات صلة.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "نوع الكيان",
         "description": "القيمة الافتراضية صفحة ما لم يُحدَّد غير ذلك.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "التصنيف",
           "taxonomyTerm": "مصطلح التصنيف",
           "region": "منطقة"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "سمة الصفحة",
-        "description": "تجاوز السمة لهذه الصفحة فقط."
+        "description": "تجاوز السمة لهذه الصفحة فقط.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "المؤلف",
-        "description": "اسم مستخدم آخر شخص عدَّل هذه الصفحة."
-      },
-      {
-        "property": "description",
-        "title": "الوصف",
-        "description": "الوصف المستخدم في المجموعات وتحسين محركات البحث."
-      },
-      {
-        "property": "icon",
-        "title": "الأيقونة",
-        "description": "الأيقونة المرتبطة بهذه الصفحة في الموقع."
-      },
-      {
-        "property": "accentColor",
-        "title": "لون التمييز",
-        "description": "اللون المرتبط بهذه الصفحة في الموقع."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "إخفاء من القائمة",
-        "description": "إخفاء هذه الصفحة من القوائم مع الإبقاء على URL الخاص بها."
-      },
-      {
-        "property": "order",
-        "title": "الترتيب",
-        "description": "الترتيب بالنسبة إلى الصفحات الشقيقة."
+        "description": "اسم مستخدم آخر شخص عدَّل هذه الصفحة.",
+        "property": "author"
       }
     ]
   }

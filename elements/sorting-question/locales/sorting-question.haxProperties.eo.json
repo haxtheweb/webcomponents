@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Demando",
-        "description": "Titolo de demando."
+        "description": "Titolo de demando.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Aranĝo",
         "description": "Listo: respondoj stakigitaj en vicoj. Bildkartoj: vico de kartoj, kiu faldiĝas, ĉiu kun sia bildo kaj butonoj por movi pli frue / pli malfrue.",
         "options": {
           "": "Listo",
           "cards": "Bildkartoj"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Respondoj",
-        "description": "La ordo de la respondoj difinas la ĝustan sinsekvon."
+        "description": "La ordo de la respondoj difinas la ĝustan sinsekvon.",
+        "properties": [
+          {
+            "title": "Respondo",
+            "property": "label"
+          },
+          {
+            "title": "Bildo",
+            "description": "Bildo montrata kun ĉi tiu respondo.",
+            "property": "image"
+          },
+          {
+            "title": "Alternativa teksto de la bildo",
+            "description": "Alternativa teksto por la bildo.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Faldebla",
-        "description": "Montru ĉi tiun demandon kiel vicon, kiu malfermiĝas kaj fermiĝas. Malfermo de unu fermas la aliajn faldeblajn demandojn apude."
+        "description": "Montru ĉi tiun demandon kiel vicon, kiu malfermiĝas kaj fermiĝas. Malfermo de unu fermas la aliajn faldeblajn demandojn apude.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Komenci faldita",
-        "description": "Kiam faldebla, komenci kiel fermita vico, kiu montras nur la demandon kaj ĝian staton."
+        "description": "Kiam faldebla, komenci kiel fermita vico, kiu montras nur la demandon kaj ĝian staton.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Taksa formato",
-        "description": "OER Schema: taksa formato por ĉi tiu takso (ekz. poentoj, litero, procento, kompletigo)."
+        "description": "OER Schema: taksa formato por ĉi tiu takso (ekz. poentoj, litero, procento, kompletigo).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lerncelo",
-        "description": "OER Schema: lerncelo asociita kun ĉi tiu takso."
+        "description": "OER Schema: lerncelo asociita kun ĉi tiu takso.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nomo de la kvizo",
-        "description": "Nomo de kvizo uzata por xAPI-identigo en analizaj sistemoj."
+        "description": "Nomo de kvizo uzata por xAPI-identigo en analizaj sistemoj.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurso",
-        "description": "OER Schema: kurso, por kiu ĉi tiu takso estas celita."
+        "description": "OER Schema: kurso, por kiu ĉi tiu takso estas celita.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "පදය",
-        "description": "පාඨකයින් එහි අර්ථ දැක්වීම බැලීමට ක්ලික් කරන වචනය හෝ වාක්‍ය ඛණ්ඩය."
+        "description": "පාඨකයින් එහි අර්ථ දැක්වීම බැලීමට ක්ලික් කරන වචනය හෝ වාක්‍ය ඛණ්ඩය.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "නිර්වචනය",
-        "description": "පදය ක්ලික් කළ විට පෙන්වන නිර්වචනය."
+        "description": "පදය ක්ලික් කළ විට පෙන්වන නිර්වචනය.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "උත්පතන කවුළුව",
-        "description": "නිර්වචනය පේළිගතව නොව උත්පතන කවුළුවක පෙන්වන්න."
+        "description": "නිර්වචනය පේළිගතව නොව උත්පතන කවුළුවක පෙන්වන්න.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "සබැඳි",
-        "description": "මෙම පදයට සම්බන්ධ අතිරේක සබැඳි ලැයිස්තුව."
+        "description": "මෙම පදයට සම්බන්ධ අතිරේක සබැඳි ලැයිස්තුව.",
+        "properties": [
+          {
+            "title": "සබැඳියේ ශීර්ෂය",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

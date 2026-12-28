@@ -6,6 +6,9 @@
   "next": "Næste",
   "nextSites": "Næste websteder",
   "viewNextSites": "Vis næste websteder i karrusellen",
+  "sitesShown": "Viste websteder: {count}",
+  "sitesFailed": "Dine websteder kunne ikke indlæses.",
+  "tryAgain": "Prøv igen",
   "noResults": "Ingen resultater",
   "noResultsCreateNewSite": "Ingen resultater. Opret et nyt websted!",
   "noArchivedSites": "Ingen arkiverede websteder"

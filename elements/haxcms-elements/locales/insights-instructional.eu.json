@@ -59,8 +59,20 @@
   "showFewer": "Erakutsi gutxiago",
   "comingSoon": "Laster",
   "thresholds": "Atalaseak",
-  "thresholdsTitle": "Atalaseak finkoak dira oraingoz.",
+  "thresholdsTitle": "Zer jotzen den luzeegi, urriegi edo zaharregitzat",
   "thresholdsInUse": "Testu-horma batek {perHeading} paragrafo baino gehiago ditu goiburu bakoitzeko; orri luze batek {longPage} paragrafo edo gehiago ditu; orri mehar batek {thinWords} hitz baino gutxiago ditu.",
   "thresholdsBody": "Gune bakoitzerako doitu ahal izango dira.",
-  "noWeeks": "Ez dago asteen izena duen atalik."
+  "noWeeks": "Ez dago asteen izena duen atalik.",
+  "needsServer": "Zerbitzari bat behar du",
+  "changeThresholds": "Aldatu",
+  "perHeadingLabel": "Paragrafoak izenburuko",
+  "perHeadingHelp": "Hau baino gehiago testu-horma bat da",
+  "longPageLabel": "Paragrafoak orri luze batean",
+  "longPageHelp": "Kopuru hau edo gehiago",
+  "thinLabel": "Hitzak orri urri batean",
+  "thinHelp": "Hau baino gutxiago",
+  "oldLabel": "Orri bat zahartzat jotzeko urteak",
+  "oldHelp": "Freskotasuna atalean erabiltzen da",
+  "veryOldLabel": "Orri bat oso zahartzat jotzeko urteak",
+  "veryOldHelp": "Ez zahartzat baino lehenago"
 }

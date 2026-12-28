@@ -8,5 +8,18 @@
   "search": "Raadi",
   "toggleDarkMode": "Beddel qaabka mugdiga",
   "pageNavigation": "Hagidda bogga",
-  "lastUpdated": "Markii ugu dambeysay la cusboonaysiiyay"
+  "lastUpdated": "Markii ugu dambeysay la cusboonaysiiyay",
+  "viewFullPhoto": "Eeg sawirka oo buuxa",
+  "moreFrom": "Wax dheeraad ah oo ka yimid {title}",
+  "filterLinks": "Sifee xiriiriyeyaasha",
+  "noMatches": "Ma jiraan xiriiriyeyaal u dhigma.",
+  "slideLeft": "Bogga hore ee bandhigga",
+  "slideRight": "Bogga xiga ee bandhigga",
+  "slideUp": "Hal heer kor",
+  "slideDown": "Hal heer hoos",
+  "slideCount": "Bogga {at} ee {of} ee bandhigga",
+  "linkedFrom": "Laga soo xiray",
+  "linksTo": "Wuxuu ku xirmaa",
+  "noLinks": "Weli waxba ma jiraan.",
+  "connections": "Xiriirro"
 }

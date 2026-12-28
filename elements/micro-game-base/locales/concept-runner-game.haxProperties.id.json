@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Judul misi"
+        "title": "Judul misi",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Misi",
-        "description": "Prompt di layar awal."
+        "description": "Prompt di layar awal.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Konsep",
-        "description": "Yang baik diambil, yang buruk dilompati."
+        "description": "Yang baik diambil, yang buruk dilompati.",
+        "properties": [
+          {
+            "title": "Nama",
+            "property": "label"
+          },
+          {
+            "title": "Baik atau buruk",
+            "options": {
+              "good": "Baik",
+              "bad": "Buruk"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Mengapa baik atau buruk",
+            "description": "Ditampilkan saat karakter menemuinya dan sekali lagi di rangkuman.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Lama lari dalam detik",
-        "description": "Perkiraan lamanya lari pada kecepatan normal."
+        "description": "Perkiraan lamanya lari pada kecepatan normal.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Setelah game",
-        "description": "Opsional. Mengganti kotak salin prompt di panel akhir dengan konten Anda sendiri, seperti langkah berikutnya atau tautan."
+        "description": "Opsional. Mengganti kotak salin prompt di panel akhir dengan konten Anda sendiri, seperti langkah berikutnya atau tautan.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Tombol tambahan setelah game",
-        "description": "Opsional. Tombol atau tautan yang ditampilkan di samping Main lagi di panel akhir."
+        "description": "Opsional. Tombol atau tautan yang ditampilkan di samping Main lagi di panel akhir.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Seed karakter",
-        "description": "Teks apa saja. Seed yang sama selalu menghasilkan karakter yang sama. Ini seed yang sama dengan yang dipakai avatar HAX."
+        "description": "Teks apa saja. Seed yang sama selalu menghasilkan karakter yang sama. Ini seed yang sama dengan yang dipakai avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Gunakan karakter orang yang sedang masuk",
-        "description": "Saat seseorang masuk ke HAX, karakter terlihat seperti avatar miliknya. Orang lain melihat seed di atas."
+        "description": "Saat seseorang masuk ke HAX, karakter terlihat seperti avatar miliknya. Orang lain melihat seed di atas.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Topi karakter",
         "options": {
           "none": "Tidak ada",
@@ -62,40 +80,41 @@
           "party": "Pesta",
           "pirate": "Bajak laut",
           "watermelon": "Semangka"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Nilai kelulusan",
-        "description": "Angka dari 0 sampai 1. Dikirim bersama event kemajuan selesai sebagai ambang keberhasilan."
+        "description": "Angka dari 0 sampai 1. Dikirim bersama event kemajuan selesai sebagai ambang keberhasilan.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Judul akhir"
+        "title": "Judul akhir",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Pesan akhir"
+        "title": "Pesan akhir",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Baris di atas prompt"
+        "title": "Baris di atas prompt",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Prompt untuk disalin"
+        "title": "Prompt untuk disalin",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nama game",
-        "description": "Menamai game ini dalam event kemajuan dan markup OER Schema."
+        "description": "Menamai game ini dalam event kemajuan dan markup OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID game",
-        "description": "Opsional. Membedakan game ini dari game lain di halaman dalam event kemajuan."
+        "description": "Opsional. Membedakan game ini dari game lain di halaman dalam event kemajuan.",
+        "property": "gameId"
       }
     ]
   }

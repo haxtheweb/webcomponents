@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Boarne-URL",
-        "description": "Adres fan de webside dy't ynsletten wurde moat."
+        "description": "Adres fan de webside dy't ynsletten wurde moat.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Hichte",
-        "description": "Hichte fan de ynsletten side."
+        "description": "Hichte fan de ynsletten side.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Breedte",
-        "description": "Breedte fan de ynsletten side."
+        "description": "Breedte fan de ynsletten side.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Bestân fan lableveransier",
+        "description": "Foar in browserlab: it bestân fan de leveransier, in adres dat einiget op /.well-known/lab-supplier.json. Brûk dêrnei Labs kontrolearje yn it blok om der ien te kiezen. Learlingen sjogge wat it lab nedich hat en starte it sels.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Wurdt ynfolle as jo in lab yn it blok kieze.",
+        "property": "lab"
+      },
+      {
+        "title": "Labferzje",
+        "description": "Hâld it lab op ien ferzje, lykas 1.2.0. Lit leech foar de hjoeddeistige ferzje.",
+        "property": "version"
+      },
+      {
         "title": "Formulieren tastean",
-        "description": "Lit de ynsluten side formulieren ferstjoere."
+        "description": "Lit de ynsluten side formulieren ferstjoere.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Pop-ups tastean",
-        "description": "Lit de ynsluten side pop-ups en nije ljepblêden iepenje."
+        "description": "Lit de ynsluten side pop-ups en nije ljepblêden iepenje.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Dialoochfinsters tastean",
-        "description": "Lit de ynsluten side warskôgings-, befêstigings- en printdialogen toane."
+        "description": "Lit de ynsluten side warskôgings-, befêstigings- en printdialogen toane.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Downloads tastean",
-        "description": "Lit de ynsluten side triemmen downloade."
+        "description": "Lit de ynsluten side triemmen downloade.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Apps op dizze kompjûter tastean",
-        "description": "Lit de ynsluten side freegje om apps op de eigen kompjûter of it eigen netwurk fan de besiker te berikken, lykas in lokale AI. De browser freget it de besiker earst."
+        "description": "Lit de ynsluten side freegje om apps op de eigen kompjûter of it eigen netwurk fan de besiker te berikken, lykas in lokale AI. De browser freget it de besiker earst.",
+        "property": "localNetwork"
       }
     ]
   }

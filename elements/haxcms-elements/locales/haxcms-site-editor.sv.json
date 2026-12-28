@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Ändringarna som den här webbläsaren sparade för {title} tas bort. Den sparade sidan förblir som den är.",
   "keptEditsDiscarded": "De osparade ändringarna i {title} har kastats",
   "pageNotSaved": "Sidan sparades inte: servern kunde inte spara den. Dina ändringar finns kvar i den här webbläsaren.",
-  "pageNotSavedReason": "Sidan sparades inte: {reason} Dina ändringar finns kvar i den här webbläsaren."
+  "pageNotSavedReason": "Sidan sparades inte: {reason} Dina ändringar finns kvar i den här webbläsaren.",
+  "createdPages": "{count} sidor skapade",
+  "pageMovedUp": "Sidan flyttad upp",
+  "pageMovedDown": "Sidan flyttad ned",
+  "pageMovedIn": "Sidan flyttad in en nivå",
+  "pageMovedOut": "Sidan flyttad ut en nivå",
+  "pageMoved": "Sidan flyttad",
+  "regionsNotShown": "{theme} visar inte dessa regioner: {regions}. Innehållet i dem behålls och visas igen i ett tema som har dem.",
+  "seeRegions": "Se regioner"
 }

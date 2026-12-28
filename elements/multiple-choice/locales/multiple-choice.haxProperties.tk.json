@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Sorag",
-        "description": "Ulanyjylaryň jogap bermeli soragy."
+        "description": "Ulanyjylaryň jogap bermeli soragy.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Tötänleýin tertiple",
-        "description": "Jogaplary dinamiki tötänleýin tertiple."
+        "description": "Jogaplary dinamiki tötänleýin tertiple.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Ýeke jogap",
-        "description": "Diňe bir jogaba rugsat ber."
+        "description": "Diňe bir jogaba rugsat ber.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Jogaplar"
+        "title": "Jogaplar",
+        "properties": [
+          {
+            "title": "Jogap",
+            "property": "label"
+          },
+          {
+            "title": "Dogry",
+            "description": "Bu jogabyň dogrudygy ýa-da däldigi.",
+            "property": "correct"
+          },
+          {
+            "title": "Surat",
+            "description": "Bu jogap bilen görkezilýän surat.",
+            "property": "image"
+          },
+          {
+            "title": "Suratyň alt teksti",
+            "description": "Surat üçin alternatiw tekst.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Epilýän",
-        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkeziň. Birini açmak, ýanyndaky beýleki epilýän soraglary ýapýar."
+        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkeziň. Birini açmak, ýanyndaky beýleki epilýän soraglary ýapýar.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Epilen başla",
-        "description": "Epilýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaň."
+        "description": "Epilýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaň.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Baha beriş formaty",
-        "description": "OER Schema: bu baha beriş üçin baha formaty (meselem, ballar, harp, göterim, tamamlama)."
+        "description": "OER Schema: bu baha beriş üçin baha formaty (meselem, ballar, harp, göterim, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Okuw maksady",
-        "description": "OER Schema: bu baha beriş bilen baglanyşykly okuw maksady."
+        "description": "OER Schema: bu baha beriş bilen baglanyşykly okuw maksady.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testiň ady",
-        "description": "Analitika ulgamlarynda xAPI arkaly kesgitlemek üçin ulanylýan testiň ady."
+        "description": "Analitika ulgamlarynda xAPI arkaly kesgitlemek üçin ulanylýan testiň ady.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: bu baha berişiň niýetlenen kursy."
+        "description": "OER Schema: bu baha berişiň niýetlenen kursy.",
+        "property": "forCourse"
       }
     ]
   }

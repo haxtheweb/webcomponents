@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "ርዕስ"
+        "title": "ርዕስ",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "የመጀመሪያ ቀን"
+        "title": "የመጀመሪያ ቀን",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "የመጨረሻ ቀን (አማራጭ)"
+        "title": "የመጨረሻ ቀን (አማራጭ)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "ተዛማጅ ክህሎቶች",
-        "description": "ክህሎቶችን ማከል ለመጀመር የ+ አዝራሩን ይምረጡ"
+        "description": "ክህሎቶችን ማከል ለመጀመር የ+ አዝራሩን ይምረጡ",
+        "properties": [
+          {
+            "title": "ክህሎት",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

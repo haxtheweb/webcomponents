@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Staðsetning fyrirtækis",
+    "description": "Heimilisfangið, tengill á leiðarlýsingu og kort. Fylgir kubbnum Upplýsingar um fyrirtæki."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Fyrirsögn",
+        "description": "Birtist fyrir ofan heimilisfangið.",
+        "property": "heading"
+      },
+      {
+        "title": "Sleppa kortinu",
+        "description": "Sýna aðeins heimilisfang og leiðarlýsingu.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

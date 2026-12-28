@@ -149,5 +149,10 @@
   "yesterday": "நேற்று",
   "restoreRecordedMessage": "பக்கத் திருத்தம் மீட்டெடுக்கப்பட்டது: {title}, {when} இலிருந்தான பதிப்பு",
   "savedWithOtherPages": "பிற பக்கங்களின் மாற்றங்களுடன் சேர்த்துச் சேமிக்கப்பட்டது",
-  "pageNotInSite": "இனி தளத்தில் இல்லாத ஒரு பக்கம்"
+  "pageNotInSite": "இனி தளத்தில் இல்லாத ஒரு பக்கம்",
+  "opFile": "கோப்பு மாற்றம்",
+  "addedWordsOne": "+1 சொல்",
+  "removedWordsOne": "−1 சொல்",
+  "addedLinesOne": "+1 வரி",
+  "removedLinesOne": "−1 வரி"
 }

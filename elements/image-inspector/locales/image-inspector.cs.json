@@ -4,5 +4,6 @@
   "rotateRight": "Otočit doprava",
   "mirrorImage": "Zrcadlit obrázek",
   "openInNewWindow": "Otevřít v novém okně",
-  "imageTools": "Nástroje obrázku"
+  "imageTools": "Nástroje obrázku",
+  "imageViewer": "Obrázek: šipky posouvají, plus a minus přibližují"
 }

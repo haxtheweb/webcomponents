@@ -6,6 +6,9 @@
   "next": "Indiki",
   "nextSites": "Indiki saýtlar",
   "viewNextSites": "Karuselde indiki saýtlary gör",
+  "sitesShown": "Görkezilen saýtlar: {count}",
+  "sitesFailed": "Saýtlaryňyzy ýükläp bolmady.",
+  "tryAgain": "Gaýtadan synanyşmak",
   "noResults": "Netije ýok",
   "noResultsCreateNewSite": "Netije ýok, täze saýt dörediň!",
   "noArchivedSites": "Arhiwlenen saýt ýok"

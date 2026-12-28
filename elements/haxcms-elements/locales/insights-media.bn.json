@@ -59,5 +59,13 @@
   "titleGeneric": "সাধারণ",
   "titleOk": "ঠিক আছে মনে হচ্ছে",
   "filesList": "সাইটের ফাইলের তালিকা",
-  "inFilesList": "সাইটের ফাইলের তালিকায়"
+  "inFilesList": "সাইটের ফাইলের তালিকায়",
+  "rebuilding": "নতুন করে তৈরি হচ্ছে…",
+  "rebuildDone": "নতুন করে তৈরি হয়েছে। {n}টি পৃষ্ঠা বদলেছে।",
+  "rebuildDoneOne": "নতুন করে তৈরি হয়েছে। 1টি পৃষ্ঠা বদলেছে।",
+  "rebuildSame": "প্রতিটি পৃষ্ঠার তালিকা আগে থেকেই ঠিক ছিল।",
+  "rebuildFailed": "সূচিটি নতুন করে তৈরি করা যায়নি।",
+  "minutesNote": "{total}টির মধ্যে {n}টি YouTube ভিডিও",
+  "minutesNotAsked": "YouTube ভিডিও এখনও খোঁজা হয়নি",
+  "noYoutube": "খোঁজার মতো কোনো YouTube ভিডিও নেই"
 }

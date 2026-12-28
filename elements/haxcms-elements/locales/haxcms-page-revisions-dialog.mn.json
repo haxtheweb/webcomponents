@@ -149,5 +149,10 @@
   "yesterday": "Өчигдөр",
   "restoreRecordedMessage": "Хуудасны хувилбар сэргээгдлээ: {title}, {when}-ийн хувилбар",
   "savedWithOtherPages": "Бусад хуудасны өөрчлөлттэй хамт хадгалсан",
-  "pageNotInSite": "Сайтад байхгүй болсон хуудас"
+  "pageNotInSite": "Сайтад байхгүй болсон хуудас",
+  "opFile": "Файлын өөрчлөлт",
+  "addedWordsOne": "+1 үг",
+  "removedWordsOne": "−1 үг",
+  "addedLinesOne": "+1 мөр",
+  "removedLinesOne": "−1 мөр"
 }

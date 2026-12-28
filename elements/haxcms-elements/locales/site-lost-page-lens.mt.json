@@ -13,5 +13,10 @@
   "sendHelpSite": "Jiftaħ kwistjoni ġdida fir-repożitorju ta' dan is-sit. Tista' tirrevediha qabel tintbagħat.",
   "sendHelpHax": "Jiftaħ kwistjoni ġdida f'haxtheweb/issues. Tista' tirrevediha qabel tintbagħat.",
   "already": "Diġà rrappurtat?",
-  "picked": "Magħżul: {what}"
+  "picked": "Magħżul: {what}",
+  "move": "Mexxi dan il-pannell",
+  "moveHelp": "Kaxkar biex tmexxih. Il-vleġeġ tat-tastiera wkoll imexxuh; Home jerġa’ jpoġġih f’postu.",
+  "collapse": "Agħlaq dan il-pannell",
+  "expand": "Espandi dan il-pannell",
+  "lensesOff": "Il-lentijiet mitfija, għalhekk il-paġna taħdem bħas-soltu. Ixgħel il-lentijiet biex tagħżel partijiet mill-paġna."
 }

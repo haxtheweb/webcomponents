@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Descartar as alterações do seu personagem?",
   "discardCharacterMessage": "Seu personagem tem alterações não salvas. Fechar agora o deixa como estava.",
   "discardChanges": "Descartar alterações",
-  "keepEditing": "Continuar editando"
+  "keepEditing": "Continuar editando",
+  "language": "Idioma",
+  "workbenchLanguage": "Idioma da bancada",
+  "languageHelp": "A bancada segue o idioma do seu navegador, a menos que você escolha um aqui. Cada site mantém o próprio idioma, definido nas configurações de SEO.",
+  "languageFollowing": "Seguindo o idioma do seu navegador.",
+  "useBrowserLanguage": "Usar o idioma do meu navegador"
 }

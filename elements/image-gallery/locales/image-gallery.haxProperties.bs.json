@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galerija slika",
-    "description": "Galerija koja prikazuje slike u mreži, zidarskom rasporedu ili kao slajdšou."
+    "description": "Galerija koja prikazuje slike kao mrežu, mozaik, redove pune širine ili prezentaciju."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Način prikaza",
         "description": "Kako prikazati slike u galeriji.",
         "options": {
           "grid": "Mreža",
           "masonry": "Zidarski raspored",
+          "rows": "Puni redovi",
           "gallery": "Galerija"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktivni indeks",
-        "description": "Indeks aktivne slike od koje se počinje u načinu galerije."
+        "description": "Indeks aktivne slike od koje se počinje u načinu galerije.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Slike",
-        "description": "Slike u galeriji. Ne uređuju se ovdje: pregled stranice ih koristi da zna koji se blokovi mogu ispustiti unutra."
+        "description": "Slike u galeriji. Ne uređuju se ovdje: pregled stranice ih koristi da zna koji se blokovi mogu ispustiti unutra.",
+        "slot": ""
       }
     ]
   }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Ọ̀rọ̀",
-        "description": "Ọ̀rọ̀ tàbí gbólóhùn tí àwọn òǹkàwé ń tẹ̀ láti rí ìtumọ̀ rẹ̀."
+        "description": "Ọ̀rọ̀ tàbí gbólóhùn tí àwọn òǹkàwé ń tẹ̀ láti rí ìtumọ̀ rẹ̀.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Ìtumọ̀",
-        "description": "Ìtumọ̀ tí a fi hàn nígbà tí a bá tẹ ọ̀rọ̀ náà."
+        "description": "Ìtumọ̀ tí a fi hàn nígbà tí a bá tẹ ọ̀rọ̀ náà.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Fèrèsé agbéjáde",
-        "description": "Fi ìtumọ̀ hàn nínú fèrèsé agbéjáde dípò láàrín ọ̀rọ̀."
+        "description": "Fi ìtumọ̀ hàn nínú fèrèsé agbéjáde dípò láàrín ọ̀rọ̀.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Àwọn ìjápọ̀",
-        "description": "Àtòjọ àwọn ìjápọ̀ àfikún tí ó jẹmọ́ ọ̀rọ̀ yìí."
+        "description": "Àtòjọ àwọn ìjápọ̀ àfikún tí ó jẹmọ́ ọ̀rọ̀ yìí.",
+        "properties": [
+          {
+            "title": "Àkọlé ìjápọ̀",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

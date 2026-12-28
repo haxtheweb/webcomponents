@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "លេខដែលត្រូវរាប់ដល់"
+        "title": "លេខដែលត្រូវរាប់ដល់",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "មុនលេខ"
+        "title": "មុនលេខ",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "ក្រោយលេខ"
+        "title": "ក្រោយលេខ",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "ពាក្យជំនួសលេខ"
+        "title": "សញ្ញាបំបែកខ្ទង់ពាន់ (ឧទាហរណ៍ ក្បៀស)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "អ្វីដែលវារាប់"
+        "title": "ពាក្យជំនួសលេខ",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "អាសយដ្ឋានរឿងនៅលើ hax.cloud (stories/ee450a19)"
+        "title": "អ្វីដែលវារាប់",
+        "property": "label"
+      },
+      {
+        "title": "អាសយដ្ឋានរឿងនៅលើ hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

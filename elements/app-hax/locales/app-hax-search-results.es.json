@@ -6,6 +6,9 @@
   "next": "Siguiente",
   "nextSites": "Sitios siguientes",
   "viewNextSites": "Ver los sitios siguientes en el carrusel",
+  "sitesShown": "Sitios mostrados: {count}",
+  "sitesFailed": "No se pudieron cargar tus sitios.",
+  "tryAgain": "Intentar de nuevo",
   "noResults": "Sin resultados",
   "noResultsCreateNewSite": "Sin resultados, ¡crea un sitio nuevo!",
   "noArchivedSites": "No hay sitios archivados"

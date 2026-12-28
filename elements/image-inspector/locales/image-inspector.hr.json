@@ -4,5 +4,6 @@
   "rotateRight": "Zakreni udesno",
   "mirrorImage": "Zrcali sliku",
   "openInNewWindow": "Otvori u novom prozoru",
-  "imageTools": "Alati za slike"
+  "imageTools": "Alati za slike",
+  "imageViewer": "Slika: tipke sa strelicama pomiču, plus i minus zumiraju"
 }

@@ -56,5 +56,7 @@
   "siteArchived": "Webusayiti yasungidwa: {title}",
   "restoreSiteTitle": "Bwezeretsa {title}?",
   "restoreSiteMessage": "{title} ibwerera ku mawebusayiti anu ogwira ntchito.",
-  "restoreSiteConfirm": "Bwezeretsani webusayiti"
+  "restoreSiteConfirm": "Bwezeretsani webusayiti",
+  "changeAddress": "Sinthani adiresi",
+  "siteAddressChanged": "Adiresi yasinthidwa: {title}"
 }

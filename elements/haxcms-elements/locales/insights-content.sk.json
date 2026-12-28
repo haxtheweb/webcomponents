@@ -63,5 +63,10 @@
   "comingSoon": "Už čoskoro",
   "trendsTitle": "Trendy",
   "trendsBody": "Slová a stránky v čase a čo sa zmenilo od posledného skenovania.",
-  "byTopPageHint": "Stránky na najvyššej úrovni osnovy so všetkým pod nimi"
+  "byTopPageHint": "Stránky na najvyššej úrovni osnovy so všetkým pod nimi",
+  "needsServer": "Vyžaduje server",
+  "trendsHint": "Zmeny medzi kontrolami celého webu, jedna denne",
+  "measurePages": "Stránky",
+  "measureWords": "Slová",
+  "measureParagraphs": "Odseky"
 }

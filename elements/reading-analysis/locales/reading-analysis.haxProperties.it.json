@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Domanda",
-        "description": "Cosa si chiede agli studenti di trovare nel testo."
+        "description": "Cosa si chiede agli studenti di trovare nel testo.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Attività",
         "description": "Segnala le prove: gli studenti attaccano ogni bandierina accanto alle prove corrispondenti. Selezionane uno: gli studenti scelgono l'unico passaggio che risponde meglio alla domanda.",
         "options": {
           "flag": "Segnala le prove",
           "one": "Seleziona una"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Gli studenti selezionano",
         "description": "Cosa indica lo studente nel testo. Le figure si possono sempre selezionare.",
         "options": {
           "sentence": "Frasi",
           "paragraph": "Paragrafi",
           "figure": "Solo figure"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Bandierine",
-        "description": "Le etichette che gli studenti posizionano. Usa Segna le risposte nel menu del blocco per scegliere dove va ciascuna."
+        "description": "Le etichette che gli studenti posizionano. Usa Segna le risposte nel menu del blocco per scegliere dove va ciascuna.",
+        "properties": [
+          {
+            "title": "Segnalazione",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Testo",
-        "description": "Il testo su cui lavorano gli studenti. Qualsiasi HTML: titoli, paragrafi, elenchi e figure."
+        "description": "Il testo su cui lavorano gli studenti. Qualsiasi HTML: titoli, paragrafi, elenchi e figure.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Tentativi",
-        "description": "Quante volte uno studente può verificare. 0 significa illimitato."
+        "description": "Quante volte uno studente può verificare. 0 significa illimitato.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Comprimibile",
-        "description": "Mostra questa domanda come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto."
+        "description": "Mostra questa domanda come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Inizia compresso",
-        "description": "Se comprimibile, parte come una riga chiusa che mostra solo la domanda e il suo stato."
+        "description": "Se comprimibile, parte come una riga chiusa che mostra solo la domanda e il suo stato.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato di valutazione",
-        "description": "OER Schema: formato di valutazione per questa verifica (es. punti, lettera, percentuale, completamento)."
+        "description": "OER Schema: formato di valutazione per questa verifica (es. punti, lettera, percentuale, completamento).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obiettivo di apprendimento",
-        "description": "OER Schema: obiettivo di apprendimento associato a questa verifica."
+        "description": "OER Schema: obiettivo di apprendimento associato a questa verifica.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome del quiz",
-        "description": "Nome del quiz passato per l'identificazione di questo elemento negli ambienti basati su xAPI"
+        "description": "Nome del quiz passato per l'identificazione di questo elemento negli ambienti basati su xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Corso",
-        "description": "OER Schema: corso a cui è destinata questa verifica."
+        "description": "OER Schema: corso a cui è destinata questa verifica.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Nhamba yekuverenga kusvika"
+        "title": "Nhamba yekuverenga kusvika",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Pamberi penhamba"
+        "title": "Pamberi penhamba",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Mushure menhamba"
+        "title": "Mushure menhamba",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Mazwi panzvimbo penhamba"
+        "title": "Chiparadzanisi chezviuru (semuenzaniso koma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Zvainoverenga"
+        "title": "Mazwi panzvimbo penhamba",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Kero yenyaya pahax.cloud (stories/ee450a19)"
+        "title": "Zvainoverenga",
+        "property": "label"
+      },
+      {
+        "title": "Kero yenyaya pahax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

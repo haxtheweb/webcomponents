@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "ตัวเลขที่จะนับขึ้นไปถึง"
+        "title": "ตัวเลขที่จะนับขึ้นไปถึง",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "ก่อนตัวเลข"
+        "title": "ก่อนตัวเลข",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "หลังตัวเลข"
+        "title": "หลังตัวเลข",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "คำแทนตัวเลข"
+        "title": "ตัวคั่นหลักพัน (เช่น จุลภาค)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "สิ่งที่นับ"
+        "title": "คำแทนตัวเลข",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "ที่อยู่ของเรื่องราวบน hax.cloud (stories/ee450a19)"
+        "title": "สิ่งที่นับ",
+        "property": "label"
+      },
+      {
+        "title": "ที่อยู่ของเรื่องราวบน hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

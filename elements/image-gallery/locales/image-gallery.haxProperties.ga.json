@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Gailearaí Íomhánna",
-    "description": "Gailearaí a chuireann íomhánna i láthair i leagan amach greille, saoirseachta nó taispeántais sleamhnán."
+    "description": "Gailearaí a chuireann íomhánna i láthair i leagan amach greille, saoirseachta, ró iomláin nó taispeántas sleamhnán."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Mód taispeána",
         "description": "Conas na híomhánna sa ghailearaí a chur i láthair.",
         "options": {
           "grid": "Greille",
           "masonry": "Saoirseacht",
+          "rows": "Rónna iomlána",
           "gallery": "Gailearaí"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Innéacs gníomhach",
-        "description": "Innéacs na híomhá gníomhaí le tosú léi i mód gailearaí."
+        "description": "Innéacs na híomhá gníomhaí le tosú léi i mód gailearaí.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Íomhánna",
-        "description": "Na híomhánna sa ghailearaí. Ní chuirtear in eagar anseo é: úsáideann imlíne an leathanaigh é chun a fháil amach cé na bloic is féidir a scaoileadh isteach."
+        "description": "Na híomhánna sa ghailearaí. Ní chuirtear in eagar anseo é: úsáideann imlíne an leathanaigh é chun a fháil amach cé na bloic is féidir a scaoileadh isteach.",
+        "slot": ""
       }
     ]
   }

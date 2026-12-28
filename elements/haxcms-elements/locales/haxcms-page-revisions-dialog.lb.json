@@ -149,5 +149,10 @@
   "yesterday": "Gëschter",
   "restoreRecordedMessage": "Säiteversioun erëmhiergestallt: {title}, d'Versioun vum {when}",
   "savedWithOtherPages": "Zesumme mat Ännerungen un anere Säite gespäichert",
-  "pageNotInSite": "Eng Säit, déi net méi um Site ass"
+  "pageNotInSite": "Eng Säit, déi net méi um Site ass",
+  "opFile": "Ännerung vun engem Fichier",
+  "addedWordsOne": "+1 Wuert",
+  "removedWordsOne": "−1 Wuert",
+  "addedLinesOne": "+1 Zeil",
+  "removedLinesOne": "−1 Zeil"
 }

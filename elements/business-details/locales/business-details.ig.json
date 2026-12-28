@@ -1,0 +1,15 @@
+{
+  "hours": "Awa ọrụ",
+  "visit": "Bịa leta anyị",
+  "contact": "Kpọtụrụ anyị",
+  "openUntil": "Emepere ruo {time}",
+  "opensToday": "Emechiri, na-emepe na {time}",
+  "opensTomorrow": "Emechiri, ga-emepe echi na {time}",
+  "opensOn": "Emechiri, ga-emepe {day} na {time}",
+  "closed": "Emechiri",
+  "getDirections": "Nweta ntuziaka ụzọ",
+  "mapOf": "Maapụ {place}",
+  "nothingYet": "Tinye ngọngọ Nkọwa azụmahịa n'ibe a ma ọ bụ na ala peeji, nkọwa ya ga-apụta ebe a.",
+  "readReviews": "Gụọ nyocha anyị",
+  "readReviewsOn": "Gụọ nyocha anyị na {site}"
+}

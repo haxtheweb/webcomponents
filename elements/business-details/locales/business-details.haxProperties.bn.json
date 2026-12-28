@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "ব্যবসার বিবরণ",
+    "description": "ছোট ব্যবসার খোলার সময়, ঠিকানা, ফোন ও অর্ডার করার লিংক। ফুটারে একবার রাখলেই প্রতিটি পৃষ্ঠায় দেখা যায়।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ব্যবসার নাম",
+        "description": "সাইনবোর্ডে থাকা নাম।",
+        "property": "name"
+      },
+      {
+        "title": "ব্যবসার ধরন",
+        "description": "সার্চ ইঞ্জিনকে জানায় এটি কী।",
+        "options": {
+          "LocalBusiness": "স্থানীয় ব্যবসা",
+          "Restaurant": "রেস্তোরাঁ",
+          "CafeOrCoffeeShop": "ক্যাফে বা কফি শপ",
+          "Bakery": "বেকারি",
+          "BarOrPub": "বার বা পাব",
+          "Store": "দোকান",
+          "HairSalon": "হেয়ার সেলুন বা নাপিত",
+          "AutoRepair": "গাড়ি মেরামত",
+          "ExerciseGym": "জিম বা স্টুডিও",
+          "HomeAndConstructionBusiness": "গৃহস্থালি পরিষেবা",
+          "ProfessionalService": "পেশাদার পরিষেবা"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "খোলার সময়",
+        "description": "আগে দিন, তারপর সময়, প্রতিটি ভুক্তির মাঝে সেমিকোলন: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed। একই দিনে দুবার খোলা থাকলে কমা ব্যবহার করুন।",
+        "property": "hours"
+      },
+      {
+        "title": "সময় অঞ্চল",
+        "description": "খোলার সময় যে এলাকার, যেমন America/New_York। এখন খোলা কিনা তা জানাতে ব্যবহৃত হয়।",
+        "property": "timeZone"
+      },
+      {
+        "title": "ফোন",
+        "description": "যেমন লেখা তেমনই দেখানো হয়, এবং ট্যাপ করলে কল যায়।",
+        "property": "phone"
+      },
+      {
+        "title": "ইমেল",
+        "description": "যে ঠিকানায় মানুষ লিখতে পারেন।",
+        "property": "email"
+      },
+      {
+        "title": "রাস্তার ঠিকানা",
+        "description": "নম্বর ও রাস্তা।",
+        "property": "street"
+      },
+      {
+        "title": "শহর",
+        "description": "শহর বা নগর।",
+        "property": "city"
+      },
+      {
+        "title": "রাজ্য বা প্রদেশ",
+        "description": "ডাকে যেভাবে লেখা হয়।",
+        "property": "region"
+      },
+      {
+        "title": "পোস্টাল কোড",
+        "description": "ZIP বা পোস্টাল কোড।",
+        "property": "postalCode"
+      },
+      {
+        "title": "অর্ডার বা বুকিং লিংক",
+        "description": "যেখানে মানুষ অর্ডার, রিজার্ভ বা বুক করেন।",
+        "property": "orderLink"
+      },
+      {
+        "title": "অর্ডার বোতামের লেখা",
+        "description": "যেমন অনলাইনে অর্ডার করুন বা টেবিল বুক করুন।",
+        "property": "orderLabel"
+      },
+      {
+        "title": "রিভিউ লিংক",
+        "description": "যেখানে মানুষ আপনার রিভিউ পড়েন ও লেখেন, যেমন Google-এ আপনার পৃষ্ঠা।",
+        "property": "reviewLink"
+      },
+      {
+        "title": "রিভিউ সাইট",
+        "description": "সেই সাইটের নাম, যেমন Google।",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pergunta",
-        "description": "O que é perguntado aos alunos. Escreva o nome de uma variável entre chaves, como {d}, para mostrar o valor dela."
+        "description": "O que é perguntado aos alunos. Escreva o nome de uma variável entre chaves, como {d}, para mostrar o valor dela.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Unidade",
-        "description": "Mostrada como texto ao lado do campo de resposta, por exemplo km/h."
+        "description": "Mostrada como texto ao lado do campo de resposta, por exemplo km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Resposta",
-        "description": "O número correto. Deixe vazio quando uma fórmula calcula a resposta."
+        "description": "O número correto. Deixe vazio quando uma fórmula calcula a resposta.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Fórmula",
-        "description": "Calcula a resposta a partir das variáveis, por exemplo d / (t / 60). Pode usar + - * / ^, parênteses, sqrt() e abs(). Usada no lugar da resposta quando definida."
+        "description": "Calcula a resposta a partir das variáveis, por exemplo d / (t / 60). Pode usar + - * / ^, parênteses, sqrt() e abs(). Usada no lugar da resposta quando definida.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Variáveis",
-        "description": "Números que a fórmula e a pergunta usam. Cada um assume um valor entre o mínimo e o máximo, em incrementos."
+        "description": "Números que a fórmula e a pergunta usam. Cada um assume um valor entre o mínimo e o máximo, em incrementos.",
+        "properties": [
+          {
+            "title": "Nome",
+            "description": "Letras, dígitos e sublinhados, começando com uma letra.",
+            "property": "name"
+          },
+          {
+            "title": "Mínimo",
+            "property": "min"
+          },
+          {
+            "title": "Máximo",
+            "property": "max"
+          },
+          {
+            "title": "Passo",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolerância",
-        "description": "Quão longe da resposta exata ainda vale. 0 significa exato, ou arredondado para as casas decimais abaixo."
+        "description": "Quão longe da resposta exata ainda vale. 0 significa exato, ou arredondado para as casas decimais abaixo.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Tipo de tolerância",
         "description": "Absoluta: mais ou menos a tolerância. Porcentagem: mais ou menos essa porcentagem da resposta exata.",
         "options": {
           "absolute": "Absoluta",
           "percent": "Porcentagem"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Casas decimais",
-        "description": "Os alunos devem arredondar para esse número de casas, e a resposta é mostrada arredondada assim. Deixe vazio para não arredondar."
+        "description": "Os alunos devem arredondar para esse número de casas, e a resposta é mostrada arredondada assim. Deixe vazio para não arredondar.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Tentativas",
-        "description": "Quantas vezes um aluno pode verificar. 0 significa ilimitado."
+        "description": "Quantas vezes um aluno pode verificar. 0 significa ilimitado.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Novos números a cada tentativa",
-        "description": "Sortear novos valores das variáveis cada vez que o aluno tentar novamente. A resposta anterior não é mostrada quando ele voltar, apenas se acertou."
+        "description": "Sortear novos valores das variáveis cada vez que o aluno tentar novamente. A resposta anterior não é mostrada quando ele voltar, apenas se acertou.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Recolhível",
-        "description": "Mostrar esta pergunta como uma linha que abre e fecha. Abrir uma fecha as outras perguntas recolhíveis ao lado."
+        "description": "Mostrar esta pergunta como uma linha que abre e fecha. Abrir uma fecha as outras perguntas recolhíveis ao lado.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Começar recolhido",
-        "description": "Quando recolhível, começar como uma linha fechada que mostra só a pergunta e o status."
+        "description": "Quando recolhível, começar como uma linha fechada que mostra só a pergunta e o status.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome do questionário",
-        "description": "Nome do questionário usado para identificação xAPI em sistemas de análise."
+        "description": "Nome do questionário usado para identificação xAPI em sistemas de análise.",
+        "property": "quizName"
       }
     ]
   }

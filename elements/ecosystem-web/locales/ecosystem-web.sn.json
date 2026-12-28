@@ -37,6 +37,7 @@
   "schema": "Zvibvumirano zveschema",
   "rel": "Hukama",
   "dragHint": "Kweva kuti ufambise · svina kana Ctrl + scroll kuti uswedere",
+  "tileKeys": "Makiyi emiseve anofamba kubva patira kuenda patira",
   "prerelease": "Isati yaburitswa",
   "planned": "Zvakarongwa",
   "gap": "Mukaha",

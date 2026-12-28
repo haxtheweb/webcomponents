@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Typ vstupu",
         "description": "Ako študent uvádza, ako sa mu darí. Oba používajú stupnicu od 0 do 4 (známka: F=0, D=1, C=2, B=3, A=4; nálada: veľmi zlá=0 až skvelá=4).",
         "options": {
           "grade": "Písmenová známka",
           "mood": "Nálada"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Výzva",
-        "description": "Otázka pre študenta. Ak chcete použiť predvolenú hodnotu pre daný typ vstupu, nechajte prázdne."
+        "description": "Otázka pre študenta. Ak chcete použiť predvolenú hodnotu pre daný typ vstupu, nechajte prázdne.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Podnety",
-        "description": "Spätná väzba zobrazená pre rozsah odpovedí. Použije sa prvý zodpovedajúci rozsah."
+        "description": "Spätná väzba zobrazená pre rozsah odpovedí. Použije sa prvý zodpovedajúci rozsah.",
+        "properties": [
+          {
+            "title": "Minimálna hodnota",
+            "description": "Najnižšia odpoveď (0 až 4), na ktorú sa táto pripomienka vzťahuje. Ak nechcete dolnú hranicu, nechajte prázdne.",
+            "property": "minValue"
+          },
+          {
+            "title": "Maximálna hodnota",
+            "description": "Najvyššia odpoveď (0 až 4), na ktorú sa táto pripomienka vzťahuje. Ak nechcete hornú hranicu, nechajte prázdne.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Pripomienka",
+            "description": "Spätná väzba alebo návrh zobrazený študentovi.",
+            "property": "nudge"
+          },
+          {
+            "title": "Odkaz",
+            "description": "Voliteľná stránka na zopakovanie, napríklad node/15 alebo celá URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

@@ -56,8 +56,19 @@
   "folderFlagged": "Semak",
   "folderFlaggedLabel": "halaman yang tiada dalam folder bernama",
   "noFolders": "Belum ada halaman untuk dikumpulkan.",
-  "laterTitle": "Kemudian, dengan penyedia cerapan sisi pelayan",
-  "laterHistory": "Keputusan dan sejarah yang disimpan",
-  "laterSchedule": "Imbasan semula berjadual",
-  "laterCli": "Laporan yang sama dari baris arahan"
+  "laterTitle": "Kemudian",
+  "laterHistory": "Imbasan lalu",
+  "laterSchedule": "Mengimbas semula dengan sendirinya",
+  "laterCli": "Laporan yang sama dari baris arahan",
+  "needsServer": "Memerlukan pelayan",
+  "pastScans": "Imbasan lalu",
+  "pastScansHint": "Jumlah setiap imbasan seluruh laman, satu sehari",
+  "measureScore": "Kesihatan laman",
+  "measureFix": "Semakan halaman: untuk dibaiki",
+  "rescanLabel": "Imbas semula",
+  "rescanHelp": "Berjalan di latar belakang apabila seseorang membuka laman ini untuk menyunting dan imbasan terakhir sudah selama ini.",
+  "rescanOff": "Hanya apabila saya minta",
+  "rescanDay": "Selepas sehari",
+  "rescanWeek": "Selepas seminggu",
+  "rescanMonth": "Selepas 30 hari"
 }

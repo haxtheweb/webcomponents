@@ -138,5 +138,7 @@
   "undoAction": "Mboguevi: {action}",
   "undone": "Oñemboguevi: {action}",
   "unlockedPage": "Ojepe'a {title}",
-  "withSubpages": "{count} kuatiarogue ta'ýra ndive"
+  "withSubpages": "{count} kuatiarogue ta'ýra ndive",
+  "pageCountOne": "1 kuatiarogue",
+  "unpublished": "Ojehechauka'ỹva"
 }

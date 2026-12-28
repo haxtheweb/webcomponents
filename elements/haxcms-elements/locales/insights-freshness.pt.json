@@ -87,5 +87,13 @@
   "remindersText": "Lembretes para páginas não mexidas em {days} dias.",
   "remindersTextYear": "Lembretes para páginas não mexidas em um ano.",
   "timelineDatesHint": "A partir de quando cada página foi criada e alterada pela última vez",
-  "noDatedChanges": "Ainda não há alterações com data"
+  "noDatedChanges": "Ainda não há alterações com data",
+  "needsServer": "Precisa de um servidor",
+  "remindersHelp": "O sino da sua bancada avisa quando páginas publicadas ficam esse tempo todo sem serem salvas.",
+  "remindLabel": "Lembrar-me de páginas sem salvar há",
+  "remindOff": "Nunca",
+  "remind90": "3 meses",
+  "remind180": "6 meses",
+  "remind365": "Um ano",
+  "remind730": "2 anos"
 }

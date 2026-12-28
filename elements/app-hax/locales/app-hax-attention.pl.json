@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Pobieranie witryny zostało przerwane",
   "jobProgress": "{title}: postęp",
   "nothingShownHidden": "Nic nie wymaga Twojej uwagi (ukryte: {count})",
-  "onlyNews": "Nic nie wymaga Twojej uwagi. Nowe w sekcji Co nowego: {count}"
+  "onlyNews": "Nic nie wymaga Twojej uwagi. Nowe w sekcji Co nowego: {count}",
+  "stalePages": "Strony niezapisywane od {days} dni: {count}",
+  "stalePagesOne": "1 strona niezapisywana od {days} dni",
+  "brokenLinks": "Niedziałające linki zewnętrzne: {count}",
+  "brokenLinksOne": "1 link zewnętrzny przestał działać"
 }

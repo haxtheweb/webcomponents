@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "タイトル"
+        "title": "タイトル",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "開始日"
+        "title": "開始日",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "終了日 (任意)"
+        "title": "終了日 (任意)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "関連スキル",
-        "description": "+ ボタンを選択してスキルの追加を開始します"
+        "description": "+ ボタンを選択してスキルの追加を開始します",
+        "properties": [
+          {
+            "title": "スキル",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

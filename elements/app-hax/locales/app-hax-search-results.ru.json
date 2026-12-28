@@ -6,6 +6,9 @@
   "next": "Далее",
   "nextSites": "Следующие сайты",
   "viewNextSites": "Показать следующие сайты в карусели",
+  "sitesShown": "Показано сайтов: {count}",
+  "sitesFailed": "Не удалось загрузить ваши сайты.",
+  "tryAgain": "Попробовать снова",
   "noResults": "Нет результатов",
   "noResultsCreateNewSite": "Нет результатов. Создайте новый сайт!",
   "noArchivedSites": "Нет архивных сайтов"

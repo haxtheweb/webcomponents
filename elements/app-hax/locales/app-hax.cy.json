@@ -188,5 +188,7 @@
   "selectedOnSave": "Wedi'i ddewis, yn dod i rym pan fyddwch yn cadw",
   "nothingAtAddressBefore": "Does dim gwefan na thudalen yn",
   "nothingAtAddressAfter": ". Efallai iddo gael ei gamdeipio, neu fod y wefan wedi'i harchifo. Mae eich gwefannau isod.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Newid cyfeiriad gwefan…",
+  "changeASiteAddressName": "Newid cyfeiriad gwefan"
 }

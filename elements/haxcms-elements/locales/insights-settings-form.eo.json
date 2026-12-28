@@ -1,0 +1,9 @@
+{
+  "save": "Konservi",
+  "saving": "Konservante…",
+  "useDefaults": "Uzi defaŭltojn",
+  "saved": "Konservita",
+  "saveFailed": "Ĉi tiuj agordoj ne povis esti konservitaj.",
+  "wholeNumber": "{label}: entjero de {min} ĝis {max}",
+  "daysOption": "{n} tagoj"
+}

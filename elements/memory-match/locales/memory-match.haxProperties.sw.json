@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Kichwa",
-        "description": "Agizo linaloonyeshwa kwenye kichwa, kwa mfano: Linganisha istilahi na kazi yake."
+        "description": "Agizo linaloonyeshwa kwenye kichwa, kwa mfano: Linganisha istilahi na kazi yake.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Jozi",
-        "description": "Kila jozi ni kadi mbili zinazoendana, kwa kawaida istilahi na maana yake. Upande unahitaji maandishi, picha, au vyote viwili."
+        "description": "Kila jozi ni kadi mbili zinazoendana, kwa kawaida istilahi na maana yake. Upande unahitaji maandishi, picha, au vyote viwili.",
+        "properties": [
+          {
+            "title": "Maandishi ya kadi ya kwanza",
+            "description": "Kwa mfano istilahi.",
+            "property": "a"
+          },
+          {
+            "title": "Picha ya kadi ya kwanza",
+            "description": "Picha ndogo, si lazima.",
+            "property": "aImage"
+          },
+          {
+            "title": "Maelezo ya picha ya kadi ya kwanza",
+            "description": "Maandishi mbadala ya picha. Yanahitajika kadi isipokuwa na maandishi.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Maandishi ya kadi ya pili",
+            "description": "Kwa mfano maana.",
+            "property": "b"
+          },
+          {
+            "title": "Picha ya kadi ya pili",
+            "description": "Picha ndogo, si lazima.",
+            "property": "bImage"
+          },
+          {
+            "title": "Maelezo ya picha ya kadi ya pili",
+            "description": "Maandishi mbadala ya picha. Yanahitajika kadi isipokuwa na maandishi.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Rangi ya msisitizo",
-        "description": "Rangi ya hiari ya kibandiko cha kichwa, migongo ya kadi na kitufe."
+        "description": "Rangi ya hiari ya kibandiko cha kichwa, migongo ya kadi na kitufe.",
+        "property": "accentColor"
       }
     ]
   }

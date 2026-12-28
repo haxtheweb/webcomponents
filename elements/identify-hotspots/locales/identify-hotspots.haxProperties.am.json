@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "ምስል",
-        "description": "ተማሪዎች የሚፈልጉበት ሥዕል።"
+        "description": "ተማሪዎች የሚፈልጉበት ሥዕል።",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "አማራጭ ጽሑፍ",
-        "description": "ማየት ለማይችሉ ሰዎች ሥዕሉን ይገልጻል። እንደ ርዕስ በጭራሽ አይታይም።"
+        "description": "ማየት ለማይችሉ ሰዎች ሥዕሉን ይገልጻል። እንደ ርዕስ በጭራሽ አይታይም።",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "ርዕስ",
-        "description": "ከሥዕሉ በላይ የሚታይ አጭር የሚታይ ርዕስ።"
+        "description": "ከሥዕሉ በላይ የሚታይ አጭር የሚታይ ርዕስ።",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "ጥያቄ",
-        "description": "ተማሪዎች በሥዕሉ ውስጥ እንዲያገኙ የሚጠየቁት።"
+        "description": "ተማሪዎች በሥዕሉ ውስጥ እንዲያገኙ የሚጠየቁት።",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "መልሶች",
-        "description": "እያንዳንዱ መልስ በሥዕሉ ላይ የተሰየመ ሞላላ ነው። አቀማመጥ እና መጠን ከላይኛው ግራ ጥግ የሚለኩ የሥዕሉ በመቶዎች ናቸው። በአርትዖት ጊዜ እያንዳንዱ መልስ በሥዕሉ ላይ ይከበባል።"
+        "description": "እያንዳንዱ መልስ በሥዕሉ ላይ የተሰየመ ሞላላ ነው። አቀማመጥ እና መጠን ከላይኛው ግራ ጥግ የሚለኩ የሥዕሉ በመቶዎች ናቸው። በአርትዖት ጊዜ እያንዳንዱ መልስ በሥዕሉ ላይ ይከበባል።",
+        "properties": [
+          {
+            "title": "ስም",
+            "description": "ተማሪ ይህን ቦታ ሲያገኝ ወይም ሲመርጥ ይነገራል።",
+            "property": "label"
+          },
+          {
+            "title": "ግራ (%)",
+            "description": "የቦታው የግራ ጠርዝ።",
+            "property": "x"
+          },
+          {
+            "title": "ላይ (%)",
+            "description": "የቦታው የላይኛው ጠርዝ።",
+            "property": "y"
+          },
+          {
+            "title": "ስፋት (%)",
+            "description": "ቦታው ምን ያህል ሰፊ እንደሆነ።",
+            "property": "width"
+          },
+          {
+            "title": "ቁመት (%)",
+            "description": "ቦታው ምን ያህል ረጅም እንደሆነ።",
+            "property": "height"
+          },
+          {
+            "title": "የሚፈለግ ትኩስ ቦታ",
+            "description": "ሲበራ፦ ተማሪዎች ይህን ቦታ ማግኘት አለባቸው። ሲጠፋ፦ እንደ ስህተት የሚቆጠር ስም ያለው ማሳሳቻ።",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "ሙከራዎች",
-        "description": "አንድ ተማሪ ስንት ጊዜ መሞከር እንደሚችል። 0 ማለት ያልተገደበ ማለት ነው።"
+        "description": "አንድ ተማሪ ስንት ጊዜ መሞከር እንደሚችል። 0 ማለት ያልተገደበ ማለት ነው።",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "የተፈቀዱ ስህተቶች",
-        "description": "ስንት ስህተቶች ሙከራን እንደሚያበቁ። 0 ማለት ያልተገደበ ማለት ነው፣ እና ተማሪዎች የጨርስ አዝራር ያገኛሉ።"
+        "description": "ስንት ስህተቶች ሙከራን እንደሚያበቁ። 0 ማለት ያልተገደበ ማለት ነው፣ እና ተማሪዎች የጨርስ አዝራር ያገኛሉ።",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "ሊታጠፍ የሚችል",
-        "description": "ይህን ጥያቄ የሚከፈት እና የሚዘጋ ረድፍ አድርገህ አሳይ። አንዱን መክፈት ከጎኑ ያሉትን ሌሎች ሊታጠፉ የሚችሉ ጥያቄዎችን ይዘጋል።"
+        "description": "ይህን ጥያቄ የሚከፈት እና የሚዘጋ ረድፍ አድርገህ አሳይ። አንዱን መክፈት ከጎኑ ያሉትን ሌሎች ሊታጠፉ የሚችሉ ጥያቄዎችን ይዘጋል።",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ታጥፎ ይጀምር",
-        "description": "ሊታጠፍ የሚችል ሲሆን ጥያቄውን እና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።"
+        "description": "ሊታጠፍ የሚችል ሲሆን ጥያቄውን እና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "የውጤት አሰጣጥ ቅርጸት",
-        "description": "OER Schema፦ ለዚህ ምዘና የውጤት አሰጣጥ ቅርጸት (ለምሳሌ ነጥቦች፣ ፊደል፣ በመቶ፣ ማጠናቀቅ)።"
+        "description": "OER Schema፦ ለዚህ ምዘና የውጤት አሰጣጥ ቅርጸት (ለምሳሌ ነጥቦች፣ ፊደል፣ በመቶ፣ ማጠናቀቅ)።",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "የመማር ዓላማ",
-        "description": "OER Schema፦ ከዚህ ምዘና ጋር የተያያዘ የመማር ዓላማ።"
+        "description": "OER Schema፦ ከዚህ ምዘና ጋር የተያያዘ የመማር ዓላማ።",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "የፈተናው ስም",
-        "description": "ይህን ንጥል ለመለየት በ xAPI በሚመሩ አካባቢዎች ጥቅም ላይ እንዲውል የሚተላለፍ የፈተና ስም"
+        "description": "ይህን ንጥል ለመለየት በ xAPI በሚመሩ አካባቢዎች ጥቅም ላይ እንዲውል የሚተላለፍ የፈተና ስም",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ኮርስ",
-        "description": "OER Schema፦ ይህ ምዘና የታሰበለት ኮርስ።"
+        "description": "OER Schema፦ ይህ ምዘና የታሰበለት ኮርስ።",
+        "property": "forCourse"
       }
     ]
   }

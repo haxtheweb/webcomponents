@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Tittel"
+        "title": "Tittel",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Startdato"
+        "title": "Startdato",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Sluttdato (valgfritt)"
+        "title": "Sluttdato (valgfritt)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Tilknyttede ferdigheter",
-        "description": "Velg +-knappen for å begynne å legge til ferdigheter"
+        "description": "Velg +-knappen for å begynne å legge til ferdigheter",
+        "properties": [
+          {
+            "title": "Ferdighet",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

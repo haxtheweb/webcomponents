@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "تصوير",
-        "description": "اها تصوير جنهن ۾ سکندڙ ڳولين ٿا."
+        "description": "اها تصوير جنهن ۾ سکندڙ ڳولين ٿا.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "متبادل متن",
-        "description": "انهن ماڻهن لاءِ تصوير بيان ڪري ٿو جيڪي ان کي ڏسي نٿا سگهن. اهو ڪڏهن به عنوان طور نه ڏيکاريو ويندو."
+        "description": "انهن ماڻهن لاءِ تصوير بيان ڪري ٿو جيڪي ان کي ڏسي نٿا سگهن. اهو ڪڏهن به عنوان طور نه ڏيکاريو ويندو.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "عنوان",
-        "description": "تصوير مٿان ڏيکاريل مختصر نظر ايندڙ عنوان."
+        "description": "تصوير مٿان ڏيکاريل مختصر نظر ايندڙ عنوان.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "سوال",
-        "description": "سکندڙن کي تصوير ۾ ڇا ڳولڻ لاءِ چيو ويو آهي."
+        "description": "سکندڙن کي تصوير ۾ ڇا ڳولڻ لاءِ چيو ويو آهي.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "جواب",
-        "description": "هر جواب تصوير تي نالي وارو بيضوي آهي. جاءِ ۽ ماپ تصوير جا سيڪڙا آهن، ان جي مٿين کاٻي ڪنڊ کان ماپيل. ايڊٽ دوران، هر جواب تصوير تي نشان لڳل هوندو آهي."
+        "description": "هر جواب تصوير تي نالي وارو بيضوي آهي. جاءِ ۽ ماپ تصوير جا سيڪڙا آهن، ان جي مٿين کاٻي ڪنڊ کان ماپيل. ايڊٽ دوران، هر جواب تصوير تي نشان لڳل هوندو آهي.",
+        "properties": [
+          {
+            "title": "نالو",
+            "description": "جڏهن سکيا وٺندڙ هي ايراضي ڳولي يا چونڊي ته اعلان ڪيو وڃي ٿو.",
+            "property": "label"
+          },
+          {
+            "title": "کاٻو (%)",
+            "description": "ايراضيءَ جو کاٻو ڪنارو.",
+            "property": "x"
+          },
+          {
+            "title": "مٿي (%)",
+            "description": "ايراضيءَ جو مٿيون ڪنارو.",
+            "property": "y"
+          },
+          {
+            "title": "ويڪر (%)",
+            "description": "ايراضي ڪيتري ويڪري آهي.",
+            "property": "width"
+          },
+          {
+            "title": "اوچائي (%)",
+            "description": "ايراضي ڪيتري اوچي آهي.",
+            "property": "height"
+          },
+          {
+            "title": "ڳولڻ لاءِ هاٽ اسپاٽ",
+            "description": "آن: سکيا وٺندڙ کي هي ايراضي ڳولڻي آهي. آف: نالي واري ڌوڪي ڏيندڙ ايراضي جيڪا غلطي ليکجي ٿي.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "ڪوششون",
-        "description": "سکندڙ ڪيترا ڀيرا ڪوشش ڪري سگهي ٿو. 0 جو مطلب لامحدود."
+        "description": "سکندڙ ڪيترا ڀيرا ڪوشش ڪري سگهي ٿو. 0 جو مطلب لامحدود.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "اجازت ڏنل چُڪون",
-        "description": "ڪيتريون چُڪون ڪوشش ختم ڪن ٿيون. 0 جو مطلب لامحدود، ۽ سکندڙن کي ختم ڪريو بٽڻ ملي ٿو."
+        "description": "ڪيتريون چُڪون ڪوشش ختم ڪن ٿيون. 0 جو مطلب لامحدود، ۽ سکندڙن کي ختم ڪريو بٽڻ ملي ٿو.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "سمٽجڻ لائق",
-        "description": "هن سوال کي اهڙي قطار طور ڏيکاريو جيڪا کلي ۽ بند ٿئي. هڪ کولڻ سان ان جي ڀرسان ٻيا سمٽجڻ لائق سوال بند ٿي وڃن ٿا."
+        "description": "هن سوال کي اهڙي قطار طور ڏيکاريو جيڪا کلي ۽ بند ٿئي. هڪ کولڻ سان ان جي ڀرسان ٻيا سمٽجڻ لائق سوال بند ٿي وڃن ٿا.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمٽيل شروع ڪريو",
-        "description": "جڏهن سمٽجڻ لائق هجي، بند قطار طور شروع ڪري جيڪا رڳو سوال ۽ حالت ڏيکاري."
+        "description": "جڏهن سمٽجڻ لائق هجي، بند قطار طور شروع ڪري جيڪا رڳو سوال ۽ حالت ڏيکاري.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "درجه بندي جو فارميٽ",
-        "description": "OER Schema: هن جائزي لاءِ درجه بندي جو فارميٽ (مثال طور پوائنٽس، اکر، سيڪڙو، مڪمل ٿيڻ)."
+        "description": "OER Schema: هن جائزي لاءِ درجه بندي جو فارميٽ (مثال طور پوائنٽس، اکر، سيڪڙو، مڪمل ٿيڻ).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "سکيا جو مقصد",
-        "description": "OER Schema: هن جائزي سان لاڳاپيل سکيا جو مقصد."
+        "description": "OER Schema: هن جائزي سان لاڳاپيل سکيا جو مقصد.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ڪوئز جو نالو",
-        "description": "xAPI تي هلندڙ ماحول ۾ هن شيءِ جي سڃاڻپ لاءِ ڏنل ڪوئز جو نالو"
+        "description": "xAPI تي هلندڙ ماحول ۾ هن شيءِ جي سڃاڻپ لاءِ ڏنل ڪوئز جو نالو",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ڪورس",
-        "description": "OER Schema: ڪورس جنهن لاءِ هي جائزو آهي."
+        "description": "OER Schema: ڪورس جنهن لاءِ هي جائزو آهي.",
+        "property": "forCourse"
       }
     ]
   }

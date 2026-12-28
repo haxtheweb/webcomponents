@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Fiyat listesi",
+    "description": "Ürünler ve fiyatları, basılı menü gibi dizilmiş."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Başlık",
+        "description": "Listenin bu bölümünün adı, örneğin Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Başlığın altındaki satır",
+        "description": "İçindeki her şey için geçerli bir bilgi, örneğin Tüm pizzalar 14 inçtir.",
+        "property": "intro"
+      },
+      {
+        "title": "Sütunlar",
+        "description": "Geniş ekranlarda iki sütun.",
+        "options": {
+          "1": "Bir",
+          "2": "İki"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

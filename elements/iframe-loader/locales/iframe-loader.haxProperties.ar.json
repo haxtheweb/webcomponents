@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL المورد",
-        "description": "عنوان صفحة الويب المراد تضمينها."
+        "description": "عنوان صفحة الويب المراد تضمينها.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "الارتفاع",
-        "description": "ارتفاع الصفحة المضمّنة."
+        "description": "ارتفاع الصفحة المضمّنة.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "العرض",
-        "description": "عرض الصفحة المضمّنة."
+        "description": "عرض الصفحة المضمّنة.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "ملف مورّد المختبر",
+        "description": "لمختبر يعمل في المتصفح: ملف المورّد، وهو عنوان ينتهي بـ ‎/.well-known/lab-supplier.json. ثم استخدم «التحقق من المختبرات» في الكتلة لاختيار واحد. يرى المتعلمون ما يحتاج إليه المختبر ويبدؤونه بأنفسهم.",
+        "property": "manifest"
+      },
+      {
+        "title": "المختبر",
+        "description": "يُملأ عند اختيار مختبر في الكتلة.",
+        "property": "lab"
+      },
+      {
+        "title": "إصدار المختبر",
+        "description": "ثبّت المختبر على إصدار واحد، مثل 1.2.0. اتركه فارغًا لاستخدام إصداره الحالي.",
+        "property": "version"
+      },
+      {
         "title": "السماح بالنماذج",
-        "description": "السماح للصفحة المضمّنة بإرسال النماذج."
+        "description": "السماح للصفحة المضمّنة بإرسال النماذج.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "السماح بالنوافذ المنبثقة",
-        "description": "السماح للصفحة المضمّنة بفتح نوافذ منبثقة وعلامات تبويب جديدة."
+        "description": "السماح للصفحة المضمّنة بفتح نوافذ منبثقة وعلامات تبويب جديدة.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "السماح بمربعات الحوار",
-        "description": "السماح للصفحة المضمّنة بعرض مربعات حوار التنبيه والتأكيد والطباعة."
+        "description": "السماح للصفحة المضمّنة بعرض مربعات حوار التنبيه والتأكيد والطباعة.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "السماح بالتنزيلات",
-        "description": "السماح للصفحة المضمّنة بتنزيل الملفات."
+        "description": "السماح للصفحة المضمّنة بتنزيل الملفات.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "السماح بالتطبيقات على هذا الحاسوب",
-        "description": "السماح للصفحة المضمّنة بطلب الوصول إلى تطبيقات على حاسوب الزائر أو شبكته، مثل ذكاء اصطناعي محلي. يسأل المتصفح الزائر أولًا."
+        "description": "السماح للصفحة المضمّنة بطلب الوصول إلى تطبيقات على حاسوب الزائر أو شبكته، مثل ذكاء اصطناعي محلي. يسأل المتصفح الزائر أولًا.",
+        "property": "localNetwork"
       }
     ]
   }

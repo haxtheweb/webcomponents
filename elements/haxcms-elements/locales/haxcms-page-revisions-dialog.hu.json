@@ -149,5 +149,10 @@
   "yesterday": "Tegnap",
   "restoreRecordedMessage": "Oldalváltozat visszaállítva: {title}, a(z) {when} verzió",
   "savedWithOtherPages": "Más oldalak módosításaival együtt mentve",
-  "pageNotInSite": "Egy oldal, amely már nincs a webhelyen"
+  "pageNotInSite": "Egy oldal, amely már nincs a webhelyen",
+  "opFile": "Fájlmódosítás",
+  "addedWordsOne": "+1 szó",
+  "removedWordsOne": "−1 szó",
+  "addedLinesOne": "+1 sor",
+  "removedLinesOne": "−1 sor"
 }

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Ñanduti renda ñemboguejy opyta",
   "jobProgress": "{title}: jeku'e",
   "nothingShownHidden": "Mba'eve nerehechaporãiva'erã ({count} kañymby)",
-  "onlyNews": "Mba'eve nerehechaporãiva'erã. Pyahu Mba'e pyahúpe: {count}"
+  "onlyNews": "Mba'eve nerehechaporãiva'erã. Pyahu Mba'e pyahúpe: {count}",
+  "stalePages": "{count} kuatiarogue noñeñongatúi {days} árape",
+  "stalePagesOne": "1 kuatiarogue noñeñongatúi {days} árape",
+  "brokenLinks": "{count} joaju okapegua ndoikovéima",
+  "brokenLinksOne": "1 joaju okapegua ndoikovéima"
 }

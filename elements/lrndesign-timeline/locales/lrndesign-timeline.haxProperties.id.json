@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Judul linimasa",
-        "description": "Judul untuk linimasa."
+        "description": "Judul untuk linimasa.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Deskripsi Linimasa",
-        "description": "Teks opsional yang menjelaskan linimasa."
+        "description": "Teks opsional yang menjelaskan linimasa.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Peristiwa Linimasa",
-        "description": "Peristiwa dalam linimasa"
+        "description": "Peristiwa dalam linimasa",
+        "properties": [
+          {
+            "title": "Judul acara",
+            "description": "Judul untuk acara tersebut.",
+            "property": "heading"
+          },
+          {
+            "title": "Detail acara",
+            "description": "Teks isi berisi detail acara.",
+            "property": "details"
+          },
+          {
+            "title": "Gambar acara",
+            "description": "Lokasi (path) gambar.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Teks alt gambar acara",
+            "description": "Teks alt gambar (untuk aksesibilitas).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Warna Aksen",
-        "description": "Warna aksen opsional."
+        "description": "Warna aksen opsional.",
+        "property": "accentColor"
       }
     ]
   }

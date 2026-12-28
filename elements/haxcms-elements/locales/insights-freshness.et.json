@@ -87,5 +87,13 @@
   "remindersText": "Meeldetuletused lehtede kohta, mida pole {days} päeva puudutatud.",
   "remindersTextYear": "Meeldetuletused lehtede kohta, mida pole aasta jooksul puudutatud.",
   "timelineDatesHint": "Selle põhjal, millal iga leht loodi ja viimati muudeti",
-  "noDatedChanges": "Dateeritud muudatusi veel pole"
+  "noDatedChanges": "Dateeritud muudatusi veel pole",
+  "needsServer": "Vajab serverit",
+  "remindersHelp": "Töölaua kelluke annab teada, kui avaldatud lehti pole nii kaua salvestatud.",
+  "remindLabel": "Tuleta meelde lehti, mida pole salvestatud",
+  "remindOff": "Mitte kunagi",
+  "remind90": "3 kuud",
+  "remind180": "6 kuud",
+  "remind365": "Aasta",
+  "remind730": "2 aastat"
 }

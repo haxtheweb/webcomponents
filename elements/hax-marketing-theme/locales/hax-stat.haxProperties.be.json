@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Лік, да якога лічыць"
+        "title": "Лік, да якога лічыць",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Перад лікам"
+        "title": "Перад лікам",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Пасля ліку"
+        "title": "Пасля ліку",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Словы замест ліку"
+        "title": "Раздзяляльнік тысяч (напрыклад, коска)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Што ён лічыць"
+        "title": "Словы замест ліку",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Адрас гісторыі на hax.cloud (stories/ee450a19)"
+        "title": "Што ён лічыць",
+        "property": "label"
+      },
+      {
+        "title": "Адрас гісторыі на hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

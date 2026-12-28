@@ -188,5 +188,7 @@
   "selectedOnSave": "Wybrany, zostanie zastosowany po zapisaniu",
   "nothingAtAddressBefore": "Nie ma witryny ani strony pod adresem",
   "nothingAtAddressAfter": ". Adres mógł zostać błędnie wpisany lub witryna jest zarchiwizowana. Twoje witryny znajdziesz poniżej.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Zmień adres witryny…",
+  "changeASiteAddressName": "Zmień adres witryny"
 }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Тэрмін",
-        "description": "Слова або фраза, на якую чытачы пстрыкаюць, каб убачыць азначэнне."
+        "description": "Слова або фраза, на якую чытачы пстрыкаюць, каб убачыць азначэнне.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Азначэнне",
-        "description": "Азначэнне, якое паказваецца пры націсканні на тэрмін."
+        "description": "Азначэнне, якое паказваецца пры націсканні на тэрмін.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Усплывальнае акно",
-        "description": "Паказваць азначэнне ва ўсплывальным акне, а не ў тэксце."
+        "description": "Паказваць азначэнне ва ўсплывальным акне, а не ў тэксце.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Спасылкі",
-        "description": "Спіс дадатковых спасылак, звязаных з гэтым тэрмінам."
+        "description": "Спіс дадатковых спасылак, звязаных з гэтым тэрмінам.",
+        "properties": [
+          {
+            "title": "Назва спасылкі",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

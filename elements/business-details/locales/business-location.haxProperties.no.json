@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Bedriftens beliggenhet",
+    "description": "Adressen, en lenke til veibeskrivelse og et kart. Følger blokken med bedriftsopplysninger."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Overskrift",
+        "description": "Vises over adressen.",
+        "property": "heading"
+      },
+      {
+        "title": "Utelat kartet",
+        "description": "Vis bare adressen og veibeskrivelsen.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

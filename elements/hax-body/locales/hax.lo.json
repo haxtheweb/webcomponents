@@ -152,6 +152,8 @@
   "typeForQuickActions": "ພິມ '/' ເພື່ອເຮັດວຽກດ່ວນ",
   "addBlockHere": "ເພີ່ມບລັອກບ່ອນນີ້ (/)",
   "leaveEditingHint": "ກຳລັງແກ້ໄຂ. Tab ຍໍ່ໜ້າຂໍ້ຄວາມ. ເພື່ອອອກຈາກພື້ນທີ່ແກ້ໄຂ, ກົດ Escape, ແລ້ວ Tab.",
+  "blockAdded": "ເພີ່ມ {block} ແລ້ວ",
+  "blocksAdded": "ບລັອກທີ່ເພີ່ມ: {count}",
   "uploadSuccessful": "ອັບໂຫຼດສຳເລັດ!",
   "cantHandleLinkType": "ຂໍອະໄພ, HAX ຍັງບໍ່ຮູ້ວິທີຈັດການລິ້ງປະເພດນັ້ນ.",
   "pickHowToPresent": "ເລືອກວິທີນຳສະເໜີ {type} ນີ້",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "ບັນທຶກແມ່ແບບ \"{title}\" ພ້ອມ 1 ໄຟລ໌ແລ້ວ ({where})",
   "templateSavedInWithFiles": "ບັນທຶກແມ່ແບບ \"{title}\" ພ້ອມ {count} ໄຟລ໌ແລ້ວ ({where})",
   "templateSavedInWithoutFiles": "ບັນທຶກແມ່ແບບ \"{title}\" ແລ້ວ ({where}), ແຕ່ບໍ່ໄດ້ບັນທຶກໄຟລ໌ຂອງມັນ: {message}",
-  "uploadTooLarge": "ໄຟລ໌ມີຂະໜາດ {size} MB, ແລະ ເວັບໄຊນີ້ຮັບໄຟລ໌ໄດ້ສູງສຸດ {max} MB"
+  "uploadTooLarge": "ໄຟລ໌ມີຂະໜາດ {size} MB, ແລະ ເວັບໄຊນີ້ຮັບໄຟລ໌ໄດ້ສູງສຸດ {max} MB",
+  "whatShouldHappenWithImages": "ຄວນເຮັດແນວໃດກັບຮູບພາບເຫຼົ່ານີ້?",
+  "imagesDropCancelled": "ຮູບພາບຖືກອັບໂຫຼດໄປໃສ່ໄຟລ໌ເວັບໄຊຂອງທ່ານແລ້ວ ແຕ່ບໍ່ໄດ້ວາງໃສ່ໜ້າ.",
+  "noBlocksMatch": "ບໍ່ມີບລັອກທີ່ກົງກັບ “{text}”",
+  "blocksShown": "ບລັອກທີ່ສະແດງ: {count}",
+  "openFolderTitle": "ເປີດໂຟນເດີ",
+  "openFolder": "ເປີດໂຟນເດີ {name}",
+  "folderEmpty": "ໂຟນເດີນີ້ຫວ່າງເປົ່າ. ວາງໄຟລ໌ໃສ່ຂ້າງເທິງເພື່ອອັບໂຫຼດມາບ່ອນນີ້.",
+  "folderFiles": "{n} ໄຟລ໌",
+  "uploadToFolder": "ອັບໂຫຼດໄປໂຟນເດີ"
 }

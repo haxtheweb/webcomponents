@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Dumanda",
-        "description": "Dumanda à a quale l'utilizatori devenu risponde."
+        "description": "Dumanda à a quale l'utilizatori devenu risponde.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Risposte pussibule"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Nome di u quiz",
-        "description": "Nome di u quiz trasmessu per identificà st'elementu in l'ambienti basati nant'à xAPI"
+        "title": "Risposte pussibule",
+        "properties": [
+          {
+            "title": "Risposta",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Pieghevule",
-        "description": "Mostra sta dumanda cum'è una riga chì s'apre è si chjude. Apre una chjude l'altre dumande pieghevuli vicine."
-      },
-      {
-        "property": "collapsed",
-        "title": "Principià piegatu",
-        "description": "Quandu hè pieghevule, principia cum'è una riga chjusa chì mostra solu a dumanda è u so statu."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Piattà e risposte in a pagina",
-        "description": "Solu per a pratica. Salva ogni risposta cum'è un hash per ch'ella ùn sia micca in a fonte di a pagina. L'apprendenti ponu sempre induvinà e risposte trà un picculu inseme, dunque ùn aduprate mai questu per un travagliu valutatu. E risposte salvate parenu cum'è punti in l'editore; scrivite una risposta nova per rimpiazzanne una."
+        "description": "Solu per a pratica. Salva ogni risposta cum'è un hash per ch'ella ùn sia micca in a fonte di a pagina. L'apprendenti ponu sempre induvinà e risposte trà un picculu inseme, dunque ùn aduprate mai questu per un travagliu valutatu. E risposte salvate parenu cum'è punti in l'editore; scrivite una risposta nova per rimpiazzanne una.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Pieghevule",
+        "description": "Mostra sta dumanda cum'è una riga chì s'apre è si chjude. Apre una chjude l'altre dumande pieghevuli vicine.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Principià piegatu",
+        "description": "Quandu hè pieghevule, principia cum'è una riga chjusa chì mostra solu a dumanda è u so statu.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Nome di u quiz",
+        "description": "Nome di u quiz trasmessu per identificà st'elementu in l'ambienti basati nant'à xAPI",
+        "property": "quizName"
       }
     ]
   }

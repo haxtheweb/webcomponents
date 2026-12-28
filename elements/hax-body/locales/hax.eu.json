@@ -152,6 +152,8 @@
   "typeForQuickActions": "Idatzi '/' ekintza azkarretarako",
   "addBlockHere": "Gehitu bloke bat hemen (/)",
   "leaveEditingHint": "Editatzen. Tab-ek testua koskatzen du. Edizio-eremutik irteteko, sakatu Esc, eta gero Tab.",
+  "blockAdded": "{block} gehituta",
+  "blocksAdded": "Gehitutako blokeak: {count}",
   "uploadSuccessful": "Igoera ondo egin da!",
   "cantHandleLinkType": "Barkatu, HAXek oraindik ez daki esteka mota hori nola kudeatu.",
   "pickHowToPresent": "Aukeratu nola aurkeztu {type} hau",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "\"{title}\" txantiloia fitxategi batekin gorde da ({where})",
   "templateSavedInWithFiles": "\"{title}\" txantiloia {count} fitxategirekin gorde da ({where})",
   "templateSavedInWithoutFiles": "\"{title}\" txantiloia gorde da ({where}), baina ez bere fitxategiak: {message}",
-  "uploadTooLarge": "fitxategiak {size} MB ditu, eta gune honek {max} MB arteko fitxategiak onartzen ditu"
+  "uploadTooLarge": "fitxategiak {size} MB ditu, eta gune honek {max} MB arteko fitxategiak onartzen ditu",
+  "whatShouldHappenWithImages": "Zer egin irudi hauekin?",
+  "imagesDropCancelled": "Irudiak zure guneko fitxategietara igo dira, baina ez dira orrian jarri.",
+  "noBlocksMatch": "Ez dago \"{text}\" testuarekin bat datorren blokerik",
+  "blocksShown": "Erakutsitako blokeak: {count}",
+  "openFolderTitle": "Ireki karpeta",
+  "openFolder": "Ireki {name} karpeta",
+  "folderEmpty": "Karpeta hau hutsik dago. Jaregin fitxategiak goian hona igotzeko.",
+  "folderFiles": "{n} fitxategi",
+  "uploadToFolder": "Igo karpetara"
 }

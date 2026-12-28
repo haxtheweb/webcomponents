@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pitakonan",
-        "description": "Apa sing kudu digoléki siswa ing wacan."
+        "description": "Apa sing kudu digoléki siswa ing wacan.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Kegiatan",
         "description": "Tandhani bukti: siswa nempelaké saben gendéra ing sandhingé buktiné. Pilih siji: siswa milih siji bagéan sing paling pas mangsuli pitakonan.",
         "options": {
           "flag": "Tandhani bukti",
           "one": "Pilih siji"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Siswa milih",
         "description": "Apa sing dituduhaké siswa ing wacan. Gambar tansah bisa dipilih.",
         "options": {
           "sentence": "Ukara",
           "paragraph": "Paragraf",
           "figure": "Gambar wae"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Gendéra",
-        "description": "Label sing dipasang siswa. Gunakaké Tandhani wangsulan ing menu blok kanggo milih panggonané saben label."
+        "description": "Label sing dipasang siswa. Gunakaké Tandhani wangsulan ing menu blok kanggo milih panggonané saben label.",
+        "properties": [
+          {
+            "title": "Gendera",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Wacan",
-        "description": "Wacan sing digarap siswa. HTML apa waé: irah-irahan, paragraf, dhaptar lan gambar."
+        "description": "Wacan sing digarap siswa. HTML apa waé: irah-irahan, paragraf, dhaptar lan gambar.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Upaya",
-        "description": "Kaping pira siswa bisa mriksa. 0 tegesé ora winates."
+        "description": "Kaping pira siswa bisa mriksa. 0 tegesé ora winates.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Bisa diciutake",
-        "description": "Tampilna pitakonan iki minangka baris sing bisa dibuka lan ditutup. Mbuka siji bakal nutup pitakonan liyane sing bisa diciutake ing sacedhake."
+        "description": "Tampilna pitakonan iki minangka baris sing bisa dibuka lan ditutup. Mbuka siji bakal nutup pitakonan liyane sing bisa diciutake ing sacedhake.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Wiwiti kanthi diciutake",
-        "description": "Yen bisa diciutake, diwiwiti minangka baris tertutup sing mung nuduhake pitakonan lan statuse."
+        "description": "Yen bisa diciutake, diwiwiti minangka baris tertutup sing mung nuduhake pitakonan lan statuse.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format biji",
-        "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung)."
+        "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tujuan sinau",
-        "description": "OER Schema: tujuan sinau sing ana gandhengane karo penilaian iki."
+        "description": "OER Schema: tujuan sinau sing ana gandhengane karo penilaian iki.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jeneng kuis",
-        "description": "Jeneng kuis sing dikirim kanggo digunakake ing lingkungan adhedhasar xAPI kanggo ngenali item iki"
+        "description": "Jeneng kuis sing dikirim kanggo digunakake ing lingkungan adhedhasar xAPI kanggo ngenali item iki",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus sing dituju penilaian iki."
+        "description": "OER Schema: kursus sing dituju penilaian iki.",
+        "property": "forCourse"
       }
     ]
   }

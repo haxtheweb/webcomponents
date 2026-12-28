@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Uhlu lwamanani",
+    "description": "Izinto namanani azo, kuhlelwe njengemenyu ephrintiwe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isihloko",
+        "description": "Igama lale ngxenye yohlu, njengePizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Umugqa ongaphansi kwesihloko",
+        "description": "Into eyiqiniso ngakho konke okukuyo, njengokuthi Wonke ama-pizza angama-intshi ayi-14.",
+        "property": "intro"
+      },
+      {
+        "title": "Amakholomu",
+        "description": "Amakholomu amabili ezikrinini ezibanzi.",
+        "options": {
+          "1": "Elilodwa",
+          "2": "Amabili"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

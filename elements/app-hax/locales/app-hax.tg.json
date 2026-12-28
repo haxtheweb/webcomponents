@@ -188,5 +188,7 @@
   "selectedOnSave": "Интихобшуда, ҳангоми захира татбиқ мешавад",
   "nothingAtAddressBefore": "Дар ин нишонӣ сомона ё саҳифа нест:",
   "nothingAtAddressAfter": ". Шояд нодуруст навишта шуда бошад ё сомона бойгонӣ шуда бошад. Сомонаҳои шумо дар поён ҳастанд.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Тағйир додани нишонии сомона…",
+  "changeASiteAddressName": "Тағйир додани нишонии сомона"
 }

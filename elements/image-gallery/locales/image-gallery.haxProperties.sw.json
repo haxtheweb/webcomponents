@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Matunzio ya Picha",
-    "description": "Matunzio yanayowasilisha picha kwa mpangilio wa gridi, ukuta wa matofali au onyesho la slaidi."
+    "description": "Matunzio yanayoonyesha picha kwa mipangilio ya gridi, masonry, safu kamili au onyesho la slaidi."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Hali ya kuonyesha",
         "description": "Jinsi ya kuwasilisha picha kwenye matunzio.",
         "options": {
           "grid": "Gridi",
           "masonry": "Ukuta wa matofali",
+          "rows": "Safu kamili",
           "gallery": "Matunzio"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Faharasa amilifu",
-        "description": "Faharasa ya picha amilifu ya kuanzia katika hali ya matunzio."
+        "description": "Faharasa ya picha amilifu ya kuanzia katika hali ya matunzio.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Picha",
-        "description": "Picha zilizo kwenye matunzio. Haihaririwi hapa: muhtasari wa ukurasa huitumia kujua vizuizi vipi vinaweza kudondoshwa ndani."
+        "description": "Picha zilizo kwenye matunzio. Haihaririwi hapa: muhtasari wa ukurasa huitumia kujua vizuizi vipi vinaweza kudondoshwa ndani.",
+        "slot": ""
       }
     ]
   }

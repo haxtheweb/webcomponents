@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "د بیو لېست",
+    "description": "شیان او بیې یې، د چاپ شوې مېنو په څېر."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "سرلیک",
+        "description": "د لېست د دې برخې نوم، لکه پیزا.",
+        "property": "heading"
+      },
+      {
+        "title": "د سرلیک لاندې کرښه",
+        "description": "هغه څه چې د دې د هر څه په اړه سم وي، لکه ټولې پیزاګانې ۱۴ انچه دي.",
+        "property": "intro"
+      },
+      {
+        "title": "ستنې",
+        "description": "په پلنو سکرینونو دوه ستنې.",
+        "options": {
+          "1": "یوه",
+          "2": "دوه"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

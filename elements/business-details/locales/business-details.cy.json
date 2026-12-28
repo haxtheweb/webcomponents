@@ -1,0 +1,15 @@
+{
+  "hours": "Oriau",
+  "visit": "Ymweld",
+  "contact": "Cysylltu",
+  "openUntil": "Ar agor tan {time}",
+  "opensToday": "Ar gau, yn agor am {time}",
+  "opensTomorrow": "Ar gau, yn agor yfory am {time}",
+  "opensOn": "Ar gau, yn agor {day} am {time}",
+  "closed": "Ar gau",
+  "getDirections": "Cael cyfarwyddiadau",
+  "mapOf": "Map o {place}",
+  "nothingYet": "Ychwanegwch floc Manylion busnes i'r dudalen hon neu i'r troedyn, a bydd ei fanylion yn ymddangos yma.",
+  "readReviews": "Darllenwch ein hadolygiadau",
+  "readReviewsOn": "Darllenwch ein hadolygiadau ar {site}"
+}

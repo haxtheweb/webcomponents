@@ -21,5 +21,6 @@
   "demoSaved": "{region}辣迭个演示里保存好了。啥也勿会发出去。",
   "saveFailed": "{region}呒没保存：{reason}",
   "nameRequired": "每样内容侪要有一个名字。",
-  "hiddenUnreadable": "迭只页面勿显示个内容读勿出来，保留勿牢伊个位置"
+  "hiddenUnreadable": "迭只页面勿显示个内容读勿出来，保留勿牢伊个位置",
+  "noConnection": "服务器连勿上。请检查网络连接，再保存一趟。"
 }

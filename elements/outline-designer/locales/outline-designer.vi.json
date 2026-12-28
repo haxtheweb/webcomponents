@@ -138,5 +138,7 @@
   "undoAction": "Hoàn tác: {action}",
   "undone": "Đã hoàn tác: {action}",
   "unlockedPage": "Đã mở khóa {title}",
-  "withSubpages": "cùng {count} trang con"
+  "withSubpages": "cùng {count} trang con",
+  "pageCountOne": "1 trang",
+  "unpublished": "Chưa xuất bản"
 }

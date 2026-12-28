@@ -56,5 +56,7 @@
   "siteArchived": "Websted arkiveret: {title}",
   "restoreSiteTitle": "Gendan {title}?",
   "restoreSiteMessage": "{title} kommer tilbage blandt dine aktive websteder.",
-  "restoreSiteConfirm": "Gendan websted"
+  "restoreSiteConfirm": "Gendan websted",
+  "changeAddress": "Skift adresse",
+  "siteAddressChanged": "Adresse skiftet: {title}"
 }

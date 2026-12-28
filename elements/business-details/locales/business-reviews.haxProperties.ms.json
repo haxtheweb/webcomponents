@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ulasan perniagaan",
+    "description": "Kata pelanggan, sebelah-menyebelah, dengan pautan ke semua ulasan anda. Mengikut blok Butiran perniagaan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Tajuk",
+        "description": "Ditunjukkan di atas ulasan.",
+        "property": "heading"
+      }
+    ]
+  }
+}

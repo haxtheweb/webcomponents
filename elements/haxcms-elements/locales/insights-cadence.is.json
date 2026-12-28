@@ -2,6 +2,7 @@
   "keyNumbers": "Lykiltölur",
   "flow": "Flæði",
   "flowNote": "af hlutunum fimm, í {n} kennslustundum",
+  "flowNoteOne": "af hlutunum fimm, í 1 kennslustund",
   "cadences": "Kennslustundir sem ljúka",
   "cadencesNote": "enda á fullkominni kadensu",
   "rests": "Þagnir",

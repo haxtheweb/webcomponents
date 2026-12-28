@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Aha",
-        "description": "Aha ma ọ bụ ajụjụ e gosiri n'elu egwuregwu okwu gafere ahụ."
+        "description": "Aha ma ọ bụ ajụjụ e gosiri n'elu egwuregwu okwu gafere ahụ.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Okwu",
-        "description": "Okwu ọ bụla na ntụaka ya. A na-emepụta grid site na ndepụta a: a na-ebu ụzọ tinye okwu kacha ogologo, ndị ọzọ na-agafe ya na mkpụrụedemede ha nwekọrọ."
+        "description": "Okwu ọ bụla na ntụaka ya. A na-emepụta grid site na ndepụta a: a na-ebu ụzọ tinye okwu kacha ogologo, ndị ọzọ na-agafe ya na mkpụrụedemede ha nwekọrọ.",
+        "properties": [
+          {
+            "title": "Okwu",
+            "description": "Azịza ahụ. A na-ahapụ oghere na akara edemede na grid.",
+            "property": "label"
+          },
+          {
+            "title": "Ntụaka",
+            "description": "Ihe ndị mmụta na-agụ iji chọpụta okwu ahụ.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Ngbalị",
-        "description": "Ugboro ole onye mmụta nwere ike ilele. 0 pụtara enweghị oke."
+        "description": "Ugboro ole onye mmụta nwere ike ilele. 0 pụtara enweghị oke.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Agba ntụpọ",
-        "description": "Agba nhọrọ maka akara isi, okwu na-arụ ọrụ na bọtịnụ omume."
+        "description": "Agba nhọrọ maka akara isi, okwu na-arụ ọrụ na bọtịnụ omume.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Enwere ike ịkpachi",
-        "description": "Gosi egwuregwu okwu gafere a dịka ahịrị na-emeghe ma na-emechi. Imeghe otu na-emechi ajụjụ ndị ọzọ enwere ike ịkpachi dị n'akụkụ ya."
+        "description": "Gosi egwuregwu okwu gafere a dịka ahịrị na-emeghe ma na-emechi. Imeghe otu na-emechi ajụjụ ndị ọzọ enwere ike ịkpachi dị n'akụkụ ya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Malite emechiri emechi",
-        "description": "Mgbe enwere ike ịkpachi, malite dịka ahịrị emechiri emechi na-egosi naanị aha na ọnọdụ ya."
+        "description": "Mgbe enwere ike ịkpachi, malite dịka ahịrị emechiri emechi na-egosi naanị aha na ọnọdụ ya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Ụdị akara",
-        "description": "OER Schema: ụdị akara maka nyocha a (dịka akara, mkpụrụedemede, pasentị, mmecha)."
+        "description": "OER Schema: ụdị akara maka nyocha a (dịka akara, mkpụrụedemede, pasentị, mmecha).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ebumnuche mmụta",
-        "description": "OER Schema: ebumnuche mmụta metụtara nyocha a."
+        "description": "OER Schema: ebumnuche mmụta metụtara nyocha a.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Aha ajụjụ ule",
-        "description": "Aha ajụjụ ule e ji maka njirimara xAPI na sistemụ nyocha data."
+        "description": "Aha ajụjụ ule e ji maka njirimara xAPI na sistemụ nyocha data.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ọmụmụ",
-        "description": "OER Schema: ọmụmụ e bu n'obi maka nyocha a."
+        "description": "OER Schema: ọmụmụ e bu n'obi maka nyocha a.",
+        "property": "forCourse"
       }
     ]
   }

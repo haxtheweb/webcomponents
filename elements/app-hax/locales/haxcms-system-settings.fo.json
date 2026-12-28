@@ -89,7 +89,7 @@
   "info": "Kunning",
   "comingSoon": "Kemur skjótt",
   "systemSettings": "Kervisstillingar",
-  "systemSettingsDescription": "Stýringar á kervisstigi fyri koyristøðu, pakkar, temu, loyvdar blokkar, samantengingar, vanligar miðlastillingar, vanligar uppsetingar og felags sergjørda kotu.",
+  "systemSettingsDescription": "Stillingar á skipanarstigi fyri koyristøðu, pakkar, tema, loyvdar blokkar, miðlaforsetingar, samansetingarforsetingar og globala tillagaða kotu.",
   "loadingSkeletonOptions": "Innlesi pakkamøguleikar…",
   "dragDropSkeleton": "Drag og slepp eina JSON-fílu við einum pakka fyri at leggja hann afturat brúkarapakkunum.",
   "uploadEndpointUnavailable": "Uppleggingarendapunkt ikki tøkt fyri hendan bakendan.",

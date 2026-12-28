@@ -188,5 +188,7 @@
   "selectedOnSave": "Yasarudzwa, inoshanda kana wachengeta",
   "nothingAtAddressBefore": "Hapana saiti kana peji pa",
   "nothingAtAddressAfter": ". Pamwe yakanyorwa zvisizvo, kana saiti yakachengetwa. Masaiti ako ari pazasi.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Chinja kero yesaiti…",
+  "changeASiteAddressName": "Chinja kero yesaiti"
 }

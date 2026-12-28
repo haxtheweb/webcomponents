@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Sözbaşy",
-        "description": "Sözbaşyda görkezilýän ýumuş, meselem: Adalgany onuň wezipesi bilen gabat getiriň."
+        "description": "Sözbaşyda görkezilýän ýumuş, meselem: Adalgany onuň wezipesi bilen gabat getiriň.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Jübütler",
-        "description": "Her jübüt biri-birine degişli iki karta, adatça adalga we onuň manysy. Her tarapda tekst, surat ýa-da ikisi hem bolmaly."
+        "description": "Her jübüt biri-birine degişli iki karta, adatça adalga we onuň manysy. Her tarapda tekst, surat ýa-da ikisi hem bolmaly.",
+        "properties": [
+          {
+            "title": "Birinji kartyň teksti",
+            "description": "Meselem, adalga.",
+            "property": "a"
+          },
+          {
+            "title": "Birinji kartyň suraty",
+            "description": "Hökmany däl kiçi surat.",
+            "property": "aImage"
+          },
+          {
+            "title": "Birinji kartyň suratynyň düşündirişi",
+            "description": "Surat üçin alternatiw tekst. Kartda tekst ýok bolsa gerek.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Ikinji kartyň teksti",
+            "description": "Meselem, manysy.",
+            "property": "b"
+          },
+          {
+            "title": "Ikinji kartyň suraty",
+            "description": "Hökmany däl kiçi surat.",
+            "property": "bImage"
+          },
+          {
+            "title": "Ikinji kartyň suratynyň düşündirişi",
+            "description": "Surat üçin alternatiw tekst. Kartda tekst ýok bolsa gerek.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Aksent reňki",
-        "description": "Sözbaşy nyşany, kartalaryň arkasy we düwme üçin goşmaça reňk."
+        "description": "Sözbaşy nyşany, kartalaryň arkasy we düwme üçin goşmaça reňk.",
+        "property": "accentColor"
       }
     ]
   }

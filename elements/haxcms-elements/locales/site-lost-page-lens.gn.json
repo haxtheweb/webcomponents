@@ -13,5 +13,10 @@
   "sendHelpSite": "Ombojuruja peteĩ issue pyahu ko tenda repositorio-pe. Ikatu rehecha oñemondo mboyve.",
   "sendHelpHax": "Ombojuruja peteĩ issue pyahu haxtheweb/issues-pe. Ikatu rehecha oñemondo mboyve.",
   "already": "Oñemomarandúmapa?",
-  "picked": "Ojeporavóva: {what}"
+  "picked": "Ojeporavóva: {what}",
+  "move": "Emova ko panel",
+  "moveHelp": "Egueraha emova hag̃ua. Tecla hu'y omova avei; Home omoĩ jey.",
+  "collapse": "Emombyky ko panel",
+  "expand": "Emosarambi ko panel",
+  "lensesOff": "Lente ogue, upévare kuatiarogue omba'apo jepiveguáicha. Emyendy lente eiporavo hag̃ua kuatiarogue pehẽ."
 }

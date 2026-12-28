@@ -1,0 +1,11 @@
+{
+  "noScans": "Ingen skanninger lagret ennå. Skann hele nettstedet for å lagre den første.",
+  "oneScan": "Første skanning lagret {date}. Endringer vises etter en skanning en annen dag.",
+  "since": "siden {date}",
+  "noChange": "Ingen endring",
+  "better": "bedre",
+  "worse": "verre",
+  "table": "Alle lagrede skanninger",
+  "tableRecent": "De siste {n} lagrede skanningene",
+  "date": "Dato"
+}

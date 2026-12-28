@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Enigtipo",
         "description": "Kiel la lernanto raportas, kiel li progresas. Ambaŭ uzas skalon de 0 ĝis 4 (poento: F=0, D=1, C=2, B=3, A=4; humoro: tre malalta=0 ĝis bonega=4).",
         "options": {
           "grade": "Litera poento",
           "mood": "Humoro"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Demando",
-        "description": "Demando por la lernanto. Lasu malplena por uzi la defaŭlton de la enigtipo."
+        "description": "Demando por la lernanto. Lasu malplena por uzi la defaŭlton de la enigtipo.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Puŝetoj",
-        "description": "Religo montrata por gamo de respondoj. La unua kongrua gamo estas uzata."
+        "description": "Religo montrata por gamo de respondoj. La unua kongrua gamo estas uzata.",
+        "properties": [
+          {
+            "title": "Minimuma valoro",
+            "description": "La plej malalta respondo (0 ĝis 4), al kiu ĉi tiu puŝeto aplikiĝas. Lasu malplena por neniu malsupra limo.",
+            "property": "minValue"
+          },
+          {
+            "title": "Maksimuma valoro",
+            "description": "La plej alta respondo (0 ĝis 4), al kiu ĉi tiu puŝeto aplikiĝas. Lasu malplena por neniu supra limo.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Puŝeto",
+            "description": "Reago aŭ sugesto montrata al la lernanto.",
+            "property": "nudge"
+          },
+          {
+            "title": "Ligilo",
+            "description": "Nedeviga paĝo por ripeti, ekzemple node/15 aŭ plena URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

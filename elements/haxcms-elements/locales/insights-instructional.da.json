@@ -59,8 +59,20 @@
   "showFewer": "Vis færre",
   "comingSoon": "Kommer snart",
   "thresholds": "Tærskler",
-  "thresholdsTitle": "Tærsklerne er faste indtil videre.",
+  "thresholdsTitle": "Hvad der tæller som for langt, for tyndt eller for gammelt",
   "thresholdsInUse": "En tekstvæg har mere end {perHeading} afsnit pr. overskrift; en lang side har {longPage} eller flere afsnit; en tynd side har under {thinWords} ord.",
   "thresholdsBody": "De vil kunne justeres pr. websted.",
-  "noWeeks": "Ingen afsnit er navngivet som uger."
+  "noWeeks": "Ingen afsnit er navngivet som uger.",
+  "needsServer": "Kræver en server",
+  "changeThresholds": "Ændr",
+  "perHeadingLabel": "Afsnit pr. overskrift",
+  "perHeadingHelp": "Flere end dette er en mur af tekst",
+  "longPageLabel": "Afsnit på en lang side",
+  "longPageHelp": "Så mange eller flere",
+  "thinLabel": "Ord på en tynd side",
+  "thinHelp": "Færre end dette",
+  "oldLabel": "År, før en side er gammel",
+  "oldHelp": "Bruges i Aktualitet",
+  "veryOldLabel": "År, før en side er meget gammel",
+  "veryOldHelp": "Ikke tidligere end gammel"
 }

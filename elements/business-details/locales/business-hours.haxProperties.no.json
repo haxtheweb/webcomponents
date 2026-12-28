@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Bedriftens åpningstider",
+    "description": "Om det er åpent nå, og uken. Følger blokken med bedriftsopplysninger."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Overskrift",
+        "description": "Vises over åpningstidene.",
+        "property": "heading"
+      },
+      {
+        "title": "Bare åpent eller stengt nå",
+        "description": "Utelat uken.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

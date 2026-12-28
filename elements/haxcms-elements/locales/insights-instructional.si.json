@@ -59,8 +59,20 @@
   "showFewer": "අඩුවෙන් පෙන්වන්න",
   "comingSoon": "ළඟදීම",
   "thresholds": "සීමාවන්",
-  "thresholdsTitle": "දැනට සීමාවන් ස්ථාවරයි.",
+  "thresholdsTitle": "දිග වැඩි, තුනී වැඩි හෝ පැරණි වැඩි ලෙස ගැනෙන්නේ කුමක්ද",
   "thresholdsInUse": "පාඨ බිත්තියක ශීර්ෂයකට ඡේද {perHeading} කට වඩා ඇත; දිගු පිටුවක ඡේද {longPage} ක් හෝ වැඩි ඇත; තුනී පිටුවක වචන {thinWords} ට අඩුවෙන් ඇත.",
   "thresholdsBody": "ඒවා අඩවියකට අනුව සකස් කළ හැකි වනු ඇත.",
-  "noWeeks": "සති ලෙස නම් කළ කොටස් නැත."
+  "noWeeks": "සති ලෙස නම් කළ කොටස් නැත.",
+  "needsServer": "සේවාදායකයක් අවශ්‍යයි",
+  "changeThresholds": "වෙනස් කරන්න",
+  "perHeadingLabel": "එක් ශීර්ෂයකට ඡේද",
+  "perHeadingHelp": "මෙයට වඩා වැඩි නම් එය අකුරු බිත්තියකි",
+  "longPageLabel": "දිගු පිටුවක ඡේද",
+  "longPageHelp": "මෙපමණ හෝ වැඩි",
+  "thinLabel": "අන්තර්ගතය අඩු පිටුවක වචන",
+  "thinHelp": "මෙයට වඩා අඩු",
+  "oldLabel": "පිටුවක් පැරණි වන තුරු වසර",
+  "oldHelp": "නැවුම්බව තුළ භාවිත වේ",
+  "veryOldLabel": "පිටුවක් ඉතා පැරණි වන තුරු වසර",
+  "veryOldHelp": "පැරණි යන්නට පෙර විය නොහැක"
 }

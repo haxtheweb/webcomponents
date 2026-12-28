@@ -1,0 +1,11 @@
+{
+  "noScans": "Nenhuma análise salva ainda. Analise o site inteiro para salvar a primeira.",
+  "oneScan": "Primeira análise salva em {date}. As mudanças aparecem após uma análise em outro dia.",
+  "since": "desde {date}",
+  "noChange": "Sem mudanças",
+  "better": "melhor",
+  "worse": "pior",
+  "table": "Todas as análises salvas",
+  "tableRecent": "As últimas {n} análises salvas",
+  "date": "Data"
+}

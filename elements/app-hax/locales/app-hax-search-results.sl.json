@@ -6,6 +6,9 @@
   "next": "Naslednji",
   "nextSites": "Naslednja spletna mesta",
   "viewNextSites": "Prikaži naslednja spletna mesta v vrtiljaku",
+  "sitesShown": "Prikazana spletišča: {count}",
+  "sitesFailed": "Vaših spletišč ni bilo mogoče naložiti.",
+  "tryAgain": "Poskusi znova",
   "noResults": "Ni rezultatov",
   "noResultsCreateNewSite": "Ni rezultatov. Ustvarite novo spletno mesto!",
   "noArchivedSites": "Ni arhiviranih spletišč"

@@ -87,5 +87,13 @@
   "remindersText": "{days} egunetan ukitu gabeko orrien oroigarriak.",
   "remindersTextYear": "Urtebetean ukitu gabeko orrien oroigarriak.",
   "timelineDatesHint": "Orri bakoitza noiz sortu eta azkenekoz aldatu zen kontuan hartuta",
-  "noDatedChanges": "Oraindik ez dago datadun aldaketarik"
+  "noDatedChanges": "Oraindik ez dago datadun aldaketarik",
+  "needsServer": "Zerbitzari bat behar du",
+  "remindersHelp": "Zure lan-mahaiko kanpaiak abisatzen dizu argitaratutako orriak denbora horretan gorde ez direnean.",
+  "remindLabel": "Gogorarazi denbora honetan gorde gabeko orriak",
+  "remindOff": "Inoiz ez",
+  "remind90": "3 hilabete",
+  "remind180": "6 hilabete",
+  "remind365": "Urtebete",
+  "remind730": "2 urte"
 }

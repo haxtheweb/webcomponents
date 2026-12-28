@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Poʻo inoa",
-        "description": "Inoa o ka papa inoa. Heluhelu leo nui ʻia ma ke ʻano he lepili o ka pūʻulu pahu kaha."
+        "description": "Inoa o ka papa inoa. Heluhelu leo nui ʻia ma ke ʻano he lepili o ka pūʻulu pahu kaha.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Nā mea",
-        "description": "He pahu kaha kēlā me kēia mea. ʻAʻole hiki i nā mea heluhelu ke hoʻololi i nā mea i kaha ʻia a i ʻole i hoʻopio ʻia."
+        "description": "He pahu kaha kēlā me kēia mea. ʻAʻole hiki i nā mea heluhelu ke hoʻololi i nā mea i kaha ʻia a i ʻole i hoʻopio ʻia.",
+        "properties": [
+          {
+            "title": "Lepili",
+            "property": "label"
+          },
+          {
+            "title": "Ua kaha mua ʻia",
+            "description": "Hōʻike ʻia ua pau a ua laka ʻia.",
+            "property": "checked"
+          },
+          {
+            "title": "Hoʻopio ʻia",
+            "description": "Hōʻike ʻia akā ʻaʻole hiki i ka poʻe heluhelu ke hoʻololi.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Helu ʻia",
-        "description": "Hōʻike i papa inoa helu ma kahi o ka papa inoa kiko."
+        "description": "Hōʻike i papa inoa helu ma kahi o ka papa inoa kiko.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Kūlana",
         "description": "Hoʻololi i nā waihoʻoluʻu e like me stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Hōʻoia",
           "warning": "ʻŌlelo aʻo",
           "stop": "Kū"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Id waihona",
-        "description": "He id kūʻokoʻa i hoʻohana ʻia e hoʻomanaʻo i ka holomua o ka mea heluhelu ma kona mea. Hana ʻakomi ʻia; e hoʻololi wale nō e kaʻana like i ka holomua ma waena o nā papa inoa a i ʻole e hoʻomaka hou."
+        "description": "He id kūʻokoʻa i hoʻohana ʻia e hoʻomanaʻo i ka holomua o ka mea heluhelu ma kona mea. Hana ʻakomi ʻia; e hoʻololi wale nō e kaʻana like i ka holomua ma waena o nā papa inoa a i ʻole e hoʻomaka hou.",
+        "property": "storageId"
       }
     ]
   }

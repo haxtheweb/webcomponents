@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Angka tujuan hitungan"
+        "title": "Angka tujuan hitungan",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Sebelum angka"
+        "title": "Sebelum angka",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Setelah angka"
+        "title": "Setelah angka",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Kata-kata alih-alih angka"
+        "title": "Pemisah ribuan (misalnya koma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Apa yang dihitung"
+        "title": "Kata-kata alih-alih angka",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Alamat cerita di hax.cloud (stories/ee450a19)"
+        "title": "Apa yang dihitung",
+        "property": "label"
+      },
+      {
+        "title": "Alamat cerita di hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

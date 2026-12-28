@@ -19,5 +19,7 @@
   "noScreen": "Dan l-iskrin għadu mhux disponibbli.",
   "scannedKept": "Ġew skenjati {pages} paġni fil-browser tiegħek {when}. Dan ir-rapport ma jinżammx; il-karta tas-sit tiegħek iżżomm il-kontroll tal-paġni tagħha.",
   "scannedOneKept": "Ġiet skenjata paġna waħda fil-browser tiegħek {when}. Dan ir-rapport ma jinżammx; il-karta tas-sit tiegħek iżżomm il-kontroll tal-paġni tagħha.",
-  "pageCheckTotals": "Kontroll ta' dawn il-paġni, li l-karta tas-sit tiegħek tgħodd: {fix} biex jiġu rranġati, {check} biex jiġu riveduti"
+  "pageCheckTotals": "Kontroll ta' dawn il-paġni, li l-karta tas-sit tiegħek tgħodd: {fix} biex jiġu rranġati, {check} biex jiġu riveduti",
+  "scannedSaved": "Ġew skennjati {pages} paġni fil-brawżer tiegħek ({when}). It-totali huma ssejvjati fl-iskans preċedenti ta’ dan is-sit.",
+  "scannedOneSaved": "Ġiet skennjata paġna 1 fil-brawżer tiegħek ({when}). It-totali huma ssejvjati fl-iskans preċedenti ta’ dan is-sit."
 }

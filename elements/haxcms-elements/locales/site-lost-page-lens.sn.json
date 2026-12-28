@@ -13,5 +13,10 @@
   "sendHelpSite": "Inovhura nyaya itsva munzvimbo yekuchengetera yesaiti iyi. Unogona kuiongorora isati yatumirwa.",
   "sendHelpHax": "Inovhura nyaya itsva mu haxtheweb/issues. Unogona kuiongorora isati yatumirwa.",
   "already": "Zvakatotaurwa here?",
-  "picked": "Zvasarudzwa: {what}"
+  "picked": "Zvasarudzwa: {what}",
+  "move": "Tamisa pani iyi",
+  "moveHelp": "Kweva kuti utamise. Makiyi emiseve anoitamisawo; Home inoidzosera.",
+  "collapse": "Peta pani iyi",
+  "expand": "Tambanudza pani iyi",
+  "lensesOff": "Malensi akadzimwa, saka peji rinoshanda semazuva ese. Batidza malensi kuti usarudze zvikamu zvepeji."
 }

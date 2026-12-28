@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "タイトル",
-        "description": "ヘッダーに表示する指示（例: 用語とその役割を合わせよう）。"
+        "description": "ヘッダーに表示する指示（例: 用語とその役割を合わせよう）。",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "ペア",
-        "description": "各ペアは対になる 2 枚のカードで、通常は用語とその意味です。各面にはテキスト、画像、またはその両方が必要です。"
+        "description": "各ペアは対になる 2 枚のカードで、通常は用語とその意味です。各面にはテキスト、画像、またはその両方が必要です。",
+        "properties": [
+          {
+            "title": "1枚目のカードのテキスト",
+            "description": "例: 用語。",
+            "property": "a"
+          },
+          {
+            "title": "1枚目のカードの画像",
+            "description": "任意の小さな画像。",
+            "property": "aImage"
+          },
+          {
+            "title": "1枚目のカードの画像の説明",
+            "description": "画像の代替テキスト。カードにテキストがない場合は必須です。",
+            "property": "aAlt"
+          },
+          {
+            "title": "2枚目のカードのテキスト",
+            "description": "例: 意味。",
+            "property": "b"
+          },
+          {
+            "title": "2枚目のカードの画像",
+            "description": "任意の小さな画像。",
+            "property": "bImage"
+          },
+          {
+            "title": "2枚目のカードの画像の説明",
+            "description": "画像の代替テキスト。カードにテキストがない場合は必須です。",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "アクセントカラー",
-        "description": "ヘッダーのチップ、カードの裏面、ボタンの色（任意）。"
+        "description": "ヘッダーのチップ、カードの裏面、ボタンの色（任意）。",
+        "property": "accentColor"
       }
     ]
   }

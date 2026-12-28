@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Klausimas",
-        "description": "Klausimas, į kurį turi atsakyti naudotojai."
+        "description": "Klausimas, į kurį turi atsakyti naudotojai.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Teiginys",
-        "description": "Teiginys, kuris bus paverstas žodžių žymėjimo užduotimi."
+        "description": "Teiginys, kuris bus paverstas žodžių žymėjimo užduotimi.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Atsakymai"
+        "title": "Atsakymai",
+        "properties": [
+          {
+            "title": "Teisinga",
+            "description": "Ar tai teisinga",
+            "property": "correct"
+          },
+          {
+            "title": "Atsakymas",
+            "property": "label"
+          },
+          {
+            "title": "Atsiliepimas, kai pasirinkta",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Atsiliepimas, kai nepasirinkta",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Sutraukiama",
-        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, greta esantys kiti sutraukiami klausimai užsidaro."
+        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, greta esantys kiti sutraukiami klausimai užsidaro.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pradėti sutrauktą",
-        "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną."
+        "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vertinimo formatas",
-        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, atlikimas)."
+        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, atlikimas).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mokymosi tikslas",
-        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas."
+        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testo pavadinimas",
-        "description": "Testo pavadinimas, perduodamas xAPI pagrįstoms aplinkoms šiam elementui identifikuoti"
+        "description": "Testo pavadinimas, perduodamas xAPI pagrįstoms aplinkoms šiam elementui identifikuoti",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursas",
-        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas."
+        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas.",
+        "property": "forCourse"
       }
     ]
   }

@@ -21,5 +21,6 @@
   "demoSaved": "{region} desat en aquesta demostració. No s'envia res.",
   "saveFailed": "{region} no s'ha desat: {reason}",
   "nameRequired": "Cada peça de contingut necessita un nom.",
-  "hiddenUnreadable": "no s'ha pogut llegir el contingut que aquesta pàgina no mostra per mantenir-ne la posició"
+  "hiddenUnreadable": "no s'ha pogut llegir el contingut que aquesta pàgina no mostra per mantenir-ne la posició",
+  "noConnection": "no s'ha pogut contactar amb el servidor. Comprova la connexió i torna a desar."
 }

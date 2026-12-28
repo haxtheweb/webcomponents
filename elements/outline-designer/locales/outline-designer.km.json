@@ -138,5 +138,7 @@
   "undoAction": "មិនធ្វើវិញ៖ {action}",
   "undone": "បានមិនធ្វើវិញ៖ {action}",
   "unlockedPage": "បានដោះសោ {title}",
-  "withSubpages": "ជាមួយទំព័ររង {count}"
+  "withSubpages": "ជាមួយទំព័ររង {count}",
+  "pageCountOne": "1 ទំព័រ",
+  "unpublished": "មិនបានបោះពុម្ពផ្សាយ"
 }

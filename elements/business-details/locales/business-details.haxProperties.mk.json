@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Податоци за бизнисот",
+    "description": "Работно време, адреса, телефон и врска за нарачки на мал бизнис. Ставете го еднаш во подножјето и ќе се прикажува на секоја страница."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Име на бизнисот",
+        "description": "Името на таблата.",
+        "property": "name"
+      },
+      {
+        "title": "Вид бизнис",
+        "description": "Им кажува на пребарувачите што претставува.",
+        "options": {
+          "LocalBusiness": "Локален бизнис",
+          "Restaurant": "Ресторан",
+          "CafeOrCoffeeShop": "Кафуле или кафетерија",
+          "Bakery": "Пекара",
+          "BarOrPub": "Бар или паб",
+          "Store": "Продавница",
+          "HairSalon": "Фризерски салон или берберница",
+          "AutoRepair": "Автосервис",
+          "ExerciseGym": "Теретана или студио",
+          "HomeAndConstructionBusiness": "Услуги за домот",
+          "ProfessionalService": "Стручна услуга"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Работно време",
+        "description": "Денови, па часови, со точка-запирка меѓу ставките: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Користете запирка за две отворања во еден ден.",
+        "property": "hours"
+      },
+      {
+        "title": "Временска зона",
+        "description": "Зоната по која важи работното време, на пример America/New_York. Се користи за да се каже дали сега е отворено.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Телефон",
+        "description": "Се прикажува како што е напишан и се бира со допир.",
+        "property": "phone"
+      },
+      {
+        "title": "Е-пошта",
+        "description": "Адреса на која луѓето можат да пишуваат.",
+        "property": "email"
+      },
+      {
+        "title": "Улица и број",
+        "description": "Број и улица.",
+        "property": "street"
+      },
+      {
+        "title": "Град",
+        "description": "Град или населено место.",
+        "property": "city"
+      },
+      {
+        "title": "Област или покраина",
+        "description": "Како што се пишува на пошта.",
+        "property": "region"
+      },
+      {
+        "title": "Поштенски број",
+        "description": "ZIP или поштенски број.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Врска за нарачка или резервација",
+        "description": "Каде луѓето нарачуваат или резервираат.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Текст на копчето за нарачка",
+        "description": "На пример „Нарачај онлајн“ или „Резервирај маса“.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Врска до рецензии",
+        "description": "Каде луѓето читаат и оставаат рецензии за вас, на пример вашата страница на Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Сајт за рецензии",
+        "description": "Како се вика тој сајт, на пример Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

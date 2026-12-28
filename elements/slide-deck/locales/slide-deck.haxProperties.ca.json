@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifest de la presentació",
-        "description": "Deixa anar un fitxer .pptx i es convertirà automàticament en una presentació de diapositives. El camp s'estableix al camí del deck.json resultant."
+        "description": "Deixa anar un fitxer .pptx i es convertirà automàticament en una presentació de diapositives. El camp s'estableix al camí del deck.json resultant.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narració",
-        "description": "Enregistreu o pengeu el que dieu sobre cada diapositiva, amb un fitxer de subtítols WebVTT opcional. Deixeu buida una diapositiva si s'explica per si sola."
+        "description": "Enregistreu o pengeu el que dieu sobre cada diapositiva, amb un fitxer de subtítols WebVTT opcional. Deixeu buida una diapositiva si s'explica per si sola.",
+        "properties": [
+          {
+            "title": "Diapositiva",
+            "property": "title"
+          },
+          {
+            "title": "Àudio",
+            "description": "Enregistra-ho aquí o puja un mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Fitxer de subtítols (WebVTT)",
+            "description": "Opcional: subtítols sincronitzats d'un fitxer .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Segons a les diapositives sense narració",
-        "description": "Quant de temps es manté una diapositiva sense res enregistrat quan es reprodueix la lliçó. 10 si es deixa buit."
+        "description": "Quant de temps es manté una diapositiva sense res enregistrat quan es reprodueix la lliçó. 10 si es deixa buit.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Disposició de la narració",
         "description": "On se situa el reproductor de narració: sota la diapositiva, o al costat en pantalles amples i a pantalla completa. Els alumnes ho poden canviar des de Disposició.",
         "options": {
           "below": "Sota la diapositiva",
           "side": "Al costat de la diapositiva"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Id. de la presentació",
-        "description": "Només cal quan una pàgina conté més d'una presentació, perquè els enllaços a les diapositives siguin diferents"
+        "description": "Només cal quan una pàgina conté més d'una presentació, perquè els enllaços a les diapositives siguin diferents",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Permet la baixada",
-        "description": "Mostra un botó per baixar el fitxer de PowerPoint original als controls del reproductor"
+        "description": "Mostra un botó per baixar el fitxer de PowerPoint original als controls del reproductor",
+        "property": "downloadable"
       }
     ]
   }

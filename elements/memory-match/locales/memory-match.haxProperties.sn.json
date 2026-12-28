@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Musoro",
-        "description": "Murayiridzo unoratidzwa pamusoro, semuenzaniso: Batanidza izwi nebasa raro."
+        "description": "Murayiridzo unoratidzwa pamusoro, semuenzaniso: Batanidza izwi nebasa raro.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Vaviri",
-        "description": "Vaviri vamwe nevamwe imakadhi maviri anoenderana, kazhinji izwi nerevo yaro. Rutivi runoda mavara, mufananidzo, kana zvese."
+        "description": "Vaviri vamwe nevamwe imakadhi maviri anoenderana, kazhinji izwi nerevo yaro. Rutivi runoda mavara, mufananidzo, kana zvese.",
+        "properties": [
+          {
+            "title": "Mavara ekadhi rekutanga",
+            "description": "Semuenzaniso izwi.",
+            "property": "a"
+          },
+          {
+            "title": "Mufananidzo wekadhi rekutanga",
+            "description": "Mufananidzo mudiki, kana uchida.",
+            "property": "aImage"
+          },
+          {
+            "title": "Tsananguro yemufananidzo wekadhi rekutanga",
+            "description": "Mavara anotsiva mufananidzo. Anodiwa kana kadhi risina mavara.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Mavara ekadhi rechipiri",
+            "description": "Semuenzaniso zvarinoreva.",
+            "property": "b"
+          },
+          {
+            "title": "Mufananidzo wekadhi rechipiri",
+            "description": "Mufananidzo mudiki, kana uchida.",
+            "property": "bImage"
+          },
+          {
+            "title": "Tsananguro yemufananidzo wekadhi rechipiri",
+            "description": "Mavara anotsiva mufananidzo. Anodiwa kana kadhi risina mavara.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Ruvara rwekusimbisa",
-        "description": "Ruvara rwesarudzo rwechip yemusoro, kumashure kwemakadhi nebhatani."
+        "description": "Ruvara rwesarudzo rwechip yemusoro, kumashure kwemakadhi nebhatani.",
+        "property": "accentColor"
       }
     ]
   }

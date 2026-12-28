@@ -149,5 +149,10 @@
   "yesterday": "Wczoraj",
   "restoreRecordedMessage": "Przywrócono wersję strony: {title}, wersja z {when}",
   "savedWithOtherPages": "Zapisano razem ze zmianami innych stron",
-  "pageNotInSite": "Strona, której nie ma już w witrynie"
+  "pageNotInSite": "Strona, której nie ma już w witrynie",
+  "opFile": "Zmiana pliku",
+  "addedWordsOne": "+1 słowo",
+  "removedWordsOne": "−1 słowo",
+  "addedLinesOne": "+1 wiersz",
+  "removedLinesOne": "−1 wiersz"
 }

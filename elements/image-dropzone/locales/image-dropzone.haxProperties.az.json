@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Şəkil",
-        "description": "Öyrənənlərin etiket yerləşdirdiyi şəkil."
+        "description": "Öyrənənlərin etiket yerləşdirdiyi şəkil.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternativ mətn",
-        "description": "Şəkli görə bilməyən insanlar üçün təsvir edir. Etiketlərin hara getdiyini açıqlamayın."
+        "description": "Şəkli görə bilməyən insanlar üçün təsvir edir. Etiketlərin hara getdiyini açıqlamayın.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Şəklin başlığı",
-        "description": "Şəkil üçün onun üstündə göstərilən qısa görünən başlıq."
+        "description": "Şəkil üçün onun üstündə göstərilən qısa görünən başlıq.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Sual",
-        "description": "Öyrənənlərdən etiketlərlə nə etmək tələb olunur."
+        "description": "Öyrənənlərdən etiketlərlə nə etmək tələb olunur.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etiketlər və zonalar",
-        "description": "Hər element öyrənənlərin yerləşdirə biləcəyi etiketdir. Zonasını şəkildə yerləşdirmək üçün etiketə zona adı verin; zona adı olmayan etiket heç yerə aid olmayan artıq etiketdir. Zona rəqəmləri şəklin faizləridir."
+        "description": "Hər element öyrənənlərin yerləşdirə biləcəyi etiketdir. Zonasını şəkildə yerləşdirmək üçün etiketə zona adı verin; zona adı olmayan etiket heç yerə aid olmayan artıq etiketdir. Zona rəqəmləri şəklin faizləridir.",
+        "properties": [
+          {
+            "title": "Etiket",
+            "description": "Öyrənənlərin yerləşdirdiyi mətn.",
+            "property": "label"
+          },
+          {
+            "title": "Zonanın adı",
+            "description": "Ekran oxuyucularının bu etiketin zonasını adlandırdığı ad, məsələn Yuxarı zolaq. Ora nə qoyulacağını yox, harada olduğunu təsvir edin. Əlavə etiket üçün boş saxlayın.",
+            "property": "zone"
+          },
+          {
+            "title": "Sol (%)",
+            "description": "Zonanın şəklin sol kənarından məsafəsi.",
+            "property": "x"
+          },
+          {
+            "title": "Üst (%)",
+            "description": "Zonanın şəklin üst kənarından məsafəsi.",
+            "property": "y"
+          },
+          {
+            "title": "En (%)",
+            "description": "Zonanın eni.",
+            "property": "width"
+          },
+          {
+            "title": "Hündürlük (%)",
+            "description": "Zonanın hündürlüyü.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Başlıq yazısı",
-        "description": "Şəklin altında göstərilən ixtiyari başlıq yazısı."
+        "description": "Şəklin altında göstərilən ixtiyari başlıq yazısı.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Cəhdlər",
-        "description": "Öyrənənin neçə dəfə yoxlaya biləcəyi. 0 limitsiz deməkdir."
+        "description": "Öyrənənin neçə dəfə yoxlaya biləcəyi. 0 limitsiz deməkdir.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Etiketləri qarışdır",
-        "description": "Etiketləri hər ziyarətdə fərqli ardıcıllıqla göstər."
+        "description": "Etiketləri hər ziyarətdə fərqli ardıcıllıqla göstər.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Yığıla bilən",
-        "description": "Bu sualı açılıb-bağlanan sətir kimi göstər. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır."
+        "description": "Bu sualı açılıb-bağlanan sətir kimi göstər. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Yığılmış başla",
-        "description": "Yığıla bilən olduqda yalnız sualı və statusunu göstərən bağlı sətir kimi başla."
+        "description": "Yığıla bilən olduqda yalnız sualı və statusunu göstərən bağlı sətir kimi başla.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Qiymətləndirmə formatı",
-        "description": "OER Schema: bu qiymətləndirmə üçün qiymətləndirmə formatı (məsələn, xal, hərf, faiz, tamamlama)."
+        "description": "OER Schema: bu qiymətləndirmə üçün qiymətləndirmə formatı (məsələn, xal, hərf, faiz, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Təlim məqsədi",
-        "description": "OER Schema: bu qiymətləndirmə ilə əlaqəli təlim məqsədi."
+        "description": "OER Schema: bu qiymətləndirmə ilə əlaqəli təlim məqsədi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testin adı",
-        "description": "Analitika sistemlərində xAPI identifikasiyası üçün istifadə olunan test adı."
+        "description": "Analitika sistemlərində xAPI identifikasiyası üçün istifadə olunan test adı.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: bu qiymətləndirmənin nəzərdə tutulduğu kurs."
+        "description": "OER Schema: bu qiymətləndirmənin nəzərdə tutulduğu kurs.",
+        "property": "forCourse"
       }
     ]
   }

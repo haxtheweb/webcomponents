@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "ڪاروبار جا تفصيل",
+    "description": "ننڍي ڪاروبار جا ڪلاڪ، پتو، فون ۽ آرڊر لنڪ. ان کي هڪ ڀيرو فوٽر ۾ رکو ۽ اهو هر صفحي تي ظاهر ٿيندو."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ڪاروبار جو نالو",
+        "description": "بورڊ تي لکيل نالو.",
+        "property": "name"
+      },
+      {
+        "title": "ڪاروبار جو قسم",
+        "description": "سرچ انجڻن کي ٻڌائي ٿو ته اهو ڇا آهي.",
+        "options": {
+          "LocalBusiness": "مقامي ڪاروبار",
+          "Restaurant": "ريسٽورنٽ",
+          "CafeOrCoffeeShop": "ڪيفي يا ڪافي شاپ",
+          "Bakery": "بيڪري",
+          "BarOrPub": "بار يا پب",
+          "Store": "دڪان",
+          "HairSalon": "هيئر سيلون يا حجام",
+          "AutoRepair": "گاڏين جي مرمت",
+          "ExerciseGym": "جم يا اسٽوڊيو",
+          "HomeAndConstructionBusiness": "گهر جون خدمتون",
+          "ProfessionalService": "پيشه ورانه خدمت"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "ڪم جا ڪلاڪ",
+        "description": "ڏينهن، پوءِ وقت، داخلائن جي وچ ۾ سيمي ڪولن: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. هڪ ڏينهن ۾ ٻه ڀيرا کلڻ لاءِ ڪاما استعمال ڪريو.",
+        "property": "hours"
+      },
+      {
+        "title": "ٽائيم زون",
+        "description": "جتي جي وقت موجب ڪلاڪ رکيا وڃن ٿا، جهڙوڪ America/New_York. اهو ٻڌائڻ لاءِ استعمال ٿئي ٿو ته هاڻي کليل آهي يا نه.",
+        "property": "timeZone"
+      },
+      {
+        "title": "فون",
+        "description": "جيئن لکيل آهي تيئن ڏيکاريو وڃي ٿو، ۽ ٽيپ ڪرڻ تي ڪال ٿئي ٿي.",
+        "property": "phone"
+      },
+      {
+        "title": "اي ميل",
+        "description": "اهو پتو جنهن تي ماڻهو لکي سگهن.",
+        "property": "email"
+      },
+      {
+        "title": "گهٽيءَ جو پتو",
+        "description": "نمبر ۽ گهٽي.",
+        "property": "street"
+      },
+      {
+        "title": "شهر",
+        "description": "ڳوٺ يا شهر.",
+        "property": "city"
+      },
+      {
+        "title": "رياست يا صوبو",
+        "description": "جيئن ٽپال تي لکيل هوندو آهي.",
+        "property": "region"
+      },
+      {
+        "title": "پوسٽل ڪوڊ",
+        "description": "ZIP يا پوسٽل ڪوڊ.",
+        "property": "postalCode"
+      },
+      {
+        "title": "آرڊر يا بڪنگ لنڪ",
+        "description": "جتي ماڻهو آرڊر ڏين، رزرو يا بڪ ڪن.",
+        "property": "orderLink"
+      },
+      {
+        "title": "آرڊر بٽڻ جو متن",
+        "description": "جهڙوڪ آن لائن آرڊر ڪريو يا ٽيبل بڪ ڪريو.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "راين جو لنڪ",
+        "description": "جتي ماڻهو توهان بابت رايا پڙهن ۽ ڇڏين، جهڙوڪ Google تي توهان جو صفحو.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "راين واري سائيٽ",
+        "description": "ان سائيٽ جو نالو، جهڙوڪ Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

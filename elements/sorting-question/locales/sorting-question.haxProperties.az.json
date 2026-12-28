@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Sual",
-        "description": "Sual başlığı."
+        "description": "Sual başlığı.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Düzən",
         "description": "Siyahı: cavablar sətirlərdə üst-üstə. Şəkil kartları: sətirə sığmayanda keçən kartlar sırası, hər biri öz şəkli və əvvələ / sonraya köçür düymələri ilə.",
         "options": {
           "": "Siyahı",
           "cards": "Şəkil kartları"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Cavablar",
-        "description": "Cavabların sırası düzgün ardıcıllığı müəyyən edir."
+        "description": "Cavabların sırası düzgün ardıcıllığı müəyyən edir.",
+        "properties": [
+          {
+            "title": "Cavab",
+            "property": "label"
+          },
+          {
+            "title": "Şəkil",
+            "description": "Bu cavabla göstərilən şəkil.",
+            "property": "image"
+          },
+          {
+            "title": "Şəklin alt mətni",
+            "description": "Şəkil üçün alternativ mətn.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Yığıla bilən",
-        "description": "Bu sualı açılıb-bağlanan sıra kimi göstərin. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır."
+        "description": "Bu sualı açılıb-bağlanan sıra kimi göstərin. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Yığılmış başla",
-        "description": "Yığıla bildikdə, yalnız sualı və statusunu göstərən bağlı sıra kimi başlayır."
+        "description": "Yığıla bildikdə, yalnız sualı və statusunu göstərən bağlı sıra kimi başlayır.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Qiymətləndirmə formatı",
-        "description": "OER Schema: bu qiymətləndirmənin qiymətləndirmə formatı (məs. xal, hərf, faiz, tamamlanma)."
+        "description": "OER Schema: bu qiymətləndirmənin qiymətləndirmə formatı (məs. xal, hərf, faiz, tamamlanma).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Öyrənmə məqsədi",
-        "description": "OER Schema: bu qiymətləndirmə ilə əlaqəli öyrənmə məqsədi."
+        "description": "OER Schema: bu qiymətləndirmə ilə əlaqəli öyrənmə məqsədi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testin adı",
-        "description": "Analitika sistemlərində xAPI identifikasiyası üçün istifadə olunan test adı."
+        "description": "Analitika sistemlərində xAPI identifikasiyası üçün istifadə olunan test adı.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: bu qiymətləndirmənin nəzərdə tutulduğu kurs."
+        "description": "OER Schema: bu qiymətləndirmənin nəzərdə tutulduğu kurs.",
+        "property": "forCourse"
       }
     ]
   }

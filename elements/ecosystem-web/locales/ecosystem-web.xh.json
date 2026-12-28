@@ -37,6 +37,7 @@
   "schema": "Izivumelwano zeskimu",
   "rel": "Ubudlelwane",
   "dragHint": "Rhuqa ukuze uhambise · tswina okanye Ctrl + skrolela ukuze usondeze",
+  "tileKeys": "Amaqhosha eentolo ahamba ukusuka kwithayile ukuya kwithayile",
   "prerelease": "Phambi kokukhutshwa",
   "planned": "Icwangcisiwe",
   "gap": "Isikhewu",

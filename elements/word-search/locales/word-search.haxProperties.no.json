@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tittel",
-        "description": "Hva elevene blir bedt om å finne, vist i overskriften."
+        "description": "Hva elevene blir bedt om å finne, vist i overskriften.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Ord",
-        "description": "Ordene som skal skjules. Mellomrom og tegnsetting utelates fra rutenettet. Ord som ikke får plass, listes opp mens du redigerer og utelates for elevene."
+        "description": "Ordene som skal skjules. Mellomrom og tegnsetting utelates fra rutenettet. Ord som ikke får plass, listes opp mens du redigerer og utelates for elevene.",
+        "properties": [
+          {
+            "title": "Ord",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Rutenettstørrelse",
-        "description": "Bokstaver per side, 4 til 16. La stå tomt for å tilpasse til det lengste ordet (opptil 12). Mer enn 12 ruller sidelengs på en telefon."
+        "description": "Bokstaver per side, 4 til 16. La stå tomt for å tilpasse til det lengste ordet (opptil 12). Mer enn 12 ruller sidelengs på en telefon.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Diagonale ord",
-        "description": "Skjul også ord diagonalt. Vanskeligere."
+        "description": "Skjul også ord diagonalt. Vanskeligere.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Baklengs ord",
-        "description": "Skjul også ord skrevet baklengs. Vanskeligere."
+        "description": "Skjul også ord skrevet baklengs. Vanskeligere.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Aksentfarge",
-        "description": "Valgfri farge for overskriftsbrikken, den valgte første bokstaven og knappen."
+        "description": "Valgfri farge for overskriftsbrikken, den valgte første bokstaven og knappen.",
+        "property": "accentColor"
       }
     ]
   }

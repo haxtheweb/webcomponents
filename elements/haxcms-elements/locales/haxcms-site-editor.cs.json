@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Úpravy, které si tento prohlížeč uchoval pro {title}, budou odstraněny. Uložená stránka zůstane beze změny.",
   "keptEditsDiscarded": "Neuložené úpravy {title} byly zahozeny",
   "pageNotSaved": "Tato stránka nebyla uložena: server ji nemohl uložit. Vaše úpravy zůstávají v tomto prohlížeči.",
-  "pageNotSavedReason": "Tato stránka nebyla uložena: {reason} Vaše úpravy zůstávají v tomto prohlížeči."
+  "pageNotSavedReason": "Tato stránka nebyla uložena: {reason} Vaše úpravy zůstávají v tomto prohlížeči.",
+  "createdPages": "Vytvořené stránky: {count}",
+  "pageMovedUp": "Stránka přesunuta nahoru",
+  "pageMovedDown": "Stránka přesunuta dolů",
+  "pageMovedIn": "Stránka přesunuta o úroveň hlouběji",
+  "pageMovedOut": "Stránka přesunuta o úroveň výš",
+  "pageMoved": "Stránka přesunuta",
+  "regionsNotShown": "Motiv {theme} tyto oblasti nezobrazuje: {regions}. Jejich obsah zůstává zachován a zobrazí se znovu v motivu, který je má.",
+  "seeRegions": "Zobrazit oblasti"
 }

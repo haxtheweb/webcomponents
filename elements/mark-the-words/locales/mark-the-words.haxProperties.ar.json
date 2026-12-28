@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "السؤال",
-        "description": "السؤال الذي يجيب عنه المستخدمون."
+        "description": "السؤال الذي يجيب عنه المستخدمون.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "العبارة",
-        "description": "العبارة التي ستُحوَّل إلى تفاعل تحديد الكلمات."
+        "description": "العبارة التي ستُحوَّل إلى تفاعل تحديد الكلمات.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "الإجابات"
+        "title": "الإجابات",
+        "properties": [
+          {
+            "title": "صحيح",
+            "description": "هل هذا صحيح",
+            "property": "correct"
+          },
+          {
+            "title": "الإجابة",
+            "property": "label"
+          },
+          {
+            "title": "ملاحظات، عند التحديد",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "ملاحظات، عند عدم التحديد",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "قابل للطي",
-        "description": "اعرض هذا السؤال كصف يُفتح ويُغلق. فتح سؤال يغلق الأسئلة القابلة للطي الأخرى المجاورة له."
+        "description": "اعرض هذا السؤال كصف يُفتح ويُغلق. فتح سؤال يغلق الأسئلة القابلة للطي الأخرى المجاورة له.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ابدأ مطويًا",
-        "description": "عند تفعيل الطي، يبدأ كصف مغلق يعرض السؤال وحالته فقط."
+        "description": "عند تفعيل الطي، يبدأ كصف مغلق يعرض السؤال وحالته فقط.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "صيغة التقدير",
-        "description": "OER Schema: صيغة تقدير هذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال)."
+        "description": "OER Schema: صيغة تقدير هذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "هدف التعلّم",
-        "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم."
+        "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "اسم الاختبار",
-        "description": "اسم الاختبار المُمرَّر للاستخدام في البيئات المعتمدة على xAPI لتعريف هذا العنصر"
+        "description": "اسم الاختبار المُمرَّر للاستخدام في البيئات المعتمدة على xAPI لتعريف هذا العنصر",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "المقرر",
-        "description": "OER Schema: المقرر المخصص له هذا التقييم."
+        "description": "OER Schema: المقرر المخصص له هذا التقييم.",
+        "property": "forCourse"
       }
     ]
   }

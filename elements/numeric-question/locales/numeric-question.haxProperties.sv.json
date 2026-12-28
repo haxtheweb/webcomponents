@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Fråga",
-        "description": "Vad eleverna tillfrågas. Skriv ett variabelnamn inom klammerparenteser, som {d}, för att visa dess värde."
+        "description": "Vad eleverna tillfrågas. Skriv ett variabelnamn inom klammerparenteser, som {d}, för att visa dess värde.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Enhet",
-        "description": "Visas som text bredvid svarsfältet, till exempel km/h."
+        "description": "Visas som text bredvid svarsfältet, till exempel km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Svar",
-        "description": "Det rätta talet. Lämna tomt när en formel räknar ut svaret."
+        "description": "Det rätta talet. Lämna tomt när en formel räknar ut svaret.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formel",
-        "description": "Räknar ut svaret från variablerna, till exempel d / (t / 60). Kan använda + - * / ^, parenteser, sqrt() och abs(). Används i stället för svaret när den är angiven."
+        "description": "Räknar ut svaret från variablerna, till exempel d / (t / 60). Kan använda + - * / ^, parenteser, sqrt() och abs(). Används i stället för svaret när den är angiven.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Variabler",
-        "description": "Tal som formeln och frågan använder. Vart och ett får ett värde mellan sitt lägsta och högsta, i steg."
+        "description": "Tal som formeln och frågan använder. Vart och ett får ett värde mellan sitt lägsta och högsta, i steg.",
+        "properties": [
+          {
+            "title": "Namn",
+            "description": "Bokstäver, siffror och understreck, med en bokstav först.",
+            "property": "name"
+          },
+          {
+            "title": "Lägsta",
+            "property": "min"
+          },
+          {
+            "title": "Högsta",
+            "property": "max"
+          },
+          {
+            "title": "Steg",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolerans",
-        "description": "Hur långt från det exakta svaret som fortfarande räknas. 0 betyder exakt, eller avrundat till antalet decimaler nedan."
+        "description": "Hur långt från det exakta svaret som fortfarande räknas. 0 betyder exakt, eller avrundat till antalet decimaler nedan.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Toleranstyp",
         "description": "Absolut: plus eller minus toleransen. Procent: plus eller minus den procentandelen av det exakta svaret.",
         "options": {
           "absolute": "Absolut",
           "percent": "Procent"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Decimaler",
-        "description": "Eleverna ombeds avrunda till så många decimaler, och svaret visas avrundat till det. Lämna tomt för ingen avrundning."
+        "description": "Eleverna ombeds avrunda till så många decimaler, och svaret visas avrundat till det. Lämna tomt för ingen avrundning.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Försök",
-        "description": "Hur många gånger en elev kan kontrollera. 0 betyder obegränsat."
+        "description": "Hur många gånger en elev kan kontrollera. 0 betyder obegränsat.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nya tal vid varje försök",
-        "description": "Dra nya variabelvärden varje gång en elev försöker igen. Deras tidigare svar visas då inte när de kommer tillbaka, bara om de hade rätt."
+        "description": "Dra nya variabelvärden varje gång en elev försöker igen. Deras tidigare svar visas då inte när de kommer tillbaka, bara om de hade rätt.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Hopfällbar",
-        "description": "Visa frågan som en rad som öppnas och stängs. När en öppnas stängs de andra hopfällbara frågorna bredvid."
+        "description": "Visa frågan som en rad som öppnas och stängs. När en öppnas stängs de andra hopfällbara frågorna bredvid.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Börja hopfälld",
-        "description": "När den är hopfällbar börjar den som en stängd rad som bara visar frågan och dess status."
+        "description": "När den är hopfällbar börjar den som en stängd rad som bara visar frågan och dess status.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Quizets namn",
-        "description": "Quiznamn som används för xAPI-identifiering i analyssystem."
+        "description": "Quiznamn som används för xAPI-identifiering i analyssystem.",
+        "property": "quizName"
       }
     ]
   }

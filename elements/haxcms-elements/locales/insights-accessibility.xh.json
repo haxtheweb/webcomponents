@@ -107,5 +107,8 @@
   "wcagChecksHint": "Ukuhlolwa kwamaphepha agciniweyo neesetingi zesayithi",
   "wcag22Caption": "Imigaqo yempumelelo ye-WCAG 2.2 AA",
   "fileMissing": "Ifayile ilahlekile",
-  "fileMissingReason": "Ifayile yomfanekiso ayifumanekanga kule dilesi. Yinyuse kwiiFayile okanye ulungise idilesi ephepheni."
+  "fileMissingReason": "Ifayile yomfanekiso ayifumanekanga kule dilesi. Yinyuse kwiiFayile okanye ulungise idilesi ephepheni.",
+  "captionsYoutubeNote": "iividiyo ezinemibhalo engezantsi; jonga ezenziwe ngokuzenzekelayo",
+  "captionsNotAsked": "azikakhangelwa",
+  "noYoutube": "akukho vidiyo ze-YouTube zokukhangela"
 }

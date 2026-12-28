@@ -13,5 +13,10 @@
   "sendHelpSite": "Ouvre un nouveau ticket dans le dépôt de ce site. Vous pouvez le relire avant son envoi.",
   "sendHelpHax": "Ouvre un nouveau ticket dans haxtheweb/issues. Vous pouvez le relire avant son envoi.",
   "already": "Déjà signalé ?",
-  "picked": "Choisi : {what}"
+  "picked": "Choisi : {what}",
+  "move": "Déplacer ce panneau",
+  "moveHelp": "Faites glisser pour déplacer. Les flèches le déplacent aussi ; la touche Origine le remet en place.",
+  "collapse": "Replier ce panneau",
+  "expand": "Déplier ce panneau",
+  "lensesOff": "Les lentilles sont désactivées, la page fonctionne donc normalement. Activez les lentilles pour choisir des parties de la page."
 }

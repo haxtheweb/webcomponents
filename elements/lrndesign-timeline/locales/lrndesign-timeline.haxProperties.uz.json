@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Xronologiya sarlavhasi",
-        "description": "Vaqt chizigʻi sarlavhasi."
+        "description": "Vaqt chizigʻi sarlavhasi.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Vaqt chizigʻi tavsifi",
-        "description": "Vaqt chizigʻini tavsiflovchi ixtiyoriy matn."
+        "description": "Vaqt chizigʻini tavsiflovchi ixtiyoriy matn.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Vaqt chizigʻi voqealari",
-        "description": "Vaqt chizigʻidagi voqealar"
+        "description": "Vaqt chizigʻidagi voqealar",
+        "properties": [
+          {
+            "title": "Voqea sarlavhasi",
+            "description": "Voqeaning sarlavhasi.",
+            "property": "heading"
+          },
+          {
+            "title": "Voqea tafsilotlari",
+            "description": "Voqea tafsilotlari yozilgan asosiy matn.",
+            "property": "details"
+          },
+          {
+            "title": "Voqea rasmi",
+            "description": "Rasmning yoʻli.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Voqea rasmining alt matni",
+            "description": "Rasmning alt matni (foydalanish imkoniyati uchun).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Urgʻu rangi",
-        "description": "Ixtiyoriy urgʻu rangi."
+        "description": "Ixtiyoriy urgʻu rangi.",
+        "property": "accentColor"
       }
     ]
   }

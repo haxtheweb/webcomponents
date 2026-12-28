@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galeri Imej",
-    "description": "Galeri yang mempersembahkan imej dalam susun atur grid, masonri atau tayangan slaid."
+    "description": "Galeri yang mempersembahkan imej dalam susun atur grid, masonry, baris penuh atau tayangan slaid."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Mod paparan",
         "description": "Cara mempersembahkan imej dalam galeri.",
         "options": {
           "grid": "Grid",
           "masonry": "Masonri",
+          "rows": "Baris penuh",
           "gallery": "Galeri"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Indeks aktif",
-        "description": "Indeks imej aktif untuk dimulakan dalam mod galeri."
+        "description": "Indeks imej aktif untuk dimulakan dalam mod galeri.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Imej",
-        "description": "Imej dalam galeri. Tidak disunting di sini: rangka halaman menggunakannya untuk mengetahui blok yang boleh dilepaskan ke dalamnya."
+        "description": "Imej dalam galeri. Tidak disunting di sini: rangka halaman menggunakannya untuk mengetahui blok yang boleh dilepaskan ke dalamnya.",
+        "slot": ""
       }
     ]
   }

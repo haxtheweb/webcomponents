@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Liiska qiimaha",
+    "description": "Waxyaabaha iyo qiimahooda, oo loo habeeyay sida liis cunto oo daabacan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Cinwaan",
+        "description": "Magaca qaybtan liiska, sida Biisa.",
+        "property": "heading"
+      },
+      {
+        "title": "Sadarka cinwaanka hoostiisa",
+        "description": "Wax run ka ah wax kasta oo ku jira, sida Dhammaan biisooyinku waa 14 inji.",
+        "property": "intro"
+      },
+      {
+        "title": "Tiirar",
+        "description": "Laba tiir shaashadaha ballaaran.",
+        "options": {
+          "1": "Hal",
+          "2": "Laba"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

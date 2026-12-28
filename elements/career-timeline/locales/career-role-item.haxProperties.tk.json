@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Ady"
+        "title": "Ady",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Başlangyç senesi"
+        "title": "Başlangyç senesi",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Gutarýan senesi (hökmany däl)"
+        "title": "Gutarýan senesi (hökmany däl)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Baglanyşykly başarnyklar",
-        "description": "Başarnyk goşmaga başlamak üçin + düwmesini saýlaň"
+        "description": "Başarnyk goşmaga başlamak üçin + düwmesini saýlaň",
+        "properties": [
+          {
+            "title": "Başarnyk",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

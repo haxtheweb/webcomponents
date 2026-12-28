@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "عنوان الخط الزمني",
-        "description": "عنوان للمخطط الزمني."
+        "description": "عنوان للمخطط الزمني.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "وصف المخطط الزمني",
-        "description": "نص اختياري يصف المخطط الزمني."
+        "description": "نص اختياري يصف المخطط الزمني.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "أحداث المخطط الزمني",
-        "description": "الأحداث في المخطط الزمني"
+        "description": "الأحداث في المخطط الزمني",
+        "properties": [
+          {
+            "title": "عنوان الحدث",
+            "description": "عنوان الحدث.",
+            "property": "heading"
+          },
+          {
+            "title": "تفاصيل الحدث",
+            "description": "النص الأساسي مع تفاصيل الحدث.",
+            "property": "details"
+          },
+          {
+            "title": "صورة الحدث",
+            "description": "مسار الصورة.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "النص البديل لصورة الحدث",
+            "description": "النص البديل للصورة (لإمكانية الوصول).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "لون التمييز",
-        "description": "لون تمييز اختياري."
+        "description": "لون تمييز اختياري.",
+        "property": "accentColor"
       }
     ]
   }

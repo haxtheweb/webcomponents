@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Názov časovej osi",
-        "description": "Názov časovej osi."
+        "description": "Názov časovej osi.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Popis časovej osi",
-        "description": "Voliteľný text opisujúci časovú os."
+        "description": "Voliteľný text opisujúci časovú os.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Udalosti časovej osi",
-        "description": "Udalosti na časovej osi"
+        "description": "Udalosti na časovej osi",
+        "properties": [
+          {
+            "title": "Nadpis udalosti",
+            "description": "Nadpis tejto udalosti.",
+            "property": "heading"
+          },
+          {
+            "title": "Podrobnosti udalosti",
+            "description": "Hlavný text s podrobnosťami o udalosti.",
+            "property": "details"
+          },
+          {
+            "title": "Obrázok udalosti",
+            "description": "Cesta k obrázku.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alternatívny text obrázka udalosti",
+            "description": "Alternatívny text obrázka (pre prístupnosť).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Zvýrazňujúca farba",
-        "description": "Voliteľná zvýrazňujúca farba."
+        "description": "Voliteľná zvýrazňujúca farba.",
+        "property": "accentColor"
       }
     ]
   }

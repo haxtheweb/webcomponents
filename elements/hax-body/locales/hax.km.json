@@ -152,6 +152,8 @@
   "typeForQuickActions": "វាយ '/' សម្រាប់សកម្មភាពរហ័ស",
   "addBlockHere": "បន្ថែមប្លុកនៅទីនេះ (/)",
   "leaveEditingHint": "កំពុងកែសម្រួល។ Tab ចូលបន្ទាត់អត្ថបទ។ ដើម្បីចាកចេញពីតំបន់កែសម្រួល ចុច Escape រួច Tab។",
+  "blockAdded": "បានបន្ថែម {block}",
+  "blocksAdded": "ប្លុកដែលបានបន្ថែម៖ {count}",
   "uploadSuccessful": "ផ្ទុកឡើងដោយជោគជ័យ!",
   "cantHandleLinkType": "សូមទោស HAX មិនទាន់ដឹងពីរបៀបដោះស្រាយប្រភេទតំណនោះនៅឡើយទេ។",
   "pickHowToPresent": "ជ្រើសរើសរបៀបបង្ហាញ {type} នេះ",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "បានរក្សាទុកគំរូ \"{title}\" ជាមួយឯកសារ 1 ({where})",
   "templateSavedInWithFiles": "បានរក្សាទុកគំរូ \"{title}\" ជាមួយឯកសារ {count} ({where})",
   "templateSavedInWithoutFiles": "បានរក្សាទុកគំរូ \"{title}\" ({where}) ប៉ុន្តែមិនបានរក្សាទុកឯកសាររបស់វាទេ៖ {message}",
-  "uploadTooLarge": "ឯកសារមានទំហំ {size} MB ហើយគេហទំព័រនេះទទួលឯកសាររហូតដល់ {max} MB"
+  "uploadTooLarge": "ឯកសារមានទំហំ {size} MB ហើយគេហទំព័រនេះទទួលឯកសាររហូតដល់ {max} MB",
+  "whatShouldHappenWithImages": "តើគួរធ្វើអ្វីជាមួយរូបភាពទាំងនេះ?",
+  "imagesDropCancelled": "រូបភាពត្រូវបានផ្ទុកឡើងទៅឯកសារគេហទំព័ររបស់អ្នក ប៉ុន្តែមិនបានដាក់លើទំព័រទេ។",
+  "noBlocksMatch": "គ្មានប្លុកត្រូវនឹង “{text}” ទេ",
+  "blocksShown": "ប្លុកដែលបង្ហាញ៖ {count}",
+  "openFolderTitle": "បើកថត",
+  "openFolder": "បើកថត {name}",
+  "folderEmpty": "ថតនេះទទេ។ ទម្លាក់ឯកសារខាងលើ ដើម្បីផ្ទុកឡើងមកទីនេះ។",
+  "folderFiles": "ឯកសារ {n}",
+  "uploadToFolder": "ផ្ទុកឡើងទៅថត"
 }

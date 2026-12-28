@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Санап жететін сан"
+        "title": "Санап жететін сан",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Саннан бұрын"
+        "title": "Саннан бұрын",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Саннан кейін"
+        "title": "Саннан кейін",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Санның орнына сөздер"
+        "title": "Мыңдықтарды бөлгіш (мысалы, үтір)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Нені санайды"
+        "title": "Санның орнына сөздер",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud-тағы оқиға мекенжайы (stories/ee450a19)"
+        "title": "Нені санайды",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud-тағы оқиға мекенжайы (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

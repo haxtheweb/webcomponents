@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Izmjene koje je ovaj preglednik sačuvao za {title} bit će uklonjene. Spremljena stranica ostaje kakva jest.",
   "keptEditsDiscarded": "Odbačene nespremljene izmjene za {title}",
   "pageNotSaved": "Ova stranica nije spremljena: poslužitelj je nije mogao spremiti. Vaše izmjene čuvaju se u ovom pregledniku.",
-  "pageNotSavedReason": "Ova stranica nije spremljena: {reason} Vaše izmjene čuvaju se u ovom pregledniku."
+  "pageNotSavedReason": "Ova stranica nije spremljena: {reason} Vaše izmjene čuvaju se u ovom pregledniku.",
+  "createdPages": "Stvorene stranice: {count}",
+  "pageMovedUp": "Stranica pomaknuta gore",
+  "pageMovedDown": "Stranica pomaknuta dolje",
+  "pageMovedIn": "Stranica pomaknuta razinu unutra",
+  "pageMovedOut": "Stranica pomaknuta razinu van",
+  "pageMoved": "Stranica pomaknuta",
+  "regionsNotShown": "Tema {theme} ne prikazuje ove regije: {regions}. Njihov se sadržaj čuva i ponovno se prikazuje u temi koja ih ima.",
+  "seeRegions": "Pogledaj regije"
 }

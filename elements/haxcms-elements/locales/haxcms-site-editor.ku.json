@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Guherandinên ku vê gerokê ji bo {title} parastine dê bên rakirin. Rûpela tomarkirî wek xwe dimîne.",
   "keptEditsDiscarded": "Guherandinên netomarkirî yên {title} hatin avêtin",
   "pageNotSaved": "Ev rûpel nehat tomarkirin: server nikarîbû tomar bike. Guherandinên te di vê gerokê de tên parastin.",
-  "pageNotSavedReason": "Ev rûpel nehat tomarkirin: {reason} Guherandinên te di vê gerokê de tên parastin."
+  "pageNotSavedReason": "Ev rûpel nehat tomarkirin: {reason} Guherandinên te di vê gerokê de tên parastin.",
+  "createdPages": "{count} rûpel hatin çêkirin",
+  "pageMovedUp": "Rûpel ber bi jor ve çû",
+  "pageMovedDown": "Rûpel ber bi jêr ve çû",
+  "pageMovedIn": "Rûpel astekê ber bi hundir ve çû",
+  "pageMovedOut": "Rûpel astekê ber bi derve ve çû",
+  "pageMoved": "Rûpel hat veguhestin",
+  "regionsNotShown": "{theme} van herêman nîşan nade: {regions}. Tiştên di wan de têne parastin, û di temayeke ku wan dihewîne de dîsa xuya dibin.",
+  "seeRegions": "Herêman bibîne"
 }

@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "デッキマニフェスト",
-        "description": ".pptx ファイルをドロップすると、自動的にスライドデッキに変換されます。このフィールドには生成された deck.json のパスが設定されます。"
+        "description": ".pptx ファイルをドロップすると、自動的にスライドデッキに変換されます。このフィールドには生成された deck.json のパスが設定されます。",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "ナレーション",
-        "description": "各スライドで話す内容を録音またはアップロードします。WebVTT 字幕ファイルも任意で追加できます。説明が不要なスライドは空欄のままにします。"
+        "description": "各スライドで話す内容を録音またはアップロードします。WebVTT 字幕ファイルも任意で追加できます。説明が不要なスライドは空欄のままにします。",
+        "properties": [
+          {
+            "title": "スライド",
+            "property": "title"
+          },
+          {
+            "title": "音声",
+            "description": "ここで録音するか、mp3 をアップロードしてください。",
+            "property": "audio"
+          },
+          {
+            "title": "字幕ファイル (WebVTT)",
+            "description": "任意: .vtt ファイルのタイミング付き字幕。",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "ナレーションのないスライドの秒数",
-        "description": "講義の再生中、何も録音されていないスライドを表示し続ける時間。空の場合は 10。"
+        "description": "講義の再生中、何も録音されていないスライドを表示し続ける時間。空の場合は 10。",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "ナレーションのレイアウト",
         "description": "ナレーションプレーヤーの位置：スライドの下、または広い画面や全画面ではスライドの横。学習者は「レイアウト」から変更できます。",
         "options": {
           "below": "スライドの下",
           "side": "スライドの横"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "デッキ ID",
-        "description": "1 つのページに複数のデッキがある場合にのみ必要です。スライドのリンクが区別されるようにします"
+        "description": "1 つのページに複数のデッキがある場合にのみ必要です。スライドのリンクが区別されるようにします",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "ダウンロードを許可",
-        "description": "プレーヤーのコントロールに元のPowerPointファイルのダウンロードボタンを表示します"
+        "description": "プレーヤーのコントロールに元のPowerPointファイルのダウンロードボタンを表示します",
+        "property": "downloadable"
       }
     ]
   }

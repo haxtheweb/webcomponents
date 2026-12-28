@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Remombo nde ta'ãnga'i ñemoambue?",
   "discardCharacterMessage": "Nde ta'ãnga'i oguereko ñemoambue ndojeñongatúiva. Remboty ramo ko'ág̃a opyta ojeikoháicha.",
   "discardChanges": "Emombo ñemoambue",
-  "keepEditing": "Embosako'i jey"
+  "keepEditing": "Embosako'i jey",
+  "language": "Ñe'ẽ",
+  "workbenchLanguage": "Mba'apoha ñe'ẽ",
+  "languageHelp": "Mba'apoha osegui ne kundahára ñe'ẽ, ndereiporavóiramo ambue ko'ápe. Peteĩteĩ tenda oguereko iñe'ẽ, oñembohekóva iSEO ñembohekópe.",
+  "languageFollowing": "Osegui ne kundahára ñe'ẽ.",
+  "useBrowserLanguage": "Eiporu che kundahára ñe'ẽ"
 }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Mata duree"
+        "title": "Mata duree",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Guyyaa Jalqabaa"
+        "title": "Guyyaa Jalqabaa",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Guyyaa Xumuraa (Dirqama Miti)"
+        "title": "Guyyaa Xumuraa (Dirqama Miti)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Dandeettiiwwan Walqabatan",
-        "description": "Dandeettiiwwan dabaluu jalqabuuf qabduu + fili"
+        "description": "Dandeettiiwwan dabaluu jalqabuuf qabduu + fili",
+        "properties": [
+          {
+            "title": "Dandeettii",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

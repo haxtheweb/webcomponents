@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Praghasliosta",
+    "description": "Rudaí agus a gcostas, leagtha amach mar bhiachlár clóite."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ceannteideal",
+        "description": "Ainm na coda seo den liosta, amhail Píotsa.",
+        "property": "heading"
+      },
+      {
+        "title": "Líne faoin gceannteideal",
+        "description": "Rud atá fíor faoi gach rud ann, amhail Tá gach píotsa 14 horlaí.",
+        "property": "intro"
+      },
+      {
+        "title": "Colúin",
+        "description": "Dhá cholún ar scáileáin leathana.",
+        "options": {
+          "1": "A haon",
+          "2": "A dó"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

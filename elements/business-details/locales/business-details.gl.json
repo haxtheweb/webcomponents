@@ -1,0 +1,15 @@
+{
+  "hours": "Horario",
+  "visit": "Visítanos",
+  "contact": "Contacto",
+  "openUntil": "Aberto ata as {time}",
+  "opensToday": "Pechado, abre ás {time}",
+  "opensTomorrow": "Pechado, abre mañá ás {time}",
+  "opensOn": "Pechado, abre o {day} ás {time}",
+  "closed": "Pechado",
+  "getDirections": "Como chegar",
+  "mapOf": "Mapa de {place}",
+  "nothingYet": "Engade un bloque de datos do negocio a esta páxina ou ao pé, e os datos mostraranse aquí.",
+  "readReviews": "Le as nosas recensións",
+  "readReviewsOn": "Le as nosas recensións en {site}"
+}

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Aha"
+        "title": "Aha",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Ụbọchị mbido"
+        "title": "Ụbọchị mbido",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Ụbọchị njedebe (nhọrọ)"
+        "title": "Ụbọchị njedebe (nhọrọ)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Nka ndị jikọtara ya",
-        "description": "Họrọ bọtịnụ + iji malite ịgbakwunye nka"
+        "description": "Họrọ bọtịnụ + iji malite ịgbakwunye nka",
+        "properties": [
+          {
+            "title": "Nkà",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

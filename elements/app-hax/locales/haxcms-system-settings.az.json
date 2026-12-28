@@ -89,7 +89,7 @@
   "info": "Məlumat",
   "comingSoon": "Tezliklə",
   "systemSettings": "Sistem parametrləri",
-  "systemSettingsDescription": "İş mühiti statusu, dəstlər, mövzular, icazə verilən bloklar, inteqrasiyalar, media standartları, konfiqurasiya standartları və qlobal fərdi kod üçün sistem səviyyəli idarəetmələr.",
+  "systemSettingsDescription": "İcra vəziyyəti, Dəstlər, mövzular, icazə verilən bloklar, media defoltları, konfiqurasiya defoltları və qlobal xüsusi kod üçün sistem səviyyəli idarəetmə.",
   "loadingSkeletonOptions": "Dəst seçimləri yüklənir…",
   "dragDropSkeleton": "İstifadəçi dəstlərinə əlavə etmək üçün dəst JSON faylını sürükləyib buraxın.",
   "uploadEndpointUnavailable": "Bu backend üçün yükləmə son nöqtəsi mövcud deyil.",

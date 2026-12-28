@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Título",
-        "description": "O título ou a pergunta mostrada acima das palavras cruzadas."
+        "description": "O título ou a pergunta mostrada acima das palavras cruzadas.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Palavras",
-        "description": "Cada palavra e sua pista. A grade é gerada a partir desta lista: a palavra mais longa é posicionada primeiro e as outras a cruzam em letras compartilhadas."
+        "description": "Cada palavra e sua pista. A grade é gerada a partir desta lista: a palavra mais longa é posicionada primeiro e as outras a cruzam em letras compartilhadas.",
+        "properties": [
+          {
+            "title": "Palavra",
+            "description": "A resposta. Espaços e pontuação ficam fora da grade.",
+            "property": "label"
+          },
+          {
+            "title": "Dica",
+            "description": "O que os alunos leem para descobrir a palavra.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Tentativas",
-        "description": "Quantas vezes um aluno pode verificar. 0 significa ilimitado."
+        "description": "Quantas vezes um aluno pode verificar. 0 significa ilimitado.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Cor de destaque",
-        "description": "Cor opcional para o chip do cabeçalho, a palavra ativa e os botões de ação."
+        "description": "Cor opcional para o chip do cabeçalho, a palavra ativa e os botões de ação.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Recolhível",
-        "description": "Mostrar estas palavras cruzadas como uma linha que abre e fecha. Abrir uma fecha as outras perguntas recolhíveis ao lado."
+        "description": "Mostrar estas palavras cruzadas como uma linha que abre e fecha. Abrir uma fecha as outras perguntas recolhíveis ao lado.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Começar recolhido",
-        "description": "Quando recolhível, começar como uma linha fechada que mostra só o título e o status."
+        "description": "Quando recolhível, começar como uma linha fechada que mostra só o título e o status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato de avaliação",
-        "description": "OER Schema: formato de avaliação desta atividade avaliativa (por ex. pontos, letra, porcentagem, conclusão)."
+        "description": "OER Schema: formato de avaliação desta atividade avaliativa (por ex. pontos, letra, porcentagem, conclusão).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objetivo de aprendizagem",
-        "description": "OER Schema: objetivo de aprendizagem associado a esta avaliação."
+        "description": "OER Schema: objetivo de aprendizagem associado a esta avaliação.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome do questionário",
-        "description": "Nome do questionário usado para identificação xAPI em sistemas de análise."
+        "description": "Nome do questionário usado para identificação xAPI em sistemas de análise.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curso",
-        "description": "OER Schema: curso a que esta avaliação se destina."
+        "description": "OER Schema: curso a que esta avaliação se destina.",
+        "property": "forCourse"
       }
     ]
   }

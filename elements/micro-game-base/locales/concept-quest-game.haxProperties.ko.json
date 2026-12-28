@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "퀘스트 제목"
+        "title": "퀘스트 제목",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "퀘스트",
-        "description": "시작 화면에 표시되는 문구예요. 이 여정이 무엇을 위한 것인지 플레이어에게 알려 주세요."
+        "description": "시작 화면에 표시되는 문구예요. 이 여정이 무엇을 위한 것인지 플레이어에게 알려 주세요.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "개념",
-        "description": "각 개념은 몬스터가 있는 집이에요."
+        "description": "각 개념은 몬스터가 있는 집이에요.",
+        "properties": [
+          {
+            "title": "이름",
+            "property": "label"
+          },
+          {
+            "title": "잠금 해제 후에 표시할 짧은 문구",
+            "property": "link"
+          },
+          {
+            "title": "무엇인지",
+            "description": "집의 잠금이 해제될 때와 복습 목록에 표시됩니다.",
+            "property": "text"
+          },
+          {
+            "title": "질문",
+            "description": "개념이 여러분을 찾아올 때 묻는 질문입니다. 비워 두면 어떤 설명이 그 개념에 해당하는지 묻습니다.",
+            "property": "question"
+          },
+          {
+            "title": "선택지(한 줄에 하나)",
+            "description": "첫 번째 줄에 정답을 입력하세요. 게임에서 순서를 섞습니다.",
+            "property": "choices"
+          },
+          {
+            "title": "오답 후 힌트",
+            "property": "hint"
+          },
+          {
+            "title": "자세히 알아보기 링크",
+            "description": "선택 사항. https:// 또는 /로 시작",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "중앙 라벨",
-        "description": "모든 개념이 모여 이루는 하나의 아이디어예요."
+        "description": "모든 개념이 모여 이루는 하나의 아이디어예요.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "게임 후",
-        "description": "선택 사항이에요. 완료 패널의 프롬프트 복사 상자를 다음 단계나 링크 같은 내 콘텐츠로 바꿔요."
+        "description": "선택 사항이에요. 완료 패널의 프롬프트 복사 상자를 다음 단계나 링크 같은 내 콘텐츠로 바꿔요.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "게임 후 추가 버튼",
-        "description": "선택 사항이에요. 완료 패널의 다시 하기 옆에 표시되는 버튼이나 링크예요."
+        "description": "선택 사항이에요. 완료 패널의 다시 하기 옆에 표시되는 버튼이나 링크예요.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "하트",
-        "description": "개념이 도망가기 전까지 허용되는 오답 횟수예요."
+        "description": "개념이 도망가기 전까지 허용되는 오답 횟수예요.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "캐릭터 시드",
-        "description": "아무 텍스트나 가능해요. 같은 시드는 항상 같은 캐릭터를 만들어요. HAX 아바타가 사용하는 시드와 같아요."
+        "description": "아무 텍스트나 가능해요. 같은 시드는 항상 같은 캐릭터를 만들어요. HAX 아바타가 사용하는 시드와 같아요.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "로그인한 사람의 캐릭터 사용",
-        "description": "HAX에 로그인한 사람이 있으면 캐릭터가 그 사람의 아바타 모습이 돼요. 그 외 사람들에게는 위의 시드가 적용돼요."
+        "description": "HAX에 로그인한 사람이 있으면 캐릭터가 그 사람의 아바타 모습이 돼요. 그 외 사람들에게는 위의 시드가 적용돼요.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "캐릭터 모자",
         "options": {
           "none": "없음",
@@ -67,37 +100,38 @@
           "party": "파티",
           "pirate": "해적",
           "watermelon": "수박"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "완료 제목"
+        "title": "완료 제목",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "완료 메시지"
+        "title": "완료 메시지",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "프롬프트 위 문구",
-        "description": "기본 문구를 쓰려면 비워 두세요."
+        "description": "기본 문구를 쓰려면 비워 두세요.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "복사할 프롬프트",
-        "description": "복사 버튼과 함께 완료 패널에 표시돼요. 상자를 숨기려면 비우세요."
+        "description": "복사 버튼과 함께 완료 패널에 표시돼요. 상자를 숨기려면 비우세요.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "게임 이름",
-        "description": "진행 이벤트와 OER Schema 마크업에서 이 게임의 이름으로 쓰여요."
+        "description": "진행 이벤트와 OER Schema 마크업에서 이 게임의 이름으로 쓰여요.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "게임 ID",
-        "description": "선택 사항이에요. 진행 이벤트에서 이 게임을 페이지의 다른 게임과 구분해 줘요."
+        "description": "선택 사항이에요. 진행 이벤트에서 이 게임을 페이지의 다른 게임과 구분해 줘요.",
+        "property": "gameId"
       }
     ]
   }

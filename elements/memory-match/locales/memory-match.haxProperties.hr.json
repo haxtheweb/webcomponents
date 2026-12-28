@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Naslov",
-        "description": "Upit prikazan u zaglavlju, npr.: Uparite pojam s njegovom ulogom."
+        "description": "Upit prikazan u zaglavlju, npr.: Uparite pojam s njegovom ulogom.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Parovi",
-        "description": "Svaki par su dvije karte koje pripadaju zajedno, obično pojam i njegovo značenje. Strana treba tekst, sliku ili oboje."
+        "description": "Svaki par su dvije karte koje pripadaju zajedno, obično pojam i njegovo značenje. Strana treba tekst, sliku ili oboje.",
+        "properties": [
+          {
+            "title": "Tekst prve kartice",
+            "description": "Na primjer pojam.",
+            "property": "a"
+          },
+          {
+            "title": "Slika prve kartice",
+            "description": "Neobavezna mala slika.",
+            "property": "aImage"
+          },
+          {
+            "title": "Opis slike prve kartice",
+            "description": "Alternativni tekst za sliku. Potreban kada kartica nema teksta.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Tekst druge kartice",
+            "description": "Na primjer značenje.",
+            "property": "b"
+          },
+          {
+            "title": "Slika druge kartice",
+            "description": "Neobavezna mala slika.",
+            "property": "bImage"
+          },
+          {
+            "title": "Opis slike druge kartice",
+            "description": "Alternativni tekst za sliku. Potreban kada kartica nema teksta.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Naglasna boja",
-        "description": "Neobavezna boja za oznaku u zaglavlju, poleđine karata i gumb."
+        "description": "Neobavezna boja za oznaku u zaglavlju, poleđine karata i gumb.",
+        "property": "accentColor"
       }
     ]
   }

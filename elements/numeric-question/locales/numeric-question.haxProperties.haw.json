@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Nīnau",
-        "description": "Ka mea i nīnau ʻia i nā haumāna. E kākau i ka inoa o kekahi hualoli i loko o nā kahaapo ʻōniʻoniʻo, e like me {d}, e hōʻike ai i kona waiwai."
+        "description": "Ka mea i nīnau ʻia i nā haumāna. E kākau i ka inoa o kekahi hualoli i loko o nā kahaapo ʻōniʻoniʻo, e like me {d}, e hōʻike ai i kona waiwai.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Anakahi",
-        "description": "Hōʻike ʻia ma ke ʻano he kikokikona ma ka ʻaoʻao o ke kahua pane, no ka laʻana km/h."
+        "description": "Hōʻike ʻia ma ke ʻano he kikokikona ma ka ʻaoʻao o ke kahua pane, no ka laʻana km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Pane",
-        "description": "Ka helu pololei. E waiho hakahaka ke helu ke kumulā i ka pane."
+        "description": "Ka helu pololei. E waiho hakahaka ke helu ke kumulā i ka pane.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Kumulā",
-        "description": "Helu i ka pane mai nā hualoli, no ka laʻana d / (t / 60). Hiki ke hoʻohana i + - * / ^, nā kahaapo, sqrt() a me abs(). Hoʻohana ʻia ma kahi o ka pane ke hoʻonohonoho ʻia."
+        "description": "Helu i ka pane mai nā hualoli, no ka laʻana d / (t / 60). Hiki ke hoʻohana i + - * / ^, nā kahaapo, sqrt() a me abs(). Hoʻohana ʻia ma kahi o ka pane ke hoʻonohonoho ʻia.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Nā hualoli",
-        "description": "Nā helu a ke kumulā a me ka nīnau e hoʻohana ai. Lawe kēlā me kēia i kekahi waiwai ma waena o kona haʻahaʻa loa a me kona kiʻekiʻe loa, ma nā ʻanuʻu."
+        "description": "Nā helu a ke kumulā a me ka nīnau e hoʻohana ai. Lawe kēlā me kēia i kekahi waiwai ma waena o kona haʻahaʻa loa a me kona kiʻekiʻe loa, ma nā ʻanuʻu.",
+        "properties": [
+          {
+            "title": "Inoa",
+            "description": "Nā hua palapala, nā helu a me nā kaha lalo, e hoʻomaka ana me ka hua palapala.",
+            "property": "name"
+          },
+          {
+            "title": "Haʻahaʻa loa",
+            "property": "min"
+          },
+          {
+            "title": "Kiʻekiʻe loa",
+            "property": "max"
+          },
+          {
+            "title": "Kaʻina",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Palena ʻae",
-        "description": "Ka mamao mai ka pane pololei e helu ʻia nō. ʻO ka 0, pololei, a i ʻole hoʻopuni ʻia i nā wahi kekimala ma lalo."
+        "description": "Ka mamao mai ka pane pololei e helu ʻia nō. ʻO ka 0, pololei, a i ʻole hoʻopuni ʻia i nā wahi kekimala ma lalo.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "ʻAno palena ʻae",
         "description": "Paʻa: hui a lawe paha i ka palena ʻae. Pakeneka: hui a lawe paha i kēlā pakeneka o ka pane pololei.",
         "options": {
           "absolute": "Paʻa",
           "percent": "Pakeneka"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Nā wahi kekimala",
-        "description": "Noi ʻia nā haumāna e hoʻopuni i kēia nui o nā wahi, a hōʻike ʻia ka pane i hoʻopuni ʻia pēlā. E waiho hakahaka no ka hoʻopuni ʻole."
+        "description": "Noi ʻia nā haumāna e hoʻopuni i kēia nui o nā wahi, a hōʻike ʻia ka pane i hoʻopuni ʻia pēlā. E waiho hakahaka no ka hoʻopuni ʻole.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Nā hoʻāʻo",
-        "description": "ʻEhia manawa e hiki ai i kekahi haumāna ke nānā. ʻO ka 0, palena ʻole."
+        "description": "ʻEhia manawa e hiki ai i kekahi haumāna ke nānā. ʻO ka 0, palena ʻole.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nā helu hou i kēlā me kēia hoʻāʻo",
-        "description": "E lawe i nā waiwai hualoli hou i kēlā me kēia manawa e hoʻāʻo hou ai ka haumāna. ʻAʻole hōʻike ʻia kā lākou pane mua ke hoʻi mai lākou, inā pololei wale nō."
+        "description": "E lawe i nā waiwai hualoli hou i kēlā me kēia manawa e hoʻāʻo hou ai ka haumāna. ʻAʻole hōʻike ʻia kā lākou pane mua ke hoʻi mai lākou, inā pololei wale nō.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Hiki ke ʻōpiʻi",
-        "description": "Hōʻike i kēia nīnau ma ke ʻano he lālani e wehe a pani ai. Ke wehe ʻia kekahi, pani ʻia nā nīnau ʻōpiʻi ʻē aʻe ma kona ʻaoʻao."
+        "description": "Hōʻike i kēia nīnau ma ke ʻano he lālani e wehe a pani ai. Ke wehe ʻia kekahi, pani ʻia nā nīnau ʻōpiʻi ʻē aʻe ma kona ʻaoʻao.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Hoʻomaka me ka ʻōpiʻi",
-        "description": "Ke hiki ke ʻōpiʻi, e hoʻomaka ma ke ʻano he lālani pani e hōʻike ana i ka nīnau a me kona kūlana wale nō."
+        "description": "Ke hiki ke ʻōpiʻi, e hoʻomaka ma ke ʻano he lālani pani e hōʻike ana i ka nīnau a me kona kūlana wale nō.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Inoa o ka hoʻokolohua",
-        "description": "Inoa hoʻokolohua i hoʻohana ʻia no ka hōʻike xAPI ma nā ʻōnaehana kālailai."
+        "description": "Inoa hoʻokolohua i hoʻohana ʻia no ka hōʻike xAPI ma nā ʻōnaehana kālailai.",
+        "property": "quizName"
       }
     ]
   }

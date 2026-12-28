@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Tarin Hotuna",
-    "description": "Tarin hotuna da ke gabatar da hotuna a tsarin grid, masonry, ko nunin faifai."
+    "description": "Wurin nuna hotuna da yake gabatar da su a tsarin grid, masonry, cikakken layi ko nunin silaidi."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Yanayin nuni",
         "description": "Yadda za a gabatar da hotunan a cikin tarin.",
         "options": {
           "grid": "Raga",
           "masonry": "Tsarin bulo",
+          "rows": "Cikakkun layuka",
           "gallery": "Tarin hotuna"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Fihirisa mai aiki",
-        "description": "Fihirisar hoton da za a fara da shi a yanayin tarin hotuna."
+        "description": "Fihirisar hoton da za a fara da shi a yanayin tarin hotuna.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Hotuna",
-        "description": "Hotunan da ke cikin taskar hotuna. Ba a gyara a nan: tsarin shafi yana amfani da shi don sanin waɗanne tubalan za a iya sauke a ciki."
+        "description": "Hotunan da ke cikin taskar hotuna. Ba a gyara a nan: tsarin shafi yana amfani da shi don sanin waɗanne tubalan za a iya sauke a ciki.",
+        "slot": ""
       }
     ]
   }

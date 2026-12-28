@@ -59,8 +59,20 @@
   "showFewer": "Az görkez",
   "comingSoon": "Ýakynda",
   "thresholds": "Çäkler",
-  "thresholdsTitle": "Çäkler häzirlikçe üýtgewsiz.",
+  "thresholdsTitle": "Näme gaty uzyn, gaty gysga ýa-da gaty köne hasaplanýar",
   "thresholdsInUse": "Tekst diwarynda her sözbaşa {perHeading} abzasdan köp bar; uzyn sahypada {longPage} ýa-da köp abzas bar; ýuka sahypada {thinWords} sözden az bar.",
   "thresholdsBody": "Olary her saýt üçin sazlap bolar.",
-  "noWeeks": "Hepde diýip atlandyrylan bölüm ýok."
+  "noWeeks": "Hepde diýip atlandyrylan bölüm ýok.",
+  "needsServer": "Serwer talap edýär",
+  "changeThresholds": "Üýtget",
+  "perHeadingLabel": "Her sözbaşa düşýän abzas",
+  "perHeadingHelp": "Mundan köpi tutuş tekst diwarydyr",
+  "longPageLabel": "Uzyn sahypadaky abzaslar",
+  "longPageHelp": "Şunça ýa-da köp",
+  "thinLabel": "Az mazmunly sahypadaky sözler",
+  "thinHelp": "Mundan az",
+  "oldLabel": "Sahypa köne bolýança ýyllar",
+  "oldHelp": "Täzelik bölüminde ulanylýar",
+  "veryOldLabel": "Sahypa gaty köne bolýança ýyllar",
+  "veryOldHelp": "Köne möhletinden ir bolmaly däl"
 }

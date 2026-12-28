@@ -2,6 +2,7 @@
   "keyNumbers": "主な数値",
   "flow": "流れ",
   "flowNote": "5 つのパートのうち ({n} レッスン全体)",
+  "flowNoteOne": "要素（全5要素中）、1レッスン内",
   "cadences": "締めくくりのあるレッスン",
   "cadencesNote": "正格終止で終わる",
   "rests": "休符",

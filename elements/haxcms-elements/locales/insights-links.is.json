@@ -101,5 +101,14 @@
   "result": "Niðurstaða",
   "noProblems": "Allir athugaðir ytri tenglar svöruðu.",
   "noOutsideToCheck": "Engir ytri tenglar til að athuga.",
-  "linkFindingsHint": "Úr tenglunum á hverri síðu og vistföngum síðna vefsins"
+  "linkFindingsHint": "Úr tenglunum á hverri síðu og vistföngum síðna vefsins",
+  "needsServer": "Þarfnast þjóns",
+  "recheckLabel": "Athuga ytri tengla aftur",
+  "recheckHelp": "Keyrir í bakgrunni þegar einhver sem getur breytt þessum vef opnar hann. Tenglar sem virkuðu en hættu því birtast í bjöllunni á stjórnborðinu.",
+  "recheckOff": "Aldrei",
+  "recheck7": "Í hverri viku",
+  "recheck30": "Í hverjum mánuði",
+  "recheck90": "Á 3 mánaða fresti",
+  "lastChecked": "Síðast athugað {date}",
+  "stoppedOn": "Hætti að virka {date}"
 }

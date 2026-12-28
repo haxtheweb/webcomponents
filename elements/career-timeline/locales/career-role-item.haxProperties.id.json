@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Judul"
+        "title": "Judul",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Tanggal Mulai"
+        "title": "Tanggal Mulai",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Tanggal Selesai (Opsional)"
+        "title": "Tanggal Selesai (Opsional)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Keterampilan Terkait",
-        "description": "Pilih tombol + untuk mulai menambahkan keterampilan"
+        "description": "Pilih tombol + untuk mulai menambahkan keterampilan",
+        "properties": [
+          {
+            "title": "Keterampilan",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

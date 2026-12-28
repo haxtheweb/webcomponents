@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Ressource-URL",
-        "description": "Adress vun der Websäit, déi agebett gëtt."
+        "description": "Adress vun der Websäit, déi agebett gëtt.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Héicht",
-        "description": "Héicht vun der agebetter Säit."
+        "description": "Héicht vun der agebetter Säit.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Breet",
-        "description": "Breet vun der agebetter Säit."
+        "description": "Breet vun der agebetter Säit.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fichier vum Labo-Fournisseur",
+        "description": "Fir e Labo am Browser: de Fichier vum Fournisseur, eng Adress, déi op /.well-known/lab-supplier.json ophält. Benotzt dann „D'Laboe préiwen“ am Block, fir een auszewielen. D'Léierend gesinn, wat de Labo brauch, a starten e selwer.",
+        "property": "manifest"
+      },
+      {
+        "title": "Labo",
+        "description": "Gëtt ausgefëllt, wann Dir e Labo am Block wielt.",
+        "property": "lab"
+      },
+      {
+        "title": "Versioun vum Labo",
+        "description": "Haalt de Labo op enger Versioun, zum Beispill 1.2.0. Eidel loosse fir seng aktuell Versioun.",
+        "property": "version"
+      },
+      {
         "title": "Formulairen erlaben",
-        "description": "Déi agebette Säit Formulairen ofschécke loossen."
+        "description": "Déi agebette Säit Formulairen ofschécke loossen.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Pop-ups erlaben",
-        "description": "Déi agebette Säit Pop-ups an nei Tabs opmaache loossen."
+        "description": "Déi agebette Säit Pop-ups an nei Tabs opmaache loossen.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Dialogen erlaben",
-        "description": "Déi agebette Säit Warn-, Bestätegungs- an Drockdialoge weise loossen."
+        "description": "Déi agebette Säit Warn-, Bestätegungs- an Drockdialoge weise loossen.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Downloaden erlaben",
-        "description": "Déi agebette Säit Fichieren eroflueden loossen."
+        "description": "Déi agebette Säit Fichieren eroflueden loossen.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Apps op dësem Computer erlaben",
-        "description": "Déi agebette Säit froe loossen, Apps um Computer oder am Netzwierk vum Besucher z'erreechen, wéi eng lokal KI. De Browser freet de Besucher als éischt."
+        "description": "Déi agebette Säit froe loossen, Apps um Computer oder am Netzwierk vum Besucher z'erreechen, wéi eng lokal KI. De Browser freet de Besucher als éischt.",
+        "property": "localNetwork"
       }
     ]
   }

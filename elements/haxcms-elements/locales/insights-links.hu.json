@@ -101,5 +101,14 @@
   "result": "Eredmény",
   "noProblems": "Minden ellenőrzött külső hivatkozás válaszolt.",
   "noOutsideToCheck": "Nincs ellenőrizendő külső hivatkozás.",
-  "linkFindingsHint": "Az egyes oldalak hivatkozásai és a webhely oldalainak címei alapján"
+  "linkFindingsHint": "Az egyes oldalak hivatkozásai és a webhely oldalainak címei alapján",
+  "needsServer": "Szervert igényel",
+  "recheckLabel": "Külső hivatkozások újraellenőrzése",
+  "recheckHelp": "A háttérben fut, amikor valaki megnyitja, aki szerkesztheti a webhelyet. A korábban működő, de leállt hivatkozások az irányítópult csengőjében jelennek meg.",
+  "recheckOff": "Soha",
+  "recheck7": "Hetente",
+  "recheck30": "Havonta",
+  "recheck90": "3 havonta",
+  "lastChecked": "Utolsó ellenőrzés: {date}",
+  "stoppedOn": "Nem működik ekkortól: {date}"
 }

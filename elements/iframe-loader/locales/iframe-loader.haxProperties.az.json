@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Resurs URL-i",
-        "description": "Yerləşdiriləcək veb səhifənin ünvanı."
+        "description": "Yerləşdiriləcək veb səhifənin ünvanı.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Hündürlük",
-        "description": "Yerləşdirilmiş səhifənin hündürlüyü."
+        "description": "Yerləşdirilmiş səhifənin hündürlüyü.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "En",
-        "description": "Yerləşdirilmiş səhifənin eni."
+        "description": "Yerləşdirilmiş səhifənin eni.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Laboratoriya təchizatçısının faylı",
+        "description": "Brauzer laboratoriyası üçün: təchizatçının faylı, /.well-known/lab-supplier.json ilə bitən ünvan. Sonra birini seçmək üçün blokda Laboratoriyaları yoxla seçimindən istifadə edin. Öyrənənlər laboratoriyaya nə lazım olduğunu görür və onu özləri başladır.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laboratoriya",
+        "description": "Blokda laboratoriya seçdikdə doldurulur.",
+        "property": "lab"
+      },
+      {
+        "title": "Laboratoriya versiyası",
+        "description": "Laboratoriyanı bir versiyada saxlayın, məsələn 1.2.0. Cari versiya üçün boş saxlayın.",
+        "property": "version"
+      },
+      {
         "title": "Formalara icazə ver",
-        "description": "Daxil edilmiş səhifəyə formaları göndərməyə icazə verin."
+        "description": "Daxil edilmiş səhifəyə formaları göndərməyə icazə verin.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Açılan pəncərələrə icazə ver",
-        "description": "Daxil edilmiş səhifəyə açılan pəncərələr və yeni tablar açmağa icazə verin."
+        "description": "Daxil edilmiş səhifəyə açılan pəncərələr və yeni tablar açmağa icazə verin.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Dialoqlara icazə ver",
-        "description": "Daxil edilmiş səhifəyə xəbərdarlıq, təsdiq və çap dialoqlarını göstərməyə icazə verin."
+        "description": "Daxil edilmiş səhifəyə xəbərdarlıq, təsdiq və çap dialoqlarını göstərməyə icazə verin.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Endirmələrə icazə ver",
-        "description": "Daxil edilmiş səhifəyə faylları endirməyə icazə verin."
+        "description": "Daxil edilmiş səhifəyə faylları endirməyə icazə verin.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Bu kompüterdəki tətbiqlərə icazə ver",
-        "description": "Daxil edilmiş səhifəyə ziyarətçinin öz kompüterində və ya şəbəkəsindəki tətbiqlərə, məsələn lokal süni intellektə, çatmaq üçün icazə istəməyə imkan verin. Brauzer əvvəlcə ziyarətçidən soruşur."
+        "description": "Daxil edilmiş səhifəyə ziyarətçinin öz kompüterində və ya şəbəkəsindəki tətbiqlərə, məsələn lokal süni intellektə, çatmaq üçün icazə istəməyə imkan verin. Brauzer əvvəlcə ziyarətçidən soruşur.",
+        "property": "localNetwork"
       }
     ]
   }

@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Typ danych wejściowych",
         "description": "Jak student zgłasza, jak mu idzie. Oba używają skali od 0 do 4 (ocena: F=0, D=1, C=2, B=3, A=4; nastrój: bardzo słabo=0 do świetnie=4).",
         "options": {
           "grade": "Ocena literowa",
           "mood": "Nastrój"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Pytanie",
-        "description": "Pytanie do studenta. Pozostaw puste, aby użyć wartości domyślnej dla danego typu danych."
+        "description": "Pytanie do studenta. Pozostaw puste, aby użyć wartości domyślnej dla danego typu danych.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Wskazówki",
-        "description": "Informacja zwrotna wyświetlana dla zakresu odpowiedzi. Używany jest pierwszy pasujący zakres."
+        "description": "Informacja zwrotna wyświetlana dla zakresu odpowiedzi. Używany jest pierwszy pasujący zakres.",
+        "properties": [
+          {
+            "title": "Wartość minimalna",
+            "description": "Najniższa odpowiedź (od 0 do 4), której dotyczy ta zachęta. Zostaw puste, aby nie ustawiać dolnej granicy.",
+            "property": "minValue"
+          },
+          {
+            "title": "Wartość maksymalna",
+            "description": "Najwyższa odpowiedź (od 0 do 4), której dotyczy ta zachęta. Zostaw puste, aby nie ustawiać górnej granicy.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Zachęta",
+            "description": "Informacja zwrotna lub sugestia wyświetlana uczniowi.",
+            "property": "nudge"
+          },
+          {
+            "title": "Link",
+            "description": "Opcjonalna strona do powtórki, np. node/15 lub pełny adres URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

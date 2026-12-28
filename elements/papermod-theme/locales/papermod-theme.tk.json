@@ -8,5 +8,18 @@
   "search": "Gözleg",
   "toggleDarkMode": "Garaňky režimi aç/ýap",
   "pageNavigation": "Sahypa nawigasiýasy",
-  "lastUpdated": "Soňky täzelenme"
+  "lastUpdated": "Soňky täzelenme",
+  "viewFullPhoto": "Suraty doly gör",
+  "moreFrom": "{title} bölüminden has köp",
+  "filterLinks": "Baglanyşyklary süz",
+  "noMatches": "Gabat gelýän baglanyşyk ýok.",
+  "slideLeft": "Öňki slaýd",
+  "slideRight": "Indiki slaýd",
+  "slideUp": "Bir dereje ýokary",
+  "slideDown": "Bir dereje aşak",
+  "slideCount": "Slaýd {at} / {of}",
+  "linkedFrom": "Bu ýere baglanyşyk berýänler",
+  "linksTo": "Baglanyşyk berýänleri",
+  "noLinks": "Entek hiç zat ýok.",
+  "connections": "Baglanyşyklar"
 }

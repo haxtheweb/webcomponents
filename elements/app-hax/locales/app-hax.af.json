@@ -188,5 +188,7 @@
   "selectedOnSave": "Gekies, geld wanneer jy stoor",
   "nothingAtAddressBefore": "Daar is geen werf of bladsy by",
   "nothingAtAddressAfter": " nie. Dit is dalk verkeerd getik, of die werf is dalk geargiveer. Jou werwe is hieronder.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Verander ’n werf se adres…",
+  "changeASiteAddressName": "Verander ’n werf se adres"
 }

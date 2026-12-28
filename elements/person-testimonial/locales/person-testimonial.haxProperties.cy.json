@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Delwedd",
-        "description": "Ychwanegu delwedd at y tysteb."
+        "description": "Ychwanegu delwedd at y tysteb.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Enw Llawn",
-        "description": "Enw'r person sy'n rhoi'r tysteb."
+        "description": "Enw'r person sy'n rhoi'r tysteb.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Swydd neu Deitl Swydd",
-        "description": "Swydd neu deitl swydd yr unigolyn."
+        "description": "Swydd neu deitl swydd yr unigolyn.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Dyfyniad",
-        "description": "Dyfyniad gan awdur y tysteb."
+        "description": "Dyfyniad gan awdur y tysteb.",
+        "slot": ""
+      },
+      {
+        "title": "Sêr",
+        "description": "Y sêr a roddodd yr unigolyn, o 1 i 5. Gadewch yn wag am ddim.",
+        "property": "rating"
+      },
+      {
+        "title": "O ble y daeth",
+        "description": "Y safle neu'r papur y daw'r dyfyniad ohono.",
+        "property": "source"
+      },
+      {
+        "title": "Dolen i'r gwreiddiol",
+        "description": "Cyfeiriad y dyfyniad lle cafodd ei bostio gyntaf.",
+        "property": "link"
       }
     ]
   }

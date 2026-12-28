@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Kuva",
-        "description": "Kuva, jolle oppijat sijoittavat tunnisteet."
+        "description": "Kuva, jolle oppijat sijoittavat tunnisteet.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Vaihtoehtoinen teksti",
-        "description": "Kuvailee kuvan niille, jotka eivät näe sitä. Älä paljasta, mihin tunnisteet kuuluvat."
+        "description": "Kuvailee kuvan niille, jotka eivät näe sitä. Älä paljasta, mihin tunnisteet kuuluvat.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Kuvan otsikko",
-        "description": "Lyhyt näkyvä otsikko kuvalle, näytetään sen yläpuolella."
+        "description": "Lyhyt näkyvä otsikko kuvalle, näytetään sen yläpuolella.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Kysymys",
-        "description": "Mitä oppijoita pyydetään tekemään tunnisteilla."
+        "description": "Mitä oppijoita pyydetään tekemään tunnisteilla.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Tunnisteet ja alueet",
-        "description": "Jokainen kohde on tunniste, jonka oppijat voivat sijoittaa. Anna tunnisteelle alueen nimi, niin sen alue tulee kuvaan; tunniste ilman alueen nimeä on ylimääräinen, joka ei kuulu mihinkään. Alueiden luvut ovat prosentteja kuvasta."
+        "description": "Jokainen kohde on tunniste, jonka oppijat voivat sijoittaa. Anna tunnisteelle alueen nimi, niin sen alue tulee kuvaan; tunniste ilman alueen nimeä on ylimääräinen, joka ei kuulu mihinkään. Alueiden luvut ovat prosentteja kuvasta.",
+        "properties": [
+          {
+            "title": "Nimiö",
+            "description": "Teksti, jonka oppijat sijoittavat.",
+            "property": "label"
+          },
+          {
+            "title": "Vyöhykkeen nimi",
+            "description": "Millä nimellä ruudunlukijat kutsuvat tämän nimiön vyöhykettä, esim. Yläkaistale. Kuvaile, missä se on, älä sitä, mitä siihen kuuluu. Jätä tyhjäksi ylimääräiselle nimiölle.",
+            "property": "zone"
+          },
+          {
+            "title": "Vasen (%)",
+            "description": "Vyöhykkeen etäisyys kuvan vasemmasta reunasta.",
+            "property": "x"
+          },
+          {
+            "title": "Ylä (%)",
+            "description": "Vyöhykkeen etäisyys kuvan yläreunasta.",
+            "property": "y"
+          },
+          {
+            "title": "Leveys (%)",
+            "description": "Vyöhykkeen leveys.",
+            "property": "width"
+          },
+          {
+            "title": "Korkeus (%)",
+            "description": "Vyöhykkeen korkeus.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Kuvateksti",
-        "description": "Valinnainen kuvateksti kuvan alla."
+        "description": "Valinnainen kuvateksti kuvan alla.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Yritykset",
-        "description": "Montako kertaa oppija voi tarkistaa. 0 tarkoittaa rajoittamatonta."
+        "description": "Montako kertaa oppija voi tarkistaa. 0 tarkoittaa rajoittamatonta.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Sekoita tunnisteet",
-        "description": "Näytä tunnisteet eri järjestyksessä joka käynnillä."
+        "description": "Näytä tunnisteet eri järjestyksessä joka käynnillä.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Kutistettava",
-        "description": "Näytä tämä kysymys avautuvana ja sulkeutuvana rivinä. Yhden avaaminen sulkee viereiset kutistettavat kysymykset."
+        "description": "Näytä tämä kysymys avautuvana ja sulkeutuvana rivinä. Yhden avaaminen sulkee viereiset kutistettavat kysymykset.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Aloita kutistettuna",
-        "description": "Kun kutistettava, aloita suljettuna rivinä, joka näyttää vain kysymyksen ja tilan."
+        "description": "Kun kutistettava, aloita suljettuna rivinä, joka näyttää vain kysymyksen ja tilan.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Arviointimuoto",
-        "description": "OER Schema: tämän arvioinnin arviointimuoto (esim. pisteet, kirjain, prosentti, suoritus)."
+        "description": "OER Schema: tämän arvioinnin arviointimuoto (esim. pisteet, kirjain, prosentti, suoritus).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Oppimistavoite",
-        "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite."
+        "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tietovisan nimi",
-        "description": "Tietovisan nimi, jota käytetään xAPI-tunnistukseen analytiikkajärjestelmissä."
+        "description": "Tietovisan nimi, jota käytetään xAPI-tunnistukseen analytiikkajärjestelmissä.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurssi",
-        "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu."
+        "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu.",
+        "property": "forCourse"
       }
     ]
   }

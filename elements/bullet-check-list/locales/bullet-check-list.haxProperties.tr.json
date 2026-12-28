@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Başlık",
-        "description": "Listenin adı. Onay kutusu grubunun etiketi olarak sesli okunur."
+        "description": "Listenin adı. Onay kutusu grubunun etiketi olarak sesli okunur.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Öğeler",
-        "description": "Her öğe bir onay kutusudur. İşaretli veya devre dışı öğeler okuyucular tarafından değiştirilemez."
+        "description": "Her öğe bir onay kutusudur. İşaretli veya devre dışı öğeler okuyucular tarafından değiştirilemez.",
+        "properties": [
+          {
+            "title": "Etiket",
+            "property": "label"
+          },
+          {
+            "title": "Önceden işaretli",
+            "description": "Tamamlanmış olarak gösterilir ve kilitlidir.",
+            "property": "checked"
+          },
+          {
+            "title": "Devre dışı",
+            "description": "Gösterilir ama okuyucular değiştiremez.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numaralı",
-        "description": "Madde işaretli yerine numaralı bir liste göster."
+        "description": "Madde işaretli yerine numaralı bir liste göster.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Durum",
         "description": "Renkleri stop-note ile eşleşecek şekilde değiştirir.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Onay",
           "warning": "Uyarı",
           "stop": "Dur"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Depolama kimliği",
-        "description": "Okuyucu ilerlemesini cihazlarında hatırlamak için kullanılan benzersiz kimlik. Otomatik oluşturulur; yalnızca listeler arasında ilerlemeyi paylaşmak veya sıfırdan başlamak için değiştirin."
+        "description": "Okuyucu ilerlemesini cihazlarında hatırlamak için kullanılan benzersiz kimlik. Otomatik oluşturulur; yalnızca listeler arasında ilerlemeyi paylaşmak veya sıfırdan başlamak için değiştirin.",
+        "property": "storageId"
       }
     ]
   }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Qiymət siyahısının elementi",
+    "description": "Bir şey və onun qiyməti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ad",
+        "description": "Onun adı.",
+        "property": "name"
+      },
+      {
+        "title": "Qiymət",
+        "description": "Görünməli olduğu kimi: $14, $30-dan, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Qeyd",
+        "description": "Addan sonra qısa sözlər, məsələn vegetarian və ya acılı.",
+        "property": "note"
+      },
+      {
+        "title": "Satılıb qurtarıb",
+        "description": "Üzərindən xətt çəkilmiş halda siyahıdakı yerini saxlayır.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

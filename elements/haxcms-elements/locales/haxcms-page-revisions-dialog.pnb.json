@@ -149,5 +149,10 @@
   "yesterday": "کل",
   "restoreRecordedMessage": "صفحے دا ورژن بحال ہو گیا: {title}، {when} والا ورژن",
   "savedWithOtherPages": "دوجے صفحیاں دیاں تبدیلیاں نال اکٹھا محفوظ ہویا",
-  "pageNotInSite": "اجیہا صفحہ جو ہُݨ سائٹ وچ نہیں"
+  "pageNotInSite": "اجیہا صفحہ جو ہُݨ سائٹ وچ نہیں",
+  "opFile": "فائل وچ تبدیلی",
+  "addedWordsOne": "+1 لفظ",
+  "removedWordsOne": "−1 لفظ",
+  "addedLinesOne": "+1 لائن",
+  "removedLinesOne": "−1 لائن"
 }

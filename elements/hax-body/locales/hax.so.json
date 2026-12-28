@@ -152,6 +152,8 @@
   "typeForQuickActions": "Qor '/' ficillo degdeg ah",
   "addBlockHere": "Halkan ku dar block (/)",
   "leaveEditingHint": "Tafatir. Tab wuxuu gudaha u riixaa qoraalka. Si aad uga baxdo aagga tafatirka, riix Escape, kadibna Tab.",
+  "blockAdded": "{block} waa lagu daray",
+  "blocksAdded": "Baloogyada lagu daray: {count}",
   "uploadSuccessful": "Soo rarku wuu guulaystay!",
   "cantHandleLinkType": "Waan ka xumahay, HAX weli ma yaqaan sida loo maareeyo nooca xiriirkaas.",
   "pickHowToPresent": "Dooro sida loo soo bandhigayo {type}-kan",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Naqshadda \"{title}\" waa la kaydiyay 1 fayl ({where})",
   "templateSavedInWithFiles": "Naqshadda \"{title}\" waa la kaydiyay {count} fayl ({where})",
   "templateSavedInWithoutFiles": "Naqshadda \"{title}\" waa la kaydiyay ({where}), laakiin faylasheeda maya: {message}",
-  "uploadTooLarge": "faylku waa {size} MB, goobtanna waxay aqbashaa faylal ilaa {max} MB"
+  "uploadTooLarge": "faylku waa {size} MB, goobtanna waxay aqbashaa faylal ilaa {max} MB",
+  "whatShouldHappenWithImages": "Maxaa lagu sameeyaa sawirradan?",
+  "imagesDropCancelled": "Sawirrada waxaa loo soo shubay faylasha goobtaada laakiin bogga lama saarin.",
+  "noBlocksMatch": "Ma jiraan baloogyo u dhigma \"{text}\"",
+  "blocksShown": "Baloogyada la muujiyay: {count}",
+  "openFolderTitle": "Fur galka",
+  "openFolder": "Fur galka {name}",
+  "folderEmpty": "Galkani waa madhan yahay. Kor ku rid faylal si aad halkan ugu shubto.",
+  "folderFiles": "{n} fayl",
+  "uploadToFolder": "Ku shub galka"
 }

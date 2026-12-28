@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Bildo",
-        "description": "La bildo, sur kiun lernantoj metas etikedojn."
+        "description": "La bildo, sur kiun lernantoj metas etikedojn.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternativa teksto",
-        "description": "Priskribas la bildon por homoj, kiuj ne povas vidi ĝin. Ne malkaŝu, kien la etikedoj iras."
+        "description": "Priskribas la bildon por homoj, kiuj ne povas vidi ĝin. Ne malkaŝu, kien la etikedoj iras.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Bilda titolo",
-        "description": "Mallonga videbla titolo por la bildo, montrata super ĝi."
+        "description": "Mallonga videbla titolo por la bildo, montrata super ĝi.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Demando",
-        "description": "Kion lernantoj devas fari per la etikedoj."
+        "description": "Kion lernantoj devas fari per la etikedoj.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etikedoj kaj zonoj",
-        "description": "Ĉiu ero estas etikedo, kiun lernantoj povas meti. Donu al etikedo zonan nomon por meti ĝian zonon sur la bildon; etikedo sen zona nomo estas kroma, kiu apartenas nenien. Zonaj nombroj estas procentoj de la bildo."
+        "description": "Ĉiu ero estas etikedo, kiun lernantoj povas meti. Donu al etikedo zonan nomon por meti ĝian zonon sur la bildon; etikedo sen zona nomo estas kroma, kiu apartenas nenien. Zonaj nombroj estas procentoj de la bildo.",
+        "properties": [
+          {
+            "title": "Etikedo",
+            "description": "La teksto, kiun lernantoj lokas.",
+            "property": "label"
+          },
+          {
+            "title": "Nomo de la zono",
+            "description": "Kiel ekranlegiloj nomas la zonon de ĉi tiu etikedo, ekzemple Supra strio. Priskribu kie ĝi estas, ne kio iras tien. Lasu malplena por kroma etikedo.",
+            "property": "zone"
+          },
+          {
+            "title": "Maldekstre (%)",
+            "description": "Distanco de la zono de la maldekstra rando de la bildo.",
+            "property": "x"
+          },
+          {
+            "title": "Supre (%)",
+            "description": "Distanco de la zono de la supra rando de la bildo.",
+            "property": "y"
+          },
+          {
+            "title": "Larĝo (%)",
+            "description": "Larĝo de la zono.",
+            "property": "width"
+          },
+          {
+            "title": "Alto (%)",
+            "description": "Alto de la zono.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Bildoteksto",
-        "description": "Nedeviga bildoteksto montrata sub la bildo."
+        "description": "Nedeviga bildoteksto montrata sub la bildo.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Provoj",
-        "description": "Kiom da fojoj lernanto povas kontroli. 0 signifas senlime."
+        "description": "Kiom da fojoj lernanto povas kontroli. 0 signifas senlime.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Miksi etikedojn",
-        "description": "Montri la etikedojn en malsama ordo ĉe ĉiu vizito."
+        "description": "Montri la etikedojn en malsama ordo ĉe ĉiu vizito.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Faldebla",
-        "description": "Montri ĉi tiun demandon kiel vicon, kiu malfermiĝas kaj fermiĝas. Malfermi unu fermas la aliajn faldeblajn demandojn apud ĝi."
+        "description": "Montri ĉi tiun demandon kiel vicon, kiu malfermiĝas kaj fermiĝas. Malfermi unu fermas la aliajn faldeblajn demandojn apud ĝi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Komenci faldita",
-        "description": "Se faldebla, komenci kiel fermita vico, kiu montras nur la demandon kaj ĝian staton."
+        "description": "Se faldebla, komenci kiel fermita vico, kiu montras nur la demandon kaj ĝian staton.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Taksada formato",
-        "description": "OER Schema: taksada formato por ĉi tiu takso (ekz. poentoj, litero, procento, kompletigo)."
+        "description": "OER Schema: taksada formato por ĉi tiu takso (ekz. poentoj, litero, procento, kompletigo).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lerncelo",
-        "description": "OER Schema: lerncelo asociita kun ĉi tiu takso."
+        "description": "OER Schema: lerncelo asociita kun ĉi tiu takso.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nomo de la kvizo",
-        "description": "Nomo de la kvizo uzata por xAPI-identigo en analizaj sistemoj."
+        "description": "Nomo de la kvizo uzata por xAPI-identigo en analizaj sistemoj.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurso",
-        "description": "OER Schema: kurso, por kiu ĉi tiu takso estas celita."
+        "description": "OER Schema: kurso, por kiu ĉi tiu takso estas celita.",
+        "property": "forCourse"
       }
     ]
   }

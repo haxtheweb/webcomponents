@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titulli",
-        "description": "Kërkesa e shfaqur në kokë, për shembull: Përputh termin me funksionin e tij."
+        "description": "Kërkesa e shfaqur në kokë, për shembull: Përputh termin me funksionin e tij.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Çiftet",
-        "description": "Çdo çift janë dy letra që shkojnë bashkë, zakonisht një term dhe kuptimi i tij. Një anë kërkon tekst, imazh ose të dyja."
+        "description": "Çdo çift janë dy letra që shkojnë bashkë, zakonisht një term dhe kuptimi i tij. Një anë kërkon tekst, imazh ose të dyja.",
+        "properties": [
+          {
+            "title": "Teksti i kartës së parë",
+            "description": "Për shembull termi.",
+            "property": "a"
+          },
+          {
+            "title": "Imazhi i kartës së parë",
+            "description": "Imazh i vogël opsional.",
+            "property": "aImage"
+          },
+          {
+            "title": "Përshkrimi i imazhit të kartës së parë",
+            "description": "Tekst alternativ për imazhin. I nevojshëm kur karta nuk ka tekst.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Teksti i kartës së dytë",
+            "description": "Për shembull kuptimi.",
+            "property": "b"
+          },
+          {
+            "title": "Imazhi i kartës së dytë",
+            "description": "Imazh i vogël opsional.",
+            "property": "bImage"
+          },
+          {
+            "title": "Përshkrimi i imazhit të kartës së dytë",
+            "description": "Tekst alternativ për imazhin. I nevojshëm kur karta nuk ka tekst.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Ngjyra theksuese",
-        "description": "Ngjyrë opsionale për etiketën e kokës, pjesën e pasme të letrave dhe butonin."
+        "description": "Ngjyrë opsionale për etiketën e kokës, pjesën e pasme të letrave dhe butonin.",
+        "property": "accentColor"
       }
     ]
   }

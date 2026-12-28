@@ -56,8 +56,19 @@
   "folderFlagged": "Athuga",
   "folderFlaggedLabel": "síður sem eru ekki í nefndri möppu",
   "noFolders": "Engar síður til að flokka enn.",
-  "laterTitle": "Seinna, með innsýnarveitu á þjóni",
-  "laterHistory": "Vistaðar niðurstöður og saga",
-  "laterSchedule": "Áætlaðar endurskannanir",
-  "laterCli": "Sama skýrsla úr skipanalínunni"
+  "laterTitle": "Síðar",
+  "laterHistory": "Fyrri skannanir",
+  "laterSchedule": "Sjálfvirk endurskönnun",
+  "laterCli": "Sama skýrsla úr skipanalínunni",
+  "needsServer": "Þarfnast þjóns",
+  "pastScans": "Fyrri skannanir",
+  "pastScansHint": "Heildartölur hverrar skönnunar á öllum vefnum, ein á dag",
+  "measureScore": "Heilsa vefs",
+  "measureFix": "Síðuathugun: þarf að laga",
+  "rescanLabel": "Skanna aftur",
+  "rescanHelp": "Keyrir í bakgrunni þegar einhver opnar vefinn til að breyta honum og síðasta skönnun er orðin svona gömul.",
+  "rescanOff": "Aðeins þegar ég bið um það",
+  "rescanDay": "Eftir einn dag",
+  "rescanWeek": "Eftir eina viku",
+  "rescanMonth": "Eftir 30 daga"
 }

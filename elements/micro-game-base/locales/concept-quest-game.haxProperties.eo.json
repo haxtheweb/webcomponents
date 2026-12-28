@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Titolo de la serĉo"
+        "title": "Titolo de la serĉo",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Serĉo",
-        "description": "La peto montrata sur la komenca ekrano. Diru al la ludanto por kio utilas la vojaĝo."
+        "description": "La peto montrata sur la komenca ekrano. Diru al la ludanto por kio utilas la vojaĝo.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Konceptoj",
-        "description": "Ĉiu koncepto estas domo kun monstro."
+        "description": "Ĉiu koncepto estas domo kun monstro.",
+        "properties": [
+          {
+            "title": "Nomo",
+            "property": "label"
+          },
+          {
+            "title": "Mallonga frazo montrata post kiam ĝi estas malŝlosita",
+            "property": "link"
+          },
+          {
+            "title": "Kio ĝi estas",
+            "description": "Montrata kiam la domo malŝlosiĝas kaj en la ripeta listo.",
+            "property": "text"
+          },
+          {
+            "title": "Demando",
+            "description": "Demandata kiam la koncepto trovas vin. Lasu malplena por demandi, kiu priskribo apartenas al ĝi.",
+            "property": "question"
+          },
+          {
+            "title": "Elektebloj, po unu en linio",
+            "description": "Metu la ĜUSTAN respondon en la unuan linion. La ludo miksas ilin.",
+            "property": "choices"
+          },
+          {
+            "title": "Aludo post malĝusta respondo",
+            "property": "hint"
+          },
+          {
+            "title": "Ligilo por lerni pli",
+            "description": "Nedeviga. Komenciĝas per https:// aŭ /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Meza etikedo",
-        "description": "La ideo, al kiu ĉiuj konceptoj sumiĝas."
+        "description": "La ideo, al kiu ĉiuj konceptoj sumiĝas.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Post la ludo",
-        "description": "Libervola. Anstataŭigas la kopiindan skatolon sur la fina panelo per via propra enhavo, ekzemple sekva paŝo aŭ ligilo."
+        "description": "Libervola. Anstataŭigas la kopiindan skatolon sur la fina panelo per via propra enhavo, ekzemple sekva paŝo aŭ ligilo.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Aldonaj butonoj post la ludo",
-        "description": "Libervola. Butonoj aŭ ligiloj montrataj apud Ludi denove sur la fina panelo."
+        "description": "Libervola. Butonoj aŭ ligiloj montrataj apud Ludi denove sur la fina panelo.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Koroj",
-        "description": "Malĝustaj respondoj antaŭ ol la koncepto forkuras."
+        "description": "Malĝustaj respondoj antaŭ ol la koncepto forkuras.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Greno de la figuro",
-        "description": "Ajna teksto. La sama greno ĉiam kreas la saman figuron. Ĝi estas la sama greno, kiun uzas la HAX-avataro."
+        "description": "Ajna teksto. La sama greno ĉiam kreas la saman figuron. Ĝi estas la sama greno, kiun uzas la HAX-avataro.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Uzi la figuron de la salutinta persono",
-        "description": "Kiam iu estas salutinta en HAX, la figuro aspektas kiel ties propra avataro. Ĉiuj aliaj vidas la supran grenon."
+        "description": "Kiam iu estas salutinta en HAX, la figuro aspektas kiel ties propra avataro. Ĉiuj aliaj vidas la supran grenon.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Ĉapelo de la figuro",
         "options": {
           "none": "Neniu",
@@ -67,37 +100,38 @@
           "party": "Festo",
           "pirate": "Pirato",
           "watermelon": "Akvomelono"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Titolo de la fino"
+        "title": "Titolo de la fino",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Mesaĝo de la fino"
+        "title": "Mesaĝo de la fino",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Linio super la peto",
-        "description": "Lasu malplena por la implicita linio."
+        "description": "Lasu malplena por la implicita linio.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Peto por kopii",
-        "description": "Montrata sur la fina panelo kun kopia butono. Malplenigu por kaŝi la skatolon."
+        "description": "Montrata sur la fina panelo kun kopia butono. Malplenigu por kaŝi la skatolon.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nomo de la ludo",
-        "description": "Nomas ĉi tiun ludon en progresaj eventoj kaj en OER Schema marko."
+        "description": "Nomas ĉi tiun ludon en progresaj eventoj kaj en OER Schema marko.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Id de la ludo",
-        "description": "Libervola. Distingas ĉi tiun ludon de aliaj sur la paĝo en progresaj eventoj."
+        "description": "Libervola. Distingas ĉi tiun ludon de aliaj sur la paĝo en progresaj eventoj.",
+        "property": "gameId"
       }
     ]
   }

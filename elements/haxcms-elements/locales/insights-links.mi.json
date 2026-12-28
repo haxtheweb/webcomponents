@@ -101,5 +101,14 @@
   "result": "Hua",
   "noProblems": "I whakautu ia hononga ā-waho kua arowhaitia.",
   "noOutsideToCheck": "Kāore he hononga ā-waho hei arowhai.",
-  "linkFindingsHint": "Mai i ngā hononga i ia whārangi me ngā wāhitau o ngā whārangi o te pae"
+  "linkFindingsHint": "Mai i ngā hononga i ia whārangi me ngā wāhitau o ngā whārangi o te pae",
+  "needsServer": "E hiahia tūmau ana",
+  "recheckLabel": "Arowhaitia anō ngā hononga ā-waho",
+  "recheckHelp": "Ka rere i muri ina huakina e tētahi ka āhei ki te whakatika i tēnei pae. Ka puta ngā hononga i mahi, ā, kua mutu, ki te pere i te papatohu.",
+  "recheckOff": "Kāore rawa",
+  "recheck7": "Ia wiki",
+  "recheck30": "Ia marama",
+  "recheck90": "Ia 3 marama",
+  "lastChecked": "Arowhai whakamutunga {date}",
+  "stoppedOn": "I mutu te mahi {date}"
 }

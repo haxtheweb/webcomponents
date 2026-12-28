@@ -1,0 +1,15 @@
+{
+  "hours": "营业时间",
+  "visit": "欢迎光临",
+  "contact": "联系我们",
+  "openUntil": "营业至 {time}",
+  "opensToday": "已打烊，{time} 开门",
+  "opensTomorrow": "已打烊，明天 {time} 开门",
+  "opensOn": "已打烊，{day} {time} 开门",
+  "closed": "已打烊",
+  "getDirections": "获取路线",
+  "mapOf": "{place} 的地图",
+  "nothingYet": "在本页或页脚添加“商家信息”块，其详细信息就会显示在这里。",
+  "readReviews": "阅读我们的评价",
+  "readReviewsOn": "在 {site} 上阅读我们的评价"
+}

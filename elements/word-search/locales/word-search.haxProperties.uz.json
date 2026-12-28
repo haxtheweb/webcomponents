@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Sarlavha",
-        "description": "O‘quvchilardan nimani topish so‘raladi, sarlavhada ko‘rsatiladi."
+        "description": "O‘quvchilardan nimani topish so‘raladi, sarlavhada ko‘rsatiladi.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "So‘zlar",
-        "description": "Yashiriladigan so‘zlar. Bo‘shliqlar va tinish belgilari to‘rga kiritilmaydi. Sig‘magan so‘zlar tahrirlash paytida ro‘yxatlanadi va o‘quvchilar uchun chiqarib tashlanadi."
+        "description": "Yashiriladigan so‘zlar. Bo‘shliqlar va tinish belgilari to‘rga kiritilmaydi. Sig‘magan so‘zlar tahrirlash paytida ro‘yxatlanadi va o‘quvchilar uchun chiqarib tashlanadi.",
+        "properties": [
+          {
+            "title": "Soʻz",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "To‘r o‘lchami",
-        "description": "Har bir tomondagi harflar, 4 dan 16 gacha. Eng uzun so‘zga moslash uchun bo‘sh qoldiring (12 gacha). 12 dan ortig‘i telefonda yon tomonga aylanadi."
+        "description": "Har bir tomondagi harflar, 4 dan 16 gacha. Eng uzun so‘zga moslash uchun bo‘sh qoldiring (12 gacha). 12 dan ortig‘i telefonda yon tomonga aylanadi.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Diagonal so‘zlar",
-        "description": "So‘zlarni diagonal ham yashirish. Qiyinroq."
+        "description": "So‘zlarni diagonal ham yashirish. Qiyinroq.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Teskari so‘zlar",
-        "description": "Teskari yozilgan so‘zlarni ham yashirish. Qiyinroq."
+        "description": "Teskari yozilgan so‘zlarni ham yashirish. Qiyinroq.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Urg‘u rangi",
-        "description": "Sarlavha belgisi, tanlangan birinchi harf va tugma uchun ixtiyoriy rang."
+        "description": "Sarlavha belgisi, tanlangan birinchi harf va tugma uchun ixtiyoriy rang.",
+        "property": "accentColor"
       }
     ]
   }

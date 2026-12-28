@@ -36,5 +36,9 @@
   "close": "إغلاق",
   "levelInfo": "معلومات",
   "levelWarn": "تحذير",
-  "levelError": "خطأ"
+  "levelError": "خطأ",
+  "leaveTitle": "هل تريد المغادرة مع وجود تغييرات غير محفوظة؟",
+  "leaveText": "لم يُحفظ ما غيّرته في هذه الشاشة.",
+  "stay": "البقاء",
+  "discardAndLeave": "تجاهل التغييرات"
 }

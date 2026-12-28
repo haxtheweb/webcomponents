@@ -149,5 +149,10 @@
   "yesterday": "Kemarin",
   "restoreRecordedMessage": "Revisi halaman dipulihkan: {title}, versi dari {when}",
   "savedWithOtherPages": "Disimpan bersama perubahan pada halaman lain",
-  "pageNotInSite": "Halaman yang tidak lagi ada di situs"
+  "pageNotInSite": "Halaman yang tidak lagi ada di situs",
+  "opFile": "Perubahan file",
+  "addedWordsOne": "+1 kata",
+  "removedWordsOne": "−1 kata",
+  "addedLinesOne": "+1 baris",
+  "removedLinesOne": "−1 baris"
 }

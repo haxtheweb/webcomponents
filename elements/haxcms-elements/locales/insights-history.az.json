@@ -1,0 +1,11 @@
+{
+  "noScans": "Hələ saxlanılmış skan yoxdur. İlkini saxlamaq üçün bütün saytı skan edin.",
+  "oneScan": "İlk skan {date} tarixində saxlanılıb. Dəyişikliklər başqa gündəki skandan sonra görünür.",
+  "since": "{date} tarixindən bəri",
+  "noChange": "Dəyişiklik yoxdur",
+  "better": "daha yaxşı",
+  "worse": "daha pis",
+  "table": "Saxlanılmış bütün skanlar",
+  "tableRecent": "Saxlanılmış son {n} skan",
+  "date": "Tarix"
+}

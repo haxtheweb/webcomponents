@@ -37,6 +37,7 @@
   "schema": "Skjemakontrakter",
   "rel": "Relasjoner",
   "dragHint": "Dra for å panorere · knip eller Ctrl + rull for å zoome",
+  "tileKeys": "Piltastene går fra brikke til brikke",
   "prerelease": "Forhåndsutgivelse",
   "planned": "Planlagt",
   "gap": "Mangel",

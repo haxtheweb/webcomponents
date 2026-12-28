@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Képgaléria",
-    "description": "Galéria, amely rácsos, falazott vagy diavetítéses elrendezésben jeleníti meg a képeket."
+    "description": "Galéria, amely a képeket rácsban, mozaikban, teljes szélességű sorokban vagy diavetítésként mutatja."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Megjelenítési mód",
         "description": "A képek megjelenítésének módja a galériában.",
         "options": {
           "grid": "Rács",
           "masonry": "Falazott",
+          "rows": "Teljes sorok",
           "gallery": "Galéria"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktív index",
-        "description": "A galéria módban kezdő aktív kép indexe."
+        "description": "A galéria módban kezdő aktív kép indexe.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Képek",
-        "description": "A galéria képei. Itt nem szerkeszthető: az oldalvázlat ebből tudja, mely blokkok ejthetők bele."
+        "description": "A galéria képei. Itt nem szerkeszthető: az oldalvázlat ebből tudja, mely blokkok ejthetők bele.",
+        "slot": ""
       }
     ]
   }

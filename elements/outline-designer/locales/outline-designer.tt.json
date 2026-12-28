@@ -138,5 +138,7 @@
   "undoAction": "Кире кайтару: {action}",
   "undone": "Кире кайтарылды: {action}",
   "unlockedPage": "{title} бикләнмәгән",
-  "withSubpages": "{count} эчке бит белән"
+  "withSubpages": "{count} эчке бит белән",
+  "pageCountOne": "1 бит",
+  "unpublished": "Бастырылмаган"
 }

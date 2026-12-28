@@ -59,8 +59,20 @@
   "showFewer": "Arată mai puține",
   "comingSoon": "În curând",
   "thresholds": "Praguri",
-  "thresholdsTitle": "Pragurile sunt fixe deocamdată.",
+  "thresholdsTitle": "Ce înseamnă prea lung, prea sărac sau prea vechi",
   "thresholdsInUse": "Un zid de text are mai mult de {perHeading} paragrafe per titlu; o pagină lungă are {longPage} sau mai multe paragrafe; o pagină săracă are sub {thinWords} cuvinte.",
   "thresholdsBody": "Vor putea fi ajustate pentru fiecare site.",
-  "noWeeks": "Nicio secțiune nu este denumită ca săptămână."
+  "noWeeks": "Nicio secțiune nu este denumită ca săptămână.",
+  "needsServer": "Necesită un server",
+  "changeThresholds": "Schimbă",
+  "perHeadingLabel": "Paragrafe pe titlu",
+  "perHeadingHelp": "Peste acest număr este un zid de text",
+  "longPageLabel": "Paragrafe într-o pagină lungă",
+  "longPageHelp": "Atâtea sau mai multe",
+  "thinLabel": "Cuvinte într-o pagină săracă",
+  "thinHelp": "Mai puține de atât",
+  "oldLabel": "Ani până când o pagină este veche",
+  "oldHelp": "Folosit în Actualitate",
+  "veryOldLabel": "Ani până când o pagină este foarte veche",
+  "veryOldHelp": "Nu mai devreme de „veche”"
 }

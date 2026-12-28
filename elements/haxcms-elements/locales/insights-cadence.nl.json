@@ -2,6 +2,7 @@
   "keyNumbers": "Kerncijfers",
   "flow": "Verloop",
   "flowNote": "van de vijf delen, over {n} lessen",
+  "flowNoteOne": "van de vijf onderdelen, verdeeld over 1 les",
   "cadences": "Lessen die afsluiten",
   "cadencesNote": "eindigen op een authentieke cadens",
   "rests": "Rusten",

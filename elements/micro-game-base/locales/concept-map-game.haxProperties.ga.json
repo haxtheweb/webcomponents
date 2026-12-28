@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Ceannteideal an chuardaigh"
+        "title": "Ceannteideal an chuardaigh",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Cuardach",
-        "description": "An leid a thaispeántar ar an scáileán tosaigh. Inis don imreoir cad chuige an turas."
+        "description": "An leid a thaispeántar ar an scáileán tosaigh. Inis don imreoir cad chuige an turas.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Coincheapa",
-        "description": "Is leacán ar an mapa gach coincheap."
+        "description": "Is leacán ar an mapa gach coincheap.",
+        "properties": [
+          {
+            "title": "Ainm",
+            "property": "label"
+          },
+          {
+            "title": "Litreacha na tíle",
+            "description": "Suas le 3 charachtar ar an tíl. Fág folamh chun an chéad litir a úsáid.",
+            "property": "glyph"
+          },
+          {
+            "title": "Frása gearr a thaispeántar tar éis é a aimsiú",
+            "property": "link"
+          },
+          {
+            "title": "Cad é",
+            "description": "Abairt nó dhó a thaispeántar nuair a bhaineann an carachtar leis.",
+            "property": "text"
+          },
+          {
+            "title": "Nasc le tuilleadh a fhoghlaim",
+            "description": "Roghnach. Seoladh gréasáin a thosaíonn le https:// nó /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Lipéad lárnach",
-        "description": "An smaoineamh a gcuireann na coincheapa go léir suas leis."
+        "description": "An smaoineamh a gcuireann na coincheapa go léir suas leis.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Tar éis an chluiche",
-        "description": "Roghnach. Cuireann sé d'ábhar féin in ionad an bhosca cóipeála leide ar an bpainéal deiridh, mar chéim eile nó nasc."
+        "description": "Roghnach. Cuireann sé d'ábhar féin in ionad an bhosca cóipeála leide ar an bpainéal deiridh, mar chéim eile nó nasc.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Cnaipí breise tar éis an chluiche",
-        "description": "Roghnach. Cnaipí nó naisc a thaispeántar le hais Imir arís ar an bpainéal deiridh."
+        "description": "Roghnach. Cnaipí nó naisc a thaispeántar le hais Imir arís ar an bpainéal deiridh.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Síol an charachtair",
-        "description": "Aon téacs. Cruthaíonn an síol céanna an carachtar céanna i gcónaí. Is é seo an síol céanna a úsáideann avatar HAX."
+        "description": "Aon téacs. Cruthaíonn an síol céanna an carachtar céanna i gcónaí. Is é seo an síol céanna a úsáideann avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Úsáid carachtar an duine atá sínithe isteach",
-        "description": "Nuair a bhíonn duine éigin sínithe isteach in HAX, bíonn cuma a avatar féin ar an gcarachtar. Feiceann gach duine eile an síol thuas."
+        "description": "Nuair a bhíonn duine éigin sínithe isteach in HAX, bíonn cuma a avatar féin ar an gcarachtar. Feiceann gach duine eile an síol thuas.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hata an charachtair",
         "options": {
           "none": "Ceann ar bith",
@@ -62,37 +86,38 @@
           "party": "Cóisir",
           "pirate": "Foghlaí mara",
           "watermelon": "Mealbhacan uisce"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Ceannteideal deiridh"
+        "title": "Ceannteideal deiridh",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Teachtaireacht dheiridh"
+        "title": "Teachtaireacht dheiridh",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Líne os cionn na leide",
-        "description": "Fág folamh don líne réamhshocraithe."
+        "description": "Fág folamh don líne réamhshocraithe.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Leid le cóipeáil",
-        "description": "Taispeántar ar an bpainéal deiridh é le cnaipe cóipeála. Glan é chun an bosca a cheilt."
+        "description": "Taispeántar ar an bpainéal deiridh é le cnaipe cóipeála. Glan é chun an bosca a cheilt.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Ainm an chluiche",
-        "description": "Ainmníonn sé an cluiche seo i bhfeidhmeanna dul chun cinn agus i marcáil OER Schema."
+        "description": "Ainmníonn sé an cluiche seo i bhfeidhmeanna dul chun cinn agus i marcáil OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID an chluiche",
-        "description": "Roghnach. Idirdhealaíonn sé an cluiche seo ó chluichí eile ar an leathanach i bhfeidhmeanna dul chun cinn."
+        "description": "Roghnach. Idirdhealaíonn sé an cluiche seo ó chluichí eile ar an leathanach i bhfeidhmeanna dul chun cinn.",
+        "property": "gameId"
       }
     ]
   }

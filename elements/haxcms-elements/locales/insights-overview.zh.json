@@ -56,8 +56,19 @@
   "folderFlagged": "需检查",
   "folderFlaggedLabel": "不在命名文件夹中的页面",
   "noFolders": "还没有可分组的页面。",
-  "laterTitle": "以后通过服务器端分析服务提供",
-  "laterHistory": "保存的结果和历史记录",
-  "laterSchedule": "定期重新扫描",
-  "laterCli": "从命令行获取同样的报告"
+  "laterTitle": "稍后",
+  "laterHistory": "历史扫描",
+  "laterSchedule": "自动重新扫描",
+  "laterCli": "从命令行获取同样的报告",
+  "needsServer": "需要服务器",
+  "pastScans": "历史扫描",
+  "pastScansHint": "每次全站扫描的总计，每天一次",
+  "measureScore": "站点健康状况",
+  "measureFix": "页面检查：待修复",
+  "rescanLabel": "重新扫描",
+  "rescanHelp": "当有人打开此站点进行编辑且上次扫描已超过此时长时，在后台运行。",
+  "rescanOff": "仅在我要求时",
+  "rescanDay": "一天后",
+  "rescanWeek": "一周后",
+  "rescanMonth": "30 天后"
 }

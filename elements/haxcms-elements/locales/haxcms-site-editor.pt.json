@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "As edições que este navegador guardou para {title} serão removidas. A página salva continua como está.",
   "keptEditsDiscarded": "Edições não salvas de {title} descartadas",
   "pageNotSaved": "Esta página não foi salva: o servidor não conseguiu salvá-la. Suas edições ficam guardadas neste navegador.",
-  "pageNotSavedReason": "Esta página não foi salva: {reason} Suas edições ficam guardadas neste navegador."
+  "pageNotSavedReason": "Esta página não foi salva: {reason} Suas edições ficam guardadas neste navegador.",
+  "createdPages": "{count} páginas criadas",
+  "pageMovedUp": "Página movida para cima",
+  "pageMovedDown": "Página movida para baixo",
+  "pageMovedIn": "Página movida um nível para dentro",
+  "pageMovedOut": "Página movida um nível para fora",
+  "pageMoved": "Página movida",
+  "regionsNotShown": "{theme} não mostra estas regiões: {regions}. O que há nelas é mantido e volta a aparecer em um tema que as tenha.",
+  "seeRegions": "Ver regiões"
 }

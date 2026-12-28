@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "업체 정보",
+    "description": "소규모 업체의 영업시간, 주소, 전화번호, 주문 링크입니다. 바닥글에 한 번 넣으면 모든 페이지에 표시됩니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "상호",
+        "description": "간판에 적힌 이름입니다.",
+        "property": "name"
+      },
+      {
+        "title": "업종",
+        "description": "검색 엔진에 어떤 업체인지 알려 줍니다.",
+        "options": {
+          "LocalBusiness": "지역 업체",
+          "Restaurant": "음식점",
+          "CafeOrCoffeeShop": "카페 또는 커피숍",
+          "Bakery": "베이커리",
+          "BarOrPub": "바 또는 펍",
+          "Store": "상점",
+          "HairSalon": "미용실 또는 이발소",
+          "AutoRepair": "자동차 정비",
+          "ExerciseGym": "헬스장 또는 스튜디오",
+          "HomeAndConstructionBusiness": "주택 서비스",
+          "ProfessionalService": "전문 서비스"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "영업시간",
+        "description": "요일, 시간 순으로 쓰고 항목 사이에 세미콜론을 넣으세요: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. 하루에 두 번 영업하면 쉼표를 사용하세요.",
+        "property": "hours"
+      },
+      {
+        "title": "시간대",
+        "description": "영업시간의 기준 시간대입니다(예: America/New_York). 지금 영업 중인지 판단하는 데 사용됩니다.",
+        "property": "timeZone"
+      },
+      {
+        "title": "전화",
+        "description": "입력한 대로 표시되며, 누르면 전화가 걸립니다.",
+        "property": "phone"
+      },
+      {
+        "title": "이메일",
+        "description": "사람들이 메일을 보낼 수 있는 주소입니다.",
+        "property": "email"
+      },
+      {
+        "title": "도로명 주소",
+        "description": "건물 번호와 도로명입니다.",
+        "property": "street"
+      },
+      {
+        "title": "도시",
+        "description": "시 또는 군입니다.",
+        "property": "city"
+      },
+      {
+        "title": "시/도 또는 주",
+        "description": "우편물에 쓰는 대로 입력하세요.",
+        "property": "region"
+      },
+      {
+        "title": "우편번호",
+        "description": "우편번호입니다.",
+        "property": "postalCode"
+      },
+      {
+        "title": "주문 또는 예약 링크",
+        "description": "사람들이 주문하거나 예약하는 곳입니다.",
+        "property": "orderLink"
+      },
+      {
+        "title": "주문 버튼 문구",
+        "description": "예: '온라인 주문' 또는 '테이블 예약'.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "리뷰 링크",
+        "description": "Google의 업체 페이지처럼 사람들이 리뷰를 읽고 남기는 곳입니다.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "리뷰 사이트",
+        "description": "그 사이트의 이름입니다(예: Google).",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

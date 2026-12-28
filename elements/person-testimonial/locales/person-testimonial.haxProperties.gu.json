@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "છબી",
-        "description": "પ્રશંસાપત્રમાં છબી ઉમેરો."
+        "description": "પ્રશંસાપત્રમાં છબી ઉમેરો.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "પૂરું નામ",
-        "description": "પ્રશંસાપત્ર આપનાર વ્યક્તિનું નામ."
+        "description": "પ્રશંસાપત્ર આપનાર વ્યક્તિનું નામ.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "હોદ્દો અથવા નોકરીનું શીર્ષક",
-        "description": "વ્યક્તિનો હોદ્દો અથવા નોકરીનું શીર્ષક."
+        "description": "વ્યક્તિનો હોદ્દો અથવા નોકરીનું શીર્ષક.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "અવતરણ",
-        "description": "પ્રશંસાપત્રના લેખકનું અવતરણ."
+        "description": "પ્રશંસાપત્રના લેખકનું અવતરણ.",
+        "slot": ""
+      },
+      {
+        "title": "સ્ટાર",
+        "description": "વ્યક્તિએ આપેલા સ્ટાર, 1 થી 5. એક પણ ન હોય તો ખાલી રાખો.",
+        "property": "rating"
+      },
+      {
+        "title": "તે ક્યાંથી આવ્યું",
+        "description": "અવતરણ જે સાઇટ કે અખબારમાંથી છે તે.",
+        "property": "source"
+      },
+      {
+        "title": "મૂળની લિંક",
+        "description": "અવતરણ પહેલી વાર જ્યાં પોસ્ટ થયું હતું તે સરનામું.",
+        "property": "link"
       }
     ]
   }

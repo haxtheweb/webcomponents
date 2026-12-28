@@ -101,5 +101,14 @@
   "result": "Výsledek",
   "noProblems": "Všechny zkontrolované externí odkazy odpověděly.",
   "noOutsideToCheck": "Žádné externí odkazy ke kontrole.",
-  "linkFindingsHint": "Podle odkazů na každé stránce a adres stránek webu"
+  "linkFindingsHint": "Podle odkazů na každé stránce a adres stránek webu",
+  "needsServer": "Vyžaduje server",
+  "recheckLabel": "Znovu kontrolovat externí odkazy",
+  "recheckHelp": "Spustí se na pozadí, když web otevře někdo, kdo ho může upravovat. Odkazy, které přestaly fungovat, se zobrazí pod zvonkem na nástěnce.",
+  "recheckOff": "Nikdy",
+  "recheck7": "Každý týden",
+  "recheck30": "Každý měsíc",
+  "recheck90": "Každé 3 měsíce",
+  "lastChecked": "Naposledy zkontrolováno {date}",
+  "stoppedOn": "Přestal fungovat {date}"
 }

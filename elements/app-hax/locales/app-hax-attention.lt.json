@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Svetainės atsisiuntimas sustojo",
   "jobProgress": "{title}: eiga",
   "nothingShownHidden": "Niekas nereikalauja jūsų dėmesio (paslėpta: {count})",
-  "onlyNews": "Niekas nereikalauja jūsų dėmesio. Nauja skiltyje „Kas naujo“: {count}"
+  "onlyNews": "Niekas nereikalauja jūsų dėmesio. Nauja skiltyje „Kas naujo“: {count}",
+  "stalePages": "Neišsaugotų puslapių (dienų: {days}): {count}",
+  "stalePagesOne": "1 puslapis neišsaugotas (dienų: {days})",
+  "brokenLinks": "Nustojusių veikti išorinių nuorodų: {count}",
+  "brokenLinksOne": "Nustojo veikti 1 išorinė nuoroda"
 }

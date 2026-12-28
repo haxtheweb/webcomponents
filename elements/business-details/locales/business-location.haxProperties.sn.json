@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Nzvimbo yebhizinisi",
+    "description": "Kero, chinongedzo chemirairo yenzira nemepu. Inotevera bhuroko reRuzivo rwebhizinisi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Musoro",
+        "description": "Unoratidzwa pamusoro pekero.",
+        "property": "heading"
+      },
+      {
+        "title": "Siya mepu kunze",
+        "description": "Ratidza kero nemirairo yenzira chete.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

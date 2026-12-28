@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Billedgalleri",
-    "description": "Et galleri, der viser billeder i gitter-, murværks- eller diasshowlayout."
+    "description": "Et galleri, der viser billeder i gitter, masonry, fulde rækker eller som diasshow."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Visningstilstand",
         "description": "Hvordan billederne skal vises i galleriet.",
         "options": {
           "grid": "Gitter",
           "masonry": "Murværk",
+          "rows": "Fulde rækker",
           "gallery": "Galleri"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktivt indeks",
-        "description": "Indeks for det aktive billede, der startes på i gallerivisning."
+        "description": "Indeks for det aktive billede, der startes på i gallerivisning.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Billeder",
-        "description": "Billederne i galleriet. Redigeres ikke her: sideoversigten bruger dem til at vide, hvilke blokke der kan slippes ind."
+        "description": "Billederne i galleriet. Redigeres ikke her: sideoversigten bruger dem til at vide, hvilke blokke der kan slippes ind.",
+        "slot": ""
       }
     ]
   }

@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "問題",
-        "description": "ユーザーが回答する問題。"
+        "description": "ユーザーが回答する問題。",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "考えられる答え"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "クイズ名",
-        "description": "xAPI環境でこの項目を識別するために渡されるクイズ名"
+        "title": "考えられる答え",
+        "properties": [
+          {
+            "title": "答え",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "折りたたみ可能",
-        "description": "この質問を開閉できる行として表示します。1つを開くと、隣り合う他の折りたたみ可能な質問は閉じます。"
-      },
-      {
-        "property": "collapsed",
-        "title": "折りたたんだ状態で開始",
-        "description": "折りたたみ可能な場合、質問とその状態だけを表示する閉じた行として開始します。"
-      },
-      {
-        "property": "hashedAnswers",
         "title": "ページ内で答えを隠す",
-        "description": "練習専用です。各解答をハッシュとして保存するため、ページのソースには含まれません。ただし学習者は少数の候補から答えを推測できるため、採点対象の課題には絶対に使わないでください。保存された答えはエディター上でドットとして表示されます。置き換えるには新しい答えを入力してください。"
+        "description": "練習専用です。各解答をハッシュとして保存するため、ページのソースには含まれません。ただし学習者は少数の候補から答えを推測できるため、採点対象の課題には絶対に使わないでください。保存された答えはエディター上でドットとして表示されます。置き換えるには新しい答えを入力してください。",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "折りたたみ可能",
+        "description": "この質問を開閉できる行として表示します。1つを開くと、隣り合う他の折りたたみ可能な質問は閉じます。",
+        "property": "collapsible"
+      },
+      {
+        "title": "折りたたんだ状態で開始",
+        "description": "折りたたみ可能な場合、質問とその状態だけを表示する閉じた行として開始します。",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "クイズ名",
+        "description": "xAPI環境でこの項目を識別するために渡されるクイズ名",
+        "property": "quizName"
       }
     ]
   }

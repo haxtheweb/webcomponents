@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "የስላይድ ስብስብ ማኒፌስት",
-        "description": "የ.pptx ፋይል ይጣሉ እና በራስ-ሰር ወደ የስላይድ ስብስብ ይቀየራል። መስኩ ወደ ተገኘው የdeck.json ዱካ ይዘጋጃል።"
+        "description": "የ.pptx ፋይል ይጣሉ እና በራስ-ሰር ወደ የስላይድ ስብስብ ይቀየራል። መስኩ ወደ ተገኘው የdeck.json ዱካ ይዘጋጃል።",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "ትረካ",
-        "description": "በእያንዳንዱ ስላይድ ላይ የሚናገሩትን ይቅዱ ወይም ይስቀሉ፣ ከአማራጭ የWebVTT የግርጌ ጽሑፍ ፋይል ጋር። ስላይዱ ራሱን የሚያብራራ ከሆነ ባዶ ይተዉት።"
+        "description": "በእያንዳንዱ ስላይድ ላይ የሚናገሩትን ይቅዱ ወይም ይስቀሉ፣ ከአማራጭ የWebVTT የግርጌ ጽሑፍ ፋይል ጋር። ስላይዱ ራሱን የሚያብራራ ከሆነ ባዶ ይተዉት።",
+        "properties": [
+          {
+            "title": "ስላይድ",
+            "property": "title"
+          },
+          {
+            "title": "ድምፅ",
+            "description": "እዚህ ይቅዱት ወይም mp3 ይስቀሉ።",
+            "property": "audio"
+          },
+          {
+            "title": "የመግለጫ ጽሑፍ ፋይል (WebVTT)",
+            "description": "አማራጭ፦ ከ.vtt ፋይል የተወሰዱ ጊዜ የተመደበላቸው መግለጫ ጽሑፎች።",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "ትረካ በሌላቸው ስላይዶች ላይ ሴኮንዶች",
-        "description": "ትምህርቱ ሲጫወት ምንም ያልተቀዳበት ስላይድ ለምን ያህል ጊዜ እንደሚቆይ። ባዶ ከተተወ 10።"
+        "description": "ትምህርቱ ሲጫወት ምንም ያልተቀዳበት ስላይድ ለምን ያህል ጊዜ እንደሚቆይ። ባዶ ከተተወ 10።",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "የትረካ አቀማመጥ",
         "description": "የትረካ ማጫወቻው የሚቀመጥበት፦ ከስላይዱ በታች፣ ወይም በሰፊ ማያ ገጾች እና በሙሉ ማያ ገጽ ላይ ከጎኑ። ተማሪዎች ከአቀማመጥ ሊቀይሩት ይችላሉ።",
         "options": {
           "below": "ከስላይዱ በታች",
           "side": "ከስላይዱ ጎን"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "የስላይድ ስብስብ መለያ",
-        "description": "አንድ ገጽ ከአንድ በላይ የስላይድ ስብስብ ሲይዝ ብቻ የሚያስፈልግ፣ የስላይድ አገናኞች የተለዩ እንዲሆኑ"
+        "description": "አንድ ገጽ ከአንድ በላይ የስላይድ ስብስብ ሲይዝ ብቻ የሚያስፈልግ፣ የስላይድ አገናኞች የተለዩ እንዲሆኑ",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "ማውረድ ፍቀድ",
-        "description": "በአጫዋቹ መቆጣጠሪያዎች ውስጥ ለመጀመሪያው PowerPoint ፋይል የማውረጃ አዝራር አሳይ"
+        "description": "በአጫዋቹ መቆጣጠሪያዎች ውስጥ ለመጀመሪያው PowerPoint ፋይል የማውረጃ አዝራር አሳይ",
+        "property": "downloadable"
       }
     ]
   }

@@ -6,6 +6,9 @@
   "next": "Następny",
   "nextSites": "Następne witryny",
   "viewNextSites": "Pokaż następne witryny w karuzeli",
+  "sitesShown": "Wyświetlane witryny: {count}",
+  "sitesFailed": "Nie udało się wczytać Twoich witryn.",
+  "tryAgain": "Spróbuj ponownie",
   "noResults": "Brak wyników",
   "noResultsCreateNewSite": "Brak wyników – utwórz nową witrynę!",
   "noArchivedSites": "Brak zarchiwizowanych witryn"

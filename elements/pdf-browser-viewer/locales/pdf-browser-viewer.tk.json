@@ -6,5 +6,7 @@
   "exitFullScreen": "Doly ekrandan çyk",
   "notSupported": "Web brauzeriňiz PDF faýllaryny görkezmek üçin sazlanmadyk ýaly. Alada etme, diňe",
   "notSupportedLink": "PDF faýlyny ýüklemek üçin şu ýere basyň.",
-  "download": "Ýükle"
+  "download": "Ýükle",
+  "opensOutside": "Bu PDF öz sahypasynda açylýar.",
+  "openPdf": "PDF-i aç"
 }

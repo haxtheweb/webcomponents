@@ -56,5 +56,7 @@
   "siteArchived": "Сайт мұрағатталды: {title}",
   "restoreSiteTitle": "{title} қалпына келтірілсін бе?",
   "restoreSiteMessage": "{title} белсенді сайттарыңызға қайтады.",
-  "restoreSiteConfirm": "Сайтты қалпына келтіру"
+  "restoreSiteConfirm": "Сайтты қалпына келтіру",
+  "changeAddress": "Мекенжайды өзгерту",
+  "siteAddressChanged": "Мекенжай өзгертілді: {title}"
 }

@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galeria de imagens",
-    "description": "Uma galeria que apresenta imagens em grade, mosaico ou apresentação de slides."
+    "description": "Uma galeria que apresenta imagens em grade, mosaico, linhas inteiras ou apresentação de slides."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Modo de exibição",
         "description": "Como apresentar as imagens na galeria.",
         "options": {
           "grid": "Grade",
           "masonry": "Mosaico",
+          "rows": "Linhas inteiras",
           "gallery": "Galeria"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Índice ativo",
-        "description": "Índice da imagem ativa inicial no modo galeria."
+        "description": "Índice da imagem ativa inicial no modo galeria.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Imagens",
-        "description": "As imagens da galeria. Não é editado aqui: a estrutura da página usa isso para saber quais blocos podem ser soltos nela."
+        "description": "As imagens da galeria. Não é editado aqui: a estrutura da página usa isso para saber quais blocos podem ser soltos nela.",
+        "slot": ""
       }
     ]
   }

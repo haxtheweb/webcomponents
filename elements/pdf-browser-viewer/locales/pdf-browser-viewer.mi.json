@@ -6,5 +6,7 @@
   "exitFullScreen": "Puta i te mata katoa",
   "notSupported": "Te āhua nei kāore tō pūtirotiro tukutuku i te whirihora hei whakaatu i ngā kōnae PDF. Kāore he raruraru, me",
   "notSupportedLink": "pāwhiri ki konei hei tango i te kōnae PDF.",
-  "download": "Tikiake"
+  "download": "Tikiake",
+  "opensOutside": "Ka tuwhera tēnei PDF i tōna ake whārangi.",
+  "openPdf": "Huakina te PDF"
 }

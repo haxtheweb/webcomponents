@@ -87,5 +87,13 @@
   "remindersText": "Zviyeuchidzo zvemapeji asina kubatwa mumazuva {days}.",
   "remindersTextYear": "Zviyeuchidzo zvemapeji asina kubatwa kwegore.",
   "timelineDatesHint": "Kubva pakagadzirwa peji imwe neimwe nepayakapedzisira kuchinjwa",
-  "noDatedChanges": "Hapana shanduko dzine mazuva parizvino"
+  "noDatedChanges": "Hapana shanduko dzine mazuva parizvino",
+  "needsServer": "Inoda seva",
+  "remindersHelp": "Bhero riri paBenchi rako rebasa rinokuudza kana mapeji akaburitswa asina kuchengetwa kwenguva yakareba kudai.",
+  "remindLabel": "Ndiyeuchidze nezvemapeji asina kuchengetwa kwe",
+  "remindOff": "Kwete",
+  "remind90": "Mwedzi 3",
+  "remind180": "Mwedzi 6",
+  "remind365": "Gore rimwe",
+  "remind730": "Makore 2"
 }

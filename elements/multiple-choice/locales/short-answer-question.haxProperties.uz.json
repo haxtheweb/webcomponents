@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Savol",
-        "description": "Foydalanuvchilar javob beradigan savol."
+        "description": "Foydalanuvchilar javob beradigan savol.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Mumkin boʻlgan javoblar"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Test nomi",
-        "description": "xAPI asosidagi muhitlarda ushbu elementni aniqlash uchun uzatiladigan test nomi"
+        "title": "Mumkin boʻlgan javoblar",
+        "properties": [
+          {
+            "title": "Javob",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Yig‘iladigan",
-        "description": "Bu savolni ochiladigan va yopiladigan qator sifatida ko‘rsating. Bittasini ochish yonidagi boshqa yig‘iladigan savollarni yopadi."
-      },
-      {
-        "property": "collapsed",
-        "title": "Yig‘ilgan holda boshlash",
-        "description": "Yig‘iladigan bo‘lsa, faqat savol va uning holatini ko‘rsatadigan yopiq qator sifatida boshlansin."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Javoblarni sahifada yashirish",
-        "description": "Faqat mashq uchun. Har bir javobni sahifa manba kodida bo‘lmasligi uchun xesh sifatida saqlaydi. O‘quvchilar baribir kichik to‘plamdan javoblarni taxmin qilishlari mumkin, shuning uchun buni hech qachon baholanadigan ishlar uchun ishlatmang. Saqlangan javoblar muharrirda nuqtalar sifatida ko‘rinadi; birini almashtirish uchun yangi javob kiriting."
+        "description": "Faqat mashq uchun. Har bir javobni sahifa manba kodida bo‘lmasligi uchun xesh sifatida saqlaydi. O‘quvchilar baribir kichik to‘plamdan javoblarni taxmin qilishlari mumkin, shuning uchun buni hech qachon baholanadigan ishlar uchun ishlatmang. Saqlangan javoblar muharrirda nuqtalar sifatida ko‘rinadi; birini almashtirish uchun yangi javob kiriting.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Yig‘iladigan",
+        "description": "Bu savolni ochiladigan va yopiladigan qator sifatida ko‘rsating. Bittasini ochish yonidagi boshqa yig‘iladigan savollarni yopadi.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Yig‘ilgan holda boshlash",
+        "description": "Yig‘iladigan bo‘lsa, faqat savol va uning holatini ko‘rsatadigan yopiq qator sifatida boshlansin.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Test nomi",
+        "description": "xAPI asosidagi muhitlarda ushbu elementni aniqlash uchun uzatiladigan test nomi",
+        "property": "quizName"
       }
     ]
   }

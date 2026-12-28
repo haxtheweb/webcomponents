@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Ka helu e helu ai a hiki"
+        "title": "Ka helu e helu ai a hiki",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Ma mua o ka helu"
+        "title": "Ma mua o ka helu",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Ma hope o ka helu"
+        "title": "Ma hope o ka helu",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Nā huaʻōlelo ma kahi o ka helu"
+        "title": "Mea hoʻokaʻawale tausani (e laʻa, he koma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Ka mea āna e helu ai"
+        "title": "Nā huaʻōlelo ma kahi o ka helu",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Helu wahi moʻolelo ma hax.cloud (stories/ee450a19)"
+        "title": "Ka mea āna e helu ai",
+        "property": "label"
+      },
+      {
+        "title": "Helu wahi moʻolelo ma hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

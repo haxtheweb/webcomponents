@@ -21,5 +21,6 @@
   "demoSaved": "{region} bu demoda kaydedildi. Hiçbir şey gönderilmez.",
   "saveFailed": "{region} kaydedilmedi: {reason}",
   "nameRequired": "Her içerik parçasının bir adı olmalı.",
-  "hiddenUnreadable": "bu sayfanın göstermediği içerik, yerini korumak için okunamadı"
+  "hiddenUnreadable": "bu sayfanın göstermediği içerik, yerini korumak için okunamadı",
+  "noConnection": "sunucuya ulaşılamadı. Bağlantınızı kontrol edin, sonra yeniden kaydedin."
 }

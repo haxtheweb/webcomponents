@@ -59,5 +59,13 @@
   "titleGeneric": "ზოგადი",
   "titleOk": "რიგზეა",
   "filesList": "საიტის ფაილების სია",
-  "inFilesList": "საიტის ფაილების სიაში"
+  "inFilesList": "საიტის ფაილების სიაში",
+  "rebuilding": "ხელახლა იგება…",
+  "rebuildDone": "ხელახლა აიგო. შეიცვალა {n} გვერდი.",
+  "rebuildDoneOne": "ხელახლა აიგო. შეიცვალა 1 გვერდი.",
+  "rebuildSame": "ყველა გვერდის სია უკვე სწორი იყო.",
+  "rebuildFailed": "ინდექსის ხელახლა აგება ვერ მოხერხდა.",
+  "minutesNote": "{n} / {total} YouTube ვიდეო",
+  "minutesNotAsked": "ჯერ მოუძიებელი YouTube ვიდეოები",
+  "noYoutube": "მოსაძიებელი YouTube ვიდეო არ არის"
 }

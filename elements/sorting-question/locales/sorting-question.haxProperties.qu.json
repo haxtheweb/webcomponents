@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Tapuy",
-        "description": "Tapukuypa uma qillqan."
+        "description": "Tapukuypa uma qillqan.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Churay",
         "description": "Lista: kutichiykuna sinrisqa. Rikchay kartakuna: kartakunap sinrin qatiq siqiman pasaq, sapankanpas rikchayninwan ñawpaqman / qhipaman kuyuchina butunkunawan.",
         "options": {
           "": "Lista",
           "cards": "Rikchay kartakuna"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Kutichiykuna",
-        "description": "Kutichiykunap ñiqin chiqap ñiqinta riqsichin."
+        "description": "Kutichiykunap ñiqin chiqap ñiqinta riqsichin.",
+        "properties": [
+          {
+            "title": "Kutichiy",
+            "property": "label"
+          },
+          {
+            "title": "Rikch'a",
+            "description": "Kay kutichiywan rikuchisqa rikch'a.",
+            "property": "image"
+          },
+          {
+            "title": "Rikch'apa alt qillqan",
+            "description": "Rikch'apaq hukniray qillqa.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Pukukuy atiq",
-        "description": "Kay tapukuyta kicharikuq wichq'akuq siq'i hina rikuchiy. Huknta kicharispaqa, ladonpi huk pukukuy atiq tapukuykunaqa wichq'akunku."
+        "description": "Kay tapukuyta kicharikuq wichq'akuq siq'i hina rikuchiy. Huknta kicharispaqa, ladonpi huk pukukuy atiq tapukuykunaqa wichq'akunku.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pukusqa qallariy",
-        "description": "Pukukuy atiq kaptinqa, tapukuyllata hinaspa kay-kayninta rikuchiq wichq'asqa siq'i hina qallariy."
+        "description": "Pukukuy atiq kaptinqa, tapukuyllata hinaspa kay-kayninta rikuchiq wichq'asqa siq'i hina qallariy.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Chaninchay laya",
-        "description": "OER Schema: kay chaninchaypa chaninchay layan (kayhina chimpukuna, letra, porcentaje, tukusqa)."
+        "description": "OER Schema: kay chaninchaypa chaninchay layan (kayhina chimpukuna, letra, porcentaje, tukusqa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Yachana munay",
-        "description": "OER Schema: kay chaninchaywan t'inkisqa yachana munay."
+        "description": "OER Schema: kay chaninchaywan t'inkisqa yachana munay.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tapukuykunapa sutin",
-        "description": "Analítica sistemakunapi xAPI riqsichinapaq tapukuy suti."
+        "description": "Analítica sistemakunapi xAPI riqsichinapaq tapukuy suti.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursu",
-        "description": "OER Schema: kay chaninchay mayqin kursupaq kasqan."
+        "description": "OER Schema: kay chaninchay mayqin kursupaq kasqan.",
+        "property": "forCourse"
       }
     ]
   }

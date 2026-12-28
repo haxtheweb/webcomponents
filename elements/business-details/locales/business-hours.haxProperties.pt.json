@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Horário de funcionamento",
+    "description": "Se está aberto agora, e a semana. Segue o bloco de dados do negócio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Título",
+        "description": "Aparece acima dos horários.",
+        "property": "heading"
+      },
+      {
+        "title": "Só aberto ou fechado agora",
+        "description": "Não mostrar a semana.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

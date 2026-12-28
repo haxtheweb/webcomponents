@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Into yoluhlu lwamaxabiso",
+    "description": "Into enye nexabiso layo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Igama",
+        "description": "Ibizwa ngokuba yintoni.",
+        "property": "name"
+      },
+      {
+        "title": "Ixabiso",
+        "description": "Njengoko kufanele ifundeke: $14, ukusuka ku-$30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Inqaku",
+        "description": "Amagama amafutshane emva kwegama, njengokuthi ayinanyama okanye ishushu.",
+        "property": "note"
+      },
+      {
+        "title": "Iphelile",
+        "description": "Igcina indawo yayo kuluhlu, ikrwelwe umgca.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

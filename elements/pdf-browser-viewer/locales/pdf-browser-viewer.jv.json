@@ -6,5 +6,7 @@
   "exitFullScreen": "Metu saka layar kebak",
   "notSupported": "Katone browser web sampeyan ora disetel kanggo nampilake berkas PDF. Ora apa-apa, mung",
   "notSupportedLink": "klik ing kene kanggo ngundhuh berkas PDF.",
-  "download": "Undhuh"
+  "download": "Undhuh",
+  "opensOutside": "PDF iki dibukak ing kacane dhewe.",
+  "openPdf": "Bukak PDF"
 }

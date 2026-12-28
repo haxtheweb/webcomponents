@@ -138,5 +138,7 @@
   "undoAction": "Kumoa: {action}",
   "undone": "Kumottu: {action}",
   "unlockedPage": "{title}: lukitus avattu",
-  "withSubpages": "ja {count} alasivua"
+  "withSubpages": "ja {count} alasivua",
+  "pageCountOne": "1 sivu",
+  "unpublished": "Julkaisematon"
 }

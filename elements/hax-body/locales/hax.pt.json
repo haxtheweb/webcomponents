@@ -152,6 +152,8 @@
   "typeForQuickActions": "Digite '/' para ações rápidas",
   "addBlockHere": "Adicionar um bloco aqui (/)",
   "leaveEditingHint": "Editando. Tab recua o texto. Para sair da área de edição, pressione Esc e depois Tab.",
+  "blockAdded": "{block} adicionado",
+  "blocksAdded": "Blocos adicionados: {count}",
   "uploadSuccessful": "Envio concluído com sucesso!",
   "cantHandleLinkType": "Desculpe, o HAX ainda não sabe lidar com esse tipo de link.",
   "pickHowToPresent": "Escolha como apresentar este {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Modelo \"{title}\" salvo com 1 arquivo ({where})",
   "templateSavedInWithFiles": "Modelo \"{title}\" salvo com {count} arquivos ({where})",
   "templateSavedInWithoutFiles": "Modelo \"{title}\" salvo ({where}), mas não os arquivos dele: {message}",
-  "uploadTooLarge": "o arquivo tem {size} MB, e este site aceita arquivos de até {max} MB"
+  "uploadTooLarge": "o arquivo tem {size} MB, e este site aceita arquivos de até {max} MB",
+  "whatShouldHappenWithImages": "O que fazer com estas imagens?",
+  "imagesDropCancelled": "As imagens foram enviadas para os arquivos do site, mas não foram colocadas na página.",
+  "noBlocksMatch": "Nenhum bloco corresponde a “{text}”",
+  "blocksShown": "Blocos exibidos: {count}",
+  "openFolderTitle": "Abrir pasta",
+  "openFolder": "Abrir a pasta {name}",
+  "folderEmpty": "Esta pasta está vazia. Solte arquivos acima para enviá-los para cá.",
+  "folderFiles": "{n} arquivos",
+  "uploadToFolder": "Enviar para a pasta"
 }

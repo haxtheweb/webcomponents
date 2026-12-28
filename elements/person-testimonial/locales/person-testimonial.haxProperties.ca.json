@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Imatge",
-        "description": "Afegeix una imatge al testimoni."
+        "description": "Afegeix una imatge al testimoni.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Nom complet",
-        "description": "Nom de la persona que dona el testimoni."
+        "description": "Nom de la persona que dona el testimoni.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Càrrec o lloc de feina",
-        "description": "Càrrec o lloc de feina de la persona."
+        "description": "Càrrec o lloc de feina de la persona.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Cita",
-        "description": "Cita de l'autor del testimoni."
+        "description": "Cita de l'autor del testimoni.",
+        "slot": ""
+      },
+      {
+        "title": "Estrelles",
+        "description": "Estrelles que ha donat la persona, d'1 a 5. Deixa-ho buit si no n'hi ha.",
+        "property": "rating"
+      },
+      {
+        "title": "D'on prové",
+        "description": "El lloc web o el diari d'on prové la cita.",
+        "property": "source"
+      },
+      {
+        "title": "Enllaç a l'original",
+        "description": "Adreça on es va publicar la cita per primera vegada.",
+        "property": "link"
       }
     ]
   }

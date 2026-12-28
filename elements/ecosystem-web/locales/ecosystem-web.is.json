@@ -37,6 +37,7 @@
   "schema": "Skemasamningar",
   "rel": "Tengsl",
   "dragHint": "Dragðu til að færa · klíptu eða Ctrl + skrunaðu til að breyta aðdrætti",
+  "tileKeys": "Örvalyklar færa þig milli reita",
   "prerelease": "Forútgáfa",
   "planned": "Fyrirhugað",
   "gap": "Gat",

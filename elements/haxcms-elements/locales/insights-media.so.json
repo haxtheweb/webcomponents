@@ -59,5 +59,13 @@
   "titleGeneric": "Guud",
   "titleOk": "Wuu fiican yahay",
   "filesList": "Liiska faylasha goobta",
-  "inFilesList": "Ku jira liiska faylasha goobta"
+  "inFilesList": "Ku jira liiska faylasha goobta",
+  "rebuilding": "Dib ayaa loo dhisayaa…",
+  "rebuildDone": "Dib ayaa loo dhisay. {n} bog ayaa isbeddelay.",
+  "rebuildDoneOne": "Dib ayaa loo dhisay. 1 bog ayaa isbeddelay.",
+  "rebuildSame": "Liiska bog kasta horey ayuu u saxnaa.",
+  "rebuildFailed": "Tusmada dib looma dhisi karin.",
+  "minutesNote": "{n} ka mid ah {total} muuqaal oo YouTube",
+  "minutesNotAsked": "Muuqaallada YouTube weli lama raadin",
+  "noYoutube": "Ma jiraan muuqaallo YouTube oo la raadinayo"
 }

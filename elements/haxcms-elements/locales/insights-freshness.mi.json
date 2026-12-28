@@ -87,5 +87,13 @@
   "remindersText": "Ngā whakamaumahara mō ngā whārangi kāore i pāngia i ngā rā {days}.",
   "remindersTextYear": "Ngā whakamaumahara mō ngā whārangi kāore i pāngia i roto i te tau.",
   "timelineDatesHint": "Mai i te wā i hangaia ai ia whārangi me tōna panonitanga whakamutunga",
-  "noDatedChanges": "Kāore anō he panonitanga whai rā"
+  "noDatedChanges": "Kāore anō he panonitanga whai rā",
+  "needsServer": "E hiahia tūmau ana",
+  "remindersHelp": "Mā te pere i tō tēpu mahi e kī atu ki a koe ina kāore ngā whārangi kua whakaputaina i tiakina mō tēnei roa.",
+  "remindLabel": "Whakamaharatia ahau mō ngā whārangi kāore i tiakina mō",
+  "remindOff": "Kāore rawa",
+  "remind90": "3 marama",
+  "remind180": "6 marama",
+  "remind365": "Kotahi tau",
+  "remind730": "2 tau"
 }

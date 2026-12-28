@@ -152,6 +152,8 @@
   "typeForQuickActions": "Жылдам әрекеттер үшін '/' теріңіз",
   "addBlockHere": "Мұнда блок қосу (/)",
   "leaveEditingHint": "Өңдеу. Tab мәтінге шегініс жасайды. Өңдеу аймағынан шығу үшін Escape, содан кейін Tab басыңыз.",
+  "blockAdded": "{block} қосылды",
+  "blocksAdded": "Қосылған блоктар: {count}",
   "uploadSuccessful": "Жүктеп салу сәтті аяқталды!",
   "cantHandleLinkType": "Кешіріңіз, HAX бұл сілтеме түрін әзірге өңдей алмайды.",
   "pickHowToPresent": "Бұл {type} қалай көрсетілетінін таңдаңыз",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "«{title}» үлгісі 1 файлмен сақталды ({where})",
   "templateSavedInWithFiles": "«{title}» үлгісі {count} файлмен сақталды ({where})",
   "templateSavedInWithoutFiles": "«{title}» үлгісі сақталды ({where}), бірақ файлдары сақталмады: {message}",
-  "uploadTooLarge": "файл көлемі {size} МБ, ал бұл сайт {max} МБ-қа дейінгі файлдарды қабылдайды"
+  "uploadTooLarge": "файл көлемі {size} МБ, ал бұл сайт {max} МБ-қа дейінгі файлдарды қабылдайды",
+  "whatShouldHappenWithImages": "Бұл суреттермен не істеу керек?",
+  "imagesDropCancelled": "Суреттер сайт файлдарына жүктелді, бірақ бетке орналастырылмады.",
+  "noBlocksMatch": "«{text}» бойынша блок табылмады",
+  "blocksShown": "Көрсетілген блоктар: {count}",
+  "openFolderTitle": "Қалтаны ашу",
+  "openFolder": "{name} қалтасын ашу",
+  "folderEmpty": "Бұл қалта бос. Мұнда жүктеу үшін файлдарды жоғарыға сүйреп әкеліңіз.",
+  "folderFiles": "{n} файл",
+  "uploadToFolder": "Қалтаға жүктеу"
 }

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Buusuun marsariitii dhaabbate",
   "jobProgress": "{title}: adeemsa",
   "nothingShownHidden": "Wanti xiyyeeffannaa kee barbaadu hin jiru ({count} dhokataa)",
-  "onlyNews": "Wanti xiyyeeffannaa kee barbaadu hin jiru. Haaraa keessatti haaraa: {count}"
+  "onlyNews": "Wanti xiyyeeffannaa kee barbaadu hin jiru. Haaraa keessatti haaraa: {count}",
+  "stalePages": "Fuulonni {count} guyyoota {days} keessatti hin olkaa'amne",
+  "stalePagesOne": "Fuulli 1 guyyoota {days} keessatti hin olkaa'amne",
+  "brokenLinks": "Geessituuwwan alaa {count} hojjechuu dhaabaniiru",
+  "brokenLinksOne": "Geessituun alaa 1 hojjechuu dhaabeera"
 }

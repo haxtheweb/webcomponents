@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL resursa",
-        "description": "Adresa web-stranice koju želite ugraditi."
+        "description": "Adresa web-stranice koju želite ugraditi.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Visina",
-        "description": "Visina ugrađene stranice."
+        "description": "Visina ugrađene stranice.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Širina",
-        "description": "Širina ugrađene stranice."
+        "description": "Širina ugrađene stranice.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Datoteka dobavljača labova",
+        "description": "Za lab u pregledniku: datoteka dobavljača, adresa koja završava na /.well-known/lab-supplier.json. Zatim upotrijebite Provjeri labove u bloku kako biste odabrali jedan. Polaznici vide što lab treba i sami ga pokreću.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Popunjava se kada odaberete lab u bloku.",
+        "property": "lab"
+      },
+      {
+        "title": "Verzija laba",
+        "description": "Zadržite lab na jednoj verziji, npr. 1.2.0. Ostavite prazno za njegovu trenutačnu verziju.",
+        "property": "version"
+      },
+      {
         "title": "Dopusti obrasce",
-        "description": "Dopusti ugrađenoj stranici slanje obrazaca."
+        "description": "Dopusti ugrađenoj stranici slanje obrazaca.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Dopusti skočne prozore",
-        "description": "Dopusti ugrađenoj stranici otvaranje skočnih prozora i novih kartica."
+        "description": "Dopusti ugrađenoj stranici otvaranje skočnih prozora i novih kartica.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Dopusti dijaloge",
-        "description": "Dopusti ugrađenoj stranici prikaz dijaloga upozorenja, potvrde i ispisa."
+        "description": "Dopusti ugrađenoj stranici prikaz dijaloga upozorenja, potvrde i ispisa.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Dopusti preuzimanja",
-        "description": "Dopusti ugrađenoj stranici preuzimanje datoteka."
+        "description": "Dopusti ugrađenoj stranici preuzimanje datoteka.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Dopusti aplikacije na ovom računalu",
-        "description": "Dopusti ugrađenoj stranici da zatraži pristup aplikacijama na posjetiteljevu računalu ili mreži, poput lokalnog AI-ja. Preglednik najprije pita posjetitelja."
+        "description": "Dopusti ugrađenoj stranici da zatraži pristup aplikacijama na posjetiteljevu računalu ili mreži, poput lokalnog AI-ja. Preglednik najprije pita posjetitelja.",
+        "property": "localNetwork"
       }
     ]
   }

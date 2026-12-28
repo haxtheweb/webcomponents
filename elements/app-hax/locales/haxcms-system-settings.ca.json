@@ -89,7 +89,7 @@
   "info": "Informació",
   "comingSoon": "Properament",
   "systemSettings": "Configuració del sistema",
-  "systemSettingsDescription": "Controls a nivell de sistema per a l'estat de l'entorn d'execució, kits, temes, blocs permesos, integracions, valors per defecte de multimèdia, valors per defecte de configuració i codi personalitzat global.",
+  "systemSettingsDescription": "Controls de sistema per a l'estat d'execució, Kits, temes, blocs permesos, valors per defecte de multimèdia i de configuració, i codi personalitzat global.",
   "loadingSkeletonOptions": "S'estan carregant les opcions dels kits…",
   "dragDropSkeleton": "Arrossega i deixa anar un fitxer JSON de kit per afegir-lo als kits d'usuari.",
   "uploadEndpointUnavailable": "El punt final de pujada no està disponible per a aquest backend.",

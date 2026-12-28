@@ -1,0 +1,11 @@
+{
+  "noScans": "Nog geen skanderings gestoor nie. Skandeer die hele werf om die eerste een te stoor.",
+  "oneScan": "Eerste skandering op {date} gestoor. Veranderinge wys na ’n skandering op ’n ander dag.",
+  "since": "sedert {date}",
+  "noChange": "Geen verandering",
+  "better": "beter",
+  "worse": "slegter",
+  "table": "Elke gestoorde skandering",
+  "tableRecent": "Die laaste {n} gestoorde skanderings",
+  "date": "Datum"
+}

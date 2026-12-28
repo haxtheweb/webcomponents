@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Obraz",
-        "description": "Obraz, na którym uczący się umieszczają etykiety."
+        "description": "Obraz, na którym uczący się umieszczają etykiety.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Tekst alternatywny",
-        "description": "Opisuje obraz dla osób, które go nie widzą. Nie zdradzaj, gdzie trafiają etykiety."
+        "description": "Opisuje obraz dla osób, które go nie widzą. Nie zdradzaj, gdzie trafiają etykiety.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Tytuł obrazu",
-        "description": "Krótki widoczny tytuł obrazu, wyświetlany nad nim."
+        "description": "Krótki widoczny tytuł obrazu, wyświetlany nad nim.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pytanie",
-        "description": "Co uczący się mają zrobić z etykietami."
+        "description": "Co uczący się mają zrobić z etykietami.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etykiety i strefy",
-        "description": "Każda pozycja to etykieta, którą uczący się mogą umieścić. Nadaj etykiecie nazwę strefy, aby umieścić jej strefę na obrazie; etykieta bez nazwy strefy jest dodatkowa i nigdzie nie należy. Liczby stref to procenty obrazu."
+        "description": "Każda pozycja to etykieta, którą uczący się mogą umieścić. Nadaj etykiecie nazwę strefy, aby umieścić jej strefę na obrazie; etykieta bez nazwy strefy jest dodatkowa i nigdzie nie należy. Liczby stref to procenty obrazu.",
+        "properties": [
+          {
+            "title": "Etykieta",
+            "description": "Tekst, który umieszczają uczniowie.",
+            "property": "label"
+          },
+          {
+            "title": "Nazwa strefy",
+            "description": "Jak czytniki ekranu nazywają strefę tej etykiety, np. Górny pas. Opisz, gdzie się znajduje, a nie co tam trafia. Dla dodatkowej etykiety zostaw puste.",
+            "property": "zone"
+          },
+          {
+            "title": "Od lewej (%)",
+            "description": "Odległość strefy od lewej krawędzi obrazu.",
+            "property": "x"
+          },
+          {
+            "title": "Od góry (%)",
+            "description": "Odległość strefy od górnej krawędzi obrazu.",
+            "property": "y"
+          },
+          {
+            "title": "Szerokość (%)",
+            "description": "Szerokość strefy.",
+            "property": "width"
+          },
+          {
+            "title": "Wysokość (%)",
+            "description": "Wysokość strefy.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Podpis",
-        "description": "Opcjonalny podpis wyświetlany pod obrazem."
+        "description": "Opcjonalny podpis wyświetlany pod obrazem.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Próby",
-        "description": "Ile razy uczący się może sprawdzić. 0 oznacza bez limitu."
+        "description": "Ile razy uczący się może sprawdzić. 0 oznacza bez limitu.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Tasuj etykiety",
-        "description": "Pokazuj etykiety w innej kolejności przy każdej wizycie."
+        "description": "Pokazuj etykiety w innej kolejności przy każdej wizycie.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Zwijana",
-        "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka inne zwijane pytania obok."
+        "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka inne zwijane pytania obok.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Zacznij zwinięte",
-        "description": "Gdy jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego stan."
+        "description": "Gdy jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego stan.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format oceniania",
-        "description": "OER Schema: format oceniania tej oceny (np. punkty, litera, procent, ukończenie)."
+        "description": "OER Schema: format oceniania tej oceny (np. punkty, litera, procent, ukończenie).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cel kształcenia",
-        "description": "OER Schema: cel kształcenia powiązany z tą oceną."
+        "description": "OER Schema: cel kształcenia powiązany z tą oceną.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nazwa quizu",
-        "description": "Nazwa quizu używana do identyfikacji xAPI w systemach analitycznych."
+        "description": "Nazwa quizu używana do identyfikacji xAPI w systemach analitycznych.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs, dla którego przeznaczona jest ta ocena."
+        "description": "OER Schema: kurs, dla którego przeznaczona jest ta ocena.",
+        "property": "forCourse"
       }
     ]
   }

@@ -56,8 +56,19 @@
   "folderFlagged": "Jonga",
   "folderFlaggedLabel": "amaphepha angekho kwifolda enegama",
   "noFolders": "Akukabikho maphepha okuqokelelwa.",
-  "laterTitle": "Kamva, ngomboneleli weengqiqo kwicala leseva",
-  "laterHistory": "Iziphumo ezigciniweyo nembali",
-  "laterSchedule": "Ukuskena kwakhona okucwangcisiweyo",
-  "laterCli": "Ingxelo efanayo ukusuka kumgca womyalelo"
+  "laterTitle": "Kamva",
+  "laterHistory": "Iiskeni zangaphambili",
+  "laterSchedule": "Ukuskena kwakhona ngokwayo",
+  "laterCli": "Ingxelo efanayo ukusuka kumgca womyalelo",
+  "needsServer": "Ifuna iseva",
+  "pastScans": "Iiskeni zangaphambili",
+  "pastScansHint": "Iitotali zeskeni ngasinye sesayithi yonke, kanye ngosuku",
+  "measureScore": "Impilo yesiza",
+  "measureFix": "Ukuhlolwa kwephepha: okufuna ukulungiswa",
+  "rescanLabel": "Skena kwakhona",
+  "rescanHelp": "Isebenza ngasemva xa umntu evula le sayithi ukuze ayihlele kwaye iskeni sokugqibela sidala kangaka.",
+  "rescanOff": "Kuphela xa ndicela",
+  "rescanDay": "Emva kosuku",
+  "rescanWeek": "Emva kweveki",
+  "rescanMonth": "Emva kweentsuku ezingama-30"
 }

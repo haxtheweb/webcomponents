@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Chanin lista",
+    "description": "Kaqkuna chaninkupas, ñit'isqa menú hina churasqa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Uma siq'i",
+        "description": "Listapa kay phatmipa sutin, kayhina Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Uma siq'i uranpi siq'i",
+        "description": "Ukhunpi llapanpaq chiqaq, kayhina Llapan pizzakuna 14 pulgadayuq.",
+        "property": "intro"
+      },
+      {
+        "title": "Wachukuna",
+        "description": "Kinray pantallakunapi iskay wachu.",
+        "options": {
+          "1": "Huk",
+          "2": "Iskay"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

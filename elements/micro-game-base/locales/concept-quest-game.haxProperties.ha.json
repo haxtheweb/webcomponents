@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Taken manufa"
+        "title": "Taken manufa",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Manufa",
-        "description": "Umarnin da ake nuna a allon farawa. Gaya wa ɗan wasa dalilin tafiyar."
+        "description": "Umarnin da ake nuna a allon farawa. Gaya wa ɗan wasa dalilin tafiyar.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Ra'ayoyi",
-        "description": "Kowane ra'ayi gida ne mai dodo."
+        "description": "Kowane ra'ayi gida ne mai dodo.",
+        "properties": [
+          {
+            "title": "Suna",
+            "property": "label"
+          },
+          {
+            "title": "Gajeriyar jimla da ake nunawa bayan an buɗe shi",
+            "property": "link"
+          },
+          {
+            "title": "Mene ne shi",
+            "description": "Ana nuna shi idan an buɗe gidan da kuma cikin jerin bita.",
+            "property": "text"
+          },
+          {
+            "title": "Tambaya",
+            "description": "Ana tambayarta idan manufar ta same ka. Bar shi fanko don tambayar wane bayani ne nata.",
+            "property": "question"
+          },
+          {
+            "title": "Zaɓuɓɓuka, ɗaya a kowane layi",
+            "description": "Sanya amsar DAIDAI a layin farko. Wasan yana gauraya su.",
+            "property": "choices"
+          },
+          {
+            "title": "Alamar taimako bayan amsar da ba daidai ba",
+            "property": "hint"
+          },
+          {
+            "title": "Hanyar haɗi ta ƙarin bayani",
+            "description": "Na zaɓi. Yana farawa da https:// ko /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Lakabin tsakiya",
-        "description": "Ra'ayin da dukkan ra'ayoyin suke taruwa a kai."
+        "description": "Ra'ayin da dukkan ra'ayoyin suke taruwa a kai.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Bayan wasa",
-        "description": "Zaɓi ne. Yana maye gurbin akwatin kwafar umarni a allon ƙarshe da naka abun cikin, kamar mataki na gaba ko hanyar haɗi."
+        "description": "Zaɓi ne. Yana maye gurbin akwatin kwafar umarni a allon ƙarshe da naka abun cikin, kamar mataki na gaba ko hanyar haɗi.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Ƙarin maɓallai bayan wasa",
-        "description": "Zaɓi ne. Maɓallai ko hanyoyin haɗi da ake nunawa kusa da Sake wasa a allon ƙarshe."
+        "description": "Zaɓi ne. Maɓallai ko hanyoyin haɗi da ake nunawa kusa da Sake wasa a allon ƙarshe.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Zukata",
-        "description": "Amsoshi marasa daidai kafin ra'ayin ya tsere."
+        "description": "Amsoshi marasa daidai kafin ra'ayin ya tsere.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Iri na halitta",
-        "description": "Kowane rubutu. Iri ɗaya yana haifar da halitta ɗaya koyaushe. Wannan iri ɗaya ne da avatar na HAX yake amfani da shi."
+        "description": "Kowane rubutu. Iri ɗaya yana haifar da halitta ɗaya koyaushe. Wannan iri ɗaya ne da avatar na HAX yake amfani da shi.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Yi amfani da halittar mutumin da ya shiga",
-        "description": "Idan wani ya shiga HAX, halittar tana kama da avatar ɗinsa. Sauran mutane suna ganin irin da ke sama."
+        "description": "Idan wani ya shiga HAX, halittar tana kama da avatar ɗinsa. Sauran mutane suna ganin irin da ke sama.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hular halitta",
         "options": {
           "none": "Babu",
@@ -67,37 +100,38 @@
           "party": "Biki",
           "pirate": "Ɗan fashin teku",
           "watermelon": "Kankana"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Taken ƙarshe"
+        "title": "Taken ƙarshe",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Saƙon ƙarshe"
+        "title": "Saƙon ƙarshe",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Layi a saman umarni",
-        "description": "Bar shi babu komai don layin da aka saba."
+        "description": "Bar shi babu komai don layin da aka saba.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Umarnin da za a kwafa",
-        "description": "Ana nuna shi a allon ƙarshe tare da maɓallin kwafa. Goge shi don ɓoye akwatin."
+        "description": "Ana nuna shi a allon ƙarshe tare da maɓallin kwafa. Goge shi don ɓoye akwatin.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Sunan wasa",
-        "description": "Yana sanya wa wannan wasan suna a abubuwan ci gaba da alamar OER Schema."
+        "description": "Yana sanya wa wannan wasan suna a abubuwan ci gaba da alamar OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID na wasa",
-        "description": "Zaɓi ne. Yana bambanta wannan wasan da sauran a shafin cikin abubuwan ci gaba."
+        "description": "Zaɓi ne. Yana bambanta wannan wasan da sauran a shafin cikin abubuwan ci gaba.",
+        "property": "gameId"
       }
     ]
   }

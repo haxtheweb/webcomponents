@@ -19,5 +19,7 @@
   "noScreen": "搿个界面还用勿了。",
   "scannedKept": "{when} 辣侬浏览器里扫了 {pages} 只页面。搿份报告勿保留；侬个网站卡片保留伊个页面检查。",
   "scannedOneKept": "{when} 辣侬浏览器里扫了 1 只页面。搿份报告勿保留；侬个网站卡片保留伊个页面检查。",
-  "pageCheckTotals": "搿眼页面个检查，侬个网站卡片会算进去：{fix} 只要修，{check} 只要看"
+  "pageCheckTotals": "搿眼页面个检查，侬个网站卡片会算进去：{fix} 只要修，{check} 只要看",
+  "scannedSaved": "{when}辣侬个浏览器里扫描了 {pages} 只页面。总数存辣搿个网站个历史扫描里。",
+  "scannedOneSaved": "{when}辣侬个浏览器里扫描了 1 只页面。总数存辣搿个网站个历史扫描里。"
 }

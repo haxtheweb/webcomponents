@@ -56,8 +56,19 @@
   "folderFlagged": "Kontroleer",
   "folderFlaggedLabel": "bladsye nie in 'n benoemde vouer nie",
   "noFolders": "Nog geen bladsye om te groepeer nie.",
-  "laterTitle": "Later, met 'n bedienerkant-insigverskaffer",
-  "laterHistory": "Gestoorde resultate en geskiedenis",
-  "laterSchedule": "Geskeduleerde herskanderings",
-  "laterCli": "Dieselfde verslag vanaf die opdragreël"
+  "laterTitle": "Later",
+  "laterHistory": "Vorige skanderings",
+  "laterSchedule": "Vanself weer skandeer",
+  "laterCli": "Dieselfde verslag vanaf die opdragreël",
+  "needsServer": "Benodig ’n bediener",
+  "pastScans": "Vorige skanderings",
+  "pastScansHint": "Die totale van elke skandering van die hele werf, een per dag",
+  "measureScore": "Werfgesondheid",
+  "measureFix": "Bladsykontrole: om reg te stel",
+  "rescanLabel": "Skandeer weer",
+  "rescanHelp": "Loop in die agtergrond wanneer iemand hierdie werf oopmaak om dit te redigeer en die laaste skandering so oud is.",
+  "rescanOff": "Net wanneer ek vra",
+  "rescanDay": "Na ’n dag",
+  "rescanWeek": "Na ’n week",
+  "rescanMonth": "Na 30 dae"
 }

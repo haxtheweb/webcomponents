@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galeri Gambar",
-    "description": "Galeri sing nampilake gambar ing tata letak kothak, masonry, utawa slideshow."
+    "description": "Galeri sing nampilake gambar kanthi tata letak kothak, masonry, baris kebak, utawa tampilan slide."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Mode tampilan",
         "description": "Carane nampilake gambar ing galeri.",
         "options": {
           "grid": "Kothak",
           "masonry": "Masonry",
+          "rows": "Baris kebak",
           "gallery": "Galeri"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Indeks aktif",
-        "description": "Indeks gambar aktif kanggo wiwitan ing mode galeri."
+        "description": "Indeks gambar aktif kanggo wiwitan ing mode galeri.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Gambar",
-        "description": "Gambar ing galeri. Ora disunting ing kene: garis gedhe kaca nggunakake iki kanggo ngerti blok endi sing bisa diselehake ing njero."
+        "description": "Gambar ing galeri. Ora disunting ing kene: garis gedhe kaca nggunakake iki kanggo ngerti blok endi sing bisa diselehake ing njero.",
+        "slot": ""
       }
     ]
   }

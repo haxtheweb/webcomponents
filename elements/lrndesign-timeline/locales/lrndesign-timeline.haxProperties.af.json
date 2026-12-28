@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Tydlyntitel",
-        "description": "'n Titel vir die tydlyn."
+        "description": "'n Titel vir die tydlyn.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Tydlynbeskrywing",
-        "description": "Opsionele teks wat die tydlyn beskryf."
+        "description": "Opsionele teks wat die tydlyn beskryf.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Tydlyngebeure",
-        "description": "Die gebeure in die tydlyn"
+        "description": "Die gebeure in die tydlyn",
+        "properties": [
+          {
+            "title": "Gebeurtenisopskrif",
+            "description": "Die opskrif vir die gebeurtenis.",
+            "property": "heading"
+          },
+          {
+            "title": "Gebeurtenisbesonderhede",
+            "description": "Die hoofteks met besonderhede oor die gebeurtenis.",
+            "property": "details"
+          },
+          {
+            "title": "Gebeurtenisprent",
+            "description": "Die pad van die prent.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alt-teks van gebeurtenisprent",
+            "description": "Die alt-teks van die prent (vir toeganklikheid).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Aksentkleur",
-        "description": "'n Opsionele aksentkleur."
+        "description": "'n Opsionele aksentkleur.",
+        "property": "accentColor"
       }
     ]
   }

@@ -6,6 +6,9 @@
   "next": "הבא",
   "nextSites": "אתרים הבאים",
   "viewNextSites": "הצגת האתרים הבאים בקרוסלה",
+  "sitesShown": "אתרים מוצגים: {count}",
+  "sitesFailed": "לא ניתן היה לטעון את האתרים שלכם.",
+  "tryAgain": "נסו שוב",
   "noResults": "אין תוצאות",
   "noResultsCreateNewSite": "אין תוצאות, צרו אתר חדש!",
   "noArchivedSites": "אין אתרים בארכיון"

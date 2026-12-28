@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titre",
-        "description": "Nom de la liste. Lu à voix haute comme libellé du groupe de cases à cocher."
+        "description": "Nom de la liste. Lu à voix haute comme libellé du groupe de cases à cocher.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Éléments",
-        "description": "Chaque élément est une case à cocher. Les éléments cochés ou désactivés ne peuvent pas être modifiés par les lecteurs."
+        "description": "Chaque élément est une case à cocher. Les éléments cochés ou désactivés ne peuvent pas être modifiés par les lecteurs.",
+        "properties": [
+          {
+            "title": "Libellé",
+            "property": "label"
+          },
+          {
+            "title": "Déjà coché",
+            "description": "Affiché comme fait et verrouillé.",
+            "property": "checked"
+          },
+          {
+            "title": "Désactivé",
+            "description": "Affiché, mais les lecteurs ne peuvent pas le modifier.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numérotée",
-        "description": "Afficher une liste numérotée au lieu d'une liste à puces."
+        "description": "Afficher une liste numérotée au lieu d'une liste à puces.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "État",
         "description": "Change les couleurs pour correspondre à stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Confirmation",
           "warning": "Avertissement",
           "stop": "Arrêt"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Id de stockage",
-        "description": "Id unique utilisé pour mémoriser la progression du lecteur sur son appareil. Généré automatiquement ; ne le modifiez que pour partager la progression entre des listes ou pour repartir de zéro."
+        "description": "Id unique utilisé pour mémoriser la progression du lecteur sur son appareil. Généré automatiquement ; ne le modifiez que pour partager la progression entre des listes ou pour repartir de zéro.",
+        "property": "storageId"
       }
     ]
   }

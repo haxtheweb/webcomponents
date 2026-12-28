@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Título da misión"
+        "title": "Título da misión",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Misión",
-        "description": "O texto que se mostra na pantalla de inicio. Explícalle ao xogador para que serve a viaxe."
+        "description": "O texto que se mostra na pantalla de inicio. Explícalle ao xogador para que serve a viaxe.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Conceptos",
-        "description": "Cada concepto é unha casa cun monstro."
+        "description": "Cada concepto é unha casa cun monstro.",
+        "properties": [
+          {
+            "title": "Nome",
+            "property": "label"
+          },
+          {
+            "title": "Frase curta que se mostra ao desbloquealo",
+            "property": "link"
+          },
+          {
+            "title": "Que é",
+            "description": "Móstrase cando se desbloquea a casa e na lista de repaso.",
+            "property": "text"
+          },
+          {
+            "title": "Pregunta",
+            "description": "Faise cando o concepto te atopa. Déixao baleiro para preguntar que descrición lle corresponde.",
+            "property": "question"
+          },
+          {
+            "title": "Opcións, unha por liña",
+            "description": "Pon a resposta CORRECTA na primeira liña. O xogo mestúraas.",
+            "property": "choices"
+          },
+          {
+            "title": "Pista despois dunha resposta incorrecta",
+            "property": "hint"
+          },
+          {
+            "title": "Ligazón para saber máis",
+            "description": "Opcional. Comeza por https:// ou /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Etiqueta central",
-        "description": "A idea á que levan todos os conceptos."
+        "description": "A idea á que levan todos os conceptos.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Despois do xogo",
-        "description": "Opcional. Substitúe a caixa para copiar o prompt no panel final polo teu propio contido, como un seguinte paso ou unha ligazón."
+        "description": "Opcional. Substitúe a caixa para copiar o prompt no panel final polo teu propio contido, como un seguinte paso ou unha ligazón.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Botóns extra despois do xogo",
-        "description": "Opcional. Botóns ou ligazóns que se mostran xunto a Xogar de novo no panel final."
+        "description": "Opcional. Botóns ou ligazóns que se mostran xunto a Xogar de novo no panel final.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Corazóns",
-        "description": "Respostas erradas antes de que o concepto escape."
+        "description": "Respostas erradas antes de que o concepto escape.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Semente do personaxe",
-        "description": "Calquera texto. A mesma semente sempre crea o mesmo personaxe. É a mesma semente que usa o avatar de HAX."
+        "description": "Calquera texto. A mesma semente sempre crea o mesmo personaxe. É a mesma semente que usa o avatar de HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Usar o personaxe da persoa que iniciou sesión",
-        "description": "Cando alguén inicia sesión en HAX, o personaxe parécese ao seu propio avatar. Os demais ven a semente de arriba."
+        "description": "Cando alguén inicia sesión en HAX, o personaxe parécese ao seu propio avatar. Os demais ven a semente de arriba.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Sombreiro do personaxe",
         "options": {
           "none": "Ningún",
@@ -67,37 +100,38 @@
           "party": "Festa",
           "pirate": "Pirata",
           "watermelon": "Sandía"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Título do remate"
+        "title": "Título do remate",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Mensaxe do remate"
+        "title": "Mensaxe do remate",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Liña sobre o prompt",
-        "description": "Déixao baleiro para usar a liña predeterminada."
+        "description": "Déixao baleiro para usar a liña predeterminada.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt para copiar",
-        "description": "Móstrase no panel final cun botón de copiar. Bórrao para ocultar a caixa."
+        "description": "Móstrase no panel final cun botón de copiar. Bórrao para ocultar a caixa.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nome do xogo",
-        "description": "Dá nome a este xogo nos eventos de progreso e no marcado de OER Schema."
+        "description": "Dá nome a este xogo nos eventos de progreso e no marcado de OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID do xogo",
-        "description": "Opcional. Distingue este xogo doutros da páxina nos eventos de progreso."
+        "description": "Opcional. Distingue este xogo doutros da páxina nos eventos de progreso.",
+        "property": "gameId"
       }
     ]
   }

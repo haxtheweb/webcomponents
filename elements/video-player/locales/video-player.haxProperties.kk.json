@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Дереккөз",
-        "description": "Осы медианың URL мекенжайы."
+        "description": "Осы медианың URL мекенжайы.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Тақырып",
-        "description": "Бейненің астында көрсетілетін атау."
+        "description": "Бейненің астында көрсетілетін атау.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Постер суреті",
-        "description": "Постер суретінің URL мекенжайы."
+        "description": "Постер суретінің URL мекенжайы.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Субтитрлер",
+        "description": "Субтитр файлының URL мекенжайы. Тағы тілдер қосу үшін мұны тазартып, бейнені қайта таңдаңыз да, «Мәтіндік жолдар» бөлімінде барлық файлды көрсетіңіз.",
+        "property": "track"
+      },
+      {
         "title": "Мәтіндік жолдар",
-        "description": "Бейнеге арналған субтитрлер, сипаттамалар және басқа мәтіндік жолдар."
+        "description": "Бейнеге арналған субтитрлер, сипаттамалар және басқа мәтіндік жолдар.",
+        "properties": [
+          {
+            "title": "Жол файлы",
+            "description": "Жол файлының URL мекенжайы (WebVTT пішімі).",
+            "property": "src"
+          },
+          {
+            "title": "Белгі",
+            "description": "Жолдың белгісі (мысалы, 'Ағылшынша', 'Испанша', 'Аудиосипаттама').",
+            "property": "label"
+          },
+          {
+            "title": "Тіл коды",
+            "description": "Екі әріпті тіл коды (мысалы, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Жол түрі",
+            "description": "Мәтіндік жолдың түрі.",
+            "options": {
+              "subtitles": "Субтитрлер",
+              "captions": "Субтитрлер",
+              "descriptions": "Сипаттамалар",
+              "chapters": "Бөлімдер",
+              "metadata": "Метадеректер"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Басталу уақыты",
-        "description": "Бейнені белгілі бір уақыттан бастау (секунд)."
+        "description": "Бейнені белгілі бір уақыттан бастау (секунд).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Аяқталу уақыты",
-        "description": "Бейнені белгілі бір уақытта аяқтау (секунд), басталу уақытын талап етеді."
+        "description": "Бейнені белгілі бір уақытта аяқтау (секунд), басталу уақытын талап етеді.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Оқу режимін қосу",
-        "description": "Алға және артқа айналдыруды өшіреді."
+        "description": "Алға және артқа айналдыруды өшіреді.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "«YouTube-та ашу» түймесін алып тастау",
-        "description": "Бейнені YouTube-та ашу түймесін алып тастайды."
+        "description": "Бейнені YouTube-та ашу түймесін алып тастайды.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Бөлісу сілтемесін қосу керек пе?",
-        "description": "Бейнемен бөлісу сілтемесін береді."
+        "description": "Бейнемен бөлісу сілтемесін береді.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Уақыт белгілерін жасыру",
-        "description": "Транскрипттегі уақыт белгілерін жасыру."
+        "description": "Транскрипттегі уақыт белгілерін жасыру.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Транскриптті жасыру",
-        "description": "Транскриптті әдепкі бойынша жасыру."
+        "description": "Транскриптті әдепкі бойынша жасыру.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Аудиосипаттама жолы",
-        "description": "Көрнекі элементтерді баяндайтын аудиосипаттама жолының (MP3 файлы) URL мекенжайы."
+        "description": "Көрнекі элементтерді баяндайтын аудиосипаттама жолының (MP3 файлы) URL мекенжайы.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Екпін түсі",
-        "description": "(ескірген) Ойнатқыштың акцент түсін таңдаңыз."
+        "description": "(ескірген) Ойнатқыштың акцент түсін таңдаңыз.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS пайдалану-пайдаланбауды көрсетеді.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Фондық ойнатуға рұқсат беру",
-        "description": "Браузер қойындысы фокусты жоғалтқанда ойнатуды жалғастыру."
+        "description": "Браузер қойындысы фокусты жоғалтқанда ойнатуды жалғастыру.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Транскрипт үшін қараңғы тақырып",
-        "description": "Транскрипт үшін қараңғы тақырыпты қосу."
+        "description": "Транскрипт үшін қараңғы тақырыпты қосу.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Интерактивтілікті өшіру",
-        "description": "Транскриптті басуға болатын ететін интерактивті режимді өшіру."
+        "description": "Транскриптті басуға болатын ететін интерактивті режимді өшіру.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Тіл",
-        "description": "Медианың тілі."
+        "description": "Медианың тілі.",
+        "property": "lang"
       }
     ]
   }

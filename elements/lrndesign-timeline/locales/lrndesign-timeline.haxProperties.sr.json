@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Наслов хронологије",
-        "description": "Наслов временске линије."
+        "description": "Наслов временске линије.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Опис временске линије",
-        "description": "Опциони текст који описује временску линију."
+        "description": "Опциони текст који описује временску линију.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Догађаји временске линије",
-        "description": "Догађаји на временској линији"
+        "description": "Догађаји на временској линији",
+        "properties": [
+          {
+            "title": "Наслов догађаја",
+            "description": "Наслов догађаја.",
+            "property": "heading"
+          },
+          {
+            "title": "Детаљи догађаја",
+            "description": "Главни текст са детаљима о догађају.",
+            "property": "details"
+          },
+          {
+            "title": "Слика догађаја",
+            "description": "Путања до слике.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Алтернативни текст слике догађаја",
+            "description": "Алтернативни текст слике (ради приступачности).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Акцентна боја",
-        "description": "Опционална акцентна боја."
+        "description": "Опционална акцентна боја.",
+        "property": "accentColor"
       }
     ]
   }

@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imazh",
-        "description": "Imazhi ku nxënësit vendosin etiketat."
+        "description": "Imazhi ku nxënësit vendosin etiketat.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Tekst alternativ",
-        "description": "Përshkruan imazhin për njerëzit që nuk mund ta shohin. Mos zbulo ku shkojnë etiketat."
+        "description": "Përshkruan imazhin për njerëzit që nuk mund ta shohin. Mos zbulo ku shkojnë etiketat.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Titulli i imazhit",
-        "description": "Një titull i shkurtër i dukshëm për imazhin, i shfaqur mbi të."
+        "description": "Një titull i shkurtër i dukshëm për imazhin, i shfaqur mbi të.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pyetje",
-        "description": "Çfarë u kërkohet nxënësve të bëjnë me etiketat."
+        "description": "Çfarë u kërkohet nxënësve të bëjnë me etiketat.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etiketat dhe zonat",
-        "description": "Çdo element është një etiketë që nxënësit mund ta vendosin. Jepi një etikete emër zone për të vendosur zonën e saj në imazh; një etiketë pa emër zone është tepër dhe nuk i përket askund. Numrat e zonave janë përqindje të imazhit."
+        "description": "Çdo element është një etiketë që nxënësit mund ta vendosin. Jepi një etikete emër zone për të vendosur zonën e saj në imazh; një etiketë pa emër zone është tepër dhe nuk i përket askund. Numrat e zonave janë përqindje të imazhit.",
+        "properties": [
+          {
+            "title": "Etiketa",
+            "description": "Teksti që vendosin nxënësit.",
+            "property": "label"
+          },
+          {
+            "title": "Emri i zonës",
+            "description": "Si e quajnë lexuesit e ekranit zonën e kësaj etikete, si p.sh. Brezi i sipërm. Përshkruani ku ndodhet, jo çfarë shkon aty. Lëreni bosh për një etiketë shtesë.",
+            "property": "zone"
+          },
+          {
+            "title": "Majtas (%)",
+            "description": "Largësia e zonës nga buza e majtë e imazhit.",
+            "property": "x"
+          },
+          {
+            "title": "Lart (%)",
+            "description": "Largësia e zonës nga buza e sipërme e imazhit.",
+            "property": "y"
+          },
+          {
+            "title": "Gjerësia (%)",
+            "description": "Gjerësia e zonës.",
+            "property": "width"
+          },
+          {
+            "title": "Lartësia (%)",
+            "description": "Lartësia e zonës.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Legjenda",
-        "description": "Legjendë opsionale e shfaqur nën imazh."
+        "description": "Legjendë opsionale e shfaqur nën imazh.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Përpjekjet",
-        "description": "Sa herë mund të kontrollojë një nxënës. 0 do të thotë pa kufi."
+        "description": "Sa herë mund të kontrollojë një nxënës. 0 do të thotë pa kufi.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Përziej etiketat",
-        "description": "Shfaq etiketat në rend tjetër në çdo vizitë."
+        "description": "Shfaq etiketat në rend tjetër në çdo vizitë.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "I palosshëm",
-        "description": "Shfaqe këtë pyetje si rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj."
+        "description": "Shfaqe këtë pyetje si rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Fillo i palosur",
-        "description": "Kur është e palosshme, fillo si rresht i mbyllur që shfaq vetëm pyetjen dhe statusin."
+        "description": "Kur është e palosshme, fillo si rresht i mbyllur që shfaq vetëm pyetjen dhe statusin.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formati i vlerësimit",
-        "description": "OER Schema: formati i vlerësimit për këtë test (p.sh. pikë, shkronjë, përqindje, përfundim)."
+        "description": "OER Schema: formati i vlerësimit për këtë test (p.sh. pikë, shkronjë, përqindje, përfundim).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objektivi mësimor",
-        "description": "OER Schema: objektivi mësimor i lidhur me këtë test."
+        "description": "OER Schema: objektivi mësimor i lidhur me këtë test.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Emri i kuizit",
-        "description": "Emri i kuizit i përdorur për identifikimin xAPI në sistemet e analitikës."
+        "description": "Emri i kuizit i përdorur për identifikimin xAPI në sistemet e analitikës.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursi",
-        "description": "OER Schema: kursi për të cilin është menduar ky test."
+        "description": "OER Schema: kursi për të cilin është menduar ky test.",
+        "property": "forCourse"
       }
     ]
   }

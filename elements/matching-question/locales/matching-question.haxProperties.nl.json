@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Vraag voor gebruikers. Markeer de neerzetdoelen en som daarna antwoorden op tot het volgende doel."
+        "description": "Vraag voor gebruikers. Markeer de neerzetdoelen en som daarna antwoorden op tot het volgende doel.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Antwoorden"
+        "title": "Antwoorden",
+        "properties": [
+          {
+            "title": "Doel",
+            "property": "correct"
+          },
+          {
+            "title": "Label",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Inklapbaar",
-        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
+        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Begin ingeklapt",
-        "description": "Begin bij inklapbaar als een gesloten rij die alleen de vraag en de status toont."
+        "description": "Begin bij inklapbaar als een gesloten rij die alleen de vraag en de status toont.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Beoordelingsformaat",
-        "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing)."
+        "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leerdoel",
-        "description": "OER Schema: leerdoel dat bij deze toets hoort."
+        "description": "OER Schema: leerdoel dat bij deze toets hoort.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van de quiz",
-        "description": "Quiznaam voor xAPI-identificatie in analysesystemen."
+        "description": "Quiznaam voor xAPI-identificatie in analysesystemen.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cursus",
-        "description": "OER Schema: cursus waarvoor deze toets bedoeld is."
+        "description": "OER Schema: cursus waarvoor deze toets bedoeld is.",
+        "property": "forCourse"
       }
     ]
   }

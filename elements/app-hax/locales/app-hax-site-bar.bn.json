@@ -56,5 +56,7 @@
   "siteArchived": "সাইট আর্কাইভ হয়েছে: {title}",
   "restoreSiteTitle": "{title} পুনরুদ্ধার করবেন?",
   "restoreSiteMessage": "{title} আপনার সক্রিয় সাইটে ফিরে যাবে।",
-  "restoreSiteConfirm": "সাইট পুনরুদ্ধার করুন"
+  "restoreSiteConfirm": "সাইট পুনরুদ্ধার করুন",
+  "changeAddress": "ঠিকানা বদলান",
+  "siteAddressChanged": "ঠিকানা বদলেছে: {title}"
 }

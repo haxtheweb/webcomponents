@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ulasan usaha",
+    "description": "Omongane pelanggan, jejer-jejer, kanthi pranala menyang kabeh ulasan. Manut blok Rincian usaha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Irah-irahan",
+        "description": "Ditampilake ing ndhuwur ulasan.",
+        "property": "heading"
+      }
+    ]
+  }
+}

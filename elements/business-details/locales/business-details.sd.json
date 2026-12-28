@@ -1,0 +1,15 @@
+{
+  "hours": "ڪم جا ڪلاڪ",
+  "visit": "تشريف آڻيو",
+  "contact": "رابطو",
+  "openUntil": "{time} تائين کليل",
+  "opensToday": "بند، {time} تي کلندو",
+  "opensTomorrow": "بند، سڀاڻي {time} تي کلندو",
+  "opensOn": "بند، {day} تي {time} وڳي کلندو",
+  "closed": "بند",
+  "getDirections": "رستو معلوم ڪريو",
+  "mapOf": "{place} جو نقشو",
+  "nothingYet": "هن صفحي يا فوٽر ۾ ڪاروبار جي تفصيلن وارو بلاڪ شامل ڪريو، ته ان جا تفصيل هتي ظاهر ٿيندا.",
+  "readReviews": "اسان بابت رايا پڙهو",
+  "readReviewsOn": "{site} تي اسان بابت رايا پڙهو"
+}

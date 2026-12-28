@@ -152,6 +152,8 @@
   "typeForQuickActions": "Wpisz „/”, aby użyć szybkich akcji",
   "addBlockHere": "Dodaj tu blok (/)",
   "leaveEditingHint": "Edycja. Tab wcina tekst. Aby opuścić obszar edycji, naciśnij Escape, a potem Tab.",
+  "blockAdded": "Dodano: {block}",
+  "blocksAdded": "Dodane bloki: {count}",
   "uploadSuccessful": "Przesłano pomyślnie!",
   "cantHandleLinkType": "Niestety, HAX nie wie jeszcze, jak obsłużyć ten typ linku.",
   "pickHowToPresent": "Wybierz, jak zaprezentować {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Zapisano szablon „{title}” z 1 plikiem ({where})",
   "templateSavedInWithFiles": "Zapisano szablon „{title}”, liczba plików: {count} ({where})",
   "templateSavedInWithoutFiles": "Zapisano szablon „{title}” ({where}), ale bez jego plików: {message}",
-  "uploadTooLarge": "plik ma {size} MB, a ta witryna przyjmuje pliki do {max} MB"
+  "uploadTooLarge": "plik ma {size} MB, a ta witryna przyjmuje pliki do {max} MB",
+  "whatShouldHappenWithImages": "Co zrobić z tymi obrazami?",
+  "imagesDropCancelled": "Obrazy przesłano do plików witryny, ale nie umieszczono ich na stronie.",
+  "noBlocksMatch": "Żadne bloki nie pasują do „{text}”",
+  "blocksShown": "Wyświetlane bloki: {count}",
+  "openFolderTitle": "Otwórz folder",
+  "openFolder": "Otwórz folder {name}",
+  "folderEmpty": "Ten folder jest pusty. Upuść pliki powyżej, aby je tu przesłać.",
+  "folderFiles": "Pliki: {n}",
+  "uploadToFolder": "Prześlij do folderu"
 }

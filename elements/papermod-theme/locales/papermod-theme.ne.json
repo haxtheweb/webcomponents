@@ -8,5 +8,18 @@
   "search": "खोज्नुहोस्",
   "toggleDarkMode": "डार्क मोड खोल्नुहोस्/बन्द गर्नुहोस्",
   "pageNavigation": "पृष्ठ नेभिगेसन",
-  "lastUpdated": "अन्तिम अद्यावधिक"
+  "lastUpdated": "अन्तिम अद्यावधिक",
+  "viewFullPhoto": "पूरा फोटो हेर्नुहोस्",
+  "moreFrom": "{title} बाट थप",
+  "filterLinks": "लिङ्क फिल्टर गर्नुहोस्",
+  "noMatches": "कुनै लिङ्क मिलेन।",
+  "slideLeft": "अघिल्लो स्लाइड",
+  "slideRight": "अर्को स्लाइड",
+  "slideUp": "एक तह माथि",
+  "slideDown": "एक तह तल",
+  "slideCount": "{of} मध्ये स्लाइड {at}",
+  "linkedFrom": "यहाँबाट लिङ्क गरिएको",
+  "linksTo": "यहाँ लिङ्क गर्छ",
+  "noLinks": "अहिलेसम्म केही छैन।",
+  "connections": "सम्बन्धहरू"
 }

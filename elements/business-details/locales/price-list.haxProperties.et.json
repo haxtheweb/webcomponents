@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Hinnakiri",
+    "description": "Asjad ja nende hinnad, kujundatud nagu trükitud menüü."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pealkiri",
+        "description": "Selle loendiosa nimi, näiteks Pitsad.",
+        "property": "heading"
+      },
+      {
+        "title": "Rida pealkirja all",
+        "description": "Midagi, mis kehtib kõige kohta selles, näiteks Kõik pitsad on 14-tollised.",
+        "property": "intro"
+      },
+      {
+        "title": "Veerud",
+        "description": "Laiadel ekraanidel kaks veergu.",
+        "options": {
+          "1": "Üks",
+          "2": "Kaks"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

@@ -188,5 +188,7 @@
   "selectedOnSave": "محددة، تُطبَّق عند الحفظ",
   "nothingAtAddressBefore": "لا يوجد موقع أو صفحة على",
   "nothingAtAddressAfter": ". ربما كُتب العنوان خطأً، أو ربما أُرشف الموقع. مواقعك أدناه.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "تغيير عنوان موقع…",
+  "changeASiteAddressName": "تغيير عنوان موقع"
 }

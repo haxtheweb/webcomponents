@@ -1,0 +1,11 @@
+{
+  "noScans": "Hîn tu skan nehatiye tomarkirin. Ji bo tomarkirina ya yekem tevahiya malperê skan bike.",
+  "oneScan": "Skana yekem di {date} de hat tomarkirin. Guhertin piştî skaneke di rojeke din de xuya dibin.",
+  "since": "ji {date} ve",
+  "noChange": "Guhertin tune",
+  "better": "baştir",
+  "worse": "xerabtir",
+  "table": "Her skana tomarkirî",
+  "tableRecent": "{n} skanên dawî yên tomarkirî",
+  "date": "Dîrok"
+}

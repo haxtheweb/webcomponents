@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Opnunartími fyrirtækis",
+    "description": "Hvort opið sé núna, og vikan. Fylgir kubbnum Upplýsingar um fyrirtæki."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Fyrirsögn",
+        "description": "Birtist fyrir ofan opnunartímann.",
+        "property": "heading"
+      },
+      {
+        "title": "Aðeins opið eða lokað núna",
+        "description": "Sleppa vikunni.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

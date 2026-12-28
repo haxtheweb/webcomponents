@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Question",
-        "description": "Question à laquelle les utilisateurs doivent répondre."
+        "description": "Question à laquelle les utilisateurs doivent répondre.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Énoncé",
-        "description": "Énoncé qui sera converti en interaction de marquage des mots."
+        "description": "Énoncé qui sera converti en interaction de marquage des mots.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Réponses"
+        "title": "Réponses",
+        "properties": [
+          {
+            "title": "Correct",
+            "description": "Est-ce correct",
+            "property": "correct"
+          },
+          {
+            "title": "Réponse",
+            "property": "label"
+          },
+          {
+            "title": "Rétroaction, sélectionné",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Rétroaction, non sélectionné",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Repliable",
-        "description": "Affiche cette question sous forme de ligne qui s'ouvre et se ferme. Ouvrir une question ferme les autres questions repliables voisines."
+        "description": "Affiche cette question sous forme de ligne qui s'ouvre et se ferme. Ouvrir une question ferme les autres questions repliables voisines.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Démarrer replié",
-        "description": "Si repliable, la question démarre sous forme de ligne fermée qui n'affiche que la question et son statut."
+        "description": "Si repliable, la question démarre sous forme de ligne fermée qui n'affiche que la question et son statut.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de notation",
-        "description": "OER Schema : format de notation de cette évaluation (p. ex. points, lettre, pourcentage, achèvement)."
+        "description": "OER Schema : format de notation de cette évaluation (p. ex. points, lettre, pourcentage, achèvement).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objectif d'apprentissage",
-        "description": "OER Schema : objectif d'apprentissage associé à cette évaluation."
+        "description": "OER Schema : objectif d'apprentissage associé à cette évaluation.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nom du quiz",
-        "description": "Nom du quiz transmis pour identifier cet élément dans les environnements basés sur xAPI"
+        "description": "Nom du quiz transmis pour identifier cet élément dans les environnements basés sur xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cours",
-        "description": "OER Schema : cours auquel cette évaluation est destinée."
+        "description": "OER Schema : cours auquel cette évaluation est destinée.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "ಮೂಲ",
-        "description": "ಈ ಮೀಡಿಯಾದ URL."
+        "description": "ಈ ಮೀಡಿಯಾದ URL.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "ಶೀರ್ಷಿಕೆ",
-        "description": "ವೀಡಿಯೊ ಕೆಳಗೆ ತೋರಿಸುವ ಶೀರ್ಷಿಕೆ."
+        "description": "ವೀಡಿಯೊ ಕೆಳಗೆ ತೋರಿಸುವ ಶೀರ್ಷಿಕೆ.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "ಪೋಸ್ಟರ್ ಚಿತ್ರ",
-        "description": "ಪೋಸ್ಟರ್ ಚಿತ್ರದ URL."
+        "description": "ಪೋಸ್ಟರ್ ಚಿತ್ರದ URL.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "ಉಪಶೀರ್ಷಿಕೆಗಳು",
+        "description": "ಕ್ಯಾಪ್ಶನ್ ಫೈಲ್‌ನ URL. ಇನ್ನಷ್ಟು ಭಾಷೆಗಳನ್ನು ಸೇರಿಸಲು, ಇದನ್ನು ತೆರವುಗೊಳಿಸಿ, ವೀಡಿಯೊವನ್ನು ಮತ್ತೆ ಆರಿಸಿ ಮತ್ತು ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಪಠ್ಯ ಟ್ರ್ಯಾಕ್‌ಗಳಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಿ.",
+        "property": "track"
+      },
+      {
         "title": "ಪಠ್ಯ ಟ್ರ್ಯಾಕ್‌ಗಳು",
-        "description": "ವೀಡಿಯೊಗಾಗಿ ಕ್ಲೋಸ್ಡ್ ಕ್ಯಾಪ್ಶನ್‌ಗಳು, ಉಪಶೀರ್ಷಿಕೆಗಳು, ವಿವರಣೆಗಳು ಮತ್ತು ಇತರ ಪಠ್ಯ ಟ್ರ್ಯಾಕ್‌ಗಳು."
+        "description": "ವೀಡಿಯೊಗಾಗಿ ಕ್ಲೋಸ್ಡ್ ಕ್ಯಾಪ್ಶನ್‌ಗಳು, ಉಪಶೀರ್ಷಿಕೆಗಳು, ವಿವರಣೆಗಳು ಮತ್ತು ಇತರ ಪಠ್ಯ ಟ್ರ್ಯಾಕ್‌ಗಳು.",
+        "properties": [
+          {
+            "title": "ಟ್ರ್ಯಾಕ್ ಫೈಲ್",
+            "description": "ಟ್ರ್ಯಾಕ್ ಫೈಲ್‌ನ URL (WebVTT ಸ್ವರೂಪ).",
+            "property": "src"
+          },
+          {
+            "title": "ಲೇಬಲ್",
+            "description": "ಟ್ರ್ಯಾಕ್‌ನ ಲೇಬಲ್ (ಉದಾ., 'ಇಂಗ್ಲಿಷ್', 'ಸ್ಪ್ಯಾನಿಷ್', 'ಆಡಿಯೋ ವಿವರಣೆ').",
+            "property": "label"
+          },
+          {
+            "title": "ಭಾಷಾ ಕೋಡ್",
+            "description": "ಎರಡು ಅಕ್ಷರಗಳ ಭಾಷಾ ಕೋಡ್ (ಉದಾ., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "ಟ್ರ್ಯಾಕ್ ಪ್ರಕಾರ",
+            "description": "ಪಠ್ಯ ಟ್ರ್ಯಾಕ್‌ನ ಪ್ರಕಾರ.",
+            "options": {
+              "subtitles": "ಉಪಶೀರ್ಷಿಕೆಗಳು",
+              "captions": "ಕ್ಯಾಪ್ಶನ್‌ಗಳು",
+              "descriptions": "ವಿವರಣೆಗಳು",
+              "chapters": "ಅಧ್ಯಾಯಗಳು",
+              "metadata": "ಮೆಟಾಡೇಟಾ"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "ಪ್ರಾರಂಭ ಸಮಯ",
-        "description": "ನಿರ್ದಿಷ್ಟ ಸಮಯದಲ್ಲಿ ವೀಡಿಯೊ ಪ್ರಾರಂಭಿಸಿ (ಸೆಕೆಂಡುಗಳು)."
+        "description": "ನಿರ್ದಿಷ್ಟ ಸಮಯದಲ್ಲಿ ವೀಡಿಯೊ ಪ್ರಾರಂಭಿಸಿ (ಸೆಕೆಂಡುಗಳು).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "ಅಂತಿಮ ಸಮಯ",
-        "description": "ನಿರ್ದಿಷ್ಟ ಸಮಯದಲ್ಲಿ ವೀಡಿಯೊ ಕೊನೆಗೊಳಿಸಿ (ಸೆಕೆಂಡುಗಳು), ಪ್ರಾರಂಭ ಸಮಯ ಅಗತ್ಯವಿದೆ."
+        "description": "ನಿರ್ದಿಷ್ಟ ಸಮಯದಲ್ಲಿ ವೀಡಿಯೊ ಕೊನೆಗೊಳಿಸಿ (ಸೆಕೆಂಡುಗಳು), ಪ್ರಾರಂಭ ಸಮಯ ಅಗತ್ಯವಿದೆ.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "ಕಲಿಕೆ ಮೋಡ್ ಸಕ್ರಿಯಗೊಳಿಸಿ",
-        "description": "ಮುಂದಕ್ಕೆ ಮತ್ತು ಹಿಂದಕ್ಕೆ ಸರಿಸುವಿಕೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ."
+        "description": "ಮುಂದಕ್ಕೆ ಮತ್ತು ಹಿಂದಕ್ಕೆ ಸರಿಸುವಿಕೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube ನಲ್ಲಿ ತೆರೆಯುವ ಬಟನ್ ತೆಗೆದುಹಾಕಿ",
-        "description": "ವೀಡಿಯೊವನ್ನು YouTube ನಲ್ಲಿ ತೆರೆಯುವ ಬಟನ್ ಅನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ."
+        "description": "ವೀಡಿಯೊವನ್ನು YouTube ನಲ್ಲಿ ತೆರೆಯುವ ಬಟನ್ ಅನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "ಹಂಚಿಕೆ ಲಿಂಕ್ ಸೇರಿಸುವುದೇ?",
-        "description": "ವೀಡಿಯೊ ಹಂಚಿಕೊಳ್ಳಲು ಲಿಂಕ್ ಒದಗಿಸುತ್ತದೆ."
+        "description": "ವೀಡಿಯೊ ಹಂಚಿಕೊಳ್ಳಲು ಲಿಂಕ್ ಒದಗಿಸುತ್ತದೆ.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "ಸಮಯಮುದ್ರೆಗಳನ್ನು ಮರೆಮಾಡಿ",
-        "description": "ಪ್ರತಿಲಿಪಿಯಲ್ಲಿನ ಸಮಯಮುದ್ರೆಗಳನ್ನು ಮರೆಮಾಡಿ."
+        "description": "ಪ್ರತಿಲಿಪಿಯಲ್ಲಿನ ಸಮಯಮುದ್ರೆಗಳನ್ನು ಮರೆಮಾಡಿ.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "ಪ್ರತಿಲಿಪಿ ಮರೆಮಾಡಿ",
-        "description": "ಡೀಫಾಲ್ಟ್ ಆಗಿ ಪ್ರತಿಲಿಪಿ ಮರೆಮಾಡಿ."
+        "description": "ಡೀಫಾಲ್ಟ್ ಆಗಿ ಪ್ರತಿಲಿಪಿ ಮರೆಮಾಡಿ.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "ಆಡಿಯೋ ವಿವರಣೆ ಟ್ರ್ಯಾಕ್",
-        "description": "ದೃಶ್ಯ ಅಂಶಗಳ ನಿರೂಪಣೆ ಒದಗಿಸುವ ಆಡಿಯೋ ವಿವರಣೆ ಟ್ರ್ಯಾಕ್‌ನ (MP3 ಫೈಲ್) URL."
+        "description": "ದೃಶ್ಯ ಅಂಶಗಳ ನಿರೂಪಣೆ ಒದಗಿಸುವ ಆಡಿಯೋ ವಿವರಣೆ ಟ್ರ್ಯಾಕ್‌ನ (MP3 ಫೈಲ್) URL.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "ಒತ್ತು ಬಣ್ಣ",
-        "description": "(ಹಳತಾಗಿದೆ) ಪ್ಲೇಯರ್‌ಗೆ ಆಕ್ಸೆಂಟ್ ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+        "description": "(ಹಳತಾಗಿದೆ) ಪ್ಲೇಯರ್‌ಗೆ ಆಕ್ಸೆಂಟ್ ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS ಬಳಸಬೇಕೇ ಎಂಬುದನ್ನು ಸೂಚಿಸುತ್ತದೆ.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "ಹಿನ್ನೆಲೆ ಪ್ಲೇಬ್ಯಾಕ್ ಅನುಮತಿಸಿ",
-        "description": "ಬ್ರೌಸರ್ ಟ್ಯಾಬ್ ಫೋಕಸ್ ಕಳೆದುಕೊಂಡಾಗಲೂ ಪ್ಲೇ ಮಾಡುತ್ತಿರಿ."
+        "description": "ಬ್ರೌಸರ್ ಟ್ಯಾಬ್ ಫೋಕಸ್ ಕಳೆದುಕೊಂಡಾಗಲೂ ಪ್ಲೇ ಮಾಡುತ್ತಿರಿ.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "ಪ್ರತಿಲಿಪಿಗೆ ಡಾರ್ಕ್ ಥೀಮ್",
-        "description": "ಪ್ರತಿಲಿಪಿಗೆ ಡಾರ್ಕ್ ಥೀಮ್ ಸಕ್ರಿಯಗೊಳಿಸಿ."
+        "description": "ಪ್ರತಿಲಿಪಿಗೆ ಡಾರ್ಕ್ ಥೀಮ್ ಸಕ್ರಿಯಗೊಳಿಸಿ.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "ಸಂವಾದಾತ್ಮಕತೆ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ",
-        "description": "ಪ್ರತಿಲಿಪಿಯನ್ನು ಕ್ಲಿಕ್ ಮಾಡಬಹುದಾದಂತೆ ಮಾಡುವ ಸಂವಾದಾತ್ಮಕ ಮೋಡ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ."
+        "description": "ಪ್ರತಿಲಿಪಿಯನ್ನು ಕ್ಲಿಕ್ ಮಾಡಬಹುದಾದಂತೆ ಮಾಡುವ ಸಂವಾದಾತ್ಮಕ ಮೋಡ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "ಭಾಷೆ",
-        "description": "ಮೀಡಿಯಾದ ಭಾಷೆ."
+        "description": "ಮೀಡಿಯಾದ ಭಾಷೆ.",
+        "property": "lang"
       }
     ]
   }

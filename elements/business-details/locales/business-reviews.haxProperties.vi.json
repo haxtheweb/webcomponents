@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Đánh giá doanh nghiệp",
+    "description": "Nhận xét của khách hàng, đặt cạnh nhau, kèm liên kết đến tất cả đánh giá. Lấy theo khối Thông tin doanh nghiệp."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Tiêu đề",
+        "description": "Hiển thị phía trên các đánh giá.",
+        "property": "heading"
+      }
+    ]
+  }
+}

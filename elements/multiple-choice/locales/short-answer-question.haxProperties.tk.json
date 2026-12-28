@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Sorag",
-        "description": "Ulanyjylaryň jogap bermeli soragy."
+        "description": "Ulanyjylaryň jogap bermeli soragy.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Mümkin jogaplar"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Testiň ady",
-        "description": "Bu elementi kesgitlemek üçin xAPI esasly gurşawlarda ulanylýan testiň ady"
+        "title": "Mümkin jogaplar",
+        "properties": [
+          {
+            "title": "Jogap",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Epilýän",
-        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkeziň. Birini açmak, ýanyndaky beýleki epilýän soraglary ýapýar."
-      },
-      {
-        "property": "collapsed",
-        "title": "Epilen başla",
-        "description": "Epilýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaň."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Jogaplary sahypada gizle",
-        "description": "Diňe türgenleşik üçin. Her jogaby sahypanyň çeşme kodunda bolmaz ýaly hash görnüşinde saklaýar. Öwrenijiler kiçi toplumdan jogaplary henizem çaklap bilerler, şonuň üçin muny hiç haçan bahalandyrylýan işler üçin ulanmaň. Saklanan jogaplar redaktorda nokatlar bolup görünýär; birini çalyşmak üçin täze jogap ýazyň."
+        "description": "Diňe türgenleşik üçin. Her jogaby sahypanyň çeşme kodunda bolmaz ýaly hash görnüşinde saklaýar. Öwrenijiler kiçi toplumdan jogaplary henizem çaklap bilerler, şonuň üçin muny hiç haçan bahalandyrylýan işler üçin ulanmaň. Saklanan jogaplar redaktorda nokatlar bolup görünýär; birini çalyşmak üçin täze jogap ýazyň.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Epilýän",
+        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkeziň. Birini açmak, ýanyndaky beýleki epilýän soraglary ýapýar.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Epilen başla",
+        "description": "Epilýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaň.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Testiň ady",
+        "description": "Bu elementi kesgitlemek üçin xAPI esasly gurşawlarda ulanylýan testiň ady",
+        "property": "quizName"
       }
     ]
   }

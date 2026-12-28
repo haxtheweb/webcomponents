@@ -1,0 +1,9 @@
+{
+  "save": "Enregistrer",
+  "saving": "Enregistrement…",
+  "useDefaults": "Utiliser les valeurs par défaut",
+  "saved": "Enregistré",
+  "saveFailed": "Impossible d’enregistrer ces paramètres.",
+  "wholeNumber": "{label} : un nombre entier de {min} à {max}",
+  "daysOption": "{n} jours"
+}

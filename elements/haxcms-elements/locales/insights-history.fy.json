@@ -1,0 +1,11 @@
+{
+  "noScans": "Noch gjin skans bewarre. Skan de hiele webstek om de earste te bewarjen.",
+  "oneScan": "Earste skan bewarre op {date}. Feroarings ferskine nei in skan op in oare dei.",
+  "since": "sûnt {date}",
+  "noChange": "Gjin feroaring",
+  "better": "better",
+  "worse": "minder",
+  "table": "Elke bewarre skan",
+  "tableRecent": "De lêste {n} bewarre skans",
+  "date": "Datum"
+}

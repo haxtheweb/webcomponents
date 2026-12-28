@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Upplýsingar um fyrirtæki",
+    "description": "Opnunartími, heimilisfang, sími og pöntunartengill lítils fyrirtækis. Settu hann einu sinni í fótinn og hann birtist á hverri síðu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nafn fyrirtækis",
+        "description": "Nafnið á skiltinu.",
+        "property": "name"
+      },
+      {
+        "title": "Tegund fyrirtækis",
+        "description": "Segir leitarvélum hvað það er.",
+        "options": {
+          "LocalBusiness": "Fyrirtæki í heimabyggð",
+          "Restaurant": "Veitingastaður",
+          "CafeOrCoffeeShop": "Kaffihús",
+          "Bakery": "Bakarí",
+          "BarOrPub": "Bar eða krá",
+          "Store": "Verslun",
+          "HairSalon": "Hárgreiðslustofa eða rakari",
+          "AutoRepair": "Bílaverkstæði",
+          "ExerciseGym": "Líkamsræktarstöð eða stúdíó",
+          "HomeAndConstructionBusiness": "Heimilisþjónusta",
+          "ProfessionalService": "Sérfræðiþjónusta"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Opnunartími",
+        "description": "Dagar, svo tímar, með semíkommu á milli færslna: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Notaðu kommu ef opnað er tvisvar sama dag.",
+        "property": "hours"
+      },
+      {
+        "title": "Tímabelti",
+        "description": "Tímabeltið sem opnunartíminn miðast við, til dæmis America/New_York. Notað til að segja hvort opið sé núna.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Sími",
+        "description": "Birt eins og skrifað og hringir þegar ýtt er á það.",
+        "property": "phone"
+      },
+      {
+        "title": "Netfang",
+        "description": "Netfang sem fólk getur skrifað á.",
+        "property": "email"
+      },
+      {
+        "title": "Götuheiti",
+        "description": "Gata og húsnúmer.",
+        "property": "street"
+      },
+      {
+        "title": "Sveitarfélag",
+        "description": "Bær eða borg.",
+        "property": "city"
+      },
+      {
+        "title": "Fylki eða hérað",
+        "description": "Eins og það er skrifað á póst.",
+        "property": "region"
+      },
+      {
+        "title": "Póstnúmer",
+        "description": "Póstnúmer.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Pöntunar- eða bókunartengill",
+        "description": "Þar sem fólk pantar eða bókar.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Texti á pöntunarhnappi",
+        "description": "Til dæmis Panta á netinu eða Bóka borð.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Tengill á umsagnir",
+        "description": "Þar sem fólk les og skrifar umsagnir um þig, til dæmis síðan þín á Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Umsagnavefur",
+        "description": "Hvað sá vefur heitir, til dæmis Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

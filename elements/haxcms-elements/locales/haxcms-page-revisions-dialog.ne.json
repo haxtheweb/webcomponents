@@ -149,5 +149,10 @@
   "yesterday": "हिजो",
   "restoreRecordedMessage": "पृष्ठ संशोधन पुनर्स्थापना गरियो: {title}, {when} को संस्करण",
   "savedWithOtherPages": "अन्य पृष्ठहरूका परिवर्तनहरूसँगै सुरक्षित गरियो",
-  "pageNotInSite": "अब साइटमा नभएको पृष्ठ"
+  "pageNotInSite": "अब साइटमा नभएको पृष्ठ",
+  "opFile": "फाइल परिवर्तन",
+  "addedWordsOne": "+१ शब्द",
+  "removedWordsOne": "−१ शब्द",
+  "addedLinesOne": "+१ लाइन",
+  "removedLinesOne": "−१ लाइन"
 }

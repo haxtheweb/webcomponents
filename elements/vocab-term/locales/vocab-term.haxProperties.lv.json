@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termins",
-        "description": "Vārds vai frāze, uz kuras lasītāji noklikšķina, lai redzētu tās definīciju."
+        "description": "Vārds vai frāze, uz kuras lasītāji noklikšķina, lai redzētu tās definīciju.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definīcija",
-        "description": "Definīcija, kas tiek rādīta, noklikšķinot uz termina."
+        "description": "Definīcija, kas tiek rādīta, noklikšķinot uz termina.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Uznirstošais logs",
-        "description": "Rādīt definīciju uznirstošajā logā, nevis tekstā."
+        "description": "Rādīt definīciju uznirstošajā logā, nevis tekstā.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Saites",
-        "description": "Ar šo terminu saistīto papildu saišu saraksts."
+        "description": "Ar šo terminu saistīto papildu saišu saraksts.",
+        "properties": [
+          {
+            "title": "Saites nosaukums",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

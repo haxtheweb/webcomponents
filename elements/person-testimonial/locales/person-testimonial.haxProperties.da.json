@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Billede",
-        "description": "Tilføj et billede til udtalelsen."
+        "description": "Tilføj et billede til udtalelsen.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Fulde navn",
-        "description": "Navn på den person, der giver udtalelsen."
+        "description": "Navn på den person, der giver udtalelsen.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Stilling eller jobtitel",
-        "description": "Personens stilling eller jobtitel."
+        "description": "Personens stilling eller jobtitel.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citat",
-        "description": "Citat fra udtalelsens forfatter."
+        "description": "Citat fra udtalelsens forfatter.",
+        "slot": ""
+      },
+      {
+        "title": "Stjerner",
+        "description": "Stjerner, personen har givet, fra 1 til 5. Lad feltet stå tomt for ingen.",
+        "property": "rating"
+      },
+      {
+        "title": "Hvor det kommer fra",
+        "description": "Webstedet eller avisen, citatet stammer fra.",
+        "property": "source"
+      },
+      {
+        "title": "Link til originalen",
+        "description": "Adressen på citatet, hvor det først blev slået op.",
+        "property": "link"
       }
     ]
   }

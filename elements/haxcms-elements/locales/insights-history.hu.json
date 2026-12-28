@@ -1,0 +1,11 @@
+{
+  "noScans": "Még nincs mentett vizsgálat. Vizsgálja át a teljes webhelyet az első mentéséhez.",
+  "oneScan": "Az első vizsgálat mentve: {date}. A változások egy másik napon végzett vizsgálat után jelennek meg.",
+  "since": "{date} óta",
+  "noChange": "Nincs változás",
+  "better": "jobb",
+  "worse": "rosszabb",
+  "table": "Minden mentett vizsgálat",
+  "tableRecent": "Az utolsó {n} mentett vizsgálat",
+  "date": "Dátum"
+}

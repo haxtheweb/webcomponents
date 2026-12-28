@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Musoro",
-        "description": "Zvinokumbirwa vadzidzi kuti vawane, zvinoratidzwa pamusoro."
+        "description": "Zvinokumbirwa vadzidzi kuti vawane, zvinoratidzwa pamusoro.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Mazwi",
-        "description": "Mazwi ekuvanza. Nzvimbo nezviratidzo zvinosiiwa kunze kwegridi. Mazwi asingakwane anonyorwa paunogadzirisa uye anosiiwa kuvadzidzi."
+        "description": "Mazwi ekuvanza. Nzvimbo nezviratidzo zvinosiiwa kunze kwegridi. Mazwi asingakwane anonyorwa paunogadzirisa uye anosiiwa kuvadzidzi.",
+        "properties": [
+          {
+            "title": "Izwi",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Saizi yegridi",
-        "description": "Tsamba parutivi, 4 kusvika 16. Siya pasina chinhu kuti ikwane izwi rakareba zvikuru (kusvika 12). Kupfuura 12 kunoskrora kudivi parunhare."
+        "description": "Tsamba parutivi, 4 kusvika 16. Siya pasina chinhu kuti ikwane izwi rakareba zvikuru (kusvika 12). Kupfuura 12 kunoskrora kudivi parunhare.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Mazwi ari diagonally",
-        "description": "Vanza mazwi diagonally zvakare. Zvakaoma."
+        "description": "Vanza mazwi diagonally zvakare. Zvakaoma.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Mazwi akadzokera kumashure",
-        "description": "Vanza mazwi akanyorwa akadzokera kumashure zvakare. Zvakaoma."
+        "description": "Vanza mazwi akanyorwa akadzokera kumashure zvakare. Zvakaoma.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Ruvara rwekusimbisa",
-        "description": "Ruvara rwesarudzo rwechip yemusoro, tsamba yekutanga yakasarudzwa nebhatani."
+        "description": "Ruvara rwesarudzo rwechip yemusoro, tsamba yekutanga yakasarudzwa nebhatani.",
+        "property": "accentColor"
       }
     ]
   }

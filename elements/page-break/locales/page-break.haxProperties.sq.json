@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titulli",
-        "description": "Titulli i shfaqur në temë dhe si titulli i parë."
+        "description": "Titulli i shfaqur në temë dhe si titulli i parë.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Lloji",
         "description": "Etiketë vizuale e kontekstit të faqes.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Kërko",
           "watch": "Shiko",
           "write": "Shkruaj"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Etiketat",
-        "description": "Listë etiketash të ndara me presje."
+        "description": "Listë etiketash të ndara me presje.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL-ja e lidhjes",
-        "description": "URL ridrejtimi që shfaqet në vend të përmbajtjes së faqes."
+        "description": "URL ridrejtimi që shfaqet në vend të përmbajtjes së faqes.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Objektivi i lidhjes",
         "description": "Hap lidhjet në të njëjtën dritare ose në një dritare të re.",
         "options": {
           "_self": "E njëjta dritare",
           "_blank": "Dritare e re"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "I publikuar",
-        "description": "Vizitorët shohin vetëm faqet e publikuara. Heqja nga publikimi ua fsheh vizitorëve këtë faqe dhe çdo faqe nën të, edhe në menutë; redaktuesit e identifikuar e shohin ende."
+        "description": "Vizitorët shohin vetëm faqet e publikuara. Heqja nga publikimi ua fsheh vizitorëve këtë faqe dhe çdo faqe nën të, edhe në menutë; redaktuesit e identifikuar e shohin ende.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Fshih në menu",
-        "description": "Përjashtojeni këtë faqe nga menytë dhe navigimi. Ndryshe nga çpublikimi, faqja mbetet publike dhe hapet për këdo që ka URL-në e saj."
+        "description": "Përjashtojeni këtë faqe nga menytë dhe navigimi. Ndryshe nga çpublikimi, faqja mbetet publike dhe hapet për këdo që ka URL-në e saj.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Kyç faqen",
-        "description": "Ndalo ndryshimet në këtë faqe (përmbajtja, gjendja e publikimit, fshirja) derisa të shkyçet. Nuk ndryshon se kush mund ta shohë."
+        "description": "Ndalo ndryshimet në këtë faqe (përmbajtja, gjendja e publikimit, fshirja) derisa të shkyçet. Nuk ndryshon se kush mund ta shohë.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Anashkalo slug-un automatik",
-        "description": "Kyç slug-un nga përditësimet automatike bazuar në titull ose prind."
+        "description": "Kyç slug-un nga përditësimet automatike bazuar në titull ose prind.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Shtegu",
-        "description": "Slug-u URL për këtë faqe."
+        "description": "Slug-u URL për këtë faqe.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Përshkrimi",
-        "description": "Përshkrim që përdoret në koleksione dhe për optimizimin për motorët e kërkimit."
+        "description": "Përshkrim që përdoret në koleksione dhe për optimizimin për motorët e kërkimit.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Media që përfaqëson faqen, e përdorur në disa tema dhe pamje."
+        "description": "Media që përfaqëson faqen, e përdorur në disa tema dhe pamje.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Fshih titullin e faqes",
-        "description": "Titulli i faqes shfaqet si parazgjedhje. Fshiheni kur faqja fillon me titullin e vet, si një seksion hero."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ikona e lidhur me këtë faqe në sajt."
-      },
-      {
-        "property": "accentColor",
-        "title": "Ngjyra theksuese",
-        "description": "Ngjyra e lidhur me këtë faqe në sajt."
-      },
-      {
-        "property": "noderefs",
-        "title": "Përmbajtje e lidhur",
-        "description": "Faqe të lidhura me këtë faqe."
-      },
-      {
-        "property": "parent",
-        "title": "Prindi",
-        "description": "Shtegu i faqes prind."
-      },
-      {
-        "property": "imageFraming",
         "title": "Kuadrimi i banerit",
-        "description": "Si vendoset media në banerin e temës në çdo madhësi ekrani, në temat që e shfaqin si baner."
+        "description": "Si vendoset media në banerin e temës në çdo madhësi ekrani, në temat që e shfaqin si baner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Fshih titullin e faqes",
+        "description": "Titulli i faqes shfaqet si parazgjedhje. Fshiheni kur faqja fillon me titullin e vet, si një seksion hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikona",
+        "description": "Ikona e lidhur me këtë faqe në sajt.",
+        "property": "icon"
+      },
+      {
+        "title": "Ngjyra theksuese",
+        "description": "Ngjyra e lidhur me këtë faqe në sajt.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Përmbajtje e lidhur",
+        "description": "Faqe të lidhura me këtë faqe.",
+        "properties": [
+          {
+            "title": "Faqja",
+            "description": "Faqe e lidhur.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Lloji i entitetit",
         "description": "Si parazgjedhje është faqe, përveç nëse caktohet ndryshe.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomia",
           "taxonomyTerm": "Termi i taksonomisë",
           "region": "Rajoni"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Tema e faqes",
-        "description": "Mbishkruaj temën vetëm për këtë faqe."
+        "description": "Mbishkruaj temën vetëm për këtë faqe.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autori",
-        "description": "Emri i përdoruesit të personit të fundit që ndryshoi këtë faqe."
-      },
-      {
-        "property": "description",
-        "title": "Përshkrimi",
-        "description": "Përshkrimi i përdorur në koleksione dhe për optimizimin për motorët e kërkimit."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ikona e lidhur me këtë faqe në sajt."
-      },
-      {
-        "property": "accentColor",
-        "title": "Ngjyra theksuese",
-        "description": "Ngjyra e lidhur me këtë faqe në sajt."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Fshih në menu",
-        "description": "Fshihe këtë faqe nga menutë duke ruajtur URL-në e saj."
-      },
-      {
-        "property": "order",
-        "title": "Renditja",
-        "description": "Renditja në raport me faqet motra."
+        "description": "Emri i përdoruesit të personit të fundit që ndryshoi këtë faqe.",
+        "property": "author"
       }
     ]
   }

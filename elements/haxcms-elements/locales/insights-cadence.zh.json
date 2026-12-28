@@ -2,6 +2,7 @@
   "keyNumbers": "关键数据",
   "flow": "流程",
   "flowNote": "五个部分中的覆盖情况，涉及 {n} 节课",
+  "flowNoteOne": "个部分（共五个），涵盖 1 节课",
   "cadences": "有收尾的课",
   "cadencesNote": "以正格终止收尾",
   "rests": "休止",

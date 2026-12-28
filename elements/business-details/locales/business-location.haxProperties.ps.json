@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "د سوداګرۍ ځای",
+    "description": "پته، د لارښوونې لینک او نقشه. د سوداګرۍ جزئیاتو له بلاک څخه اخلي."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "سرلیک",
+        "description": "د پتې پورته ښودل کېږي.",
+        "property": "heading"
+      },
+      {
+        "title": "نقشه پرېږدئ",
+        "description": "یوازې پته او لارښوونه وښیئ.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

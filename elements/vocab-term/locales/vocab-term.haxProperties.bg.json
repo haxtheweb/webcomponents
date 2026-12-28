@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Термин",
-        "description": "Думата или фразата, върху която читателите щракат, за да видят определението ѝ."
+        "description": "Думата или фразата, върху която читателите щракат, за да видят определението ѝ.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Определение",
-        "description": "Определение, показвано при щракване върху термина."
+        "description": "Определение, показвано при щракване върху термина.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Изскачащ прозорец",
-        "description": "Показване на определението в изскачащ прозорец вместо в текста."
+        "description": "Показване на определението в изскачащ прозорец вместо в текста.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Връзки",
-        "description": "Списък с допълнителни връзки, свързани с този термин."
+        "description": "Списък с допълнителни връзки, свързани с този термин.",
+        "properties": [
+          {
+            "title": "Заглавие на връзката",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

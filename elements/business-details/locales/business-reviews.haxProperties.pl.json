@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Opinie o firmie",
+    "description": "Wypowiedzi klientów obok siebie z linkiem do wszystkich opinii. Korzysta z bloku Dane firmy."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nagłówek",
+        "description": "Wyświetlany nad opiniami.",
+        "property": "heading"
+      }
+    ]
+  }
+}

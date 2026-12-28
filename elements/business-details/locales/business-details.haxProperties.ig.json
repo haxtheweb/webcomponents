@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Nkọwa azụmahịa",
+    "description": "Awa ọrụ, adreesị, ekwentị na njikọ ịtụ ihe nke obere azụmahịa. Tinye ya na ala peeji otu ugboro, ọ ga-apụta n'ibe niile."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Aha azụmahịa",
+        "description": "Aha dị n'akara ụlọ ahịa.",
+        "property": "name"
+      },
+      {
+        "title": "Ụdị azụmahịa",
+        "description": "Na-agwa igwe nchọta ihe ọ bụ.",
+        "options": {
+          "LocalBusiness": "Azụmahịa mpaghara",
+          "Restaurant": "Ụlọ oriri",
+          "CafeOrCoffeeShop": "Kafe ma ọ bụ ụlọ kọfị",
+          "Bakery": "Ụlọ achịcha",
+          "BarOrPub": "Ụlọ mmanya",
+          "Store": "Ụlọ ahịa",
+          "HairSalon": "Ụlọ ndozi isi ma ọ bụ onye na-akpụ isi",
+          "AutoRepair": "Ndozi ụgbọala",
+          "ExerciseGym": "Ụlọ mgbatị ahụ",
+          "HomeAndConstructionBusiness": "Ọrụ ụlọ",
+          "ProfessionalService": "Ọrụ ndị ọkachamara"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Awa ọrụ",
+        "description": "Ụbọchị, wee oge, jiri semicolon kewaa ntinye: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Jiri rikom maka mmeghe abụọ n'otu ụbọchị.",
+        "property": "hours"
+      },
+      {
+        "title": "Mpaghara oge",
+        "description": "Ebe edebere awa ọrụ, dịka America/New_York. A na-eji ya ekwu ma emepere ugbu a.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Ekwentị",
+        "description": "A na-egosi ya dịka edere ya, ọ na-akpọkwa mgbe apịrị ya.",
+        "property": "phone"
+      },
+      {
+        "title": "Email",
+        "description": "Adreesị ndị mmadụ nwere ike idegara akwụkwọ.",
+        "property": "email"
+      },
+      {
+        "title": "Adreesị okporo ámá",
+        "description": "Nọmba na okporo ámá.",
+        "property": "street"
+      },
+      {
+        "title": "Obodo",
+        "description": "Obodo nta ma ọ bụ obodo ukwu.",
+        "property": "city"
+      },
+      {
+        "title": "Steeti ma ọ bụ mpaghara ọchịchị",
+        "description": "Dịka esi ede ya na ozi akwụkwọ.",
+        "property": "region"
+      },
+      {
+        "title": "Koodu nzipu ozi",
+        "description": "ZIP ma ọ bụ koodu nzipu ozi.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Njikọ ịtụ ihe ma ọ bụ idebe oche",
+        "description": "Ebe ndị mmadụ na-atụ ihe, debe ma ọ bụ dee aha.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Ederede bọtịnụ ịtụ ihe",
+        "description": "Dịka Tụọ n'ịntanetị ma ọ bụ Debe tebụl.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Njikọ nyocha",
+        "description": "Ebe ndị mmadụ na-agụ ma na-ahapụ nyocha banyere gị, dịka ibe gị na Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Saịtị nyocha",
+        "description": "Aha a na-akpọ saịtị ahụ, dịka Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

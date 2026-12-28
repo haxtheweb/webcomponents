@@ -152,6 +152,8 @@
   "typeForQuickActions": "Шуурхай үйлдлийн тулд '/' бичнэ үү",
   "addBlockHere": "Энд блок нэмэх (/)",
   "leaveEditingHint": "Засварлаж байна. Tab текстийг догол мөртэй болгоно. Засварлах хэсгээс гарахын тулд Escape, дараа нь Tab дарна уу.",
+  "blockAdded": "{block} нэмэгдлээ",
+  "blocksAdded": "Нэмсэн блок: {count}",
   "uploadSuccessful": "Амжилттай байршууллаа!",
   "cantHandleLinkType": "Уучлаарай, HAX энэ төрлийн холбоосыг хэрхэн боловсруулахыг хараахан мэдэхгүй байна.",
   "pickHowToPresent": "Энэ {type}-ийг хэрхэн харуулахаа сонгоно уу",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "\"{title}\" загвар 1 файлтай хадгалагдлаа ({where})",
   "templateSavedInWithFiles": "\"{title}\" загвар {count} файлтай хадгалагдлаа ({where})",
   "templateSavedInWithoutFiles": "\"{title}\" загвар хадгалагдлаа ({where}), гэхдээ файлууд нь хадгалагдсангүй: {message}",
-  "uploadTooLarge": "файл {size} MB байна, энэ сайт {max} MB хүртэлх файл хүлээн авдаг"
+  "uploadTooLarge": "файл {size} MB байна, энэ сайт {max} MB хүртэлх файл хүлээн авдаг",
+  "whatShouldHappenWithImages": "Эдгээр зургийг яах вэ?",
+  "imagesDropCancelled": "Зургуудыг сайтын файлд байршуулсан боловч хуудсанд байрлуулаагүй.",
+  "noBlocksMatch": "«{text}» гэсэнд тохирох блок алга",
+  "blocksShown": "Харуулсан блок: {count}",
+  "openFolderTitle": "Хавтас нээх",
+  "openFolder": "{name} хавтсыг нээх",
+  "folderEmpty": "Энэ хавтас хоосон байна. Энд байршуулах бол файлуудаа дээр чирж тавина уу.",
+  "folderFiles": "{n} файл",
+  "uploadToFolder": "Хавтас руу байршуулах"
 }

@@ -89,7 +89,7 @@
   "info": "Información",
   "comingSoon": "Proximamente",
   "systemSettings": "Configuración do sistema",
-  "systemSettingsDescription": "Controis a nivel de sistema para o estado de execución, kits, temas, bloques permitidos, integracións, valores predeterminados de multimedia, valores predeterminados de configuración e código personalizado global.",
+  "systemSettingsDescription": "Controis do sistema para o estado de execución, Kits, temas, bloques permitidos, valores predeterminados de multimedia e de configuración, e código personalizado global.",
   "loadingSkeletonOptions": "Cargando as opcións dos kits…",
   "dragDropSkeleton": "Arrastra e solta un ficheiro JSON de kit para engadilo aos kits de usuario.",
   "uploadEndpointUnavailable": "O punto final de carga non está dispoñible para este backend.",

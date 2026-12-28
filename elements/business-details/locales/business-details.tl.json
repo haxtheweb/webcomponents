@@ -1,0 +1,15 @@
+{
+  "hours": "Oras ng bukas",
+  "visit": "Bumisita",
+  "contact": "Makipag-ugnayan",
+  "openUntil": "Bukas hanggang {time}",
+  "opensToday": "Sarado, magbubukas nang {time}",
+  "opensTomorrow": "Sarado, magbubukas bukas nang {time}",
+  "opensOn": "Sarado, magbubukas sa {day} nang {time}",
+  "closed": "Sarado",
+  "getDirections": "Kumuha ng direksyon",
+  "mapOf": "Mapa ng {place}",
+  "nothingYet": "Magdagdag ng bloke na Mga detalye ng negosyo sa pahinang ito o sa footer, at dito lalabas ang mga detalye.",
+  "readReviews": "Basahin ang mga review tungkol sa amin",
+  "readReviewsOn": "Basahin ang mga review tungkol sa amin sa {site}"
+}

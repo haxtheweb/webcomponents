@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Tepykue rysýi",
+    "description": "Mba'e ha hepykue, oñemohendáva menú ojeguenohẽva'icha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Moakãha",
+        "description": "Ko rysýi pehẽ réra, ha'eháicha Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Haipy moakãha guýpe",
+        "description": "Mba'e añetegua opaite ipype oĩvape g̃uarã, ha'eháicha Opaite pizza oguereko 14 pulgada.",
+        "property": "intro"
+      },
+      {
+        "title": "Columna",
+        "description": "Mokõi columna pantalla ipekuévape.",
+        "options": {
+          "1": "Peteĩ",
+          "2": "Mokõi"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

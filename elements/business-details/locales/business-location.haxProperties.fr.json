@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Emplacement de l’entreprise",
+    "description": "L’adresse, un lien d’itinéraire et une carte. Suit le bloc Informations sur l’entreprise."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titre",
+        "description": "Affiché au-dessus de l’adresse.",
+        "property": "heading"
+      },
+      {
+        "title": "Ne pas afficher la carte",
+        "description": "Afficher seulement l’adresse et l’itinéraire.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Mea ma ka papa kumukūʻai",
+    "description": "Hoʻokahi mea a me kona kumukūʻai."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Inoa",
+        "description": "Kona inoa.",
+        "property": "name"
+      },
+      {
+        "title": "Kumukūʻai",
+        "description": "E like me ka mea e heluhelu ʻia ai: $14, mai $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Memo",
+        "description": "Nā huaʻōlelo pōkole ma hope o ka inoa, e laʻa lau ʻai a ʻawaʻawa paha.",
+        "property": "note"
+      },
+      {
+        "title": "Pau i ke kūʻai ʻia",
+        "description": "Mālama i kona wahi ma ka papa inoa, me ke kaha lilo.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

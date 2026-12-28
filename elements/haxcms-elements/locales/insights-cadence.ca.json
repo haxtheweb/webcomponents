@@ -2,6 +2,7 @@
   "keyNumbers": "Xifres clau",
   "flow": "Flux",
   "flowNote": "de les cinc parts, en {n} lliçons",
+  "flowNoteOne": "de les cinc parts, en 1 lliçó",
   "cadences": "Lliçons que tanquen",
   "cadencesNote": "acaben amb una cadència perfecta",
   "rests": "Silencis",

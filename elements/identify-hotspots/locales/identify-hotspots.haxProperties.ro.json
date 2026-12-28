@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imagine",
-        "description": "Imaginea în care caută cursanții."
+        "description": "Imaginea în care caută cursanții.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Text alternativ",
-        "description": "Descrie imaginea pentru persoanele care nu o pot vedea. Nu este afișată niciodată ca titlu."
+        "description": "Descrie imaginea pentru persoanele care nu o pot vedea. Nu este afișată niciodată ca titlu.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Titlu",
-        "description": "Un titlu scurt vizibil afișat deasupra imaginii."
+        "description": "Un titlu scurt vizibil afișat deasupra imaginii.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Întrebare",
-        "description": "Ce li se cere cursanților să găsească în imagine."
+        "description": "Ce li se cere cursanților să găsească în imagine.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Răspunsuri",
-        "description": "Fiecare răspuns este un oval cu nume pe imagine. Poziția și dimensiunea sunt procente din imagine, măsurate din colțul ei din stânga sus. În timpul editării, fiecare răspuns este conturat pe imagine."
+        "description": "Fiecare răspuns este un oval cu nume pe imagine. Poziția și dimensiunea sunt procente din imagine, măsurate din colțul ei din stânga sus. În timpul editării, fiecare răspuns este conturat pe imagine.",
+        "properties": [
+          {
+            "title": "Nume",
+            "description": "Anunțat când un cursant găsește sau selectează această zonă.",
+            "property": "label"
+          },
+          {
+            "title": "Stânga (%)",
+            "description": "Marginea din stânga a zonei.",
+            "property": "x"
+          },
+          {
+            "title": "Sus (%)",
+            "description": "Marginea de sus a zonei.",
+            "property": "y"
+          },
+          {
+            "title": "Lățime (%)",
+            "description": "Cât de lată este zona.",
+            "property": "width"
+          },
+          {
+            "title": "Înălțime (%)",
+            "description": "Cât de înaltă este zona.",
+            "property": "height"
+          },
+          {
+            "title": "Zonă activă de găsit",
+            "description": "Activat: cursanții trebuie să găsească această zonă. Dezactivat: o capcană cu nume, care contează ca greșeală.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Încercări",
-        "description": "De câte ori poate încerca un cursant. 0 înseamnă nelimitat."
+        "description": "De câte ori poate încerca un cursant. 0 înseamnă nelimitat.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Ratări permise",
-        "description": "Câte ratări încheie o încercare. 0 înseamnă nelimitat, iar cursanții primesc un buton Terminați."
+        "description": "Câte ratări încheie o încercare. 0 înseamnă nelimitat, iar cursanții primesc un buton Terminați.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Pliabil",
-        "description": "Afișați această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea."
+        "description": "Afișați această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Începeți restrâns",
-        "description": "Când este pliabilă, începe ca un rând închis care arată doar întrebarea și starea."
+        "description": "Când este pliabilă, începe ca un rând închis care arată doar întrebarea și starea.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de notare",
-        "description": "OER Schema: formatul de notare pentru această evaluare (de ex. puncte, literă, procent, finalizare)."
+        "description": "OER Schema: formatul de notare pentru această evaluare (de ex. puncte, literă, procent, finalizare).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obiectiv de învățare",
-        "description": "OER Schema: obiectivul de învățare asociat acestei evaluări."
+        "description": "OER Schema: obiectivul de învățare asociat acestei evaluări.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Numele testului",
-        "description": "Numele testului transmis pentru identificarea acestui element în mediile bazate pe xAPI"
+        "description": "Numele testului transmis pentru identificarea acestui element în mediile bazate pe xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curs",
-        "description": "OER Schema: cursul căruia îi este destinată această evaluare."
+        "description": "OER Schema: cursul căruia îi este destinată această evaluare.",
+        "property": "forCourse"
       }
     ]
   }

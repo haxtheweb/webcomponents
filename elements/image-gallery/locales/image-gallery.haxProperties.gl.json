@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galería de imaxes",
-    "description": "Unha galería que presenta imaxes en grade, mosaico ou presentación de diapositivas."
+    "description": "Unha galería que presenta imaxes en grella, mosaico, filas completas ou pase de diapositivas."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Modo de visualización",
         "description": "Como presentar as imaxes na galería.",
         "options": {
           "grid": "Grade",
           "masonry": "Mosaico",
+          "rows": "Filas completas",
           "gallery": "Galería"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Índice activo",
-        "description": "Índice da imaxe activa coa que comezar no modo galería."
+        "description": "Índice da imaxe activa coa que comezar no modo galería.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Imaxes",
-        "description": "As imaxes da galería. Non se edita aquí: o esquema da páxina úsao para saber que bloques se poden soltar dentro."
+        "description": "As imaxes da galería. Non se edita aquí: o esquema da páxina úsao para saber que bloques se poden soltar dentro.",
+        "slot": ""
       }
     ]
   }

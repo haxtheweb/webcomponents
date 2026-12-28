@@ -36,5 +36,9 @@
   "close": "बंद करें",
   "levelInfo": "जानकारी",
   "levelWarn": "चेतावनी",
-  "levelError": "त्रुटि"
+  "levelError": "त्रुटि",
+  "leaveTitle": "बदलाव सहेजे बिना बाहर जाएँ?",
+  "leaveText": "इस स्क्रीन पर किए गए आपके बदलाव सहेजे नहीं गए हैं।",
+  "stay": "रुकें",
+  "discardAndLeave": "बदलाव छोड़ें"
 }

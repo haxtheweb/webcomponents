@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Sorag",
-        "description": "Okuwçylar tekstde näme tapmaly."
+        "description": "Okuwçylar tekstde näme tapmaly.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Işjeňlik",
         "description": "Subutnamany belle: okuwçylar her baýdakjygy onuň subutnamasynyň ýanynda goýýarlar. Birini saýla: okuwçylar soraga iň gowy jogap berýän ýeke-täk bölegi saýlaýarlar.",
         "options": {
           "flag": "Subutnamalary belle",
           "one": "Birini saýla"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Okuwçylar saýlaýar",
         "description": "Okuwçynyň tekstde näme görkezýändigi. Suratlary hemişe saýlap bolýar.",
         "options": {
           "sentence": "Sözlemler",
           "paragraph": "Abzaslar",
           "figure": "Diňe suratlar"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Baýdakjyklar",
-        "description": "Okuwçylaryň goýýan belgileri. Her biriniň ýerini saýlamak üçin blok menýusyndaky Jogaplary belle bölümini ulanyň."
+        "description": "Okuwçylaryň goýýan belgileri. Her biriniň ýerini saýlamak üçin blok menýusyndaky Jogaplary belle bölümini ulanyň.",
+        "properties": [
+          {
+            "title": "Bellik",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Tekst",
-        "description": "Okuwçylaryň işleýän teksti. Islendik HTML: sözbaşylar, abzaslar, sanawlar we suratlar."
+        "description": "Okuwçylaryň işleýän teksti. Islendik HTML: sözbaşylar, abzaslar, sanawlar we suratlar.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Synanyşyklar",
-        "description": "Okuwçynyň näçe gezek barlap bilýändigi. 0 çäksiz diýmekdir."
+        "description": "Okuwçynyň näçe gezek barlap bilýändigi. 0 çäksiz diýmekdir.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Epilýän",
-        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkeziň. Birini açmak, ýanyndaky beýleki epilýän soraglary ýapýar."
+        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkeziň. Birini açmak, ýanyndaky beýleki epilýän soraglary ýapýar.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Epilen başla",
-        "description": "Epilýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaň."
+        "description": "Epilýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaň.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Baha beriş formaty",
-        "description": "OER Schema: bu baha beriş üçin baha formaty (meselem, ballar, harp, göterim, tamamlama)."
+        "description": "OER Schema: bu baha beriş üçin baha formaty (meselem, ballar, harp, göterim, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Okuw maksady",
-        "description": "OER Schema: bu baha beriş bilen baglanyşykly okuw maksady."
+        "description": "OER Schema: bu baha beriş bilen baglanyşykly okuw maksady.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testiň ady",
-        "description": "Bu elementi kesgitlemek üçin xAPI esasly gurşawlarda ulanylýan testiň ady"
+        "description": "Bu elementi kesgitlemek üçin xAPI esasly gurşawlarda ulanylýan testiň ady",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: bu baha berişiň niýetlenen kursy."
+        "description": "OER Schema: bu baha berişiň niýetlenen kursy.",
+        "property": "forCourse"
       }
     ]
   }

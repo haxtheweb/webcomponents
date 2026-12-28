@@ -59,8 +59,20 @@
   "showFewer": "Prikaži manje",
   "comingSoon": "Uskoro",
   "thresholds": "Pragovi",
-  "thresholdsTitle": "Pragovi su zasad fiksni.",
+  "thresholdsTitle": "Šta se računa kao predugo, pretanko ili prestaro",
   "thresholdsInUse": "Zid teksta ima više od {perHeading} pasusa po naslovu; duga stranica ima {longPage} ili više pasusa; oskudna stranica ima manje od {thinWords} riječi.",
   "thresholdsBody": "Moći će se podešavati za svaki sajt.",
-  "noWeeks": "Nijedna sekcija nije nazvana kao sedmica."
+  "noWeeks": "Nijedna sekcija nije nazvana kao sedmica.",
+  "needsServer": "Potreban je server",
+  "changeThresholds": "Promijeni",
+  "perHeadingLabel": "Pasusa po naslovu",
+  "perHeadingHelp": "Više od ovoga je zid teksta",
+  "longPageLabel": "Pasusa na dugoj stranici",
+  "longPageHelp": "Ovoliko ili više",
+  "thinLabel": "Riječi na siromašnoj stranici",
+  "thinHelp": "Manje od ovoga",
+  "oldLabel": "Godina dok stranica ne postane stara",
+  "oldHelp": "Koristi se u Ažurnosti",
+  "veryOldLabel": "Godina dok stranica ne postane veoma stara",
+  "veryOldHelp": "Ne prije nego što postane stara"
 }

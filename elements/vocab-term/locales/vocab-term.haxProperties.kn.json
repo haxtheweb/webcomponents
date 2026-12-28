@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "ಪದ",
-        "description": "ಅದರ ವ್ಯಾಖ್ಯಾನ ನೋಡಲು ಓದುಗರು ಕ್ಲಿಕ್ ಮಾಡುವ ಪದ ಅಥವಾ ನುಡಿಗಟ್ಟು."
+        "description": "ಅದರ ವ್ಯಾಖ್ಯಾನ ನೋಡಲು ಓದುಗರು ಕ್ಲಿಕ್ ಮಾಡುವ ಪದ ಅಥವಾ ನುಡಿಗಟ್ಟು.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "ವ್ಯಾಖ್ಯಾನ",
-        "description": "ಪದವನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ತೋರಿಸುವ ವ್ಯಾಖ್ಯಾನ."
+        "description": "ಪದವನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ತೋರಿಸುವ ವ್ಯಾಖ್ಯಾನ.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "ಪಾಪ್‌ಓವರ್",
-        "description": "ವ್ಯಾಖ್ಯಾನವನ್ನು ಇನ್‌ಲೈನ್ ಬದಲು ಪಾಪ್‌ಓವರ್‌ನಲ್ಲಿ ಪ್ರದರ್ಶಿಸಿ."
+        "description": "ವ್ಯಾಖ್ಯಾನವನ್ನು ಇನ್‌ಲೈನ್ ಬದಲು ಪಾಪ್‌ಓವರ್‌ನಲ್ಲಿ ಪ್ರದರ್ಶಿಸಿ.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "ಲಿಂಕ್‌ಗಳು",
-        "description": "ಈ ಪದಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಪೂರಕ ಲಿಂಕ್‌ಗಳ ಪಟ್ಟಿ."
+        "description": "ಈ ಪದಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಪೂರಕ ಲಿಂಕ್‌ಗಳ ಪಟ್ಟಿ.",
+        "properties": [
+          {
+            "title": "ಲಿಂಕ್ ಶೀರ್ಷಿಕೆ",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

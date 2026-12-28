@@ -138,5 +138,7 @@
   "undoAction": "Malfari: {action}",
   "undone": "Malfaris: {action}",
   "unlockedPage": "Malŝlosis {title}",
-  "withSubpages": "kun {count} subpaĝoj"
+  "withSubpages": "kun {count} subpaĝoj",
+  "pageCountOne": "1 paĝo",
+  "unpublished": "Nepublikigita"
 }

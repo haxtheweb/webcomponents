@@ -1,0 +1,9 @@
+{
+  "save": "Lagre",
+  "saving": "Lagrer …",
+  "useDefaults": "Bruk standardverdier",
+  "saved": "Lagret",
+  "saveFailed": "Disse innstillingene kunne ikke lagres.",
+  "wholeNumber": "{label}: et helt tall fra {min} til {max}",
+  "daysOption": "{n} dager"
+}

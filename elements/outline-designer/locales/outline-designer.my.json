@@ -138,5 +138,7 @@
   "undoAction": "ပြန်ဖျက်ရန်- {action}",
   "undone": "ပြန်ဖျက်ပြီး- {action}",
   "unlockedPage": "{title} ကို လော့ခ်ဖွင့်ပြီးပါပြီ",
-  "withSubpages": "စာမျက်နှာခွဲ {count} ခုနှင့်အတူ"
+  "withSubpages": "စာမျက်နှာခွဲ {count} ခုနှင့်အတူ",
+  "pageCountOne": "စာမျက်နှာ 1 ခု",
+  "unpublished": "မထုတ်ဝေရသေး"
 }

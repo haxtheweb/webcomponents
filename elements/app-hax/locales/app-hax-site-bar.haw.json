@@ -56,5 +56,7 @@
   "siteArchived": "Ua waihona ʻia ke kahua: {title}",
   "restoreSiteTitle": "Hoʻihoʻi iā {title}?",
   "restoreSiteMessage": "Hoʻi ʻo {title} i kou mau kahua hana.",
-  "restoreSiteConfirm": "Hoʻihoʻi i ke kahua"
+  "restoreSiteConfirm": "Hoʻihoʻi i ke kahua",
+  "changeAddress": "Hoʻololi i ka helu wahi",
+  "siteAddressChanged": "Ua hoʻololi ʻia ka helu wahi: {title}"
 }

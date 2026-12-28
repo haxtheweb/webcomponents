@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "स्रोत",
-        "description": "यस मिडियाको URL।"
+        "description": "यस मिडियाको URL।",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "शीर्षक",
-        "description": "भिडियोको तल देखाइने शीर्षक।"
+        "description": "भिडियोको तल देखाइने शीर्षक।",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "पोस्टर छवि",
-        "description": "पोस्टर छवि URL।"
+        "description": "पोस्टर छवि URL।",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "क्याप्सनहरू",
+        "description": "क्याप्सन फाइलको URL। थप भाषा थप्न यसलाई खाली गर्नुहोस्, भिडियो फेरि छान्नुहोस् र हरेक फाइल \"पाठ ट्र्याक\" मा सूचीबद्ध गर्नुहोस्।",
+        "property": "track"
+      },
+      {
         "title": "पाठ ट्र्याकहरू",
-        "description": "भिडियोका लागि क्याप्सन, उपशीर्षक, विवरण र अन्य पाठ ट्र्याकहरू।"
+        "description": "भिडियोका लागि क्याप्सन, उपशीर्षक, विवरण र अन्य पाठ ट्र्याकहरू।",
+        "properties": [
+          {
+            "title": "ट्र्याक फाइल",
+            "description": "ट्र्याक फाइलको URL (WebVTT ढाँचा)।",
+            "property": "src"
+          },
+          {
+            "title": "लेबल",
+            "description": "ट्र्याकको लेबल (जस्तै 'अङ्ग्रेजी', 'स्पेनिस', 'अडियो विवरण')।",
+            "property": "label"
+          },
+          {
+            "title": "भाषा कोड",
+            "description": "दुई अक्षरको भाषा कोड (जस्तै 'en', 'es', 'fr')।",
+            "property": "srclang"
+          },
+          {
+            "title": "ट्र्याकको प्रकार",
+            "description": "पाठ ट्र्याकको प्रकार।",
+            "options": {
+              "subtitles": "उपशीर्षकहरू",
+              "captions": "क्याप्सनहरू",
+              "descriptions": "विवरणहरू",
+              "chapters": "अध्यायहरू",
+              "metadata": "मेटाडेटा"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "सुरु समय",
-        "description": "भिडियो निश्चित समयबाट सुरु गर्नुहोस् (सेकेन्ड)।"
+        "description": "भिडियो निश्चित समयबाट सुरु गर्नुहोस् (सेकेन्ड)।",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "अन्त्य समय",
-        "description": "भिडियो निश्चित समयमा अन्त्य गर्नुहोस् (सेकेन्ड), सुरु समय आवश्यक छ।"
+        "description": "भिडियो निश्चित समयमा अन्त्य गर्नुहोस् (सेकेन्ड), सुरु समय आवश्यक छ।",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "सिकाइ मोड सक्षम गर्नुहोस्",
-        "description": "अगाडि बढाउने र पछाडि फर्काउने असक्षम गर्छ।"
+        "description": "अगाडि बढाउने र पछाडि फर्काउने असक्षम गर्छ।",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube मा खोल्ने बटन हटाउनुहोस्",
-        "description": "भिडियो YouTube मा खोल्ने बटन हटाउँछ।"
+        "description": "भिडियो YouTube मा खोल्ने बटन हटाउँछ।",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "साझा लिङ्क समावेश गर्ने?",
-        "description": "भिडियो साझा गर्न लिङ्क दिन्छ।"
+        "description": "भिडियो साझा गर्न लिङ्क दिन्छ।",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "समय चिन्हहरू लुकाउनुहोस्",
-        "description": "ट्रान्सक्रिप्टमा समय चिन्हहरू लुकाउनुहोस्।"
+        "description": "ट्रान्सक्रिप्टमा समय चिन्हहरू लुकाउनुहोस्।",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "ट्रान्सक्रिप्ट लुकाउनुहोस्",
-        "description": "पूर्वनिर्धारित रूपमा ट्रान्सक्रिप्ट लुकाउनुहोस्।"
+        "description": "पूर्वनिर्धारित रूपमा ट्रान्सक्रिप्ट लुकाउनुहोस्।",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "अडियो विवरण ट्र्याक",
-        "description": "दृश्य तत्वहरूको वर्णन गर्ने अडियो विवरण ट्र्याक (MP3 फाइल) को URL।"
+        "description": "दृश्य तत्वहरूको वर्णन गर्ने अडियो विवरण ट्र्याक (MP3 फाइल) को URL।",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "एक्सेन्ट रङ",
-        "description": "(अप्रचलित) प्लेयरका लागि एक्सेन्ट रङ चयन गर्नुहोस्।"
+        "description": "(अप्रचलित) प्लेयरका लागि एक्सेन्ट रङ चयन गर्नुहोस्।",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS प्रयोग गर्ने कि नगर्ने जनाउँछ।",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "पृष्ठभूमिमा प्लेब्याक अनुमति दिनुहोस्",
-        "description": "ब्राउजर ट्याबबाट फोकस हट्दा पनि चलिरहोस्।"
+        "description": "ब्राउजर ट्याबबाट फोकस हट्दा पनि चलिरहोस्।",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "ट्रान्सक्रिप्टका लागि डार्क थिम",
-        "description": "ट्रान्सक्रिप्टका लागि डार्क थिम सक्षम गर्नुहोस्।"
+        "description": "ट्रान्सक्रिप्टका लागि डार्क थिम सक्षम गर्नुहोस्।",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "अन्तरक्रिया असक्षम गर्नुहोस्",
-        "description": "ट्रान्सक्रिप्टलाई क्लिक गर्न मिल्ने बनाउने अन्तरक्रियात्मक मोड असक्षम गर्नुहोस्।"
+        "description": "ट्रान्सक्रिप्टलाई क्लिक गर्न मिल्ने बनाउने अन्तरक्रियात्मक मोड असक्षम गर्नुहोस्।",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "भाषा",
-        "description": "मिडियाको भाषा।"
+        "description": "मिडियाको भाषा।",
+        "property": "lang"
       }
     ]
   }

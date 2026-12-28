@@ -56,8 +56,19 @@
   "folderFlagged": "Tarkista",
   "folderFlaggedLabel": "sivut, jotka eivät ole nimetyssä kansiossa",
   "noFolders": "Ei vielä ryhmiteltäviä sivuja.",
-  "laterTitle": "Myöhemmin, palvelinpuolen analytiikkapalvelun avulla",
-  "laterHistory": "Tallennetut tulokset ja historia",
-  "laterSchedule": "Ajastetut uudelleentarkistukset",
-  "laterCli": "Sama raportti komentoriviltä"
+  "laterTitle": "Myöhemmin",
+  "laterHistory": "Aiemmat läpikäynnit",
+  "laterSchedule": "Automaattinen uudelleenläpikäynti",
+  "laterCli": "Sama raportti komentoriviltä",
+  "needsServer": "Vaatii palvelimen",
+  "pastScans": "Aiemmat läpikäynnit",
+  "pastScansHint": "Koko sivuston läpikäyntien kokonaisluvut, yksi päivässä",
+  "measureScore": "Sivuston kunto",
+  "measureFix": "Sivutarkistus: korjattavaa",
+  "rescanLabel": "Käy läpi uudelleen",
+  "rescanHelp": "Suoritetaan taustalla, kun joku avaa sivuston muokattavaksi ja viimeisin läpikäynti on näin vanha.",
+  "rescanOff": "Vain pyydettäessä",
+  "rescanDay": "Päivän kuluttua",
+  "rescanWeek": "Viikon kuluttua",
+  "rescanMonth": "30 päivän kuluttua"
 }

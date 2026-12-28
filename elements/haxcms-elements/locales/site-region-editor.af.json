@@ -21,5 +21,6 @@
   "demoSaved": "{region} in hierdie demo gestoor. Niks word gestuur nie.",
   "saveFailed": "{region} is nie gestoor nie: {reason}",
   "nameRequired": "Elke stuk inhoud het 'n naam nodig.",
-  "hiddenUnreadable": "inhoud wat hierdie bladsy nie wys nie, kon nie gelees word om sy plek te behou nie"
+  "hiddenUnreadable": "inhoud wat hierdie bladsy nie wys nie, kon nie gelees word om sy plek te behou nie",
+  "noConnection": "die bediener kon nie bereik word nie. Kontroleer jou verbinding en stoor dan weer."
 }

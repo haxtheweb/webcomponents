@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Taya zosintha za munthu wanu?",
   "discardCharacterMessage": "Munthu wanu ali ndi zosintha zosasungidwa. Kutseka tsopano kumamusiya monga momwe analili.",
   "discardChanges": "Tayani zosintha",
-  "keepEditing": "Pitirizani kusintha"
+  "keepEditing": "Pitirizani kusintha",
+  "language": "Chilankhulo",
+  "workbenchLanguage": "Chilankhulo cha malo ogwirira ntchito",
+  "languageHelp": "Malo ogwirira ntchito amatsatira chilankhulo cha msakatuli wanu pokhapokha mutasankha china pano. Webusayiti iliyonse imasunga chilankhulo chake, chokhazikitsidwa mu zokonda zake za SEO.",
+  "languageFollowing": "Ikutsatira chilankhulo cha msakatuli wanu.",
+  "useBrowserLanguage": "Gwiritsani ntchito chilankhulo cha msakatuli wanga"
 }

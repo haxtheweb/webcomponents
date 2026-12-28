@@ -107,5 +107,8 @@
   "wcagChecksHint": "Tjek af de gemte sider og webstedsindstillinger",
   "wcag22Caption": "WCAG 2.2 AA-succeskriterier",
   "fileMissing": "Fil mangler",
-  "fileMissingReason": "Billedfilen blev ikke fundet på denne adresse. Upload den under Filer, eller ret adressen på siden."
+  "fileMissingReason": "Billedfilen blev ikke fundet på denne adresse. Upload den under Filer, eller ret adressen på siden.",
+  "captionsYoutubeNote": "videoer med undertekster; tjek de automatiske",
+  "captionsNotAsked": "ikke slået op endnu",
+  "noYoutube": "ingen YouTube-videoer at slå op"
 }

@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Esitluse manifest",
-        "description": "Lohista siia .pptx-fail ja see teisendatakse automaatselt slaidiesitluseks. Väljale määratakse saadud deck.json-faili tee."
+        "description": "Lohista siia .pptx-fail ja see teisendatakse automaatselt slaidiesitluseks. Väljale määratakse saadud deck.json-faili tee.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Jutustus",
-        "description": "Salvesta või laadi üles, mida iga slaidi ajal räägid, koos valikulise WebVTT-subtiitrifailiga. Jäta slaid tühjaks, kui see on iseenesest mõistetav."
+        "description": "Salvesta või laadi üles, mida iga slaidi ajal räägid, koos valikulise WebVTT-subtiitrifailiga. Jäta slaid tühjaks, kui see on iseenesest mõistetav.",
+        "properties": [
+          {
+            "title": "Slaid",
+            "property": "title"
+          },
+          {
+            "title": "Heli",
+            "description": "Salvesta see siin või laadi üles mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Subtiitrifail (WebVTT)",
+            "description": "Valikuline: ajastatud subtiitrid .vtt-failist.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekundid jutustuseta slaididel",
-        "description": "Kui kaua jääb salvestuseta slaid nähtavale, kui loeng mängib. Tühjana 10."
+        "description": "Kui kaua jääb salvestuseta slaid nähtavale, kui loeng mängib. Tühjana 10.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Jutustuse paigutus",
         "description": "Kus jutustuse mängija asub: slaidi all või laiadel ekraanidel ja täisekraanil selle kõrval. Õppijad saavad seda muuta menüüst Paigutus.",
         "options": {
           "below": "Slaidi all",
           "side": "Slaidi kõrval"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Esitluse ID",
-        "description": "Vajalik ainult siis, kui lehel on rohkem kui üks esitlus, et slaidilingid jääksid eristatavaks"
+        "description": "Vajalik ainult siis, kui lehel on rohkem kui üks esitlus, et slaidilingid jääksid eristatavaks",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Luba allalaadimine",
-        "description": "Kuva mängija juhtnuppudes algse PowerPointi faili allalaadimisnupp"
+        "description": "Kuva mängija juhtnuppudes algse PowerPointi faili allalaadimisnupp",
+        "property": "downloadable"
       }
     ]
   }

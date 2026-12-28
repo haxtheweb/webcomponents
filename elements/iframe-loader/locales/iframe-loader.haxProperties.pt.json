@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL do recurso",
-        "description": "Endereço da página da web a ser incorporada."
+        "description": "Endereço da página da web a ser incorporada.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Altura",
-        "description": "Altura da página incorporada."
+        "description": "Altura da página incorporada.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Largura",
-        "description": "Largura da página incorporada."
+        "description": "Largura da página incorporada.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Arquivo do fornecedor de Labs",
+        "description": "Para um Lab de navegador: o arquivo do fornecedor, um endereço que termina em /.well-known/lab-supplier.json. Depois use Consultar os Labs no bloco para escolher um. Os alunos veem do que o Lab precisa e o iniciam por conta própria.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Preenchido quando você escolhe um Lab no bloco.",
+        "property": "lab"
+      },
+      {
+        "title": "Versão do Lab",
+        "description": "Mantenha o Lab em uma única versão, como 1.2.0. Deixe em branco para usar a versão atual.",
+        "property": "version"
+      },
+      {
         "title": "Permitir formulários",
-        "description": "Permitir que a página incorporada envie formulários."
+        "description": "Permitir que a página incorporada envie formulários.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Permitir pop-ups",
-        "description": "Permitir que a página incorporada abra pop-ups e novas abas."
+        "description": "Permitir que a página incorporada abra pop-ups e novas abas.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Permitir caixas de diálogo",
-        "description": "Permitir que a página incorporada mostre caixas de alerta, confirmação e impressão."
+        "description": "Permitir que a página incorporada mostre caixas de alerta, confirmação e impressão.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Permitir downloads",
-        "description": "Permitir que a página incorporada baixe arquivos."
+        "description": "Permitir que a página incorporada baixe arquivos.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Permitir aplicativos neste computador",
-        "description": "Permitir que a página incorporada peça acesso a aplicativos no computador ou na rede do próprio visitante, como uma IA local. O navegador pergunta ao visitante primeiro."
+        "description": "Permitir que a página incorporada peça acesso a aplicativos no computador ou na rede do próprio visitante, como uma IA local. O navegador pergunta ao visitante primeiro.",
+        "property": "localNetwork"
       }
     ]
   }

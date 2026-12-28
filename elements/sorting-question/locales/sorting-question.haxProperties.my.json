@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "မေးခွန်း",
-        "description": "မေးခွန်းခေါင်းစီး။"
+        "description": "မေးခွန်းခေါင်းစီး။",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "အပြင်အဆင်",
         "description": "စာရင်း- အဖြေများကို အတန်းလိုက် စီထားသည်။ ပုံကတ်များ- နောက်တန်းသို့ ဆင်းသွားသော ကတ်တန်း၊ ကတ်တစ်ခုစီတွင် ၎င်း၏ပုံနှင့် အရှေ့ / အနောက်သို့ ရွှေ့ရန် ခလုတ်များ ပါရှိသည်။",
         "options": {
           "": "စာရင်း",
           "cards": "ပုံကတ်များ"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "အဖြေများ",
-        "description": "အဖြေအစီအစဉ်က မှန်ကန်သော အစဉ်လိုက်ကို သတ်မှတ်သည်။"
+        "description": "အဖြေအစီအစဉ်က မှန်ကန်သော အစဉ်လိုက်ကို သတ်မှတ်သည်။",
+        "properties": [
+          {
+            "title": "အဖြေ",
+            "property": "label"
+          },
+          {
+            "title": "ပုံ",
+            "description": "ဤအဖြေနှင့်အတူ ပြသည့် ပုံ။",
+            "property": "image"
+          },
+          {
+            "title": "ပုံ၏ Alt စာသား",
+            "description": "ပုံအတွက် အစားထိုး စာသား။",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ခေါက်သိမ်းနိုင်သော",
-        "description": "ဤမေးခွန်းကို ဖွင့်ပိတ်နိုင်သော တစ်တန်းအဖြစ် ပြပါ။ တစ်ခုဖွင့်လျှင် ၎င်းဘေးရှိ အခြားခေါက်သိမ်းနိုင်သော မေးခွန်းများ ပိတ်သွားမည်။"
+        "description": "ဤမေးခွန်းကို ဖွင့်ပိတ်နိုင်သော တစ်တန်းအဖြစ် ပြပါ။ တစ်ခုဖွင့်လျှင် ၎င်းဘေးရှိ အခြားခေါက်သိမ်းနိုင်သော မေးခွန်းများ ပိတ်သွားမည်။",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ခေါက်ထားပြီး စတင်ပါ",
-        "description": "ခေါက်သိမ်းနိုင်သောအခါ မေးခွန်းနှင့် ၎င်း၏အခြေအနေကိုသာ ပြသသည့် ပိတ်ထားသောတန်းအဖြစ် စတင်ပါ။"
+        "description": "ခေါက်သိမ်းနိုင်သောအခါ မေးခွန်းနှင့် ၎င်း၏အခြေအနေကိုသာ ပြသသည့် ပိတ်ထားသောတန်းအဖြစ် စတင်ပါ။",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "အမှတ်ပေး ပုံစံ",
-        "description": "OER Schema: ဤအကဲဖြတ်မှုအတွက် အမှတ်ပေး ပုံစံ (ဥပမာ အမှတ်၊ အက္ခရာ၊ ရာခိုင်နှုန်း၊ ပြီးမြောက်မှု)။"
+        "description": "OER Schema: ဤအကဲဖြတ်မှုအတွက် အမှတ်ပေး ပုံစံ (ဥပမာ အမှတ်၊ အက္ခရာ၊ ရာခိုင်နှုန်း၊ ပြီးမြောက်မှု)။",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "သင်ယူမှု ရည်မှန်းချက်",
-        "description": "OER Schema: ဤအကဲဖြတ်မှုနှင့် ဆက်စပ်သော သင်ယူမှု ရည်မှန်းချက်။"
+        "description": "OER Schema: ဤအကဲဖြတ်မှုနှင့် ဆက်စပ်သော သင်ယူမှု ရည်မှန်းချက်။",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "စာမေးပွဲငယ် အမည်",
-        "description": "Analytics စနစ်များတွင် xAPI ခွဲခြားသိရှိရန် အသုံးပြုသော စာမေးပွဲငယ် အမည်။"
+        "description": "Analytics စနစ်များတွင် xAPI ခွဲခြားသိရှိရန် အသုံးပြုသော စာမေးပွဲငယ် အမည်။",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "သင်တန်း",
-        "description": "OER Schema: ဤအကဲဖြတ်မှု ရည်ရွယ်ထားသော သင်တန်း။"
+        "description": "OER Schema: ဤအကဲဖြတ်မှု ရည်ရွယ်ထားသော သင်တန်း။",
+        "property": "forCourse"
       }
     ]
   }

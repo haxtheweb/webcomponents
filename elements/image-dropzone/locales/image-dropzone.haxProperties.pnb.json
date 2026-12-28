@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "تصویر",
-        "description": "اوہ تصویر جیہدے تے سکھن والے لیبل رکھدے نیں۔"
+        "description": "اوہ تصویر جیہدے تے سکھن والے لیبل رکھدے نیں۔",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "متبادل ٹیکسٹ",
-        "description": "اوہناں لوکاں لئی تصویر دا بیان جیہڑے ایہنوں نہیں ویکھ سکدے۔ ایہہ نہ دسو کہ لیبل کتھے جاندے نیں۔"
+        "description": "اوہناں لوکاں لئی تصویر دا بیان جیہڑے ایہنوں نہیں ویکھ سکدے۔ ایہہ نہ دسو کہ لیبل کتھے جاندے نیں۔",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "تصویر سرناواں",
-        "description": "تصویر لئی نکا وکھن والا سرناواں، اوہدے اتے وکھایا۔"
+        "description": "تصویر لئی نکا وکھن والا سرناواں، اوہدے اتے وکھایا۔",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "سوال",
-        "description": "سکھن والیاں نوں لیبلاں نال کیہ کرن لئی کہیا جاندا اے۔"
+        "description": "سکھن والیاں نوں لیبلاں نال کیہ کرن لئی کہیا جاندا اے۔",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "لیبل تے حصے",
-        "description": "ہر آئٹم اک لیبل اے جیہڑا سکھن والے رکھ سکدے نیں۔ تصویر تے اوہدا حصہ رکھن لئی لیبل نوں حصے دا ناں دیو؛ بنا حصہ ناں والا لیبل وادھو اے جیہڑا کتے نہیں جاندا۔ حصے دے نمبر تصویر دے فیصد نیں۔"
+        "description": "ہر آئٹم اک لیبل اے جیہڑا سکھن والے رکھ سکدے نیں۔ تصویر تے اوہدا حصہ رکھن لئی لیبل نوں حصے دا ناں دیو؛ بنا حصہ ناں والا لیبل وادھو اے جیہڑا کتے نہیں جاندا۔ حصے دے نمبر تصویر دے فیصد نیں۔",
+        "properties": [
+          {
+            "title": "لیبل",
+            "description": "متن جیہڑا سکھن والے رکھدے نیں۔",
+            "property": "label"
+          },
+          {
+            "title": "زون دا ناں",
+            "description": "سکرین ریڈر ایس لیبل دے زون نوں کیہ آکھن، جیویں اُتلی پٹی۔ دسو کہ اوہ کتھے اے، ایہہ نہیں کہ اوتھے کیہ جاندا اے۔ فالتو لیبل لئی خالی چھڈو۔",
+            "property": "zone"
+          },
+          {
+            "title": "کھبا (%)",
+            "description": "تصویر دے کھبے کنارے توں زون دی وِتھ۔",
+            "property": "x"
+          },
+          {
+            "title": "اُتلا (%)",
+            "description": "تصویر دے اُتلے کنارے توں زون دی وِتھ۔",
+            "property": "y"
+          },
+          {
+            "title": "چوڑائی (%)",
+            "description": "زون دی چوڑائی۔",
+            "property": "width"
+          },
+          {
+            "title": "اُچائی (%)",
+            "description": "زون دی اُچائی۔",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "کیپشن",
-        "description": "تصویر دے ہیٹھاں وکھایا مرضی دا کیپشن۔"
+        "description": "تصویر دے ہیٹھاں وکھایا مرضی دا کیپشن۔",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "کوششاں",
-        "description": "سکھن والا کنی واری جانچ کر سکدا اے۔ 0 دا مطلب بے حد۔"
+        "description": "سکھن والا کنی واری جانچ کر سکدا اے۔ 0 دا مطلب بے حد۔",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "لیبل رلاؤ",
-        "description": "ہر واری لیبل وکھری ترتیب وچ وکھاؤ۔"
+        "description": "ہر واری لیبل وکھری ترتیب وچ وکھاؤ۔",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "سمیٹن جوگ",
-        "description": "ایس سوال نوں کھلن تے بند ہون والی قطار دے طور تے وکھاؤ۔ اک کھولن تے نال دے ہور سمیٹن جوگ سوال بند ہو جاندے نیں۔"
+        "description": "ایس سوال نوں کھلن تے بند ہون والی قطار دے طور تے وکھاؤ۔ اک کھولن تے نال دے ہور سمیٹن جوگ سوال بند ہو جاندے نیں۔",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمیٹیا شروع کرو",
-        "description": "سمیٹن جوگ ہون تے، بند قطار دے طور تے شروع کرو جیہڑی صرف سوال تے اوہدی حالت وکھاندی اے۔"
+        "description": "سمیٹن جوگ ہون تے، بند قطار دے طور تے شروع کرو جیہڑی صرف سوال تے اوہدی حالت وکھاندی اے۔",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "گریڈنگ فارمیٹ",
-        "description": "OER Schema: ایس جانچ لئی گریڈنگ فارمیٹ (جیویں نمبر، اکھر، فیصد، مکمل ہونا)۔"
+        "description": "OER Schema: ایس جانچ لئی گریڈنگ فارمیٹ (جیویں نمبر، اکھر، فیصد، مکمل ہونا)۔",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "سکھن دا مقصد",
-        "description": "OER Schema: ایس جانچ نال جڑیا سکھن دا مقصد۔"
+        "description": "OER Schema: ایس جانچ نال جڑیا سکھن دا مقصد۔",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "کوئز دا ناں",
-        "description": "تجزیہ نظاماں وچ xAPI پچھان لئی ورتیا کوئز ناں۔"
+        "description": "تجزیہ نظاماں وچ xAPI پچھان لئی ورتیا کوئز ناں۔",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: اوہ کورس جیہدے لئی ایہہ جانچ اے۔"
+        "description": "OER Schema: اوہ کورس جیہدے لئی ایہہ جانچ اے۔",
+        "property": "forCourse"
       }
     ]
   }

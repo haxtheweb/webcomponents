@@ -13,5 +13,10 @@
   "sendHelpSite": "Odpre novo težavo v repozitoriju tega spletnega mesta. Pred pošiljanjem jo lahko pregledate.",
   "sendHelpHax": "Odpre novo težavo v haxtheweb/issues. Pred pošiljanjem jo lahko pregledate.",
   "already": "Že prijavljeno?",
-  "picked": "Izbrano: {what}"
+  "picked": "Izbrano: {what}",
+  "move": "Premakni to ploščo",
+  "moveHelp": "Povlecite za premik. Premikajo jo tudi puščične tipke; tipka Home jo vrne nazaj.",
+  "collapse": "Strni to ploščo",
+  "expand": "Razširi to ploščo",
+  "lensesOff": "Leče so izklopljene, zato stran deluje kot običajno. Vklopite leče, da izbirate dele strani."
 }

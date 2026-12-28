@@ -6,5 +6,7 @@
   "exitFullScreen": "יציאה ממסך מלא",
   "notSupported": "נראה שהדפדפן שלכם לא מוגדר להציג קובצי PDF. אין בעיה, פשוט",
   "notSupportedLink": "לחצו כאן כדי להוריד את קובץ ה-PDF.",
-  "download": "הורד"
+  "download": "הורד",
+  "opensOutside": "קובץ ה-PDF הזה נפתח בדף משלו.",
+  "openPdf": "פתיחת ה-PDF"
 }

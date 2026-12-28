@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Rasa shanduko dzemunhu wako?",
   "discardCharacterMessage": "Munhu wako ane shanduko dzisina kuchengetwa. Kuvhara iye zvino kunomusiya sezvaaive.",
   "discardChanges": "Rasa shanduko",
-  "keepEditing": "Ramba uchipepeta"
+  "keepEditing": "Ramba uchipepeta",
+  "language": "Mutauro",
+  "workbenchLanguage": "Mutauro weBenchi rebasa",
+  "languageHelp": "Benchi rebasa rinotevera mutauro webrowser yako kunze kwekuti wasarudza umwe pano. Saiti imwe neimwe inochengeta mutauro wayo, unoiswa muzvigadziriso zvayo zveSEO.",
+  "languageFollowing": "Kutevera mutauro webrowser yako.",
+  "useBrowserLanguage": "Shandisa mutauro webrowser yangu"
 }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Bahalar sanawynyň elementi",
+    "description": "Bir zat we onuň bahasy."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ady",
+        "description": "Onuň ady.",
+        "property": "name"
+      },
+      {
+        "title": "Baha",
+        "description": "Görünmeli görnüşi: $14, $30-dan, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Bellik",
+        "description": "Atdan soňky gysga sözler, meselem wegetarian ýa-da ajy.",
+        "property": "note"
+      },
+      {
+        "title": "Satylyp gutardy",
+        "description": "Üstünden çyzylan görnüşde sanawdaky ýerini saklaýar.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

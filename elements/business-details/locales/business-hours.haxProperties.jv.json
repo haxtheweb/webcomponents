@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Jam usaha",
+    "description": "Apa saiki buka, lan jadwal seminggu. Manut blok Rincian usaha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Irah-irahan",
+        "description": "Ditampilake ing ndhuwur jam buka.",
+        "property": "heading"
+      },
+      {
+        "title": "Mung buka utawa tutup saiki",
+        "description": "Aja tampilake jadwal seminggu.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

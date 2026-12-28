@@ -138,5 +138,7 @@
   "undoAction": "Ontdoen: {action}",
   "undone": "Ontdoen: {action}",
   "unlockedPage": "{title} ontsluit",
-  "withSubpages": "met {count} subbladsye"
+  "withSubpages": "met {count} subbladsye",
+  "pageCountOne": "1 bladsy",
+  "unpublished": "Ongepubliseer"
 }

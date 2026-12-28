@@ -101,5 +101,14 @@
   "result": "Tulos",
   "noProblems": "Jokainen tarkistettu ulkoinen linkki vastasi.",
   "noOutsideToCheck": "Ei tarkistettavia ulkoisia linkkejä.",
-  "linkFindingsHint": "Kunkin sivun linkkien ja sivuston sivujen osoitteiden perusteella"
+  "linkFindingsHint": "Kunkin sivun linkkien ja sivuston sivujen osoitteiden perusteella",
+  "needsServer": "Vaatii palvelimen",
+  "recheckLabel": "Tarkista ulkoiset linkit uudelleen",
+  "recheckHelp": "Suoritetaan taustalla, kun joku sivustoa muokkaamaan oikeutettu avaa sen. Toimineet mutta lakanneet linkit näkyvät hallintapaneelin kellossa.",
+  "recheckOff": "Ei koskaan",
+  "recheck7": "Joka viikko",
+  "recheck30": "Joka kuukausi",
+  "recheck90": "3 kuukauden välein",
+  "lastChecked": "Viimeksi tarkistettu {date}",
+  "stoppedOn": "Lakkasi toimimasta {date}"
 }

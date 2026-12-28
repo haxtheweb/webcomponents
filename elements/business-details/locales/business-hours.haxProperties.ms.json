@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Waktu perniagaan",
+    "description": "Sama ada ia dibuka sekarang, dan jadual seminggu. Mengikut blok Butiran perniagaan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Tajuk",
+        "description": "Ditunjukkan di atas waktu operasi.",
+        "property": "heading"
+      },
+      {
+        "title": "Hanya buka atau tutup sekarang",
+        "description": "Tinggalkan jadual seminggu.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

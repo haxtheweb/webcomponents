@@ -6,6 +6,9 @@
   "next": "Volgende",
   "nextSites": "Volgende sites",
   "viewNextSites": "Volgende sites in de carrousel bekijken",
+  "sitesShown": "Getoonde sites: {count}",
+  "sitesFailed": "Je sites konden niet worden geladen.",
+  "tryAgain": "Opnieuw proberen",
   "noResults": "Geen resultaten",
   "noResultsCreateNewSite": "Geen resultaten, maak een nieuwe site!",
   "noArchivedSites": "Geen gearchiveerde sites"

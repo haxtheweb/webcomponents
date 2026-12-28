@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Pūtake",
-        "description": "URL mō tēnei pāpāho."
+        "description": "URL mō tēnei pāpāho.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Taitara",
-        "description": "Taitara e whakaaturia ana i raro i te ataata."
+        "description": "Taitara e whakaaturia ana i raro i te ataata.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Atahanga pānui",
-        "description": "URL atahanga pānui."
+        "description": "URL atahanga pānui.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Ngā tapanga kati",
+        "description": "Te URL mō te kōnae kupu hauraro. Hei tāpiri reo anō, ūkuia tēnei, tīpakohia anō te ataata, ā, whakarārangitia ia kōnae i ngā Ara kuputuhi.",
+        "property": "track"
+      },
+      {
         "title": "Ngā ara kuputuhi",
-        "description": "Ngā kupu hauraro, ngā whakamāoritanga, ngā whakaahuatanga, me ētahi atu ara kuputuhi mō te ataata."
+        "description": "Ngā kupu hauraro, ngā whakamāoritanga, ngā whakaahuatanga, me ētahi atu ara kuputuhi mō te ataata.",
+        "properties": [
+          {
+            "title": "Kōnae ara",
+            "description": "URL mō te kōnae ara (hōputu WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Tapanga",
+            "description": "Tapanga mō te ara (hei tauira, 'Ingarihi', 'Pāniora', 'Whakaahuatanga ā-oro').",
+            "property": "label"
+          },
+          {
+            "title": "Waehere reo",
+            "description": "Waehere reo e rua ngā reta (hei tauira, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Momo ara",
+            "description": "Te momo o te ara kuputuhi.",
+            "options": {
+              "subtitles": "Ngā whakamāoritanga hauraro",
+              "captions": "Ngā kupu hauraro",
+              "descriptions": "Ngā whakaahuatanga",
+              "chapters": "Ngā upoko",
+              "metadata": "Raraunga tāpiri"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Wā tīmata",
-        "description": "Tīmata te ataata i tētahi wā motuhake (hēkona)."
+        "description": "Tīmata te ataata i tētahi wā motuhake (hēkona).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Wā mutunga",
-        "description": "Whakamutu te ataata i tētahi wā motuhake (hēkona), me whai wā tīmata."
+        "description": "Whakamutu te ataata i tētahi wā motuhake (hēkona), me whai wā tīmata.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Whakahohe aratau ako",
-        "description": "Ka whakakore i te whakatere whakamua me te whakahoki whakamuri."
+        "description": "Ka whakakore i te whakatere whakamua me te whakahoki whakamuri.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Tango i te pātene whakatuwhera ki YouTube",
-        "description": "Ka tango i te pātene mō te whakatuwhera i te ataata ki YouTube."
+        "description": "Ka tango i te pātene mō te whakatuwhera i te ataata ki YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Whakauru he hono tiri?",
-        "description": "Ka whakarato i tētahi hono hei tiri i te ataata."
+        "description": "Ka whakarato i tētahi hono hei tiri i te ataata.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Huna tohuwā",
-        "description": "Huna i ngā tohuwā i te tuhinga kōrero."
+        "description": "Huna i ngā tohuwā i te tuhinga kōrero.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Huna Tuhinga Kōrero",
-        "description": "Huna i te tuhinga kōrero mā te taunoa."
+        "description": "Huna i te tuhinga kōrero mā te taunoa.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Ara Whakaahuatanga ā-oro",
-        "description": "URL ki tētahi ara whakaahuatanga ā-oro (kōnae MP3) e kōrero ana i ngā huānga ataata."
+        "description": "URL ki tētahi ara whakaahuatanga ā-oro (kōnae MP3) e kōrero ana i ngā huānga ataata.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Tae arotahi",
-        "description": "(kua whakarērea) Tīpakohia te tae arotahi mō te kaitākaro."
+        "description": "(kua whakarērea) Tīpakohia te tae arotahi mō te kaitākaro.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Ka tohu mēnā ka whakamahia te CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Tukua te pūrei papamuri",
-        "description": "Kia pūrei tonu ina ngaro te arotahi o te ripa pūtirotiro."
+        "description": "Kia pūrei tonu ina ngaro te arotahi o te ripa pūtirotiro.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Kaupapa āhua pōuri mō te tuhinga kōrero",
-        "description": "Whakahohe kaupapa āhua pōuri mō te tuhinga kōrero."
+        "description": "Whakahohe kaupapa āhua pōuri mō te tuhinga kōrero.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Whakakore Pāhekoheko",
-        "description": "Whakakore i te aratau pāhekoheko e taea ai te pāwhiri i te tuhinga kōrero."
+        "description": "Whakakore i te aratau pāhekoheko e taea ai te pāwhiri i te tuhinga kōrero.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Reo",
-        "description": "Te reo o te pāpāho."
+        "description": "Te reo o te pāpāho.",
+        "property": "lang"
       }
     ]
   }

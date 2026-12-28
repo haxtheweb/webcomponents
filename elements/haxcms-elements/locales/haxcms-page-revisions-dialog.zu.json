@@ -149,5 +149,10 @@
   "yesterday": "Izolo",
   "restoreRecordedMessage": "Ukubuyekezwa kwekhasi kubuyiselwe: {title}, inguqulo yango-{when}",
   "savedWithOtherPages": "Kulondolozwe kanye nezinguquko zamanye amakhasi",
-  "pageNotInSite": "Ikhasi elingasekho kusayithi"
+  "pageNotInSite": "Ikhasi elingasekho kusayithi",
+  "opFile": "Ushintsho lwefayela",
+  "addedWordsOne": "+1 igama",
+  "removedWordsOne": "−1 igama",
+  "addedLinesOne": "+1 umugqa",
+  "removedLinesOne": "−1 umugqa"
 }

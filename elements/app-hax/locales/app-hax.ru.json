@@ -188,5 +188,7 @@
   "selectedOnSave": "Выбрана, применится при сохранении",
   "nothingAtAddressBefore": "Нет сайта или страницы по адресу",
   "nothingAtAddressAfter": ". Возможно, адрес набран с ошибкой или сайт в архиве. Ваши сайты ниже.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Изменить адрес сайта…",
+  "changeASiteAddressName": "Изменить адрес сайта"
 }

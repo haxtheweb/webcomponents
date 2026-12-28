@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Nambala yowerengera mpaka"
+        "title": "Nambala yowerengera mpaka",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Nambala isanafike"
+        "title": "Nambala isanafike",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Pambuyo pa nambala"
+        "title": "Pambuyo pa nambala",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Mawu m'malo mwa nambala"
+        "title": "Cholekanitsa masauzande (mwachitsanzo koma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Zomwe ikuwerengera"
+        "title": "Mawu m'malo mwa nambala",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adilesi ya nkhani pa hax.cloud (stories/ee450a19)"
+        "title": "Zomwe ikuwerengera",
+        "property": "label"
+      },
+      {
+        "title": "Adilesi ya nkhani pa hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

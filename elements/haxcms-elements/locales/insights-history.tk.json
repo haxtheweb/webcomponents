@@ -1,0 +1,11 @@
+{
+  "noScans": "Entek saklanan skanirleme ýok. Birinjisini saklamak üçin tutuş saýty skanirläň.",
+  "oneScan": "Ilkinji skanirleme {date} senesinde saklandy. Üýtgeşmeler başga bir gündäki skanirlemeden soň görünýär.",
+  "since": "{date} senesinden bäri",
+  "noChange": "Üýtgeşme ýok",
+  "better": "gowulaşdy",
+  "worse": "ýaramazlaşdy",
+  "table": "Saklanan ähli skanirlemeler",
+  "tableRecent": "Saklanan soňky {n} skanirleme",
+  "date": "Sene"
+}

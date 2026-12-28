@@ -89,7 +89,7 @@
   "info": "Eolas",
   "comingSoon": "Ag teacht go luath",
   "systemSettings": "Socruithe an chórais",
-  "systemSettingsDescription": "Rialuithe ar leibhéal an chórais do stádas ama rite, Trealaimh, téamaí, blocanna ceadaithe, comhtháthuithe, réamhshocruithe meán, réamhshocruithe cumraíochta agus cód saincheaptha domhanda.",
+  "systemSettingsDescription": "Rialuithe ar leibhéal an chórais le haghaidh stádas ama rite, Trealaimh, téamaí, bloic cheadaithe, réamhshocruithe meán, réamhshocruithe cumraíochta agus cód saincheaptha domhanda.",
   "loadingSkeletonOptions": "Roghanna Trealaimh á lódáil…",
   "dragDropSkeleton": "Tarraing agus scaoil comhad JSON Trealaimh chun é a chur le Trealaimh an úsáideora.",
   "uploadEndpointUnavailable": "Níl críochphointe uaslódála ar fáil don inneall seo.",

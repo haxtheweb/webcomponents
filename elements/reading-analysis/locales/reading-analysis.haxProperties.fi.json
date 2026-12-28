@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Kysymys",
-        "description": "Mitä oppijoita pyydetään löytämään tekstistä."
+        "description": "Mitä oppijoita pyydetään löytämään tekstistä.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Tehtävä",
         "description": "Merkitse todisteet: oppijat kiinnittävät kunkin lipun sen todisteen viereen. Valitse yksi: oppijat valitsevat sen yhden kohdan, joka vastaa kysymykseen parhaiten.",
         "options": {
           "flag": "Merkitse todisteet",
           "one": "Valitse yksi"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Oppijat valitsevat",
         "description": "Mitä oppija osoittaa tekstissä. Kuvia voi aina valita.",
         "options": {
           "sentence": "Lauseet",
           "paragraph": "Kappaleet",
           "figure": "Vain kuvat"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Liput",
-        "description": "Nimikkeet, joita oppijat sijoittavat. Valitse lohkovalikon Merkitse vastaukset -toiminnolla, mihin kukin kuuluu."
+        "description": "Nimikkeet, joita oppijat sijoittavat. Valitse lohkovalikon Merkitse vastaukset -toiminnolla, mihin kukin kuuluu.",
+        "properties": [
+          {
+            "title": "Merkintä",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Teksti",
-        "description": "Teksti, jonka parissa oppijat työskentelevät. Mitä tahansa HTML:ää: otsikoita, kappaleita, luetteloita ja kuvia."
+        "description": "Teksti, jonka parissa oppijat työskentelevät. Mitä tahansa HTML:ää: otsikoita, kappaleita, luetteloita ja kuvia.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Yritykset",
-        "description": "Kuinka monta kertaa oppija voi tarkistaa. 0 tarkoittaa rajoittamatonta."
+        "description": "Kuinka monta kertaa oppija voi tarkistaa. 0 tarkoittaa rajoittamatonta.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Kutistettava",
-        "description": "Näytä tämä kysymys rivinä, joka avautuu ja sulkeutuu. Yhden avaaminen sulkee viereiset muut kutistettavat kysymykset."
+        "description": "Näytä tämä kysymys rivinä, joka avautuu ja sulkeutuu. Yhden avaaminen sulkee viereiset muut kutistettavat kysymykset.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Aloita kutistettuna",
-        "description": "Kun kutistettava, kysymys alkaa suljettuna rivinä, jossa näkyy vain kysymys ja sen tila."
+        "description": "Kun kutistettava, kysymys alkaa suljettuna rivinä, jossa näkyy vain kysymys ja sen tila.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Arvostelumuoto",
-        "description": "OER Schema: tämän arvioinnin arvostelumuoto (esim. pisteet, kirjain, prosentti, suoritus)."
+        "description": "OER Schema: tämän arvioinnin arvostelumuoto (esim. pisteet, kirjain, prosentti, suoritus).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Oppimistavoite",
-        "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite."
+        "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tietovisan nimi",
-        "description": "Tietovisan nimi, jota käytetään xAPI-pohjaisissa ympäristöissä tämän kohteen tunnistamiseen"
+        "description": "Tietovisan nimi, jota käytetään xAPI-pohjaisissa ympäristöissä tämän kohteen tunnistamiseen",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurssi",
-        "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu."
+        "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu.",
+        "property": "forCourse"
       }
     ]
   }

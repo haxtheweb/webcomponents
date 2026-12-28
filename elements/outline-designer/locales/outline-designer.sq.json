@@ -138,5 +138,7 @@
   "undoAction": "Zhbëj: {action}",
   "undone": "U zhbë: {action}",
   "unlockedPage": "U shkyç {title}",
-  "withSubpages": "me {count} nënfaqe"
+  "withSubpages": "me {count} nënfaqe",
+  "pageCountOne": "1 faqe",
+  "unpublished": "E papublikuar"
 }

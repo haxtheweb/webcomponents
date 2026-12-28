@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Item op de priislist",
+    "description": "Ien ding en wat it kostet."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Namme",
+        "description": "Hoe't it hjit.",
+        "property": "name"
+      },
+      {
+        "title": "Priis",
+        "description": "Sa't it lêzen wurde moat: $14, fanôf $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Notysje",
+        "description": "Koarte wurden nei de namme, lykas fegetarysk of pittich.",
+        "property": "note"
+      },
+      {
+        "title": "Utferkocht",
+        "description": "Hâldt syn plak op de list, trochstreke.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -8,5 +8,18 @@
   "search": "શોધો",
   "toggleDarkMode": "ડાર્ક મોડ ટૉગલ કરો",
   "pageNavigation": "પેજ નેવિગેશન",
-  "lastUpdated": "છેલ્લે અપડેટ"
+  "lastUpdated": "છેલ્લે અપડેટ",
+  "viewFullPhoto": "આખો ફોટો જુઓ",
+  "moreFrom": "{title} માંથી વધુ",
+  "filterLinks": "લિંક ફિલ્ટર કરો",
+  "noMatches": "કોઈ લિંક મેળ ખાતી નથી.",
+  "slideLeft": "પાછલી સ્લાઇડ",
+  "slideRight": "આગલી સ્લાઇડ",
+  "slideUp": "એક સ્તર ઉપર",
+  "slideDown": "એક સ્તર નીચે",
+  "slideCount": "સ્લાઇડ {at} / {of}",
+  "linkedFrom": "અહીંથી લિંક થયેલું",
+  "linksTo": "અહીં લિંક કરે છે",
+  "noLinks": "હજી કંઈ નથી.",
+  "connections": "જોડાણો"
 }

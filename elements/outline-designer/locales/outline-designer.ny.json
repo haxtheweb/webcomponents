@@ -138,5 +138,7 @@
   "undoAction": "Bwezerani: {action}",
   "undone": "Zabwezeredwa: {action}",
   "unlockedPage": "{title} latsegulidwa",
-  "withSubpages": "ndi masamba ang'onoang'ono {count}"
+  "withSubpages": "ndi masamba ang'onoang'ono {count}",
+  "pageCountOne": "Tsamba 1",
+  "unpublished": "Silinasindikizidwe"
 }

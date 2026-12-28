@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "이미지",
-        "description": "추천사에 이미지를 추가합니다."
+        "description": "추천사에 이미지를 추가합니다.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "성명",
-        "description": "추천사를 남긴 사람의 이름입니다."
+        "description": "추천사를 남긴 사람의 이름입니다.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "직위 또는 직함",
-        "description": "그 사람의 직위 또는 직함입니다."
+        "description": "그 사람의 직위 또는 직함입니다.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "인용문",
-        "description": "추천사 작성자의 인용문입니다."
+        "description": "추천사 작성자의 인용문입니다.",
+        "slot": ""
+      },
+      {
+        "title": "별점",
+        "description": "그 사람이 준 별점(1~5)입니다. 비워 두면 표시하지 않습니다.",
+        "property": "rating"
+      },
+      {
+        "title": "출처",
+        "description": "인용문이 실린 사이트나 신문입니다.",
+        "property": "source"
+      },
+      {
+        "title": "원문 링크",
+        "description": "인용문이 처음 게시된 주소입니다.",
+        "property": "link"
       }
     ]
   }

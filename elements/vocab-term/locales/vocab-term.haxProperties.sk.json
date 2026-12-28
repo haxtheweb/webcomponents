@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Pojem",
-        "description": "Slovo alebo fráza, na ktorú čitatelia kliknú, aby videli jej definíciu."
+        "description": "Slovo alebo fráza, na ktorú čitatelia kliknú, aby videli jej definíciu.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definícia",
-        "description": "Definícia zobrazená po kliknutí na pojem."
+        "description": "Definícia zobrazená po kliknutí na pojem.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Bublina",
-        "description": "Zobraziť definíciu v bubline namiesto priamo v texte."
+        "description": "Zobraziť definíciu v bubline namiesto priamo v texte.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Odkazy",
-        "description": "Zoznam doplnkových odkazov spojených s týmto pojmom."
+        "description": "Zoznam doplnkových odkazov spojených s týmto pojmom.",
+        "properties": [
+          {
+            "title": "Názov odkazu",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

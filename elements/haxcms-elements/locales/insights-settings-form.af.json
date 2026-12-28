@@ -1,0 +1,9 @@
+{
+  "save": "Stoor",
+  "saving": "Stoor tans…",
+  "useDefaults": "Gebruik verstekke",
+  "saved": "Gestoor",
+  "saveFailed": "Hierdie instellings kon nie gestoor word nie.",
+  "wholeNumber": "{label}: ’n heelgetal van {min} tot {max}",
+  "daysOption": "{n} dae"
+}

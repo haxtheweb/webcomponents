@@ -138,5 +138,7 @@
   "undoAction": "Отмяна: {action}",
   "undone": "Отменено: {action}",
   "unlockedPage": "{title} е отключена",
-  "withSubpages": "с {count} подстраници"
+  "withSubpages": "с {count} подстраници",
+  "pageCountOne": "1 страница",
+  "unpublished": "Непубликувана"
 }

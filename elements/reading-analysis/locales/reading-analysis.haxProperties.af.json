@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Wat leerders gevra word om in die leesstuk te vind."
+        "description": "Wat leerders gevra word om in die leesstuk te vind.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Aktiwiteit",
         "description": "Merk bewyse: leerders plak elke vlaggie langs die bewys daarvoor. Kies een: leerders kies die enkele gedeelte wat die vraag die beste beantwoord.",
         "options": {
           "flag": "Merk bewyse",
           "one": "Kies een"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Leerders kies",
         "description": "Waarna 'n leerder in die leesstuk wys. Figure kan altyd gekies word.",
         "options": {
           "sentence": "Sinne",
           "paragraph": "Paragrawe",
           "figure": "Slegs figure"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Vlaggies",
-        "description": "Die etikette wat leerders plaas. Gebruik Merk antwoorde in die blokkieskieslys om te kies waar elkeen hoort."
+        "description": "Die etikette wat leerders plaas. Gebruik Merk antwoorde in die blokkieskieslys om te kies waar elkeen hoort.",
+        "properties": [
+          {
+            "title": "Vlag",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Leesstuk",
-        "description": "Die leesstuk waarin leerders werk. Enige HTML: opskrifte, paragrawe, lyste en figure."
+        "description": "Die leesstuk waarin leerders werk. Enige HTML: opskrifte, paragrawe, lyste en figure.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pogings",
-        "description": "Hoeveel keer 'n leerder kan nagaan. 0 beteken onbeperk."
+        "description": "Hoeveel keer 'n leerder kan nagaan. 0 beteken onbeperk.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Opvoubaar",
-        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. As een oopgemaak word, word die ander opvoubare vrae daarnaas toegemaak."
+        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. As een oopgemaak word, word die ander opvoubare vrae daarnaas toegemaak.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Begin ingevou",
-        "description": "Wanneer opvouubaar, begin as 'n toe ry wat net die vraag en sy status wys."
+        "description": "Wanneer opvouubaar, begin as 'n toe ry wat net die vraag en sy status wys.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Nasienformaat",
-        "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persentasie, voltooiing)."
+        "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persentasie, voltooiing).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leeruitkoms",
-        "description": "OER Schema: leeruitkoms wat met hierdie assessering verband hou."
+        "description": "OER Schema: leeruitkoms wat met hierdie assessering verband hou.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van die vasvra",
-        "description": "Vasvranaam wat deurgegee word vir gebruik in xAPI-gedrewe omgewings om hierdie item te identifiseer"
+        "description": "Vasvranaam wat deurgegee word vir gebruik in xAPI-gedrewe omgewings om hierdie item te identifiseer",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is."
+        "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is.",
+        "property": "forCourse"
       }
     ]
   }

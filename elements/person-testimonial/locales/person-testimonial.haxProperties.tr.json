@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Görsel",
-        "description": "Referansa bir görsel ekleyin."
+        "description": "Referansa bir görsel ekleyin.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Ad Soyad",
-        "description": "Referansı veren kişinin adı."
+        "description": "Referansı veren kişinin adı.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Pozisyon veya Unvan",
-        "description": "Kişinin pozisyonu veya unvanı."
+        "description": "Kişinin pozisyonu veya unvanı.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Alıntı",
-        "description": "Referans sahibinden alıntı."
+        "description": "Referans sahibinden alıntı.",
+        "slot": ""
+      },
+      {
+        "title": "Yıldız",
+        "description": "Kişinin verdiği yıldız, 1 ile 5 arası. Yıldız yoksa boş bırakın.",
+        "property": "rating"
+      },
+      {
+        "title": "Nereden alındığı",
+        "description": "Alıntının alındığı site veya gazete.",
+        "property": "source"
+      },
+      {
+        "title": "Özgün metnin bağlantısı",
+        "description": "Alıntının ilk yayımlandığı yerin adresi.",
+        "property": "link"
       }
     ]
   }

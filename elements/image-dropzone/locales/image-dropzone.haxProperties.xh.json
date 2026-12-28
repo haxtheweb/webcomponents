@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Umfanekiso",
-        "description": "Umfanekiso abafundi ababeka kuwo iilebhile."
+        "description": "Umfanekiso abafundi ababeka kuwo iilebhile.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Isicatshulwa esingenye indlela",
-        "description": "Ichaza umfanekiso kubantu abangakwaziyo ukuwubona. Musa ukutyhila apho iilebhile ziya khona."
+        "description": "Ichaza umfanekiso kubantu abangakwaziyo ukuwubona. Musa ukutyhila apho iilebhile ziya khona.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Isihloko somfanekiso",
-        "description": "Isihloko esifutshane esibonakalayo somfanekiso, esiboniswa ngaphezulu kwawo."
+        "description": "Isihloko esifutshane esibonakalayo somfanekiso, esiboniswa ngaphezulu kwawo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Umbuzo",
-        "description": "Oko abafundi bacelwa ukuba bakwenze ngeelebhile."
+        "description": "Oko abafundi bacelwa ukuba bakwenze ngeelebhile.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Iilebhile neendawo",
-        "description": "Into nganye yilebhile abafundi abanokuyibeka. Nika ilebhile igama lendawo ukubeka indawo yayo kumfanekiso; ilebhile engenagama lendawo yeyongezelelweyo engekho ndawo. Amanani endawo ziipesenti zomfanekiso."
+        "description": "Into nganye yilebhile abafundi abanokuyibeka. Nika ilebhile igama lendawo ukubeka indawo yayo kumfanekiso; ilebhile engenagama lendawo yeyongezelelweyo engekho ndawo. Amanani endawo ziipesenti zomfanekiso.",
+        "properties": [
+          {
+            "title": "Ileyibhile",
+            "description": "Umbhalo abawubekayo abafundi.",
+            "property": "label"
+          },
+          {
+            "title": "Igama lendawo",
+            "description": "Oko abafundi bescreen bayibiza ngako indawo yale leyibhile, njengeBhanti ephezulu. Chaza apho ikhoyo, hayi oko kuya apho. Shiya kungenanto kwileyibhile eyongezelelweyo.",
+            "property": "zone"
+          },
+          {
+            "title": "Ekhohlo (%)",
+            "description": "Umgama wendawo ukusuka kumphetho wasekhohlo womfanekiso.",
+            "property": "x"
+          },
+          {
+            "title": "Phezulu (%)",
+            "description": "Umgama wendawo ukusuka kumphetho ophezulu womfanekiso.",
+            "property": "y"
+          },
+          {
+            "title": "Ububanzi (%)",
+            "description": "Ububanzi bendawo.",
+            "property": "width"
+          },
+          {
+            "title": "Ukuphakama (%)",
+            "description": "Ukuphakama kwendawo.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Ingcaciso",
-        "description": "Ingcaciso engakhethwa eboniswa ngezantsi komfanekiso."
+        "description": "Ingcaciso engakhethwa eboniswa ngezantsi komfanekiso.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Iinzame",
-        "description": "Kangaphi umfundi anokujonga. 0 kuthetha akunamda."
+        "description": "Kangaphi umfundi anokujonga. 0 kuthetha akunamda.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Xuba iilebhile",
-        "description": "Bonisa iilebhile ngolandelelwano olwahlukileyo kutyelelo ngalunye."
+        "description": "Bonisa iilebhile ngolandelelwano olwahlukileyo kutyelelo ngalunye.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Iyasongeka",
-        "description": "Bonisa lo mbuzo njengomqolo ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ecaleni kwawo."
+        "description": "Bonisa lo mbuzo njengomqolo ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ecaleni kwawo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qala usongiwe",
-        "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa umbuzo nesimo sawo kuphela."
+        "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa umbuzo nesimo sawo kuphela.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Ifomathi yokumaka",
-        "description": "OER Schema: ifomathi yokumaka yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa)."
+        "description": "OER Schema: ifomathi yokumaka yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Injongo yokufunda",
-        "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo."
+        "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Igama lovavanyo",
-        "description": "Igama lovavanyo elisetyenziselwa ukuchonga kwe-xAPI kwiinkqubo zohlalutyo."
+        "description": "Igama lovavanyo elisetyenziselwa ukuchonga kwe-xAPI kwiinkqubo zohlalutyo.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ikhosi",
-        "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona."
+        "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona.",
+        "property": "forCourse"
       }
     ]
   }

@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Bewäertunge vum Geschäft",
+    "description": "Wat d'Clientë gesot hunn, niefteneen, mat engem Link op all Är Bewäertungen. Folgt dem Block „Geschäftsdetailer“."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Iwwerschrëft",
+        "description": "Gëtt iwwer de Bewäertungen ugewisen.",
+        "property": "heading"
+      }
+    ]
+  }
+}

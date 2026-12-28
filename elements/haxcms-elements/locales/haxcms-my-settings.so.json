@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Ma tuuraysaa isbeddellada jilahaaga?",
   "discardCharacterMessage": "Jilahaagu wuxuu leeyahay isbeddello aan la keydin. Hadda xiriddu waxay uga tagaysaa sidii uu ahaa.",
   "discardChanges": "Tuur isbeddellada",
-  "keepEditing": "Sii wad tafatirka"
+  "keepEditing": "Sii wad tafatirka",
+  "language": "Luqadda",
+  "workbenchLanguage": "Luqadda miiska shaqada",
+  "languageHelp": "Miiska shaqadu wuxuu raacaa luqadda biraawsarkaaga haddaadan halkan mid ka dooran. Goob kastaa waxay haysataa luqaddeeda, oo laga dejiyo dejinteeda SEO.",
+  "languageFollowing": "Waxaa la raacayaa luqadda biraawsarkaaga.",
+  "useBrowserLanguage": "Isticmaal luqadda biraawsarkayga"
 }

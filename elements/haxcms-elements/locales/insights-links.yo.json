@@ -101,5 +101,14 @@
   "result": "Àbájáde",
   "noProblems": "Gbogbo ìjápọ̀ òde tí a ṣàyẹ̀wò ló dáhùn.",
   "noOutsideToCheck": "Kò sí ìjápọ̀ òde láti ṣàyẹ̀wò.",
-  "linkFindingsHint": "Láti àwọn ìtọ́kasí lórí ojú-ìwé kọ̀ọ̀kan àti àwọn àdírẹ́sì ojú-ìwé ojú-òpó náà"
+  "linkFindingsHint": "Láti àwọn ìtọ́kasí lórí ojú-ìwé kọ̀ọ̀kan àti àwọn àdírẹ́sì ojú-ìwé ojú-òpó náà",
+  "needsServer": "Ó nílò olùpèsè",
+  "recheckLabel": "Tún ṣàyẹ̀wò àwọn ìjápọ̀ òde",
+  "recheckHelp": "Ó ń ṣiṣẹ́ lábẹ́lẹ̀ nígbà tí ẹnìkan tí ó lè ṣàtúnṣe ojú-òpó yìí bá ṣí i. Àwọn ìjápọ̀ tí ó ṣiṣẹ́ tẹ́lẹ̀ tí ó sì dúró yóò hàn nínú agogo lórí pátákó ìṣàkóso.",
+  "recheckOff": "Láéláé kọ́",
+  "recheck7": "Lọ́sọ̀ọ̀sẹ̀",
+  "recheck30": "Lóṣooṣù",
+  "recheck90": "Ní gbogbo oṣù 3",
+  "lastChecked": "Àyẹ̀wò ìkẹyìn {date}",
+  "stoppedOn": "Ó dẹ́kun iṣẹ́ {date}"
 }

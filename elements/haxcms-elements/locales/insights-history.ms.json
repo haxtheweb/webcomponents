@@ -1,0 +1,11 @@
+{
+  "noScans": "Belum ada imbasan disimpan. Imbas seluruh laman untuk menyimpan yang pertama.",
+  "oneScan": "Imbasan pertama disimpan {date}. Perubahan dipaparkan selepas imbasan pada hari lain.",
+  "since": "sejak {date}",
+  "noChange": "Tiada perubahan",
+  "better": "lebih baik",
+  "worse": "lebih teruk",
+  "table": "Setiap imbasan yang disimpan",
+  "tableRecent": "{n} imbasan terakhir yang disimpan",
+  "date": "Tarikh"
+}

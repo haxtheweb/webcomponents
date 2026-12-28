@@ -21,5 +21,6 @@
   "demoSaved": "{region} demo honetan gordeta. Ez da ezer bidaltzen.",
   "saveFailed": "{region} ez da gorde: {reason}",
   "nameRequired": "Eduki bakoitzak izen bat behar du.",
-  "hiddenUnreadable": "orri honek erakusten ez duen edukia ezin izan da irakurri bere lekua mantentzeko"
+  "hiddenUnreadable": "orri honek erakusten ez duen edukia ezin izan da irakurri bere lekua mantentzeko",
+  "noConnection": "ezin izan da zerbitzariarekin konektatu. Egiaztatu konexioa eta gorde berriro."
 }

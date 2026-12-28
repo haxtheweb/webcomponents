@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Bu brauzer {title} uchun saqlagan tahrirlar olib tashlanadi. Saqlangan sahifa oʻz holicha qoladi.",
   "keptEditsDiscarded": "{title} dagi saqlanmagan tahrirlar bekor qilindi",
   "pageNotSaved": "Bu sahifa saqlanmadi: server uni saqlay olmadi. Tahrirlaringiz bu brauzerda saqlanadi.",
-  "pageNotSavedReason": "Bu sahifa saqlanmadi: {reason} Tahrirlaringiz bu brauzerda saqlanadi."
+  "pageNotSavedReason": "Bu sahifa saqlanmadi: {reason} Tahrirlaringiz bu brauzerda saqlanadi.",
+  "createdPages": "{count} ta sahifa yaratildi",
+  "pageMovedUp": "Sahifa yuqoriga koʻchirildi",
+  "pageMovedDown": "Sahifa pastga koʻchirildi",
+  "pageMovedIn": "Sahifa bir daraja ichkariga koʻchirildi",
+  "pageMovedOut": "Sahifa bir daraja tashqariga koʻchirildi",
+  "pageMoved": "Sahifa koʻchirildi",
+  "regionsNotShown": "{theme} quyidagi hududlarni koʻrsatmaydi: {regions}. Ulardagi narsalar saqlanadi va shu hududlari bor mavzuda yana koʻrinadi.",
+  "seeRegions": "Hududlarni koʻrish"
 }

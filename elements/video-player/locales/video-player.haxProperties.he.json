@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "מקור",
-        "description": "כתובת ה-URL של מדיה זו."
+        "description": "כתובת ה-URL של מדיה זו.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "כותרת",
-        "description": "הכותרת המוצגת מתחת לווידאו."
+        "description": "הכותרת המוצגת מתחת לווידאו.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "תמונת פוסטר",
-        "description": "כתובת URL של תמונת הפוסטר."
+        "description": "כתובת URL של תמונת הפוסטר.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "כתוביות",
+        "description": "כתובת ה-URL של קובץ הכתוביות. כדי להוסיף שפות, נקו את השדה, בחרו שוב את הסרטון ורשמו את כל הקבצים ברצועות הטקסט.",
+        "property": "track"
+      },
+      {
         "title": "רצועות טקסט",
-        "description": "כתוביות סגורות, כתוביות תרגום, תיאורים ורצועות טקסט אחרות עבור הווידאו."
+        "description": "כתוביות סגורות, כתוביות תרגום, תיאורים ורצועות טקסט אחרות עבור הווידאו.",
+        "properties": [
+          {
+            "title": "קובץ רצועה",
+            "description": "URL של קובץ הרצועה (בפורמט WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "תווית",
+            "description": "תווית לרצועה (לדוגמה, 'English', 'Español', 'תיאור קולי').",
+            "property": "label"
+          },
+          {
+            "title": "קוד שפה",
+            "description": "קוד שפה בן שתי אותיות (לדוגמה, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "סוג רצועה",
+            "description": "סוג רצועת הטקסט.",
+            "options": {
+              "subtitles": "כתוביות תרגום",
+              "captions": "כתוביות",
+              "descriptions": "תיאורים",
+              "chapters": "פרקים",
+              "metadata": "מטא-נתונים"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "זמן התחלה",
-        "description": "התחלת הווידאו בזמן מסוים (שניות)."
+        "description": "התחלת הווידאו בזמן מסוים (שניות).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "זמן סיום",
-        "description": "סיום הווידאו בזמן מסוים (שניות), נדרש זמן התחלה."
+        "description": "סיום הווידאו בזמן מסוים (שניות), נדרש זמן התחלה.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "הפעלת מצב למידה",
-        "description": "משבית הרצה קדימה ואחורה."
+        "description": "משבית הרצה קדימה ואחורה.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "הסרת הכפתור לפתיחה ב-YouTube",
-        "description": "מסיר את הכפתור לפתיחת הווידאו ב-YouTube."
+        "description": "מסיר את הכפתור לפתיחת הווידאו ב-YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "לכלול קישור לשיתוף?",
-        "description": "מספק קישור לשיתוף הווידאו."
+        "description": "מספק קישור לשיתוף הווידאו.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "הסתרת חותמות זמן",
-        "description": "הסתרת חותמות הזמן בתמליל."
+        "description": "הסתרת חותמות הזמן בתמליל.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "הסתרת התמליל",
-        "description": "הסתרת התמליל כברירת מחדל."
+        "description": "הסתרת התמליל כברירת מחדל.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "רצועת תיאור קולי",
-        "description": "URL לרצועת תיאור קולי (קובץ MP3) המספקת קריינות של רכיבים חזותיים."
+        "description": "URL לרצועת תיאור קולי (קובץ MP3) המספקת קריינות של רכיבים חזותיים.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "צבע הדגשה",
-        "description": "(הוצא משימוש) בחרו את צבע ההדגשה של הנגן."
+        "description": "(הוצא משימוש) בחרו את צבע ההדגשה של הנגן.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "מציין אם להשתמש ב-CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "אפשור השמעה ברקע",
-        "description": "המשך ההשמעה כאשר כרטיסיית הדפדפן מאבדת פוקוס."
+        "description": "המשך ההשמעה כאשר כרטיסיית הדפדפן מאבדת פוקוס.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "ערכת נושא כהה לתמליל",
-        "description": "הפעלת ערכת נושא כהה לתמליל."
+        "description": "הפעלת ערכת נושא כהה לתמליל.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "השבתת אינטראקטיביות",
-        "description": "השבתת המצב האינטראקטיבי שהופך את התמליל ללחיץ."
+        "description": "השבתת המצב האינטראקטיבי שהופך את התמליל ללחיץ.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "שפה",
-        "description": "שפת המדיה."
+        "description": "שפת המדיה.",
+        "property": "lang"
       }
     ]
   }

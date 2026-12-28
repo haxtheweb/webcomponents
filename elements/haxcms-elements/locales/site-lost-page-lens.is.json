@@ -13,5 +13,10 @@
   "sendHelpSite": "Opnar nýtt mál í geymslu þessa vefs. Þú getur farið yfir það áður en það er sent.",
   "sendHelpHax": "Opnar nýtt mál í haxtheweb/issues. Þú getur farið yfir það áður en það er sent.",
   "already": "Þegar tilkynnt?",
-  "picked": "Valið: {what}"
+  "picked": "Valið: {what}",
+  "move": "Færa þetta spjald",
+  "moveHelp": "Dragðu til að færa. Örvalyklar færa það líka; Home setur það til baka.",
+  "collapse": "Fella spjaldið saman",
+  "expand": "Víkka spjaldið",
+  "lensesOff": "Slökkt er á linsunum, svo síðan virkar eins og venjulega. Kveiktu á linsunum til að velja hluta síðunnar."
 }

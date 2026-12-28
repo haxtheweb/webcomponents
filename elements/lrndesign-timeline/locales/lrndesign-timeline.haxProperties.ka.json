@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "ქრონოლოგიის სათაური",
-        "description": "ქრონოლოგიის სათაური."
+        "description": "ქრონოლოგიის სათაური.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "ქრონოლოგიის აღწერა",
-        "description": "ქრონოლოგიის აღმწერი არასავალდებულო ტექსტი."
+        "description": "ქრონოლოგიის აღმწერი არასავალდებულო ტექსტი.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "ქრონოლოგიის მოვლენები",
-        "description": "მოვლენები ქრონოლოგიაში"
+        "description": "მოვლენები ქრონოლოგიაში",
+        "properties": [
+          {
+            "title": "მოვლენის სათაური",
+            "description": "მოვლენის სათაური.",
+            "property": "heading"
+          },
+          {
+            "title": "მოვლენის დეტალები",
+            "description": "ძირითადი ტექსტი მოვლენის დეტალებით.",
+            "property": "details"
+          },
+          {
+            "title": "მოვლენის სურათი",
+            "description": "სურათის ბილიკი.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "მოვლენის სურათის alt ტექსტი",
+            "description": "სურათის alt ტექსტი (ხელმისაწვდომობისთვის).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "აქცენტის ფერი",
-        "description": "არასავალდებულო აქცენტის ფერი."
+        "description": "არასავალდებულო აქცენტის ფერი.",
+        "property": "accentColor"
       }
     ]
   }

@@ -152,6 +152,8 @@
   "typeForQuickActions": "输入“/”以使用快捷操作",
   "addBlockHere": "在此添加块（/）",
   "leaveEditingHint": "编辑中。Tab 键缩进文本。要离开编辑区域，请按 Escape，然后按 Tab。",
+  "blockAdded": "已添加 {block}",
+  "blocksAdded": "已添加的块：{count}",
   "uploadSuccessful": "上传成功！",
   "cantHandleLinkType": "抱歉，HAX 目前还不知道如何处理这种类型的链接。",
   "pickHowToPresent": "选择如何呈现此{type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "模板“{title}”已保存，含 1 个文件（{where}）",
   "templateSavedInWithFiles": "模板“{title}”已保存，含 {count} 个文件（{where}）",
   "templateSavedInWithoutFiles": "模板“{title}”已保存（{where}），但其文件未保存：{message}",
-  "uploadTooLarge": "文件大小为 {size} MB，而此站点接受的文件最大为 {max} MB"
+  "uploadTooLarge": "文件大小为 {size} MB，而此站点接受的文件最大为 {max} MB",
+  "whatShouldHappenWithImages": "要如何处理这些图片？",
+  "imagesDropCancelled": "图片已上传到站点文件，但未放置到页面上。",
+  "noBlocksMatch": "没有与“{text}”匹配的块",
+  "blocksShown": "显示的块：{count}",
+  "openFolderTitle": "打开文件夹",
+  "openFolder": "打开文件夹 {name}",
+  "folderEmpty": "此文件夹是空的。将文件拖到上方即可上传到这里。",
+  "folderFiles": "{n} 个文件",
+  "uploadToFolder": "上传到文件夹"
 }

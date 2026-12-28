@@ -89,7 +89,7 @@
   "info": "Maglumat",
   "comingSoon": "Ýakyn wagtda",
   "systemSettings": "Ulgam sazlamalary",
-  "systemSettingsDescription": "Işleýiş ýagdaýy, Toplumlar, temalar, rugsat berlen bloklar, integrasiýalar, media sazlamalary, konfigurasiýa sazlamalary we umumy ýörite kod üçin ulgam derejesindäki dolandyryş serişdeleri.",
+  "systemSettingsDescription": "Iş ýagdaýy, Toplumlar, temalar, rugsat edilen bloklar, media deslapky sazlamalary, konfigurasiýa deslapky sazlamalary we umumy ýörite kod üçin ulgam derejesindäki dolandyryş.",
   "loadingSkeletonOptions": "Toplum wariantlary ýüklenýär…",
   "dragDropSkeleton": "Ulanyjy Toplumlaryna goşmak üçin Toplum JSON faýlyny süýräp goýuň.",
   "uploadEndpointUnavailable": "Bu backend üçin ýükleme ahyrky nokady elýeterli däl.",

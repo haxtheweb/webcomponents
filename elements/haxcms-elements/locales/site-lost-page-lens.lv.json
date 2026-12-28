@@ -13,5 +13,10 @@
   "sendHelpSite": "Atver jaunu problēmu šīs vietnes repozitorijā. Pirms nosūtīšanas varat to pārskatīt.",
   "sendHelpHax": "Atver jaunu problēmu haxtheweb/issues. Pirms nosūtīšanas varat to pārskatīt.",
   "already": "Jau ziņots?",
-  "picked": "Izvēlēts: {what}"
+  "picked": "Izvēlēts: {what}",
+  "move": "Pārvietot šo paneli",
+  "moveHelp": "Velciet, lai pārvietotu. To pārvieto arī bulttaustiņi; Home atliek atpakaļ.",
+  "collapse": "Sakļaut šo paneli",
+  "expand": "Izvērst šo paneli",
+  "lensesOff": "Lēcas ir izslēgtas, tāpēc lapa darbojas kā parasti. Ieslēdziet lēcas, lai izvēlētos lapas daļas."
 }

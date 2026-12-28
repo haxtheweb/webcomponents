@@ -37,6 +37,7 @@
   "schema": "Schema-Kontrakter",
   "rel": "Bezéiungen",
   "dragHint": "Zéie fir ze verréckelen · Fanger zesummen oder Ctrl + Scrollen fir ze zoomen",
+  "tileKeys": "Mat de Feiltaste kënnt Dir vu Kachel zu Kachel goen",
   "prerelease": "Virversioun",
   "planned": "Geplangt",
   "gap": "Lück",

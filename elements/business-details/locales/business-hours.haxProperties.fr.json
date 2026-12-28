@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Heures d’ouverture",
+    "description": "Indique si c’est ouvert en ce moment, et la semaine. Suit le bloc Informations sur l’entreprise."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titre",
+        "description": "Affiché au-dessus des horaires.",
+        "property": "heading"
+      },
+      {
+        "title": "Seulement ouvert ou fermé maintenant",
+        "description": "Ne pas afficher la semaine.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

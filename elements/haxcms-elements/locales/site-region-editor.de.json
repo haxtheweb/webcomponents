@@ -21,5 +21,6 @@
   "demoSaved": "{region} in dieser Demo gespeichert. Es wird nichts gesendet.",
   "saveFailed": "{region} wurde nicht gespeichert: {reason}",
   "nameRequired": "Jeder Inhalt braucht einen Namen.",
-  "hiddenUnreadable": "Inhalte, die diese Seite nicht anzeigt, konnten nicht gelesen werden, um ihre Position zu behalten"
+  "hiddenUnreadable": "Inhalte, die diese Seite nicht anzeigt, konnten nicht gelesen werden, um ihre Position zu behalten",
+  "noConnection": "der Server war nicht erreichbar. Prüfe deine Verbindung und speichere dann erneut."
 }

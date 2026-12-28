@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Nombre à atteindre"
+        "title": "Nombre à atteindre",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Avant le nombre"
+        "title": "Avant le nombre",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Après le nombre"
+        "title": "Après le nombre",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Des mots au lieu d'un nombre"
+        "title": "Séparateur de milliers (par exemple une virgule)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Ce qu'il compte"
+        "title": "Des mots au lieu d'un nombre",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adresse de l'histoire sur hax.cloud (stories/ee450a19)"
+        "title": "Ce qu'il compte",
+        "property": "label"
+      },
+      {
+        "title": "Adresse de l'histoire sur hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "ගවේෂණ මාතෘකාව"
+        "title": "ගවේෂණ මාතෘකාව",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "ගවේෂණය",
-        "description": "ආරම්භක තිරයේ ඇති ප්‍රොම්ප්ට් එක."
+        "description": "ආරම්භක තිරයේ ඇති ප්‍රොම්ප්ට් එක.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "සංකල්ප",
-        "description": "හොඳ ඒවා අල්ලාගනී, නරක ඒවා උඩින් පනී."
+        "description": "හොඳ ඒවා අල්ලාගනී, නරක ඒවා උඩින් පනී.",
+        "properties": [
+          {
+            "title": "නම",
+            "property": "label"
+          },
+          {
+            "title": "හොඳද නරකද",
+            "options": {
+              "good": "හොඳ",
+              "bad": "නරක"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "එය හොඳ හෝ නරක වන්නේ ඇයි",
+            "description": "චරිතය එය හමුවන විට සහ නැවත සාරාංශයේ පෙන්වයි.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "දිවීමේ කාලය තත්පරවලින්",
-        "description": "සාමාන්‍ය වේගයෙන් දිවීම පවතින කාලය ආසන්නව."
+        "description": "සාමාන්‍ය වේගයෙන් දිවීම පවතින කාලය ආසන්නව.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "ක්‍රීඩාවෙන් පසු",
-        "description": "විකල්පයකි. අවසන් පුවරුවේ ප්‍රොම්ප්ට් පිටපත් කිරීමේ කොටුව, ඊළඟ පියවරක් හෝ සබැඳියක් වැනි ඔබේම අන්තර්ගතයකින් ප්‍රතිස්ථාපනය කරයි."
+        "description": "විකල්පයකි. අවසන් පුවරුවේ ප්‍රොම්ප්ට් පිටපත් කිරීමේ කොටුව, ඊළඟ පියවරක් හෝ සබැඳියක් වැනි ඔබේම අන්තර්ගතයකින් ප්‍රතිස්ථාපනය කරයි.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "ක්‍රීඩාවෙන් පසු අමතර බොත්තම්",
-        "description": "විකල්පයකි. අවසන් පුවරුවේ නැවත ක්‍රීඩා කරන්න අසල පෙන්වන බොත්තම් හෝ සබැඳි."
+        "description": "විකල්පයකි. අවසන් පුවරුවේ නැවත ක්‍රීඩා කරන්න අසල පෙන්වන බොත්තම් හෝ සබැඳි.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "චරිත බීජය",
-        "description": "ඕනෑම පාඨයක්. එකම බීජයෙන් සැමවිටම එකම චරිතය සෑදේ. මෙය HAX අවතාරය භාවිත කරන බීජයම වේ."
+        "description": "ඕනෑම පාඨයක්. එකම බීජයෙන් සැමවිටම එකම චරිතය සෑදේ. මෙය HAX අවතාරය භාවිත කරන බීජයම වේ.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "පිවිසී සිටින පුද්ගලයාගේ චරිතය භාවිත කරන්න",
-        "description": "කවුරුන් හෝ HAX වෙත පිවිසී සිටින විට චරිතය ඔවුන්ගේම අවතාරය මෙන් පෙනේ. අන් සියල්ලන්ට ඉහත බීජය පෙනේ."
+        "description": "කවුරුන් හෝ HAX වෙත පිවිසී සිටින විට චරිතය ඔවුන්ගේම අවතාරය මෙන් පෙනේ. අන් සියල්ලන්ට ඉහත බීජය පෙනේ.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "චරිතයේ තොප්පිය",
         "options": {
           "none": "නැත",
@@ -62,40 +80,41 @@
           "party": "සාදය",
           "pirate": "මුහුදු කොල්ලකරු",
           "watermelon": "කොමඩු"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "සමත් ලකුණ",
-        "description": "0 සිට 1 දක්වා සංඛ්‍යාවකි. සාර්ථකත්ව සීමාව ලෙස සම්පූර්ණ කළ ප්‍රගති සිදුවීම සමඟ යැවේ."
+        "description": "0 සිට 1 දක්වා සංඛ්‍යාවකි. සාර්ථකත්ව සීමාව ලෙස සම්පූර්ණ කළ ප්‍රගති සිදුවීම සමඟ යැවේ.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "අවසන් මාතෘකාව"
+        "title": "අවසන් මාතෘකාව",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "අවසන් පණිවිඩය"
+        "title": "අවසන් පණිවිඩය",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "ප්‍රොම්ප්ට් එකට ඉහළ පේළිය"
+        "title": "ප්‍රොම්ප්ට් එකට ඉහළ පේළිය",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "පිටපත් කිරීමට ප්‍රොම්ප්ට් එක"
+        "title": "පිටපත් කිරීමට ප්‍රොම්ප්ට් එක",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "ක්‍රීඩාවේ නම",
-        "description": "ප්‍රගති සිදුවීම් සහ OER Schema සලකුණු කිරීමේදී මෙම ක්‍රීඩාවට නම තබයි."
+        "description": "ප්‍රගති සිදුවීම් සහ OER Schema සලකුණු කිරීමේදී මෙම ක්‍රීඩාවට නම තබයි.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ක්‍රීඩා id",
-        "description": "විකල්පයකි. ප්‍රගති සිදුවීම්වලදී පිටුවේ ඇති අනෙක් ක්‍රීඩාවලින් මෙය වෙන් කරයි."
+        "description": "විකල්පයකි. ප්‍රගති සිදුවීම්වලදී පිටුවේ ඇති අනෙක් ක්‍රීඩාවලින් මෙය වෙන් කරයි.",
+        "property": "gameId"
       }
     ]
   }

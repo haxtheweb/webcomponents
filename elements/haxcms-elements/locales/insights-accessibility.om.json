@@ -107,5 +107,8 @@
   "wcagChecksHint": "Qorannoo fuulota olkaa'amanii fi qindaa'ina marsariitii",
   "wcag22Caption": "Ulaagaa milkaa'ina WCAG 2.2 AA",
   "fileMissing": "Faayiliin hin jiru",
-  "fileMissingReason": "Faayiliin suuraa teessoo kana irratti hin argamne. Faayiloota keessatti ol fe'i ykn teessoo fuula irra jiru sirreessi."
+  "fileMissingReason": "Faayiliin suuraa teessoo kana irratti hin argamne. Faayiloota keessatti ol fe'i ykn teessoo fuula irra jiru sirreessi.",
+  "captionsYoutubeNote": "viidiyoowwan mata-duree qaban; kanneen ofumaan hojjetaman mirkaneessi",
+  "captionsNotAsked": "ammallee hin barbaadamne",
+  "noYoutube": "viidiyoon YouTube barbaadamu hin jiru"
 }

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Պատկեր",
-        "description": "Ավելացնել պատկեր կարծիքին։"
+        "description": "Ավելացնել պատկեր կարծիքին։",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Լրիվ անուն",
-        "description": "Կարծիք հայտնող անձի անունը։"
+        "description": "Կարծիք հայտնող անձի անունը։",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Պաշտոն կամ աշխատանքային կոչում",
-        "description": "Անձի պաշտոնը կամ աշխատանքային կոչումը։"
+        "description": "Անձի պաշտոնը կամ աշխատանքային կոչումը։",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Մեջբերում",
-        "description": "Մեջբերում կարծիքի հեղինակից։"
+        "description": "Մեջբերում կարծիքի հեղինակից։",
+        "slot": ""
+      },
+      {
+        "title": "Աստղեր",
+        "description": "Անձի տված աստղերը՝ 1-ից 5։ Եթե չկան, թողեք դատարկ։",
+        "property": "rating"
+      },
+      {
+        "title": "Որտեղից է",
+        "description": "Կայքը կամ թերթը, որտեղից է մեջբերումը։",
+        "property": "source"
+      },
+      {
+        "title": "Հղում բնօրինակին",
+        "description": "Մեջբերման հասցեն, որտեղ այն առաջին անգամ հրապարակվել է։",
+        "property": "link"
       }
     ]
   }

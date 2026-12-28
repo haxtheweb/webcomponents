@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Überschrift der Quest"
+        "title": "Überschrift der Quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Quest",
-        "description": "Der Text auf dem Startbildschirm."
+        "description": "Der Text auf dem Startbildschirm.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Konzepte",
-        "description": "Gute werden geschnappt, schlechte übersprungen."
+        "description": "Gute werden geschnappt, schlechte übersprungen.",
+        "properties": [
+          {
+            "title": "Name",
+            "property": "label"
+          },
+          {
+            "title": "Gut oder schlecht",
+            "options": {
+              "good": "Gut",
+              "bad": "Schlecht"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Warum es gut oder schlecht ist",
+            "description": "Wird angezeigt, wenn die Figur darauf trifft, und noch einmal in der Zusammenfassung.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Länge des Laufs in Sekunden",
-        "description": "Etwa so lange dauert der Lauf bei normaler Geschwindigkeit."
+        "description": "Etwa so lange dauert der Lauf bei normaler Geschwindigkeit.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Nach dem Spiel",
-        "description": "Optional. Ersetzt das Feld zum Kopieren des Prompts im Abschlussfenster durch eigene Inhalte, etwa einen nächsten Schritt oder einen Link."
+        "description": "Optional. Ersetzt das Feld zum Kopieren des Prompts im Abschlussfenster durch eigene Inhalte, etwa einen nächsten Schritt oder einen Link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Zusätzliche Schaltflächen nach dem Spiel",
-        "description": "Optional. Schaltflächen oder Links, die im Abschlussfenster neben Nochmal spielen angezeigt werden."
+        "description": "Optional. Schaltflächen oder Links, die im Abschlussfenster neben Nochmal spielen angezeigt werden.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Figuren-Seed",
-        "description": "Beliebiger Text. Derselbe Seed ergibt immer dieselbe Figur. Es ist derselbe Seed, den der HAX-Avatar verwendet."
+        "description": "Beliebiger Text. Derselbe Seed ergibt immer dieselbe Figur. Es ist derselbe Seed, den der HAX-Avatar verwendet.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Figur der angemeldeten Person verwenden",
-        "description": "Wenn jemand bei HAX angemeldet ist, sieht die Figur wie der eigene Avatar aus. Alle anderen sehen den Seed von oben."
+        "description": "Wenn jemand bei HAX angemeldet ist, sieht die Figur wie der eigene Avatar aus. Alle anderen sehen den Seed von oben.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hut der Figur",
         "options": {
           "none": "Keiner",
@@ -62,40 +80,41 @@
           "party": "Party",
           "pirate": "Pirat",
           "watermelon": "Wassermelone"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Bestehensgrenze",
-        "description": "Eine Zahl von 0 bis 1. Wird mit dem Abschluss-Fortschrittsereignis als Erfolgsschwelle gesendet."
+        "description": "Eine Zahl von 0 bis 1. Wird mit dem Abschluss-Fortschrittsereignis als Erfolgsschwelle gesendet.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Überschrift zum Abschluss"
+        "title": "Überschrift zum Abschluss",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Abschlussnachricht"
+        "title": "Abschlussnachricht",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Zeile über dem Prompt"
+        "title": "Zeile über dem Prompt",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Prompt zum Kopieren"
+        "title": "Prompt zum Kopieren",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spielname",
-        "description": "Benennt dieses Spiel in Fortschrittsereignissen und im OER Schema-Markup."
+        "description": "Benennt dieses Spiel in Fortschrittsereignissen und im OER Schema-Markup.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spiel-ID",
-        "description": "Optional. Unterscheidet dieses Spiel von anderen auf der Seite in Fortschrittsereignissen."
+        "description": "Optional. Unterscheidet dieses Spiel von anderen auf der Seite in Fortschrittsereignissen.",
+        "property": "gameId"
       }
     ]
   }

@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "ጥያቄ",
-        "description": "የጥያቄ ርዕስ።"
+        "description": "የጥያቄ ርዕስ።",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "አቀማመጥ",
         "description": "ዝርዝር፦ መልሶች በረድፎች ተደራርበው። የምስል ካርዶች፦ የሚጠቀለል የካርዶች ረድፍ፣ እያንዳንዱ ከምስሉ እና ወደፊት / ወደኋላ አንቀሳቅስ አዝራሮች ጋር።",
         "options": {
           "": "ዝርዝር",
           "cards": "የምስል ካርዶች"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "መልሶች",
-        "description": "የመልሶቹ ቅደም ተከተል ትክክለኛውን ቅደም ተከተል ይወስናል።"
+        "description": "የመልሶቹ ቅደም ተከተል ትክክለኛውን ቅደም ተከተል ይወስናል።",
+        "properties": [
+          {
+            "title": "መልስ",
+            "property": "label"
+          },
+          {
+            "title": "ምስል",
+            "description": "ከዚህ መልስ ጋር የሚታይ ምስል።",
+            "property": "image"
+          },
+          {
+            "title": "የምስል alt ጽሑፍ",
+            "description": "ለምስሉ አማራጭ ጽሑፍ።",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ሊሰበሰብ የሚችል",
-        "description": "ይህን ጥያቄ የሚከፈት እና የሚዘጋ ረድፍ አድርገው ያሳዩ። አንዱን መክፈት በአጠገቡ ያሉትን ሌሎች ሊሰበሰቡ የሚችሉ ጥያቄዎች ይዘጋል።"
+        "description": "ይህን ጥያቄ የሚከፈት እና የሚዘጋ ረድፍ አድርገው ያሳዩ። አንዱን መክፈት በአጠገቡ ያሉትን ሌሎች ሊሰበሰቡ የሚችሉ ጥያቄዎች ይዘጋል።",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ተሰብስቦ ጀምር",
-        "description": "ሊሰበሰብ በሚችልበት ጊዜ፣ ጥያቄውንና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።"
+        "description": "ሊሰበሰብ በሚችልበት ጊዜ፣ ጥያቄውንና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "የውጤት አሰጣጥ ቅርጸት",
-        "description": "OER Schema፦ ለዚህ ምዘና የውጤት አሰጣጥ ቅርጸት (ለምሳሌ ነጥቦች፣ ፊደል፣ መቶኛ፣ ማጠናቀቅ)።"
+        "description": "OER Schema፦ ለዚህ ምዘና የውጤት አሰጣጥ ቅርጸት (ለምሳሌ ነጥቦች፣ ፊደል፣ መቶኛ፣ ማጠናቀቅ)።",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "የመማር ዓላማ",
-        "description": "OER Schema፦ ከዚህ ምዘና ጋር የተያያዘ የመማር ዓላማ።"
+        "description": "OER Schema፦ ከዚህ ምዘና ጋር የተያያዘ የመማር ዓላማ።",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "የፈተናው ስም",
-        "description": "በትንታኔ ሥርዓቶች ውስጥ ለxAPI መለያ የሚውል የፈተና ስም።"
+        "description": "በትንታኔ ሥርዓቶች ውስጥ ለxAPI መለያ የሚውል የፈተና ስም።",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ኮርስ",
-        "description": "OER Schema፦ ይህ ምዘና የታሰበለት ኮርስ።"
+        "description": "OER Schema፦ ይህ ምዘና የታሰበለት ኮርስ።",
+        "property": "forCourse"
       }
     ]
   }

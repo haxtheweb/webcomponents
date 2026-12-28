@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Imagine",
-        "description": "Aghjunghje una imagine à a tistimunianza."
+        "description": "Aghjunghje una imagine à a tistimunianza.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Nome cumplettu",
-        "description": "Nome di a persona chì dà a tistimunianza."
+        "description": "Nome di a persona chì dà a tistimunianza.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Funzione o impiegu",
-        "description": "Funzione o impiegu di a persona."
+        "description": "Funzione o impiegu di a persona.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citazione",
-        "description": "Citazione di l'autore di a tistimunianza."
+        "description": "Citazione di l'autore di a tistimunianza.",
+        "slot": ""
+      },
+      {
+        "title": "Stelle",
+        "description": "Stelle date da a persona, da 1 à 5. Lasciate viotu per nisuna.",
+        "property": "rating"
+      },
+      {
+        "title": "Da induve vene",
+        "description": "U situ o u ghjurnale da induve vene a citazione.",
+        "property": "source"
+      },
+      {
+        "title": "Ligame versu l’uriginale",
+        "description": "Indirizzu di a citazione induve hè stata publicata prima.",
+        "property": "link"
       }
     ]
   }

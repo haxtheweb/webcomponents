@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Rincian usaha",
+    "description": "Jam buka, alamat, telpon lan pranala pesenan saka usaha cilik. Pasang sepisan ing footer lan bakal katon ing saben kaca."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Jeneng usaha",
+        "description": "Jeneng ing papan jeneng.",
+        "property": "name"
+      },
+      {
+        "title": "Jinis usaha",
+        "description": "Ngandhani mesin telusur iki usaha apa.",
+        "options": {
+          "LocalBusiness": "Usaha lokal",
+          "Restaurant": "Restoran",
+          "CafeOrCoffeeShop": "Kafe utawa warung kopi",
+          "Bakery": "Toko roti",
+          "BarOrPub": "Bar utawa pub",
+          "Store": "Toko",
+          "HairSalon": "Salon utawa tukang cukur",
+          "AutoRepair": "Bengkel mobil",
+          "ExerciseGym": "Gim utawa studio",
+          "HomeAndConstructionBusiness": "Jasa omah",
+          "ProfessionalService": "Jasa profesional"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Jam buka",
+        "description": "Dina, banjur jam, nganggo titik koma antarane entri: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Gunakake koma kanggo rong wektu buka sajrone sedina.",
+        "property": "hours"
+      },
+      {
+        "title": "Zona wektu",
+        "description": "Zona wektu kanggo jam buka, kayata America/New_York. Dienggo ngandhani apa saiki lagi buka.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telpon",
+        "description": "Ditampilake kaya sing ditulis, lan nelpon yen ditutul.",
+        "property": "phone"
+      },
+      {
+        "title": "Email",
+        "description": "Alamat kanggo wong sing arep ngirim layang.",
+        "property": "email"
+      },
+      {
+        "title": "Alamat dalan",
+        "description": "Nomer lan jeneng dalan.",
+        "property": "street"
+      },
+      {
+        "title": "Kutha",
+        "description": "Kutha utawa kutha cilik.",
+        "property": "city"
+      },
+      {
+        "title": "Negara bagian utawa provinsi",
+        "description": "Kaya sing ditulis ing layang.",
+        "property": "region"
+      },
+      {
+        "title": "Kode pos",
+        "description": "ZIP utawa kode pos.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Pranala pesen utawa reservasi",
+        "description": "Papan wong pesen utawa reservasi.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Teks tombol pesen",
+        "description": "Kayata Pesen online utawa Reservasi meja.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Pranala ulasan",
+        "description": "Papan wong maca lan ninggal ulasan babagan sampeyan, kayata kaca sampeyan ing Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Situs ulasan",
+        "description": "Jeneng situs kuwi, kayata Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

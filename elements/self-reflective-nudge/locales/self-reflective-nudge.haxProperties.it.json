@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Tipo di input",
         "description": "Come lo studente indica come sta andando. Entrambi usano una scala da 0 a 4 (voto: F=0, D=1, C=2, B=3, A=4; umore: molto basso=0 a ottimo=4).",
         "options": {
           "grade": "Voto in lettere",
           "mood": "Umore"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Domanda",
-        "description": "Domanda per lo studente. Lascia vuoto per usare quella predefinita per il tipo di input."
+        "description": "Domanda per lo studente. Lascia vuoto per usare quella predefinita per il tipo di input.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Spunti",
-        "description": "Feedback mostrato per un intervallo di risposte. Viene usato il primo intervallo corrispondente."
+        "description": "Feedback mostrato per un intervallo di risposte. Viene usato il primo intervallo corrispondente.",
+        "properties": [
+          {
+            "title": "Valore minimo",
+            "description": "La risposta più bassa (da 0 a 4) a cui si applica questo spunto. Lascia vuoto per non avere un limite inferiore.",
+            "property": "minValue"
+          },
+          {
+            "title": "Valore massimo",
+            "description": "La risposta più alta (da 0 a 4) a cui si applica questo spunto. Lascia vuoto per non avere un limite superiore.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Spunto",
+            "description": "Feedback o suggerimento mostrato allo studente.",
+            "property": "nudge"
+          },
+          {
+            "title": "Link",
+            "description": "Pagina facoltativa da rivedere, ad esempio node/15 o un URL completo.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

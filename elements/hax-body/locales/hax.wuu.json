@@ -152,6 +152,8 @@
   "typeForQuickActions": "输入“/”用快捷操作",
   "addBlockHere": "辣迭搭添积木 (/)",
   "leaveEditingHint": "编辑中。Tab 会缩进文字。要离开编辑区，先揿 Escape，再揿 Tab。",
+  "blockAdded": "加好了 {block}",
+  "blocksAdded": "加好个区块：{count}",
   "uploadSuccessful": "上传成功!",
   "cantHandleLinkType": "对勿起,HAX 还勿晓得哪能处理搿种链接。",
   "pickHowToPresent": "拣一种方式展示搿只 {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "模板“{title}”存好哉，有 1 个文件（{where}）",
   "templateSavedInWithFiles": "模板“{title}”存好哉，有 {count} 个文件（{where}）",
   "templateSavedInWithoutFiles": "模板“{title}”存好哉（{where}），不过伊个文件呒没存：{message}",
-  "uploadTooLarge": "文件有 {size} MB，搿只网站最多收 {max} MB 个文件"
+  "uploadTooLarge": "文件有 {size} MB，搿只网站最多收 {max} MB 个文件",
+  "whatShouldHappenWithImages": "搿眼图片要哪能处理？",
+  "imagesDropCancelled": "图片已经上传到网站文件里，但是呒没摆到页面浪。",
+  "noBlocksMatch": "呒没区块匹配“{text}”",
+  "blocksShown": "显示个区块：{count}",
+  "openFolderTitle": "打开文件夹",
+  "openFolder": "打开文件夹 {name}",
+  "folderEmpty": "搿个文件夹是空个。拿文件拖到上头就好上传到搿搭。",
+  "folderFiles": "{n} 个文件",
+  "uploadToFolder": "上传到文件夹"
 }

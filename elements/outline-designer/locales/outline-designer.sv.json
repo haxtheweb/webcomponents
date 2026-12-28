@@ -138,5 +138,7 @@
   "undoAction": "Ångra: {action}",
   "undone": "Ångrade: {action}",
   "unlockedPage": "Låste upp {title}",
-  "withSubpages": "med {count} undersidor"
+  "withSubpages": "med {count} undersidor",
+  "pageCountOne": "1 sida",
+  "unpublished": "Opublicerad"
 }

@@ -59,8 +59,20 @@
   "showFewer": "Mostra meno",
   "comingSoon": "Prossimamente",
   "thresholds": "Soglie",
-  "thresholdsTitle": "Per ora le soglie sono fisse.",
+  "thresholdsTitle": "Cosa è considerato troppo lungo, troppo scarno o troppo vecchio",
   "thresholdsInUse": "Un muro di testo ha più di {perHeading} paragrafi per intestazione; una pagina lunga ha {longPage} o più paragrafi; una pagina scarna ha meno di {thinWords} parole.",
   "thresholdsBody": "Saranno regolabili per ogni sito.",
-  "noWeeks": "Nessuna sezione è denominata come settimana."
+  "noWeeks": "Nessuna sezione è denominata come settimana.",
+  "needsServer": "Richiede un server",
+  "changeThresholds": "Modifica",
+  "perHeadingLabel": "Paragrafi per titolo",
+  "perHeadingHelp": "Oltre questo numero è un muro di testo",
+  "longPageLabel": "Paragrafi in una pagina lunga",
+  "longPageHelp": "Questo numero o più",
+  "thinLabel": "Parole in una pagina scarna",
+  "thinHelp": "Meno di questo numero",
+  "oldLabel": "Anni prima che una pagina sia vecchia",
+  "oldHelp": "Usato in Aggiornamento",
+  "veryOldLabel": "Anni prima che una pagina sia molto vecchia",
+  "veryOldHelp": "Non prima di “vecchia”"
 }

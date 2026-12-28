@@ -56,5 +56,7 @@
   "siteArchived": "Webbplats arkiverad: {title}",
   "restoreSiteTitle": "Återställa {title}?",
   "restoreSiteMessage": "{title} flyttas tillbaka till dina aktiva webbplatser.",
-  "restoreSiteConfirm": "Återställ webbplats"
+  "restoreSiteConfirm": "Återställ webbplats",
+  "changeAddress": "Byt adress",
+  "siteAddressChanged": "Adressen bytt: {title}"
 }

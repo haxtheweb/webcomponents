@@ -63,5 +63,10 @@
   "comingSoon": "Próximamente",
   "trendsTitle": "Tendencias",
   "trendsBody": "Palabras y páginas a lo largo del tiempo, y qué cambió desde el último análisis.",
-  "byTopPageHint": "Páginas del nivel superior del esquema, con todo lo que hay debajo"
+  "byTopPageHint": "Páginas del nivel superior del esquema, con todo lo que hay debajo",
+  "needsServer": "Requiere un servidor",
+  "trendsHint": "Cambios entre análisis de todo el sitio, uno al día",
+  "measurePages": "Páginas",
+  "measureWords": "Palabras",
+  "measureParagraphs": "Párrafos"
 }

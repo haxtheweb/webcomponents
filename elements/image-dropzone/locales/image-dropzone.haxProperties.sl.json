@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Slika",
-        "description": "Slika, na katero učenci postavljajo oznake."
+        "description": "Slika, na katero učenci postavljajo oznake.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Nadomestno besedilo",
-        "description": "Opiše sliko za ljudi, ki je ne vidijo. Ne izdajte, kam spadajo oznake."
+        "description": "Opiše sliko za ljudi, ki je ne vidijo. Ne izdajte, kam spadajo oznake.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Naslov slike",
-        "description": "Kratek viden naslov slike, prikazan nad njo."
+        "description": "Kratek viden naslov slike, prikazan nad njo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Vprašanje",
-        "description": "Kaj morajo učenci narediti z oznakami."
+        "description": "Kaj morajo učenci narediti z oznakami.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Oznake in območja",
-        "description": "Vsak element je oznaka, ki jo učenci lahko postavijo. Oznaki dajte ime območja, da se njeno območje pojavi na sliki; oznaka brez imena območja je odvečna in ne spada nikamor. Številke območij so odstotki slike."
+        "description": "Vsak element je oznaka, ki jo učenci lahko postavijo. Oznaki dajte ime območja, da se njeno območje pojavi na sliki; oznaka brez imena območja je odvečna in ne spada nikamor. Številke območij so odstotki slike.",
+        "properties": [
+          {
+            "title": "Oznaka",
+            "description": "Besedilo, ki ga postavljajo učenci.",
+            "property": "label"
+          },
+          {
+            "title": "Ime cone",
+            "description": "Kako bralniki zaslona imenujejo cono te oznake, na primer Zgornji pas. Opišite, kje je, ne kaj sodi tja. Za dodatno oznako pustite prazno.",
+            "property": "zone"
+          },
+          {
+            "title": "Levo (%)",
+            "description": "Oddaljenost cone od levega roba slike.",
+            "property": "x"
+          },
+          {
+            "title": "Zgoraj (%)",
+            "description": "Oddaljenost cone od zgornjega roba slike.",
+            "property": "y"
+          },
+          {
+            "title": "Širina (%)",
+            "description": "Širina cone.",
+            "property": "width"
+          },
+          {
+            "title": "Višina (%)",
+            "description": "Višina cone.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Napis",
-        "description": "Izbirni napis, prikazan pod sliko."
+        "description": "Izbirni napis, prikazan pod sliko.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Poskusi",
-        "description": "Kolikokrat lahko učenec preveri. 0 pomeni neomejeno."
+        "description": "Kolikokrat lahko učenec preveri. 0 pomeni neomejeno.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Premešaj oznake",
-        "description": "Ob vsakem obisku prikaži oznake v drugem vrstnem redu."
+        "description": "Ob vsakem obisku prikaži oznake v drugem vrstnem redu.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Zložljivo",
-        "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Odpiranje enega zapre druga zložljiva vprašanja ob njem."
+        "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Odpiranje enega zapre druga zložljiva vprašanja ob njem.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Začni zloženo",
-        "description": "Ko je zložljivo, začni kot zaprta vrstica, ki prikazuje le vprašanje in njegovo stanje."
+        "description": "Ko je zložljivo, začni kot zaprta vrstica, ki prikazuje le vprašanje in njegovo stanje.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Oblika ocenjevanja",
-        "description": "OER Schema: oblika ocenjevanja za to preverjanje (npr. točke, ocena, odstotek, dokončanje)."
+        "description": "OER Schema: oblika ocenjevanja za to preverjanje (npr. točke, ocena, odstotek, dokončanje).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Učni cilj",
-        "description": "OER Schema: učni cilj, povezan s tem preverjanjem."
+        "description": "OER Schema: učni cilj, povezan s tem preverjanjem.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ime kviza",
-        "description": "Ime kviza za identifikacijo xAPI v analitičnih sistemih."
+        "description": "Ime kviza za identifikacijo xAPI v analitičnih sistemih.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Tečaj",
-        "description": "OER Schema: tečaj, ki mu je to preverjanje namenjeno."
+        "description": "OER Schema: tečaj, ki mu je to preverjanje namenjeno.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Název",
-        "description": "Zadání zobrazené v záhlaví, například: Přiřaďte pojem k jeho funkci."
+        "description": "Zadání zobrazené v záhlaví, například: Přiřaďte pojem k jeho funkci.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Páry",
-        "description": "Každý pár jsou dvě karty, které k sobě patří, obvykle pojem a jeho význam. Strana potřebuje text, obrázek nebo obojí."
+        "description": "Každý pár jsou dvě karty, které k sobě patří, obvykle pojem a jeho význam. Strana potřebuje text, obrázek nebo obojí.",
+        "properties": [
+          {
+            "title": "Text první karty",
+            "description": "Například pojem.",
+            "property": "a"
+          },
+          {
+            "title": "Obrázek první karty",
+            "description": "Nepovinný malý obrázek.",
+            "property": "aImage"
+          },
+          {
+            "title": "Popis obrázku první karty",
+            "description": "Alternativní text obrázku. Je potřeba, když karta nemá text.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Text druhé karty",
+            "description": "Například význam.",
+            "property": "b"
+          },
+          {
+            "title": "Obrázek druhé karty",
+            "description": "Nepovinný malý obrázek.",
+            "property": "bImage"
+          },
+          {
+            "title": "Popis obrázku druhé karty",
+            "description": "Alternativní text obrázku. Je potřeba, když karta nemá text.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Zvýrazňující barva",
-        "description": "Volitelná barva štítku záhlaví, rubů karet a tlačítka."
+        "description": "Volitelná barva štítku záhlaví, rubů karet a tlačítka.",
+        "property": "accentColor"
       }
     ]
   }

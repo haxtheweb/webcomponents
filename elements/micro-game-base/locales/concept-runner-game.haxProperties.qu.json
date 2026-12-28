@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Puriypa umanchaynin"
+        "title": "Puriypa umanchaynin",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Puriy",
-        "description": "Qallariy llimpipi kamachiy."
+        "description": "Qallariy llimpipi kamachiy.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Yuyaykuna",
-        "description": "Allinkunata hap'inku, mana allinkunamanta phawarinku."
+        "description": "Allinkunata hap'inku, mana allinkunamanta phawarinku.",
+        "properties": [
+          {
+            "title": "Suti",
+            "property": "label"
+          },
+          {
+            "title": "Allin utaq mana allin",
+            "options": {
+              "good": "Allin",
+              "bad": "Mana allin"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Imarayku allin utaq mana allin",
+            "description": "Ruraqpa rikch'an tupaptin, pisichasqapipas rikuchikun.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Phawaypa sayaynin sikundukunapi",
-        "description": "Kikin utqayninpi phawayqa yaqa hayk'a pachatan kanman."
+        "description": "Kikin utqayninpi phawayqa yaqa hayk'a pachatan kanman.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Pukllaypa qhipanpi",
-        "description": "Munaspalla. Tukuy panelpi kamachiyta kopianapaq kanchata hukniqmanta tikran qanpa kikin yachayniykiwan, hina qatiq ruray icha t'inki."
+        "description": "Munaspalla. Tukuy panelpi kamachiyta kopianapaq kanchata hukniqmanta tikran qanpa kikin yachayniykiwan, hina qatiq ruray icha t'inki.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Pukllaypa qhipanpi yapasqa ñit'ikuna",
-        "description": "Munaspalla. Tukuy panelpi Wakmanta pukllay nisqapa ladonpi rikuchisqa ñit'ikuna icha t'inkikuna."
+        "description": "Munaspalla. Tukuy panelpi Wakmanta pukllay nisqapa ladonpi rikuchisqa ñit'ikuna icha t'inkikuna.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Puriq runap muhun",
-        "description": "Ima qillqapas. Kikin muhuqa sapa kuti kikin puriq runata ruwan. Kayqa HAX avatar llamk'achisqan muhu kikinmi."
+        "description": "Ima qillqapas. Kikin muhuqa sapa kuti kikin puriq runata ruwan. Kayqa HAX avatar llamk'achisqan muhu kikinmi.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Yaykusqa runap puriq runanta llamk'achiy",
-        "description": "Pipas HAXman yaykuptinqa, puriq runaqa paypa kikin avatarnintaqa rikchakun. Hukkunaqa patapi muhuta rikunku."
+        "description": "Pipas HAXman yaykuptinqa, puriq runaqa paypa kikin avatarnintaqa rikchakun. Hukkunaqa patapi muhuta rikunku.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Puriq runap pukunan",
         "options": {
           "none": "Mana",
@@ -62,40 +80,41 @@
           "party": "Raymi",
           "pirate": "Pirata",
           "watermelon": "Sandiya"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Aprobanapaq yupay",
-        "description": "0 manta 1 kama yupay. Tukusqa puririy ruwaywan kuska kachasqa atipay chekaqpaq hina."
+        "description": "0 manta 1 kama yupay. Tukusqa puririy ruwaywan kuska kachasqa atipay chekaqpaq hina.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Tukuypa umanchaynin"
+        "title": "Tukuypa umanchaynin",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Tukuypa willakuynin"
+        "title": "Tukuypa willakuynin",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Kamachiypa hawanpi siq'i"
+        "title": "Kamachiypa hawanpi siq'i",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Kopianapaq kamachiy"
+        "title": "Kopianapaq kamachiy",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Pukllaypa sutin",
-        "description": "Kay pukllayta sutichan puririy ruwaykunapi hinallataq OER Schema willakuypi."
+        "description": "Kay pukllayta sutichan puririy ruwaykunapi hinallataq OER Schema willakuypi.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Pukllaypa id nisqan",
-        "description": "Munaspalla. Kay pukllayta huk pukllaykunamanta rikuchin puririy ruwaykunapi."
+        "description": "Munaspalla. Kay pukllayta huk pukllaykunamanta rikuchin puririy ruwaykunapi.",
+        "property": "gameId"
       }
     ]
   }

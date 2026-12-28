@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Invoertipe",
         "description": "Hoe die student aandui hoe dit met hom of haar gaan. Albei gebruik 'n skaal van 0 tot 4 (punt: F=0, D=1, C=2, B=3, A=4; bui: baie laag=0 tot uitstekend=4).",
         "options": {
           "grade": "Letterpunt",
           "mood": "Bui"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Vraag",
-        "description": "Vraag aan die student. Los leeg om die verstek vir die invoertipe te gebruik."
+        "description": "Vraag aan die student. Los leeg om die verstek vir die invoertipe te gebruik.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Porringe",
-        "description": "Terugvoer wat vir 'n reeks antwoorde gewys word. Die eerste passende reeks word gebruik."
+        "description": "Terugvoer wat vir 'n reeks antwoorde gewys word. Die eerste passende reeks word gebruik.",
+        "properties": [
+          {
+            "title": "Minimumwaarde",
+            "description": "Laagste antwoord (0 tot 4) waarop hierdie aansporing van toepassing is. Laat leeg vir geen onderste perk.",
+            "property": "minValue"
+          },
+          {
+            "title": "Maksimumwaarde",
+            "description": "Hoogste antwoord (0 tot 4) waarop hierdie aansporing van toepassing is. Laat leeg vir geen boonste perk.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Aansporing",
+            "description": "Terugvoer of voorstel wat aan die student gewys word.",
+            "property": "nudge"
+          },
+          {
+            "title": "Skakel",
+            "description": "Opsionele bladsy om te hersien, soos node/15 of ’n volledige URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

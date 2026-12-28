@@ -107,5 +107,8 @@
   "wcagChecksHint": "저장된 페이지와 사이트 설정 검사",
   "wcag22Caption": "WCAG 2.2 AA 성공 기준",
   "fileMissing": "파일 없음",
-  "fileMissingReason": "이 주소에서 이미지 파일을 찾을 수 없습니다. 파일에서 업로드하거나 페이지의 주소를 수정하세요."
+  "fileMissingReason": "이 주소에서 이미지 파일을 찾을 수 없습니다. 파일에서 업로드하거나 페이지의 주소를 수정하세요.",
+  "captionsYoutubeNote": "개 동영상에 자막 있음, 자동 자막은 확인하세요",
+  "captionsNotAsked": "개 아직 조회 안 함",
+  "noYoutube": "조회할 YouTube 동영상 없음"
 }

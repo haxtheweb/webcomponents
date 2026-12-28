@@ -87,5 +87,13 @@
   "remindersText": "Tfakkiriet għal paġni li ma ntmessux għal {days} jum.",
   "remindersTextYear": "Tfakkiriet għal paġni li ma ntmessux għal sena.",
   "timelineDatesHint": "Minn meta kull paġna saret u nbidlet l-aħħar",
-  "noDatedChanges": "Għad m'hemmx bidliet b'data"
+  "noDatedChanges": "Għad m'hemmx bidliet b'data",
+  "needsServer": "Jeħtieġ server",
+  "remindersHelp": "Il-qanpiena fuq il-bank tax-xogħol tiegħek tgħidlek meta paġni ppubblikati ma ġewx issejvjati għal dan iż-żmien.",
+  "remindLabel": "Fakkarni fil-paġni mhux issejvjati għal",
+  "remindOff": "Qatt",
+  "remind90": "3 xhur",
+  "remind180": "6 xhur",
+  "remind365": "Sena",
+  "remind730": "Sentejn"
 }

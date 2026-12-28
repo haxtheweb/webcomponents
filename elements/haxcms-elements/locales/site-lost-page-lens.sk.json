@@ -13,5 +13,10 @@
   "sendHelpSite": "Otvorí nový problém v repozitári tejto stránky. Pred odoslaním ho môžete skontrolovať.",
   "sendHelpHax": "Otvorí nový problém v haxtheweb/issues. Pred odoslaním ho môžete skontrolovať.",
   "already": "Už nahlásené?",
-  "picked": "Vybraté: {what}"
+  "picked": "Vybraté: {what}",
+  "move": "Presunúť tento panel",
+  "moveHelp": "Potiahnutím ho presuniete. Posúvať ho možno aj šípkami; kláves Home ho vráti späť.",
+  "collapse": "Zbaliť tento panel",
+  "expand": "Rozbaliť tento panel",
+  "lensesOff": "Šošovky sú vypnuté, takže stránka funguje ako zvyčajne. Zapnite šošovky a vyberajte časti stránky."
 }

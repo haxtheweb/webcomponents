@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "શીર્ષક"
+        "title": "શીર્ષક",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "શરૂઆતની તારીખ"
+        "title": "શરૂઆતની તારીખ",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "અંતિમ તારીખ (વૈકલ્પિક)"
+        "title": "અંતિમ તારીખ (વૈકલ્પિક)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "સંકળાયેલાં કૌશલ્યો",
-        "description": "કૌશલ્યો ઉમેરવાનું શરૂ કરવા માટે + બટન પસંદ કરો"
+        "description": "કૌશલ્યો ઉમેરવાનું શરૂ કરવા માટે + બટન પસંદ કરો",
+        "properties": [
+          {
+            "title": "કૌશલ્ય",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

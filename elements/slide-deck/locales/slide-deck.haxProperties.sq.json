@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifesti i prezantimit",
-        "description": "Lësho një skedar .pptx dhe ai konvertohet automatikisht në prezantim me diapozitivë. Fusha vendoset në shtegun e deck.json që rezulton."
+        "description": "Lësho një skedar .pptx dhe ai konvertohet automatikisht në prezantim me diapozitivë. Fusha vendoset në shtegun e deck.json që rezulton.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Rrëfimi",
-        "description": "Regjistroni ose ngarkoni atë që thoni mbi çdo slajd, me një skedar opsional titrash WebVTT. Lëreni një slajd bosh nëse shpjegohet vetë."
+        "description": "Regjistroni ose ngarkoni atë që thoni mbi çdo slajd, me një skedar opsional titrash WebVTT. Lëreni një slajd bosh nëse shpjegohet vetë.",
+        "properties": [
+          {
+            "title": "Diapozitivi",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "Regjistrojeni këtu ose ngarkoni një mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Skedari i titrave (WebVTT)",
+            "description": "Opsionale: titra me kohë nga një skedar .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekonda në sllajdet pa narracion",
-        "description": "Sa gjatë qëndron një sllajd pa regjistrim kur luhet leksioni. 10 kur lihet bosh."
+        "description": "Sa gjatë qëndron një sllajd pa regjistrim kur luhet leksioni. 10 kur lihet bosh.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Paraqitja e narracionit",
         "description": "Ku vendoset luajtësi i narracionit: nën sllajd, ose pranë tij në ekrane të gjera dhe në ekran të plotë. Nxënësit mund ta ndryshojnë nga Paraqitja.",
         "options": {
           "below": "Nën sllajd",
           "side": "Pranë sllajdit"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID e prezantimit",
-        "description": "Nevojitet vetëm kur një faqe përmban më shumë se një prezantim, që lidhjet e sllajdeve të mbeten të dallueshme"
+        "description": "Nevojitet vetëm kur një faqe përmban më shumë se një prezantim, që lidhjet e sllajdeve të mbeten të dallueshme",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Lejo shkarkimin",
-        "description": "Shfaq një buton shkarkimi për skedarin origjinal PowerPoint te kontrollet e luajtësit"
+        "description": "Shfaq një buton shkarkimi për skedarin origjinal PowerPoint te kontrollet e luajtësit",
+        "property": "downloadable"
       }
     ]
   }

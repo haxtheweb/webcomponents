@@ -37,6 +37,7 @@
   "schema": "Skeemilepingud",
   "rel": "Seosed",
   "dragHint": "Lohista panoraamimiseks · suumimiseks näpista või kasuta Ctrl + kerimist",
+  "tileKeys": "Nooleklahvid liiguvad klotsilt klotsile",
   "prerelease": "Eelväljalase",
   "planned": "Plaanitud",
   "gap": "Lünk",

@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Савол",
-        "description": "Саволе, ки корбарон бояд ба он ҷавоб диҳанд."
+        "description": "Саволе, ки корбарон бояд ба он ҷавоб диҳанд.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Изҳорот",
-        "description": "Изҳороте, ки ба амали мутақобилаи «калимаҳоро қайд кунед» табдил дода мешавад."
+        "description": "Изҳороте, ки ба амали мутақобилаи «калимаҳоро қайд кунед» табдил дода мешавад.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Ҷавобҳо"
+        "title": "Ҷавобҳо",
+        "properties": [
+          {
+            "title": "Дуруст",
+            "description": "Оё ин дуруст аст",
+            "property": "correct"
+          },
+          {
+            "title": "Ҷавоб",
+            "property": "label"
+          },
+          {
+            "title": "Посух, ҳангоми интихоб",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Посух, ҳангоми интихоб нашудан",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Печондашаванда",
-        "description": "Ин саволро ҳамчун сатре нишон диҳед, ки кушода ва баста мешавад. Кушодани яке саволҳои дигари печондашавандаро дар паҳлӯи он мебандад."
+        "description": "Ин саволро ҳамчун сатре нишон диҳед, ки кушода ва баста мешавад. Кушодани яке саволҳои дигари печондашавандаро дар паҳлӯи он мебандад.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Печонидашуда оғоз кунед",
-        "description": "Ҳангоми печондашаванда будан, ҳамчун сатри пӯшида оғоз кунед, ки танҳо савол ва вазъияти онро нишон медиҳад."
+        "description": "Ҳангоми печондашаванда будан, ҳамчун сатри пӯшида оғоз кунед, ки танҳо савол ва вазъияти онро нишон медиҳад.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Формати баҳодиҳӣ",
-        "description": "OER Schema: формати баҳодиҳӣ барои ин арзёбӣ (масалан, хол, ҳарф, фоиз, иҷро)."
+        "description": "OER Schema: формати баҳодиҳӣ барои ин арзёбӣ (масалан, хол, ҳарф, фоиз, иҷро).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ҳадафи таълимӣ",
-        "description": "OER Schema: ҳадафи таълимӣ, ки бо ин арзёбӣ алоқаманд аст."
+        "description": "OER Schema: ҳадафи таълимӣ, ки бо ин арзёбӣ алоқаманд аст.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Номи викторина",
-        "description": "Номи викторина, ки барои муайян кардани ин унсур дар муҳитҳои дар асоси xAPI истифода мешавад"
+        "description": "Номи викторина, ки барои муайян кардани ин унсур дар муҳитҳои дар асоси xAPI истифода мешавад",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: курсе, ки ин арзёбӣ барои он пешбинӣ шудааст."
+        "description": "OER Schema: курсе, ки ин арзёбӣ барои он пешбинӣ шудааст.",
+        "property": "forCourse"
       }
     ]
   }

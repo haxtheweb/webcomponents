@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "İşletme bilgileri",
+    "description": "Küçük bir işletmenin saatleri, adresi, telefonu ve sipariş bağlantısı. Alt bilgiye bir kez yerleştirin, her sayfada görünsün."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "İşletme adı",
+        "description": "Tabeladaki ad.",
+        "property": "name"
+      },
+      {
+        "title": "İşletme türü",
+        "description": "Arama motorlarına ne olduğunu bildirir.",
+        "options": {
+          "LocalBusiness": "Yerel işletme",
+          "Restaurant": "Restoran",
+          "CafeOrCoffeeShop": "Kafe veya kahve dükkânı",
+          "Bakery": "Fırın",
+          "BarOrPub": "Bar veya pub",
+          "Store": "Mağaza",
+          "HairSalon": "Kuaför veya berber",
+          "AutoRepair": "Oto tamir",
+          "ExerciseGym": "Spor salonu veya stüdyo",
+          "HomeAndConstructionBusiness": "Ev hizmetleri",
+          "ProfessionalService": "Mesleki hizmet"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Çalışma saatleri",
+        "description": "Önce günler, sonra saatler, girişler arasında noktalı virgülle: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Bir günde iki açılış için virgül kullanın.",
+        "property": "hours"
+      },
+      {
+        "title": "Saat dilimi",
+        "description": "Saatlerin geçerli olduğu yer, örneğin America/New_York. Şu anda açık olup olmadığını belirtmek için kullanılır.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Yazıldığı gibi gösterilir ve dokunulduğunda arar.",
+        "property": "phone"
+      },
+      {
+        "title": "E-posta",
+        "description": "İnsanların yazabileceği bir adres.",
+        "property": "email"
+      },
+      {
+        "title": "Açık adres",
+        "description": "Numara ve sokak.",
+        "property": "street"
+      },
+      {
+        "title": "Şehir",
+        "description": "İlçe veya şehir.",
+        "property": "city"
+      },
+      {
+        "title": "Eyalet veya il",
+        "description": "Postada yazıldığı gibi.",
+        "property": "region"
+      },
+      {
+        "title": "Posta kodu",
+        "description": "ZIP veya posta kodu.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Sipariş veya rezervasyon bağlantısı",
+        "description": "İnsanların sipariş verdiği veya yer ayırttığı adres.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Sipariş düğmesi metni",
+        "description": "Örneğin Çevrim içi sipariş ver veya Masa ayırt.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Yorum bağlantısı",
+        "description": "İnsanların hakkınızdaki yorumları okuyup yazdığı yer, örneğin Google sayfanız.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Yorum sitesi",
+        "description": "O sitenin adı, örneğin Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

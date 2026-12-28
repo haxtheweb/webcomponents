@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Lista di prezzi",
+    "description": "Cose è quantu costanu, presentate cum’è un menù stampatu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titulu",
+        "description": "U nome di sta parte di a lista, cum’è Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Linea sottu à u titulu",
+        "description": "Qualcosa di veru per tuttu ciò ch’ella cuntene, cum’è Tutte e pizze sò di 14 pollici.",
+        "property": "intro"
+      },
+      {
+        "title": "Culonne",
+        "description": "Duie culonne nant’à i screni larghi.",
+        "options": {
+          "1": "Una",
+          "2": "Duie"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

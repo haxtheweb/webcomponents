@@ -188,5 +188,7 @@
   "selectedOnSave": "ရွေးထားသည်၊ သိမ်းသည့်အခါ အသက်ဝင်မည်",
   "nothingAtAddressBefore": "ဤလိပ်စာတွင် ဆိုက် သို့မဟုတ် စာမျက်နှာ မရှိပါ-",
   "nothingAtAddressAfter": "။ စာလုံးပေါင်း မှားနေနိုင်သည် သို့မဟုတ် ဆိုက်ကို သိမ်းဆည်းထားနိုင်သည်။ သင့်ဆိုက်များကို အောက်တွင် ကြည့်ပါ။",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "ဆိုက်၏ လိပ်စာကို ပြောင်းရန်…",
+  "changeASiteAddressName": "ဆိုက်၏ လိပ်စာကို ပြောင်းရန်"
 }

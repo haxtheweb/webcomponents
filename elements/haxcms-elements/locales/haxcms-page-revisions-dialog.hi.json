@@ -149,5 +149,10 @@
   "yesterday": "कल",
   "restoreRecordedMessage": "पेज संशोधन पुनर्स्थापित: {title}, {when} का संस्करण",
   "savedWithOtherPages": "अन्य पेजों के बदलावों के साथ सहेजा गया",
-  "pageNotInSite": "एक पेज जो अब साइट में नहीं है"
+  "pageNotInSite": "एक पेज जो अब साइट में नहीं है",
+  "opFile": "फ़ाइल में बदलाव",
+  "addedWordsOne": "+1 शब्द",
+  "removedWordsOne": "−1 शब्द",
+  "addedLinesOne": "+1 पंक्ति",
+  "removedLinesOne": "−1 पंक्ति"
 }

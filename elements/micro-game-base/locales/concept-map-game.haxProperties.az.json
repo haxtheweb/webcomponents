@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Macəra başlığı"
+        "title": "Macəra başlığı",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Macəra",
-        "description": "Start ekranında göstərilən sorğu. Oyunçuya səyahətin nə üçün olduğunu deyin."
+        "description": "Start ekranında göstərilən sorğu. Oyunçuya səyahətin nə üçün olduğunu deyin.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Anlayışlar",
-        "description": "Hər anlayış xəritədə bir plitədir."
+        "description": "Hər anlayış xəritədə bir plitədir.",
+        "properties": [
+          {
+            "title": "Ad",
+            "property": "label"
+          },
+          {
+            "title": "Xananın hərfləri",
+            "description": "Xanada ən çox 3 simvol. İlk hərfi istifadə etmək üçün boş saxlayın.",
+            "property": "glyph"
+          },
+          {
+            "title": "Tapıldıqdan sonra göstərilən qısa ifadə",
+            "property": "link"
+          },
+          {
+            "title": "Bu nədir",
+            "description": "Personaj ona toxunduqda göstərilən bir-iki cümlə.",
+            "property": "text"
+          },
+          {
+            "title": "Ətraflı məlumat keçidi",
+            "description": "İstəyə bağlı. https:// və ya / ilə başlayan veb ünvan",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Mərkəz etiketi",
-        "description": "Bütün anlayışların birlikdə ifadə etdiyi əsas fikir."
+        "description": "Bütün anlayışların birlikdə ifadə etdiyi əsas fikir.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Oyundan sonra",
-        "description": "İstəyə bağlı. Bitiş panelindəki sorğu kopyalama qutusunu öz məzmununuzla əvəz edir, məsələn növbəti addım və ya keçid."
+        "description": "İstəyə bağlı. Bitiş panelindəki sorğu kopyalama qutusunu öz məzmununuzla əvəz edir, məsələn növbəti addım və ya keçid.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Oyundan sonra əlavə düymələr",
-        "description": "İstəyə bağlı. Bitiş panelində Yenidən oyna düyməsinin yanında göstərilən düymələr və ya keçidlər."
+        "description": "İstəyə bağlı. Bitiş panelində Yenidən oyna düyməsinin yanında göstərilən düymələr və ya keçidlər.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Personaj toxumu",
-        "description": "İstənilən mətn. Eyni toxum həmişə eyni personajı yaradır. Bu, HAX avatarının istifadə etdiyi toxumdur."
+        "description": "İstənilən mətn. Eyni toxum həmişə eyni personajı yaradır. Bu, HAX avatarının istifadə etdiyi toxumdur.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Daxil olmuş şəxsin personajından istifadə et",
-        "description": "Kimsə HAX-a daxil olduqda personaj onun öz avatarına bənzəyir. Digərləri yuxarıdakı toxumu görür."
+        "description": "Kimsə HAX-a daxil olduqda personaj onun öz avatarına bənzəyir. Digərləri yuxarıdakı toxumu görür.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Personajın papağı",
         "options": {
           "none": "Yoxdur",
@@ -62,37 +86,38 @@
           "party": "Şənlik",
           "pirate": "Quldur",
           "watermelon": "Qarpız"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Bitiş başlığı"
+        "title": "Bitiş başlığı",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Bitiş mesajı"
+        "title": "Bitiş mesajı",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Sorğunun üstündəki sətir",
-        "description": "Susmaya görə sətir üçün boş buraxın."
+        "description": "Susmaya görə sətir üçün boş buraxın.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Kopyalanacaq sorğu",
-        "description": "Bitiş panelində kopyalama düyməsi ilə göstərilir. Qutunu gizlətmək üçün təmizləyin."
+        "description": "Bitiş panelində kopyalama düyməsi ilə göstərilir. Qutunu gizlətmək üçün təmizləyin.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Oyunun adı",
-        "description": "Bu oyunu irəliləyiş hadisələrində və OER Schema işarələməsində adlandırır."
+        "description": "Bu oyunu irəliləyiş hadisələrində və OER Schema işarələməsində adlandırır.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Oyun id-si",
-        "description": "İstəyə bağlı. İrəliləyiş hadisələrində bu oyunu səhifədəki digərlərindən ayırır."
+        "description": "İstəyə bağlı. İrəliləyiş hadisələrində bu oyunu səhifədəki digərlərindən ayırır.",
+        "property": "gameId"
       }
     ]
   }

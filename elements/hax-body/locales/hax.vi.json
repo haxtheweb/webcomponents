@@ -152,6 +152,8 @@
   "typeForQuickActions": "Nhập '/' để dùng thao tác nhanh",
   "addBlockHere": "Thêm khối ở đây (/)",
   "leaveEditingHint": "Đang chỉnh sửa. Tab thụt lề văn bản. Để rời vùng chỉnh sửa, nhấn Esc, rồi Tab.",
+  "blockAdded": "Đã thêm {block}",
+  "blocksAdded": "Số khối đã thêm: {count}",
   "uploadSuccessful": "Tải lên thành công!",
   "cantHandleLinkType": "Rất tiếc, HAX chưa biết cách xử lý loại liên kết này.",
   "pickHowToPresent": "Chọn cách trình bày {type} này",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Đã lưu mẫu \"{title}\" với 1 tệp ({where})",
   "templateSavedInWithFiles": "Đã lưu mẫu \"{title}\" với {count} tệp ({where})",
   "templateSavedInWithoutFiles": "Đã lưu mẫu \"{title}\" ({where}), nhưng không lưu được các tệp của mẫu: {message}",
-  "uploadTooLarge": "tệp có dung lượng {size} MB, còn trang web này chỉ nhận tệp tối đa {max} MB"
+  "uploadTooLarge": "tệp có dung lượng {size} MB, còn trang web này chỉ nhận tệp tối đa {max} MB",
+  "whatShouldHappenWithImages": "Cần làm gì với các hình ảnh này?",
+  "imagesDropCancelled": "Hình ảnh đã được tải lên tệp của trang web nhưng chưa được đặt vào trang.",
+  "noBlocksMatch": "Không có khối nào khớp với \"{text}\"",
+  "blocksShown": "Số khối hiển thị: {count}",
+  "openFolderTitle": "Mở thư mục",
+  "openFolder": "Mở thư mục {name}",
+  "folderEmpty": "Thư mục này trống. Thả tệp vào phía trên để tải lên đây.",
+  "folderFiles": "{n} tệp",
+  "uploadToFolder": "Tải lên thư mục"
 }

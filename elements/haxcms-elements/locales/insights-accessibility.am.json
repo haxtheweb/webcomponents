@@ -107,5 +107,8 @@
   "wcagChecksHint": "የተቀመጡ ገጾችና የድረ ገጽ ቅንብሮች ፍተሻዎች",
   "wcag22Caption": "የWCAG 2.2 AA የስኬት መስፈርቶች",
   "fileMissing": "ፋይል ጠፍቷል",
-  "fileMissingReason": "የምስሉ ፋይል በዚህ አድራሻ አልተገኘም። በፋይሎች ውስጥ ይስቀሉት ወይም በገጹ ላይ ያለውን አድራሻ ያስተካክሉ።"
+  "fileMissingReason": "የምስሉ ፋይል በዚህ አድራሻ አልተገኘም። በፋይሎች ውስጥ ይስቀሉት ወይም በገጹ ላይ ያለውን አድራሻ ያስተካክሉ።",
+  "captionsYoutubeNote": "ቪዲዮዎች መግለጫ ጽሑፎች አሏቸው፤ ራስ-ሰር የሆኑትን ያረጋግጡ",
+  "captionsNotAsked": "ገና አልተፈለጉም",
+  "noYoutube": "የሚፈለጉ የYouTube ቪዲዮዎች የሉም"
 }

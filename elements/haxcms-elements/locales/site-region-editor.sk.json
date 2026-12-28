@@ -21,5 +21,6 @@
   "demoSaved": "{region} uložené v tejto ukážke. Nič sa neodosiela.",
   "saveFailed": "{region} sa neuložilo: {reason}",
   "nameRequired": "Každá časť obsahu potrebuje názov.",
-  "hiddenUnreadable": "obsah, ktorý táto stránka nezobrazuje, sa nepodarilo prečítať, aby sa zachovalo jeho miesto"
+  "hiddenUnreadable": "obsah, ktorý táto stránka nezobrazuje, sa nepodarilo prečítať, aby sa zachovalo jeho miesto",
+  "noConnection": "server nebol dostupný. Skontrolujte pripojenie a uložte znova."
 }

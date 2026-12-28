@@ -59,8 +59,20 @@
   "showFewer": "Rodyti mažiau",
   "comingSoon": "Netrukus",
   "thresholds": "Ribos",
-  "thresholdsTitle": "Kol kas ribos yra fiksuotos.",
+  "thresholdsTitle": "Kas laikoma per ilgu, per skurdžiu ar per senu",
   "thresholdsInUse": "Teksto siena – kai vienai antraštei tenka daugiau nei {perHeading} pastraipų; ilgas puslapis turi {longPage} ar daugiau pastraipų; menkas puslapis turi mažiau nei {thinWords} žodžių.",
   "thresholdsBody": "Jas bus galima koreguoti kiekvienai svetainei.",
-  "noWeeks": "Nė vienas skyrius nepavadintas savaite."
+  "noWeeks": "Nė vienas skyrius nepavadintas savaite.",
+  "needsServer": "Reikia serverio",
+  "changeThresholds": "Keisti",
+  "perHeadingLabel": "Pastraipos vienai antraštei",
+  "perHeadingHelp": "Daugiau nei tiek – teksto siena",
+  "longPageLabel": "Pastraipos ilgame puslapyje",
+  "longPageHelp": "Tiek ar daugiau",
+  "thinLabel": "Žodžiai skurdžiame puslapyje",
+  "thinHelp": "Mažiau nei tiek",
+  "oldLabel": "Metai, po kurių puslapis laikomas senu",
+  "oldHelp": "Naudojama skiltyje „Aktualumas“",
+  "veryOldLabel": "Metai, po kurių puslapis laikomas labai senu",
+  "veryOldHelp": "Ne anksčiau nei senu"
 }

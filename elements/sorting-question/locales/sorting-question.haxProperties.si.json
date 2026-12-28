@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "ප්‍රශ්නය",
-        "description": "ප්‍රශ්න ශීර්ෂය."
+        "description": "ප්‍රශ්න ශීර්ෂය.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "පිරිසැලසුම",
         "description": "ලැයිස්තුව: පේළිවල එකිනෙක යට තැබූ පිළිතුරු. රූප කාඩ්පත්: ඊළඟ පේළියට ගලා යන කාඩ්පත් පේළියක්, එක් එක් එහි රූපය සහ කලින් / පසුව ගෙන යාමේ බොත්තම් සමඟ.",
         "options": {
           "": "ලැයිස්තුව",
           "cards": "රූප කාඩ්පත්"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "පිළිතුරු",
-        "description": "පිළිතුරු අනුපිළිවෙළ නිවැරදි අනුක්‍රමය නිර්වචනය කරයි."
+        "description": "පිළිතුරු අනුපිළිවෙළ නිවැරදි අනුක්‍රමය නිර්වචනය කරයි.",
+        "properties": [
+          {
+            "title": "පිළිතුර",
+            "property": "label"
+          },
+          {
+            "title": "රූපය",
+            "description": "මෙම පිළිතුර සමඟ පෙන්වන රූපය.",
+            "property": "image"
+          },
+          {
+            "title": "රූපයේ විකල්ප පෙළ",
+            "description": "රූපය සඳහා විකල්ප පෙළ.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "හකුළුවිය හැකි",
-        "description": "මෙම ප්‍රශ්නය විවෘත වී වැසෙන පේළියක් ලෙස පෙන්වන්න. එකක් විවෘත කිරීමෙන් එහි අසල ඇති අනෙක් හකුළුවිය හැකි ප්‍රශ්න වැසේ."
+        "description": "මෙම ප්‍රශ්නය විවෘත වී වැසෙන පේළියක් ලෙස පෙන්වන්න. එකක් විවෘත කිරීමෙන් එහි අසල ඇති අනෙක් හකුළුවිය හැකි ප්‍රශ්න වැසේ.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "හකුළා ආරම්භ කරන්න",
-        "description": "හකුළුවිය හැකි විට, ප්‍රශ්නය සහ එහි තත්ත්වය පමණක් පෙන්වන වැසූ පේළියක් ලෙස ආරම්භ කරන්න."
+        "description": "හකුළුවිය හැකි විට, ප්‍රශ්නය සහ එහි තත්ත්වය පමණක් පෙන්වන වැසූ පේළියක් ලෙස ආරම්භ කරන්න.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "ශ්‍රේණිගත කිරීමේ ආකෘතිය",
-        "description": "OER Schema: මෙම තක්සේරුව සඳහා ශ්‍රේණිගත කිරීමේ ආකෘතිය (උදා. ලකුණු, අකුරු ශ්‍රේණිය, ප්‍රතිශතය, සම්පූර්ණ කිරීම)."
+        "description": "OER Schema: මෙම තක්සේරුව සඳහා ශ්‍රේණිගත කිරීමේ ආකෘතිය (උදා. ලකුණු, අකුරු ශ්‍රේණිය, ප්‍රතිශතය, සම්පූර්ණ කිරීම).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "ඉගෙනුම් අරමුණ",
-        "description": "OER Schema: මෙම තක්සේරුවට සම්බන්ධ ඉගෙනුම් අරමුණ."
+        "description": "OER Schema: මෙම තක්සේරුවට සම්බන්ධ ඉගෙනුම් අරමුණ.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ප්‍රශ්නාවලියේ නම",
-        "description": "විශ්ලේෂණ පද්ධතිවල xAPI හඳුනා ගැනීම සඳහා භාවිත ප්‍රශ්නාවලි නම."
+        "description": "විශ්ලේෂණ පද්ධතිවල xAPI හඳුනා ගැනීම සඳහා භාවිත ප්‍රශ්නාවලි නම.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "පාඨමාලාව",
-        "description": "OER Schema: මෙම තක්සේරුව අදහස් කරන පාඨමාලාව."
+        "description": "OER Schema: මෙම තක්සේරුව අදහස් කරන පාඨමාලාව.",
+        "property": "forCourse"
       }
     ]
   }

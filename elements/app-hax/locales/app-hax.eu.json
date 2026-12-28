@@ -188,5 +188,7 @@
   "selectedOnSave": "Hautatuta, gordetzean aplikatzen da",
   "nothingAtAddressBefore": "Ez dago gunerik edo orririk helbide honetan:",
   "nothingAtAddressAfter": ". Gaizki idatzita egon daiteke, edo gunea artxibatuta egon daiteke. Zure guneak behean daude.",
-  "haxFutureTraveler": "HAX Etorkizuneko Bidaiaria"
+  "haxFutureTraveler": "HAX Etorkizuneko Bidaiaria",
+  "changeASiteAddress": "Aldatu gune baten helbidea…",
+  "changeASiteAddressName": "Aldatu gune baten helbidea"
 }

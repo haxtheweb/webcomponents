@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL zasobu",
-        "description": "Adres strony internetowej do osadzenia."
+        "description": "Adres strony internetowej do osadzenia.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Wysokość",
-        "description": "Wysokość osadzonej strony."
+        "description": "Wysokość osadzonej strony.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Szerokość",
-        "description": "Szerokość osadzonej strony."
+        "description": "Szerokość osadzonej strony.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Plik dostawcy labu",
+        "description": "Dla labu w przeglądarce: plik dostawcy, czyli adres kończący się na /.well-known/lab-supplier.json. Następnie użyj opcji Sprawdź laby w bloku, aby wybrać jeden. Uczniowie widzą, czego lab wymaga, i sami go uruchamiają.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Uzupełniane po wybraniu labu w bloku.",
+        "property": "lab"
+      },
+      {
+        "title": "Wersja labu",
+        "description": "Utrzymuj lab w jednej wersji, np. 1.2.0. Zostaw puste, aby używać bieżącej.",
+        "property": "version"
+      },
+      {
         "title": "Zezwól na formularze",
-        "description": "Pozwól osadzonej stronie wysyłać formularze."
+        "description": "Pozwól osadzonej stronie wysyłać formularze.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Zezwól na wyskakujące okna",
-        "description": "Pozwól osadzonej stronie otwierać wyskakujące okna i nowe karty."
+        "description": "Pozwól osadzonej stronie otwierać wyskakujące okna i nowe karty.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Zezwól na okna dialogowe",
-        "description": "Pozwól osadzonej stronie wyświetlać okna alertów, potwierdzeń i drukowania."
+        "description": "Pozwól osadzonej stronie wyświetlać okna alertów, potwierdzeń i drukowania.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Zezwól na pobieranie",
-        "description": "Pozwól osadzonej stronie pobierać pliki."
+        "description": "Pozwól osadzonej stronie pobierać pliki.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Zezwól na aplikacje na tym komputerze",
-        "description": "Pozwól osadzonej stronie prosić o dostęp do aplikacji na komputerze lub w sieci odwiedzającego, np. lokalnej AI. Przeglądarka najpierw pyta odwiedzającego."
+        "description": "Pozwól osadzonej stronie prosić o dostęp do aplikacji na komputerze lub w sieci odwiedzającego, np. lokalnej AI. Przeglądarka najpierw pyta odwiedzającego.",
+        "property": "localNetwork"
       }
     ]
   }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Biznesin yeri",
+    "description": "Ünvan, yol tarifi keçidi və xəritə. Biznes təfərrüatları blokunu izləyir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Başlıq",
+        "description": "Ünvanın üstündə göstərilir.",
+        "property": "heading"
+      },
+      {
+        "title": "Xəritəni göstərmə",
+        "description": "Yalnız ünvanı və yol tarifini göstər.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

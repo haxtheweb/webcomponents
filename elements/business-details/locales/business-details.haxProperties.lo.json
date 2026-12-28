@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "ລາຍລະອຽດທຸລະກິດ",
+    "description": "ເວລາເປີດບໍລິການ, ທີ່ຢູ່, ໂທລະສັບ ແລະ ລິ້ງສັ່ງຊື້ຂອງທຸລະກິດຂະໜາດນ້ອຍ. ວາງໃສ່ສ່ວນທ້າຍເທື່ອດຽວ ມັນກໍຈະສະແດງໃນທຸກໜ້າ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ຊື່ທຸລະກິດ",
+        "description": "ຊື່ຢູ່ປ້າຍຮ້ານ.",
+        "property": "name"
+      },
+      {
+        "title": "ປະເພດທຸລະກິດ",
+        "description": "ບອກເຄື່ອງມືຄົ້ນຫາວ່າມັນແມ່ນຫຍັງ.",
+        "options": {
+          "LocalBusiness": "ທຸລະກິດທ້ອງຖິ່ນ",
+          "Restaurant": "ຮ້ານອາຫານ",
+          "CafeOrCoffeeShop": "ຄາເຟ ຫຼື ຮ້ານກາເຟ",
+          "Bakery": "ຮ້ານເບເກີຣີ",
+          "BarOrPub": "ບາ ຫຼື ຜັບ",
+          "Store": "ຮ້ານຄ້າ",
+          "HairSalon": "ຮ້ານເສີມສວຍ ຫຼື ຮ້ານຕັດຜົມ",
+          "AutoRepair": "ອູ່ສ້ອມແປງລົດ",
+          "ExerciseGym": "ຫ້ອງອອກກຳລັງກາຍ ຫຼື ສະຕູດິໂອ",
+          "HomeAndConstructionBusiness": "ບໍລິການກ່ຽວກັບເຮືອນ",
+          "ProfessionalService": "ບໍລິການວິຊາຊີບ"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "ເວລາເປີດບໍລິການ",
+        "description": "ວັນ, ແລ້ວຕາມດ້ວຍເວລາ, ຂັ້ນແຕ່ລະລາຍການດ້ວຍເຄື່ອງໝາຍຈຸດຈ້ຳ: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. ໃຊ້ຈຸດ (,) ຖ້າເປີດສອງຊ່ວງໃນມື້ດຽວ.",
+        "property": "hours"
+      },
+      {
+        "title": "ເຂດເວລາ",
+        "description": "ເຂດເວລາຂອງເວລາເປີດບໍລິການ, ເຊັ່ນ America/New_York. ໃຊ້ເພື່ອບອກວ່າຕອນນີ້ເປີດຢູ່ຫຼືບໍ່.",
+        "property": "timeZone"
+      },
+      {
+        "title": "ໂທລະສັບ",
+        "description": "ສະແດງຕາມທີ່ຂຽນ, ແລະ ໂທອອກເມື່ອແຕະ.",
+        "property": "phone"
+      },
+      {
+        "title": "ອີເມວ",
+        "description": "ທີ່ຢູ່ທີ່ຄົນສາມາດຂຽນຫາໄດ້.",
+        "property": "email"
+      },
+      {
+        "title": "ທີ່ຢູ່ຖະໜົນ",
+        "description": "ເລກເຮືອນ ແລະ ຖະໜົນ.",
+        "property": "street"
+      },
+      {
+        "title": "ເມືອງ",
+        "description": "ເມືອງ ຫຼື ນະຄອນ.",
+        "property": "city"
+      },
+      {
+        "title": "ລັດ ຫຼື ແຂວງ",
+        "description": "ຕາມທີ່ຂຽນໃນຈົດໝາຍ.",
+        "property": "region"
+      },
+      {
+        "title": "ລະຫັດໄປສະນີ",
+        "description": "ລະຫັດ ZIP ຫຼື ລະຫັດໄປສະນີ.",
+        "property": "postalCode"
+      },
+      {
+        "title": "ລິ້ງສັ່ງຊື້ ຫຼື ຈອງ",
+        "description": "ບ່ອນທີ່ຄົນສັ່ງຊື້, ສະຫງວນ ຫຼື ຈອງ.",
+        "property": "orderLink"
+      },
+      {
+        "title": "ຂໍ້ຄວາມເທິງປຸ່ມສັ່ງຊື້",
+        "description": "ເຊັ່ນ ສັ່ງອອນລາຍ ຫຼື ຈອງໂຕະ.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "ລິ້ງຄຳຕິຊົມ",
+        "description": "ບ່ອນທີ່ຄົນອ່ານ ແລະ ຂຽນຄຳຕິຊົມກ່ຽວກັບທ່ານ, ເຊັ່ນ ໜ້າຂອງທ່ານໃນ Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "ເວັບໄຊຄຳຕິຊົມ",
+        "description": "ຊື່ຂອງເວັບໄຊນັ້ນ, ເຊັ່ນ Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

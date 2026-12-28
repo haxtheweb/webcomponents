@@ -1,0 +1,9 @@
+{
+  "save": "Vista",
+  "saving": "Vista…",
+  "useDefaults": "Nota sjálfgildi",
+  "saved": "Vistað",
+  "saveFailed": "Ekki tókst að vista þessar stillingar.",
+  "wholeNumber": "{label}: heiltala frá {min} upp í {max}",
+  "daysOption": "{n} dagar"
+}

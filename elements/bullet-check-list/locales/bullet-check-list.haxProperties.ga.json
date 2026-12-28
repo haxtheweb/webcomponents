@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Teideal",
-        "description": "Ainm an liosta. Léitear os ard é mar lipéad ghrúpa na mboscaí seiceála."
+        "description": "Ainm an liosta. Léitear os ard é mar lipéad ghrúpa na mboscaí seiceála.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Míreanna",
-        "description": "Is bosca seiceála gach mír. Ní féidir le léitheoirí míreanna seiceáilte nó díchumasaithe a athrú."
+        "description": "Is bosca seiceála gach mír. Ní féidir le léitheoirí míreanna seiceáilte nó díchumasaithe a athrú.",
+        "properties": [
+          {
+            "title": "Lipéad",
+            "property": "label"
+          },
+          {
+            "title": "Seiceáilte cheana",
+            "description": "Taispeántar mar rud déanta agus faoi ghlas.",
+            "property": "checked"
+          },
+          {
+            "title": "Díchumasaithe",
+            "description": "Taispeántar é ach ní féidir le léitheoirí é a athrú.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Uimhrithe",
-        "description": "Taispeáin liosta uimhrithe in ionad liosta urchair."
+        "description": "Taispeáin liosta uimhrithe in ionad liosta urchair.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Stádas",
         "description": "Athraíonn sé na dathanna chun teacht le stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Deimhniú",
           "warning": "Rabhadh",
           "stop": "Stad"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Aitheantas stórála",
-        "description": "Aitheantas uathúil a úsáidtear chun dul chun cinn an léitheora a mheabhrú ar a ghléas. Gintear go huathoibríoch é; ná hathraigh é ach chun dul chun cinn a roinnt idir liostaí nó chun tosú as an nua."
+        "description": "Aitheantas uathúil a úsáidtear chun dul chun cinn an léitheora a mheabhrú ar a ghléas. Gintear go huathoibríoch é; ná hathraigh é ach chun dul chun cinn a roinnt idir liostaí nó chun tosú as an nua.",
+        "property": "storageId"
       }
     ]
   }

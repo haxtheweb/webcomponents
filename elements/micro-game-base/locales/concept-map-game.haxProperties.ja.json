@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "クエストの見出し"
+        "title": "クエストの見出し",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "クエスト",
-        "description": "スタート画面に表示するプロンプトです。この旅の目的をプレイヤーに伝えましょう。"
+        "description": "スタート画面に表示するプロンプトです。この旅の目的をプレイヤーに伝えましょう。",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "コンセプト",
-        "description": "各コンセプトはマップ上のタイルになります。"
+        "description": "各コンセプトはマップ上のタイルになります。",
+        "properties": [
+          {
+            "title": "名前",
+            "property": "label"
+          },
+          {
+            "title": "タイルの文字",
+            "description": "タイルに表示する3文字まで。空欄にすると最初の文字が使われます。",
+            "property": "glyph"
+          },
+          {
+            "title": "見つけた後に表示する短い言葉",
+            "property": "link"
+          },
+          {
+            "title": "それは何か",
+            "description": "キャラクターが触れたときに表示する1～2文。",
+            "property": "text"
+          },
+          {
+            "title": "詳しく見るリンク",
+            "description": "任意。https:// または / で始まるウェブアドレス",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "中心のラベル",
-        "description": "すべてのコンセプトが集まって示すアイデア。"
+        "description": "すべてのコンセプトが集まって示すアイデア。",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "ゲームのあと",
-        "description": "任意です。終了パネルのプロンプトコピー欄を、次のステップやリンクなど独自のコンテンツに置き換えます。"
+        "description": "任意です。終了パネルのプロンプトコピー欄を、次のステップやリンクなど独自のコンテンツに置き換えます。",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "ゲームのあとの追加ボタン",
-        "description": "任意です。終了パネルの「もう一度遊ぶ」の横に表示するボタンやリンク。"
+        "description": "任意です。終了パネルの「もう一度遊ぶ」の横に表示するボタンやリンク。",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "キャラクターのシード",
-        "description": "任意のテキスト。同じシードからは必ず同じキャラクターが作られます。HAX アバターと同じシードです。"
+        "description": "任意のテキスト。同じシードからは必ず同じキャラクターが作られます。HAX アバターと同じシードです。",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "サインイン中のユーザーのキャラクターを使う",
-        "description": "HAX にサインインしている人には、その人自身のアバターに似たキャラクターが表示されます。それ以外の人には上のシードのキャラクターが表示されます。"
+        "description": "HAX にサインインしている人には、その人自身のアバターに似たキャラクターが表示されます。それ以外の人には上のシードのキャラクターが表示されます。",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "キャラクターの帽子",
         "options": {
           "none": "なし",
@@ -62,37 +86,38 @@
           "party": "パーティー",
           "pirate": "海賊",
           "watermelon": "スイカ"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "終了時の見出し"
+        "title": "終了時の見出し",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "終了時のメッセージ"
+        "title": "終了時のメッセージ",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "プロンプトの上の行",
-        "description": "空のままにすると標準の文が入ります。"
+        "description": "空のままにすると標準の文が入ります。",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "コピー用プロンプト",
-        "description": "コピーボタン付きで終了パネルに表示されます。空にすると非表示になります。"
+        "description": "コピーボタン付きで終了パネルに表示されます。空にすると非表示になります。",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "ゲーム名",
-        "description": "進捗イベントと OER Schema マークアップでこのゲームの名前になります。"
+        "description": "進捗イベントと OER Schema マークアップでこのゲームの名前になります。",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ゲーム ID",
-        "description": "任意です。進捗イベントで、ページ上の他のゲームとこのゲームを区別します。"
+        "description": "任意です。進捗イベントで、ページ上の他のゲームとこのゲームを区別します。",
+        "property": "gameId"
       }
     ]
   }

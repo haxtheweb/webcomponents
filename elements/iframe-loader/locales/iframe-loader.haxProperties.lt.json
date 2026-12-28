@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Ištekliaus URL",
-        "description": "Įterpiamo tinklalapio adresas."
+        "description": "Įterpiamo tinklalapio adresas.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Aukštis",
-        "description": "Įterpto puslapio aukštis."
+        "description": "Įterpto puslapio aukštis.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Plotis",
-        "description": "Įterpto puslapio plotis."
+        "description": "Įterpto puslapio plotis.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Laboratorijos tiekėjo failas",
+        "description": "Naršyklės laboratorijai: tiekėjo failas, adresas, kuris baigiasi /.well-known/lab-supplier.json. Tada bloke naudokite „Patikrinti laboratorijas“ ir pasirinkite vieną. Mokiniai mato, ko reikia laboratorijai, ir patys ją pradeda.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Užpildoma, kai bloke pasirenkate laboratoriją.",
+        "property": "lab"
+      },
+      {
+        "title": "Laboratorijos versija",
+        "description": "Palikite vieną laboratorijos versiją, pvz., 1.2.0. Palikite tuščią, kad būtų naudojama dabartinė.",
+        "property": "version"
+      },
+      {
         "title": "Leisti formas",
-        "description": "Leisti įterptam puslapiui pateikti formas."
+        "description": "Leisti įterptam puslapiui pateikti formas.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Leisti iššokančiuosius langus",
-        "description": "Leisti įterptam puslapiui atidaryti iššokančiuosius langus ir naujus skirtukus."
+        "description": "Leisti įterptam puslapiui atidaryti iššokančiuosius langus ir naujus skirtukus.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Leisti dialogus",
-        "description": "Leisti įterptam puslapiui rodyti įspėjimo, patvirtinimo ir spausdinimo dialogus."
+        "description": "Leisti įterptam puslapiui rodyti įspėjimo, patvirtinimo ir spausdinimo dialogus.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Leisti atsisiuntimus",
-        "description": "Leisti įterptam puslapiui atsisiųsti failus."
+        "description": "Leisti įterptam puslapiui atsisiųsti failus.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Leisti programas šiame kompiuteryje",
-        "description": "Leisti įterptam puslapiui prašyti prieigos prie programų lankytojo kompiuteryje ar tinkle, pvz., vietinio DI. Naršyklė pirmiausia paklausia lankytojo."
+        "description": "Leisti įterptam puslapiui prašyti prieigos prie programų lankytojo kompiuteryje ar tinkle, pvz., vietinio DI. Naršyklė pirmiausia paklausia lankytojo.",
+        "property": "localNetwork"
       }
     ]
   }

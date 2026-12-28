@@ -152,6 +152,8 @@
   "typeForQuickActions": "Въведете „/“ за бързи действия",
   "addBlockHere": "Добави блок тук (/)",
   "leaveEditingHint": "Редактиране. Tab отмества текста. За да излезете от областта за редактиране, натиснете Escape, после Tab.",
+  "blockAdded": "Добавен е {block}",
+  "blocksAdded": "Добавени блокове: {count}",
   "uploadSuccessful": "Качването е успешно!",
   "cantHandleLinkType": "За съжаление HAX все още не знае как да обработи този тип връзка.",
   "pickHowToPresent": "Изберете как да представите този {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Шаблонът „{title}“ е запазен с 1 файл ({where})",
   "templateSavedInWithFiles": "Шаблонът „{title}“ е запазен с {count} файла ({where})",
   "templateSavedInWithoutFiles": "Шаблонът „{title}“ е запазен ({where}), но не и файловете му: {message}",
-  "uploadTooLarge": "файлът е {size} MB, а този сайт приема файлове до {max} MB"
+  "uploadTooLarge": "файлът е {size} MB, а този сайт приема файлове до {max} MB",
+  "whatShouldHappenWithImages": "Какво да стане с тези изображения?",
+  "imagesDropCancelled": "Изображенията са качени във файловете на сайта, но не са поставени на страницата.",
+  "noBlocksMatch": "Няма блокове, отговарящи на „{text}“",
+  "blocksShown": "Показани блокове: {count}",
+  "openFolderTitle": "Отваряне на папката",
+  "openFolder": "Отваряне на папка {name}",
+  "folderEmpty": "Тази папка е празна. Пуснете файлове по-горе, за да ги качите тук.",
+  "folderFiles": "{n} файла",
+  "uploadToFolder": "Качване в папката"
 }

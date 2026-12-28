@@ -19,5 +19,7 @@
   "noScreen": "Dësen Ecran ass nach net disponibel.",
   "scannedKept": "{pages} Säiten {when} an Ärem Browser gescannt. Dëse Bericht gëtt net gehal; Är Site-Kaart behält hir Säitekontroll.",
   "scannedOneKept": "1 Säit {when} an Ärem Browser gescannt. Dëse Bericht gëtt net gehal; Är Site-Kaart behält hir Säitekontroll.",
-  "pageCheckTotals": "Säitekontroll vun dëse Säiten, déi Är Site-Kaart zielt: {fix} ze flécken, {check} ze iwwerpréiwen"
+  "pageCheckTotals": "Säitekontroll vun dëse Säiten, déi Är Site-Kaart zielt: {fix} ze flécken, {check} ze iwwerpréiwen",
+  "scannedSaved": "{pages} Säite goufen {when} an Ärem Browser gescannt. D'Gesamtzuele goufen an de fréiere Scanne vun dësem Site gespäichert.",
+  "scannedOneSaved": "1 Säit gouf {when} an Ärem Browser gescannt. D'Gesamtzuele goufen an de fréiere Scanne vun dësem Site gespäichert."
 }

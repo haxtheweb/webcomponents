@@ -149,5 +149,10 @@
   "yesterday": "ਕੱਲ੍ਹ",
   "restoreRecordedMessage": "ਪੰਨੇ ਦਾ ਸੰਸ਼ੋਧਨ ਬਹਾਲ ਕੀਤਾ: {title}, {when} ਦਾ ਸੰਸਕਰਣ",
   "savedWithOtherPages": "ਹੋਰ ਪੰਨਿਆਂ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਨਾਲ ਇਕੱਠੇ ਸੰਭਾਲਿਆ",
-  "pageNotInSite": "ਇੱਕ ਪੰਨਾ ਜੋ ਹੁਣ ਸਾਈਟ ਵਿੱਚ ਨਹੀਂ ਹੈ"
+  "pageNotInSite": "ਇੱਕ ਪੰਨਾ ਜੋ ਹੁਣ ਸਾਈਟ ਵਿੱਚ ਨਹੀਂ ਹੈ",
+  "opFile": "ਫ਼ਾਈਲ ਤਬਦੀਲੀ",
+  "addedWordsOne": "+1 ਸ਼ਬਦ",
+  "removedWordsOne": "−1 ਸ਼ਬਦ",
+  "addedLinesOne": "+1 ਲਾਈਨ",
+  "removedLinesOne": "−1 ਲਾਈਨ"
 }

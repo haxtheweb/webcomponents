@@ -8,5 +8,18 @@
   "search": "検索",
   "toggleDarkMode": "ダークモードの切り替え",
   "pageNavigation": "ページナビゲーション",
-  "lastUpdated": "最終更新"
+  "lastUpdated": "最終更新",
+  "viewFullPhoto": "写真を全体表示",
+  "moreFrom": "{title} の他の記事",
+  "filterLinks": "リンクを絞り込む",
+  "noMatches": "一致するリンクはありません。",
+  "slideLeft": "前のスライド",
+  "slideRight": "次のスライド",
+  "slideUp": "1 階層上へ",
+  "slideDown": "1 階層下へ",
+  "slideCount": "スライド {at} / {of}",
+  "linkedFrom": "リンク元",
+  "linksTo": "リンク先",
+  "noLinks": "まだありません。",
+  "connections": "つながり"
 }

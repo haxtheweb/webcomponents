@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Sernavê xeta demê",
-        "description": "Sernavek ji bo demnameyê."
+        "description": "Sernavek ji bo demnameyê.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Danasîna Demnameyê",
-        "description": "Nivîsa vebijarkî ku demnameyê dide nasîn."
+        "description": "Nivîsa vebijarkî ku demnameyê dide nasîn.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Bûyerên Demnameyê",
-        "description": "Bûyerên di demnameyê de"
+        "description": "Bûyerên di demnameyê de",
+        "properties": [
+          {
+            "title": "Sernavê bûyerê",
+            "description": "Sernavê bûyerê.",
+            "property": "heading"
+          },
+          {
+            "title": "Hûrgiliyên bûyerê",
+            "description": "Nivîsa sereke ya bi hûrgiliyên bûyerê.",
+            "property": "details"
+          },
+          {
+            "title": "Wêneyê bûyerê",
+            "description": "Rêya wêneyê.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Nivîsa alt a wêneyê bûyerê",
+            "description": "Nivîsa alt a wêneyê (ji bo gihîştinê).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Rengê Balkêş",
-        "description": "Rengekî balkêş ê vebijarkî."
+        "description": "Rengekî balkêş ê vebijarkî.",
+        "property": "accentColor"
       }
     ]
   }

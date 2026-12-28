@@ -188,5 +188,7 @@
   "selectedOnSave": "Selecionado, aplica-se ao salvar",
   "nothingAtAddressBefore": "Não há site nem página em",
   "nothingAtAddressAfter": ". Pode ter sido digitado errado, ou o site pode estar arquivado. Seus sites estão abaixo.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Mudar o endereço de um site…",
+  "changeASiteAddressName": "Mudar o endereço de um site"
 }

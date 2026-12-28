@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Företagets öppettider",
+    "description": "Om det är öppet nu, och veckan. Följer blocket med företagsuppgifter."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Rubrik",
+        "description": "Visas ovanför öppettiderna.",
+        "property": "heading"
+      },
+      {
+        "title": "Bara öppet eller stängt nu",
+        "description": "Utelämna veckan.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

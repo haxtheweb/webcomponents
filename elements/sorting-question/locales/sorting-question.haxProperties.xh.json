@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Umbuzo",
-        "description": "Isihloko sombuzo."
+        "description": "Isihloko sombuzo.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Uyilo",
         "description": "Uluhlu: iimpendulo zibekwe enye phantsi kwenye ngemiqolo. Iikhadi zemifanekiso: umqolo wamakhadi oqhubekela kumgca olandelayo, ngalinye linomfanekiso walo namaqhosha okuhambisa phambili / emva.",
         "options": {
           "": "Uluhlu",
           "cards": "Iikhadi zemifanekiso"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Iimpendulo",
-        "description": "Ulandelelwano lweempendulo luchaza ulandelelwano oluchanekileyo."
+        "description": "Ulandelelwano lweempendulo luchaza ulandelelwano oluchanekileyo.",
+        "properties": [
+          {
+            "title": "Impendulo",
+            "property": "label"
+          },
+          {
+            "title": "Umfanekiso",
+            "description": "Umfanekiso oboniswa nale mpendulo.",
+            "property": "image"
+          },
+          {
+            "title": "Umbhalo we-alt woMfanekiso",
+            "description": "Umbhalo ongenayo womfanekiso.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Iyagobeka",
-        "description": "Bonisa lo mbuzo njengomqolo ovulekayo uvalwe. Ukuvula omnye kuvala eminye imibuzo egobekayo ekufutshane."
+        "description": "Bonisa lo mbuzo njengomqolo ovulekayo uvalwe. Ukuvula omnye kuvala eminye imibuzo egobekayo ekufutshane.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qala igoqiwe",
-        "description": "Xa igobeka, qala njengomqolo ovaliweyo obonisa umbuzo kuphela kunye nesimo sawo."
+        "description": "Xa igobeka, qala njengomqolo ovaliweyo obonisa umbuzo kuphela kunye nesimo sawo.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Ifomathi yokumakisha",
-        "description": "OER Schema: ifomathi yokumakisha yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa)."
+        "description": "OER Schema: ifomathi yokumakisha yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Injongo yokufunda",
-        "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo."
+        "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Igama lekwizi",
-        "description": "Igama lekwizi elisetyenziselwa ukuchonga kwe-xAPI kwiinkqubo zohlalutyo."
+        "description": "Igama lekwizi elisetyenziselwa ukuchonga kwe-xAPI kwiinkqubo zohlalutyo.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ikhosi",
-        "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona."
+        "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona.",
+        "property": "forCourse"
       }
     ]
   }

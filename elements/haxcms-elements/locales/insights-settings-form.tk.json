@@ -1,0 +1,9 @@
+{
+  "save": "Ýatda saklamak",
+  "saving": "Ýatda saklanýar…",
+  "useDefaults": "Deslapky bahalary ulan",
+  "saved": "Ýatda saklandy",
+  "saveFailed": "Bu sazlamalary ýatda saklap bolmady.",
+  "wholeNumber": "{label}: {min} bilen {max} aralygynda bitin san",
+  "daysOption": "{n} gün"
+}

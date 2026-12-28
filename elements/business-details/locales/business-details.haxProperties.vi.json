@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Thông tin doanh nghiệp",
+    "description": "Giờ mở cửa, địa chỉ, điện thoại và liên kết đặt hàng của một doanh nghiệp nhỏ. Đặt một lần ở chân trang là hiện trên mọi trang."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Tên doanh nghiệp",
+        "description": "Tên trên bảng hiệu.",
+        "property": "name"
+      },
+      {
+        "title": "Loại hình doanh nghiệp",
+        "description": "Cho công cụ tìm kiếm biết đây là gì.",
+        "options": {
+          "LocalBusiness": "Doanh nghiệp địa phương",
+          "Restaurant": "Nhà hàng",
+          "CafeOrCoffeeShop": "Quán cà phê",
+          "Bakery": "Tiệm bánh",
+          "BarOrPub": "Quán bar hoặc quán rượu",
+          "Store": "Cửa hàng",
+          "HairSalon": "Tiệm làm tóc hoặc cắt tóc",
+          "AutoRepair": "Sửa chữa ô tô",
+          "ExerciseGym": "Phòng tập hoặc studio",
+          "HomeAndConstructionBusiness": "Dịch vụ gia đình",
+          "ProfessionalService": "Dịch vụ chuyên nghiệp"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Giờ mở cửa",
+        "description": "Ghi ngày rồi đến giờ, ngăn các mục bằng dấu chấm phẩy: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Dùng dấu phẩy nếu mở cửa hai đợt trong ngày.",
+        "property": "hours"
+      },
+      {
+        "title": "Múi giờ",
+        "description": "Múi giờ áp dụng cho giờ mở cửa, ví dụ America/New_York. Dùng để cho biết hiện có đang mở cửa không.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Điện thoại",
+        "description": "Hiển thị đúng như đã viết, chạm vào để gọi.",
+        "property": "phone"
+      },
+      {
+        "title": "Email",
+        "description": "Địa chỉ để mọi người viết thư đến.",
+        "property": "email"
+      },
+      {
+        "title": "Địa chỉ đường phố",
+        "description": "Số nhà và tên đường.",
+        "property": "street"
+      },
+      {
+        "title": "Thành phố",
+        "description": "Thị trấn hoặc thành phố.",
+        "property": "city"
+      },
+      {
+        "title": "Bang hoặc tỉnh",
+        "description": "Viết như trên thư từ.",
+        "property": "region"
+      },
+      {
+        "title": "Mã bưu chính",
+        "description": "Mã ZIP hoặc mã bưu chính.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Liên kết đặt hàng hoặc đặt chỗ",
+        "description": "Nơi mọi người đặt hàng, đặt bàn hoặc đặt lịch.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Chữ trên nút đặt hàng",
+        "description": "Ví dụ Đặt hàng trực tuyến hoặc Đặt bàn.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Liên kết đánh giá",
+        "description": "Nơi mọi người đọc và viết đánh giá về bạn, chẳng hạn trang của bạn trên Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Trang đánh giá",
+        "description": "Tên của trang đó, ví dụ Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

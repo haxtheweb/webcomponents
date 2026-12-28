@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Kifejezés",
-        "description": "A szó vagy kifejezés, amelyre kattintva az olvasók látják a meghatározását."
+        "description": "A szó vagy kifejezés, amelyre kattintva az olvasók látják a meghatározását.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Meghatározás",
-        "description": "A kifejezésre kattintáskor megjelenő meghatározás."
+        "description": "A kifejezésre kattintáskor megjelenő meghatározás.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Felugró panel",
-        "description": "A meghatározás megjelenítése felugró panelen a szövegbe ágyazás helyett."
+        "description": "A meghatározás megjelenítése felugró panelen a szövegbe ágyazás helyett.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Hivatkozások",
-        "description": "A kifejezéshez tartozó kiegészítő hivatkozások listája."
+        "description": "A kifejezéshez tartozó kiegészítő hivatkozások listája.",
+        "properties": [
+          {
+            "title": "Hivatkozás címe",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

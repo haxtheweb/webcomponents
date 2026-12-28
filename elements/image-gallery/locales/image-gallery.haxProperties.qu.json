@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Rikch'a galería",
-    "description": "Rikch'akunata k'uchu k'uchupi, pirqa hinapi utaq diapositivakunapi rikuchiq galería."
+    "description": "Rikch'akunata rejilla, masonry, hunt'asqa siq'i utaq diapositiva hina rikuchiq galería."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Rikuchiy modo",
         "description": "Galeríapi rikch'akunata imayna rikuchinapaq.",
         "options": {
           "grid": "K'uchu k'uchu",
           "masonry": "Pirqa hina",
+          "rows": "Hunt'asqa siq'ikuna",
           "gallery": "Galería"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Kunan índice",
-        "description": "Galería modopi qallarinapaq kunan rikch'apa índicen."
+        "description": "Galería modopi qallarinapaq kunan rikch'apa índicen.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Siq'ikuna",
-        "description": "Galeriapi siq'ikuna. Kaypi mana allichasqachu: raphip siq'inin kayta llamk'achin yachanapaq mayqin bloquekuna ukhuman churakunman."
+        "description": "Galeriapi siq'ikuna. Kaypi mana allichasqachu: raphip siq'inin kayta llamk'achin yachanapaq mayqin bloquekuna ukhuman churakunman.",
+        "slot": ""
       }
     ]
   }

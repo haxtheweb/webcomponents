@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "หัวข้อภารกิจ"
+        "title": "หัวข้อภารกิจ",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "ภารกิจ",
-        "description": "พรอมต์บนหน้าจอเริ่มต้น"
+        "description": "พรอมต์บนหน้าจอเริ่มต้น",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "แนวคิด",
-        "description": "เก็บอันที่ดี กระโดดข้ามอันที่ไม่ดี"
+        "description": "เก็บอันที่ดี กระโดดข้ามอันที่ไม่ดี",
+        "properties": [
+          {
+            "title": "ชื่อ",
+            "property": "label"
+          },
+          {
+            "title": "ดีหรือไม่ดี",
+            "options": {
+              "good": "ดี",
+              "bad": "ไม่ดี"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "เหตุผลที่ดีหรือไม่ดี",
+            "description": "แสดงเมื่อตัวละครพบสิ่งนี้ และแสดงอีกครั้งในสรุป",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "ความยาวของการวิ่งเป็นวินาที",
-        "description": "การวิ่งใช้เวลาประมาณเท่าไรที่ความเร็วปกติ"
+        "description": "การวิ่งใช้เวลาประมาณเท่าไรที่ความเร็วปกติ",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "หลังจบเกม",
-        "description": "ไม่บังคับ แทนที่กล่องคัดลอกพรอมต์บนแผงสรุปด้วยเนื้อหาของคุณเอง เช่น ขั้นตอนถัดไปหรือลิงก์"
+        "description": "ไม่บังคับ แทนที่กล่องคัดลอกพรอมต์บนแผงสรุปด้วยเนื้อหาของคุณเอง เช่น ขั้นตอนถัดไปหรือลิงก์",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "ปุ่มเพิ่มเติมหลังจบเกม",
-        "description": "ไม่บังคับ ปุ่มหรือลิงก์ที่แสดงข้างปุ่มเล่นอีกครั้งบนแผงสรุป"
+        "description": "ไม่บังคับ ปุ่มหรือลิงก์ที่แสดงข้างปุ่มเล่นอีกครั้งบนแผงสรุป",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "ค่าเริ่มต้นของตัวละคร",
-        "description": "ข้อความอะไรก็ได้ ค่าเริ่มต้นเดียวกันจะสร้างตัวละครเดิมเสมอ เป็นค่าเดียวกับที่อวาตาร์ HAX ใช้"
+        "description": "ข้อความอะไรก็ได้ ค่าเริ่มต้นเดียวกันจะสร้างตัวละครเดิมเสมอ เป็นค่าเดียวกับที่อวาตาร์ HAX ใช้",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "ใช้ตัวละครของผู้ที่ลงชื่อเข้าใช้",
-        "description": "เมื่อมีคนลงชื่อเข้าใช้ HAX ตัวละครจะหน้าตาเหมือนอวาตาร์ของเขาเอง คนอื่นจะเห็นตัวละครจากค่าเริ่มต้นด้านบน"
+        "description": "เมื่อมีคนลงชื่อเข้าใช้ HAX ตัวละครจะหน้าตาเหมือนอวาตาร์ของเขาเอง คนอื่นจะเห็นตัวละครจากค่าเริ่มต้นด้านบน",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "หมวกของตัวละคร",
         "options": {
           "none": "ไม่มี",
@@ -62,40 +80,41 @@
           "party": "ปาร์ตี้",
           "pirate": "โจรสลัด",
           "watermelon": "แตงโม"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "คะแนนผ่าน",
-        "description": "ตัวเลขจาก 0 ถึง 1 ส่งไปพร้อมเหตุการณ์ความคืบหน้าเมื่อเสร็จสิ้นเป็นเกณฑ์ความสำเร็จ"
+        "description": "ตัวเลขจาก 0 ถึง 1 ส่งไปพร้อมเหตุการณ์ความคืบหน้าเมื่อเสร็จสิ้นเป็นเกณฑ์ความสำเร็จ",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "หัวข้อตอนจบ"
+        "title": "หัวข้อตอนจบ",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "ข้อความตอนจบ"
+        "title": "ข้อความตอนจบ",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "บรรทัดเหนือพรอมต์"
+        "title": "บรรทัดเหนือพรอมต์",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "พรอมต์ที่ให้คัดลอก"
+        "title": "พรอมต์ที่ให้คัดลอก",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "ชื่อเกม",
-        "description": "ตั้งชื่อเกมนี้ในเหตุการณ์ความคืบหน้าและมาร์กอัป OER Schema"
+        "description": "ตั้งชื่อเกมนี้ในเหตุการณ์ความคืบหน้าและมาร์กอัป OER Schema",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "รหัสเกม",
-        "description": "ไม่บังคับ ใช้แยกเกมนี้ออกจากเกมอื่นในหน้าเดียวกันในเหตุการณ์ความคืบหน้า"
+        "description": "ไม่บังคับ ใช้แยกเกมนี้ออกจากเกมอื่นในหน้าเดียวกันในเหตุการณ์ความคืบหน้า",
+        "property": "gameId"
       }
     ]
   }

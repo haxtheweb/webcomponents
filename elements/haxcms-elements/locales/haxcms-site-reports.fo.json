@@ -19,5 +19,7 @@
   "noScreen": "Henda síðan er ikki tøk enn.",
   "scannedKept": "Kannaði {pages} síður í tínum kaga {when}. Henda frágreiðingin verður ikki goymd; heimasíðukortið hjá tær varðveitir síðukanningina.",
   "scannedOneKept": "Kannaði 1 síðu í tínum kaga {when}. Henda frágreiðingin verður ikki goymd; heimasíðukortið hjá tær varðveitir síðukanningina.",
-  "pageCheckTotals": "Síðukanning av hesum síðum, sum heimasíðukortið hjá tær telur: {fix} at rætta, {check} at endurskoða"
+  "pageCheckTotals": "Síðukanning av hesum síðum, sum heimasíðukortið hjá tær telur: {fix} at rætta, {check} at endurskoða",
+  "scannedSaved": "{pages} síður skannaðar í tínum kaga {when}. Samanteljingarnar eru goymdar saman við fyrru skanningunum av heimasíðuni.",
+  "scannedOneSaved": "1 síða skannað í tínum kaga {when}. Samanteljingarnar eru goymdar saman við fyrru skanningunum av heimasíðuni."
 }

@@ -138,5 +138,7 @@
   "undoAction": "Geri al: {action}",
   "undone": "Geri alındı: {action}",
   "unlockedPage": "{title} kilidi açıldı",
-  "withSubpages": "{count} alt səhifə ilə"
+  "withSubpages": "{count} alt səhifə ilə",
+  "pageCountOne": "1 səhifə",
+  "unpublished": "Dərc edilməyib"
 }

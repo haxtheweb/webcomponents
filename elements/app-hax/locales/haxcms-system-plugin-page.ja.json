@@ -36,5 +36,9 @@
   "close": "閉じる",
   "levelInfo": "情報",
   "levelWarn": "警告",
-  "levelError": "エラー"
+  "levelError": "エラー",
+  "leaveTitle": "変更を保存せずに移動しますか?",
+  "leaveText": "この画面で行った変更は保存されていません。",
+  "stay": "とどまる",
+  "discardAndLeave": "変更を破棄"
 }

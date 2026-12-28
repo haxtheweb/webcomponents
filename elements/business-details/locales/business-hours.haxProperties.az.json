@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Biznesin iş saatları",
+    "description": "Hazırda açıq olub-olmadığı və həftəlik saatlar. Biznes təfərrüatları blokunu izləyir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Başlıq",
+        "description": "Saatların üstündə göstərilir.",
+        "property": "heading"
+      },
+      {
+        "title": "Yalnız indi açıq və ya bağlı olduğu",
+        "description": "Həftəni göstərmə.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

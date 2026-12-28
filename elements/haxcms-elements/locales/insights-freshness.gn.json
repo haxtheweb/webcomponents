@@ -87,5 +87,13 @@
   "remindersText": "Ñemomandu'a kuatiarogue ndojepokóiva {days} ára aja.",
   "remindersTextYear": "Ñemomandu'a kuatiarogue ndojepokóiva peteĩ ary aja.",
   "timelineDatesHint": "Araka'épa ojejapo ha oñemoambue paha peteĩteĩ kuatiarogue",
-  "noDatedChanges": "Ndaipóri gueteri ñemoambue ára reheguáva"
+  "noDatedChanges": "Ndaipóri gueteri ñemoambue ára reheguáva",
+  "needsServer": "Oikotevẽ peteĩ servidor",
+  "remindersHelp": "Campanilla ne mba'apohápe he'i ndéve kuatiarogue oñemosarambíva noñeñongatúiramo kóicha pukukue.",
+  "remindLabel": "Chemomandu'a kuatiarogue noñeñongatúi rehe",
+  "remindOff": "Araka'eve",
+  "remind90": "3 jasy",
+  "remind180": "6 jasy",
+  "remind365": "Peteĩ ary",
+  "remind730": "2 ary"
 }

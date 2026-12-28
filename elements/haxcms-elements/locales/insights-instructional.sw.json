@@ -59,8 +59,20 @@
   "showFewer": "Onyesha chache",
   "comingSoon": "Inakuja hivi karibuni",
   "thresholds": "Viwango vya kikomo",
-  "thresholdsTitle": "Viwango vya kikomo vimewekwa kwa sasa.",
+  "thresholdsTitle": "Kinachohesabiwa kuwa kirefu mno, chepesi mno au cha zamani mno",
   "thresholdsInUse": "Ukuta wa maandishi una zaidi ya aya {perHeading} kwa kila kichwa; ukurasa mrefu una aya {longPage} au zaidi; ukurasa mwembamba una chini ya maneno {thinWords}.",
   "thresholdsBody": "Vitaweza kurekebishwa kwa kila tovuti.",
-  "noWeeks": "Hakuna sehemu zilizopewa majina ya wiki."
+  "noWeeks": "Hakuna sehemu zilizopewa majina ya wiki.",
+  "needsServer": "Inahitaji seva",
+  "changeThresholds": "Badilisha",
+  "perHeadingLabel": "Aya kwa kila kichwa",
+  "perHeadingHelp": "Zaidi ya hizi ni ukuta wa maandishi",
+  "longPageLabel": "Aya kwenye ukurasa mrefu",
+  "longPageHelp": "Idadi hii au zaidi",
+  "thinLabel": "Maneno kwenye ukurasa wenye maudhui machache",
+  "thinHelp": "Chini ya haya",
+  "oldLabel": "Miaka hadi ukurasa uwe wa zamani",
+  "oldHelp": "Inatumika katika Uchangamfu",
+  "veryOldLabel": "Miaka hadi ukurasa uwe wa zamani sana",
+  "veryOldHelp": "Si mapema kuliko wa zamani"
 }

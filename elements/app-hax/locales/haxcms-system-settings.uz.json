@@ -89,7 +89,7 @@
   "info": "Maʼlumot",
   "comingSoon": "Tez orada",
   "systemSettings": "Tizim sozlamalari",
-  "systemSettingsDescription": "Ishlash holati, toʻplamlar, mavzular, ruxsat etilgan bloklar, integratsiyalar, media standartlari, konfiguratsiya standartlari va global maxsus kod uchun tizim darajasidagi boshqaruvlar.",
+  "systemSettingsDescription": "Ishlash holati, toʻplamlar, mavzular, ruxsat etilgan bloklar, media standart sozlamalari, konfiguratsiya standart sozlamalari va umumiy maxsus kod uchun tizim darajasidagi boshqaruv.",
   "loadingSkeletonOptions": "Toʻplam parametrlari yuklanmoqda…",
   "dragDropSkeleton": "Foydalanuvchi toʻplamlariga qoʻshish uchun toʻplamning JSON faylini sudrab tashlang.",
   "uploadEndpointUnavailable": "Bu backend uchun yuklash manzili mavjud emas.",

@@ -59,8 +59,20 @@
   "showFewer": "Näita vähem",
   "comingSoon": "Tulekul",
   "thresholds": "Lävendid",
-  "thresholdsTitle": "Lävendid on praegu fikseeritud.",
+  "thresholdsTitle": "Mida loetakse liiga pikaks, liiga napiks või liiga vanaks",
   "thresholdsInUse": "Tekstimüüris on üle {perHeading} lõigu pealkirja kohta; pikal lehel on {longPage} või rohkem lõiku; õhukesel lehel on alla {thinWords} sõna.",
   "thresholdsBody": "Neid saab tulevikus saidi kaupa reguleerida.",
-  "noWeeks": "Ühtegi jaotist pole nimetatud nädalaks."
+  "noWeeks": "Ühtegi jaotist pole nimetatud nädalaks.",
+  "needsServer": "Vajab serverit",
+  "changeThresholds": "Muuda",
+  "perHeadingLabel": "Lõike pealkirja kohta",
+  "perHeadingHelp": "Sellest rohkem on tekstimüür",
+  "longPageLabel": "Lõike pikal lehel",
+  "longPageHelp": "Nii palju või rohkem",
+  "thinLabel": "Sõnu napil lehel",
+  "thinHelp": "Sellest vähem",
+  "oldLabel": "Aastaid, kuni leht on vana",
+  "oldHelp": "Kasutatakse vaates Värskus",
+  "veryOldLabel": "Aastaid, kuni leht on väga vana",
+  "veryOldHelp": "Mitte varem kui vana"
 }

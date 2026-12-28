@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Attēlu galerija",
-    "description": "Galerija, kas attēlo attēlus režģa, mūra vai slaidrādes izkārtojumā."
+    "description": "Galerija, kas rāda attēlus režģa, mūrējuma, pilnu rindu vai slīdrādes izkārtojumā."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Attēlošanas režīms",
         "description": "Kā attēlot attēlus galerijā.",
         "options": {
           "grid": "Režģis",
           "masonry": "Mūris",
+          "rows": "Pilnas rindas",
           "gallery": "Galerija"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktīvais indekss",
-        "description": "Aktīvā attēla indekss, ar kuru sākt galerijas režīmā."
+        "description": "Aktīvā attēla indekss, ar kuru sākt galerijas režīmā.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Attēli",
-        "description": "Galerijas attēli. Šeit netiek rediģēts: lapas struktūra to izmanto, lai zinātu, kurus blokus var tajā nomest."
+        "description": "Galerijas attēli. Šeit netiek rediģēts: lapas struktūra to izmanto, lai zinātu, kurus blokus var tajā nomest.",
+        "slot": ""
       }
     ]
   }

@@ -37,6 +37,7 @@
   "schema": "Contrats de schéma",
   "rel": "Relations",
   "dragHint": "Faites glisser pour déplacer · pincez ou Ctrl + molette pour zoomer",
+  "tileKeys": "Les flèches permettent de passer d’une tuile à l’autre",
   "prerelease": "Préversion",
   "planned": "Prévu",
   "gap": "Écart",

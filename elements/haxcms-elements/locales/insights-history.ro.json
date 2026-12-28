@@ -1,0 +1,11 @@
+{
+  "noScans": "Încă nicio scanare salvată. Scanează întregul site pentru a salva prima.",
+  "oneScan": "Prima scanare salvată pe {date}. Schimbările apar după o scanare într-o altă zi.",
+  "since": "din {date}",
+  "noChange": "Nicio schimbare",
+  "better": "mai bine",
+  "worse": "mai rău",
+  "table": "Toate scanările salvate",
+  "tableRecent": "Ultimele {n} scanări salvate",
+  "date": "Dată"
+}

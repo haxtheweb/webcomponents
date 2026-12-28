@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Daftar harga",
+    "description": "Barang dan harganya, disusun seperti menu cetak."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Judul",
+        "description": "Nama bagian daftar ini, seperti Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Baris di bawah judul",
+        "description": "Sesuatu yang berlaku untuk semua isinya, seperti Semua pizza berukuran 14 inci.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolom",
+        "description": "Dua kolom pada layar lebar.",
+        "options": {
+          "1": "Satu",
+          "2": "Dua"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

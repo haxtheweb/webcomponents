@@ -56,5 +56,7 @@
   "siteArchived": "സൈറ്റ് ആർക്കൈവ് ചെയ്തു: {title}",
   "restoreSiteTitle": "{title} പുനഃസ്ഥാപിക്കണോ?",
   "restoreSiteMessage": "{title} നിങ്ങളുടെ സജീവ സൈറ്റുകളിലേക്ക് തിരികെ പോകും.",
-  "restoreSiteConfirm": "സൈറ്റ് പുനഃസ്ഥാപിക്കുക"
+  "restoreSiteConfirm": "സൈറ്റ് പുനഃസ്ഥാപിക്കുക",
+  "changeAddress": "വിലാസം മാറ്റുക",
+  "siteAddressChanged": "വിലാസം മാറ്റി: {title}"
 }

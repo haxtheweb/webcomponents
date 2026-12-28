@@ -89,7 +89,7 @@
   "info": "Informo",
   "comingSoon": "Baldaŭ",
   "systemSettings": "Sistemaj agordoj",
-  "systemSettingsDescription": "Sistemnivelaj regiloj por rultempa stato, ilaroj, etosoj, permesitaj blokoj, integriĝoj, aŭdvidaĵaj defaŭltoj, agordaj defaŭltoj kaj ĉiea propra kodo.",
+  "systemSettingsDescription": "Sistemnivelaj regiloj por rultempa stato, Ilaroj, etosoj, permesitaj blokoj, aŭdvidaĵaj defaŭltoj, agordaj defaŭltoj kaj ĉiea propra kodo.",
   "loadingSkeletonOptions": "Ŝargante ilarajn opciojn…",
   "dragDropSkeleton": "Ŝovu kaj demetu ilaran JSON-dosieron por aldoni ĝin al uzantaj ilaroj.",
   "uploadEndpointUnavailable": "Alŝuta finpunkto ne disponeblas por ĉi tiu backend.",

@@ -1,0 +1,15 @@
+{
+  "hours": "Delovni čas",
+  "visit": "Obiščite nas",
+  "contact": "Kontakt",
+  "openUntil": "Odprto do {time}",
+  "opensToday": "Zaprto, odpremo ob {time}",
+  "opensTomorrow": "Zaprto, odpremo jutri ob {time}",
+  "opensOn": "Zaprto, odpremo: {day} ob {time}",
+  "closed": "Zaprto",
+  "getDirections": "Navodila za pot",
+  "mapOf": "Zemljevid: {place}",
+  "nothingYet": "Na to stran ali v nogo dodajte blok Podatki o podjetju in tukaj se prikažejo njegovi podatki.",
+  "readReviews": "Preberite naše ocene",
+  "readReviewsOn": "Preberite naše ocene na {site}"
+}

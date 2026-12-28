@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL ohun-èlò",
-        "description": "Àdírẹ́sì ojú-ìwé wẹ́ẹ̀bù tí a fẹ́ fi sínú."
+        "description": "Àdírẹ́sì ojú-ìwé wẹ́ẹ̀bù tí a fẹ́ fi sínú.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Gíga",
-        "description": "Gíga ojú-ìwé tí a fi sínú."
+        "description": "Gíga ojú-ìwé tí a fi sínú.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Ìbú",
-        "description": "Ìbú ojú-ìwé tí a fi sínú."
+        "description": "Ìbú ojú-ìwé tí a fi sínú.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fáìlì olùpèsè ilé-ìwádìí",
+        "description": "Fún ilé-ìwádìí aṣàwákiri: fáìlì olùpèsè, àdírẹ́sì tí ó parí pẹ̀lú /.well-known/lab-supplier.json. Lẹ́yìn náà lo Ṣàyẹ̀wò àwọn ilé-ìwádìí nínú búlọ́ọ̀kù láti yan ọ̀kan. Àwọn akẹ́kọ̀ọ́ rí ohun tí ilé-ìwádìí nílò wọ́n sì bẹ̀rẹ̀ rẹ̀ fúnra wọn.",
+        "property": "manifest"
+      },
+      {
+        "title": "Ilé-ìwádìí",
+        "description": "Yóò kún nígbà tí o bá yan ilé-ìwádìí kan nínú búlọ́ọ̀kù.",
+        "property": "lab"
+      },
+      {
+        "title": "Ẹ̀yà ilé-ìwádìí",
+        "description": "Pa ilé-ìwádìí mọ́ ní ẹ̀yà kan, bíi 1.2.0. Fi sílẹ̀ ní òfo fún ẹ̀yà rẹ̀ lọ́wọ́lọ́wọ́.",
+        "property": "version"
+      },
+      {
         "title": "Gba fọ́ọ̀mù láàyè",
-        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú fi fọ́ọ̀mù ránṣẹ́."
+        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú fi fọ́ọ̀mù ránṣẹ́.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Gba pop-up láàyè",
-        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú ṣí pop-up àti táàbù tuntun."
+        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú ṣí pop-up àti táàbù tuntun.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Gba àpótí ìjíròrò láàyè",
-        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú fi àpótí ìkìlọ̀, ìjẹ́rìísí àti ìtẹ̀wé hàn."
+        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú fi àpótí ìkìlọ̀, ìjẹ́rìísí àti ìtẹ̀wé hàn.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Gba ìgbàsílẹ̀ láàyè",
-        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú gba fáìlì sílẹ̀."
+        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú gba fáìlì sílẹ̀.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Gba àwọn áàpù lórí kọ̀ǹpútà yìí láàyè",
-        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú béèrè láti dé àwọn áàpù lórí kọ̀ǹpútà tàbí nẹ́tíwọ̀ọ̀kì àlejò fúnra rẹ̀, bíi AI ìbílẹ̀. Ẹ̀rọ aṣàwákiri yóò kọ́kọ́ béèrè lọ́wọ́ àlejò."
+        "description": "Jẹ́ kí ojú-ìwé tí a fi sínú béèrè láti dé àwọn áàpù lórí kọ̀ǹpútà tàbí nẹ́tíwọ̀ọ̀kì àlejò fúnra rẹ̀, bíi AI ìbílẹ̀. Ẹ̀rọ aṣàwákiri yóò kọ́kọ́ béèrè lọ́wọ́ àlejò.",
+        "property": "localNetwork"
       }
     ]
   }

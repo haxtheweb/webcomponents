@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Picha",
-        "description": "Ongeza picha kwenye ushuhuda."
+        "description": "Ongeza picha kwenye ushuhuda.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Jina Kamili",
-        "description": "Jina la mtu anayetoa ushuhuda."
+        "description": "Jina la mtu anayetoa ushuhuda.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Wadhifa au Cheo cha Kazi",
-        "description": "Wadhifa au cheo cha kazi cha mtu."
+        "description": "Wadhifa au cheo cha kazi cha mtu.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Nukuu",
-        "description": "Nukuu kutoka kwa mwandishi wa ushuhuda."
+        "description": "Nukuu kutoka kwa mwandishi wa ushuhuda.",
+        "slot": ""
+      },
+      {
+        "title": "Nyota",
+        "description": "Nyota alizotoa mtu huyo, kutoka 1 hadi 5. Acha wazi ikiwa hakuna.",
+        "property": "rating"
+      },
+      {
+        "title": "Ilikotoka",
+        "description": "Tovuti au gazeti ambako nukuu imetoka.",
+        "property": "source"
+      },
+      {
+        "title": "Kiungo cha asili",
+        "description": "Anwani ya nukuu mahali ilipochapishwa mara ya kwanza.",
+        "property": "link"
       }
     ]
   }

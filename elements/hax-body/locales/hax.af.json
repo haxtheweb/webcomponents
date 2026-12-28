@@ -152,6 +152,8 @@
   "typeForQuickActions": "Tik '/' vir vinnige aksies",
   "addBlockHere": "Voeg 'n blok hier by (/)",
   "leaveEditingHint": "Redigering. Tab spring teks in. Om die redigeerarea te verlaat, druk Escape en dan Tab.",
+  "blockAdded": "{block} bygevoeg",
+  "blocksAdded": "Blokke bygevoeg: {count}",
   "uploadSuccessful": "Oplaai suksesvol!",
   "cantHandleLinkType": "Jammer, HAX weet nog nie hoe om daardie soort skakel te hanteer nie.",
   "pickHowToPresent": "Kies hoe om hierdie {type} aan te bied",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Sjabloon \"{title}\" gestoor met 1 lêer ({where})",
   "templateSavedInWithFiles": "Sjabloon \"{title}\" gestoor met {count} lêers ({where})",
   "templateSavedInWithoutFiles": "Sjabloon \"{title}\" gestoor ({where}), maar nie die lêers nie: {message}",
-  "uploadTooLarge": "die lêer is {size} MB, en hierdie werf aanvaar lêers tot {max} MB"
+  "uploadTooLarge": "die lêer is {size} MB, en hierdie werf aanvaar lêers tot {max} MB",
+  "whatShouldHappenWithImages": "Wat moet met hierdie prente gebeur?",
+  "imagesDropCancelled": "Die prente is na jou werflêers opgelaai maar nie op die bladsy geplaas nie.",
+  "noBlocksMatch": "Geen blokke pas by \"{text}\" nie",
+  "blocksShown": "Blokke gewys: {count}",
+  "openFolderTitle": "Maak gids oop",
+  "openFolder": "Maak gids {name} oop",
+  "folderEmpty": "Hierdie gids is leeg. Los lêers hierbo om hulle hier op te laai.",
+  "folderFiles": "{n} lêers",
+  "uploadToFolder": "Laai na gids op"
 }

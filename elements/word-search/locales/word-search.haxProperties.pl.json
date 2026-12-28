@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tytuł",
-        "description": "Co uczący się mają znaleźć, wyświetlane w nagłówku."
+        "description": "Co uczący się mają znaleźć, wyświetlane w nagłówku.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Słowa",
-        "description": "Słowa do ukrycia. Spacje i interpunkcja są pomijane w siatce. Słowa, które się nie mieszczą, są wypisywane podczas edycji i pomijane dla uczących się."
+        "description": "Słowa do ukrycia. Spacje i interpunkcja są pomijane w siatce. Słowa, które się nie mieszczą, są wypisywane podczas edycji i pomijane dla uczących się.",
+        "properties": [
+          {
+            "title": "Słowo",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Rozmiar siatki",
-        "description": "Liter na bok, od 4 do 16. Pozostaw puste, aby dopasować do najdłuższego słowa (do 12). Powyżej 12 na telefonie przewija się w bok."
+        "description": "Liter na bok, od 4 do 16. Pozostaw puste, aby dopasować do najdłuższego słowa (do 12). Powyżej 12 na telefonie przewija się w bok.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Słowa ukośne",
-        "description": "Ukrywaj słowa także ukośnie. Trudniejsze."
+        "description": "Ukrywaj słowa także ukośnie. Trudniejsze.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Słowa od tyłu",
-        "description": "Ukrywaj także słowa zapisane od tyłu. Trudniejsze."
+        "description": "Ukrywaj także słowa zapisane od tyłu. Trudniejsze.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Kolor akcentu",
-        "description": "Opcjonalny kolor etykiety nagłówka, wybranej pierwszej litery i przycisku."
+        "description": "Opcjonalny kolor etykiety nagłówka, wybranej pierwszej litery i przycisku.",
+        "property": "accentColor"
       }
     ]
   }

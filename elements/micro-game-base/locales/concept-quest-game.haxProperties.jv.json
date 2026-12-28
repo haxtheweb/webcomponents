@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Judhul quest"
+        "title": "Judhul quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Petualangan",
-        "description": "Prompt sing katon ing layar wiwitan. Kandhanana pemain tujuwane lelungan iki."
+        "description": "Prompt sing katon ing layar wiwitan. Kandhanana pemain tujuwane lelungan iki.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Konsep",
-        "description": "Saben konsep yaiku omah karo monster."
+        "description": "Saben konsep yaiku omah karo monster.",
+        "properties": [
+          {
+            "title": "Jeneng",
+            "property": "label"
+          },
+          {
+            "title": "Tembung cekak sing ditampilake sawise kuncine dibukak",
+            "property": "link"
+          },
+          {
+            "title": "Apa kuwi",
+            "description": "Ditampilake nalika omah kabukak lan ing dhaptar tinjauan.",
+            "property": "text"
+          },
+          {
+            "title": "Pitakonan",
+            "description": "Ditakokake nalika konsep nemokake sampeyan. Kosongake kanggo takon katrangan endi sing cocog.",
+            "property": "question"
+          },
+          {
+            "title": "Pilihan, siji saben baris",
+            "description": "Pasang wangsulan sing BENER ing baris kapisan. Game bakal ngacak.",
+            "property": "choices"
+          },
+          {
+            "title": "Pitulung sawise wangsulan salah",
+            "property": "hint"
+          },
+          {
+            "title": "Pranala sinau luwih akeh",
+            "description": "Ora wajib. Diwiwiti https:// utawa /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Label tengah",
-        "description": "Gagasan sing dadi kesimpulan saka kabeh konsep."
+        "description": "Gagasan sing dadi kesimpulan saka kabeh konsep.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Sawise game",
-        "description": "Opsional. Ngganti kothak salin prompt ing panel pungkasan nganggo isimu dhewe, kayata langkah sabanjure utawa tautan."
+        "description": "Opsional. Ngganti kothak salin prompt ing panel pungkasan nganggo isimu dhewe, kayata langkah sabanjure utawa tautan.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Tombol tambahan sawise game",
-        "description": "Opsional. Tombol utawa tautan sing katon ing sandhinge Main maneh ing panel pungkasan."
+        "description": "Opsional. Tombol utawa tautan sing katon ing sandhinge Main maneh ing panel pungkasan.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Ati",
-        "description": "Wangsulan salah sadurunge konsep lolos."
+        "description": "Wangsulan salah sadurunge konsep lolos.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Seed karakter",
-        "description": "Teks apa wae. Seed sing padha mesthi nggawe karakter sing padha. Iki seed sing padha karo sing dienggo avatar HAX."
+        "description": "Teks apa wae. Seed sing padha mesthi nggawe karakter sing padha. Iki seed sing padha karo sing dienggo avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Gunakake karakter wong sing wis mlebu",
-        "description": "Yen ana wong mlebu ing HAX, karakter katon kaya avatar dheweke dhewe. Wong liya weruh seed ing ndhuwur."
+        "description": "Yen ana wong mlebu ing HAX, karakter katon kaya avatar dheweke dhewe. Wong liya weruh seed ing ndhuwur.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Topi karakter",
         "options": {
           "none": "Ora ana",
@@ -67,37 +100,38 @@
           "party": "Pesta",
           "pirate": "Bajak laut",
           "watermelon": "Semangka"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Judhul pungkasan"
+        "title": "Judhul pungkasan",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Pesen pungkasan"
+        "title": "Pesen pungkasan",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Baris ing ndhuwur prompt",
-        "description": "Kosongna kanggo baris standar."
+        "description": "Kosongna kanggo baris standar.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt kanggo disalin",
-        "description": "Katon ing panel pungkasan nganggo tombol salin. Busaken kanggo ndhelikake kothak."
+        "description": "Katon ing panel pungkasan nganggo tombol salin. Busaken kanggo ndhelikake kothak.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Jeneng game",
-        "description": "Menehi jeneng game iki ing acara kemajuan lan markup OER Schema."
+        "description": "Menehi jeneng game iki ing acara kemajuan lan markup OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID game",
-        "description": "Opsional. Mbedakake game iki saka liyane ing kaca ing acara kemajuan."
+        "description": "Opsional. Mbedakake game iki saka liyane ing kaca ing acara kemajuan.",
+        "property": "gameId"
       }
     ]
   }

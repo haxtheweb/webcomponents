@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Název"
+        "title": "Název",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Datum zahájení"
+        "title": "Datum zahájení",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Datum ukončení (volitelné)"
+        "title": "Datum ukončení (volitelné)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Související dovednosti",
-        "description": "Výběrem tlačítka + začněte přidávat dovednosti"
+        "description": "Výběrem tlačítka + začněte přidávat dovednosti",
+        "properties": [
+          {
+            "title": "Dovednost",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

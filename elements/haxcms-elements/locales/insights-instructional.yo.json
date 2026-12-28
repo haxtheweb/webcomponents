@@ -59,8 +59,20 @@
   "showFewer": "Fi díẹ̀ hàn",
   "comingSoon": "Ó ń bọ̀ láìpẹ́",
   "thresholds": "Àwọn ààlà",
-  "thresholdsTitle": "Àwọn ààlà kò ṣeé yí padà fún báyìí.",
+  "thresholdsTitle": "Ohun tí a kà sí gígùn jù, tínrín jù tàbí gbó jù",
   "thresholdsInUse": "Ògiri ọ̀rọ̀ ní ìpínrọ̀ tó ju {perHeading} lọ fún àkọlé kọ̀ọ̀kan; ojú-ìwé gígùn ní ìpínrọ̀ {longPage} tàbí jù bẹ́ẹ̀ lọ; ojú-ìwé tínínrín kò tó ọ̀rọ̀ {thinWords}.",
   "thresholdsBody": "A ó lè ṣàtúnṣe wọn fún ojú-òpó kọ̀ọ̀kan.",
-  "noWeeks": "Kò sí apá kankan tí a dárúkọ gẹ́gẹ́ bí ọ̀sẹ̀."
+  "noWeeks": "Kò sí apá kankan tí a dárúkọ gẹ́gẹ́ bí ọ̀sẹ̀.",
+  "needsServer": "Ó nílò olùpèsè",
+  "changeThresholds": "Yí padà",
+  "perHeadingLabel": "Ìpínrọ̀ fún àkọlé kọ̀ọ̀kan",
+  "perHeadingHelp": "Tí ó bá ju èyí lọ, ògiri ọ̀rọ̀ ni",
+  "longPageLabel": "Ìpínrọ̀ lórí ojú-ìwé gígùn",
+  "longPageHelp": "Iye yìí tàbí jù bẹ́ẹ̀ lọ",
+  "thinLabel": "Ọ̀rọ̀ lórí ojú-ìwé tínrín",
+  "thinHelp": "Kéré ju èyí lọ",
+  "oldLabel": "Ọdún títí ojú-ìwé yóò fi gbó",
+  "oldHelp": "A lò ó nínú Ìtúnṣe tuntun",
+  "veryOldLabel": "Ọdún títí ojú-ìwé yóò fi gbó gan-an",
+  "veryOldHelp": "Kò gbọdọ̀ ṣáájú gbígbó"
 }

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Bild",
-        "description": "E Bild zum Testimonial derbäisetzen."
+        "description": "E Bild zum Testimonial derbäisetzen.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Vollen Numm",
-        "description": "Numm vun der Persoun, déi d'Testimonial gëtt."
+        "description": "Numm vun der Persoun, déi d'Testimonial gëtt.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Positioun oder Beruffstitel",
-        "description": "Positioun oder Beruffstitel vun der Persoun."
+        "description": "Positioun oder Beruffstitel vun der Persoun.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Zitat",
-        "description": "Zitat vum Auteur vum Testimonial."
+        "description": "Zitat vum Auteur vum Testimonial.",
+        "slot": ""
+      },
+      {
+        "title": "Stären",
+        "description": "Stären, déi d'Persoun ginn huet, vun 1 bis 5. Eidel loosse fir keng.",
+        "property": "rating"
+      },
+      {
+        "title": "Wouhier et kënnt",
+        "description": "De Site oder d'Zeitung, aus där d'Zitat staamt.",
+        "property": "source"
+      },
+      {
+        "title": "Link op d'Original",
+        "description": "Adress vum Zitat, wou et als éischt publizéiert gouf.",
+        "property": "link"
       }
     ]
   }

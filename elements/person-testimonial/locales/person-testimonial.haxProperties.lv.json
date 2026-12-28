@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Attēls",
-        "description": "Pievienot atsauksmei attēlu."
+        "description": "Pievienot atsauksmei attēlu.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Pilns vārds",
-        "description": "Atsauksmes sniedzēja vārds."
+        "description": "Atsauksmes sniedzēja vārds.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Amats",
-        "description": "Personas amats."
+        "description": "Personas amats.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citāts",
-        "description": "Atsauksmes autora citāts."
+        "description": "Atsauksmes autora citāts.",
+        "slot": ""
+      },
+      {
+        "title": "Zvaigznes",
+        "description": "Personas piešķirtās zvaigznes, no 1 līdz 5. Atstājiet tukšu, ja nav.",
+        "property": "rating"
+      },
+      {
+        "title": "No kurienes tas ir",
+        "description": "Vietne vai izdevums, no kura ņemts citāts.",
+        "property": "source"
+      },
+      {
+        "title": "Saite uz oriģinālu",
+        "description": "Citāta adrese vietā, kur tas pirmoreiz publicēts.",
+        "property": "link"
       }
     ]
   }

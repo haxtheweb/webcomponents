@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Cuileáil athruithe do charachtair?",
   "discardCharacterMessage": "Tá athruithe gan sábháil ar do charachtar. Má dhúnann tú anois, fágfar é mar a bhí.",
   "discardChanges": "Cuileáil athruithe",
-  "keepEditing": "Lean ort ag eagarthóireacht"
+  "keepEditing": "Lean ort ag eagarthóireacht",
+  "language": "Teanga",
+  "workbenchLanguage": "Teanga an bhinse oibre",
+  "languageHelp": "Leanann an binse oibre teanga do bhrabhsálaí mura roghnaíonn tú ceann anseo. Coinníonn gach suíomh a theanga féin, atá socraithe ina shocruithe SEO.",
+  "languageFollowing": "Ag leanúint theanga do bhrabhsálaí.",
+  "useBrowserLanguage": "Úsáid teanga mo bhrabhsálaí"
 }

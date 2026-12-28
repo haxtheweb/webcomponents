@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "פֿראַגע",
-        "description": "פֿראַגע אויף וועלכער די באַניצער זאָלן ענטפֿערן."
+        "description": "פֿראַגע אויף וועלכער די באַניצער זאָלן ענטפֿערן.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "ענטפֿערס"
+        "title": "ענטפֿערס",
+        "properties": [
+          {
+            "title": "ריכטיק",
+            "description": "צי דער ענטפֿער איז ריכטיק.",
+            "property": "correct"
+          },
+          {
+            "title": "ענטפֿער",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "צוזאַמענפֿאַלטבאַר",
-        "description": "ווײַז דעם פֿראַגע ווי אַ שורה וואָס עפֿנט זיך און פֿאַרמאַכט זיך. אַן עפֿענען פֿון איינע פֿאַרמאַכט די אַנדערע צוזאַמענפֿאַלטבאַרע פֿראַגעס לעבן איר."
+        "description": "ווײַז דעם פֿראַגע ווי אַ שורה וואָס עפֿנט זיך און פֿאַרמאַכט זיך. אַן עפֿענען פֿון איינע פֿאַרמאַכט די אַנדערע צוזאַמענפֿאַלטבאַרע פֿראַגעס לעבן איר.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "הייב אָן צוזאַמענגעפֿאַלטן",
-        "description": "ווען עס איז צוזאַמענפֿאַלטבאַר, הייב אָן ווי אַ פֿאַרמאַכטע שורה וואָס ווײַזט נאָר די פֿראַגע און איר סטאַטוס."
+        "description": "ווען עס איז צוזאַמענפֿאַלטבאַר, הייב אָן ווי אַ פֿאַרמאַכטע שורה וואָס ווײַזט נאָר די פֿראַגע און איר סטאַטוס.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "צייכענונג־פֿאָרמאַט",
-        "description": "OER Schema: צייכענונג־פֿאָרמאַט פֿאַר דער אָפּשאַצונג (למשל פּונקטן, אות, פּראָצענט, דורכפֿירונג)."
+        "description": "OER Schema: צייכענונג־פֿאָרמאַט פֿאַר דער אָפּשאַצונג (למשל פּונקטן, אות, פּראָצענט, דורכפֿירונג).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "לערן־ציל",
-        "description": "OER Schema: לערן־ציל פֿאַרבונדן מיט דער אָפּשאַצונג."
+        "description": "OER Schema: לערן־ציל פֿאַרבונדן מיט דער אָפּשאַצונג.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "נאָמען פֿון דעם קוויז",
-        "description": "קוויז־נאָמען פֿאַר xAPI־אידענטיפֿיקאַציע אין אַנאַליטיק־סיסטעמען."
+        "description": "קוויז־נאָמען פֿאַר xAPI־אידענטיפֿיקאַציע אין אַנאַליטיק־סיסטעמען.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "קורס",
-        "description": "OER Schema: קורס פֿאַר וועלכן די אָפּשאַצונג איז באַשטימט."
+        "description": "OER Schema: קורס פֿאַר וועלכן די אָפּשאַצונג איז באַשטימט.",
+        "property": "forCourse"
       }
     ]
   }

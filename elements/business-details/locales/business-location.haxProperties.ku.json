@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Cihê karsaziyê",
+    "description": "Navnîşan, girêdaneke rêwerziyan û nexşeyek. Li pey bloka Hûrgiliyên karsaziyê diçe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sernav",
+        "description": "Li jor navnîşanê tê nîşandan.",
+        "property": "heading"
+      },
+      {
+        "title": "Nexşeyê nîşan nede",
+        "description": "Tenê navnîşan û rêwerziyan nîşan bide.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

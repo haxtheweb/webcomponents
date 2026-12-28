@@ -56,5 +56,7 @@
   "siteArchived": "Webhely archiválva: {title}",
   "restoreSiteTitle": "Visszaállítja ezt: {title}?",
   "restoreSiteMessage": "{title} visszakerül az aktív webhelyei közé.",
-  "restoreSiteConfirm": "Webhely visszaállítása"
+  "restoreSiteConfirm": "Webhely visszaállítása",
+  "changeAddress": "Cím módosítása",
+  "siteAddressChanged": "A cím módosult: {title}"
 }

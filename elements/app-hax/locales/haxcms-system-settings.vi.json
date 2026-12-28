@@ -89,7 +89,7 @@
   "info": "Thông tin",
   "comingSoon": "Sắp ra mắt",
   "systemSettings": "Cài đặt hệ thống",
-  "systemSettingsDescription": "Các điều khiển cấp hệ thống cho trạng thái môi trường chạy, bộ mẫu, giao diện, khối được phép, tích hợp, mặc định phương tiện, mặc định cấu hình và mã tùy chỉnh toàn cục.",
+  "systemSettingsDescription": "Điều khiển cấp hệ thống cho trạng thái vận hành, bộ mẫu, giao diện, khối được phép, mặc định phương tiện, mặc định cấu hình và mã tùy chỉnh toàn cục.",
   "loadingSkeletonOptions": "Đang tải tùy chọn bộ mẫu…",
   "dragDropSkeleton": "Kéo thả tệp JSON của bộ mẫu để thêm vào bộ mẫu của người dùng.",
   "uploadEndpointUnavailable": "Điểm cuối tải lên không khả dụng cho backend này.",

@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Preisliste",
+    "description": "Dinge und was sie kosten, gesetzt wie eine gedruckte Speisekarte."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Überschrift",
+        "description": "Der Name dieses Teils der Liste, etwa Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Zeile unter der Überschrift",
+        "description": "Etwas, das für alles darin gilt, etwa „Alle Pizzen sind 14 Zoll groß“.",
+        "property": "intro"
+      },
+      {
+        "title": "Spalten",
+        "description": "Zwei Spalten auf breiten Bildschirmen.",
+        "options": {
+          "1": "Eine",
+          "2": "Zwei"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

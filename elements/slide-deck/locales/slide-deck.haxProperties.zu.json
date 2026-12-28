@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Isimemezelo seqoqo lezilayidi",
-        "description": "Faka ifayela le-.pptx futhi lizoguqulwa ngokuzenzakalelayo libe yiqoqo lezilayidi. Le nkambu isethwa endleleni ye-deck.json ewumphumela."
+        "description": "Faka ifayela le-.pptx futhi lizoguqulwa ngokuzenzakalelayo libe yiqoqo lezilayidi. Le nkambu isethwa endleleni ye-deck.json ewumphumela.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Ukulandisa",
-        "description": "Qopha noma ulayishe lokho okushoyo phezu kweslayidi ngasinye, nefayela lemibhalo-ngezansi le-WebVTT ongalikhetha. Shiya isilayidi singenalutho uma sizichaza sona."
+        "description": "Qopha noma ulayishe lokho okushoyo phezu kweslayidi ngasinye, nefayela lemibhalo-ngezansi le-WebVTT ongalikhetha. Shiya isilayidi singenalutho uma sizichaza sona.",
+        "properties": [
+          {
+            "title": "Isilayidi",
+            "property": "title"
+          },
+          {
+            "title": "Umsindo",
+            "description": "Kurekhode lapha noma ulayishe i-mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Ifayela lemibhalo engezansi (WebVTT)",
+            "description": "Uyazikhethela: imibhalo engezansi enesikhathi evela efayeleni le-.vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Imizuzwana kumaslayidi angenakulandisa",
-        "description": "Isikhathi islayidi esingenalutho oluqoshiwe esihlala ngaso uma inkulumo idlala. Ku-10 uma kushiywe kungenalutho."
+        "description": "Isikhathi islayidi esingenalutho oluqoshiwe esihlala ngaso uma inkulumo idlala. Ku-10 uma kushiywe kungenalutho.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Isakhiwo sokulandisa",
         "description": "Lapho isidlali sokulandisa sihlala khona: ngaphansi kweslayidi, noma eceleni kwaso ezikrinini ezibanzi nasesikrinini esigcwele. Abafundi bangakushintsha ku-Isakhiwo.",
         "options": {
           "below": "Ngaphansi kweslayidi",
           "side": "Eceleni kweslayidi"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "I-ID yedekhi",
-        "description": "Kudingeka kuphela uma ikhasi linedekhi engaphezu kweyodwa, ukuze izixhumanisi zamaslayidi zihlukane"
+        "description": "Kudingeka kuphela uma ikhasi linedekhi engaphezu kweyodwa, ukuze izixhumanisi zamaslayidi zihlukane",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Vumela ukulanda",
-        "description": "Bonisa inkinobho yokulanda ifayela le-PowerPoint loqobo ezilawulini zesidlali"
+        "description": "Bonisa inkinobho yokulanda ifayela le-PowerPoint loqobo ezilawulini zesidlali",
+        "property": "downloadable"
       }
     ]
   }

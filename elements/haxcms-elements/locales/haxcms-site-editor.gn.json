@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Ñembosako'i ko kundahára oñongatuva'ekue {title}-pe g̃uarã oñembogue. Kuatiarogue ñongatupyre opyta oĩháicha.",
   "keptEditsDiscarded": "Ojemombo {title} ñembosako'i ndojeñongatúiva",
   "pageNotSaved": "Ko kuatiarogue ndojeñongatúi: mohendaha ndaikatúi oñongatu. Nde ñembosako'i oñeñongatu ko kundahárape.",
-  "pageNotSavedReason": "Ko kuatiarogue ndojeñongatúi: {reason} Nde ñembosako'i oñeñongatu ko kundahárape."
+  "pageNotSavedReason": "Ko kuatiarogue ndojeñongatúi: {reason} Nde ñembosako'i oñeñongatu ko kundahárape.",
+  "createdPages": "{count} kuatiarogue oñemoheñói",
+  "pageMovedUp": "Kuatiarogue ojupi",
+  "pageMovedDown": "Kuatiarogue oguejy",
+  "pageMovedIn": "Kuatiarogue oike peteĩ nivel",
+  "pageMovedOut": "Kuatiarogue osẽ peteĩ nivel",
+  "pageMoved": "Kuatiarogue oñemova",
+  "regionsNotShown": "{theme} nohechaukái ko'ã tendaguasu: {regions}. Ipype oĩva oñeñongatu, ha ojehecha jey peteĩ ñemohenda oguerekóvape.",
+  "seeRegions": "Ehecha tendakuéra"
 }

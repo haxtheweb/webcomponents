@@ -36,5 +36,9 @@
   "close": "Cerrar",
   "levelInfo": "Información",
   "levelWarn": "Advertencia",
-  "levelError": "Error"
+  "levelError": "Error",
+  "leaveTitle": "¿Salir con cambios sin guardar?",
+  "leaveText": "Lo que cambiaste en esta pantalla no se ha guardado.",
+  "stay": "Quedarme",
+  "discardAndLeave": "Descartar cambios"
 }

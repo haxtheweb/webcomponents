@@ -6,6 +6,9 @@
   "next": "अगला",
   "nextSites": "अगली साइटें",
   "viewNextSites": "कैरोसेल में अगली साइटें देखें",
+  "sitesShown": "दिखाई गई साइटें: {count}",
+  "sitesFailed": "आपकी साइटें लोड नहीं हो सकीं।",
+  "tryAgain": "फिर से कोशिश करें",
   "noResults": "कोई परिणाम नहीं",
   "noResultsCreateNewSite": "कोई परिणाम नहीं, नई साइट बनाएँ!",
   "noArchivedSites": "कोई संग्रहीत साइट नहीं"

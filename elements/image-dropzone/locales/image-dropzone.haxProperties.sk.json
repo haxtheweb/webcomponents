@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Obrázok",
-        "description": "Obrázok, na ktorý študenti umiestňujú štítky."
+        "description": "Obrázok, na ktorý študenti umiestňujú štítky.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatívny text",
-        "description": "Opisuje obrázok pre ľudí, ktorí ho nevidia. Neprezrádzajte, kam štítky patria."
+        "description": "Opisuje obrázok pre ľudí, ktorí ho nevidia. Neprezrádzajte, kam štítky patria.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Názov obrázka",
-        "description": "Krátky viditeľný názov obrázka zobrazený nad ním."
+        "description": "Krátky viditeľný názov obrázka zobrazený nad ním.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Otázka",
-        "description": "Čo majú študenti so štítkami urobiť."
+        "description": "Čo majú študenti so štítkami urobiť.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Štítky a zóny",
-        "description": "Každá položka je štítok, ktorý môžu študenti umiestniť. Dajte štítku názov zóny, aby sa jeho zóna objavila na obrázku; štítok bez názvu zóny je navyše a nepatrí nikam. Čísla zón sú percentá obrázka."
+        "description": "Každá položka je štítok, ktorý môžu študenti umiestniť. Dajte štítku názov zóny, aby sa jeho zóna objavila na obrázku; štítok bez názvu zóny je navyše a nepatrí nikam. Čísla zón sú percentá obrázka.",
+        "properties": [
+          {
+            "title": "Označenie",
+            "description": "Text, ktorý žiaci umiestňujú.",
+            "property": "label"
+          },
+          {
+            "title": "Názov zóny",
+            "description": "Ako čítačky obrazovky nazývajú zónu tohto označenia, napríklad Horný pás. Opíšte, kde je, nie čo tam patrí. Pri označení navyše nechajte prázdne.",
+            "property": "zone"
+          },
+          {
+            "title": "Zľava (%)",
+            "description": "Vzdialenosť zóny od ľavého okraja obrázka.",
+            "property": "x"
+          },
+          {
+            "title": "Zhora (%)",
+            "description": "Vzdialenosť zóny od horného okraja obrázka.",
+            "property": "y"
+          },
+          {
+            "title": "Šírka (%)",
+            "description": "Šírka zóny.",
+            "property": "width"
+          },
+          {
+            "title": "Výška (%)",
+            "description": "Výška zóny.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Popisok",
-        "description": "Voliteľný popisok zobrazený pod obrázkom."
+        "description": "Voliteľný popisok zobrazený pod obrázkom.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pokusy",
-        "description": "Koľkokrát môže študent kontrolovať. 0 znamená neobmedzene."
+        "description": "Koľkokrát môže študent kontrolovať. 0 znamená neobmedzene.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Zamiešať štítky",
-        "description": "Pri každej návšteve zobraziť štítky v inom poradí."
+        "description": "Pri každej návšteve zobraziť štítky v inom poradí.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Zbaliteľné",
-        "description": "Zobraziť túto otázku ako riadok, ktorý sa otvára a zatvára. Otvorením jednej sa zatvoria ostatné zbaliteľné otázky vedľa nej."
+        "description": "Zobraziť túto otázku ako riadok, ktorý sa otvára a zatvára. Otvorením jednej sa zatvoria ostatné zbaliteľné otázky vedľa nej.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Začať zbalené",
-        "description": "Ak je zbaliteľná, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav."
+        "description": "Ak je zbaliteľná, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formát hodnotenia",
-        "description": "OER Schema: formát hodnotenia tohto hodnotenia (napr. body, známka, percentá, dokončenie)."
+        "description": "OER Schema: formát hodnotenia tohto hodnotenia (napr. body, známka, percentá, dokončenie).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Vzdelávací cieľ",
-        "description": "OER Schema: vzdelávací cieľ spojený s týmto hodnotením."
+        "description": "OER Schema: vzdelávací cieľ spojený s týmto hodnotením.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Názov kvízu",
-        "description": "Názov kvízu použitý na identifikáciu xAPI v analytických systémoch."
+        "description": "Názov kvízu použitý na identifikáciu xAPI v analytických systémoch.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurz",
-        "description": "OER Schema: kurz, pre ktorý je toto hodnotenie určené."
+        "description": "OER Schema: kurz, pre ktorý je toto hodnotenie určené.",
+        "property": "forCourse"
       }
     ]
   }

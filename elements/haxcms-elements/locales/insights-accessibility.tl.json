@@ -107,5 +107,8 @@
   "wcagChecksHint": "Mga pagsusuri sa mga naka-save na pahina at setting ng site",
   "wcag22Caption": "Mga success criteria ng WCAG 2.2 AA",
   "fileMissing": "Nawawala ang file",
-  "fileMissingReason": "Hindi nakita ang file ng larawan sa address na ito. I-upload ito sa Mga File o ayusin ang address sa pahina."
+  "fileMissingReason": "Hindi nakita ang file ng larawan sa address na ito. I-upload ito sa Mga File o ayusin ang address sa pahina.",
+  "captionsYoutubeNote": "video na may caption; suriin ang mga awtomatiko",
+  "captionsNotAsked": "hindi pa nahahanap",
+  "noYoutube": "walang video sa YouTube na hahanapin"
 }

@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Sernavê gerê"
+        "title": "Sernavê gerê",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Geşt",
-        "description": "Pêşniyara ku li ser dîmenê destpêkê tê nîşandan. Ji lîstikvan re bêje ev rêwîtî ji bo çi ye."
+        "description": "Pêşniyara ku li ser dîmenê destpêkê tê nîşandan. Ji lîstikvan re bêje ev rêwîtî ji bo çi ye.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Têgeh",
-        "description": "Her têgeh malek e bi cinawirekî."
+        "description": "Her têgeh malek e bi cinawirekî.",
+        "properties": [
+          {
+            "title": "Nav",
+            "property": "label"
+          },
+          {
+            "title": "Hevoka kurt a ku piştî vekirina kilîtê tê nîşandan",
+            "property": "link"
+          },
+          {
+            "title": "Ew çi ye",
+            "description": "Dema mal vedibe û di lîsteya dubarekirinê de tê nîşandan.",
+            "property": "text"
+          },
+          {
+            "title": "Pirs",
+            "description": "Dema têgeh te dibîne tê pirsîn. Vala bihêle da ku were pirsîn kîjan danasîn ya wê ye.",
+            "property": "question"
+          },
+          {
+            "title": "Vebijark, li her rêzê yek",
+            "description": "Bersiva RAST deyne rêza yekem. Lîstik wan tevlihev dike.",
+            "property": "choices"
+          },
+          {
+            "title": "Serişte piştî bersiveke şaş",
+            "property": "hint"
+          },
+          {
+            "title": "Girêdana bêtir hînbûnê",
+            "description": "Vebijarkî. Bi https:// an / dest pê dike",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Nîşana navendê",
-        "description": "Ew raman ku hemû têgeh pê digihin hev."
+        "description": "Ew raman ku hemû têgeh pê digihin hev.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Piştî lîstikê",
-        "description": "Bijarte. Qutiya kopîkirina pêşniyarê li ser panela dawiyê bi naveroka te ya xwe diguherîne, wek gavek din an lînkek."
+        "description": "Bijarte. Qutiya kopîkirina pêşniyarê li ser panela dawiyê bi naveroka te ya xwe diguherîne, wek gavek din an lînkek.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Bişkokên zêde piştî lîstikê",
-        "description": "Bijarte. Bişkok an lînkên ku li kêleka Dîsa bilîze li ser panela dawiyê têne nîşandan."
+        "description": "Bijarte. Bişkok an lînkên ku li kêleka Dîsa bilîze li ser panela dawiyê têne nîşandan.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Dil",
-        "description": "Bersivên şaş berî ku têgeh birevê."
+        "description": "Bersivên şaş berî ku têgeh birevê.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Tovê karakterê",
-        "description": "Her nivîsek. Heman tov her gav heman karakterî çêdike. Ev heman tov e ku avatara HAX bikar tîne."
+        "description": "Her nivîsek. Heman tov her gav heman karakterî çêdike. Ev heman tov e ku avatara HAX bikar tîne.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Karakterê kesê têketî bikar bîne",
-        "description": "Gava kesek têketî HAX be, karakter mîna avatara wî/wê ya xwe xuya dike. Yên din tovê jorîn dibînin."
+        "description": "Gava kesek têketî HAX be, karakter mîna avatara wî/wê ya xwe xuya dike. Yên din tovê jorîn dibînin.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Kumê karakterê",
         "options": {
           "none": "Tune",
@@ -67,37 +100,38 @@
           "party": "Aheng",
           "pirate": "Deryadizî",
           "watermelon": "Zebeş"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Sernavê dawiyê"
+        "title": "Sernavê dawiyê",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Peyama dawiyê"
+        "title": "Peyama dawiyê",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Rêzika li jora pêşniyarê",
-        "description": "Ji bo rêzika bingehîn vala bihêle."
+        "description": "Ji bo rêzika bingehîn vala bihêle.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Pêşniyara ku bê kopîkirin",
-        "description": "Li ser panela dawiyê bi bişkokeke kopîkirinê tê nîşandan. Paqij bike da ku qutî veşartî bimîne."
+        "description": "Li ser panela dawiyê bi bişkokeke kopîkirinê tê nîşandan. Paqij bike da ku qutî veşartî bimîne.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Navê lîstikê",
-        "description": "Vê lîstikê di bûyerên pêşveçûnê û nîşankirina OER Schema de nav dike."
+        "description": "Vê lîstikê di bûyerên pêşveçûnê û nîşankirina OER Schema de nav dike.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID ya lîstikê",
-        "description": "Bijarte. Di bûyerên pêşveçûnê de vê lîstikê ji yên din ên li ser rûpelê cuda dike."
+        "description": "Bijarte. Di bûyerên pêşveçûnê de vê lîstikê ji yên din ên li ser rûpelê cuda dike.",
+        "property": "gameId"
       }
     ]
   }

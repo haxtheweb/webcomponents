@@ -149,5 +149,10 @@
   "yesterday": "Երեկ",
   "restoreRecordedMessage": "Էջի խմբագրումը վերականգնվեց՝ {title}, {when}-ի տարբերակը",
   "savedWithOtherPages": "Պահպանվել է այլ էջերի փոփոխությունների հետ միասին",
-  "pageNotInSite": "Էջ, որն այլևս կայքում չէ"
+  "pageNotInSite": "Էջ, որն այլևս կայքում չէ",
+  "opFile": "Ֆայլի փոփոխություն",
+  "addedWordsOne": "+1 բառ",
+  "removedWordsOne": "−1 բառ",
+  "addedLinesOne": "+1 տող",
+  "removedLinesOne": "−1 տող"
 }

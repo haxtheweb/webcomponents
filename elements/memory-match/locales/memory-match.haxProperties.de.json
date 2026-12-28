@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Die Aufgabenstellung in der Kopfzeile, zum Beispiel: Ordne den Begriff seiner Aufgabe zu."
+        "description": "Die Aufgabenstellung in der Kopfzeile, zum Beispiel: Ordne den Begriff seiner Aufgabe zu.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Paare",
-        "description": "Jedes Paar besteht aus zwei zusammengehörigen Karten, meist einem Begriff und seiner Bedeutung. Eine Seite braucht Text, ein Bild oder beides."
+        "description": "Jedes Paar besteht aus zwei zusammengehörigen Karten, meist einem Begriff und seiner Bedeutung. Eine Seite braucht Text, ein Bild oder beides.",
+        "properties": [
+          {
+            "title": "Text der ersten Karte",
+            "description": "Zum Beispiel der Begriff.",
+            "property": "a"
+          },
+          {
+            "title": "Bild der ersten Karte",
+            "description": "Optionales kleines Bild.",
+            "property": "aImage"
+          },
+          {
+            "title": "Beschreibung des Bildes der ersten Karte",
+            "description": "Alternativtext für das Bild. Erforderlich, wenn die Karte keinen Text hat.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Text der zweiten Karte",
+            "description": "Zum Beispiel die Bedeutung.",
+            "property": "b"
+          },
+          {
+            "title": "Bild der zweiten Karte",
+            "description": "Optionales kleines Bild.",
+            "property": "bImage"
+          },
+          {
+            "title": "Beschreibung des Bildes der zweiten Karte",
+            "description": "Alternativtext für das Bild. Erforderlich, wenn die Karte keinen Text hat.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Akzentfarbe",
-        "description": "Optionale Farbe für den Kopfzeilen-Chip, die Kartenrückseiten und die Schaltfläche."
+        "description": "Optionale Farbe für den Kopfzeilen-Chip, die Kartenrückseiten und die Schaltfläche.",
+        "property": "accentColor"
       }
     ]
   }

@@ -149,5 +149,10 @@
   "yesterday": "Düýn",
   "restoreRecordedMessage": "Sahypanyň wersiýasy dikeldildi: {title}, {when} wersiýasy",
   "savedWithOtherPages": "Beýleki sahypalardaky üýtgeşmeler bilen bilelikde ýatda saklandy",
-  "pageNotInSite": "Indi saýtda bolmadyk sahypa"
+  "pageNotInSite": "Indi saýtda bolmadyk sahypa",
+  "opFile": "Faýl üýtgeşmesi",
+  "addedWordsOne": "+1 söz",
+  "removedWordsOne": "−1 söz",
+  "addedLinesOne": "+1 setir",
+  "removedLinesOne": "−1 setir"
 }

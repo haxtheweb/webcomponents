@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Okwu",
-        "description": "Okwu ma ọ bụ nkebi ahịrịokwu ndị na-agụ akwụkwọ na-pịa iji hụ nkọwa ya."
+        "description": "Okwu ma ọ bụ nkebi ahịrịokwu ndị na-agụ akwụkwọ na-pịa iji hụ nkọwa ya.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Nkọwa",
-        "description": "Nkọwa a na-egosi mgbe a pịrị okwu ahụ."
+        "description": "Nkọwa a na-egosi mgbe a pịrị okwu ahụ.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Igbe mpụta",
-        "description": "Gosi nkọwa ahụ n'igbe mpụta kama n'ahịrị."
+        "description": "Gosi nkọwa ahụ n'igbe mpụta kama n'ahịrị.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Njikọ",
-        "description": "Ndepụta njikọ mgbakwunye jikọtara na okwu a."
+        "description": "Ndepụta njikọ mgbakwunye jikọtara na okwu a.",
+        "properties": [
+          {
+            "title": "Aha njikọ",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

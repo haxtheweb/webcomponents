@@ -188,5 +188,7 @@
   "selectedOnSave": "არჩეულია, ამოქმედდება შენახვისას",
   "nothingAtAddressBefore": "საიტი ან გვერდი არ არსებობს მისამართზე",
   "nothingAtAddressAfter": ". შესაძლოა არასწორად არის აკრეფილი, ან საიტი დაარქივებულია. თქვენი საიტები ქვემოთაა.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "საიტის მისამართის შეცვლა…",
+  "changeASiteAddressName": "საიტის მისამართის შეცვლა"
 }

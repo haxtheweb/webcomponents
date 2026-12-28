@@ -13,5 +13,10 @@
   "sendHelpSite": "Wehe ʻo ia i kahi issue hou ma ka waihona o kēia pūnaewele. Hiki iā ʻoe ke nānā ma mua o ka hoʻouna ʻana.",
   "sendHelpHax": "Wehe ʻo ia i kahi issue hou ma haxtheweb/issues. Hiki iā ʻoe ke nānā ma mua o ka hoʻouna ʻana.",
   "already": "Ua hōʻike ʻia mua?",
-  "picked": "Koho ʻia: {what}"
+  "picked": "Koho ʻia: {what}",
+  "move": "Neʻe i kēia papa",
+  "moveHelp": "E kauo e neʻe. Neʻe pū nā pihi pua iā ia; hoʻihoʻi ʻo Home iā ia.",
+  "collapse": "Pelu i kēia papa",
+  "expand": "Hohola i kēia papa",
+  "lensesOff": "Ua pio nā aniani, no laila hana ka ʻaoʻao e like me ka mea mau. E hoʻā i nā aniani e koho i nā ʻāpana o ka ʻaoʻao."
 }

@@ -138,5 +138,7 @@
   "undoAction": "Скасувати: {action}",
   "undone": "Скасовано: {action}",
   "unlockedPage": "{title} розблоковано",
-  "withSubpages": "з підсторінками ({count})"
+  "withSubpages": "з підсторінками ({count})",
+  "pageCountOne": "1 сторінка",
+  "unpublished": "Неопубліковано"
 }

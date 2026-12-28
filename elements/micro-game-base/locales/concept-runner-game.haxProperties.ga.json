@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Ceannteideal an chuardaigh"
+        "title": "Ceannteideal an chuardaigh",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Cuardach",
-        "description": "An leid ar an scáileán tosaigh."
+        "description": "An leid ar an scáileán tosaigh.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Coincheapa",
-        "description": "Gabhtar na cinn mhaithe, léimtear thar na cinn dhroch."
+        "description": "Gabhtar na cinn mhaithe, léimtear thar na cinn dhroch.",
+        "properties": [
+          {
+            "title": "Ainm",
+            "property": "label"
+          },
+          {
+            "title": "Maith nó olc",
+            "options": {
+              "good": "Maith",
+              "bad": "Olc"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Cén fáth a bhfuil sé maith nó olc",
+            "description": "Taispeántar é nuair a bhuaileann an carachtar leis agus arís san achoimre.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Fad an reatha i soicindí",
-        "description": "Thart ar chomh fada is a mhaireann an rith ar luas gnáth."
+        "description": "Thart ar chomh fada is a mhaireann an rith ar luas gnáth.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Tar éis an chluiche",
-        "description": "Roghnach. Cuireann sé d'ábhar féin in ionad an bhosca cóipeála leide ar an bpainéal deiridh, mar chéim eile nó nasc."
+        "description": "Roghnach. Cuireann sé d'ábhar féin in ionad an bhosca cóipeála leide ar an bpainéal deiridh, mar chéim eile nó nasc.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Cnaipí breise tar éis an chluiche",
-        "description": "Roghnach. Cnaipí nó naisc a thaispeántar le hais Imir arís ar an bpainéal deiridh."
+        "description": "Roghnach. Cnaipí nó naisc a thaispeántar le hais Imir arís ar an bpainéal deiridh.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Síol an charachtair",
-        "description": "Aon téacs. Cruthaíonn an síol céanna an carachtar céanna i gcónaí. Is é seo an síol céanna a úsáideann avatar HAX."
+        "description": "Aon téacs. Cruthaíonn an síol céanna an carachtar céanna i gcónaí. Is é seo an síol céanna a úsáideann avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Úsáid carachtar an duine atá sínithe isteach",
-        "description": "Nuair a bhíonn duine éigin sínithe isteach in HAX, bíonn cuma a avatar féin ar an gcarachtar. Feiceann gach duine eile an síol thuas."
+        "description": "Nuair a bhíonn duine éigin sínithe isteach in HAX, bíonn cuma a avatar féin ar an gcarachtar. Feiceann gach duine eile an síol thuas.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hata an charachtair",
         "options": {
           "none": "Ceann ar bith",
@@ -62,40 +80,41 @@
           "party": "Cóisir",
           "pirate": "Foghlaí mara",
           "watermelon": "Mealbhacan uisce"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Scór pasála",
-        "description": "Uimhir ó 0 go 1. Seoltar é leis an bhfeidhm dul chun cinn chríochnaithe mar thairseach rathúlachta."
+        "description": "Uimhir ó 0 go 1. Seoltar é leis an bhfeidhm dul chun cinn chríochnaithe mar thairseach rathúlachta.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Ceannteideal deiridh"
+        "title": "Ceannteideal deiridh",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Teachtaireacht dheiridh"
+        "title": "Teachtaireacht dheiridh",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Líne os cionn na leide"
+        "title": "Líne os cionn na leide",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Leid le cóipeáil"
+        "title": "Leid le cóipeáil",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Ainm an chluiche",
-        "description": "Ainmníonn sé an cluiche seo i bhfeidhmeanna dul chun cinn agus i marcáil OER Schema."
+        "description": "Ainmníonn sé an cluiche seo i bhfeidhmeanna dul chun cinn agus i marcáil OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID an chluiche",
-        "description": "Roghnach. Idirdhealaíonn sé an cluiche seo ó chluichí eile ar an leathanach i bhfeidhmeanna dul chun cinn."
+        "description": "Roghnach. Idirdhealaíonn sé an cluiche seo ó chluichí eile ar an leathanach i bhfeidhmeanna dul chun cinn.",
+        "property": "gameId"
       }
     ]
   }

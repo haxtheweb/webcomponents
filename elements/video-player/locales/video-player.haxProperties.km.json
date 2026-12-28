@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "ប្រភព",
-        "description": "URL សម្រាប់មេឌៀនេះ។"
+        "description": "URL សម្រាប់មេឌៀនេះ។",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "ចំណងជើង",
-        "description": "ចំណងជើងដែលបង្ហាញនៅខាងក្រោមវីដេអូ។"
+        "description": "ចំណងជើងដែលបង្ហាញនៅខាងក្រោមវីដេអូ។",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "រូបភាពផ្ទាំងរូប",
-        "description": "URL រូបភាពផ្ទាំងរូប។"
+        "description": "URL រូបភាពផ្ទាំងរូប។",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "អក្សររត់",
+        "description": "URL សម្រាប់ឯកសារអក្សររត់។ ដើម្បីបន្ថែមភាសាទៀត សូមសម្អាតវា ជ្រើសរើសវីដេអូម្ដងទៀត ហើយដាក់ឯកសារទាំងអស់ក្នុង បទអត្ថបទ។",
+        "property": "track"
+      },
+      {
         "title": "បទអត្ថបទ",
-        "description": "អក្សររត់ អក្សររត់បកប្រែ ការពិពណ៌នា និងបទអត្ថបទផ្សេងទៀតសម្រាប់វីដេអូ។"
+        "description": "អក្សររត់ អក្សររត់បកប្រែ ការពិពណ៌នា និងបទអត្ថបទផ្សេងទៀតសម្រាប់វីដេអូ។",
+        "properties": [
+          {
+            "title": "ឯកសារបទ",
+            "description": "URL សម្រាប់ឯកសារបទ (ទម្រង់ WebVTT)។",
+            "property": "src"
+          },
+          {
+            "title": "ស្លាក",
+            "description": "ស្លាកសម្រាប់បទ (ឧ. 'អង់គ្លេស', 'អេស្ប៉ាញ', 'ការពិពណ៌នាជាសំឡេង')។",
+            "property": "label"
+          },
+          {
+            "title": "លេខកូដភាសា",
+            "description": "លេខកូដភាសាពីរអក្សរ (ឧ. 'en', 'es', 'fr')។",
+            "property": "srclang"
+          },
+          {
+            "title": "ប្រភេទបទ",
+            "description": "ប្រភេទនៃបទអត្ថបទ។",
+            "options": {
+              "subtitles": "អក្សររត់បកប្រែ",
+              "captions": "អក្សររត់",
+              "descriptions": "ការពិពណ៌នា",
+              "chapters": "ជំពូក",
+              "metadata": "ទិន្នន័យមេតា"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "ពេលចាប់ផ្ដើម",
-        "description": "ចាប់ផ្ដើមវីដេអូនៅពេលជាក់លាក់ (វិនាទី)។"
+        "description": "ចាប់ផ្ដើមវីដេអូនៅពេលជាក់លាក់ (វិនាទី)។",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "ពេលបញ្ចប់",
-        "description": "បញ្ចប់វីដេអូនៅពេលជាក់លាក់ (វិនាទី) តម្រូវឱ្យមានពេលចាប់ផ្ដើម។"
+        "description": "បញ្ចប់វីដេអូនៅពេលជាក់លាក់ (វិនាទី) តម្រូវឱ្យមានពេលចាប់ផ្ដើម។",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "បើករបៀបសិក្សា",
-        "description": "បិទការរំកិលទៅមុខលឿន និងថយក្រោយ។"
+        "description": "បិទការរំកិលទៅមុខលឿន និងថយក្រោយ។",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "ដកប៊ូតុងបើកនៅលើ YouTube ចេញ",
-        "description": "ដកប៊ូតុងសម្រាប់បើកវីដេអូនៅលើ YouTube ចេញ។"
+        "description": "ដកប៊ូតុងសម្រាប់បើកវីដេអូនៅលើ YouTube ចេញ។",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "រួមបញ្ចូលតំណចែករំលែក?",
-        "description": "ផ្ដល់តំណដើម្បីចែករំលែកវីដេអូ។"
+        "description": "ផ្ដល់តំណដើម្បីចែករំលែកវីដេអូ។",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "លាក់ត្រាពេលវេលា",
-        "description": "លាក់ត្រាពេលវេលានៅលើប្រតិចារិក។"
+        "description": "លាក់ត្រាពេលវេលានៅលើប្រតិចារិក។",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "លាក់ប្រតិចារិក",
-        "description": "លាក់ប្រតិចារិកតាមលំនាំដើម។"
+        "description": "លាក់ប្រតិចារិកតាមលំនាំដើម។",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "បទការពិពណ៌នាជាសំឡេង",
-        "description": "URL ទៅកាន់បទការពិពណ៌នាជាសំឡេង (ឯកសារ MP3) ដែលនិទានអំពីធាតុដែលមើលឃើញ។"
+        "description": "URL ទៅកាន់បទការពិពណ៌នាជាសំឡេង (ឯកសារ MP3) ដែលនិទានអំពីធាតុដែលមើលឃើញ។",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "ពណ៌សង្កត់",
-        "description": "(លែងប្រើ) ជ្រើសរើសពណ៌សង្កត់សម្រាប់កម្មវិធីចាក់។"
+        "description": "(លែងប្រើ) ជ្រើសរើសពណ៌សង្កត់សម្រាប់កម្មវិធីចាក់។",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "បង្ហាញថាតើត្រូវប្រើ CORS ឬអត់។",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "អនុញ្ញាតការចាក់នៅផ្ទៃខាងក្រោយ",
-        "description": "បន្តចាក់ពេលផ្ទាំងកម្មវិធីរុករកបាត់ការផ្ដោត។"
+        "description": "បន្តចាក់ពេលផ្ទាំងកម្មវិធីរុករកបាត់ការផ្ដោត។",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "ធីមងងឹតសម្រាប់ប្រតិចារិក",
-        "description": "បើកធីមងងឹតសម្រាប់ប្រតិចារិក។"
+        "description": "បើកធីមងងឹតសម្រាប់ប្រតិចារិក។",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "បិទអន្តរកម្ម",
-        "description": "បិទរបៀបអន្តរកម្មដែលធ្វើឱ្យប្រតិចារិកអាចចុចបាន។"
+        "description": "បិទរបៀបអន្តរកម្មដែលធ្វើឱ្យប្រតិចារិកអាចចុចបាន។",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "ភាសា",
-        "description": "ភាសារបស់មេឌៀ។"
+        "description": "ភាសារបស់មេឌៀ។",
+        "property": "lang"
       }
     ]
   }

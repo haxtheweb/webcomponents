@@ -63,5 +63,10 @@
   "comingSoon": "Laster",
   "trendsTitle": "Joerak",
   "trendsBody": "Hitzak eta orriak denboran zehar, eta azken eskaneatzetik zer aldatu den.",
-  "byTopPageHint": "Eskemaren goialdeko orriak, beren azpiko guztiarekin"
+  "byTopPageHint": "Eskemaren goialdeko orriak, beren azpiko guztiarekin",
+  "needsServer": "Zerbitzari bat behar du",
+  "trendsHint": "Gune osoko eskaneatzeen arteko aldaketak, egunean bat",
+  "measurePages": "Orriak",
+  "measureWords": "Hitzak",
+  "measureParagraphs": "Paragrafoak"
 }

@@ -59,5 +59,13 @@
   "titleGeneric": "Almennur",
   "titleOk": "Lítur vel út",
   "filesList": "Skráalisti vefsins",
-  "inFilesList": "Í skráalista vefsins"
+  "inFilesList": "Í skráalista vefsins",
+  "rebuilding": "Endurbyggir…",
+  "rebuildDone": "Endurbyggt. {n} síður breyttust.",
+  "rebuildDoneOne": "Endurbyggt. 1 síða breyttist.",
+  "rebuildSame": "Listi allra síðna var þegar réttur.",
+  "rebuildFailed": "Ekki tókst að endurbyggja atriðaskrána.",
+  "minutesNote": "{n} af {total} YouTube-myndböndum",
+  "minutesNotAsked": "YouTube-myndböndum ekki flett upp enn",
+  "noYoutube": "Engin YouTube-myndbönd til að fletta upp"
 }

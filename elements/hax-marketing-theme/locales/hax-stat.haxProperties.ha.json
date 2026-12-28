@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Lambar da za a ƙirga zuwa"
+        "title": "Lambar da za a ƙirga zuwa",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Kafin lambar"
+        "title": "Kafin lambar",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Bayan lambar"
+        "title": "Bayan lambar",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Kalmomi maimakon lamba"
+        "title": "Mai raba dubbai (misali waƙafi)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Abin da yake ƙirgawa"
+        "title": "Kalmomi maimakon lamba",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adireshin labari a hax.cloud (stories/ee450a19)"
+        "title": "Abin da yake ƙirgawa",
+        "property": "label"
+      },
+      {
+        "title": "Adireshin labari a hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

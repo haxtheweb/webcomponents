@@ -152,6 +152,8 @@
   "typeForQuickActions": "Ittajpja '/' għal azzjonijiet rapidi",
   "addBlockHere": "Żid blokk hawn (/)",
   "leaveEditingHint": "Editjar. Tab jindenta t-test. Biex toħroġ miż-żona tal-editjar, agħfas Escape, imbagħad Tab.",
+  "blockAdded": "{block} miżjud",
+  "blocksAdded": "Blokok miżjuda: {count}",
   "uploadSuccessful": "It-tlugħ irnexxa!",
   "cantHandleLinkType": "Skużani, HAX għadu ma jafx kif jittratta dak it-tip ta' link.",
   "pickHowToPresent": "Agħżel kif tippreżenta dan {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Il-mudell \"{title}\" ġie ssejvjat b'fajl 1 ({where})",
   "templateSavedInWithFiles": "Il-mudell \"{title}\" ġie ssejvjat b'{count} fajls ({where})",
   "templateSavedInWithoutFiles": "Il-mudell \"{title}\" ġie ssejvjat ({where}), iżda mhux il-fajls tiegħu: {message}",
-  "uploadTooLarge": "il-fajl huwa {size} MB, u dan is-sit jaċċetta fajls sa {max} MB"
+  "uploadTooLarge": "il-fajl huwa {size} MB, u dan is-sit jaċċetta fajls sa {max} MB",
+  "whatShouldHappenWithImages": "X’għandu jiġri b’dawn l-immaġnijiet?",
+  "imagesDropCancelled": "L-immaġnijiet ittellgħu fil-fajls tas-sit tiegħek iżda ma tpoġġewx fil-paġna.",
+  "noBlocksMatch": "L-ebda blokk ma jaqbel ma’ \"{text}\"",
+  "blocksShown": "Blokok murija: {count}",
+  "openFolderTitle": "Iftaħ il-folder",
+  "openFolder": "Iftaħ il-folder {name}",
+  "folderEmpty": "Dan il-folder vojt. Itlaq fajls hawn fuq biex ittellagħhom hawn.",
+  "folderFiles": "{n} fajls",
+  "uploadToFolder": "Tella’ fil-folder"
 }

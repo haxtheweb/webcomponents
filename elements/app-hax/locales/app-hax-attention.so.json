@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Soo dejinta goobta way joogsatay",
   "jobProgress": "{title}: horumarka",
   "nothingShownHidden": "Waxba uma baahna dareenkaaga ({count} qarsoon)",
-  "onlyNews": "Waxba uma baahna dareenkaaga. Cusub gudaha Waxa cusub: {count}"
+  "onlyNews": "Waxba uma baahna dareenkaaga. Cusub gudaha Waxa cusub: {count}",
+  "stalePages": "{count} bog oo aan la kaydin {days} maalmood",
+  "stalePagesOne": "1 bog oo aan la kaydin {days} maalmood",
+  "brokenLinks": "{count} xiriiriye oo dibadda ah ayaa shaqada joojiyay",
+  "brokenLinksOne": "1 xiriiriye oo dibadda ah ayaa shaqada joojiyay"
 }

@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Pamagat ng quest"
+        "title": "Pamagat ng quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Quest",
-        "description": "Ang prompt na ipinapakita sa start screen. Sabihin sa manlalaro kung para saan ang paglalakbay."
+        "description": "Ang prompt na ipinapakita sa start screen. Sabihin sa manlalaro kung para saan ang paglalakbay.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Mga konsepto",
-        "description": "Ang bawat konsepto ay isang tile sa mapa."
+        "description": "Ang bawat konsepto ay isang tile sa mapa.",
+        "properties": [
+          {
+            "title": "Pangalan",
+            "property": "label"
+          },
+          {
+            "title": "Mga titik sa tile",
+            "description": "Hanggang 3 karakter sa tile. Iwang blangko para gamitin ang unang titik.",
+            "property": "glyph"
+          },
+          {
+            "title": "Maikling parirala na ipinapakita pagkatapos itong mahanap",
+            "property": "link"
+          },
+          {
+            "title": "Ano ito",
+            "description": "Isa o dalawang pangungusap na ipinapakita kapag hinawakan ito ng karakter.",
+            "property": "text"
+          },
+          {
+            "title": "Link para matuto pa",
+            "description": "Opsyonal. Web address na nagsisimula sa https:// o /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Label sa gitna",
-        "description": "Ang ideyang binubuo ng lahat ng konsepto."
+        "description": "Ang ideyang binubuo ng lahat ng konsepto.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Pagkatapos ng laro",
-        "description": "Opsyonal. Pinapalitan ang kahon ng pagkopya ng prompt sa finish panel ng sarili mong nilalaman, tulad ng susunod na hakbang o link."
+        "description": "Opsyonal. Pinapalitan ang kahon ng pagkopya ng prompt sa finish panel ng sarili mong nilalaman, tulad ng susunod na hakbang o link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Mga dagdag na button pagkatapos ng laro",
-        "description": "Opsyonal. Mga button o link na ipinapakita katabi ng Maglaro ulit sa finish panel."
+        "description": "Opsyonal. Mga button o link na ipinapakita katabi ng Maglaro ulit sa finish panel.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Seed ng karakter",
-        "description": "Anumang teksto. Ang parehong seed ay laging gumagawa ng parehong karakter. Ito rin ang seed na ginagamit ng HAX avatar."
+        "description": "Anumang teksto. Ang parehong seed ay laging gumagawa ng parehong karakter. Ito rin ang seed na ginagamit ng HAX avatar.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Gamitin ang karakter ng naka-sign in na tao",
-        "description": "Kapag may naka-sign in sa HAX, kamukha ng sarili niyang avatar ang karakter. Ang seed sa itaas ang nakikita ng iba."
+        "description": "Kapag may naka-sign in sa HAX, kamukha ng sarili niyang avatar ang karakter. Ang seed sa itaas ang nakikita ng iba.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Sombrero ng karakter",
         "options": {
           "none": "Wala",
@@ -62,37 +86,38 @@
           "party": "Party",
           "pirate": "Pirata",
           "watermelon": "Pakwan"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Pamagat ng pagtatapos"
+        "title": "Pamagat ng pagtatapos",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Mensahe ng pagtatapos"
+        "title": "Mensahe ng pagtatapos",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Linya sa itaas ng prompt",
-        "description": "Iwanang walang laman para sa default na linya."
+        "description": "Iwanang walang laman para sa default na linya.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt na kokopyahin",
-        "description": "Ipinapakita sa finish panel na may button na kopyahin. I-clear para itago ang kahon."
+        "description": "Ipinapakita sa finish panel na may button na kopyahin. I-clear para itago ang kahon.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Pangalan ng laro",
-        "description": "Pinapangalanan ang larong ito sa mga progress event at OER Schema markup."
+        "description": "Pinapangalanan ang larong ito sa mga progress event at OER Schema markup.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID ng laro",
-        "description": "Opsyonal. Ibinubukod ang larong ito sa iba pa sa pahina sa mga progress event."
+        "description": "Opsyonal. Ibinubukod ang larong ito sa iba pa sa pahina sa mga progress event.",
+        "property": "gameId"
       }
     ]
   }

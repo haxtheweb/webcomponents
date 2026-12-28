@@ -13,5 +13,10 @@
   "sendHelpSite": "在此站点的仓库中新建一个问题。发送前你可以先查看。",
   "sendHelpHax": "在 haxtheweb/issues 中新建一个问题。发送前你可以先查看。",
   "already": "已经报告过了？",
-  "picked": "已选择：{what}"
+  "picked": "已选择：{what}",
+  "move": "移动此面板",
+  "moveHelp": "拖动即可移动。方向键也可移动；按 Home 键复位。",
+  "collapse": "收起此面板",
+  "expand": "展开此面板",
+  "lensesOff": "透镜已关闭，因此页面照常运行。开启透镜即可选取页面的各个部分。"
 }

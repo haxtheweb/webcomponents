@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Jinis input",
         "description": "Carane siswa nglaporake kahanane. Loro-lorone nganggo skala 0 nganti 4 (nilai: F=0, D=1, C=2, B=3, A=4; swasana: banget kurang=0 nganti apik banget=4).",
         "options": {
           "grade": "Nilai aksara",
           "mood": "Swasana"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Pitakon",
-        "description": "Pitakon kanggo siswa. Kosongna kanggo nggunakake standar miturut jinis input."
+        "description": "Pitakon kanggo siswa. Kosongna kanggo nggunakake standar miturut jinis input.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Dorongan",
-        "description": "Umpan balik sing ditampilake kanggo sawetara wangsulan. Rentang pisanan sing cocog sing digunakake."
+        "description": "Umpan balik sing ditampilake kanggo sawetara wangsulan. Rentang pisanan sing cocog sing digunakake.",
+        "properties": [
+          {
+            "title": "Nilai paling cilik",
+            "description": "Respons paling endhek (0 nganti 4) sing kena dhorongan iki. Kosongake yen tanpa wates ngisor.",
+            "property": "minValue"
+          },
+          {
+            "title": "Nilai paling gedhe",
+            "description": "Respons paling dhuwur (0 nganti 4) sing kena dhorongan iki. Kosongake yen tanpa wates ndhuwur.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Dhorongan",
+            "description": "Umpan balik utawa saran sing ditampilake marang murid.",
+            "property": "nudge"
+          },
+          {
+            "title": "Pranala",
+            "description": "Kaca sing bisa ditinjau, ora wajib, kayata node/15 utawa URL jangkep.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

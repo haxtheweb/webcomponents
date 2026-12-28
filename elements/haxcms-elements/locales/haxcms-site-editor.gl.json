@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Eliminaranse as edicións que este navegador gardou para {title}. A páxina gardada queda como está.",
   "keptEditsDiscarded": "Descartáronse as edicións sen gardar de {title}",
   "pageNotSaved": "Esta páxina non se gardou: o servidor non puido gardala. As túas edicións consérvanse neste navegador.",
-  "pageNotSavedReason": "Esta páxina non se gardou: {reason} As túas edicións consérvanse neste navegador."
+  "pageNotSavedReason": "Esta páxina non se gardou: {reason} As túas edicións consérvanse neste navegador.",
+  "createdPages": "Creáronse {count} páxinas",
+  "pageMovedUp": "Subiuse a páxina",
+  "pageMovedDown": "Baixouse a páxina",
+  "pageMovedIn": "A páxina moveuse un nivel cara a dentro",
+  "pageMovedOut": "A páxina moveuse un nivel cara a fóra",
+  "pageMoved": "Moveuse a páxina",
+  "regionsNotShown": "{theme} non mostra estas rexións: {regions}. O que conteñen consérvase e volve mostrarse nun tema que as teña.",
+  "seeRegions": "Ver as rexións"
 }

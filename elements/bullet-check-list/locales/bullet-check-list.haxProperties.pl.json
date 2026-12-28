@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tytuł",
-        "description": "Nazwa listy. Odczytywana na głos jako etykieta grupy pól wyboru."
+        "description": "Nazwa listy. Odczytywana na głos jako etykieta grupy pól wyboru.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Pozycje",
-        "description": "Każda pozycja to pole wyboru. Czytelnicy nie mogą zmieniać pozycji zaznaczonych ani wyłączonych."
+        "description": "Każda pozycja to pole wyboru. Czytelnicy nie mogą zmieniać pozycji zaznaczonych ani wyłączonych.",
+        "properties": [
+          {
+            "title": "Etykieta",
+            "property": "label"
+          },
+          {
+            "title": "Już zaznaczone",
+            "description": "Wyświetlane jako wykonane i zablokowane.",
+            "property": "checked"
+          },
+          {
+            "title": "Wyłączone",
+            "description": "Widoczne, ale czytelnicy nie mogą tego zmienić.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numerowana",
-        "description": "Pokaż listę numerowaną zamiast punktowanej."
+        "description": "Pokaż listę numerowaną zamiast punktowanej.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Stan",
         "description": "Zmienia kolory, aby pasowały do stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Potwierdzenie",
           "warning": "Ostrzeżenie",
           "stop": "Zatrzymaj"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID przechowywania",
-        "description": "Unikalny identyfikator używany do zapamiętania postępu czytelnika na jego urządzeniu. Generowany automatycznie; zmień go tylko, aby współdzielić postęp między listami lub zacząć od nowa."
+        "description": "Unikalny identyfikator używany do zapamiętania postępu czytelnika na jego urządzeniu. Generowany automatycznie; zmień go tylko, aby współdzielić postęp między listami lub zacząć od nowa.",
+        "property": "storageId"
       }
     ]
   }

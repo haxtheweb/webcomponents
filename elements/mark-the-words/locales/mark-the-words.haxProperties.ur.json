@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "سوال",
-        "description": "وہ سوال جس کا صارفین جواب دیں۔"
+        "description": "وہ سوال جس کا صارفین جواب دیں۔",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "بیان",
-        "description": "وہ بیان جسے الفاظ نشان زد کرنے والی سرگرمی میں تبدیل کیا جائے گا۔"
+        "description": "وہ بیان جسے الفاظ نشان زد کرنے والی سرگرمی میں تبدیل کیا جائے گا۔",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "جوابات"
+        "title": "جوابات",
+        "properties": [
+          {
+            "title": "درست",
+            "description": "کیا یہ درست ہے",
+            "property": "correct"
+          },
+          {
+            "title": "جواب",
+            "property": "label"
+          },
+          {
+            "title": "فیڈبیک، منتخب ہونے پر",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "فیڈبیک، منتخب نہ ہونے پر",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "سمیٹنے کے قابل",
-        "description": "اس سوال کو ایک ایسی قطار کے طور پر دکھائیں جو کھلتی اور بند ہوتی ہے۔ ایک کو کھولنے سے اس کے ساتھ والے دوسرے سمیٹنے کے قابل سوالات بند ہو جاتے ہیں۔"
+        "description": "اس سوال کو ایک ایسی قطار کے طور پر دکھائیں جو کھلتی اور بند ہوتی ہے۔ ایک کو کھولنے سے اس کے ساتھ والے دوسرے سمیٹنے کے قابل سوالات بند ہو جاتے ہیں۔",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمٹی ہوئی حالت میں شروع کریں",
-        "description": "سمیٹنے کے قابل ہونے پر، ایک بند قطار کے طور پر شروع کریں جو صرف سوال اور اس کی حالت دکھائے۔"
+        "description": "سمیٹنے کے قابل ہونے پر، ایک بند قطار کے طور پر شروع کریں جو صرف سوال اور اس کی حالت دکھائے۔",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "درجہ بندی کا فارمیٹ",
-        "description": "OER Schema: اس جانچ کا درجہ بندی فارمیٹ (مثلاً پوائنٹس، حرفی گریڈ، فیصد، تکمیل)۔"
+        "description": "OER Schema: اس جانچ کا درجہ بندی فارمیٹ (مثلاً پوائنٹس، حرفی گریڈ، فیصد، تکمیل)۔",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "تعلیمی مقصد",
-        "description": "OER Schema: اس جانچ سے وابستہ تعلیمی مقصد۔"
+        "description": "OER Schema: اس جانچ سے وابستہ تعلیمی مقصد۔",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "کوئز کا نام",
-        "description": "xAPI پر مبنی ماحول میں اس آئٹم کی شناخت کے لیے دیا جانے والا کوئز کا نام"
+        "description": "xAPI پر مبنی ماحول میں اس آئٹم کی شناخت کے لیے دیا جانے والا کوئز کا نام",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: وہ کورس جس کے لیے یہ جانچ ہے۔"
+        "description": "OER Schema: وہ کورس جس کے لیے یہ جانچ ہے۔",
+        "property": "forCourse"
       }
     ]
   }

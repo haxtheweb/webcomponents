@@ -59,8 +59,20 @@
   "showFewer": "Uri inqas",
   "comingSoon": "Dalwaqt",
   "thresholds": "Limiti",
-  "thresholdsTitle": "Il-limiti huma fissi għalissa.",
+  "thresholdsTitle": "X’jitqies twil wisq, irqiq wisq jew qadim wisq",
   "thresholdsInUse": "Ħajt ta' test għandu aktar minn {perHeading} paragrafi għal kull intestatura; paġna twila għandha {longPage} paragrafi jew aktar; paġna rqiqa għandha inqas minn {thinWords} kliem.",
   "thresholdsBody": "Se jkunu jistgħu jiġu aġġustati għal kull sit.",
-  "noWeeks": "L-ebda taqsima ma hija msemmija bħala ġimgħat."
+  "noWeeks": "L-ebda taqsima ma hija msemmija bħala ġimgħat.",
+  "needsServer": "Jeħtieġ server",
+  "changeThresholds": "Ibdel",
+  "perHeadingLabel": "Paragrafi għal kull intestatura",
+  "perHeadingHelp": "Aktar minn hekk huwa ħajt ta’ test",
+  "longPageLabel": "Paragrafi f’paġna twila",
+  "longPageHelp": "Daqshekk jew aktar",
+  "thinLabel": "Kliem f’paġna rqiqa",
+  "thinHelp": "Inqas minn hekk",
+  "oldLabel": "Snin sakemm paġna titqies qadima",
+  "oldHelp": "Jintuża fi Freskezza",
+  "veryOldLabel": "Snin sakemm paġna titqies qadima ħafna",
+  "veryOldHelp": "Mhux qabel dik qadima"
 }

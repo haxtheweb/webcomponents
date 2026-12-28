@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Fråga",
-        "description": "Fråga som användarna ska svara på."
+        "description": "Fråga som användarna ska svara på.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Möjliga svar"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Quizets namn",
-        "description": "Quiznamn som skickas med för att identifiera objektet i xAPI-drivna miljöer"
+        "title": "Möjliga svar",
+        "properties": [
+          {
+            "title": "Svar",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Hopfällbar",
-        "description": "Visa den här frågan som en rad som öppnas och stängs. När du öppnar en stängs de andra hopfällbara frågorna bredvid."
-      },
-      {
-        "property": "collapsed",
-        "title": "Börja hopfälld",
-        "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Dölj svar på sidan",
-        "description": "Endast för övning. Sparar varje svar som en hash så att det inte finns i sidans källkod. Elever kan fortfarande gissa svar från en liten uppsättning, så använd aldrig detta för betygsatt arbete. Sparade svar visas som punkter i redigeraren; skriv ett nytt svar för att ersätta ett."
+        "description": "Endast för övning. Sparar varje svar som en hash så att det inte finns i sidans källkod. Elever kan fortfarande gissa svar från en liten uppsättning, så använd aldrig detta för betygsatt arbete. Sparade svar visas som punkter i redigeraren; skriv ett nytt svar för att ersätta ett.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Hopfällbar",
+        "description": "Visa den här frågan som en rad som öppnas och stängs. När du öppnar en stängs de andra hopfällbara frågorna bredvid.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Börja hopfälld",
+        "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Quizets namn",
+        "description": "Quiznamn som skickas med för att identifiera objektet i xAPI-drivna miljöer",
+        "property": "quizName"
       }
     ]
   }

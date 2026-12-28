@@ -63,5 +63,10 @@
   "comingSoon": "Uskoro",
   "trendsTitle": "Trendovi",
   "trendsBody": "Riječi i stranice kroz vrijeme i šta se promijenilo od posljednjeg skeniranja.",
-  "byTopPageHint": "Stranice na vrhu strukture, sa svim ispod njih"
+  "byTopPageHint": "Stranice na vrhu strukture, sa svim ispod njih",
+  "needsServer": "Potreban je server",
+  "trendsHint": "Promjene između skeniranja cijelog sajta, jedno dnevno",
+  "measurePages": "Stranice",
+  "measureWords": "Riječi",
+  "measureParagraphs": "Pasusi"
 }

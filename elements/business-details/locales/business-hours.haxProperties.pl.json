@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Godziny działalności",
+    "description": "Czy teraz jest otwarte oraz godziny w tygodniu. Korzysta z bloku Dane firmy."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nagłówek",
+        "description": "Wyświetlany nad godzinami.",
+        "property": "heading"
+      },
+      {
+        "title": "Tylko czy teraz otwarte czy zamknięte",
+        "description": "Pomiń rozkład tygodniowy.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

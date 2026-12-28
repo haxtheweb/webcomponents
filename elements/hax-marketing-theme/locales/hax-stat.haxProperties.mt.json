@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Numru sa fejn jgħodd"
+        "title": "Numru sa fejn jgħodd",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Qabel in-numru"
+        "title": "Qabel in-numru",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Wara n-numru"
+        "title": "Wara n-numru",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Kliem minflok numru"
+        "title": "Separatur tal-eluf (pereżempju virgola)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "X'jgħodd"
+        "title": "Kliem minflok numru",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Indirizz tal-istorja fuq hax.cloud (stories/ee450a19)"
+        "title": "X'jgħodd",
+        "property": "label"
+      },
+      {
+        "title": "Indirizz tal-istorja fuq hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

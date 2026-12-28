@@ -19,5 +19,7 @@
   "noScreen": "Bu ekran hali mavjud emas.",
   "scannedKept": "Brauzeringizda {when} {pages} ta sahifa skanerlandi. Bu hisobot saqlanmaydi; sayt kartangiz oʻz sahifa tekshiruvini saqlaydi.",
   "scannedOneKept": "Brauzeringizda {when} 1 ta sahifa skanerlandi. Bu hisobot saqlanmaydi; sayt kartangiz oʻz sahifa tekshiruvini saqlaydi.",
-  "pageCheckTotals": "Sayt kartangiz hisoblaydigan ushbu sahifalar tekshiruvi: {fix} ta tuzatish, {check} ta koʻrib chiqish kerak"
+  "pageCheckTotals": "Sayt kartangiz hisoblaydigan ushbu sahifalar tekshiruvi: {fix} ta tuzatish, {check} ta koʻrib chiqish kerak",
+  "scannedSaved": "Brauzeringizda {pages} ta sahifa skanerlandi ({when}). Jami natijalar bu saytning oʻtgan skanerlashlariga saqlandi.",
+  "scannedOneSaved": "Brauzeringizda 1 ta sahifa skanerlandi ({when}). Jami natijalar bu saytning oʻtgan skanerlashlariga saqlandi."
 }

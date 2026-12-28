@@ -138,5 +138,7 @@
   "undoAction": "Desegin: {action}",
   "undone": "Desegina: {action}",
   "unlockedPage": "{title} desblokeatu da",
-  "withSubpages": "{count} azpiorrirekin"
+  "withSubpages": "{count} azpiorrirekin",
+  "pageCountOne": "Orri 1",
+  "unpublished": "Argitaratu gabea"
 }

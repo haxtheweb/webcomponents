@@ -37,6 +37,7 @@
   "schema": "Kontrak skéma",
   "rel": "Sesambungan",
   "dragHint": "Sèrèt kanggo nggèsèr · jiwit utawa Ctrl + gulung kanggo zoom",
+  "tileKeys": "Tombol panah pindhah saka ubin siji menyang liyane",
   "prerelease": "Pra-rilis",
   "planned": "Direncanakaké",
   "gap": "Celah",

@@ -59,5 +59,13 @@
   "titleGeneric": "Allmän",
   "titleOk": "Ser bra ut",
   "filesList": "Webbplatsens fillista",
-  "inFilesList": "I webbplatsens fillista"
+  "inFilesList": "I webbplatsens fillista",
+  "rebuilding": "Bygger om…",
+  "rebuildDone": "Ombyggt. {n} sidor ändrades.",
+  "rebuildDoneOne": "Ombyggt. 1 sida ändrades.",
+  "rebuildSame": "Listan för varje sida var redan rätt.",
+  "rebuildFailed": "Det gick inte att bygga om indexet.",
+  "minutesNote": "{n} av {total} YouTube-videor",
+  "minutesNotAsked": "YouTube-videor som inte slagits upp än",
+  "noYoutube": "Inga YouTube-videor att slå upp"
 }

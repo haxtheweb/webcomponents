@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ummæli um fyritøkuna",
+    "description": "Tað, kundar hava sagt, lið um lið, við einum leinki til øll ummælini. Fylgir blokkinum við fyritøkuupplýsingum."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Yvirskrift",
+        "description": "Víst omanfyri ummælini.",
+        "property": "heading"
+      }
+    ]
+  }
+}

@@ -149,5 +149,10 @@
   "yesterday": "ഇന്നലെ",
   "restoreRecordedMessage": "പേജ് പുനരവലോകനം പുനഃസ്ഥാപിച്ചു: {title}, {when}-ലെ പതിപ്പ്",
   "savedWithOtherPages": "മറ്റ് പേജുകളിലെ മാറ്റങ്ങൾക്കൊപ്പം സംരക്ഷിച്ചു",
-  "pageNotInSite": "ഇനി സൈറ്റിലില്ലാത്ത ഒരു പേജ്"
+  "pageNotInSite": "ഇനി സൈറ്റിലില്ലാത്ത ഒരു പേജ്",
+  "opFile": "ഫയൽ മാറ്റം",
+  "addedWordsOne": "+1 വാക്ക്",
+  "removedWordsOne": "−1 വാക്ക്",
+  "addedLinesOne": "+1 വരി",
+  "removedLinesOne": "−1 വരി"
 }

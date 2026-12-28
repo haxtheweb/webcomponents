@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Teideal",
-        "description": "An leid a thaispeántar sa cheanntásc, mar shampla: Meaitseáil an téarma lena phost."
+        "description": "An leid a thaispeántar sa cheanntásc, mar shampla: Meaitseáil an téarma lena phost.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Péirí",
-        "description": "Is dhá chárta a théann le chéile gach péire, téarma agus a bhrí de ghnáth. Teastaíonn téacs, íomhá nó an dá cheann ó thaobh."
+        "description": "Is dhá chárta a théann le chéile gach péire, téarma agus a bhrí de ghnáth. Teastaíonn téacs, íomhá nó an dá cheann ó thaobh.",
+        "properties": [
+          {
+            "title": "Téacs an chéad chárta",
+            "description": "Mar shampla an téarma.",
+            "property": "a"
+          },
+          {
+            "title": "Íomhá an chéad chárta",
+            "description": "Íomhá bheag roghnach.",
+            "property": "aImage"
+          },
+          {
+            "title": "Cur síos ar íomhá an chéad chárta",
+            "description": "Téacs malartach don íomhá. Teastaíonn sé nuair nach bhfuil téacs ar an gcárta.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Téacs an dara cárta",
+            "description": "Mar shampla an bhrí.",
+            "property": "b"
+          },
+          {
+            "title": "Íomhá an dara cárta",
+            "description": "Íomhá bheag roghnach.",
+            "property": "bImage"
+          },
+          {
+            "title": "Cur síos ar íomhá an dara cárta",
+            "description": "Téacs malartach don íomhá. Teastaíonn sé nuair nach bhfuil téacs ar an gcárta.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Dath aibhsithe",
-        "description": "Dath roghnach do shlis an cheanntáisc, cúl na gcártaí agus an cnaipe."
+        "description": "Dath roghnach do shlis an cheanntáisc, cúl na gcártaí agus an cnaipe.",
+        "property": "accentColor"
       }
     ]
   }

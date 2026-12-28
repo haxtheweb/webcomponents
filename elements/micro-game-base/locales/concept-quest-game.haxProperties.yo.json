@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Àkọlé ìrìn àjò"
+        "title": "Àkọlé ìrìn àjò",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Ìrìn àjò",
-        "description": "Ìtọ́ni tí a fi hàn lórí ojú ìbẹ̀rẹ̀. Sọ fún olùṣeré ohun tí ìrìn àjò náà wà fún."
+        "description": "Ìtọ́ni tí a fi hàn lórí ojú ìbẹ̀rẹ̀. Sọ fún olùṣeré ohun tí ìrìn àjò náà wà fún.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Àwọn èròjà ìmọ̀",
-        "description": "Èròjà ìmọ̀ kọ̀ọ̀kan jẹ́ ilé kan pẹ̀lú ẹ̀dá abàmì."
+        "description": "Èròjà ìmọ̀ kọ̀ọ̀kan jẹ́ ilé kan pẹ̀lú ẹ̀dá abàmì.",
+        "properties": [
+          {
+            "title": "Orúkọ",
+            "property": "label"
+          },
+          {
+            "title": "Gbólóhùn kúkurú tí a fi hàn lẹ́yìn tí a bá ṣí i",
+            "property": "link"
+          },
+          {
+            "title": "Ohun tí ó jẹ́",
+            "description": "A fi hàn nígbà tí ilé náà bá ṣí àti nínú àtòjọ àtúnyẹ̀wò.",
+            "property": "text"
+          },
+          {
+            "title": "Ìbéèrè",
+            "description": "A béèrè rẹ̀ nígbà tí èrò náà bá rí ọ. Fi sílẹ̀ ní òfo láti béèrè àpèjúwe tí ó jẹ́ tirẹ̀.",
+            "property": "question"
+          },
+          {
+            "title": "Àwọn àṣàyàn, ọ̀kan lórí ìlà kọ̀ọ̀kan",
+            "description": "Fi ìdáhùn TÓ TỌ́ sí ìlà àkọ́kọ́. Eré náà yóò pò wọ́n pọ̀.",
+            "property": "choices"
+          },
+          {
+            "title": "Àmọ̀ràn lẹ́yìn ìdáhùn tí kò tọ́",
+            "property": "hint"
+          },
+          {
+            "title": "Ìjápọ̀ láti kọ́ sí i",
+            "description": "Kò pọn dandan. Ó bẹ̀rẹ̀ pẹ̀lú https:// tàbí /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Àmì àárín",
-        "description": "Èrò tí gbogbo àwọn èròjà ìmọ̀ papọ̀ jẹ́."
+        "description": "Èrò tí gbogbo àwọn èròjà ìmọ̀ papọ̀ jẹ́.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Lẹ́yìn eré náà",
-        "description": "Àṣàyàn. Ó rọ́pò àpótí ìdàkọ ìtọ́ni lórí pánẹ́ẹ̀lì ìparí pẹ̀lú àkóónú tìrẹ, bí ìgbésẹ̀ tó kàn tàbí ìsopọ̀."
+        "description": "Àṣàyàn. Ó rọ́pò àpótí ìdàkọ ìtọ́ni lórí pánẹ́ẹ̀lì ìparí pẹ̀lú àkóónú tìrẹ, bí ìgbésẹ̀ tó kàn tàbí ìsopọ̀.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Àwọn bọ́tìnì àfikún lẹ́yìn eré náà",
-        "description": "Àṣàyàn. Àwọn bọ́tìnì tàbí ìsopọ̀ tí a fi hàn lẹ́gbẹ̀ẹ́ Tún ṣeré lórí pánẹ́ẹ̀lì ìparí."
+        "description": "Àṣàyàn. Àwọn bọ́tìnì tàbí ìsopọ̀ tí a fi hàn lẹ́gbẹ̀ẹ́ Tún ṣeré lórí pánẹ́ẹ̀lì ìparí.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Ọkàn",
-        "description": "Àwọn ìdáhùn tí kò tọ̀nà kí èròjà ìmọ̀ tó sá lọ."
+        "description": "Àwọn ìdáhùn tí kò tọ̀nà kí èròjà ìmọ̀ tó sá lọ.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Irúgbìn ẹni náà",
-        "description": "Ọ̀rọ̀ èyíkéyìí. Irúgbìn kan náà máa ń ṣe ẹni kan náà nígbà gbogbo. Irúgbìn kan náà ni avatar HAX ń lò."
+        "description": "Ọ̀rọ̀ èyíkéyìí. Irúgbìn kan náà máa ń ṣe ẹni kan náà nígbà gbogbo. Irúgbìn kan náà ni avatar HAX ń lò.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Lo ẹni ti ẹni tó wọlé",
-        "description": "Nígbà tí ẹnìkan bá wọlé sí HAX, ẹni náà dà bí avatar tirẹ̀. Gbogbo àwọn tó kù yóò rí irúgbìn tí ó wà lókè."
+        "description": "Nígbà tí ẹnìkan bá wọlé sí HAX, ẹni náà dà bí avatar tirẹ̀. Gbogbo àwọn tó kù yóò rí irúgbìn tí ó wà lókè.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Fìlà ẹni náà",
         "options": {
           "none": "Kò sí",
@@ -67,37 +100,38 @@
           "party": "Àríyá",
           "pirate": "Ajalèlókun",
           "watermelon": "Ẹ̀gúsí"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Àkọlé ìparí"
+        "title": "Àkọlé ìparí",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Ìránṣẹ́ ìparí"
+        "title": "Ìránṣẹ́ ìparí",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Ìlà lókè ìtọ́ni",
-        "description": "Fi sílẹ̀ ní òfo fún ìlà àtìbẹ̀rẹ̀."
+        "description": "Fi sílẹ̀ ní òfo fún ìlà àtìbẹ̀rẹ̀.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Ìtọ́ni láti dà kọ",
-        "description": "A fi hàn lórí pánẹ́ẹ̀lì ìparí pẹ̀lú bọ́tìnì ìdàkọ. Pa á rẹ́ láti fi àpótí náà pamọ́."
+        "description": "A fi hàn lórí pánẹ́ẹ̀lì ìparí pẹ̀lú bọ́tìnì ìdàkọ. Pa á rẹ́ láti fi àpótí náà pamọ́.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Orúkọ eré",
-        "description": "Ó fún eré yìí lórúkọ nínú àwọn ìṣẹ̀lẹ̀ ìlọsíwájú àti àmì OER Schema."
+        "description": "Ó fún eré yìí lórúkọ nínú àwọn ìṣẹ̀lẹ̀ ìlọsíwájú àti àmì OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Id eré",
-        "description": "Àṣàyàn. Ó yà eré yìí sọ́tọ̀ sí àwọn mìíràn lórí ojú ewé nínú àwọn ìṣẹ̀lẹ̀ ìlọsíwájú."
+        "description": "Àṣàyàn. Ó yà eré yìí sọ́tọ̀ sí àwọn mìíràn lórí ojú ewé nínú àwọn ìṣẹ̀lẹ̀ ìlọsíwájú.",
+        "property": "gameId"
       }
     ]
   }

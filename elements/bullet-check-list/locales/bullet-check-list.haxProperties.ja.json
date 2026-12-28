@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "タイトル",
-        "description": "リストの名前。チェックボックスのグループのラベルとして読み上げられます。"
+        "description": "リストの名前。チェックボックスのグループのラベルとして読み上げられます。",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "項目",
-        "description": "各項目はチェックボックスです。チェック済みまたは無効の項目は読者が変更できません。"
+        "description": "各項目はチェックボックスです。チェック済みまたは無効の項目は読者が変更できません。",
+        "properties": [
+          {
+            "title": "ラベル",
+            "property": "label"
+          },
+          {
+            "title": "最初からチェック済み",
+            "description": "完了として表示され、ロックされます。",
+            "property": "checked"
+          },
+          {
+            "title": "無効",
+            "description": "表示されますが、読者は変更できません。",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "番号付き",
-        "description": "箇条書きの代わりに番号付きリストを表示します。"
+        "description": "箇条書きの代わりに番号付きリストを表示します。",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "ステータス",
         "description": "色を stop-note に合わせて変更します。",
         "options": {
@@ -29,14 +44,15 @@
           "success": "確認",
           "warning": "警告",
           "stop": "停止"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "保存用 ID",
-        "description": "読者の進捗をデバイスに記憶するための一意の ID。自動生成されます。リスト間で進捗を共有する場合や、最初からやり直す場合にのみ変更してください。"
+        "description": "読者の進捗をデバイスに記憶するための一意の ID。自動生成されます。リスト間で進捗を共有する場合や、最初からやり直す場合にのみ変更してください。",
+        "property": "storageId"
       }
     ]
   }

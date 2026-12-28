@@ -6,6 +6,9 @@
   "next": "Susunod",
   "nextSites": "Mga susunod na site",
   "viewNextSites": "Tingnan ang mga susunod na site sa carousel",
+  "sitesShown": "Mga site na ipinapakita: {count}",
+  "sitesFailed": "Hindi ma-load ang iyong mga site.",
+  "tryAgain": "Subukang muli",
   "noResults": "Walang resulta",
   "noResultsCreateNewSite": "Walang resulta, Gumawa ng bagong site!",
   "noArchivedSites": "Walang naka-archive na site"

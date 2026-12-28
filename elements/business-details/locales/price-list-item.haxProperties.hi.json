@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "मूल्य सूची की मद",
+    "description": "एक चीज़ और उसकी कीमत।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "नाम",
+        "description": "इसे क्या कहते हैं।",
+        "property": "name"
+      },
+      {
+        "title": "कीमत",
+        "description": "जैसा पढ़ा जाना चाहिए: $14, $30 से, $4 / $6।",
+        "property": "price"
+      },
+      {
+        "title": "नोट",
+        "description": "नाम के बाद कुछ छोटे शब्द, जैसे शाकाहारी या तीखा।",
+        "property": "note"
+      },
+      {
+        "title": "बिक गया",
+        "description": "सूची में अपनी जगह पर रहता है, कटा हुआ।",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

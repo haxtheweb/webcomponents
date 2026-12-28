@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Picha",
-        "description": "Picha ambayo wanafunzi huwekea lebo."
+        "description": "Picha ambayo wanafunzi huwekea lebo.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Maandishi mbadala",
-        "description": "Inaeleza picha kwa watu wasioweza kuiona. Usifichue lebo zinakwenda wapi."
+        "description": "Inaeleza picha kwa watu wasioweza kuiona. Usifichue lebo zinakwenda wapi.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Kichwa cha picha",
-        "description": "Kichwa kifupi kinachoonekana cha picha, kinachoonyeshwa juu yake."
+        "description": "Kichwa kifupi kinachoonekana cha picha, kinachoonyeshwa juu yake.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Swali",
-        "description": "Kile wanafunzi wanachoombwa kufanya na lebo."
+        "description": "Kile wanafunzi wanachoombwa kufanya na lebo.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Lebo na maeneo",
-        "description": "Kila kipengee ni lebo ambayo wanafunzi wanaweza kuweka. Ipe lebo jina la eneo ili kuweka eneo lake kwenye picha; lebo isiyo na jina la eneo ni ya ziada isiyo na mahali pake. Namba za maeneo ni asilimia za picha."
+        "description": "Kila kipengee ni lebo ambayo wanafunzi wanaweza kuweka. Ipe lebo jina la eneo ili kuweka eneo lake kwenye picha; lebo isiyo na jina la eneo ni ya ziada isiyo na mahali pake. Namba za maeneo ni asilimia za picha.",
+        "properties": [
+          {
+            "title": "Lebo",
+            "description": "Maandishi ambayo wanafunzi wanayaweka mahali pake.",
+            "property": "label"
+          },
+          {
+            "title": "Jina la sehemu",
+            "description": "Kile visoma skrini vinaiita sehemu ya lebo hii, kama vile Ukanda wa juu. Eleza ilipo, si kinachowekwa hapo. Acha wazi kwa lebo ya ziada.",
+            "property": "zone"
+          },
+          {
+            "title": "Kushoto (%)",
+            "description": "Umbali wa sehemu kutoka ukingo wa kushoto wa picha.",
+            "property": "x"
+          },
+          {
+            "title": "Juu (%)",
+            "description": "Umbali wa sehemu kutoka ukingo wa juu wa picha.",
+            "property": "y"
+          },
+          {
+            "title": "Upana (%)",
+            "description": "Upana wa sehemu.",
+            "property": "width"
+          },
+          {
+            "title": "Urefu (%)",
+            "description": "Urefu wa sehemu.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Maelezo mafupi",
-        "description": "Maelezo mafupi ya hiari yanayoonyeshwa chini ya picha."
+        "description": "Maelezo mafupi ya hiari yanayoonyeshwa chini ya picha.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Majaribio",
-        "description": "Ni mara ngapi mwanafunzi anaweza kukagua. 0 inamaanisha bila kikomo."
+        "description": "Ni mara ngapi mwanafunzi anaweza kukagua. 0 inamaanisha bila kikomo.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Changanya lebo",
-        "description": "Onyesha lebo kwa mpangilio tofauti kila ziara."
+        "description": "Onyesha lebo kwa mpangilio tofauti kila ziara.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Inayokunjika",
-        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika kando yake."
+        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika kando yake.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Anza ikiwa imekunjwa",
-        "description": "Ikiwa inakunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake tu."
+        "description": "Ikiwa inakunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake tu.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Muundo wa upimaji",
-        "description": "OER Schema: muundo wa upimaji wa tathmini hii (k.m. pointi, herufi, asilimia, ukamilishaji)."
+        "description": "OER Schema: muundo wa upimaji wa tathmini hii (k.m. pointi, herufi, asilimia, ukamilishaji).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lengo la kujifunza",
-        "description": "OER Schema: lengo la kujifunza linalohusishwa na tathmini hii."
+        "description": "OER Schema: lengo la kujifunza linalohusishwa na tathmini hii.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jina la jaribio",
-        "description": "Jina la jaribio linalotumika kwa utambulisho wa xAPI katika mifumo ya uchanganuzi."
+        "description": "Jina la jaribio linalotumika kwa utambulisho wa xAPI katika mifumo ya uchanganuzi.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kozi",
-        "description": "OER Schema: kozi ambayo tathmini hii imekusudiwa."
+        "description": "OER Schema: kozi ambayo tathmini hii imekusudiwa.",
+        "property": "forCourse"
       }
     ]
   }

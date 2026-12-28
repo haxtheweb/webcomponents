@@ -13,5 +13,10 @@
   "sendHelpSite": "Kuusaa marsariitii kanaa keessatti dhimma haaraa bana. Osoo hin ergamin dura ilaaluu dandeessa.",
   "sendHelpHax": "haxtheweb/issues keessatti dhimma haaraa bana. Osoo hin ergamin dura ilaaluu dandeessa.",
   "already": "Duraan gabaafameeraa?",
-  "picked": "Filatame: {what}"
+  "picked": "Filatame: {what}",
+  "move": "Paanelii kana sochoosi",
+  "moveHelp": "Sochoosuuf harkisi. Furtuuwwan xiyyaas ni sochoosu; Home bakkatti deebisa.",
+  "collapse": "Paanelii kana walitti dachaasi",
+  "expand": "Paanelii kana diriirsi",
+  "lensesOff": "Leensiiwwan cufaa dha, kanaaf fuulli akkuma baratame hojjeta. Kutaalee fuulaa filachuuf leensiiwwan bani."
 }

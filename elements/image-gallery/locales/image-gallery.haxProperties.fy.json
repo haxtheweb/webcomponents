@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Ofbyldingsgalery",
-    "description": "In galery dy't ôfbyldings toant yn in roaster, mitselwurk- of diafoarstellingsopmaak."
+    "description": "In galery dy't ôfbyldings toant as roaster, masonry, folsleine rigen of diafoarstelling."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Werjeftemodus",
         "description": "Hoe't de ôfbyldings yn de galery toand wurde.",
         "options": {
           "grid": "Roaster",
           "masonry": "Mitselwurk",
+          "rows": "Folsleine rigen",
           "gallery": "Galery"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktive yndeks",
-        "description": "Yndeks fan de aktive ôfbylding dêr't yn galerymodus mei begûn wurdt."
+        "description": "Yndeks fan de aktive ôfbylding dêr't yn galerymodus mei begûn wurdt.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Ofbyldings",
-        "description": "De ôfbyldings yn de galery. Wurdt hjir net bewurke: it side-oersjoch brûkt it om te witten hokker blokken der yn pleatst wurde kinne."
+        "description": "De ôfbyldings yn de galery. Wurdt hjir net bewurke: it side-oersjoch brûkt it om te witten hokker blokken der yn pleatst wurde kinne.",
+        "slot": ""
       }
     ]
   }

@@ -188,5 +188,7 @@
   "selectedOnSave": "נבחר, ייכנס לתוקף בשמירה",
   "nothingAtAddressBefore": "אין אתר או דף בכתובת",
   "nothingAtAddressAfter": ". ייתכן שהכתובת שגויה, או שהאתר הועבר לארכיון. האתרים שלך מופיעים למטה.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "שינוי כתובת של אתר…",
+  "changeASiteAddressName": "שינוי כתובת של אתר"
 }

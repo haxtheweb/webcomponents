@@ -56,8 +56,19 @@
   "folderFlagged": "要查",
   "folderFlaggedLabel": "勿辣有名字个文件夹里个页面",
   "noFolders": "还呒没页面好分组。",
-  "laterTitle": "以后，有了服务器端个洞察提供方",
-  "laterHistory": "保存个结果搭历史",
-  "laterSchedule": "定时重新扫描",
-  "laterCli": "从命令行出同样个报告"
+  "laterTitle": "晚点来",
+  "laterHistory": "过去个扫描",
+  "laterSchedule": "自动再扫描",
+  "laterCli": "从命令行出同样个报告",
+  "needsServer": "需要服务器",
+  "pastScans": "过去个扫描",
+  "pastScansHint": "每趟全站扫描个总数，一天一趟",
+  "measureScore": "站点健康",
+  "measureFix": "页面检查：要修个",
+  "rescanLabel": "再扫描一趟",
+  "rescanHelp": "有人打开搿个网站来编辑，而上趟扫描已经过仔介许多辰光，就辣后台运行。",
+  "rescanOff": "只有我叫个辰光",
+  "rescanDay": "一天以后",
+  "rescanWeek": "一个礼拜以后",
+  "rescanMonth": "30 天以后"
 }

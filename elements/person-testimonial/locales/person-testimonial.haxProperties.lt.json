@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Vaizdas",
-        "description": "Pridėti vaizdą prie atsiliepimo."
+        "description": "Pridėti vaizdą prie atsiliepimo.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Vardas ir pavardė",
-        "description": "Atsiliepimą pateikiančio asmens vardas."
+        "description": "Atsiliepimą pateikiančio asmens vardas.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Pareigos",
-        "description": "Asmens pareigos."
+        "description": "Asmens pareigos.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citata",
-        "description": "Atsiliepimo autoriaus citata."
+        "description": "Atsiliepimo autoriaus citata.",
+        "slot": ""
+      },
+      {
+        "title": "Žvaigždutės",
+        "description": "Žmogaus skirtos žvaigždutės, nuo 1 iki 5. Palikite tuščią, jei nėra.",
+        "property": "rating"
+      },
+      {
+        "title": "Iš kur tai",
+        "description": "Svetainė ar leidinys, iš kurio paimta citata.",
+        "property": "source"
+      },
+      {
+        "title": "Nuoroda į originalą",
+        "description": "Citatos adresas ten, kur ji pirmą kartą paskelbta.",
+        "property": "link"
       }
     ]
   }

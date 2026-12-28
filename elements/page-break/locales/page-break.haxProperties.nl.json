@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Titel die in het thema en als eerste kop wordt getoond."
+        "description": "Titel die in het thema en als eerste kop wordt getoond.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Type",
         "description": "Visueel label voor de paginacontext.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Onderzoeken",
           "watch": "Kijken",
           "write": "Schrijven"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tags",
-        "description": "Door komma's gescheiden lijst met tags."
+        "description": "Door komma's gescheiden lijst met tags.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Link-URL",
-        "description": "Doorverwijs-URL die wordt getoond in plaats van de pagina-inhoud."
+        "description": "Doorverwijs-URL die wordt getoond in plaats van de pagina-inhoud.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Linkdoel",
         "description": "Open links in hetzelfde venster of in een nieuw venster.",
         "options": {
           "_self": "Zelfde venster",
           "_blank": "Nieuw venster"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Gepubliceerd",
-        "description": "Bezoekers zien alleen gepubliceerde pagina's. Als je de publicatie ongedaan maakt, worden deze pagina en alle onderliggende pagina's verborgen voor bezoekers, ook in menu's; ingelogde redacteuren zien ze nog steeds."
+        "description": "Bezoekers zien alleen gepubliceerde pagina's. Als je de publicatie ongedaan maakt, worden deze pagina en alle onderliggende pagina's verborgen voor bezoekers, ook in menu's; ingelogde redacteuren zien ze nog steeds.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Verbergen in menu",
-        "description": "Houd deze pagina buiten menu's en navigatie. Anders dan bij depubliceren blijft de pagina openbaar en kan iedereen met de URL haar openen."
+        "description": "Houd deze pagina buiten menu's en navigatie. Anders dan bij depubliceren blijft de pagina openbaar en kan iedereen met de URL haar openen.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Pagina vergrendelen",
-        "description": "Voorkomt wijzigingen aan deze pagina (inhoud, publicatiestatus, verwijderen) totdat ze wordt ontgrendeld. Verandert niet wie de pagina kan zien."
+        "description": "Voorkomt wijzigingen aan deze pagina (inhoud, publicatiestatus, verwijderen) totdat ze wordt ontgrendeld. Verandert niet wie de pagina kan zien.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Automatische slug overschrijven",
-        "description": "Bescherm de slug tegen automatische updates op basis van titel of bovenliggende pagina."
+        "description": "Bescherm de slug tegen automatische updates op basis van titel of bovenliggende pagina.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Pad",
-        "description": "URL-slug voor deze pagina."
+        "description": "URL-slug voor deze pagina.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Beschrijving",
-        "description": "Beschrijving die wordt gebruikt in collecties en voor zoekmachineoptimalisatie."
+        "description": "Beschrijving die wordt gebruikt in collecties en voor zoekmachineoptimalisatie.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Media die de pagina vertegenwoordigt, gebruikt in sommige thema's en weergaven."
+        "description": "Media die de pagina vertegenwoordigt, gebruikt in sommige thema's en weergaven.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Paginatitel verbergen",
-        "description": "De paginatitel wordt standaard getoond. Verberg hem als de pagina met een eigen kop begint, zoals een hero."
-      },
-      {
-        "property": "icon",
-        "title": "Pictogram",
-        "description": "Pictogram dat bij deze pagina op de site hoort."
-      },
-      {
-        "property": "accentColor",
-        "title": "Accentkleur",
-        "description": "Kleur die bij deze pagina op de site hoort."
-      },
-      {
-        "property": "noderefs",
-        "title": "Gerelateerde inhoud",
-        "description": "Pagina's die verwant zijn aan deze pagina."
-      },
-      {
-        "property": "parent",
-        "title": "Bovenliggend",
-        "description": "Pad van de bovenliggende pagina."
-      },
-      {
-        "property": "imageFraming",
         "title": "Bannerkadrering",
-        "description": "Hoe de media in de banner van het thema staat bij elke schermgrootte, in thema's die het als banner tonen."
+        "description": "Hoe de media in de banner van het thema staat bij elke schermgrootte, in thema's die het als banner tonen.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Paginatitel verbergen",
+        "description": "De paginatitel wordt standaard getoond. Verberg hem als de pagina met een eigen kop begint, zoals een hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Pictogram",
+        "description": "Pictogram dat bij deze pagina op de site hoort.",
+        "property": "icon"
+      },
+      {
+        "title": "Accentkleur",
+        "description": "Kleur die bij deze pagina op de site hoort.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Gerelateerde inhoud",
+        "description": "Pagina's die verwant zijn aan deze pagina.",
+        "properties": [
+          {
+            "title": "Pagina",
+            "description": "Gerelateerde pagina.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Entiteitstype",
         "description": "Standaard pagina, tenzij anders ingesteld.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taxonomie",
           "taxonomyTerm": "Taxonomieterm",
           "region": "Regio"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Paginathema",
-        "description": "Overschrijf het thema alleen voor deze pagina."
+        "description": "Overschrijf het thema alleen voor deze pagina.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Auteur",
-        "description": "Gebruikersnaam van de persoon die deze pagina het laatst heeft gewijzigd."
-      },
-      {
-        "property": "description",
-        "title": "Beschrijving",
-        "description": "Beschrijving voor collecties en zoekmachineoptimalisatie."
-      },
-      {
-        "property": "icon",
-        "title": "Pictogram",
-        "description": "Pictogram dat bij deze pagina op de site hoort."
-      },
-      {
-        "property": "accentColor",
-        "title": "Accentkleur",
-        "description": "Kleur die bij deze pagina op de site hoort."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Verbergen in menu",
-        "description": "Verberg deze pagina in menu's, maar behoud de URL."
-      },
-      {
-        "property": "order",
-        "title": "Volgorde",
-        "description": "Volgorde ten opzichte van naastliggende pagina's."
+        "description": "Gebruikersnaam van de persoon die deze pagina het laatst heeft gewijzigd.",
+        "property": "author"
       }
     ]
   }

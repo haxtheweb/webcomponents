@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Број до ког се броји"
+        "title": "Број до ког се броји",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Пре броја"
+        "title": "Пре броја",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "После броја"
+        "title": "После броја",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Речи уместо броја"
+        "title": "Сепаратор хиљада (нпр. запета)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Шта броји"
+        "title": "Речи уместо броја",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Адреса приче на hax.cloud (stories/ee450a19)"
+        "title": "Шта броји",
+        "property": "label"
+      },
+      {
+        "title": "Адреса приче на hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

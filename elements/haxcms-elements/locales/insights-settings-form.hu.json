@@ -1,0 +1,9 @@
+{
+  "save": "Mentés",
+  "saving": "Mentés…",
+  "useDefaults": "Alapértékek használata",
+  "saved": "Mentve",
+  "saveFailed": "Nem sikerült menteni ezeket a beállításokat.",
+  "wholeNumber": "{label}: egész szám {min} és {max} között",
+  "daysOption": "{n} nap"
+}

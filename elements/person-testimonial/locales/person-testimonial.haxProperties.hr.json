@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Slika",
-        "description": "Dodajte sliku svjedočanstvu."
+        "description": "Dodajte sliku svjedočanstvu.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Puno ime",
-        "description": "Ime osobe koja daje svjedočanstvo."
+        "description": "Ime osobe koja daje svjedočanstvo.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Položaj ili radno mjesto",
-        "description": "Položaj ili radno mjesto osobe."
+        "description": "Položaj ili radno mjesto osobe.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citat",
-        "description": "Citat autora svjedočanstva."
+        "description": "Citat autora svjedočanstva.",
+        "slot": ""
+      },
+      {
+        "title": "Zvjezdice",
+        "description": "Zvjezdice koje je osoba dala, od 1 do 5. Ostavite prazno ako ih nema.",
+        "property": "rating"
+      },
+      {
+        "title": "Odakle potječe",
+        "description": "Web-mjesto ili list iz kojeg je citat.",
+        "property": "source"
+      },
+      {
+        "title": "Poveznica na izvornik",
+        "description": "Adresa citata ondje gdje je prvi put objavljen.",
+        "property": "link"
       }
     ]
   }

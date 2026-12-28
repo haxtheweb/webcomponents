@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Ajụjụ",
-        "description": "Ajụjụ ndị ọrụ ga-aza."
+        "description": "Ajụjụ ndị ọrụ ga-aza.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Azịza Ndị Nwere Ike Ịbụ"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Aha ule",
-        "description": "Aha ule e zigara maka iji na gburugburu xAPI iji mata ihe a"
+        "title": "Azịza Ndị Nwere Ike Ịbụ",
+        "properties": [
+          {
+            "title": "Azịza",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Nwere ike ịdaba",
-        "description": "Gosi ajụjụ a dị ka ahịrị na-emeghe ma na-emechi. Imeghe otu na-emechi ajụjụ ndị ọzọ nwere ike ịdaba dị n'akụkụ ya."
-      },
-      {
-        "property": "collapsed",
-        "title": "Malite ka ọ daba",
-        "description": "Mgbe ọ nwere ike ịdaba, ọ na-amalite dị ka ahịrị emechiri nke na-egosi naanị ajụjụ na ọnọdụ ya."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Zoo azịza n'ime peeji",
-        "description": "Maka mmega naanị. Ọ na-echekwa azịza ọ bụla dịka hash ka ọ ghara ịdị na koodu isi mmalite peeji. Ndị mmụta ka nwere ike ịkọ azịza site n'obere otu, ya mere ejila nke a mee ọrụ a na-enye akara. Azịza echekwara na-egosi dịka ntụpọ n'ime ndezi; dee azịza ọhụrụ iji dochie otu."
+        "description": "Maka mmega naanị. Ọ na-echekwa azịza ọ bụla dịka hash ka ọ ghara ịdị na koodu isi mmalite peeji. Ndị mmụta ka nwere ike ịkọ azịza site n'obere otu, ya mere ejila nke a mee ọrụ a na-enye akara. Azịza echekwara na-egosi dịka ntụpọ n'ime ndezi; dee azịza ọhụrụ iji dochie otu.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Nwere ike ịdaba",
+        "description": "Gosi ajụjụ a dị ka ahịrị na-emeghe ma na-emechi. Imeghe otu na-emechi ajụjụ ndị ọzọ nwere ike ịdaba dị n'akụkụ ya.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Malite ka ọ daba",
+        "description": "Mgbe ọ nwere ike ịdaba, ọ na-amalite dị ka ahịrị emechiri nke na-egosi naanị ajụjụ na ọnọdụ ya.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Aha ule",
+        "description": "Aha ule e zigara maka iji na gburugburu xAPI iji mata ihe a",
+        "property": "quizName"
       }
     ]
   }

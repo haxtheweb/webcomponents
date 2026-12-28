@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Bedrijfsgegevens",
+    "description": "Openingstijden, adres, telefoon en bestellink van een klein bedrijf. Plaats het één keer in de voettekst en het staat op elke pagina."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Bedrijfsnaam",
+        "description": "De naam op het uithangbord.",
+        "property": "name"
+      },
+      {
+        "title": "Soort bedrijf",
+        "description": "Vertelt zoekmachines wat het is.",
+        "options": {
+          "LocalBusiness": "Lokaal bedrijf",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Café of koffiebar",
+          "Bakery": "Bakkerij",
+          "BarOrPub": "Bar of pub",
+          "Store": "Winkel",
+          "HairSalon": "Kapsalon of barbier",
+          "AutoRepair": "Autogarage",
+          "ExerciseGym": "Sportschool of studio",
+          "HomeAndConstructionBusiness": "Diensten aan huis",
+          "ProfessionalService": "Zakelijke dienstverlening"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Openingstijden",
+        "description": "Dagen, daarna tijden, met een puntkomma tussen de items: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Gebruik een komma voor twee openingen op één dag.",
+        "property": "hours"
+      },
+      {
+        "title": "Tijdzone",
+        "description": "Waar de openingstijden gelden, zoals America/New_York. Wordt gebruikt om aan te geven of het nu open is.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefoon",
+        "description": "Wordt getoond zoals geschreven, en belt wanneer erop wordt getikt.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mail",
+        "description": "Een adres waar mensen naartoe kunnen schrijven.",
+        "property": "email"
+      },
+      {
+        "title": "Straat en huisnummer",
+        "description": "Nummer en straat.",
+        "property": "street"
+      },
+      {
+        "title": "Plaats",
+        "description": "Dorp of stad.",
+        "property": "city"
+      },
+      {
+        "title": "Staat of provincie",
+        "description": "Zoals het op post wordt geschreven.",
+        "property": "region"
+      },
+      {
+        "title": "Postcode",
+        "description": "ZIP- of postcode.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Bestel- of reserveringslink",
+        "description": "Waar mensen bestellen, reserveren of boeken.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Tekst van de bestelknop",
+        "description": "Zoals Online bestellen of Reserveer een tafel.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link naar recensies",
+        "description": "Waar mensen recensies over je lezen en achterlaten, zoals je pagina op Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Recensiesite",
+        "description": "Hoe die site heet, zoals Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

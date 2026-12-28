@@ -149,5 +149,10 @@
   "yesterday": "Ddoe",
   "restoreRecordedMessage": "Adolygiad tudalen wedi'i adfer: {title}, y fersiwn o {when}",
   "savedWithOtherPages": "Wedi'i gadw ynghyd â newidiadau i dudalennau eraill",
-  "pageNotInSite": "Tudalen nad yw yn y wefan mwyach"
+  "pageNotInSite": "Tudalen nad yw yn y wefan mwyach",
+  "opFile": "Newid ffeil",
+  "addedWordsOne": "+1 gair",
+  "removedWordsOne": "−1 gair",
+  "addedLinesOne": "+1 llinell",
+  "removedLinesOne": "−1 llinell"
 }

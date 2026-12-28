@@ -13,5 +13,10 @@
   "sendHelpSite": "Bu sitenin deposunda yeni bir sorun kaydı açar. Gönderilmeden önce gözden geçirebilirsiniz.",
   "sendHelpHax": "haxtheweb/issues içinde yeni bir sorun kaydı açar. Gönderilmeden önce gözden geçirebilirsiniz.",
   "already": "Zaten bildirildi mi?",
-  "picked": "Seçilen: {what}"
+  "picked": "Seçilen: {what}",
+  "move": "Bu paneli taşı",
+  "moveHelp": "Taşımak için sürükleyin. Ok tuşları da hareket ettirir; Home eski yerine koyar.",
+  "collapse": "Bu paneli daralt",
+  "expand": "Bu paneli genişlet",
+  "lensesOff": "Mercekler kapalı, bu yüzden sayfa her zamanki gibi çalışır. Sayfanın parçalarını seçmek için mercekleri açın."
 }

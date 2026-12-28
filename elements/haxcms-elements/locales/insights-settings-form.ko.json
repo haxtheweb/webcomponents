@@ -1,0 +1,9 @@
+{
+  "save": "저장",
+  "saving": "저장 중…",
+  "useDefaults": "기본값 사용",
+  "saved": "저장됨",
+  "saveFailed": "이 설정을 저장하지 못했습니다.",
+  "wholeNumber": "{label}: {min}에서 {max} 사이의 정수",
+  "daysOption": "{n}일"
+}

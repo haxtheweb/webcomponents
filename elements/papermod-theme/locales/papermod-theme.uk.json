@@ -8,5 +8,18 @@
   "search": "Пошук",
   "toggleDarkMode": "Перемкнути темний режим",
   "pageNavigation": "Навігація сторінкою",
-  "lastUpdated": "Останнє оновлення"
+  "lastUpdated": "Останнє оновлення",
+  "viewFullPhoto": "Переглянути фото повністю",
+  "moreFrom": "Ще з «{title}»",
+  "filterLinks": "Фільтр посилань",
+  "noMatches": "Відповідних посилань немає.",
+  "slideLeft": "Попередній слайд",
+  "slideRight": "Наступний слайд",
+  "slideUp": "На рівень вище",
+  "slideDown": "На рівень нижче",
+  "slideCount": "Слайд {at} з {of}",
+  "linkedFrom": "Посилаються звідси",
+  "linksTo": "Посилається на",
+  "noLinks": "Поки нічого немає.",
+  "connections": "Зв’язки"
 }

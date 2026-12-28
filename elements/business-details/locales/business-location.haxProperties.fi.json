@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Yrityksen sijainti",
+    "description": "Osoite, reittiohjelinkki ja kartta. Perustuu Yrityksen tiedot -lohkoon."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Otsikko",
+        "description": "Näytetään osoitteen yläpuolella.",
+        "property": "heading"
+      },
+      {
+        "title": "Jätä kartta pois",
+        "description": "Näytä vain osoite ja reittiohjeet.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

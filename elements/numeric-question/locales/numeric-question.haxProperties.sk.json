@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Otázka",
-        "description": "Na čo sa študentov pýtate. Napíšte názov premennej do zložených zátvoriek, napríklad {d}, aby sa zobrazila jej hodnota."
+        "description": "Na čo sa študentov pýtate. Napíšte názov premennej do zložených zátvoriek, napríklad {d}, aby sa zobrazila jej hodnota.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Jednotka",
-        "description": "Zobrazuje sa ako text vedľa poľa odpovede, napríklad km/h."
+        "description": "Zobrazuje sa ako text vedľa poľa odpovede, napríklad km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Odpoveď",
-        "description": "Správne číslo. Ak odpoveď vypočíta vzorec, nechajte prázdne."
+        "description": "Správne číslo. Ak odpoveď vypočíta vzorec, nechajte prázdne.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Vzorec",
-        "description": "Vypočíta odpoveď z premenných, napríklad d / (t / 60). Môže používať + - * / ^, zátvorky, sqrt() a abs(). Ak je nastavený, použije sa namiesto odpovede."
+        "description": "Vypočíta odpoveď z premenných, napríklad d / (t / 60). Môže používať + - * / ^, zátvorky, sqrt() a abs(). Ak je nastavený, použije sa namiesto odpovede.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Premenné",
-        "description": "Čísla, ktoré používa vzorec a otázka. Každé nadobúda hodnotu medzi svojím minimom a maximom, po krokoch."
+        "description": "Čísla, ktoré používa vzorec a otázka. Každé nadobúda hodnotu medzi svojím minimom a maximom, po krokoch.",
+        "properties": [
+          {
+            "title": "Názov",
+            "description": "Písmená, číslice a podčiarkovníky, začína sa písmenom.",
+            "property": "name"
+          },
+          {
+            "title": "Najnižšia",
+            "property": "min"
+          },
+          {
+            "title": "Najvyššia",
+            "property": "max"
+          },
+          {
+            "title": "Krok",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolerancia",
-        "description": "Ako ďaleko od presnej odpovede sa ešte uzná. 0 znamená presne alebo zaokrúhlené na desatinné miesta nižšie."
+        "description": "Ako ďaleko od presnej odpovede sa ešte uzná. 0 znamená presne alebo zaokrúhlené na desatinné miesta nižšie.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Typ tolerancie",
         "description": "Absolútna: plus mínus tolerancia. Percentuálna: plus mínus toľko percent z presnej odpovede.",
         "options": {
           "absolute": "Absolútna",
           "percent": "Percentuálna"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Desatinné miesta",
-        "description": "Študenti majú zaokrúhliť na toľko miest a odpoveď sa zobrazí zaokrúhlená. Ak nechcete zaokrúhľovať, nechajte prázdne."
+        "description": "Študenti majú zaokrúhliť na toľko miest a odpoveď sa zobrazí zaokrúhlená. Ak nechcete zaokrúhľovať, nechajte prázdne.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Pokusy",
-        "description": "Koľkokrát môže študent kontrolovať. 0 znamená neobmedzene."
+        "description": "Koľkokrát môže študent kontrolovať. 0 znamená neobmedzene.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nové čísla pri každom pokuse",
-        "description": "Pri každom ďalšom pokuse študenta vygenerovať nové hodnoty premenných. Jeho predchádzajúca odpoveď sa potom po návrate nezobrazí, iba to, či odpovedal správne."
+        "description": "Pri každom ďalšom pokuse študenta vygenerovať nové hodnoty premenných. Jeho predchádzajúca odpoveď sa potom po návrate nezobrazí, iba to, či odpovedal správne.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Zbaliteľné",
-        "description": "Zobraziť túto otázku ako riadok, ktorý sa otvára a zatvára. Otvorením jednej sa zatvoria ostatné zbaliteľné otázky vedľa nej."
+        "description": "Zobraziť túto otázku ako riadok, ktorý sa otvára a zatvára. Otvorením jednej sa zatvoria ostatné zbaliteľné otázky vedľa nej.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Začať zbalené",
-        "description": "Ak je zbaliteľná, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav."
+        "description": "Ak je zbaliteľná, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Názov kvízu",
-        "description": "Názov kvízu použitý na identifikáciu xAPI v analytických systémoch."
+        "description": "Názov kvízu použitý na identifikáciu xAPI v analytických systémoch.",
+        "property": "quizName"
       }
     ]
   }

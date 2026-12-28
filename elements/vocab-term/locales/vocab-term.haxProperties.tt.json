@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Термин",
-        "description": "Укучылар аңлатмасын күрү өчен баса торган сүз яки гыйбарә."
+        "description": "Укучылар аңлатмасын күрү өчен баса торган сүз яки гыйбарә.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Билгеләмә",
-        "description": "Терминга басканда күрсәтелә торган билгеләмә."
+        "description": "Терминга басканда күрсәтелә торган билгеләмә.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Калкып чыга торган тәрәзә",
-        "description": "Билгеләмәне текст эчендә түгел, калкып чыга торган тәрәзәдә күрсәтергә."
+        "description": "Билгеләмәне текст эчендә түгел, калкып чыга торган тәрәзәдә күрсәтергә.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Сылтамалар",
-        "description": "Бу термин белән бәйле өстәмә сылтамалар исемлеге."
+        "description": "Бу термин белән бәйле өстәмә сылтамалар исемлеге.",
+        "properties": [
+          {
+            "title": "Сылтама исеме",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

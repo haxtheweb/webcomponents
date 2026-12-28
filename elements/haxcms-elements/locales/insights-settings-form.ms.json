@@ -1,0 +1,9 @@
+{
+  "save": "Simpan",
+  "saving": "Menyimpan…",
+  "useDefaults": "Guna lalai",
+  "saved": "Disimpan",
+  "saveFailed": "Tetapan ini tidak dapat disimpan.",
+  "wholeNumber": "{label}: nombor bulat daripada {min} hingga {max}",
+  "daysOption": "{n} hari"
+}

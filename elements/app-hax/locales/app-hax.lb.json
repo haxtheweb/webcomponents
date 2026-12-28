@@ -188,5 +188,7 @@
   "selectedOnSave": "Ausgewielt, gëllt wann Dir späichert",
   "nothingAtAddressBefore": "Et gëtt kee Site a keng Säit op",
   "nothingAtAddressAfter": ". Et ka falsch getippt sinn, oder de Site ka archivéiert sinn. Är Siten sinn hei ënnendrënner.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Adress vun engem Site änneren…",
+  "changeASiteAddressName": "Adress vun engem Site änneren"
 }

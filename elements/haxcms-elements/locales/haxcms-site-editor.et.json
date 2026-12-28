@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Muudatused, mida see brauser lehe {title} jaoks hoidis, eemaldatakse. Salvestatud leht jääb samaks.",
   "keptEditsDiscarded": "Lehe {title} salvestamata muudatustest loobuti",
   "pageNotSaved": "Seda lehte ei salvestatud: server ei saanud seda salvestada. Sinu muudatused on selles brauseris alles.",
-  "pageNotSavedReason": "Seda lehte ei salvestatud: {reason} Sinu muudatused on selles brauseris alles."
+  "pageNotSavedReason": "Seda lehte ei salvestatud: {reason} Sinu muudatused on selles brauseris alles.",
+  "createdPages": "Loodud {count} lehte",
+  "pageMovedUp": "Leht liigutati üles",
+  "pageMovedDown": "Leht liigutati alla",
+  "pageMovedIn": "Leht liigutati taseme võrra sissepoole",
+  "pageMovedOut": "Leht liigutati taseme võrra väljapoole",
+  "pageMoved": "Leht liigutatud",
+  "regionsNotShown": "{theme} neid piirkondi ei kuva: {regions}. Nende sisu säilitatakse ja seda näidatakse taas teemas, kus need on olemas.",
+  "seeRegions": "Vaata piirkondi"
 }

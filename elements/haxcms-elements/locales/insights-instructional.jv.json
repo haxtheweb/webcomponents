@@ -59,8 +59,20 @@
   "showFewer": "Tuduhaké luwih sithik",
   "comingSoon": "Enggal teka",
   "thresholds": "Ambang",
-  "thresholdsTitle": "Ambang saiki isih tetep.",
+  "thresholdsTitle": "Apa sing dianggep kedawan, ketipisen utawa kelawasen",
   "thresholdsInUse": "Tembok teks duwé luwih saka {perHeading} paragraf saben irah-irahan; kaca dawa duwé {longPage} paragraf utawa luwih; kaca tipis duwé kurang saka {thinWords} tembung.",
   "thresholdsBody": "Mbésuk bisa diatur saben situs.",
-  "noWeeks": "Ora ana bagéan sing dijenengi minggu."
+  "noWeeks": "Ora ana bagéan sing dijenengi minggu.",
+  "needsServer": "Butuh server",
+  "changeThresholds": "Ganti",
+  "perHeadingLabel": "Paragraf saben irah-irahan",
+  "perHeadingHelp": "Luwih saka iki dadi tembok teks",
+  "longPageLabel": "Paragraf ing kaca dawa",
+  "longPageHelp": "Semene utawa luwih",
+  "thinLabel": "Tembung ing kaca tipis",
+  "thinHelp": "Kurang saka iki",
+  "oldLabel": "Taun nganti kaca dianggep lawas",
+  "oldHelp": "Dienggo ing Kesegaran",
+  "veryOldLabel": "Taun nganti kaca dianggep lawas banget",
+  "veryOldHelp": "Ora luwih cepet tinimbang lawas"
 }

@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Sanalmaly san"
+        "title": "Sanalmaly san",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Sandan öň"
+        "title": "Sandan öň",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Sandan soň"
+        "title": "Sandan soň",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Sanyň ýerine sözler"
+        "title": "Müňlükleri aýyryjy (meselem, otur)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Näme sanaýar"
+        "title": "Sanyň ýerine sözler",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud-daky hekaýa salgysy (stories/ee450a19)"
+        "title": "Näme sanaýar",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud-daky hekaýa salgysy (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

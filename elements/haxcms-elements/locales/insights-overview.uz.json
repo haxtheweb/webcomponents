@@ -56,8 +56,19 @@
   "folderFlagged": "Tekshirish",
   "folderFlaggedLabel": "nomlangan papkada boʻlmagan sahifalar",
   "noFolders": "Hali guruhlanadigan sahifalar yoʻq.",
-  "laterTitle": "Keyinroq, server tomonidagi tahlil provayderi bilan",
-  "laterHistory": "Saqlangan natijalar va tarix",
-  "laterSchedule": "Rejalashtirilgan qayta skanerlashlar",
-  "laterCli": "Xuddi shu hisobot buyruq satridan"
+  "laterTitle": "Keyinroq",
+  "laterHistory": "Oʻtgan skanerlashlar",
+  "laterSchedule": "Oʻzi qayta skanerlash",
+  "laterCli": "Xuddi shu hisobot buyruq satridan",
+  "needsServer": "Server talab qiladi",
+  "pastScans": "Oʻtgan skanerlashlar",
+  "pastScansHint": "Har bir butun sayt skanerlashining jami natijalari, kuniga bitta",
+  "measureScore": "Sayt salomatligi",
+  "measureFix": "Sahifa tekshiruvi: tuzatish kerak",
+  "rescanLabel": "Qayta skanerlash",
+  "rescanHelp": "Kimdir bu saytni tahrirlash uchun ochganda va oxirgi skanerlash shunchalik eski boʻlsa, fonda ishlaydi.",
+  "rescanOff": "Faqat men soʻraganda",
+  "rescanDay": "Bir kundan keyin",
+  "rescanWeek": "Bir haftadan keyin",
+  "rescanMonth": "30 kundan keyin"
 }

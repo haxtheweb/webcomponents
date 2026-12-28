@@ -89,7 +89,7 @@
   "info": "Info",
   "comingSoon": "Binnenkort beschikbaar",
   "systemSettings": "Systeeminstellingen",
-  "systemSettingsDescription": "Systeembeheer voor runtimestatus, kits, thema's, toegestane blokken, integraties, mediastandaarden, configuratiestandaarden en globale aangepaste code.",
+  "systemSettingsDescription": "Instellingen op systeemniveau voor runtimestatus, Kits, thema's, toegestane blokken, mediastandaarden, configuratiestandaarden en globale aangepaste code.",
   "loadingSkeletonOptions": "Kitopties laden…",
   "dragDropSkeleton": "Sleep een JSON-bestand van een kit hierheen om het toe te voegen aan de gebruikerskits.",
   "uploadEndpointUnavailable": "Uploadeindpunt niet beschikbaar voor deze backend.",

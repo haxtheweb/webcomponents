@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Téarma",
-        "description": "An focal nó an frása a chliceálann léitheoirí chun a shainmhíniú a fheiceáil."
+        "description": "An focal nó an frása a chliceálann léitheoirí chun a shainmhíniú a fheiceáil.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Sainmhíniú",
-        "description": "Sainmhíniú a thaispeántar nuair a chliceáiltear ar an téarma."
+        "description": "Sainmhíniú a thaispeántar nuair a chliceáiltear ar an téarma.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Preabfhuinneog",
-        "description": "Taispeáin an sainmhíniú i bpreabfhuinneog seachas inlíne."
+        "description": "Taispeáin an sainmhíniú i bpreabfhuinneog seachas inlíne.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Naisc",
-        "description": "Liosta naisc fhorlíontacha a bhaineann leis an téarma seo."
+        "description": "Liosta naisc fhorlíontacha a bhaineann leis an téarma seo.",
+        "properties": [
+          {
+            "title": "Teideal an naisc",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

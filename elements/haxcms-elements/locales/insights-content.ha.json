@@ -63,5 +63,10 @@
   "comingSoon": "Yana zuwa nan ba da jimawa ba",
   "trendsTitle": "Yanayi",
   "trendsBody": "Kalmomi da shafuka a tsawon lokaci, da abin da ya canza tun dubawar ƙarshe.",
-  "byTopPageHint": "Shafuka a saman tsarin, tare da duk abin da ke ƙarƙashinsu"
+  "byTopPageHint": "Shafuka a saman tsarin, tare da duk abin da ke ƙarƙashinsu",
+  "needsServer": "Yana buƙatar sabar",
+  "trendsHint": "Canje-canje tsakanin binciken gidan yanar gizo gaba ɗaya, ɗaya a rana",
+  "measurePages": "Shafuka",
+  "measureWords": "Kalmomi",
+  "measureParagraphs": "Sakin layi"
 }

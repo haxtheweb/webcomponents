@@ -56,5 +56,7 @@
   "siteArchived": "Situ archiviatu: {title}",
   "restoreSiteTitle": "Ristabilisce {title}?",
   "restoreSiteMessage": "{title} volta in i vostri siti attivi.",
-  "restoreSiteConfirm": "Ristabilisce u situ"
+  "restoreSiteConfirm": "Ristabilisce u situ",
+  "changeAddress": "Cambià l’indirizzu",
+  "siteAddressChanged": "Indirizzu cambiatu: {title}"
 }

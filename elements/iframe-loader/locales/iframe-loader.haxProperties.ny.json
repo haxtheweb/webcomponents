@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL ya Gwero",
-        "description": "Adilesi ya tsamba la webusayiti loti liikidwe mkati."
+        "description": "Adilesi ya tsamba la webusayiti loti liikidwe mkati.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Kutalika",
-        "description": "Kutalika kwa tsamba loikidwa mkati."
+        "description": "Kutalika kwa tsamba loikidwa mkati.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "M'lifupi",
-        "description": "M'lifupi mwa tsamba loikidwa mkati."
+        "description": "M'lifupi mwa tsamba loikidwa mkati.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fayilo ya wogulitsa lab",
+        "description": "Pa lab ya mu msakatuli: fayilo ya wogulitsa, adiresi yomaliza ndi /.well-known/lab-supplier.json. Kenako gwiritsani ntchito Onani ma lab mu gawolo kuti musankhe imodzi. Ophunzira amaona zimene lab ikufunika ndipo amayiyamba okha.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Imadzazidwa mukasankha lab mu gawolo.",
+        "property": "lab"
+      },
+      {
+        "title": "Mtundu wa lab",
+        "description": "Sungani lab pa mtundu umodzi, monga 1.2.0. Siyani popanda kanthu kuti mugwiritse ntchito mtundu wake wa pano.",
+        "property": "version"
+      },
+      {
         "title": "Lolani mafomu",
-        "description": "Lolani tsamba lophatikizidwa kutumiza mafomu."
+        "description": "Lolani tsamba lophatikizidwa kutumiza mafomu.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Lolani ma pop-up",
-        "description": "Lolani tsamba lophatikizidwa kutsegula ma pop-up ndi ma tabu atsopano."
+        "description": "Lolani tsamba lophatikizidwa kutsegula ma pop-up ndi ma tabu atsopano.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Lolani mabokosi a zokambirana",
-        "description": "Lolani tsamba lophatikizidwa kuwonetsa mabokosi a chenjezo, otsimikizira ndi osindikiza."
+        "description": "Lolani tsamba lophatikizidwa kuwonetsa mabokosi a chenjezo, otsimikizira ndi osindikiza.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Lolani kutsitsa",
-        "description": "Lolani tsamba lophatikizidwa kutsitsa mafayilo."
+        "description": "Lolani tsamba lophatikizidwa kutsitsa mafayilo.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Lolani mapulogalamu a pakompyuta iyi",
-        "description": "Lolani tsamba lophatikizidwa kupempha kufikira mapulogalamu a pakompyuta kapena netiweki ya mlendo mwini, monga AI ya pafupi. Msakatuli amafunsa mlendo choyamba."
+        "description": "Lolani tsamba lophatikizidwa kupempha kufikira mapulogalamu a pakompyuta kapena netiweki ya mlendo mwini, monga AI ya pafupi. Msakatuli amafunsa mlendo choyamba.",
+        "property": "localNetwork"
       }
     ]
   }

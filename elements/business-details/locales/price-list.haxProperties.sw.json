@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Orodha ya bei",
+    "description": "Vitu na gharama zake, vimepangwa kama menyu iliyochapishwa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kichwa",
+        "description": "Jina la sehemu hii ya orodha, kama vile Piza.",
+        "property": "heading"
+      },
+      {
+        "title": "Mstari chini ya kichwa",
+        "description": "Jambo ambalo ni kweli kwa kila kitu kilichomo, kama vile Piza zote ni za inchi 14.",
+        "property": "intro"
+      },
+      {
+        "title": "Safu",
+        "description": "Safu mbili kwenye skrini pana.",
+        "options": {
+          "1": "Moja",
+          "2": "Mbili"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

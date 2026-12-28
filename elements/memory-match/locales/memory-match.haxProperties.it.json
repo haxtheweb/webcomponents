@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titolo",
-        "description": "Il testo mostrato nell'intestazione, ad esempio: Abbina il termine alla sua funzione."
+        "description": "Il testo mostrato nell'intestazione, ad esempio: Abbina il termine alla sua funzione.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Coppie",
-        "description": "Ogni coppia è formata da due carte che vanno insieme, di solito un termine e il suo significato. Un lato richiede testo, un'immagine o entrambi."
+        "description": "Ogni coppia è formata da due carte che vanno insieme, di solito un termine e il suo significato. Un lato richiede testo, un'immagine o entrambi.",
+        "properties": [
+          {
+            "title": "Testo della prima carta",
+            "description": "Ad esempio il termine.",
+            "property": "a"
+          },
+          {
+            "title": "Immagine della prima carta",
+            "description": "Piccola immagine facoltativa.",
+            "property": "aImage"
+          },
+          {
+            "title": "Descrizione dell’immagine della prima carta",
+            "description": "Testo alternativo per l’immagine. Necessario quando la carta non ha testo.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Testo della seconda carta",
+            "description": "Ad esempio il significato.",
+            "property": "b"
+          },
+          {
+            "title": "Immagine della seconda carta",
+            "description": "Piccola immagine facoltativa.",
+            "property": "bImage"
+          },
+          {
+            "title": "Descrizione dell’immagine della seconda carta",
+            "description": "Testo alternativo per l’immagine. Necessario quando la carta non ha testo.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Colore di accento",
-        "description": "Colore facoltativo per l'etichetta dell'intestazione, il retro delle carte e il pulsante."
+        "description": "Colore facoltativo per l'etichetta dell'intestazione, il retro delle carte e il pulsante.",
+        "property": "accentColor"
       }
     ]
   }

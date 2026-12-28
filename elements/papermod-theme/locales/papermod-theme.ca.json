@@ -8,5 +8,18 @@
   "search": "Cerca",
   "toggleDarkMode": "Commuta el mode fosc",
   "pageNavigation": "Navegació de pàgines",
-  "lastUpdated": "Última actualització"
+  "lastUpdated": "Última actualització",
+  "viewFullPhoto": "Mostra la foto sencera",
+  "moreFrom": "Més de {title}",
+  "filterLinks": "Filtra els enllaços",
+  "noMatches": "No hi ha cap enllaç que coincideixi.",
+  "slideLeft": "Diapositiva anterior",
+  "slideRight": "Diapositiva següent",
+  "slideUp": "Puja un nivell",
+  "slideDown": "Baixa un nivell",
+  "slideCount": "Diapositiva {at} de {of}",
+  "linkedFrom": "Enllaçada des de",
+  "linksTo": "Enllaça a",
+  "noLinks": "Encara res.",
+  "connections": "Connexions"
 }

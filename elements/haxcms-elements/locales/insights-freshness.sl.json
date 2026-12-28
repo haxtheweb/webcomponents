@@ -87,5 +87,13 @@
   "remindersText": "Opomniki za strani, ki se jih nihče ni dotaknil {days} dni.",
   "remindersTextYear": "Opomniki za strani, ki se jih nihče ni dotaknil eno leto.",
   "timelineDatesHint": "Glede na to, kdaj je bila vsaka stran ustvarjena in nazadnje spremenjena",
-  "noDatedChanges": "Še ni datiranih sprememb"
+  "noDatedChanges": "Še ni datiranih sprememb",
+  "needsServer": "Potrebuje strežnik",
+  "remindersHelp": "Zvonec na vaši delovni mizi vas obvesti, ko objavljene strani tako dolgo niso bile shranjene.",
+  "remindLabel": "Opomni me na strani, ki niso bile shranjene",
+  "remindOff": "Nikoli",
+  "remind90": "3 mesece",
+  "remind180": "6 mesecev",
+  "remind365": "Eno leto",
+  "remind730": "2 leti"
 }

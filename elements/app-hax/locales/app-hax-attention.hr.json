@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Preuzimanje web-mjesta je zaustavljeno",
   "jobProgress": "{title}: napredak",
   "nothingShownHidden": "Ništa ne zahtijeva vašu pozornost (skriveno: {count})",
-  "onlyNews": "Ništa ne zahtijeva vašu pozornost. Novo u Novostima: {count}"
+  "onlyNews": "Ništa ne zahtijeva vašu pozornost. Novo u Novostima: {count}",
+  "stalePages": "Stranice koje nisu spremljene {days} dana: {count}",
+  "stalePagesOne": "1 stranica nije spremljena {days} dana",
+  "brokenLinks": "Vanjske poveznice koje su prestale raditi: {count}",
+  "brokenLinksOne": "1 vanjska poveznica prestala je raditi"
 }

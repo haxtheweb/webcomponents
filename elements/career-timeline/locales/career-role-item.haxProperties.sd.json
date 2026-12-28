@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "عنوان"
+        "title": "عنوان",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "شروعاتي تاريخ"
+        "title": "شروعاتي تاريخ",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "آخري تاريخ (اختياري)"
+        "title": "آخري تاريخ (اختياري)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "لاڳاپيل مهارتون",
-        "description": "مهارتون شامل ڪرڻ شروع ڪرڻ لاءِ + بٽڻ چونڊيو"
+        "description": "مهارتون شامل ڪرڻ شروع ڪرڻ لاءِ + بٽڻ چونڊيو",
+        "properties": [
+          {
+            "title": "مهارت",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

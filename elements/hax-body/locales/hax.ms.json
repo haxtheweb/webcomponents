@@ -152,6 +152,8 @@
   "typeForQuickActions": "Taip '/' untuk tindakan pantas",
   "addBlockHere": "Tambah blok di sini (/)",
   "leaveEditingHint": "Menyunting. Tab mengengsotkan teks. Untuk keluar dari ruang suntingan, tekan Escape, kemudian Tab.",
+  "blockAdded": "{block} ditambah",
+  "blocksAdded": "Blok ditambah: {count}",
   "uploadSuccessful": "Muat naik berjaya!",
   "cantHandleLinkType": "Maaf, HAX belum tahu cara mengendalikan jenis pautan itu.",
   "pickHowToPresent": "Pilih cara untuk mempersembahkan {type} ini",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Templat \"{title}\" disimpan dengan 1 fail ({where})",
   "templateSavedInWithFiles": "Templat \"{title}\" disimpan dengan {count} fail ({where})",
   "templateSavedInWithoutFiles": "Templat \"{title}\" disimpan ({where}), tetapi bukan failnya: {message}",
-  "uploadTooLarge": "fail ini {size} MB, dan laman ini menerima fail sehingga {max} MB"
+  "uploadTooLarge": "fail ini {size} MB, dan laman ini menerima fail sehingga {max} MB",
+  "whatShouldHappenWithImages": "Apa yang patut dilakukan dengan imej ini?",
+  "imagesDropCancelled": "Imej telah dimuat naik ke fail laman anda tetapi tidak diletakkan pada halaman.",
+  "noBlocksMatch": "Tiada blok sepadan dengan \"{text}\"",
+  "blocksShown": "Blok dipaparkan: {count}",
+  "openFolderTitle": "Buka folder",
+  "openFolder": "Buka folder {name}",
+  "folderEmpty": "Folder ini kosong. Lepaskan fail di atas untuk memuat naiknya ke sini.",
+  "folderFiles": "{n} fail",
+  "uploadToFolder": "Muat naik ke folder"
 }

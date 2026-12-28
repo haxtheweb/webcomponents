@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pitanje",
-        "description": "Šta učenici trebaju pronaći u tekstu."
+        "description": "Šta učenici trebaju pronaći u tekstu.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Aktivnost",
         "description": "Označi dokaze: učenici lijepe svaku zastavicu pored dokaza za nju. Odaberi jedno: učenici biraju jedini odlomak koji najbolje odgovara na pitanje.",
         "options": {
           "flag": "Označi dokaze",
           "one": "Odaberi jedan"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Učenici odabiru",
         "description": "Ono na šta učenik pokazuje u tekstu. Slike se uvijek mogu odabrati.",
         "options": {
           "sentence": "Rečenice",
           "paragraph": "Odlomci",
           "figure": "Samo slike"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Zastavice",
-        "description": "Oznake koje učenici postavljaju. Koristite Označi odgovore u meniju bloka da odaberete gdje svaka pripada."
+        "description": "Oznake koje učenici postavljaju. Koristite Označi odgovore u meniju bloka da odaberete gdje svaka pripada.",
+        "properties": [
+          {
+            "title": "Zastavica",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Tekst",
-        "description": "Tekst u kojem učenici rade. Bilo koji HTML: naslovi, pasusi, liste i slike."
+        "description": "Tekst u kojem učenici rade. Bilo koji HTML: naslovi, pasusi, liste i slike.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pokušaji",
-        "description": "Koliko puta učenik može provjeriti. 0 znači neograničeno."
+        "description": "Koliko puta učenik može provjeriti. 0 znači neograničeno.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Sklopivo",
-        "description": "Prikaži ovo pitanje kao red koji se otvara i zatvara. Otvaranje jednog zatvara ostala sklopiva pitanja pored njega."
+        "description": "Prikaži ovo pitanje kao red koji se otvara i zatvara. Otvaranje jednog zatvara ostala sklopiva pitanja pored njega.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Počni sklopljeno",
-        "description": "Kada je sklopivo, počinje kao zatvoren red koji prikazuje samo pitanje i njegov status."
+        "description": "Kada je sklopivo, počinje kao zatvoren red koji prikazuje samo pitanje i njegov status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format ocjenjivanja",
-        "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovna ocjena, postotak, završenost)."
+        "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovna ocjena, postotak, završenost).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ishod učenja",
-        "description": "OER Schema: ishod učenja povezan s ovom procjenom."
+        "description": "OER Schema: ishod učenja povezan s ovom procjenom.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naziv kviza",
-        "description": "Naziv kviza koji se prosljeđuje za identifikaciju ove stavke u okruženjima zasnovanim na xAPI"
+        "description": "Naziv kviza koji se prosljeđuje za identifikaciju ove stavke u okruženjima zasnovanim na xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs kojem je ova procjena namijenjena."
+        "description": "OER Schema: kurs kojem je ova procjena namijenjena.",
+        "property": "forCourse"
       }
     ]
   }

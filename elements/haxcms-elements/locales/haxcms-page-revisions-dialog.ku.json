@@ -149,5 +149,10 @@
   "yesterday": "Duh",
   "restoreRecordedMessage": "Guhertoya rûpelê hate vegerandin: {title}, guhertoya ji {when}",
   "savedWithOtherPages": "Bi guhertinên rûpelên din re hate tomarkirin",
-  "pageNotInSite": "Rûpelek ku êdî di malperê de nîne"
+  "pageNotInSite": "Rûpelek ku êdî di malperê de nîne",
+  "opFile": "Guhertina pelê",
+  "addedWordsOne": "+1 peyv",
+  "removedWordsOne": "−1 peyv",
+  "addedLinesOne": "+1 rêz",
+  "removedLinesOne": "−1 rêz"
 }

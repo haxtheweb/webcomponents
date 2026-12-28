@@ -63,5 +63,10 @@
   "comingSoon": "E hiki koke mai ana",
   "trendsTitle": "Nā ʻano",
   "trendsBody": "Nā hua ʻōlelo a me nā ʻaoʻao ma ka manawa, a me ka mea i loli mai ka nānā hope loa.",
-  "byTopPageHint": "Nā ʻaoʻao ma ka piko o ka papa kuhikuhi, me nā mea a pau ma lalo o lākou"
+  "byTopPageHint": "Nā ʻaoʻao ma ka piko o ka papa kuhikuhi, me nā mea a pau ma lalo o lākou",
+  "needsServer": "Pono i kikowaena",
+  "trendsHint": "Nā loli ma waena o nā nānā kahua holoʻokoʻa, hoʻokahi i ka lā",
+  "measurePages": "Nā ʻaoʻao",
+  "measureWords": "Nā hua ʻōlelo",
+  "measureParagraphs": "Nā paukū"
 }

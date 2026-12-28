@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "问题",
-        "description": "问题标题。"
+        "description": "问题标题。",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "布局",
         "description": "列表：答案一行一行叠起来。图片卡片：一排会自动换行个卡片，每张有自家个图片搭往前 / 往后移个按钮。",
         "options": {
           "": "列表",
           "cards": "图片卡片"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "答案",
-        "description": "答案个顺序决定正确个次序。"
+        "description": "答案个顺序决定正确个次序。",
+        "properties": [
+          {
+            "title": "答案",
+            "property": "label"
+          },
+          {
+            "title": "图片",
+            "description": "搭搿个答案一道显示个图片。",
+            "property": "image"
+          },
+          {
+            "title": "图片替代文字",
+            "description": "图片个替代文字。",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "可以折叠",
-        "description": "拿该道题目显示成可以展开合拢个一行。展开一道,边上其他可折叠个题目就会合拢。"
+        "description": "拿该道题目显示成可以展开合拢个一行。展开一道,边上其他可折叠个题目就会合拢。",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "一开始折叠",
-        "description": "可以折叠个辰光,一开始是合拢个一行,只显示题目搭伊个状态。"
+        "description": "可以折叠个辰光,一开始是合拢个一行,只显示题目搭伊个状态。",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "评分格式",
-        "description": "OER Schema：搿只测评个评分格式（譬如分数、等级、百分比、完成度）。"
+        "description": "OER Schema：搿只测评个评分格式（譬如分数、等级、百分比、完成度）。",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "学习目标",
-        "description": "OER Schema：搭搿只测评相关个学习目标。"
+        "description": "OER Schema：搭搿只测评相关个学习目标。",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "测验名称",
-        "description": "分析系统里用于 xAPI 识别个测验名称。"
+        "description": "分析系统里用于 xAPI 识别个测验名称。",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "课程",
-        "description": "OER Schema：搿只测评面向个课程。"
+        "description": "OER Schema：搿只测评面向个课程。",
+        "property": "forCourse"
       }
     ]
   }

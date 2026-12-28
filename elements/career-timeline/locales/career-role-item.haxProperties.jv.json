@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Irah-irahan"
+        "title": "Irah-irahan",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Tanggal Wiwit"
+        "title": "Tanggal Wiwit",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Tanggal Pungkasan (Opsional)"
+        "title": "Tanggal Pungkasan (Opsional)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Katrampilan sing Gegandhengan",
-        "description": "Pilih tombol + kanggo miwiti nambah katrampilan"
+        "description": "Pilih tombol + kanggo miwiti nambah katrampilan",
+        "properties": [
+          {
+            "title": "Katrampilan",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

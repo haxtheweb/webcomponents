@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Giriş görnüşi",
         "description": "Talyp işleriniň nähili barýandygyny nädip habar berýär. Ikisi hem 0-dan 4-e çenli şkalany ulanýar (baha: F=0, D=1, C=2, B=3, A=4; keýp: gaty pes=0, ajaýyp=4).",
         "options": {
           "grade": "Harply baha",
           "mood": "Keýp"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Sorag",
-        "description": "Talyp üçin sorag. Giriş görnüşiniň demirgazyk bahasyny ulanmak üçin boş goýuň."
+        "description": "Talyp üçin sorag. Giriş görnüşiniň demirgazyk bahasyny ulanmak üçin boş goýuň.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Ýatlatmalar",
-        "description": "Jogaplaryň aralygy üçin görkezilýän gaýtargy. Ilkinji gabat gelýän aralyk ulanylýar."
+        "description": "Jogaplaryň aralygy üçin görkezilýän gaýtargy. Ilkinji gabat gelýän aralyk ulanylýar.",
+        "properties": [
+          {
+            "title": "Iň kiçi baha",
+            "description": "Bu ýatlatmanyň degişli bolýan iň pes jogaby (0-dan 4-e çenli). Aşaky çäk bolmazlygy üçin boş goýuň.",
+            "property": "minValue"
+          },
+          {
+            "title": "Iň uly baha",
+            "description": "Bu ýatlatmanyň degişli bolýan iň ýokary jogaby (0-dan 4-e çenli). Ýokarky çäk bolmazlygy üçin boş goýuň.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Ýatlatma",
+            "description": "Talyba görkezilýän seslenme ýa-da teklip.",
+            "property": "nudge"
+          },
+          {
+            "title": "Baglanyşyk",
+            "description": "Gaýtadan gözden geçirmek üçin hökmany däl sahypa, meselem node/15 ýa-da doly URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

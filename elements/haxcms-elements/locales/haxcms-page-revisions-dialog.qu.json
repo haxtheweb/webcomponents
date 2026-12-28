@@ -149,5 +149,10 @@
   "yesterday": "Qayna p'unchay",
   "restoreRecordedMessage": "P'anqa versión kutichisqa: {title}, {when}-manta versión",
   "savedWithOtherPages": "Huk p'anqakunapa tikrayninkunawan kuska waqaychasqa",
-  "pageNotInSite": "Manaña kitipi kaq p'anqa"
+  "pageNotInSite": "Manaña kitipi kaq p'anqa",
+  "opFile": "Willañiqi tikray",
+  "addedWordsOne": "+1 simi",
+  "removedWordsOne": "−1 simi",
+  "addedLinesOne": "+1 siq'i",
+  "removedLinesOne": "−1 siq'i"
 }

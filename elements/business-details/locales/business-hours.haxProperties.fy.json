@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Iepeningstiden fan it bedriuw",
+    "description": "Oft it no iepen is, en de wike. Folget it blok Bedriuwsgegevens."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kop",
+        "description": "Wurdt boppe de iepeningstiden toand.",
+        "property": "heading"
+      },
+      {
+        "title": "Allinnich no iepen of ticht",
+        "description": "Lit de wike fuort.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

@@ -6,5 +6,7 @@
   "exitFullScreen": "Surt de la pantalla completa",
   "notSupported": "Sembla que el teu navegador web no està configurat per mostrar fitxers PDF. No passa res, només cal",
   "notSupportedLink": "fer clic aquí per baixar el fitxer PDF.",
-  "download": "Baixa"
+  "download": "Baixa",
+  "opensOutside": "Aquest PDF s'obre en una pàgina pròpia.",
+  "openPdf": "Obre el PDF"
 }

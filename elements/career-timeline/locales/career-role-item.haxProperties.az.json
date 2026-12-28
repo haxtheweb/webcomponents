@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Başlıq"
+        "title": "Başlıq",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Başlama tarixi"
+        "title": "Başlama tarixi",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Bitmə tarixi (istəyə bağlı)"
+        "title": "Bitmə tarixi (istəyə bağlı)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Əlaqəli bacarıqlar",
-        "description": "Bacarıq əlavə etməyə başlamaq üçün + düyməsini seçin"
+        "description": "Bacarıq əlavə etməyə başlamaq üçün + düyməsini seçin",
+        "properties": [
+          {
+            "title": "Bacarıq",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

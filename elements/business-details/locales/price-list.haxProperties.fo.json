@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Prísalisti",
+    "description": "Lutir og hvat teir kosta, settir upp sum ein prentaður matseðil."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Yvirskrift",
+        "description": "Navnið á hesum partinum av listanum, t.d. Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Regla undir yvirskriftini",
+        "description": "Okkurt, sum er satt um alt í listanum, t.d. Allar pizzur eru 14 tummar.",
+        "property": "intro"
+      },
+      {
+        "title": "Teigar",
+        "description": "Tveir teigar á breiðum skíggjum.",
+        "options": {
+          "1": "Ein",
+          "2": "Tveir"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

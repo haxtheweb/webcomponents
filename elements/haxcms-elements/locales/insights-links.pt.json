@@ -101,5 +101,14 @@
   "result": "Resultado",
   "noProblems": "Todos os links externos verificados responderam.",
   "noOutsideToCheck": "Não há links externos para verificar.",
-  "linkFindingsHint": "A partir dos links em cada página e dos endereços das páginas do site"
+  "linkFindingsHint": "A partir dos links em cada página e dos endereços das páginas do site",
+  "needsServer": "Precisa de um servidor",
+  "recheckLabel": "Verificar os links externos de novo",
+  "recheckHelp": "É executado em segundo plano quando alguém que pode editar este site o abre. Os links que funcionavam e pararam aparecem no sino do painel.",
+  "recheckOff": "Nunca",
+  "recheck7": "Toda semana",
+  "recheck30": "Todo mês",
+  "recheck90": "A cada 3 meses",
+  "lastChecked": "Última verificação em {date}",
+  "stoppedOn": "Parou de funcionar em {date}"
 }

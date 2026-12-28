@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Huminto ang pag-download ng site",
   "jobProgress": "{title}: progreso",
   "nothingShownHidden": "Walang kailangang pansinin ({count} nakatago)",
-  "onlyNews": "Walang kailangang pansinin. Bago sa Ano ang bago: {count}"
+  "onlyNews": "Walang kailangang pansinin. Bago sa Ano ang bago: {count}",
+  "stalePages": "{count} pahina ang hindi na-save sa loob ng {days} araw",
+  "stalePagesOne": "1 pahina ang hindi na-save sa loob ng {days} araw",
+  "brokenLinks": "{count} panlabas na link ang tumigil sa paggana",
+  "brokenLinksOne": "1 panlabas na link ang tumigil sa paggana"
 }

@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Surat galereýasy",
-    "description": "Suratlary tor, kerpiç ýa-da slaýd-şou görnüşinde görkezýän galereýa."
+    "description": "Suratlary gözenek, mozaika, doly setir ýa-da slaýd-şou görnüşinde görkezýän galereýa."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Görkeziş tertibi",
         "description": "Suratlary galereýada nähili görkezmeli.",
         "options": {
           "grid": "Tor",
           "masonry": "Kerpiç",
+          "rows": "Doly setirler",
           "gallery": "Galereýa"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Işjeň indeks",
-        "description": "Galereýa tertibinde başlanýan işjeň suratyň indeksi."
+        "description": "Galereýa tertibinde başlanýan işjeň suratyň indeksi.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Suratlar",
-        "description": "Galereýadaky suratlar. Bu ýerde redaktirlenmeýär: sahypanyň gurluşy içine haýsy bloklaryň taşlanyp bilinjekdigini bilmek üçin ony ulanýar."
+        "description": "Galereýadaky suratlar. Bu ýerde redaktirlenmeýär: sahypanyň gurluşy içine haýsy bloklaryň taşlanyp bilinjekdigini bilmek üçin ony ulanýar.",
+        "slot": ""
       }
     ]
   }

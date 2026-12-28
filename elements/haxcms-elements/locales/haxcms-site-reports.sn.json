@@ -19,5 +19,7 @@
   "noScreen": "Skrini iyi haisati yawanikwa.",
   "scannedKept": "Mapeji {pages} aongororwa mubrowser yako {when}. Mushumo uyu hauchengetwe; kadhi resaiti yako rinochengeta kuongororwa kwemapeji.",
   "scannedOneKept": "Peji 1 yaongororwa mubrowser yako {when}. Mushumo uyu hauchengetwe; kadhi resaiti yako rinochengeta kuongororwa kwemapeji.",
-  "pageCheckTotals": "Kuongororwa kwemapeji aya, kunoverengwa nekadhi resaiti yako: {fix} zvekugadzirisa, {check} zvekuongorora"
+  "pageCheckTotals": "Kuongororwa kwemapeji aya, kunoverengwa nekadhi resaiti yako: {fix} zvekugadzirisa, {check} zvekuongorora",
+  "scannedSaved": "Mapeji {pages} akaongororwa mubrowser yako {when}. Huwandu hwacho hunochengetwa pakuongorora kwakapfuura kwesaiti iyi.",
+  "scannedOneSaved": "Peji 1 rakaongororwa mubrowser yako {when}. Huwandu hwacho hunochengetwa pakuongorora kwakapfuura kwesaiti iyi."
 }

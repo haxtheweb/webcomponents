@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "ਕਾਰੋਬਾਰੀ ਵੇਰਵੇ",
+    "description": "ਛੋਟੇ ਕਾਰੋਬਾਰ ਦਾ ਸਮਾਂ, ਪਤਾ, ਫ਼ੋਨ ਅਤੇ ਆਰਡਰ ਲਿੰਕ। ਇਸਨੂੰ ਇੱਕ ਵਾਰ ਫੁੱਟਰ ਵਿੱਚ ਰੱਖੋ ਅਤੇ ਇਹ ਹਰ ਪੰਨੇ 'ਤੇ ਦਿਖਾਈ ਦੇਵੇਗਾ।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ਕਾਰੋਬਾਰ ਦਾ ਨਾਮ",
+        "description": "ਬੋਰਡ 'ਤੇ ਲਿਖਿਆ ਨਾਮ।",
+        "property": "name"
+      },
+      {
+        "title": "ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ",
+        "description": "ਖੋਜ ਇੰਜਣਾਂ ਨੂੰ ਦੱਸਦਾ ਹੈ ਕਿ ਇਹ ਕੀ ਹੈ।",
+        "options": {
+          "LocalBusiness": "ਸਥਾਨਕ ਕਾਰੋਬਾਰ",
+          "Restaurant": "ਰੈਸਟੋਰੈਂਟ",
+          "CafeOrCoffeeShop": "ਕੈਫ਼ੇ ਜਾਂ ਕੌਫ਼ੀ ਸ਼ਾਪ",
+          "Bakery": "ਬੇਕਰੀ",
+          "BarOrPub": "ਬਾਰ ਜਾਂ ਪੱਬ",
+          "Store": "ਦੁਕਾਨ",
+          "HairSalon": "ਹੇਅਰ ਸੈਲੂਨ ਜਾਂ ਨਾਈ",
+          "AutoRepair": "ਗੱਡੀ ਮੁਰੰਮਤ",
+          "ExerciseGym": "ਜਿਮ ਜਾਂ ਸਟੂਡੀਓ",
+          "HomeAndConstructionBusiness": "ਘਰੇਲੂ ਸੇਵਾਵਾਂ",
+          "ProfessionalService": "ਪੇਸ਼ੇਵਰ ਸੇਵਾ"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "ਸਮਾਂ",
+        "description": "ਪਹਿਲਾਂ ਦਿਨ, ਫਿਰ ਸਮਾਂ, ਹਰ ਇੰਦਰਾਜ ਵਿਚਕਾਰ ਸੈਮੀਕੋਲਨ: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed। ਇੱਕ ਦਿਨ ਵਿੱਚ ਦੋ ਵਾਰ ਖੁੱਲ੍ਹਣ ਲਈ ਕਾਮਾ ਵਰਤੋ।",
+        "property": "hours"
+      },
+      {
+        "title": "ਸਮਾਂ ਖੇਤਰ",
+        "description": "ਸਮਾਂ ਕਿਸ ਥਾਂ ਦਾ ਹੈ, ਜਿਵੇਂ America/New_York। ਇਹ ਦੱਸਣ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ ਕਿ ਹੁਣ ਖੁੱਲ੍ਹਾ ਹੈ ਜਾਂ ਨਹੀਂ।",
+        "property": "timeZone"
+      },
+      {
+        "title": "ਫ਼ੋਨ",
+        "description": "ਜਿਵੇਂ ਲਿਖਿਆ ਹੈ ਉਵੇਂ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਟੈਪ ਕਰਨ 'ਤੇ ਕਾਲ ਲੱਗਦੀ ਹੈ।",
+        "property": "phone"
+      },
+      {
+        "title": "ਈਮੇਲ",
+        "description": "ਇੱਕ ਪਤਾ ਜਿਸ 'ਤੇ ਲੋਕ ਲਿਖ ਸਕਣ।",
+        "property": "email"
+      },
+      {
+        "title": "ਗਲੀ ਦਾ ਪਤਾ",
+        "description": "ਨੰਬਰ ਅਤੇ ਗਲੀ।",
+        "property": "street"
+      },
+      {
+        "title": "ਸ਼ਹਿਰ",
+        "description": "ਕਸਬਾ ਜਾਂ ਸ਼ਹਿਰ।",
+        "property": "city"
+      },
+      {
+        "title": "ਰਾਜ ਜਾਂ ਸੂਬਾ",
+        "description": "ਜਿਵੇਂ ਡਾਕ 'ਤੇ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ।",
+        "property": "region"
+      },
+      {
+        "title": "ਡਾਕ ਕੋਡ",
+        "description": "ZIP ਜਾਂ ਡਾਕ ਕੋਡ।",
+        "property": "postalCode"
+      },
+      {
+        "title": "ਆਰਡਰ ਜਾਂ ਬੁਕਿੰਗ ਲਿੰਕ",
+        "description": "ਜਿੱਥੇ ਲੋਕ ਆਰਡਰ, ਰਿਜ਼ਰਵ ਜਾਂ ਬੁੱਕ ਕਰਦੇ ਹਨ।",
+        "property": "orderLink"
+      },
+      {
+        "title": "ਆਰਡਰ ਬਟਨ ਦੀ ਲਿਖਤ",
+        "description": "ਜਿਵੇਂ ਆਨਲਾਈਨ ਆਰਡਰ ਕਰੋ ਜਾਂ ਮੇਜ਼ ਬੁੱਕ ਕਰੋ।",
+        "property": "orderLabel"
+      },
+      {
+        "title": "ਸਮੀਖਿਆਵਾਂ ਲਿੰਕ",
+        "description": "ਜਿੱਥੇ ਲੋਕ ਤੁਹਾਡੀਆਂ ਸਮੀਖਿਆਵਾਂ ਪੜ੍ਹਦੇ ਅਤੇ ਲਿਖਦੇ ਹਨ, ਜਿਵੇਂ Google 'ਤੇ ਤੁਹਾਡਾ ਪੰਨਾ।",
+        "property": "reviewLink"
+      },
+      {
+        "title": "ਸਮੀਖਿਆ ਸਾਈਟ",
+        "description": "ਉਸ ਸਾਈਟ ਦਾ ਨਾਮ, ਜਿਵੇਂ Google।",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

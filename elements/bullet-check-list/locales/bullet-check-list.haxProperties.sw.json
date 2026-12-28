@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Kichwa",
-        "description": "Jina la orodha. Husomwa kwa sauti kama lebo ya kikundi cha visanduku vya kuteua."
+        "description": "Jina la orodha. Husomwa kwa sauti kama lebo ya kikundi cha visanduku vya kuteua.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Vipengee",
-        "description": "Kila kipengee ni kisanduku cha kuteua. Vipengee vilivyoteuliwa au vilivyozimwa haviwezi kubadilishwa na wasomaji."
+        "description": "Kila kipengee ni kisanduku cha kuteua. Vipengee vilivyoteuliwa au vilivyozimwa haviwezi kubadilishwa na wasomaji.",
+        "properties": [
+          {
+            "title": "Lebo",
+            "property": "label"
+          },
+          {
+            "title": "Imeshawekewa alama",
+            "description": "Inaonyeshwa kuwa imekamilika na imefungwa.",
+            "property": "checked"
+          },
+          {
+            "title": "Imezimwa",
+            "description": "Inaonyeshwa lakini wasomaji hawawezi kuibadilisha.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Zenye namba",
-        "description": "Onyesha orodha ya namba badala ya orodha ya vitone."
+        "description": "Onyesha orodha ya namba badala ya orodha ya vitone.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Hali",
         "description": "Hubadilisha rangi zilingane na stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Uthibitisho",
           "warning": "Onyo",
           "stop": "Simama"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID ya hifadhi",
-        "description": "ID ya kipekee inayotumika kukumbuka maendeleo ya msomaji kwenye kifaa chake. Huzalishwa kiotomatiki; ibadilishe tu kushiriki maendeleo kati ya orodha au kuanza upya."
+        "description": "ID ya kipekee inayotumika kukumbuka maendeleo ya msomaji kwenye kifaa chake. Huzalishwa kiotomatiki; ibadilishe tu kushiriki maendeleo kati ya orodha au kuanza upya.",
+        "property": "storageId"
       }
     ]
   }

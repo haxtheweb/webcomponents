@@ -8,5 +8,18 @@
   "search": "لبھو",
   "toggleDarkMode": "ڈارک موڈ بدلو",
   "pageNavigation": "صفحہ نیویگیشن",
-  "lastUpdated": "آخری واری اپڈیٹ"
+  "lastUpdated": "آخری واری اپڈیٹ",
+  "viewFullPhoto": "پوری فوٹو ویکھو",
+  "moreFrom": "{title} وچوں ہور",
+  "filterLinks": "لنک چھانٹو",
+  "noMatches": "کوئی لنک نہیں ملدا۔",
+  "slideLeft": "پچھلی سلائیڈ",
+  "slideRight": "اگلی سلائیڈ",
+  "slideUp": "اک درجہ اتے",
+  "slideDown": "اک درجہ تھلے",
+  "slideCount": "{of} وچوں سلائیڈ {at}",
+  "linkedFrom": "ایتھوں لنک ہویا",
+  "linksTo": "ایہناں نال لنک",
+  "noLinks": "حالے کجھ نہیں۔",
+  "connections": "جوڑ"
 }

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Zazzage shafin yanar gizo ya tsaya",
   "jobProgress": "{title}: ci gaba",
   "nothingShownHidden": "Babu abin da ke buƙatar hankalinka (an ɓoye {count})",
-  "onlyNews": "Babu abin da ke buƙatar hankalinka. Sababbi a Abin da ke sabo: {count}"
+  "onlyNews": "Babu abin da ke buƙatar hankalinka. Sababbi a Abin da ke sabo: {count}",
+  "stalePages": "Shafuka {count} ba a ajiye su ba cikin kwanaki {days}",
+  "stalePagesOne": "Shafi 1 ba a ajiye shi ba cikin kwanaki {days}",
+  "brokenLinks": "Hanyoyin haɗi na waje {count} sun daina aiki",
+  "brokenLinksOne": "Hanyar haɗi ta waje 1 ta daina aiki"
 }

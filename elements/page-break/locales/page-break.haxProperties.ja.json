@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "タイトル",
-        "description": "テーマと最初の見出しに表示されるタイトル。"
+        "description": "テーマと最初の見出しに表示されるタイトル。",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "種類",
         "description": "ページの文脈を示す視覚的なラベル。",
         "options": {
@@ -41,98 +40,100 @@
           "research": "調べる",
           "watch": "見る",
           "write": "書く"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "タグ",
-        "description": "カンマ区切りのタグのリスト。"
+        "description": "カンマ区切りのタグのリスト。",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "リンクURL",
-        "description": "ページのコンテンツの代わりに表示するリダイレクトURL。"
+        "description": "ページのコンテンツの代わりに表示するリダイレクトURL。",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "リンクのターゲット",
         "description": "リンクを同じウィンドウまたは新しいウィンドウで開きます。",
         "options": {
           "_self": "同じウィンドウ",
           "_blank": "新しいウィンドウ"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "公開",
-        "description": "訪問者に見えるのは公開済みのページだけです。非公開にすると、このページとその下のすべてのページが、メニューも含めて訪問者から隠れます。ログイン中の編集者には引き続き表示されます。"
+        "description": "訪問者に見えるのは公開済みのページだけです。非公開にすると、このページとその下のすべてのページが、メニューも含めて訪問者から隠れます。ログイン中の編集者には引き続き表示されます。",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "メニューに表示しない",
-        "description": "このページをメニューとナビゲーションから除外します。非公開にするのとは異なり、ページは公開されたままで、URL を知っていれば誰でも開けます。"
+        "description": "このページをメニューとナビゲーションから除外します。非公開にするのとは異なり、ページは公開されたままで、URL を知っていれば誰でも開けます。",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "ページをロック",
-        "description": "ロックを解除するまで、このページの変更 (コンテンツ、公開状態、削除) を止めます。閲覧できる人は変わりません。"
+        "description": "ロックを解除するまで、このページの変更 (コンテンツ、公開状態、削除) を止めます。閲覧できる人は変わりません。",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "自動スラッグを上書き",
-        "description": "タイトルや親に基づくスラッグの自動更新を止めます。"
+        "description": "タイトルや親に基づくスラッグの自動更新を止めます。",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "パス",
-        "description": "このページのURLスラッグ。"
+        "description": "このページのURLスラッグ。",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "説明",
-        "description": "コレクションと検索エンジン最適化で使われる説明。"
+        "description": "コレクションと検索エンジン最適化で使われる説明。",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "メディア",
-        "description": "ページを表すメディア。一部のテーマやビューで使われます。"
+        "description": "ページを表すメディア。一部のテーマやビューで使われます。",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "ページタイトルを非表示",
-        "description": "ページタイトルは既定で表示されます。ヒーローなど、ページが独自の見出しで始まる場合は非表示にします。"
-      },
-      {
-        "property": "icon",
-        "title": "アイコン",
-        "description": "サイト内でこのページに関連付けられたアイコン。"
-      },
-      {
-        "property": "accentColor",
-        "title": "アクセントカラー",
-        "description": "サイト内でこのページに関連付けられた色。"
-      },
-      {
-        "property": "noderefs",
-        "title": "関連コンテンツ",
-        "description": "このページに関連するページ。"
-      },
-      {
-        "property": "parent",
-        "title": "親",
-        "description": "親ページのパス。"
-      },
-      {
-        "property": "imageFraming",
         "title": "バナーの構図",
-        "description": "メディアをバナーとして表示するテーマで、各画面サイズにおいてテーマのバナー内にメディアをどう配置するか。"
+        "description": "メディアをバナーとして表示するテーマで、各画面サイズにおいてテーマのバナー内にメディアをどう配置するか。",
+        "property": "imageFraming"
+      },
+      {
+        "title": "ページタイトルを非表示",
+        "description": "ページタイトルは既定で表示されます。ヒーローなど、ページが独自の見出しで始まる場合は非表示にします。",
+        "property": "hideTitle"
+      },
+      {
+        "title": "アイコン",
+        "description": "サイト内でこのページに関連付けられたアイコン。",
+        "property": "icon"
+      },
+      {
+        "title": "アクセントカラー",
+        "description": "サイト内でこのページに関連付けられた色。",
+        "property": "accentColor"
+      },
+      {
+        "title": "関連コンテンツ",
+        "description": "このページに関連するページ。",
+        "properties": [
+          {
+            "title": "ページ",
+            "description": "関連ページ。",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "エンティティの種類",
         "description": "特に設定しない限りページになります。",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "タクソノミー",
           "taxonomyTerm": "タクソノミー用語",
           "region": "リージョン"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "ページテーマ",
-        "description": "このページだけテーマを上書きします。"
+        "description": "このページだけテーマを上書きします。",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "著者",
-        "description": "このページを最後に変更した人のユーザー名。"
-      },
-      {
-        "property": "description",
-        "title": "説明",
-        "description": "コレクションや検索エンジン最適化に使われる説明。"
-      },
-      {
-        "property": "icon",
-        "title": "アイコン",
-        "description": "サイト内でこのページに関連付けられたアイコン。"
-      },
-      {
-        "property": "accentColor",
-        "title": "アクセントカラー",
-        "description": "サイト内でこのページに関連付けられた色。"
-      },
-      {
-        "property": "hideInMenu",
-        "title": "メニューで非表示",
-        "description": "URLを残したままこのページをメニューから隠します。"
-      },
-      {
-        "property": "order",
-        "title": "順序",
-        "description": "同階層のページに対する順序。"
+        "description": "このページを最後に変更した人のユーザー名。",
+        "property": "author"
       }
     ]
   }

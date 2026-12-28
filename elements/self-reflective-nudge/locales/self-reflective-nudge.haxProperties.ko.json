@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "입력 유형",
         "description": "학생이 자신의 상태를 알리는 방식입니다. 둘 다 0~4 척도를 사용합니다(성적: F=0, D=1, C=2, B=3, A=4, 기분: 매우 나쁨=0 ~ 매우 좋음=4).",
         "options": {
           "grade": "문자 성적",
           "mood": "기분"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "질문",
-        "description": "학생에게 보여줄 질문입니다. 비워 두면 입력 유형의 기본값을 사용합니다."
+        "description": "학생에게 보여줄 질문입니다. 비워 두면 입력 유형의 기본값을 사용합니다.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "넛지",
-        "description": "응답 범위에 따라 표시되는 피드백입니다. 처음으로 일치하는 범위가 사용됩니다."
+        "description": "응답 범위에 따라 표시되는 피드백입니다. 처음으로 일치하는 범위가 사용됩니다.",
+        "properties": [
+          {
+            "title": "최솟값",
+            "description": "이 넛지가 적용되는 가장 낮은 응답(0~4)입니다. 비워 두면 하한이 없습니다.",
+            "property": "minValue"
+          },
+          {
+            "title": "최댓값",
+            "description": "이 넛지가 적용되는 가장 높은 응답(0~4)입니다. 비워 두면 상한이 없습니다.",
+            "property": "maxValue"
+          },
+          {
+            "title": "넛지",
+            "description": "학생에게 표시되는 피드백이나 제안입니다.",
+            "property": "nudge"
+          },
+          {
+            "title": "링크",
+            "description": "복습할 선택 사항 페이지입니다(예: node/15 또는 전체 URL).",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

@@ -149,5 +149,10 @@
   "yesterday": "أمس",
   "restoreRecordedMessage": "تمت استعادة مراجعة الصفحة: {title}، الإصدار من {when}",
   "savedWithOtherPages": "حُفظ مع تغييرات على صفحات أخرى",
-  "pageNotInSite": "صفحة لم تعد في الموقع"
+  "pageNotInSite": "صفحة لم تعد في الموقع",
+  "opFile": "تغيير ملف",
+  "addedWordsOne": "كلمة واحدة +",
+  "removedWordsOne": "كلمة واحدة −",
+  "addedLinesOne": "سطر واحد +",
+  "removedLinesOne": "سطر واحد −"
 }

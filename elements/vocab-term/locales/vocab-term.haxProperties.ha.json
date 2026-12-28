@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Kalma",
-        "description": "Kalma ko jimlar da masu karatu ke dannawa don ganin ma'anarta."
+        "description": "Kalma ko jimlar da masu karatu ke dannawa don ganin ma'anarta.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Ma'ana",
-        "description": "Ma'anar da ake nunawa idan an danna kalmar."
+        "description": "Ma'anar da ake nunawa idan an danna kalmar.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Akwatin bayyana",
-        "description": "Nuna ma'anar a cikin akwatin bayyana maimakon a layi."
+        "description": "Nuna ma'anar a cikin akwatin bayyana maimakon a layi.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Mahaɗai",
-        "description": "Jerin ƙarin mahaɗai masu alaƙa da wannan kalma."
+        "description": "Jerin ƙarin mahaɗai masu alaƙa da wannan kalma.",
+        "properties": [
+          {
+            "title": "Taken hanyar haɗi",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

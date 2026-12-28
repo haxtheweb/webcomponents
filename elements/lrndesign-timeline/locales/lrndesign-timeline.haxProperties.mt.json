@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titlu tal-kronoloġija",
-        "description": "Titlu għall-kronoloġija."
+        "description": "Titlu għall-kronoloġija.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Deskrizzjoni tal-Kronoloġija",
-        "description": "Test opzjonali li jiddeskrivi l-kronoloġija."
+        "description": "Test opzjonali li jiddeskrivi l-kronoloġija.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Avvenimenti tal-Kronoloġija",
-        "description": "L-avvenimenti fil-kronoloġija"
+        "description": "L-avvenimenti fil-kronoloġija",
+        "properties": [
+          {
+            "title": "Intestatura tal-avveniment",
+            "description": "L-intestatura tal-avveniment.",
+            "property": "heading"
+          },
+          {
+            "title": "Dettalji tal-avveniment",
+            "description": "It-test ewlieni bid-dettalji tal-avveniment.",
+            "property": "details"
+          },
+          {
+            "title": "Immaġni tal-avveniment",
+            "description": "Il-path tal-immaġni.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Test alt tal-immaġni tal-avveniment",
+            "description": "It-test alt tal-immaġni (għall-aċċessibbiltà).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Kulur tal-enfasi",
-        "description": "Kulur tal-enfasi fakultattiv."
+        "description": "Kulur tal-enfasi fakultattiv.",
+        "property": "accentColor"
       }
     ]
   }

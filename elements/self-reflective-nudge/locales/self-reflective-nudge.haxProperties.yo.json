@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Irú ìfisílẹ̀",
         "description": "Bí akẹ́kọ̀ọ́ ṣe ń sọ bí nǹkan ṣe ń lọ fún un. Méjèèjì lo òṣùwọ̀n 0 sí 4 (máàkì: F=0, D=1, C=2, B=3, A=4; ìṣesí: kéré gan-an=0 sí dára gan-an=4).",
         "options": {
           "grade": "Máàkì lẹ́tà",
           "mood": "Ìṣesí"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Ìbéèrè",
-        "description": "Ìbéèrè fún akẹ́kọ̀ọ́. Fi sílẹ̀ lófo láti lo èyí tí a yàn ṣáájú fún irú ìfisílẹ̀."
+        "description": "Ìbéèrè fún akẹ́kọ̀ọ́. Fi sílẹ̀ lófo láti lo èyí tí a yàn ṣáájú fún irú ìfisílẹ̀.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Àwọn ìrànnilétí",
-        "description": "Èsì tí a fihàn fún ìwọ̀n ìdáhùn. A óò lo ìwọ̀n àkọ́kọ́ tó bá mu."
+        "description": "Èsì tí a fihàn fún ìwọ̀n ìdáhùn. A óò lo ìwọ̀n àkọ́kọ́ tó bá mu.",
+        "properties": [
+          {
+            "title": "Iye tó kéré jù",
+            "description": "Èsì tó kéré jù (0 sí 4) tí ìrántí yìí kàn. Fi sílẹ̀ ní òfo kí ó má ní ààlà ìsàlẹ̀.",
+            "property": "minValue"
+          },
+          {
+            "title": "Iye tó pọ̀ jù",
+            "description": "Èsì tó ga jù (0 sí 4) tí ìrántí yìí kàn. Fi sílẹ̀ ní òfo kí ó má ní ààlà òkè.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Ìrántí",
+            "description": "Èsì tàbí àbá tí a fi han akẹ́kọ̀ọ́.",
+            "property": "nudge"
+          },
+          {
+            "title": "Ìjápọ̀",
+            "description": "Ojú-ìwé tí kò pọn dandan láti tún wò, bíi node/15 tàbí URL kíkún.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

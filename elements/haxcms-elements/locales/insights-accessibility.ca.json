@@ -107,5 +107,8 @@
   "wcagChecksHint": "Comprovacions de les pàgines desades i de la configuració del lloc",
   "wcag22Caption": "Criteris d'èxit WCAG 2.2 AA",
   "fileMissing": "Falta el fitxer",
-  "fileMissingReason": "No s'ha trobat el fitxer d'imatge en aquesta adreça. Pugeu-lo a Fitxers o corregiu l'adreça a la pàgina."
+  "fileMissingReason": "No s'ha trobat el fitxer d'imatge en aquesta adreça. Pugeu-lo a Fitxers o corregiu l'adreça a la pàgina.",
+  "captionsYoutubeNote": "vídeos amb subtítols; revisa els automàtics",
+  "captionsNotAsked": "encara no consultats",
+  "noYoutube": "cap vídeo de YouTube per consultar"
 }

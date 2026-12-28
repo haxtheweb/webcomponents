@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Název",
-        "description": "Název zobrazený v motivu a v prvním nadpisu."
+        "description": "Název zobrazený v motivu a v prvním nadpisu.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Typ",
         "description": "Vizuální popisek kontextu stránky.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Zkoumejte",
           "watch": "Sledujte",
           "write": "Pište"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Štítky",
-        "description": "Seznam štítků oddělených čárkami."
+        "description": "Seznam štítků oddělených čárkami.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL odkazu",
-        "description": "URL přesměrování zobrazená místo obsahu stránky."
+        "description": "URL přesměrování zobrazená místo obsahu stránky.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Cíl odkazu",
         "description": "Otevírat odkazy ve stejném nebo novém okně.",
         "options": {
           "_self": "Stejné okno",
           "_blank": "Nové okno"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Publikováno",
-        "description": "Návštěvníci vidí pouze publikované stránky. Zrušením publikování se tato stránka a všechny stránky pod ní návštěvníkům skryjí, a to i v nabídkách; přihlášení editoři ji stále uvidí."
+        "description": "Návštěvníci vidí pouze publikované stránky. Zrušením publikování se tato stránka a všechny stránky pod ní návštěvníkům skryjí, a to i v nabídkách; přihlášení editoři ji stále uvidí.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Skrýt v nabídce",
-        "description": "Vynechat tuto stránku z nabídek a navigace. Na rozdíl od zrušení publikování zůstane stránka veřejná a otevře ji každý, kdo zná její URL."
+        "description": "Vynechat tuto stránku z nabídek a navigace. Na rozdíl od zrušení publikování zůstane stránka veřejná a otevře ji každý, kdo zná její URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Zamknout stránku",
-        "description": "Zabránit změnám této stránky (obsah, stav publikování, mazání), dokud nebude odemčena. Nemění to, kdo ji může vidět."
+        "description": "Zabránit změnám této stránky (obsah, stav publikování, mazání), dokud nebude odemčena. Nemění to, kdo ji může vidět.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Přepsat automatický slug",
-        "description": "Zamknout slug proti automatickým aktualizacím podle názvu nebo nadřazené stránky."
+        "description": "Zamknout slug proti automatickým aktualizacím podle názvu nebo nadřazené stránky.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Cesta",
-        "description": "URL slug této stránky."
+        "description": "URL slug této stránky.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Popis",
-        "description": "Popis používaný v kolekcích a pro optimalizaci pro vyhledávače."
+        "description": "Popis používaný v kolekcích a pro optimalizaci pro vyhledávače.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Média",
-        "description": "Média představující stránku, používaná v některých motivech a zobrazeních."
+        "description": "Média představující stránku, používaná v některých motivech a zobrazeních.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Skrýt název stránky",
-        "description": "Název stránky se ve výchozím stavu zobrazuje. Skryjte ho, když stránka začíná vlastním nadpisem, například úvodním banerem."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ikona přiřazená této stránce na webu."
-      },
-      {
-        "property": "accentColor",
-        "title": "Zvýrazňující barva",
-        "description": "Barva přiřazená této stránce na webu."
-      },
-      {
-        "property": "noderefs",
-        "title": "Související obsah",
-        "description": "Stránky související s touto stránkou."
-      },
-      {
-        "property": "parent",
-        "title": "Nadřazená stránka",
-        "description": "Cesta nadřazené stránky."
-      },
-      {
-        "property": "imageFraming",
         "title": "Ořez banneru",
-        "description": "Jak se médium umístí v banneru motivu při každé velikosti obrazovky, v motivech, které ho zobrazují jako banner."
+        "description": "Jak se médium umístí v banneru motivu při každé velikosti obrazovky, v motivech, které ho zobrazují jako banner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Skrýt název stránky",
+        "description": "Název stránky se ve výchozím stavu zobrazuje. Skryjte ho, když stránka začíná vlastním nadpisem, například úvodním banerem.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikona",
+        "description": "Ikona přiřazená této stránce na webu.",
+        "property": "icon"
+      },
+      {
+        "title": "Zvýrazňující barva",
+        "description": "Barva přiřazená této stránce na webu.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Související obsah",
+        "description": "Stránky související s touto stránkou.",
+        "properties": [
+          {
+            "title": "Stránka",
+            "description": "Související stránka.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Typ entity",
         "description": "Výchozí je stránka, pokud není nastaveno jinak.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taxonomie",
           "taxonomyTerm": "Termín taxonomie",
           "region": "Oblast"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Motiv stránky",
-        "description": "Přepsat motiv pouze pro tuto stránku."
+        "description": "Přepsat motiv pouze pro tuto stránku.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autor",
-        "description": "Uživatelské jméno osoby, která tuto stránku naposledy upravila."
-      },
-      {
-        "property": "description",
-        "title": "Popis",
-        "description": "Popis používaný v kolekcích a pro optimalizaci pro vyhledávače."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ikona přiřazená této stránce na webu."
-      },
-      {
-        "property": "accentColor",
-        "title": "Zvýrazňující barva",
-        "description": "Barva přiřazená této stránce na webu."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Skrýt v nabídce",
-        "description": "Skrýt tuto stránku z nabídek, ale zachovat její URL."
-      },
-      {
-        "property": "order",
-        "title": "Pořadí",
-        "description": "Pořadí vzhledem k sourozeneckým stránkám."
+        "description": "Uživatelské jméno osoby, která tuto stránku naposledy upravila.",
+        "property": "author"
       }
     ]
   }

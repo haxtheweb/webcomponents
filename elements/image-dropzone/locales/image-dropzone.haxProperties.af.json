@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Beeld",
-        "description": "Die beeld waarop leerders etikette plaas."
+        "description": "Die beeld waarop leerders etikette plaas.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatiewe teks",
-        "description": "Beskryf die beeld vir mense wat dit nie kan sien nie. Moenie verklap waar die etikette gaan nie."
+        "description": "Beskryf die beeld vir mense wat dit nie kan sien nie. Moenie verklap waar die etikette gaan nie.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Beeldtitel",
-        "description": "'n Kort sigbare titel vir die beeld, bo dit gewys."
+        "description": "'n Kort sigbare titel vir die beeld, bo dit gewys.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Wat leerders gevra word om met die etikette te doen."
+        "description": "Wat leerders gevra word om met die etikette te doen.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etikette en sones",
-        "description": "Elke item is 'n etiket wat leerders kan plaas. Gee 'n etiket 'n sonenaam om sy sone op die beeld te plaas; 'n etiket sonder sonenaam is 'n ekstra wat nêrens hoort nie. Sonegetalle is persentasies van die beeld."
+        "description": "Elke item is 'n etiket wat leerders kan plaas. Gee 'n etiket 'n sonenaam om sy sone op die beeld te plaas; 'n etiket sonder sonenaam is 'n ekstra wat nêrens hoort nie. Sonegetalle is persentasies van die beeld.",
+        "properties": [
+          {
+            "title": "Etiket",
+            "description": "Die teks wat leerders plaas.",
+            "property": "label"
+          },
+          {
+            "title": "Sonenaam",
+            "description": "Wat skermlesers hierdie etiket se sone noem, soos Boonste strook. Beskryf waar dit is, nie wat daar hoort nie. Laat leeg vir ’n ekstra etiket.",
+            "property": "zone"
+          },
+          {
+            "title": "Links (%)",
+            "description": "Afstand van die sone van die prent se linkerrand af.",
+            "property": "x"
+          },
+          {
+            "title": "Bo (%)",
+            "description": "Afstand van die sone van die prent se boonste rand af.",
+            "property": "y"
+          },
+          {
+            "title": "Breedte (%)",
+            "description": "Breedte van die sone.",
+            "property": "width"
+          },
+          {
+            "title": "Hoogte (%)",
+            "description": "Hoogte van die sone.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Onderskrif",
-        "description": "Opsionele onderskrif onder die beeld."
+        "description": "Opsionele onderskrif onder die beeld.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pogings",
-        "description": "Hoeveel keer 'n leerder kan kontroleer. 0 beteken onbeperk."
+        "description": "Hoeveel keer 'n leerder kan kontroleer. 0 beteken onbeperk.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Skommel etikette",
-        "description": "Wys die etikette elke besoek in 'n ander volgorde."
+        "description": "Wys die etikette elke besoek in 'n ander volgorde.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Invoubaar",
-        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. Om een oop te maak, maak die ander invoubare vrae langsaan toe."
+        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. Om een oop te maak, maak die ander invoubare vrae langsaan toe.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Begin ingevou",
-        "description": "Wanneer invoubaar, begin as 'n toe ry wat net die vraag en sy status wys."
+        "description": "Wanneer invoubaar, begin as 'n toe ry wat net die vraag en sy status wys.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Nasienformaat",
-        "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persent, voltooiing)."
+        "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persent, voltooiing).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leeruitkoms",
-        "description": "OER Schema: leeruitkoms wat met hierdie assessering geassosieer word."
+        "description": "OER Schema: leeruitkoms wat met hierdie assessering geassosieer word.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van die vasvra",
-        "description": "Vasvranaam wat vir xAPI-identifikasie in analitiese stelsels gebruik word."
+        "description": "Vasvranaam wat vir xAPI-identifikasie in analitiese stelsels gebruik word.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is."
+        "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is.",
+        "property": "forCourse"
       }
     ]
   }

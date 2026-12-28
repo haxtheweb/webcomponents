@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Pealkiri",
-        "description": "Loendi nimi. Loetakse ette märkeruutude rühma sildina."
+        "description": "Loendi nimi. Loetakse ette märkeruutude rühma sildina.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Üksused",
-        "description": "Iga üksus on märkeruut. Märgitud või keelatud üksusi lugejad muuta ei saa."
+        "description": "Iga üksus on märkeruut. Märgitud või keelatud üksusi lugejad muuta ei saa.",
+        "properties": [
+          {
+            "title": "Silt",
+            "property": "label"
+          },
+          {
+            "title": "Juba märgitud",
+            "description": "Kuvatakse tehtuna ja lukustatuna.",
+            "property": "checked"
+          },
+          {
+            "title": "Keelatud",
+            "description": "Kuvatakse, kuid lugejad ei saa seda muuta.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Nummerdatud",
-        "description": "Näita täpploendi asemel nummerdatud loendit."
+        "description": "Näita täpploendi asemel nummerdatud loendit.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Olek",
         "description": "Muudab värvid stop-note'iga sobivaks.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Kinnitus",
           "warning": "Hoiatus",
           "stop": "Stopp"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Salvestuse ID",
-        "description": "Unikaalne ID, mida kasutatakse lugeja edenemise meelespidamiseks tema seadmes. Genereeritakse automaatselt; muuda seda ainult edenemise jagamiseks loendite vahel või puhtalt lehelt alustamiseks."
+        "description": "Unikaalne ID, mida kasutatakse lugeja edenemise meelespidamiseks tema seadmes. Genereeritakse automaatselt; muuda seda ainult edenemise jagamiseks loendite vahel või puhtalt lehelt alustamiseks.",
+        "property": "storageId"
       }
     ]
   }

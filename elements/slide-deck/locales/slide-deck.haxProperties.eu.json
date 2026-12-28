@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Aurkezpenaren manifestua",
-        "description": "Jaregin .pptx fitxategi bat eta automatikoki bihurtuko da diapositiba-aurkezpen. Eremuan sortutako deck.json fitxategiaren bidea ezartzen da."
+        "description": "Jaregin .pptx fitxategi bat eta automatikoki bihurtuko da diapositiba-aurkezpen. Eremuan sortutako deck.json fitxategiaren bidea ezartzen da.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narrazioa",
-        "description": "Grabatu edo igo diapositiba bakoitzean esaten duzuna, aukerako WebVTT azpititulu-fitxategi batekin. Utzi diapositiba hutsik bere kabuz ulertzen bada."
+        "description": "Grabatu edo igo diapositiba bakoitzean esaten duzuna, aukerako WebVTT azpititulu-fitxategi batekin. Utzi diapositiba hutsik bere kabuz ulertzen bada.",
+        "properties": [
+          {
+            "title": "Diapositiba",
+            "property": "title"
+          },
+          {
+            "title": "Audioa",
+            "description": "Grabatu hemen edo igo mp3 bat.",
+            "property": "audio"
+          },
+          {
+            "title": "Azpititulu-fitxategia (WebVTT)",
+            "description": "Aukerakoa: .vtt fitxategi bateko azpititulu sinkronizatuak.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Segundoak narraziorik gabeko diapositibetan",
-        "description": "Ezer grabatu gabeko diapositiba bat zenbat denbora geratzen den ikusgai hitzaldia erreproduzitzean. 10 hutsik uzten bada."
+        "description": "Ezer grabatu gabeko diapositiba bat zenbat denbora geratzen den ikusgai hitzaldia erreproduzitzean. 10 hutsik uzten bada.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Narrazioaren diseinua",
         "description": "Non dagoen narrazio-erreproduzitzailea: diapositibaren azpian, edo alboan pantaila zabaletan eta pantaila osoan. Ikasleek Diseinua ataletik alda dezakete.",
         "options": {
           "below": "Diapositibaren azpian",
           "side": "Diapositibaren alboan"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Aurkezpenaren IDa",
-        "description": "Orri batek aurkezpen bat baino gehiago dituenean bakarrik behar da, diapositiben estekak bereizita egon daitezen"
+        "description": "Orri batek aurkezpen bat baino gehiago dituenean bakarrik behar da, diapositiben estekak bereizita egon daitezen",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Baimendu deskarga",
-        "description": "Erakutsi jatorrizko PowerPoint fitxategia deskargatzeko botoia erreproduzigailuaren kontroletan"
+        "description": "Erakutsi jatorrizko PowerPoint fitxategia deskargatzeko botoia erreproduzigailuaren kontroletan",
+        "property": "downloadable"
       }
     ]
   }

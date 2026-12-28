@@ -1,0 +1,11 @@
+{
+  "noScans": "Chưa có lần quét nào được lưu. Hãy quét toàn bộ trang web để lưu lần đầu tiên.",
+  "oneScan": "Lần quét đầu tiên được lưu ngày {date}. Thay đổi sẽ hiện sau một lần quét vào ngày khác.",
+  "since": "từ {date}",
+  "noChange": "Không thay đổi",
+  "better": "tốt hơn",
+  "worse": "kém hơn",
+  "table": "Mọi lần quét đã lưu",
+  "tableRecent": "{n} lần quét đã lưu gần nhất",
+  "date": "Ngày"
+}

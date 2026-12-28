@@ -13,5 +13,10 @@
   "sendHelpSite": "Di depoya vê malperê de pirsgirêkek nû vedike. Tu dikarî berî şandinê lê binêrî.",
   "sendHelpHax": "Di haxtheweb/issues de pirsgirêkek nû vedike. Tu dikarî berî şandinê lê binêrî.",
   "already": "Berê hatiye ragihandin?",
-  "picked": "Hatî hilbijartin: {what}"
+  "picked": "Hatî hilbijartin: {what}",
+  "move": "Vê panelê veguhezîne",
+  "moveHelp": "Ji bo veguhestinê bikişîne. Bişkokên tîran jî wê dilivînin; Home wê vedigerîne.",
+  "collapse": "Vê panelê teng bike",
+  "expand": "Vê panelê fireh bike",
+  "lensesOff": "Lens girtî ne, loma rûpel wek her carê dixebite. Ji bo hilbijartina beşên rûpelê lensan veke."
 }

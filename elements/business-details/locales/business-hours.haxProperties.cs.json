@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Provozní doba",
+    "description": "Zda je právě otevřeno a rozpis na týden. Řídí se blokem Údaje o firmě."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nadpis",
+        "description": "Zobrazí se nad otevírací dobou.",
+        "property": "heading"
+      },
+      {
+        "title": "Jen zda je právě otevřeno nebo zavřeno",
+        "description": "Vynechat týdenní rozpis.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

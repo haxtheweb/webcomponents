@@ -56,5 +56,7 @@
   "siteArchived": "ဆိုက်ကို သိမ်းဆည်းပြီးပါပြီ- {title}",
   "restoreSiteTitle": "{title} ကို ပြန်ယူမလား?",
   "restoreSiteMessage": "{title} သည် သင့်အသုံးပြုနေသော ဆိုက်များထဲသို့ ပြန်ရောက်ပါမည်။",
-  "restoreSiteConfirm": "ဆိုက်ကို ပြန်ယူရန်"
+  "restoreSiteConfirm": "ဆိုက်ကို ပြန်ယူရန်",
+  "changeAddress": "လိပ်စာ ပြောင်းရန်",
+  "siteAddressChanged": "လိပ်စာ ပြောင်းပြီးပါပြီ- {title}"
 }

@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pytanie",
-        "description": "Pytanie, na które użytkownicy mają odpowiedzieć."
+        "description": "Pytanie, na które użytkownicy mają odpowiedzieć.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Zdanie",
-        "description": "Zdanie, które zostanie przekształcone w interakcję zaznaczania słów."
+        "description": "Zdanie, które zostanie przekształcone w interakcję zaznaczania słów.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Odpowiedzi"
+        "title": "Odpowiedzi",
+        "properties": [
+          {
+            "title": "Poprawna",
+            "description": "Czy to jest poprawne",
+            "property": "correct"
+          },
+          {
+            "title": "Odpowiedź",
+            "property": "label"
+          },
+          {
+            "title": "Informacja zwrotna po zaznaczeniu",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Informacja zwrotna bez zaznaczenia",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Zwijane",
-        "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka sąsiednie pytania zwijane."
+        "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka sąsiednie pytania zwijane.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Zacznij zwinięte",
-        "description": "Gdy pytanie jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego status."
+        "description": "Gdy pytanie jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format oceniania",
-        "description": "OER Schema: format oceniania tego sprawdzianu (np. punkty, litera, procent, ukończenie)."
+        "description": "OER Schema: format oceniania tego sprawdzianu (np. punkty, litera, procent, ukończenie).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cel uczenia się",
-        "description": "OER Schema: cel uczenia się powiązany z tym sprawdzianem."
+        "description": "OER Schema: cel uczenia się powiązany z tym sprawdzianem.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nazwa quizu",
-        "description": "Nazwa quizu przekazywana do środowisk opartych na xAPI w celu identyfikacji tego elementu"
+        "description": "Nazwa quizu przekazywana do środowisk opartych na xAPI w celu identyfikacji tego elementu",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs, dla którego przeznaczony jest ten sprawdzian."
+        "description": "OER Schema: kurs, dla którego przeznaczony jest ten sprawdzian.",
+        "property": "forCourse"
       }
     ]
   }

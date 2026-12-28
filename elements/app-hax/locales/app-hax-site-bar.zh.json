@@ -56,5 +56,7 @@
   "siteArchived": "站点已归档：{title}",
   "restoreSiteTitle": "恢复 {title}？",
   "restoreSiteMessage": "{title} 将回到你的活动站点。",
-  "restoreSiteConfirm": "恢复站点"
+  "restoreSiteConfirm": "恢复站点",
+  "changeAddress": "更改地址",
+  "siteAddressChanged": "地址已更改：{title}"
 }

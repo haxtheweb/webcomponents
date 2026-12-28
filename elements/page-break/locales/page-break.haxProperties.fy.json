@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Titel yn it tema en as earste kop."
+        "description": "Titel yn it tema en as earste kop.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Type",
         "description": "Fisueel kontekstlabel foar de side.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Undersykje",
           "watch": "Sjoch",
           "write": "Skriuw"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Labels",
-        "description": "Mei komma's skieden list fan labels."
+        "description": "Mei komma's skieden list fan labels.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Keppelings-URL",
-        "description": "Trochferwizings-URL dy't toand wurdt yn stee fan de side-ynhâld."
+        "description": "Trochferwizings-URL dy't toand wurdt yn stee fan de side-ynhâld.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Keppelingsdoel",
         "description": "Keppelings iepenje yn itselde finster of in nij finster.",
         "options": {
           "_self": "Itselde finster",
           "_blank": "Nij finster"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Publisearre",
-        "description": "Besikers sjogge allinnich publisearre siden. As jo de publikaasje ynlûke, wurde dizze side en alle siden derûnder ferburgen foar besikers, ek yn menu's; oanmelde bewurkers sjogge him noch wol."
+        "description": "Besikers sjogge allinnich publisearre siden. As jo de publikaasje ynlûke, wurde dizze side en alle siden derûnder ferburgen foar besikers, ek yn menu's; oanmelde bewurkers sjogge him noch wol.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Yn menu ferbergje",
-        "description": "Lit dizze side út menu's en navigaasje. Oars as by it ynlûken fan publikaasje bliuwt de side iepenbier en iepenet foar elkenien mei de URL."
+        "description": "Lit dizze side út menu's en navigaasje. Oars as by it ynlûken fan publikaasje bliuwt de side iepenbier en iepenet foar elkenien mei de URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Side beskoattelje",
-        "description": "Feroarings oan dizze side (ynhâld, publikaasjestatus, wiskjen) tsjinhâlde oant er ûntskoattele is. Feroaret net wa't him sjen kin."
+        "description": "Feroarings oan dizze side (ynhâld, publikaasjestatus, wiskjen) tsjinhâlde oant er ûntskoattele is. Feroaret net wa't him sjen kin.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Automatyske slug oerskriuwe",
-        "description": "De slug beskoattelje tsjin automatyske updates op basis fan titel of âlder."
+        "description": "De slug beskoattelje tsjin automatyske updates op basis fan titel of âlder.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Paad",
-        "description": "URL-slug foar dizze side."
+        "description": "URL-slug foar dizze side.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Beskriuwing",
-        "description": "Beskriuwing brûkt yn kolleksjes en sykmasjine-optimalisaasje."
+        "description": "Beskriuwing brûkt yn kolleksjes en sykmasjine-optimalisaasje.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Media dy't de side foarstelle, brûkt yn guon tema's en werjeften."
+        "description": "Media dy't de side foarstelle, brûkt yn guon tema's en werjeften.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Sidetitel ferbergje",
-        "description": "De sidetitel wurdt standert toand. Ferbergje him as de side mei in eigen kop begjint, lykas in hero."
-      },
-      {
-        "property": "icon",
-        "title": "Ikoan",
-        "description": "Ikoan dat by dizze side op de webside heart."
-      },
-      {
-        "property": "accentColor",
-        "title": "Aksintkleur",
-        "description": "Kleur dy't by dizze side op de webside heart."
-      },
-      {
-        "property": "noderefs",
-        "title": "Relatearre ynhâld",
-        "description": "Siden dy't relatearre binne oan dizze side."
-      },
-      {
-        "property": "parent",
-        "title": "Alder",
-        "description": "Paad fan de âldersside."
-      },
-      {
-        "property": "imageFraming",
         "title": "Bannerkadrearring",
-        "description": "Hoe't de media yn de banner fan it tema sit by elke skermgrutte, yn tema's dy't it as banner sjen litte."
+        "description": "Hoe't de media yn de banner fan it tema sit by elke skermgrutte, yn tema's dy't it as banner sjen litte.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Sidetitel ferbergje",
+        "description": "De sidetitel wurdt standert toand. Ferbergje him as de side mei in eigen kop begjint, lykas in hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikoan",
+        "description": "Ikoan dat by dizze side op de webside heart.",
+        "property": "icon"
+      },
+      {
+        "title": "Aksintkleur",
+        "description": "Kleur dy't by dizze side op de webside heart.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Relatearre ynhâld",
+        "description": "Siden dy't relatearre binne oan dizze side.",
+        "properties": [
+          {
+            "title": "Side",
+            "description": "Besibbe side.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Entiteitstype",
         "description": "Standert side, útsein oars ynsteld.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomy",
           "taxonomyTerm": "Taksonomyterm",
           "region": "Regio"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Sidetema",
-        "description": "It tema allinnich foar dizze side oerskriuwe."
+        "description": "It tema allinnich foar dizze side oerskriuwe.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Auteur",
-        "description": "Brûkersnamme fan de lêste persoan dy't dizze side oanpast hat."
-      },
-      {
-        "property": "description",
-        "title": "Beskriuwing",
-        "description": "Beskriuwing brûkt yn kolleksjes en foar sykmasjine-optimalisaasje (SEO)."
-      },
-      {
-        "property": "icon",
-        "title": "Ikoan",
-        "description": "Ikoan dat by dizze side op de webside heart."
-      },
-      {
-        "property": "accentColor",
-        "title": "Aksintkleur",
-        "description": "Kleur dy't by dizze side op de webside heart."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Ferbergje yn menu",
-        "description": "Dizze side yn menu's ferbergje, mar de URL hâlde."
-      },
-      {
-        "property": "order",
-        "title": "Folchoarder",
-        "description": "Folchoarder ten opsichte fan sustersiden."
+        "description": "Brûkersnamme fan de lêste persoan dy't dizze side oanpast hat.",
+        "property": "author"
       }
     ]
   }

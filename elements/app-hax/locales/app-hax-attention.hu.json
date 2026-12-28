@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "A webhely letöltése leállt",
   "jobProgress": "{title}: folyamat",
   "nothingShownHidden": "Semmi sem igényli a figyelmét ({count} elrejtve)",
-  "onlyNews": "Semmi sem igényli a figyelmét. Új az Újdonságok között: {count}"
+  "onlyNews": "Semmi sem igényli a figyelmét. Új az Újdonságok között: {count}",
+  "stalePages": "{count} oldalt {days} napja nem mentettek",
+  "stalePagesOne": "1 oldalt {days} napja nem mentettek",
+  "brokenLinks": "{count} külső hivatkozás nem működik többé",
+  "brokenLinksOne": "1 külső hivatkozás nem működik többé"
 }

@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Numeru finu à u quale cuntà"
+        "title": "Numeru finu à u quale cuntà",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Nanzu à u numeru"
+        "title": "Nanzu à u numeru",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Dopu à u numeru"
+        "title": "Dopu à u numeru",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Parolle invece d'un numeru"
+        "title": "Separatore di e migliaie (per esempiu una virgula)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Ciò ch'ellu conta"
+        "title": "Parolle invece d'un numeru",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Indirizzu di a storia nant'à hax.cloud (stories/ee450a19)"
+        "title": "Ciò ch'ellu conta",
+        "property": "label"
+      },
+      {
+        "title": "Indirizzu di a storia nant'à hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

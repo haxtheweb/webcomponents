@@ -152,6 +152,8 @@
   "typeForQuickActions": "Lembani '/' kuti mupeze zochita zachangu",
   "addBlockHere": "Onjezani gawo apa (/)",
   "leaveEditingHint": "Kusintha. Tab imalowetsa zolemba mkati. Kuti mutuluke m'malo osinthira, dinani Escape, kenako Tab.",
+  "blockAdded": "{block} lawonjezedwa",
+  "blocksAdded": "Mabuloko owonjezedwa: {count}",
   "uploadSuccessful": "Kukweza kwatheka!",
   "cantHandleLinkType": "Pepani, HAX sidziwa pakadali pano momwe ingagwiritsire ntchito ulalo wa mtundu umenewo.",
   "pickHowToPresent": "Sankhani momwe mungaonetsere {type} iyi",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Chitsanzo \"{title}\" chasungidwa ndi fayilo 1 ({where})",
   "templateSavedInWithFiles": "Chitsanzo \"{title}\" chasungidwa ndi mafayilo {count} ({where})",
   "templateSavedInWithoutFiles": "Chitsanzo \"{title}\" chasungidwa ({where}), koma osati mafayilo ake: {message}",
-  "uploadTooLarge": "fayilo ndi {size} MB, ndipo webusayiti iyi imalandira mafayilo mpaka {max} MB"
+  "uploadTooLarge": "fayilo ndi {size} MB, ndipo webusayiti iyi imalandira mafayilo mpaka {max} MB",
+  "whatShouldHappenWithImages": "Kodi chichitike ndi chiyani ndi zithunzi izi?",
+  "imagesDropCancelled": "Zithunzizo zakwezedwa ku mafayilo a webusayiti yanu koma sizinaikidwe pa tsamba.",
+  "noBlocksMatch": "Palibe mabuloko ofanana ndi \"{text}\"",
+  "blocksShown": "Mabuloko owonetsedwa: {count}",
+  "openFolderTitle": "Tsegulani foda",
+  "openFolder": "Tsegulani foda {name}",
+  "folderEmpty": "Foda iyi mulibe kanthu. Ponyani mafayilo pamwambapa kuti muwakweze pano.",
+  "folderFiles": "Mafayilo {n}",
+  "uploadToFolder": "Kwezani ku foda"
 }

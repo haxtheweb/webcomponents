@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Mutu wa ndandanda",
-        "description": "Mutu wa mndandanda wa nthawi."
+        "description": "Mutu wa mndandanda wa nthawi.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Kufotokozera kwa Mndandanda wa Nthawi",
-        "description": "Mawu osankha ofotokozera mndandanda wa nthawi."
+        "description": "Mawu osankha ofotokozera mndandanda wa nthawi.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Zochitika za Mndandanda wa Nthawi",
-        "description": "Zochitika m'mndandanda wa nthawi"
+        "description": "Zochitika m'mndandanda wa nthawi",
+        "properties": [
+          {
+            "title": "Mutu wa Chochitika",
+            "description": "Mutu wa chochitikacho.",
+            "property": "heading"
+          },
+          {
+            "title": "Zambiri za Chochitika",
+            "description": "Mawu aakulu okhala ndi zambiri za chochitikacho.",
+            "property": "details"
+          },
+          {
+            "title": "Chithunzi cha Chochitika",
+            "description": "Njira ya chithunzi.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Mawu a alt a Chithunzi cha Chochitika",
+            "description": "Mawu a alt a chithunzi (kuti chikhale chofikirika).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Mtundu Wowonjezera",
-        "description": "Mtundu wowonjezera wosankha."
+        "description": "Mtundu wowonjezera wosankha.",
+        "property": "accentColor"
       }
     ]
   }

@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Lahla izinguquko zomlingiswa wakho?",
   "discardCharacterMessage": "Umlingiswa wakho unezinguquko ezingakalondolozwa. Ukuvala manje kuwushiya unjengoba ubunjalo.",
   "discardChanges": "Lahla izinguquko",
-  "keepEditing": "Qhubeka uhlela"
+  "keepEditing": "Qhubeka uhlela",
+  "language": "Ulimi",
+  "workbenchLanguage": "Ulimi lwendawo yokusebenzela",
+  "languageHelp": "Indawo yokusebenzela ilandela ulimi lwesiphequluli sakho ngaphandle kokuthi ukhethe olunye lapha. Isayithi ngalinye ligcina olwalo ulimi, olusethwa kuzilungiselelo zalo ze-SEO.",
+  "languageFollowing": "Kulandelwa ulimi lwesiphequluli sakho.",
+  "useBrowserLanguage": "Sebenzisa ulimi lwesiphequluli sami"
 }

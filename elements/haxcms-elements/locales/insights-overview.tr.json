@@ -56,8 +56,19 @@
   "folderFlagged": "Kontrol et",
   "folderFlaggedLabel": "adlandırılmış bir klasörde olmayan sayfalar",
   "noFolders": "Henüz gruplanacak sayfa yok.",
-  "laterTitle": "Daha sonra, sunucu taraflı bir içgörü sağlayıcısıyla",
-  "laterHistory": "Kaydedilen sonuçlar ve geçmiş",
-  "laterSchedule": "Zamanlanmış yeniden taramalar",
-  "laterCli": "Aynı rapor komut satırından"
+  "laterTitle": "Sonra",
+  "laterHistory": "Geçmiş taramalar",
+  "laterSchedule": "Kendiliğinden yeniden tarama",
+  "laterCli": "Aynı rapor komut satırından",
+  "needsServer": "Sunucu gerektirir",
+  "pastScans": "Geçmiş taramalar",
+  "pastScansHint": "Her tüm site taramasının toplamları, günde bir",
+  "measureScore": "Site sağlığı",
+  "measureFix": "Sayfa denetimi: düzeltilecek",
+  "rescanLabel": "Yeniden tara",
+  "rescanHelp": "Biri bu siteyi düzenlemek için açtığında ve son tarama bu kadar eskiyse arka planda çalışır.",
+  "rescanOff": "Yalnızca istediğimde",
+  "rescanDay": "Bir gün sonra",
+  "rescanWeek": "Bir hafta sonra",
+  "rescanMonth": "30 gün sonra"
 }

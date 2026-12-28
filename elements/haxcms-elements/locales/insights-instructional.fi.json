@@ -59,8 +59,20 @@
   "showFewer": "Näytä vähemmän",
   "comingSoon": "Tulossa pian",
   "thresholds": "Kynnysarvot",
-  "thresholdsTitle": "Kynnysarvot ovat toistaiseksi kiinteitä.",
+  "thresholdsTitle": "Mikä on liian pitkä, liian niukka tai liian vanha",
   "thresholdsInUse": "Tekstimuurissa on yli {perHeading} kappaletta otsikkoa kohden; pitkässä sivussa on vähintään {longPage} kappaletta; ohuessa sivussa on alle {thinWords} sanaa.",
   "thresholdsBody": "Niitä voi myöhemmin säätää sivustokohtaisesti.",
-  "noWeeks": "Mitään osiota ei ole nimetty viikoiksi."
+  "noWeeks": "Mitään osiota ei ole nimetty viikoiksi.",
+  "needsServer": "Vaatii palvelimen",
+  "changeThresholds": "Muuta",
+  "perHeadingLabel": "Kappaleita otsikkoa kohden",
+  "perHeadingHelp": "Tätä useampi on tekstimuuri",
+  "longPageLabel": "Kappaleita pitkällä sivulla",
+  "longPageHelp": "Näin monta tai enemmän",
+  "thinLabel": "Sanoja niukalla sivulla",
+  "thinHelp": "Tätä vähemmän",
+  "oldLabel": "Vuosia, ennen kuin sivu on vanha",
+  "oldHelp": "Käytetään Ajantasaisuus-näkymässä",
+  "veryOldLabel": "Vuosia, ennen kuin sivu on hyvin vanha",
+  "veryOldHelp": "Ei aiemmin kuin vanha"
 }

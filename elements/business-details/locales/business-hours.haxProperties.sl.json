@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Obratovalni čas",
+    "description": "Ali je zdaj odprto in urnik za teden. Sledi bloku Podatki o podjetju."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naslov",
+        "description": "Prikazan nad urami.",
+        "property": "heading"
+      },
+      {
+        "title": "Samo ali je zdaj odprto ali zaprto",
+        "description": "Izpusti tedenski urnik.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

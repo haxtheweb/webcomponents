@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Chithunzi",
-        "description": "Chithunzi chomwe ophunzira amayikapo zilembo."
+        "description": "Chithunzi chomwe ophunzira amayikapo zilembo.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Zolemba zina",
-        "description": "Chimafotokoza chithunzi kwa anthu omwe sangathe kuchiwona. Musaulule komwe zilembo zikupita."
+        "description": "Chimafotokoza chithunzi kwa anthu omwe sangathe kuchiwona. Musaulule komwe zilembo zikupita.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Mutu wa chithunzi",
-        "description": "Mutu wachidule wowoneka wa chithunzi, wowonetsedwa pamwamba pake."
+        "description": "Mutu wachidule wowoneka wa chithunzi, wowonetsedwa pamwamba pake.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Funso",
-        "description": "Zomwe ophunzira afunsidwa kuchita ndi zilembo."
+        "description": "Zomwe ophunzira afunsidwa kuchita ndi zilembo.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Zilembo ndi malo",
-        "description": "Chinthu chilichonse ndi chilembo chomwe ophunzira angayike. Patsani chilembo dzina la malo kuti muyike malo ake pa chithunzi; chilembo chopanda dzina la malo ndi chowonjezera chomwe sichili kwina kulikonse. Manambala a malo ndi maperesenti a chithunzi."
+        "description": "Chinthu chilichonse ndi chilembo chomwe ophunzira angayike. Patsani chilembo dzina la malo kuti muyike malo ake pa chithunzi; chilembo chopanda dzina la malo ndi chowonjezera chomwe sichili kwina kulikonse. Manambala a malo ndi maperesenti a chithunzi.",
+        "properties": [
+          {
+            "title": "Chizindikiro",
+            "description": "Mawu amene ophunzira amaika.",
+            "property": "label"
+          },
+          {
+            "title": "Dzina la malo",
+            "description": "Zimene owerenga sikirini amatcha malo a chizindikiro ichi, monga Lamba wa pamwamba. Fotokozani kumene ali, osati zimene zimapitako. Siyani popanda kanthu ngati ndi chizindikiro chowonjezera.",
+            "property": "zone"
+          },
+          {
+            "title": "Kumanzere (%)",
+            "description": "Mtunda wa malowo kuchokera ku mphepete mwa kumanzere kwa chithunzi.",
+            "property": "x"
+          },
+          {
+            "title": "Pamwamba (%)",
+            "description": "Mtunda wa malowo kuchokera ku mphepete mwa pamwamba pa chithunzi.",
+            "property": "y"
+          },
+          {
+            "title": "M'lifupi (%)",
+            "description": "M'lifupi mwa malowo.",
+            "property": "width"
+          },
+          {
+            "title": "Kutalika (%)",
+            "description": "Kutalika kwa malowo.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Mawu ofotokozera",
-        "description": "Mawu ofotokozera osankha owonetsedwa pansi pa chithunzi."
+        "description": "Mawu ofotokozera osankha owonetsedwa pansi pa chithunzi.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Kuyesa",
-        "description": "Kangati wophunzira angayang'ane. 0 imatanthauza mopanda malire."
+        "description": "Kangati wophunzira angayang'ane. 0 imatanthauza mopanda malire.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Sakanizani zilembo",
-        "description": "Onetsani zilembo motsatira kosiyana nthawi iliyonse mukabwera."
+        "description": "Onetsani zilembo motsatira kosiyana nthawi iliyonse mukabwera.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Yopindika",
-        "description": "Onetsani funsoli ngati mzere womwe umatseguka ndi kutseka. Kutsegula limodzi kumatseka mafunso ena opindika omwe ali pafupi nalo."
+        "description": "Onetsani funsoli ngati mzere womwe umatseguka ndi kutseka. Kutsegula limodzi kumatseka mafunso ena opindika omwe ali pafupi nalo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Yambani mopindidwa",
-        "description": "Ikakhala yopindika, yambani ngati mzere wotsekedwa womwe umawonetsa funso ndi momwe lilili kokha."
+        "description": "Ikakhala yopindika, yambani ngati mzere wotsekedwa womwe umawonetsa funso ndi momwe lilili kokha.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Mtundu wa kupereka magiredi",
-        "description": "OER Schema: mtundu wa kupereka magiredi pa kuyesa uku (mwachitsanzo mapointi, chilembo, peresenti, kumaliza)."
+        "description": "OER Schema: mtundu wa kupereka magiredi pa kuyesa uku (mwachitsanzo mapointi, chilembo, peresenti, kumaliza).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cholinga cha maphunziro",
-        "description": "OER Schema: cholinga cha maphunziro chogwirizana ndi kuyesa uku."
+        "description": "OER Schema: cholinga cha maphunziro chogwirizana ndi kuyesa uku.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Dzina la mayeso",
-        "description": "Dzina la mayeso logwiritsidwa ntchito pozindikiritsa xAPI m'machitidwe owunika."
+        "description": "Dzina la mayeso logwiritsidwa ntchito pozindikiritsa xAPI m'machitidwe owunika.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Maphunziro",
-        "description": "OER Schema: maphunziro omwe kuyesa uku kwapangidwira."
+        "description": "OER Schema: maphunziro omwe kuyesa uku kwapangidwira.",
+        "property": "forCourse"
       }
     ]
   }

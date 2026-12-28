@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "질문",
-        "description": "질문 헤더입니다."
+        "description": "질문 헤더입니다.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "레이아웃",
         "description": "목록: 답변이 행으로 쌓입니다. 이미지 카드: 줄바꿈되는 카드 행으로, 각 카드에 이미지와 앞으로 / 뒤로 이동 버튼이 있습니다.",
         "options": {
           "": "목록",
           "cards": "이미지 카드"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "정답",
-        "description": "답변 순서가 올바른 순서를 정의합니다."
+        "description": "답변 순서가 올바른 순서를 정의합니다.",
+        "properties": [
+          {
+            "title": "답",
+            "property": "label"
+          },
+          {
+            "title": "이미지",
+            "description": "이 답과 함께 표시되는 이미지입니다.",
+            "property": "image"
+          },
+          {
+            "title": "이미지 alt 텍스트",
+            "description": "이미지의 대체 텍스트입니다.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "접을 수 있음",
-        "description": "이 질문을 열고 닫을 수 있는 행으로 표시합니다. 하나를 열면 옆에 있는 다른 접을 수 있는 질문이 닫힙니다."
+        "description": "이 질문을 열고 닫을 수 있는 행으로 표시합니다. 하나를 열면 옆에 있는 다른 접을 수 있는 질문이 닫힙니다.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "접은 상태로 시작",
-        "description": "접을 수 있는 경우, 질문과 상태만 보여 주는 닫힌 행으로 시작합니다."
+        "description": "접을 수 있는 경우, 질문과 상태만 보여 주는 닫힌 행으로 시작합니다.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "채점 형식",
-        "description": "OER Schema: 이 평가의 채점 형식입니다(예: 점수, 등급, 백분율, 이수 여부)."
+        "description": "OER Schema: 이 평가의 채점 형식입니다(예: 점수, 등급, 백분율, 이수 여부).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "학습 목표",
-        "description": "OER Schema: 이 평가와 연결된 학습 목표입니다."
+        "description": "OER Schema: 이 평가와 연결된 학습 목표입니다.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "퀴즈 이름",
-        "description": "분석 시스템에서 xAPI 식별에 사용되는 퀴즈 이름입니다."
+        "description": "분석 시스템에서 xAPI 식별에 사용되는 퀴즈 이름입니다.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "강좌",
-        "description": "OER Schema: 이 평가가 대상으로 하는 강좌입니다."
+        "description": "OER Schema: 이 평가가 대상으로 하는 강좌입니다.",
+        "property": "forCourse"
       }
     ]
   }

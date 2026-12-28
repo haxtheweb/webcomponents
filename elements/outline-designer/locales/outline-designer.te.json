@@ -138,5 +138,7 @@
   "undoAction": "రద్దు చేయి: {action}",
   "undone": "రద్దు చేయబడింది: {action}",
   "unlockedPage": "{title} అన్‌లాక్ చేయబడింది",
-  "withSubpages": "{count} ఉప-పేజీలతో"
+  "withSubpages": "{count} ఉప-పేజీలతో",
+  "pageCountOne": "1 పేజీ",
+  "unpublished": "ప్రచురించబడలేదు"
 }

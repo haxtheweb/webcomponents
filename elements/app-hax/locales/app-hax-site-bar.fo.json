@@ -56,5 +56,7 @@
   "siteArchived": "Heimasíða skjalfest: {title}",
   "restoreSiteTitle": "Endurstovna {title}?",
   "restoreSiteMessage": "{title} fer aftur í tínar virknu heimasíður.",
-  "restoreSiteConfirm": "Endurstovna heimasíðu"
+  "restoreSiteConfirm": "Endurstovna heimasíðu",
+  "changeAddress": "Broyt adressu",
+  "siteAddressChanged": "Adressa broytt: {title}"
 }

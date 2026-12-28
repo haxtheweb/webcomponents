@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "व्यवसाय विवरण",
+    "description": "सानो व्यवसायको समय, ठेगाना, फोन र अर्डर लिङ्क। यसलाई एक पटक फुटरमा राख्नुहोस्, हरेक पृष्ठमा देखिन्छ।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "व्यवसायको नाम",
+        "description": "साइनबोर्डमा लेखिएको नाम।",
+        "property": "name"
+      },
+      {
+        "title": "व्यवसायको प्रकार",
+        "description": "यो के हो भनी सर्च इन्जिनलाई बताउँछ।",
+        "options": {
+          "LocalBusiness": "स्थानीय व्यवसाय",
+          "Restaurant": "रेस्टुरेन्ट",
+          "CafeOrCoffeeShop": "क्याफे वा कफी पसल",
+          "Bakery": "बेकरी",
+          "BarOrPub": "बार वा पब",
+          "Store": "पसल",
+          "HairSalon": "हेयर सैलुन वा नाई",
+          "AutoRepair": "सवारी मर्मत",
+          "ExerciseGym": "जिम वा स्टुडियो",
+          "HomeAndConstructionBusiness": "घरेलु सेवा",
+          "ProfessionalService": "व्यावसायिक सेवा"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "खुल्ने समय",
+        "description": "पहिले दिन, त्यसपछि समय, र प्रविष्टिहरूबीच अर्धविराम: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed। एक दिनमा दुई पटक खुल्ने भए अल्पविराम प्रयोग गर्नुहोस्।",
+        "property": "hours"
+      },
+      {
+        "title": "समय क्षेत्र",
+        "description": "समय जुन क्षेत्रअनुसार लेखिएको छ, जस्तै America/New_York। अहिले खुला छ कि छैन भन्न प्रयोग हुन्छ।",
+        "property": "timeZone"
+      },
+      {
+        "title": "फोन",
+        "description": "लेखिएअनुसार देखाइन्छ, र ट्याप गर्दा डायल हुन्छ।",
+        "property": "phone"
+      },
+      {
+        "title": "इमेल",
+        "description": "मानिसहरूले लेख्न सक्ने ठेगाना।",
+        "property": "email"
+      },
+      {
+        "title": "सडक ठेगाना",
+        "description": "घर नम्बर र सडक।",
+        "property": "street"
+      },
+      {
+        "title": "सहर",
+        "description": "बजार वा सहर।",
+        "property": "city"
+      },
+      {
+        "title": "राज्य वा प्रदेश",
+        "description": "हुलाकमा लेखिने जस्तै।",
+        "property": "region"
+      },
+      {
+        "title": "हुलाक कोड",
+        "description": "ZIP वा हुलाक कोड।",
+        "property": "postalCode"
+      },
+      {
+        "title": "अर्डर वा बुकिङ लिङ्क",
+        "description": "मानिसहरूले अर्डर, आरक्षण वा बुकिङ गर्ने ठाउँ।",
+        "property": "orderLink"
+      },
+      {
+        "title": "अर्डर बटनको पाठ",
+        "description": "जस्तै \"अनलाइन अर्डर गर्नुहोस्\" वा \"टेबल बुक गर्नुहोस्\"।",
+        "property": "orderLabel"
+      },
+      {
+        "title": "समीक्षाको लिङ्क",
+        "description": "मानिसहरूले तपाईंका समीक्षा पढ्ने र लेख्ने ठाउँ, जस्तै Google मा तपाईंको पृष्ठ।",
+        "property": "reviewLink"
+      },
+      {
+        "title": "समीक्षा साइट",
+        "description": "त्यो साइटको नाम, जस्तै Google।",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

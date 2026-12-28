@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Título da misión"
+        "title": "Título da misión",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Misión",
-        "description": "O texto da pantalla de inicio."
+        "description": "O texto da pantalla de inicio.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Conceptos",
-        "description": "Os bos cóllense, os malos sáltanse."
+        "description": "Os bos cóllense, os malos sáltanse.",
+        "properties": [
+          {
+            "title": "Nome",
+            "property": "label"
+          },
+          {
+            "title": "Bo ou malo",
+            "options": {
+              "good": "Bo",
+              "bad": "Malo"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Por que é bo ou malo",
+            "description": "Móstrase cando o personaxe o atopa e de novo no resumo.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Duración da carreira en segundos",
-        "description": "Aproximadamente canto dura a carreira a velocidade normal."
+        "description": "Aproximadamente canto dura a carreira a velocidade normal.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Despois do xogo",
-        "description": "Opcional. Substitúe a caixa para copiar o prompt no panel final polo teu propio contido, como un seguinte paso ou unha ligazón."
+        "description": "Opcional. Substitúe a caixa para copiar o prompt no panel final polo teu propio contido, como un seguinte paso ou unha ligazón.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Botóns extra despois do xogo",
-        "description": "Opcional. Botóns ou ligazóns que se mostran xunto a Xogar de novo no panel final."
+        "description": "Opcional. Botóns ou ligazóns que se mostran xunto a Xogar de novo no panel final.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Semente do personaxe",
-        "description": "Calquera texto. A mesma semente sempre crea o mesmo personaxe. É a mesma semente que usa o avatar de HAX."
+        "description": "Calquera texto. A mesma semente sempre crea o mesmo personaxe. É a mesma semente que usa o avatar de HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Usar o personaxe da persoa que iniciou sesión",
-        "description": "Cando alguén inicia sesión en HAX, o personaxe parécese ao seu propio avatar. Os demais ven a semente de arriba."
+        "description": "Cando alguén inicia sesión en HAX, o personaxe parécese ao seu propio avatar. Os demais ven a semente de arriba.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Sombreiro do personaxe",
         "options": {
           "none": "Ningún",
@@ -62,40 +80,41 @@
           "party": "Festa",
           "pirate": "Pirata",
           "watermelon": "Sandía"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Puntuación para aprobar",
-        "description": "Un número de 0 a 1. Envíase co evento de progreso completado como limiar de éxito."
+        "description": "Un número de 0 a 1. Envíase co evento de progreso completado como limiar de éxito.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Título do remate"
+        "title": "Título do remate",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Mensaxe do remate"
+        "title": "Mensaxe do remate",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Liña sobre o prompt"
+        "title": "Liña sobre o prompt",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Prompt para copiar"
+        "title": "Prompt para copiar",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nome do xogo",
-        "description": "Dá nome a este xogo nos eventos de progreso e no marcado de OER Schema."
+        "description": "Dá nome a este xogo nos eventos de progreso e no marcado de OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID do xogo",
-        "description": "Opcional. Distingue este xogo doutros da páxina nos eventos de progreso."
+        "description": "Opcional. Distingue este xogo doutros da páxina nos eventos de progreso.",
+        "property": "gameId"
       }
     ]
   }

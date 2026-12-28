@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Ihe dị na ndepụta ọnụahịa",
+    "description": "Otu ihe na ego ole ọ na-efu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Aha",
+        "description": "Ihe a na-akpọ ya.",
+        "property": "name"
+      },
+      {
+        "title": "Ọnụahịa",
+        "description": "Dịka ekwesịrị ịgụ ya: $14, site na $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Ndetu",
+        "description": "Okwu ole na ole n'azụ aha ahụ, dịka naanị akwụkwọ nri ma ọ bụ ose.",
+        "property": "note"
+      },
+      {
+        "title": "Erechaala",
+        "description": "Na-anọgide n'ọnọdụ ya na ndepụta, akanyere ahịrị.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -152,6 +152,8 @@
   "typeForQuickActions": "ඉක්මන් ක්‍රියා සඳහා '/' ටයිප් කරන්න",
   "addBlockHere": "මෙහි කොටසක් එක් කරන්න (/)",
   "leaveEditingHint": "සංස්කරණය කරමින්. Tab පෙළ ඇතුළට තල්ලු කරයි. සංස්කරණ ප්‍රදේශයෙන් ඉවත් වීමට Escape ඔබා, ඉන්පසු Tab ඔබන්න.",
+  "blockAdded": "{block} එක් කළා",
+  "blocksAdded": "එක් කළ කොටස්: {count}",
   "uploadSuccessful": "උඩුගත කිරීම සාර්ථකයි!",
   "cantHandleLinkType": "කණගාටුයි, එම වර්ගයේ සබැඳියක් හසුරුවන්නේ කෙසේදැයි HAX තවම නොදනී.",
   "pickHowToPresent": "මෙම {type} ඉදිරිපත් කරන ආකාරය තෝරන්න",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "\"{title}\" අච්චුව ගොනු 1ක් සමඟ සුරැකිණි ({where})",
   "templateSavedInWithFiles": "\"{title}\" අච්චුව ගොනු {count}ක් සමඟ සුරැකිණි ({where})",
   "templateSavedInWithoutFiles": "\"{title}\" අච්චුව සුරැකිණි ({where}), නමුත් එහි ගොනු නොවේ: {message}",
-  "uploadTooLarge": "ගොනුව {size} MB වේ, මෙම අඩවිය {max} MB දක්වා ගොනු භාර ගනී"
+  "uploadTooLarge": "ගොනුව {size} MB වේ, මෙම අඩවිය {max} MB දක්වා ගොනු භාර ගනී",
+  "whatShouldHappenWithImages": "මෙම රූපවලට කුමක් විය යුතුද?",
+  "imagesDropCancelled": "රූප ඔබේ අඩවි ගොනු වෙත උඩුගත විය, නමුත් පිටුවේ තැබුවේ නැත.",
+  "noBlocksMatch": "\"{text}\" සමඟ ගැලපෙන කොටස් නැත",
+  "blocksShown": "පෙන්වන කොටස්: {count}",
+  "openFolderTitle": "ෆෝල්ඩරය විවෘත කරන්න",
+  "openFolder": "{name} ෆෝල්ඩරය විවෘත කරන්න",
+  "folderEmpty": "මෙම ෆෝල්ඩරය හිස්ය. මෙහි උඩුගත කිරීමට ඉහත ගොනු අතහරින්න.",
+  "folderFiles": "ගොනු {n}",
+  "uploadToFolder": "ෆෝල්ඩරයට උඩුගත කරන්න"
 }

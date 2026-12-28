@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Iinkcukacha zeshishini",
+    "description": "Iiyure, idilesi, ifowuni nekhonkco lokuodola leshishini elincinane. Libeke kunyawo lwephepha kanye kwaye livela kuwo onke amaphepha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Igama leshishini",
+        "description": "Igama elikwisibonakaliso.",
+        "property": "name"
+      },
+      {
+        "title": "Uhlobo lweshishini",
+        "description": "Ixelela iinjini zokukhangela ukuba yintoni.",
+        "options": {
+          "LocalBusiness": "Ishishini lasekuhlaleni",
+          "Restaurant": "Irestyu",
+          "CafeOrCoffeeShop": "Ikhefi okanye ivenkile yekofu",
+          "Bakery": "Ibheyikari",
+          "BarOrPub": "Ibha okanye ithaveni",
+          "Store": "Ivenkile",
+          "HairSalon": "Isaluni okanye ichebi",
+          "AutoRepair": "Ukulungisa iimoto",
+          "ExerciseGym": "Ijim okanye istudiyo",
+          "HomeAndConstructionBusiness": "Iinkonzo zasekhaya",
+          "ProfessionalService": "Inkonzo yobungcali"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Iiyure zokuvula",
+        "description": "Iintsuku, kulandele amaxesha, nge-semicolon phakathi kwamangeniso: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Sebenzisa ikoma xa kuvulwa kabini ngosuku.",
+        "property": "hours"
+      },
+      {
+        "title": "Ummandla wexesha",
+        "description": "Indawo apho iiyure zigcinwa khona, njenge-America/New_York. Isetyenziselwa ukuxela ukuba kuvuliwe ngoku.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Ifowuni",
+        "description": "Iboniswa njengoko ibhaliwe, kwaye iyafowuna xa icofwa.",
+        "property": "phone"
+      },
+      {
+        "title": "I-imeyile",
+        "description": "Idilesi abantu abanokubhalela kuyo.",
+        "property": "email"
+      },
+      {
+        "title": "Idilesi yesitalato",
+        "description": "Inombolo nesitalato.",
+        "property": "street"
+      },
+      {
+        "title": "Isixeko",
+        "description": "Idolophu okanye isixeko.",
+        "property": "city"
+      },
+      {
+        "title": "Iphondo okanye ilizwe",
+        "description": "Njengoko libhalwa kwiimpahla zeposi.",
+        "property": "region"
+      },
+      {
+        "title": "Ikhowudi yeposi",
+        "description": "I-ZIP okanye ikhowudi yeposi.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Ikhonkco lokuodola okanye lokubhukisha",
+        "description": "Apho abantu baodola, babekisela okanye babhukisha khona.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Umbhalo weqhosha lokuodola",
+        "description": "Njengokuthi Odola kwi-intanethi okanye Bhukisha itafile.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Ikhonkco lezimvo",
+        "description": "Apho abantu bafunda baze bashiye izimvo ngawe, njengephepha lakho ku-Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Isayithi yezimvo",
+        "description": "Ibizwa njani loo sayithi, njenge-Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

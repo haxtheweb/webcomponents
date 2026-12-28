@@ -4,5 +4,6 @@
   "rotateRight": "Kierrä oikealle",
   "mirrorImage": "Peilaa kuva",
   "openInNewWindow": "Avaa uudessa ikkunassa",
-  "imageTools": "Kuvatyökalut"
+  "imageTools": "Kuvatyökalut",
+  "imageViewer": "Kuva: nuolinäppäimet siirtävät, plus ja miinus zoomaavat"
 }

@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Teideal na hamlíne",
-        "description": "Teideal don amlíne."
+        "description": "Teideal don amlíne.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Cur Síos na hAmlíne",
-        "description": "Téacs roghnach a chuireann síos ar an amlíne."
+        "description": "Téacs roghnach a chuireann síos ar an amlíne.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Imeachtaí na hAmlíne",
-        "description": "Na himeachtaí san amlíne"
+        "description": "Na himeachtaí san amlíne",
+        "properties": [
+          {
+            "title": "Ceannteideal na hócáide",
+            "description": "An ceannteideal don ócáid.",
+            "property": "heading"
+          },
+          {
+            "title": "Sonraí na hócáide",
+            "description": "An corpthéacs le sonraí na hócáide.",
+            "property": "details"
+          },
+          {
+            "title": "Íomhá na hócáide",
+            "description": "Conair na híomhá.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Téacs malartach íomhá na hócáide",
+            "description": "Téacs malartach na híomhá (ar mhaithe le hinrochtaineacht).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Dath Aibhsithe",
-        "description": "Dath aibhsithe roghnach."
+        "description": "Dath aibhsithe roghnach.",
+        "property": "accentColor"
       }
     ]
   }

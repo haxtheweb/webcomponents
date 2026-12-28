@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "سوال",
-        "description": "يوزرن لاءِ سوال. ڇڏڻ وارا ٽارگيٽ نشان لڳايو، پوءِ ايندڙ ٽارگيٽ تائين جواب لسٽ ڪريو."
+        "description": "يوزرن لاءِ سوال. ڇڏڻ وارا ٽارگيٽ نشان لڳايو، پوءِ ايندڙ ٽارگيٽ تائين جواب لسٽ ڪريو.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "جواب"
+        "title": "جواب",
+        "properties": [
+          {
+            "title": "ٽارگيٽ",
+            "property": "correct"
+          },
+          {
+            "title": "ليبل",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ويڙهڻ جوڳو",
-        "description": "هن سوال کي هڪ قطار طور ڏيکاريو جيڪا کلي ۽ بند ٿئي ٿي. هڪ کولڻ سان ان جي ڀرسان ٻيا ويڙهڻ جوڳا سوال بند ٿي وڃن ٿا."
+        "description": "هن سوال کي هڪ قطار طور ڏيکاريو جيڪا کلي ۽ بند ٿئي ٿي. هڪ کولڻ سان ان جي ڀرسان ٻيا ويڙهڻ جوڳا سوال بند ٿي وڃن ٿا.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ويڙهيل شروع ڪريو",
-        "description": "جڏهن ويڙهڻ جوڳو هجي، بند قطار طور شروع ڪريو جيڪا رڳو سوال ۽ ان جي حالت ڏيکاري."
+        "description": "جڏهن ويڙهڻ جوڳو هجي، بند قطار طور شروع ڪريو جيڪا رڳو سوال ۽ ان جي حالت ڏيکاري.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "گريڊنگ فارميٽ",
-        "description": "OER Schema: هن جائزي لاءِ گريڊنگ فارميٽ (مثال طور پوائنٽس، اکر، سيڪڙو، مڪمل ٿيڻ)."
+        "description": "OER Schema: هن جائزي لاءِ گريڊنگ فارميٽ (مثال طور پوائنٽس، اکر، سيڪڙو، مڪمل ٿيڻ).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "سکيا جو مقصد",
-        "description": "OER Schema: هن جائزي سان لاڳاپيل سکيا جو مقصد."
+        "description": "OER Schema: هن جائزي سان لاڳاپيل سکيا جو مقصد.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ڪوئز جو نالو",
-        "description": "اينالٽڪس سسٽمن ۾ xAPI سڃاڻپ لاءِ استعمال ٿيندڙ ڪوئز جو نالو."
+        "description": "اينالٽڪس سسٽمن ۾ xAPI سڃاڻپ لاءِ استعمال ٿيندڙ ڪوئز جو نالو.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ڪورس",
-        "description": "OER Schema: اهو ڪورس جنهن لاءِ هي جائزو آهي."
+        "description": "OER Schema: اهو ڪورس جنهن لاءِ هي جائزو آهي.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "تصویر",
-        "description": "گواہی وچ تصویر جوڑو۔"
+        "description": "گواہی وچ تصویر جوڑو۔",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "پورا ناں",
-        "description": "گواہی دین والے بندے دا ناں۔"
+        "description": "گواہی دین والے بندے دا ناں۔",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "عہدہ یا نوکری دا عنوان",
-        "description": "بندے دا عہدہ یا نوکری دا عنوان۔"
+        "description": "بندے دا عہدہ یا نوکری دا عنوان۔",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "اقتباس",
-        "description": "گواہی دین والے دا اقتباس۔"
+        "description": "گواہی دین والے دا اقتباس۔",
+        "slot": ""
+      },
+      {
+        "title": "تارے",
+        "description": "بندے دے دتے تارے، 1 توں 5 تیکر۔ کوئی نہ رکھن لئی خالی چھڈو۔",
+        "property": "rating"
+      },
+      {
+        "title": "ایہہ کتھوں آیا",
+        "description": "سائٹ یا اخبار جتھوں حوالہ لیا گیا۔",
+        "property": "source"
+      },
+      {
+        "title": "اصل دا لنک",
+        "description": "حوالے دا پتہ جتھے ایہہ پہلاں چھپیا۔",
+        "property": "link"
       }
     ]
   }

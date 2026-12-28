@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Sorag",
-        "description": "Öwrenijilerden näme soralýar. Bahasyny görkezmek üçin üýtgeýäniň adyny {d} ýaly figuraly ýaýlarda ýazyň."
+        "description": "Öwrenijilerden näme soralýar. Bahasyny görkezmek üçin üýtgeýäniň adyny {d} ýaly figuraly ýaýlarda ýazyň.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Birlik",
-        "description": "Jogap meýdanynyň ýanynda tekst hökmünde görkezilýär, meselem km/h."
+        "description": "Jogap meýdanynyň ýanynda tekst hökmünde görkezilýär, meselem km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Jogap",
-        "description": "Dogry san. Jogaby formula hasaplaýan bolsa boş goýuň."
+        "description": "Dogry san. Jogaby formula hasaplaýan bolsa boş goýuň.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formula",
-        "description": "Jogaby üýtgeýänlerden hasaplaýar, meselem d / (t / 60). + - * / ^, ýaýlar, sqrt() we abs() ulanyp bolýar. Bellenen bolsa, jogabyň ýerine ulanylýar."
+        "description": "Jogaby üýtgeýänlerden hasaplaýar, meselem d / (t / 60). + - * / ^, ýaýlar, sqrt() we abs() ulanyp bolýar. Bellenen bolsa, jogabyň ýerine ulanylýar.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Üýtgeýänler",
-        "description": "Formulanyň we soragyň ulanýan sanlary. Her biri iň pes we iň ýokary bahasynyň arasynda ädimler bilen baha alýar."
+        "description": "Formulanyň we soragyň ulanýan sanlary. Her biri iň pes we iň ýokary bahasynyň arasynda ädimler bilen baha alýar.",
+        "properties": [
+          {
+            "title": "Ady",
+            "description": "Harplar, sanlar we aşaky çyzyklar; harp bilen başlanýar.",
+            "property": "name"
+          },
+          {
+            "title": "Iň pes",
+            "property": "min"
+          },
+          {
+            "title": "Iň ýokary",
+            "property": "max"
+          },
+          {
+            "title": "Ädim",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Rugsat berlen çäk",
-        "description": "Takyk jogapdan näçe uzaklykda henizem hasaba alynýar. 0 takyk ýa-da aşakdaky onluk belgilere çenli tegeleklenen diýmegi aňladýar."
+        "description": "Takyk jogapdan näçe uzaklykda henizem hasaba alynýar. 0 takyk ýa-da aşakdaky onluk belgilere çenli tegeleklenen diýmegi aňladýar.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Çäk görnüşi",
         "description": "Absolýut: çägi goşmak ýa-da aýyrmak. Göterim: takyk jogabyň şol göterimini goşmak ýa-da aýyrmak.",
         "options": {
           "absolute": "Absolýut",
           "percent": "Göterim"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Onluk belgiler",
-        "description": "Öwrenijilerden şu sany belgä çenli tegeleklemek soralýar we jogap şoňa çenli tegeleklenip görkezilýär. Tegeleklemezlik üçin boş goýuň."
+        "description": "Öwrenijilerden şu sany belgä çenli tegeleklemek soralýar we jogap şoňa çenli tegeleklenip görkezilýär. Tegeleklemezlik üçin boş goýuň.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Synanyşyklar",
-        "description": "Öwreniji näçe gezek barlap biler. 0 çäksiz diýmegi aňladýar."
+        "description": "Öwreniji näçe gezek barlap biler. 0 çäksiz diýmegi aňladýar.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Her synanyşykda täze sanlar",
-        "description": "Öwreniji her gezek gaýtadan synanyşanda üýtgeýänleriň täze bahalaryny saýla. Şonda olar gaýdyp gelende öňki jogaby görkezilmeýär, diňe dogry jogap berendigi görkezilýär."
+        "description": "Öwreniji her gezek gaýtadan synanyşanda üýtgeýänleriň täze bahalaryny saýla. Şonda olar gaýdyp gelende öňki jogaby görkezilmeýär, diňe dogry jogap berendigi görkezilýär.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Ýygnalýan",
-        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkez. Birini açmak onuň ýanyndaky beýleki ýygnalýan soraglary ýapýar."
+        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkez. Birini açmak onuň ýanyndaky beýleki ýygnalýan soraglary ýapýar.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ýygnalan görnüşde başla",
-        "description": "Ýygnalýan bolanda, diňe soragy we ýagdaýy görkezilýän ýapyk setir hökmünde başla."
+        "description": "Ýygnalýan bolanda, diňe soragy we ýagdaýy görkezilýän ýapyk setir hökmünde başla.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testiň ady",
-        "description": "Analitika ulgamlarynda xAPI kesgitlemesi üçin ulanylýan testiň ady."
+        "description": "Analitika ulgamlarynda xAPI kesgitlemesi üçin ulanylýan testiň ady.",
+        "property": "quizName"
       }
     ]
   }

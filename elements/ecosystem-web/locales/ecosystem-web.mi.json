@@ -37,6 +37,7 @@
   "schema": "Ngā kirimana hanganga",
   "rel": "Ngā hononga",
   "dragHint": "Tōia hei neke · kōtiti, Ctrl + panuku rānei hei topa",
+  "tileKeys": "Ka neke ngā pātene pere i tētahi taira ki tētahi taira",
   "prerelease": "I mua i te tukunga",
   "planned": "Kua whakamaheretia",
   "gap": "Āputa",

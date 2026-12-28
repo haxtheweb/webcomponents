@@ -107,5 +107,8 @@
   "wcagChecksHint": "Comprobacións das páxinas gardadas e da configuración do sitio",
   "wcag22Caption": "Criterios de conformidade WCAG 2.2 AA",
   "fileMissing": "Falta o ficheiro",
-  "fileMissingReason": "Non se atopou o ficheiro de imaxe neste enderezo. Súbeo en Ficheiros ou corrixe o enderezo na páxina."
+  "fileMissingReason": "Non se atopou o ficheiro de imaxe neste enderezo. Súbeo en Ficheiros ou corrixe o enderezo na páxina.",
+  "captionsYoutubeNote": "vídeos con subtítulos; revisa os automáticos",
+  "captionsNotAsked": "aínda sen consultar",
+  "noYoutube": "non hai vídeos de YouTube que consultar"
 }

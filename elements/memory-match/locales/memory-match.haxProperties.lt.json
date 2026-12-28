@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Pavadinimas",
-        "description": "Antraštėje rodoma užduotis, pavyzdžiui: Suporuokite sąvoką su jos paskirtimi."
+        "description": "Antraštėje rodoma užduotis, pavyzdžiui: Suporuokite sąvoką su jos paskirtimi.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Poros",
-        "description": "Kiekviena pora – dvi kartu priklausančios kortelės, paprastai sąvoka ir jos reikšmė. Pusei reikia teksto, paveikslėlio arba abiejų."
+        "description": "Kiekviena pora – dvi kartu priklausančios kortelės, paprastai sąvoka ir jos reikšmė. Pusei reikia teksto, paveikslėlio arba abiejų.",
+        "properties": [
+          {
+            "title": "Pirmos kortelės tekstas",
+            "description": "Pavyzdžiui, terminas.",
+            "property": "a"
+          },
+          {
+            "title": "Pirmos kortelės vaizdas",
+            "description": "Neprivalomas mažas vaizdas.",
+            "property": "aImage"
+          },
+          {
+            "title": "Pirmos kortelės vaizdo aprašymas",
+            "description": "Alternatyvusis vaizdo tekstas. Reikalingas, kai kortelėje nėra teksto.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Antros kortelės tekstas",
+            "description": "Pavyzdžiui, reikšmė.",
+            "property": "b"
+          },
+          {
+            "title": "Antros kortelės vaizdas",
+            "description": "Neprivalomas mažas vaizdas.",
+            "property": "bImage"
+          },
+          {
+            "title": "Antros kortelės vaizdo aprašymas",
+            "description": "Alternatyvusis vaizdo tekstas. Reikalingas, kai kortelėje nėra teksto.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Akcento spalva",
-        "description": "Pasirinktinė antraštės žymės, kortelių nugarėlių ir mygtuko spalva."
+        "description": "Pasirinktinė antraštės žymės, kortelių nugarėlių ir mygtuko spalva.",
+        "property": "accentColor"
       }
     ]
   }

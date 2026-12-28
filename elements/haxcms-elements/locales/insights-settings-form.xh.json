@@ -1,0 +1,9 @@
+{
+  "save": "Gcina",
+  "saving": "Iyagcina…",
+  "useDefaults": "Sebenzisa ezimiselweyo",
+  "saved": "Igciniwe",
+  "saveFailed": "Ezi setingi azikwazanga ukugcinwa.",
+  "wholeNumber": "{label}: inani elipheleleyo ukusuka ku-{min} ukuya ku-{max}",
+  "daysOption": "Iintsuku ezingu-{n}"
+}

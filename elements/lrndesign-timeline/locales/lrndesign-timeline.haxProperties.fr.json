@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titre de la chronologie",
-        "description": "Un titre pour la frise chronologique."
+        "description": "Un titre pour la frise chronologique.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Description de la frise chronologique",
-        "description": "Texte facultatif décrivant la frise chronologique."
+        "description": "Texte facultatif décrivant la frise chronologique.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Événements de la frise chronologique",
-        "description": "Les événements de la frise chronologique"
+        "description": "Les événements de la frise chronologique",
+        "properties": [
+          {
+            "title": "Titre de l’événement",
+            "description": "Le titre de l’événement.",
+            "property": "heading"
+          },
+          {
+            "title": "Détails de l’événement",
+            "description": "Le texte avec les détails de l’événement.",
+            "property": "details"
+          },
+          {
+            "title": "Image de l’événement",
+            "description": "Le chemin de l’image.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Texte alternatif de l’image de l’événement",
+            "description": "Le texte alternatif de l’image (pour l’accessibilité).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Couleur d'accent",
-        "description": "Une couleur d'accent facultative."
+        "description": "Une couleur d'accent facultative.",
+        "property": "accentColor"
       }
     ]
   }

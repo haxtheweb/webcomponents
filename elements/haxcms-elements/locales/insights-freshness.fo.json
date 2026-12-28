@@ -87,5 +87,13 @@
   "remindersText": "Áminningar um síður, sum ikki eru nortar í {days} dagar.",
   "remindersTextYear": "Áminningar um síður, sum ikki eru nortar í eitt ár.",
   "timelineDatesHint": "Frá tá ið hvør síða varð gjørd og seinast broytt",
-  "noDatedChanges": "Ongar dagfestar broytingar enn"
+  "noDatedChanges": "Ongar dagfestar broytingar enn",
+  "needsServer": "Hevur brúk fyri einum ambætara",
+  "remindersHelp": "Klokkan á arbeiðsborðinum sigur tær frá, tá útgivnar síður ikki hava verið goymdar so leingi.",
+  "remindLabel": "Minn meg á síður, ið ikki hava verið goymdar í",
+  "remindOff": "Ongantíð",
+  "remind90": "3 mánaðir",
+  "remind180": "6 mánaðir",
+  "remind365": "Eitt ár",
+  "remind730": "2 ár"
 }

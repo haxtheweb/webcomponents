@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontrolle vun de gespäicherte Säiten an de Site-Astellungen",
   "wcag22Caption": "WCAG 2.2 AA-Erfollegskritären",
   "fileMissing": "Fichier feelt",
-  "fileMissingReason": "De Bildfichier gouf op dëser Adress net fonnt. Luet en an de Fichieren erop oder verbessert d'Adress op der Säit."
+  "fileMissingReason": "De Bildfichier gouf op dëser Adress net fonnt. Luet en an de Fichieren erop oder verbessert d'Adress op der Säit.",
+  "captionsYoutubeNote": "Videoe mat Ënnertitelen; préift déi automatesch",
+  "captionsNotAsked": "nach net nogekuckt",
+  "noYoutube": "keng YouTube-Videoen fir nozekucken"
 }

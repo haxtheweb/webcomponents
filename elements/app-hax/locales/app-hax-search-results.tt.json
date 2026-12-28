@@ -6,6 +6,9 @@
   "next": "Киләсе",
   "nextSites": "Киләсе сайтлар",
   "viewNextSites": "Каруселдә киләсе сайтларны карау",
+  "sitesShown": "Күрсәтелгән сайтлар: {count}",
+  "sitesFailed": "Сайтларыгызны йөкләп булмады.",
+  "tryAgain": "Тагын бер тапкыр",
   "noResults": "Нәтиҗәләр юк",
   "noResultsCreateNewSite": "Нәтиҗәләр юк, яңа сайт булдырыгыз!",
   "noArchivedSites": "Архивланган сайтлар юк"

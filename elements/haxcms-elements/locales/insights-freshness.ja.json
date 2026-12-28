@@ -87,5 +87,13 @@
   "remindersText": "{days} 日間更新されていないページのリマインダー。",
   "remindersTextYear": "1 年間更新されていないページのリマインダー。",
   "timelineDatesHint": "各ページの作成日時と最終更新日時から",
-  "noDatedChanges": "日付付きの変更はまだありません"
+  "noDatedChanges": "日付付きの変更はまだありません",
+  "needsServer": "サーバーが必要",
+  "remindersHelp": "公開ページがこの期間保存されていないと、ワークベンチのベルでお知らせします。",
+  "remindLabel": "次の期間保存されていないページを通知",
+  "remindOff": "通知しない",
+  "remind90": "3か月",
+  "remind180": "6か月",
+  "remind365": "1年",
+  "remind730": "2年"
 }

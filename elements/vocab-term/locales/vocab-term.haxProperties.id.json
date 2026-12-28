@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Istilah",
-        "description": "Kata atau frasa yang diklik pembaca untuk melihat definisinya."
+        "description": "Kata atau frasa yang diklik pembaca untuk melihat definisinya.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definisi",
-        "description": "Definisi yang ditampilkan saat istilah diklik."
+        "description": "Definisi yang ditampilkan saat istilah diklik.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Popover",
-        "description": "Tampilkan definisi dalam popover alih-alih sebaris."
+        "description": "Tampilkan definisi dalam popover alih-alih sebaris.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Tautan",
-        "description": "Daftar tautan pelengkap yang terkait dengan istilah ini."
+        "description": "Daftar tautan pelengkap yang terkait dengan istilah ini.",
+        "properties": [
+          {
+            "title": "Judul tautan",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

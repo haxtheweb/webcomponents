@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Извор",
-        "description": "URL за овој медиум."
+        "description": "URL за овој медиум.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Наслов",
-        "description": "Наслов прикажан под видеото."
+        "description": "Наслов прикажан под видеото.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Слика-постер",
-        "description": "URL на сликата-постер."
+        "description": "URL на сликата-постер.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Затворени титлови",
+        "description": "URL на датотеката со титлови. За да додадете повеќе јазици, исчистете го ова, изберете го видеото повторно и наведете ги сите датотеки во Текстуални записи.",
+        "property": "track"
+      },
+      {
         "title": "Текстуални записи",
-        "description": "Затворени титлови, преводи, описи и други текстуални записи за видеото."
+        "description": "Затворени титлови, преводи, описи и други текстуални записи за видеото.",
+        "properties": [
+          {
+            "title": "Датотека на записот",
+            "description": "URL на датотеката на записот (WebVTT формат).",
+            "property": "src"
+          },
+          {
+            "title": "Етикета",
+            "description": "Етикета за записот (на пр. 'Англиски', 'Шпански', 'Аудио опис').",
+            "property": "label"
+          },
+          {
+            "title": "Код на јазикот",
+            "description": "Двобуквен код на јазикот (на пр. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Тип на запис",
+            "description": "Типот на текстуалниот запис.",
+            "options": {
+              "subtitles": "Преводи",
+              "captions": "Титлови",
+              "descriptions": "Описи",
+              "chapters": "Поглавја",
+              "metadata": "Метаподатоци"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Време на почеток",
-        "description": "Започни го видеото во одредено време (секунди)."
+        "description": "Започни го видеото во одредено време (секунди).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Време на крај",
-        "description": "Заврши го видеото во одредено време (секунди), бара време на почеток."
+        "description": "Заврши го видеото во одредено време (секунди), бара време на почеток.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Овозможи режим за учење",
-        "description": "Ги оневозможува брзото премотување напред и назад."
+        "description": "Ги оневозможува брзото премотување напред и назад.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Отстрани го копчето за отворање на YouTube",
-        "description": "Го отстранува копчето за отворање на видеото на YouTube."
+        "description": "Го отстранува копчето за отворање на видеото на YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Да се вклучи врска за споделување?",
-        "description": "Обезбедува врска за споделување на видеото."
+        "description": "Обезбедува врска за споделување на видеото.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Скриј временски ознаки",
-        "description": "Скриј ги временските ознаки на транскриптот."
+        "description": "Скриј ги временските ознаки на транскриптот.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Скриј транскрипт",
-        "description": "Скриј го транскриптот стандардно."
+        "description": "Скриј го транскриптот стандардно.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Запис со аудио опис",
-        "description": "URL до запис со аудио опис (MP3 датотека) што дава нарација на визуелните елементи."
+        "description": "URL до запис со аудио опис (MP3 датотека) што дава нарација на визуелните елементи.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Акцентна боја",
-        "description": "(застарено) Изберете ја бојата за акцент на плеерот."
+        "description": "(застарено) Изберете ја бојата за акцент на плеерот.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Означува дали да се користи CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Дозволи репродукција во позадина",
-        "description": "Продолжи со репродукција кога картичката на прелистувачот ќе го изгуби фокусот."
+        "description": "Продолжи со репродукција кога картичката на прелистувачот ќе го изгуби фокусот.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Темна тема за транскриптот",
-        "description": "Овозможи темна тема за транскриптот."
+        "description": "Овозможи темна тема за транскриптот.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Оневозможи интерактивност",
-        "description": "Оневозможи го интерактивниот режим што го прави транскриптот кликлив."
+        "description": "Оневозможи го интерактивниот режим што го прави транскриптот кликлив.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Јазик",
-        "description": "Јазик на медиумот."
+        "description": "Јазик на медиумот.",
+        "property": "lang"
       }
     ]
   }

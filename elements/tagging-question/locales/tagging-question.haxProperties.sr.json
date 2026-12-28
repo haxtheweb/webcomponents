@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Питање",
-        "description": "Питање на које корисници одговарају."
+        "description": "Питање на које корисници одговарају.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Одговори"
+        "title": "Одговори",
+        "properties": [
+          {
+            "title": "Тачно",
+            "description": "Да ли је овај одговор тачан.",
+            "property": "correct"
+          },
+          {
+            "title": "Одговор",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Склопиво",
-        "description": "Прикажи ово питање као ред који се отвара и затвара. Отварањем једног затварају се остала склопива питања поред њега."
+        "description": "Прикажи ово питање као ред који се отвара и затвара. Отварањем једног затварају се остала склопива питања поред њега.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Почни склопљено",
-        "description": "Када је склопиво, почни као затворен ред који приказује само питање и његов статус."
+        "description": "Када је склопиво, почни као затворен ред који приказује само питање и његов статус.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Формат оцењивања",
-        "description": "OER Schema: формат оцењивања за ову проверу знања (нпр. бодови, слово, проценат, завршеност)."
+        "description": "OER Schema: формат оцењивања за ову проверу знања (нпр. бодови, слово, проценат, завршеност).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Циљ учења",
-        "description": "OER Schema: циљ учења повезан са овом провером знања."
+        "description": "OER Schema: циљ учења повезан са овом провером знања.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Назив квиза",
-        "description": "Назив квиза за xAPI идентификацију у системима аналитике."
+        "description": "Назив квиза за xAPI идентификацију у системима аналитике.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: курс за који је ова провера знања намењена."
+        "description": "OER Schema: курс за који је ова провера знања намењена.",
+        "property": "forCourse"
       }
     ]
   }

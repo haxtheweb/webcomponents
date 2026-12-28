@@ -19,5 +19,7 @@
   "noScreen": "Kay pantallaqa manaraq kanchu.",
   "scannedKept": "{pages} p'anqakuna maskanaykipi qhawarisqa {when}. Kay willakuyqa manam waqaychakunchu; kiti tarjetaykim p'anqa qhawariyninta hap'in.",
   "scannedOneKept": "1 p'anqa maskanaykipi qhawarisqa {when}. Kay willakuyqa manam waqaychakunchu; kiti tarjetaykim p'anqa qhawariyninta hap'in.",
-  "pageCheckTotals": "Kay p'anqakunapa qhawariynin, kiti tarjetayki yupasqan: {fix} allichanapaq, {check} qhawarinapaq"
+  "pageCheckTotals": "Kay p'anqakunapa qhawariynin, kiti tarjetayki yupasqan: {fix} allichanapaq, {check} qhawarinapaq",
+  "scannedSaved": "Navegadorniykipi {pages} panqakuna escaneasqa {when}. Llapan yupaykunaqa kay kitipa ñawpaq escaneoskunaman waqaychasqa.",
+  "scannedOneSaved": "Navegadorniykipi 1 panqa escaneasqa {when}. Llapan yupaykunaqa kay kitipa ñawpaq escaneoskunaman waqaychasqa."
 }

@@ -37,6 +37,7 @@
   "schema": "Sxem müqavilələri",
   "rel": "Münasibətlər",
   "dragHint": "Sürüşdürmək üçün dartın · böyütmək üçün çimdikləyin və ya Ctrl + sürüşdürmə",
+  "tileKeys": "Ox düymələri xanadan xanaya keçir",
   "prerelease": "İlkin buraxılış",
   "planned": "Planlaşdırılıb",
   "gap": "Boşluq",

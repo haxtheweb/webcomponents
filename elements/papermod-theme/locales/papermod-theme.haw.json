@@ -8,5 +8,18 @@
   "search": "Huli",
   "toggleDarkMode": "Hoʻololi i ke ʻano pōuliuli",
   "pageNavigation": "Hoʻokele ʻaoʻao",
-  "lastUpdated": "Hōʻano hou hope loa"
+  "lastUpdated": "Hōʻano hou hope loa",
+  "viewFullPhoto": "E nānā i ke kiʻi piha",
+  "moreFrom": "Hou aku mai {title}",
+  "filterLinks": "Kānana i nā loulou",
+  "noMatches": "ʻAʻohe loulou kūlike.",
+  "slideLeft": "Paheʻe ma mua",
+  "slideRight": "Paheʻe aʻe",
+  "slideUp": "Piʻi i hoʻokahi pae",
+  "slideDown": "Iho i hoʻokahi pae",
+  "slideCount": "Paheʻe {at} o {of}",
+  "linkedFrom": "Loulou ʻia mai",
+  "linksTo": "Loulou aku i",
+  "noLinks": "ʻAʻohe mea i kēia manawa.",
+  "connections": "Nā pilina"
 }

@@ -188,5 +188,7 @@
   "selectedOnSave": "បានជ្រើស អនុវត្តនៅពេលអ្នករក្សាទុក",
   "nothingAtAddressBefore": "គ្មានគេហទំព័រ ឬទំព័រណានៅ",
   "nothingAtAddressAfter": "។ វាអាចវាយខុស ឬគេហទំព័រអាចត្រូវបានទុកក្នុងបណ្ណសារ។ គេហទំព័ររបស់អ្នកនៅខាងក្រោម។",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "ប្ដូរអាសយដ្ឋានរបស់គេហទំព័រ…",
+  "changeASiteAddressName": "ប្ដូរអាសយដ្ឋានរបស់គេហទំព័រ"
 }

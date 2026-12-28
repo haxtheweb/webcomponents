@@ -152,6 +152,8 @@
   "typeForQuickActions": "Scrivite '/' per l'azzioni rapide",
   "addBlockHere": "Aghjunghje un bloccu quì (/)",
   "leaveEditingHint": "Mudificazione. Tab rientra u testu. Per esce da a zona di mudificazione, pressate Escape, po Tab.",
+  "blockAdded": "{block} aghjuntu",
+  "blocksAdded": "Blocchi aghjunti: {count}",
   "uploadSuccessful": "Caricamentu riesciutu!",
   "cantHandleLinkType": "Scusate, HAX ùn sà ancu cumu trattà stu tipu di ligame.",
   "pickHowToPresent": "Sceglite cumu prisentà stu {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Mudellu \"{title}\" salvatu cù 1 schedariu ({where})",
   "templateSavedInWithFiles": "Mudellu \"{title}\" salvatu cù {count} schedarii ({where})",
   "templateSavedInWithoutFiles": "Mudellu \"{title}\" salvatu ({where}), ma micca i so schedarii: {message}",
-  "uploadTooLarge": "u schedariu face {size} MB, è stu situ accetta schedarii finu à {max} MB"
+  "uploadTooLarge": "u schedariu face {size} MB, è stu situ accetta schedarii finu à {max} MB",
+  "whatShouldHappenWithImages": "Chì fà cù ste imagine?",
+  "imagesDropCancelled": "L’imagine sò state mandate in i schedarii di u vostru situ ma micca messe in a pagina.",
+  "noBlocksMatch": "Nisunu bloccu currisponde à «{text}»",
+  "blocksShown": "Blocchi mustrati: {count}",
+  "openFolderTitle": "Apre u cartulare",
+  "openFolder": "Apre u cartulare {name}",
+  "folderEmpty": "Stu cartulare hè viotu. Lasciate cascà schedarii quì sopra per mandalli quì.",
+  "folderFiles": "{n} schedarii",
+  "uploadToFolder": "Mandà in u cartulare"
 }

@@ -59,5 +59,13 @@
   "titleGeneric": "Almenn",
   "titleOk": "Sær í lagi út",
   "filesList": "Fílulistin á heimasíðuni",
-  "inFilesList": "Í fílulistanum á heimasíðuni"
+  "inFilesList": "Í fílulistanum á heimasíðuni",
+  "rebuilding": "Byggir av nýggjum…",
+  "rebuildDone": "Bygt av nýggjum. {n} síður broyttar.",
+  "rebuildDoneOne": "Bygt av nýggjum. 1 síða broytt.",
+  "rebuildSame": "Listin hjá hvørji síðu var longu rættur.",
+  "rebuildFailed": "Yvirlitið kundi ikki byggjast av nýggjum.",
+  "minutesNote": "{n} av {total} YouTube-videoum",
+  "minutesNotAsked": "YouTube-video ikki sligin upp enn",
+  "noYoutube": "Eingi YouTube-video at slá upp"
 }

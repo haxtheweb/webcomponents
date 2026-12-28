@@ -138,5 +138,7 @@
   "undoAction": "Anuliuoti: {action}",
   "undone": "Anuliuota: {action}",
   "unlockedPage": "Atrakinta: {title}",
-  "withSubpages": "su antriniais puslapiais ({count})"
+  "withSubpages": "su antriniais puslapiais ({count})",
+  "pageCountOne": "1 puslapis",
+  "unpublished": "Nepublikuotas"
 }

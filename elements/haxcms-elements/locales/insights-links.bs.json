@@ -101,5 +101,14 @@
   "result": "Rezultat",
   "noProblems": "Svaka provjerena vanjska veza je odgovorila.",
   "noOutsideToCheck": "Nema vanjskih veza za provjeru.",
-  "linkFindingsHint": "Iz linkova na svakoj stranici i adresa stranica sajta"
+  "linkFindingsHint": "Iz linkova na svakoj stranici i adresa stranica sajta",
+  "needsServer": "Potreban je server",
+  "recheckLabel": "Ponovo provjeravaj vanjske linkove",
+  "recheckHelp": "Izvršava se u pozadini kada ga otvori neko ko može uređivati ovaj sajt. Linkovi koji su radili pa prestali prikazuju se u zvonu na kontrolnoj tabli.",
+  "recheckOff": "Nikada",
+  "recheck7": "Svake sedmice",
+  "recheck30": "Svakog mjeseca",
+  "recheck90": "Svaka 3 mjeseca",
+  "lastChecked": "Posljednja provjera {date}",
+  "stoppedOn": "Prestao raditi {date}"
 }

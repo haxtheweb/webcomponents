@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Virsraksts",
-        "description": "Uzdevums, kas tiek rādīts galvenē, piemēram: Savienojiet terminu ar tā funkciju."
+        "description": "Uzdevums, kas tiek rādīts galvenē, piemēram: Savienojiet terminu ar tā funkciju.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pāri",
-        "description": "Katrs pāris ir divas kārtis, kas pieder kopā, parasti termins un tā nozīme. Pusei nepieciešams teksts, attēls vai abi."
+        "description": "Katrs pāris ir divas kārtis, kas pieder kopā, parasti termins un tā nozīme. Pusei nepieciešams teksts, attēls vai abi.",
+        "properties": [
+          {
+            "title": "Pirmās kartītes teksts",
+            "description": "Piemēram, termins.",
+            "property": "a"
+          },
+          {
+            "title": "Pirmās kartītes attēls",
+            "description": "Neobligāts neliels attēls.",
+            "property": "aImage"
+          },
+          {
+            "title": "Pirmās kartītes attēla apraksts",
+            "description": "Attēla alternatīvais teksts. Nepieciešams, ja kartītē nav teksta.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Otrās kartītes teksts",
+            "description": "Piemēram, nozīme.",
+            "property": "b"
+          },
+          {
+            "title": "Otrās kartītes attēls",
+            "description": "Neobligāts neliels attēls.",
+            "property": "bImage"
+          },
+          {
+            "title": "Otrās kartītes attēla apraksts",
+            "description": "Attēla alternatīvais teksts. Nepieciešams, ja kartītē nav teksta.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Akcenta krāsa",
-        "description": "Neobligāta krāsa galvenes etiķetei, kāršu mugurpusei un pogai."
+        "description": "Neobligāta krāsa galvenes etiķetei, kāršu mugurpusei un pogai.",
+        "property": "accentColor"
       }
     ]
   }

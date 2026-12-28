@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "ڈیک مینی فیسٹ",
-        "description": "اک .pptx فائل سٹو تے ایہہ آپے سلائیڈ ڈیک وچ بدل جاوے گی۔ خانہ بنن والی deck.json دے پاتھ تے سیٹ ہو جاندا اے۔"
+        "description": "اک .pptx فائل سٹو تے ایہہ آپے سلائیڈ ڈیک وچ بدل جاوے گی۔ خانہ بنن والی deck.json دے پاتھ تے سیٹ ہو جاندا اے۔",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "نریشن",
-        "description": "ہر سلائیڈ تے جو تسیں بولدے او اوہ ریکارڈ یا اپلوڈ کرو، اختیاری WebVTT کیپشن فائل نال۔ جے کوئی سلائیڈ آپ ای واضح اے تاں اوہنوں خالی چھڈو۔"
+        "description": "ہر سلائیڈ تے جو تسیں بولدے او اوہ ریکارڈ یا اپلوڈ کرو، اختیاری WebVTT کیپشن فائل نال۔ جے کوئی سلائیڈ آپ ای واضح اے تاں اوہنوں خالی چھڈو۔",
+        "properties": [
+          {
+            "title": "سلائیڈ",
+            "property": "title"
+          },
+          {
+            "title": "آڈیو",
+            "description": "ایتھے ریکارڈ کرو یا mp3 اپلوڈ کرو۔",
+            "property": "audio"
+          },
+          {
+            "title": "کیپشن فائل (WebVTT)",
+            "description": "اختیاری: .vtt فائل توں ویلے والے کیپشن۔",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "بنا بیان والیاں سلائیڈاں تے سکنٹ",
-        "description": "لیکچر چلدیاں بنا ریکارڈنگ والی سلائیڈ کنی دیر وکھائی دیندی رہندی اے۔ خالی چھڈن تے 10۔"
+        "description": "لیکچر چلدیاں بنا ریکارڈنگ والی سلائیڈ کنی دیر وکھائی دیندی رہندی اے۔ خالی چھڈن تے 10۔",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "بیان دا لے آؤٹ",
         "description": "بیان پلیئر کتھے ہوندا اے: سلائیڈ دے تھلے، یا چوڑیاں سکریناں تے پوری سکرین وچ ایہدے نال۔ سکھن والے ایہنوں لے آؤٹ توں بدل سکدے نیں۔",
         "options": {
           "below": "سلائیڈ دے تھلے",
           "side": "سلائیڈ دے نال"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ڈیک ID",
-        "description": "صرف اودوں لوڑی دا جدوں اک صفحے وچ اک توں ودھ ڈیک ہون، تاں جو سلائیڈ لنک وکھرے رہن"
+        "description": "صرف اودوں لوڑی دا جدوں اک صفحے وچ اک توں ودھ ڈیک ہون، تاں جو سلائیڈ لنک وکھرے رہن",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "ڈاؤن لوڈ دی اجازت دیو",
-        "description": "پلیئر کنٹرولاں وچ اصل PowerPoint فائل لئی ڈاؤن لوڈ بٹن وکھاؤ"
+        "description": "پلیئر کنٹرولاں وچ اصل PowerPoint فائل لئی ڈاؤن لوڈ بٹن وکھاؤ",
+        "property": "downloadable"
       }
     ]
   }

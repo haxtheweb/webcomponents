@@ -1,0 +1,9 @@
+{
+  "save": "Saxla",
+  "saving": "Saxlanılır…",
+  "useDefaults": "Defoltlardan istifadə et",
+  "saved": "Saxlanıldı",
+  "saveFailed": "Bu parametrləri saxlamaq mümkün olmadı.",
+  "wholeNumber": "{label}: {min} ilə {max} arasında tam ədəd",
+  "daysOption": "{n} gün"
+}

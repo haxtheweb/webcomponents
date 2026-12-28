@@ -59,5 +59,13 @@
   "titleGeneric": "Genericu",
   "titleOk": "Pare bè",
   "filesList": "A lista di schedarii di u situ",
-  "inFilesList": "In a lista di schedarii di u situ"
+  "inFilesList": "In a lista di schedarii di u situ",
+  "rebuilding": "Ricustruzzione…",
+  "rebuildDone": "Ricustruitu. {n} pagine cambiate.",
+  "rebuildDoneOne": "Ricustruitu. 1 pagina cambiata.",
+  "rebuildSame": "A lista di ogni pagina era digià ghjusta.",
+  "rebuildFailed": "L’indice ùn hà micca pussutu esse ricustruitu.",
+  "minutesNote": "{n} video YouTube nant’à {total}",
+  "minutesNotAsked": "Video YouTube micca ancu circate",
+  "noYoutube": "Nisuna video YouTube à circà"
 }

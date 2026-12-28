@@ -152,6 +152,8 @@
   "typeForQuickActions": "Chwetheza '/' ukufumana izenzo ezikhawulezayo",
   "addBlockHere": "Yongeza ibhloko apha (/)",
   "leaveEditingHint": "Kuyahlelwa. Tab ingenisa isicatshulwa. Ukuphuma kwindawo yokuhlela, cinezela Escape, emva koko Tab.",
+  "blockAdded": "{block} yongeziwe",
+  "blocksAdded": "Iibhloko ezongeziweyo: {count}",
   "uploadSuccessful": "Ukulayisha kuphumelele!",
   "cantHandleLinkType": "Uxolo, i-HAX ayikayazi indlela yokuphatha olo hlobo lwekhonkco.",
   "pickHowToPresent": "Khetha indlela yokubonisa le {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Itemplate \"{title}\" igcinwe nefayile e-1 ({where})",
   "templateSavedInWithFiles": "Itemplate \"{title}\" igcinwe neefayile ezi-{count} ({where})",
   "templateSavedInWithoutFiles": "Itemplate \"{title}\" igciniwe ({where}), kodwa hayi iifayile zayo: {message}",
-  "uploadTooLarge": "ifayile ingu-{size} MB, kwaye le sayithi yamkela iifayile ukuya kuthi ga ku-{max} MB"
+  "uploadTooLarge": "ifayile ingu-{size} MB, kwaye le sayithi yamkela iifayile ukuya kuthi ga ku-{max} MB",
+  "whatShouldHappenWithImages": "Kufanele kwenzeke ntoni ngale mifanekiso?",
+  "imagesDropCancelled": "Imifanekiso ilayishwe kwiifayile zesayithi yakho kodwa ayifakwanga ephepheni.",
+  "noBlocksMatch": "Akukho zibhloko zingqinelana no-\"{text}\"",
+  "blocksShown": "Iibhloko eziboniswayo: {count}",
+  "openFolderTitle": "Vula ifolda",
+  "openFolder": "Vula ifolda {name}",
+  "folderEmpty": "Le folda ayinanto. Lahla iifayile ngasentla ukuze uzilayishe apha.",
+  "folderFiles": "Iifayile ezingu-{n}",
+  "uploadToFolder": "Layisha kwifolda"
 }

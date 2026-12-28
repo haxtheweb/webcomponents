@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Boarne",
-        "description": "URL foar dizze media."
+        "description": "URL foar dizze media.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titel",
-        "description": "Titel toand ûnder de fideo."
+        "description": "Titel toand ûnder de fideo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Posterôfbylding",
-        "description": "URL fan posterôfbylding."
+        "description": "URL fan posterôfbylding.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Undertitels",
+        "description": "De URL fan it ûndertitelbestân. Om mear talen ta te foegjen, wiskje dit, selektearje de fideo op 'e nij en set elk bestân by Tekstspoaren.",
+        "property": "track"
+      },
+      {
         "title": "Tekstspoaren",
-        "description": "Ûndertiteling foar dôven, ûndertitels, beskriuwings en oare tekstspoaren foar de fideo."
+        "description": "Ûndertiteling foar dôven, ûndertitels, beskriuwings en oare tekstspoaren foar de fideo.",
+        "properties": [
+          {
+            "title": "Spoartriem",
+            "description": "URL foar de spoartriem (WebVTT-formaat).",
+            "property": "src"
+          },
+          {
+            "title": "Label",
+            "description": "Label foar it spoar (bgl. 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Taalkoade",
+            "description": "Taalkoade fan twa letters (bgl. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Spoartype",
+            "description": "It type tekstspoar.",
+            "options": {
+              "subtitles": "Ûndertitels",
+              "captions": "Ûndertiteling",
+              "descriptions": "Beskriuwings",
+              "chapters": "Haadstikken",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Begjintiid",
-        "description": "Fideo begjinne op in spesifike tiid (sekonden)."
+        "description": "Fideo begjinne op in spesifike tiid (sekonden).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Eintiid",
-        "description": "Fideo einigje op in spesifike tiid (sekonden), fereasket in begjintiid."
+        "description": "Fideo einigje op in spesifike tiid (sekonden), fereasket in begjintiid.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Learmodus ynskeakelje",
-        "description": "Skeakelet foarút- en weromspielen út."
+        "description": "Skeakelet foarút- en weromspielen út.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Knop 'Iepenje op YouTube' fuortsmite",
-        "description": "Smyt de knop fuort om de fideo op YouTube te iepenjen."
+        "description": "Smyt de knop fuort om de fideo op YouTube te iepenjen.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "In dielkeppeling opnimme?",
-        "description": "Jout in keppeling om de fideo te dielen."
+        "description": "Jout in keppeling om de fideo te dielen.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Tiidstempels ferbergje",
-        "description": "De tiidstempels yn de transkripsje ferbergje."
+        "description": "De tiidstempels yn de transkripsje ferbergje.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Transkripsje ferbergje",
-        "description": "Transkripsje standert ferbergje."
+        "description": "Transkripsje standert ferbergje.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Audiobeskriuwingsspoar",
-        "description": "URL nei in audiobeskriuwingsspoar (MP3-triem) dat fisuele eleminten fertelt."
+        "description": "URL nei in audiobeskriuwingsspoar (MP3-triem) dat fisuele eleminten fertelt.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Aksintkleur",
-        "description": "(ferâldere) Selektearje de aksintkleur foar de spiler."
+        "description": "(ferâldere) Selektearje de aksintkleur foar de spiler.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Jout oan oft CORS brûkt wurde moat.",
         "options": {
+          "": "",
           "anonymous": "anonym",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Ofspyljen op de eftergrûn tastean",
-        "description": "Trochspylje as de blêderljepper de fokus ferliest."
+        "description": "Trochspylje as de blêderljepper de fokus ferliest.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Tsjuster tema foar transkripsje",
-        "description": "Tsjuster tema ynskeakelje foar de transkripsje."
+        "description": "Tsjuster tema ynskeakelje foar de transkripsje.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Ynteraktyf útskeakelje",
-        "description": "Ynteraktive modus útskeakelje dy't de transkripsje klikber makket."
+        "description": "Ynteraktive modus útskeakelje dy't de transkripsje klikber makket.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Taal",
-        "description": "Taal fan de media."
+        "description": "Taal fan de media.",
+        "property": "lang"
       }
     ]
   }

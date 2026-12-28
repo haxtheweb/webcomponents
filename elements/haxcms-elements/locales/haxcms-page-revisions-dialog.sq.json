@@ -149,5 +149,10 @@
   "yesterday": "Dje",
   "restoreRecordedMessage": "Rishikimi i faqes u rikthye: {title}, versioni nga {when}",
   "savedWithOtherPages": "Ruajtur së bashku me ndryshime në faqe të tjera",
-  "pageNotInSite": "Një faqe që nuk është më në sajt"
+  "pageNotInSite": "Një faqe që nuk është më në sajt",
+  "opFile": "Ndryshim skedari",
+  "addedWordsOne": "+1 fjalë",
+  "removedWordsOne": "−1 fjalë",
+  "addedLinesOne": "+1 rresht",
+  "removedLinesOne": "−1 rresht"
 }

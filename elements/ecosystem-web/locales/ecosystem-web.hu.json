@@ -37,6 +37,7 @@
   "schema": "Sémaszerződések",
   "rel": "Kapcsolatok",
   "dragHint": "Húzás a mozgatáshoz · csippentés vagy Ctrl + görgetés a nagyításhoz",
+  "tileKeys": "A nyílbillentyűkkel lehet lapkáról lapkára lépni",
   "prerelease": "Előzetes kiadás",
   "planned": "Tervezett",
   "gap": "Hiány",

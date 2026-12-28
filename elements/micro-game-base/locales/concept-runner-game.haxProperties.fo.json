@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Uppgávuyvirskrift"
+        "title": "Uppgávuyvirskrift",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Uppgáva",
-        "description": "Boðið á byrjanarskíggjanum."
+        "description": "Boðið á byrjanarskíggjanum.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Hugtøk",
-        "description": "Góð verða tikin, vond verða hoppað yvir."
+        "description": "Góð verða tikin, vond verða hoppað yvir.",
+        "properties": [
+          {
+            "title": "Navn",
+            "property": "label"
+          },
+          {
+            "title": "Gott ella vánaligt",
+            "options": {
+              "good": "Gott",
+              "bad": "Vánaligt"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Hví tað er gott ella vánaligt",
+            "description": "Víst, tá persónurin møtir tí, og aftur í samandráttinum.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Longd á rennitúri í sekundum",
-        "description": "Umleið hvussu leingi rennitúrurin varar við vanligum farti."
+        "description": "Umleið hvussu leingi rennitúrurin varar við vanligum farti.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Eftir spælið",
-        "description": "Valfrítt. Skiftir avritingarkassan á endapanelinum út við títt egna innihald, til dømis næsta stig ella ein leinkju."
+        "description": "Valfrítt. Skiftir avritingarkassan á endapanelinum út við títt egna innihald, til dømis næsta stig ella ein leinkju.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Fleiri knappar eftir spælið",
-        "description": "Valfrítt. Knappar ella leinkjur, sum verða víst við síðuna av Spæl aftur á endapanelinum."
+        "description": "Valfrítt. Knappar ella leinkjur, sum verða víst við síðuna av Spæl aftur á endapanelinum.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Persónsfræ",
-        "description": "Hvør sum helst tekstur. Sama fræ ger altíð sama persón. Hetta er sama fræ, sum HAX-avatarin brúkar."
+        "description": "Hvør sum helst tekstur. Sama fræ ger altíð sama persón. Hetta er sama fræ, sum HAX-avatarin brúkar.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Brúka persónin hjá innritaða brúkaranum",
-        "description": "Tá onkur er innritaður í HAX, sær persónurin út sum teirra egni avatar. Øll onnur síggja fræið omanfyri."
+        "description": "Tá onkur er innritaður í HAX, sær persónurin út sum teirra egni avatar. Øll onnur síggja fræið omanfyri.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hattur á persóni",
         "options": {
           "none": "Eingin",
@@ -62,40 +80,41 @@
           "party": "Veitsla",
           "pirate": "Sjórøvari",
           "watermelon": "Vatnmelon"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Stig fyri at standa",
-        "description": "Eitt tal frá 0 til 1. Sent við liðugu framgongdarhendingini sum framgongdarmark."
+        "description": "Eitt tal frá 0 til 1. Sent við liðugu framgongdarhendingini sum framgongdarmark.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Endayvirskrift"
+        "title": "Endayvirskrift",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Endaboð"
+        "title": "Endaboð",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Linja omanfyri boðið"
+        "title": "Linja omanfyri boðið",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Boð at avrita"
+        "title": "Boð at avrita",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spælanavn",
-        "description": "Nevnir hetta spælið í framgongdarhendingum og OER Schema-markup."
+        "description": "Nevnir hetta spælið í framgongdarhendingum og OER Schema-markup.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spæl-ID",
-        "description": "Valfrítt. Skilur hetta spælið frá øðrum á síðuni í framgongdarhendingum."
+        "description": "Valfrítt. Skilur hetta spælið frá øðrum á síðuni í framgongdarhendingum.",
+        "property": "gameId"
       }
     ]
   }

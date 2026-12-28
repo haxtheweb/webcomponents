@@ -59,8 +59,20 @@
   "showFewer": "Weniger anzeigen",
   "comingSoon": "Demnächst verfügbar",
   "thresholds": "Schwellenwerte",
-  "thresholdsTitle": "Die Schwellenwerte sind vorerst fest.",
+  "thresholdsTitle": "Was als zu lang, zu dünn oder zu alt gilt",
   "thresholdsInUse": "Eine Textwand hat mehr als {perHeading} Absätze pro Überschrift; eine lange Seite hat {longPage} oder mehr Absätze; eine dünne Seite hat unter {thinWords} Wörter.",
   "thresholdsBody": "Sie werden pro Website anpassbar sein.",
-  "noWeeks": "Keine Abschnitte sind als Wochen benannt."
+  "noWeeks": "Keine Abschnitte sind als Wochen benannt.",
+  "needsServer": "Benötigt einen Server",
+  "changeThresholds": "Ändern",
+  "perHeadingLabel": "Absätze pro Überschrift",
+  "perHeadingHelp": "Mehr als das ist eine Textwüste",
+  "longPageLabel": "Absätze auf einer langen Seite",
+  "longPageHelp": "So viele oder mehr",
+  "thinLabel": "Wörter auf einer dünnen Seite",
+  "thinHelp": "Weniger als so viele",
+  "oldLabel": "Jahre, bis eine Seite alt ist",
+  "oldHelp": "Wird bei „Aktualität“ verwendet",
+  "veryOldLabel": "Jahre, bis eine Seite sehr alt ist",
+  "veryOldHelp": "Nicht früher als „alt“"
 }

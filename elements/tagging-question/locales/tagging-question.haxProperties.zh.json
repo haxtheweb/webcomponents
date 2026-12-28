@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "问题",
-        "description": "供用户作答的问题。"
+        "description": "供用户作答的问题。",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "答案"
+        "title": "答案",
+        "properties": [
+          {
+            "title": "正确",
+            "description": "此答案是否正确。",
+            "property": "correct"
+          },
+          {
+            "title": "答案",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "可折叠",
-        "description": "将此问题显示为可展开和收起的一行。展开其中一个时,旁边其他可折叠的问题会收起。"
+        "description": "将此问题显示为可展开和收起的一行。展开其中一个时,旁边其他可折叠的问题会收起。",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "默认折叠",
-        "description": "可折叠时,默认显示为仅包含问题及其状态的收起行。"
+        "description": "可折叠时,默认显示为仅包含问题及其状态的收起行。",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "评分格式",
-        "description": "OER Schema：此测评的评分格式（例如分数、等级、百分比、完成度）。"
+        "description": "OER Schema：此测评的评分格式（例如分数、等级、百分比、完成度）。",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "学习目标",
-        "description": "OER Schema：与此测评关联的学习目标。"
+        "description": "OER Schema：与此测评关联的学习目标。",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "测验名称",
-        "description": "用于在分析系统中进行 xAPI 识别的测验名称。"
+        "description": "用于在分析系统中进行 xAPI 识别的测验名称。",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "课程",
-        "description": "OER Schema：此测评所面向的课程。"
+        "description": "OER Schema：此测评所面向的课程。",
+        "property": "forCourse"
       }
     ]
   }

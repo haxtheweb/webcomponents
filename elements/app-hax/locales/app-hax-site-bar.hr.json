@@ -56,5 +56,7 @@
   "siteArchived": "Web-mjesto arhivirano: {title}",
   "restoreSiteTitle": "Vratiti {title}?",
   "restoreSiteMessage": "{title} se vraća među vaša aktivna web-mjesta.",
-  "restoreSiteConfirm": "Vrati web-mjesto"
+  "restoreSiteConfirm": "Vrati web-mjesto",
+  "changeAddress": "Promijeni adresu",
+  "siteAddressChanged": "Adresa promijenjena: {title}"
 }

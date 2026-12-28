@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Kumu",
-        "description": "URL no kēia media."
+        "description": "URL no kēia media.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Poʻo inoa",
-        "description": "Poʻo inoa i hōʻike ʻia ma lalo o ka wikiō."
+        "description": "Poʻo inoa i hōʻike ʻia ma lalo o ka wikiō.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Kiʻi pōpeli",
-        "description": "URL kiʻi pōpeli."
+        "description": "URL kiʻi pōpeli.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Nā kākau pani ʻia",
+        "description": "Ka URL no ka faila kāpena. No ka hoʻohui ʻana i nā ʻōlelo hou aku, e holoi i kēia, e koho hou i ka wikiō a e helu i kēlā me kēia faila ma Nā mele kikokikona.",
+        "property": "track"
+      },
+      {
         "title": "Nā mele kikokikona",
-        "description": "Nā lepe huaʻōlelo, nā unuhi lalo, nā wehewehe, a me nā mele kikokikona ʻē aʻe no ka wikiō."
+        "description": "Nā lepe huaʻōlelo, nā unuhi lalo, nā wehewehe, a me nā mele kikokikona ʻē aʻe no ka wikiō.",
+        "properties": [
+          {
+            "title": "Faila mele",
+            "description": "URL no ka faila mele (ʻano WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Lepili",
+            "description": "Lepili no ke mele (e laʻa, 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Pāʻālua ʻōlelo",
+            "description": "Pāʻālua ʻōlelo ʻelua hua (e laʻa, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "ʻAno mele",
+            "description": "Ke ʻano o ke mele kikokikona.",
+            "options": {
+              "subtitles": "Nā unuhi lalo",
+              "captions": "Nā lepe huaʻōlelo",
+              "descriptions": "Nā wehewehe",
+              "chapters": "Nā mokuna",
+              "metadata": "ʻIkepili meta"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Manawa hoʻomaka",
-        "description": "Hoʻomaka i ka wikiō ma kekahi manawa kikoʻī (kekona)."
+        "description": "Hoʻomaka i ka wikiō ma kekahi manawa kikoʻī (kekona).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Manawa pau",
-        "description": "Hoʻopau i ka wikiō ma kekahi manawa kikoʻī (kekona), koi ʻia ka manawa hoʻomaka."
+        "description": "Hoʻopau i ka wikiō ma kekahi manawa kikoʻī (kekona), koi ʻia ka manawa hoʻomaka.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Hoʻā i ke ʻano aʻo",
-        "description": "Hoʻopio i ka holo wikiwiki i mua a me ka hoʻihoʻi."
+        "description": "Hoʻopio i ka holo wikiwiki i mua a me ka hoʻihoʻi.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Wehe i ka pihi wehe ma YouTube",
-        "description": "Wehe i ka pihi no ka wehe ʻana i ka wikiō ma YouTube."
+        "description": "Wehe i ka pihi no ka wehe ʻana i ka wikiō ma YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Hoʻokomo i kahi loulou kaʻana?",
-        "description": "Hāʻawi i kahi loulou e kaʻana ai i ka wikiō."
+        "description": "Hāʻawi i kahi loulou e kaʻana ai i ka wikiō.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Hūnā i nā kaha manawa",
-        "description": "Hūnā i nā kaha manawa ma ka palapala ʻōlelo."
+        "description": "Hūnā i nā kaha manawa ma ka palapala ʻōlelo.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Hūnā i ka palapala ʻōlelo",
-        "description": "Hūnā i ka palapala ʻōlelo ma ke ʻano paʻamau."
+        "description": "Hūnā i ka palapala ʻōlelo ma ke ʻano paʻamau.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Mele wehewehe leo",
-        "description": "URL i kahi mele wehewehe leo (faila MP3) e haʻi ana i nā mea ʻike maka."
+        "description": "URL i kahi mele wehewehe leo (faila MP3) e haʻi ana i nā mea ʻike maka.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Waihoʻoluʻu kiko",
-        "description": "(kahiko) Koho i ka waihoʻoluʻu kiko no ka mea hoʻokani."
+        "description": "(kahiko) Koho i ka waihoʻoluʻu kiko no ka mea hoʻokani.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Hōʻike inā e hoʻohana i ka CORS.",
         "options": {
+          "": "",
           "anonymous": "inoa ʻole",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "ʻAe i ka hoʻokani ma hope",
-        "description": "Hoʻomau i ka hoʻokani ʻana ke nalowale ka nānā o ka pākaʻa polokalamu mākaʻikaʻi."
+        "description": "Hoʻomau i ka hoʻokani ʻana ke nalowale ka nānā o ka pākaʻa polokalamu mākaʻikaʻi.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Kumuhana pōʻeleʻele no ka palapala ʻōlelo",
-        "description": "Hoʻā i ke kumuhana pōʻeleʻele no ka palapala ʻōlelo."
+        "description": "Hoʻā i ke kumuhana pōʻeleʻele no ka palapala ʻōlelo.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Hoʻopio i ka launa",
-        "description": "Hoʻopio i ke ʻano launa e hiki ai ke kaomi i ka palapala ʻōlelo."
+        "description": "Hoʻopio i ke ʻano launa e hiki ai ke kaomi i ka palapala ʻōlelo.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "ʻŌlelo",
-        "description": "ʻŌlelo o ka media."
+        "description": "ʻŌlelo o ka media.",
+        "property": "lang"
       }
     ]
   }

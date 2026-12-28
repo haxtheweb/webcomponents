@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pirs",
-        "description": "Pirsa ku bikarhêner bersiv bidin."
+        "description": "Pirsa ku bikarhêner bersiv bidin.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Daxuyanî",
-        "description": "Daxuyaniya ku dê were veguherandin bo înteraksiyona nîşankirina peyvan."
+        "description": "Daxuyaniya ku dê were veguherandin bo înteraksiyona nîşankirina peyvan.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Bersiv"
+        "title": "Bersiv",
+        "properties": [
+          {
+            "title": "Rast",
+            "description": "Gelo ev rast e",
+            "property": "correct"
+          },
+          {
+            "title": "Bersiv",
+            "property": "label"
+          },
+          {
+            "title": "Bersivdanek, hilbijartî",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Bersivdanek, nehilbijartî",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Dikare bê civandin",
-        "description": "Vê pirsê wekî rêzeyek ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên civandinê yên li kêleka wê digire."
+        "description": "Vê pirsê wekî rêzeyek ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên civandinê yên li kêleka wê digire.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Civandî dest pê bike",
-        "description": "Dema ku civandinê be, wekî rêzeyeke girtî dest pê dike ku tenê pirs û rewşa wê nîşan dide."
+        "description": "Dema ku civandinê be, wekî rêzeyeke girtî dest pê dike ku tenê pirs û rewşa wê nîşan dide.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formata nirxandinê",
-        "description": "OER Schema: formata nirxandinê ji bo vê nirxandinê (mînak xal, tîp, ji sedî, temamkirin)."
+        "description": "OER Schema: formata nirxandinê ji bo vê nirxandinê (mînak xal, tîp, ji sedî, temamkirin).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Armanca fêrbûnê",
-        "description": "OER Schema: armanca fêrbûnê ya bi vê nirxandinê ve girêdayî."
+        "description": "OER Schema: armanca fêrbûnê ya bi vê nirxandinê ve girêdayî.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navê quizê",
-        "description": "Navê quizê ku ji bo naskirina vê hêmanê di hawîrdorên bi xAPI de tê bikaranîn"
+        "description": "Navê quizê ku ji bo naskirina vê hêmanê di hawîrdorên bi xAPI de tê bikaranîn",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kursa ku ev nirxandin jê re hatiye amadekirin."
+        "description": "OER Schema: kursa ku ev nirxandin jê re hatiye amadekirin.",
+        "property": "forCourse"
       }
     ]
   }

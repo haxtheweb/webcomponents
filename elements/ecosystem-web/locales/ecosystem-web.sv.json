@@ -37,6 +37,7 @@
   "schema": "Schemakontrakt",
   "rel": "Relationer",
   "dragHint": "Dra för att panorera · nyp eller Ctrl + scrolla för att zooma",
+  "tileKeys": "Piltangenterna går från bricka till bricka",
   "prerelease": "Förhandsversion",
   "planned": "Planerad",
   "gap": "Lucka",

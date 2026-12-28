@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Poloha firmy",
+    "description": "Adresa, odkaz na trasu a mapa. Riadi sa blokom Údaje o firme."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nadpis",
+        "description": "Zobrazí sa nad adresou.",
+        "property": "heading"
+      },
+      {
+        "title": "Vynechať mapu",
+        "description": "Zobraziť len adresu a trasu.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

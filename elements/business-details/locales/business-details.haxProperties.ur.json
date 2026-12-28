@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "کاروبار کی تفصیلات",
+    "description": "کسی چھوٹے کاروبار کے اوقات، پتہ، فون اور آرڈر کا لنک۔ اسے ایک بار فُٹر میں رکھیں اور یہ ہر صفحے پر نظر آئے گا۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "کاروبار کا نام",
+        "description": "بورڈ پر لکھا ہوا نام۔",
+        "property": "name"
+      },
+      {
+        "title": "کاروبار کی قسم",
+        "description": "سرچ انجنوں کو بتاتا ہے کہ یہ کیا ہے۔",
+        "options": {
+          "LocalBusiness": "مقامی کاروبار",
+          "Restaurant": "ریستوران",
+          "CafeOrCoffeeShop": "کیفے یا کافی شاپ",
+          "Bakery": "بیکری",
+          "BarOrPub": "بار یا پب",
+          "Store": "دکان",
+          "HairSalon": "ہیئر سیلون یا حجام",
+          "AutoRepair": "گاڑیوں کی مرمت",
+          "ExerciseGym": "جم یا اسٹوڈیو",
+          "HomeAndConstructionBusiness": "گھریلو خدمات",
+          "ProfessionalService": "پیشہ ورانہ خدمت"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "اوقاتِ کار",
+        "description": "پہلے دن، پھر اوقات، اندراجات کے درمیان سیمی کولن کے ساتھ: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. ایک دن میں دو بار کھلنے کے لیے کوما استعمال کریں۔",
+        "property": "hours"
+      },
+      {
+        "title": "ٹائم زون",
+        "description": "وہ علاقہ جس کے وقت کے مطابق اوقات ہیں، جیسے America/New_York۔ یہ بتانے کے لیے استعمال ہوتا ہے کہ آیا ابھی کھلا ہے۔",
+        "property": "timeZone"
+      },
+      {
+        "title": "فون",
+        "description": "جیسا لکھا ہے ویسا دکھایا جاتا ہے، اور ٹیپ کرنے پر کال ملاتا ہے۔",
+        "property": "phone"
+      },
+      {
+        "title": "ای میل",
+        "description": "وہ پتہ جس پر لوگ لکھ سکیں۔",
+        "property": "email"
+      },
+      {
+        "title": "گلی کا پتہ",
+        "description": "مکان نمبر اور گلی۔",
+        "property": "street"
+      },
+      {
+        "title": "شہر",
+        "description": "قصبہ یا شہر۔",
+        "property": "city"
+      },
+      {
+        "title": "ریاست یا صوبہ",
+        "description": "جیسا ڈاک پر لکھا جاتا ہے۔",
+        "property": "region"
+      },
+      {
+        "title": "پوسٹل کوڈ",
+        "description": "ZIP یا پوسٹل کوڈ۔",
+        "property": "postalCode"
+      },
+      {
+        "title": "آرڈر یا بکنگ کا لنک",
+        "description": "جہاں لوگ آرڈر دیتے، ریزرو یا بک کرتے ہیں۔",
+        "property": "orderLink"
+      },
+      {
+        "title": "آرڈر بٹن کا متن",
+        "description": "جیسے «آن لائن آرڈر کریں» یا «میز بک کریں»۔",
+        "property": "orderLabel"
+      },
+      {
+        "title": "جائزوں کا لنک",
+        "description": "جہاں لوگ آپ کے بارے میں جائزے پڑھتے اور لکھتے ہیں، جیسے Google پر آپ کا صفحہ۔",
+        "property": "reviewLink"
+      },
+      {
+        "title": "جائزوں کی سائٹ",
+        "description": "اس سائٹ کا نام، جیسے Google۔",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

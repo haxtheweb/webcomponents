@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "संज्ञा",
-        "description": "व्याख्या पाहण्यासाठी वाचक क्लिक करतात तो शब्द किंवा वाक्यांश."
+        "description": "व्याख्या पाहण्यासाठी वाचक क्लिक करतात तो शब्द किंवा वाक्यांश.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "व्याख्या",
-        "description": "संज्ञेवर क्लिक केल्यावर दाखवली जाणारी व्याख्या."
+        "description": "संज्ञेवर क्लिक केल्यावर दाखवली जाणारी व्याख्या.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "पॉपओव्हर",
-        "description": "व्याख्या ओळीत न दाखवता पॉपओव्हरमध्ये दाखवा."
+        "description": "व्याख्या ओळीत न दाखवता पॉपओव्हरमध्ये दाखवा.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "लिंक",
-        "description": "या संज्ञेशी संबंधित पूरक लिंकची सूची."
+        "description": "या संज्ञेशी संबंधित पूरक लिंकची सूची.",
+        "properties": [
+          {
+            "title": "दुव्याचे शीर्षक",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

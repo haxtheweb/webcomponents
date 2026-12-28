@@ -1,0 +1,15 @@
+{
+  "hours": "Iş wagty",
+  "visit": "Bize geliň",
+  "contact": "Habarlaşmak",
+  "openUntil": "{time} çenli açyk",
+  "opensToday": "Ýapyk, {time} açylýar",
+  "opensTomorrow": "Ýapyk, ertir {time} açylýar",
+  "opensOn": "Ýapyk, {day} güni {time} açylýar",
+  "closed": "Ýapyk",
+  "getDirections": "Ýol görkezmesini al",
+  "mapOf": "{place} kartasy",
+  "nothingYet": "Bu sahypa ýa-da aşaky bölüme Biznes maglumatlary blogyny goşuň, maglumatlary şu ýerde görner.",
+  "readReviews": "Synlarymyzy okaň",
+  "readReviewsOn": "{site} saýtynda synlarymyzy okaň"
+}

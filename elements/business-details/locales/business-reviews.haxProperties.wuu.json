@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "商家评价",
+    "description": "拿顾客讲个闲话并排摆出来，再加一个看全部评价个链接。内容跟“商家信息”区块走。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "标题",
+        "description": "显示辣评价上头。",
+        "property": "heading"
+      }
+    ]
+  }
+}

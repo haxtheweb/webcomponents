@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Giờ làm việc",
+    "description": "Hiện có đang mở cửa không, và lịch cả tuần. Lấy theo khối Thông tin doanh nghiệp."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Tiêu đề",
+        "description": "Hiển thị phía trên giờ mở cửa.",
+        "property": "heading"
+      },
+      {
+        "title": "Chỉ trạng thái mở hay đóng lúc này",
+        "description": "Không hiện lịch cả tuần.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

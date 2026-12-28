@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Vad eleverna ombeds hitta, visas i sidhuvudet."
+        "description": "Vad eleverna ombeds hitta, visas i sidhuvudet.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Ord",
-        "description": "Orden som ska gömmas. Mellanslag och skiljetecken utelämnas ur rutnätet. Ord som inte får plats listas medan du redigerar och utelämnas för eleverna."
+        "description": "Orden som ska gömmas. Mellanslag och skiljetecken utelämnas ur rutnätet. Ord som inte får plats listas medan du redigerar och utelämnas för eleverna.",
+        "properties": [
+          {
+            "title": "Ord",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Rutnätets storlek",
-        "description": "Bokstäver per sida, 4 till 16. Lämna tomt för att passa det längsta ordet (upp till 12). Mer än 12 rullar i sidled på en telefon."
+        "description": "Bokstäver per sida, 4 till 16. Lämna tomt för att passa det längsta ordet (upp till 12). Mer än 12 rullar i sidled på en telefon.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Diagonala ord",
-        "description": "Göm även ord diagonalt. Svårare."
+        "description": "Göm även ord diagonalt. Svårare.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Baklänges ord",
-        "description": "Göm även ord skrivna baklänges. Svårare."
+        "description": "Göm även ord skrivna baklänges. Svårare.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Accentfärg",
-        "description": "Valfri färg för rubriketiketten, den valda första bokstaven och knappen."
+        "description": "Valfri färg för rubriketiketten, den valda första bokstaven och knappen.",
+        "property": "accentColor"
       }
     ]
   }

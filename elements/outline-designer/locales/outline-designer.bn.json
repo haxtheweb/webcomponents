@@ -138,5 +138,7 @@
   "undoAction": "পূর্বাবস্থায় ফেরান: {action}",
   "undone": "পূর্বাবস্থায় ফেরানো হয়েছে: {action}",
   "unlockedPage": "{title} আনলক করা হয়েছে",
-  "withSubpages": "{count}টি উপ-পৃষ্ঠাসহ"
+  "withSubpages": "{count}টি উপ-পৃষ্ঠাসহ",
+  "pageCountOne": "1টি পৃষ্ঠা",
+  "unpublished": "অপ্রকাশিত"
 }

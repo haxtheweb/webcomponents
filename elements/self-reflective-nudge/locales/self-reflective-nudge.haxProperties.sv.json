@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Inmatningstyp",
         "description": "Hur studenten rapporterar hur det går. Båda använder en skala från 0 till 4 (betyg: F=0, D=1, C=2, B=3, A=4; humör: mycket lågt=0 till utmärkt=4).",
         "options": {
           "grade": "Bokstavsbetyg",
           "mood": "Humör"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Fråga",
-        "description": "Fråga till studenten. Lämna tomt för att använda standardvärdet för inmatningstypen."
+        "description": "Fråga till studenten. Lämna tomt för att använda standardvärdet för inmatningstypen.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Knuffar",
-        "description": "Återkoppling som visas för ett intervall av svar. Det första matchande intervallet används."
+        "description": "Återkoppling som visas för ett intervall av svar. Det första matchande intervallet används.",
+        "properties": [
+          {
+            "title": "Minsta värde",
+            "description": "Lägsta svar (0 till 4) som den här knuffen gäller. Lämna tomt för ingen nedre gräns.",
+            "property": "minValue"
+          },
+          {
+            "title": "Högsta värde",
+            "description": "Högsta svar (0 till 4) som den här knuffen gäller. Lämna tomt för ingen övre gräns.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Knuff",
+            "description": "Feedback eller förslag som visas för studenten.",
+            "property": "nudge"
+          },
+          {
+            "title": "Länk",
+            "description": "Valfri sida att repetera, t.ex. node/15 eller en fullständig URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

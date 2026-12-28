@@ -59,5 +59,13 @@
   "titleGeneric": "Гомуми",
   "titleOk": "Тәртиптә кебек",
   "filesList": "Сайтның файллар исемлеге",
-  "inFilesList": "Сайтның файллар исемлегендә"
+  "inFilesList": "Сайтның файллар исемлегендә",
+  "rebuilding": "Яңадан төзелә…",
+  "rebuildDone": "Яңадан төзелде. {n} бит үзгәрде.",
+  "rebuildDoneOne": "Яңадан төзелде. 1 бит үзгәрде.",
+  "rebuildSame": "Һәр битнең исемлеге болай да дөрес иде.",
+  "rebuildFailed": "Индексны яңадан төзеп булмады.",
+  "minutesNote": "{total} YouTube видеосының {n} данәсе",
+  "minutesNotAsked": "YouTube видеолары әлегә эзләнмәгән",
+  "noYoutube": "Эзлисе YouTube видеосы юк"
 }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Maola a bizinesi",
+    "description": "Ngati mwatsegula pakali pano, ndi sabata yonse. Imatsatira gawo la Zambiri za bizinesi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Mutu",
+        "description": "Umaonetsedwa pamwamba pa maola.",
+        "property": "heading"
+      },
+      {
+        "title": "Kutsegula kapena kutseka kwa pakali pano kokha",
+        "description": "Siyani sabata yonse.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

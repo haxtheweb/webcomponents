@@ -152,6 +152,8 @@
   "typeForQuickActions": "فوری اقدامات کے لیے '/' ٹائپ کریں",
   "addBlockHere": "یہاں بلاک شامل کریں (/)",
   "leaveEditingHint": "ترمیم جاری ہے۔ Tab متن کو حاشیہ دیتا ہے۔ ترمیمی حصے سے نکلنے کے لیے Esc دبائیں، پھر Tab۔",
+  "blockAdded": "{block} شامل ہو گیا",
+  "blocksAdded": "شامل کیے گئے بلاکس: {count}",
   "uploadSuccessful": "اپ لوڈ کامیاب!",
   "cantHandleLinkType": "معذرت، HAX ابھی اس قسم کے لنک کو سنبھالنا نہیں جانتا۔",
   "pickHowToPresent": "منتخب کریں کہ یہ {type} کیسے پیش کیا جائے",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "ٹیمپلیٹ \"{title}\" 1 فائل کے ساتھ محفوظ ہو گیا ({where})",
   "templateSavedInWithFiles": "ٹیمپلیٹ \"{title}\" {count} فائلوں کے ساتھ محفوظ ہو گیا ({where})",
   "templateSavedInWithoutFiles": "ٹیمپلیٹ \"{title}\" محفوظ ہو گیا ({where})، مگر اس کی فائلیں نہیں: {message}",
-  "uploadTooLarge": "فائل {size} MB کی ہے، اور یہ سائٹ {max} MB تک کی فائلیں قبول کرتی ہے"
+  "uploadTooLarge": "فائل {size} MB کی ہے، اور یہ سائٹ {max} MB تک کی فائلیں قبول کرتی ہے",
+  "whatShouldHappenWithImages": "ان تصاویر کے ساتھ کیا کیا جائے؟",
+  "imagesDropCancelled": "تصاویر آپ کی سائٹ کی فائلوں میں اپ لوڈ ہو گئیں لیکن صفحے پر نہیں رکھی گئیں۔",
+  "noBlocksMatch": "کوئی بلاک «{text}» سے مماثل نہیں",
+  "blocksShown": "دکھائے گئے بلاکس: {count}",
+  "openFolderTitle": "فولڈر کھولیں",
+  "openFolder": "فولڈر {name} کھولیں",
+  "folderEmpty": "یہ فولڈر خالی ہے۔ یہاں اپ لوڈ کرنے کے لیے فائلیں اوپر چھوڑیں۔",
+  "folderFiles": "{n} فائلیں",
+  "uploadToFolder": "فولڈر میں اپ لوڈ کریں"
 }

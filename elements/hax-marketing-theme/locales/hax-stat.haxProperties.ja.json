@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "カウントアップする数値"
+        "title": "カウントアップする数値",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "数値の前"
+        "title": "数値の前",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "数値の後"
+        "title": "数値の後",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "数値の代わりの言葉"
+        "title": "桁区切り記号（例: カンマ）",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "何を数えるか"
+        "title": "数値の代わりの言葉",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud のストーリーアドレス（stories/ee450a19）"
+        "title": "何を数えるか",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud のストーリーアドレス（stories/ee450a19）",
+        "property": "story"
       }
     ]
   }

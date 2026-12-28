@@ -36,5 +36,9 @@
   "close": "Stäng",
   "levelInfo": "Info",
   "levelWarn": "Varning",
-  "levelError": "Fel"
+  "levelError": "Fel",
+  "leaveTitle": "Lämna med osparade ändringar?",
+  "leaveText": "Det du har ändrat på den här skärmen har inte sparats.",
+  "stay": "Stanna",
+  "discardAndLeave": "Ignorera ändringar"
 }

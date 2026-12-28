@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Cím",
-        "description": "A lista neve. A jelölőnégyzet-csoport címkéjeként hangzik el."
+        "description": "A lista neve. A jelölőnégyzet-csoport címkéjeként hangzik el.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Elemek",
-        "description": "Minden elem egy jelölőnégyzet. A bejelölt vagy letiltott elemeket az olvasók nem módosíthatják."
+        "description": "Minden elem egy jelölőnégyzet. A bejelölt vagy letiltott elemeket az olvasók nem módosíthatják.",
+        "properties": [
+          {
+            "title": "Címke",
+            "property": "label"
+          },
+          {
+            "title": "Már bejelölve",
+            "description": "Készként és zárolva jelenik meg.",
+            "property": "checked"
+          },
+          {
+            "title": "Letiltva",
+            "description": "Látható, de az olvasók nem módosíthatják.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Számozott",
-        "description": "Számozott lista megjelenítése felsorolásos helyett."
+        "description": "Számozott lista megjelenítése felsorolásos helyett.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Állapot",
         "description": "A színeket a stop-note-hoz igazítja.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Megerősítés",
           "warning": "Figyelmeztetés",
           "stop": "Állj"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Tárolási azonosító",
-        "description": "Egyedi azonosító, amellyel az olvasó haladása az eszközén megmarad. Automatikusan jön létre; csak akkor módosítsa, ha listák között szeretné megosztani a haladást, vagy elölről kezdené."
+        "description": "Egyedi azonosító, amellyel az olvasó haladása az eszközén megmarad. Automatikusan jön létre; csak akkor módosítsa, ha listák között szeretné megosztani a haladást, vagy elölről kezdené.",
+        "property": "storageId"
       }
     ]
   }

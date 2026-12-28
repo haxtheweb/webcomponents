@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Guhertinên karaktera xwe bavêjî?",
   "discardCharacterMessage": "Karaktera te guhertinên netomarkirî hene. Ger niha bigirî, wek berê dimîne.",
   "discardChanges": "Guhertinan bavêje",
-  "keepEditing": "Berdewam biguherîne"
+  "keepEditing": "Berdewam biguherîne",
+  "language": "Ziman",
+  "workbenchLanguage": "Zimanê maseya karî",
+  "languageHelp": "Maseya karî li pey zimanê geroka te diçe heta ku tu li vir yekî hilbijêrî. Her malper zimanê xwe diparêze, ku di mîhengên wê yên SEO de tê danîn.",
+  "languageFollowing": "Li pey zimanê geroka te diçe.",
+  "useBrowserLanguage": "Zimanê geroka min bi kar bîne"
 }

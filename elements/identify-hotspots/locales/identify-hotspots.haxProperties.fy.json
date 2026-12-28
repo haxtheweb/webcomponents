@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Ofbylding",
-        "description": "De ôfbylding dêr't learlingen yn sykje."
+        "description": "De ôfbylding dêr't learlingen yn sykje.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternative tekst",
-        "description": "Beskriuwt de ôfbylding foar minsken dy't him net sjen kinne. It wurdt nea as titel toand."
+        "description": "Beskriuwt de ôfbylding foar minsken dy't him net sjen kinne. It wurdt nea as titel toand.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Titel",
-        "description": "In koarte sichtbere titel toand boppe de ôfbylding."
+        "description": "In koarte sichtbere titel toand boppe de ôfbylding.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Fraach",
-        "description": "Wat learlingen yn de ôfbylding fine moatte."
+        "description": "Wat learlingen yn de ôfbylding fine moatte.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Antwurden",
-        "description": "Elk antwurd is in oval mei in namme op de ôfbylding. Posysje en grutte binne persintaazjes fan de ôfbylding, mjitten fan de hoeke linksboppe. By it bewurkjen wurdt elk antwurd op de ôfbylding omlijne."
+        "description": "Elk antwurd is in oval mei in namme op de ôfbylding. Posysje en grutte binne persintaazjes fan de ôfbylding, mjitten fan de hoeke linksboppe. By it bewurkjen wurdt elk antwurd op de ôfbylding omlijne.",
+        "properties": [
+          {
+            "title": "Namme",
+            "description": "Wurdt oankundige as in learling dit gebiet fynt of selektearret.",
+            "property": "label"
+          },
+          {
+            "title": "Lofts (%)",
+            "description": "Lofterrâne fan it gebiet.",
+            "property": "x"
+          },
+          {
+            "title": "Boppe (%)",
+            "description": "Boppeste râne fan it gebiet.",
+            "property": "y"
+          },
+          {
+            "title": "Breedte (%)",
+            "description": "Hoe breed it gebiet is.",
+            "property": "width"
+          },
+          {
+            "title": "Hichte (%)",
+            "description": "Hoe heech it gebiet is.",
+            "property": "height"
+          },
+          {
+            "title": "Hotspot om te finen",
+            "description": "Oan: learlingen moatte dit gebiet fine. Ut: in neamde ôflieder dy't as mis telt.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pogingen",
-        "description": "Hoefolle kear in learling besykje kin. 0 betsjut ûnbeheind."
+        "description": "Hoefolle kear in learling besykje kin. 0 betsjut ûnbeheind.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Tastiene misses",
-        "description": "Hoefolle misses in poging beëinigje. 0 betsjut ûnbeheind, en learlingen krije in knop Ofmeitsje."
+        "description": "Hoefolle misses in poging beëinigje. 0 betsjut ûnbeheind, en learlingen krije in knop Ofmeitsje.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Ynklapber",
-        "description": "Dizze fraach sjen litte as in rige dy't iepen en ticht giet. As jo der ien iepenje, slute de oare ynklapbere fragen dêrneist."
+        "description": "Dizze fraach sjen litte as in rige dy't iepen en ticht giet. As jo der ien iepenje, slute de oare ynklapbere fragen dêrneist.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ynklapt begjinne",
-        "description": "As it ynklapber is, begjinne as in sletten rige dy't allinnich de fraach en de status toant."
+        "description": "As it ynklapber is, begjinne as in sletten rige dy't allinnich de fraach en de status toant.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Beoardielingsformaat",
-        "description": "OER Schema: beoardielingsformaat foar dizze toetsing (bgl. punten, letter, persintaazje, foltôging)."
+        "description": "OER Schema: beoardielingsformaat foar dizze toetsing (bgl. punten, letter, persintaazje, foltôging).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leardoel",
-        "description": "OER Schema: leardoel dat by dizze toetsing heart."
+        "description": "OER Schema: leardoel dat by dizze toetsing heart.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Namme fan de kwis",
-        "description": "Kwisnamme dy't trochjûn wurdt foar gebrûk yn xAPI-stjoerde omjouwings om dit item te identifisearjen"
+        "description": "Kwisnamme dy't trochjûn wurdt foar gebrûk yn xAPI-stjoerde omjouwings om dit item te identifisearjen",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus dêr't dizze toetsing foar bedoeld is."
+        "description": "OER Schema: kursus dêr't dizze toetsing foar bedoeld is.",
+        "property": "forCourse"
       }
     ]
   }

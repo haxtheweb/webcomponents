@@ -8,5 +8,18 @@
   "search": "Meklēt",
   "toggleDarkMode": "Pārslēgt tumšo režīmu",
   "pageNavigation": "Lapas navigācija",
-  "lastUpdated": "Pēdējoreiz atjaunināts"
+  "lastUpdated": "Pēdējoreiz atjaunināts",
+  "viewFullPhoto": "Skatīt visu fotoattēlu",
+  "moreFrom": "Vairāk no {title}",
+  "filterLinks": "Filtrēt saites",
+  "noMatches": "Neviena saite neatbilst.",
+  "slideLeft": "Iepriekšējais slaids",
+  "slideRight": "Nākamais slaids",
+  "slideUp": "Līmeni augstāk",
+  "slideDown": "Līmeni zemāk",
+  "slideCount": "Slaids {at} no {of}",
+  "linkedFrom": "Saites no",
+  "linksTo": "Saites uz",
+  "noLinks": "Pagaidām nekā.",
+  "connections": "Saiknes"
 }

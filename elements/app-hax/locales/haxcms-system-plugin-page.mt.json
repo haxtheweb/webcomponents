@@ -36,5 +36,9 @@
   "close": "Agħlaq",
   "levelInfo": "Informazzjoni",
   "levelWarn": "Twissija",
-  "levelError": "Żball"
+  "levelError": "Żball",
+  "leaveTitle": "Trid titlaq b’bidliet mhux issejvjati?",
+  "leaveText": "Dak li bdilt f’din l-iskrin ma ġiex issejvjat.",
+  "stay": "Ibqa’",
+  "discardAndLeave": "Armi l-bidliet"
 }

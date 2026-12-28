@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Idővonal címe",
-        "description": "Az idővonal címe."
+        "description": "Az idővonal címe.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Idővonal leírása",
-        "description": "Az idővonalat leíró opcionális szöveg."
+        "description": "Az idővonalat leíró opcionális szöveg.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Idővonal eseményei",
-        "description": "Az idővonal eseményei"
+        "description": "Az idővonal eseményei",
+        "properties": [
+          {
+            "title": "Esemény címsora",
+            "description": "Az esemény címsora.",
+            "property": "heading"
+          },
+          {
+            "title": "Esemény részletei",
+            "description": "Az esemény részleteit tartalmazó törzsszöveg.",
+            "property": "details"
+          },
+          {
+            "title": "Esemény képe",
+            "description": "A kép elérési útja.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Az eseménykép helyettesítő szövege",
+            "description": "A kép helyettesítő szövege (az akadálymentesség érdekében).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Kiemelőszín",
-        "description": "Opcionális kiemelőszín."
+        "description": "Opcionális kiemelőszín.",
+        "property": "accentColor"
       }
     ]
   }

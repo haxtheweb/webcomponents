@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Појам",
-        "description": "Реч или фраза на коју читаоци кликну да виде њену дефиницију."
+        "description": "Реч или фраза на коју читаоци кликну да виде њену дефиницију.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Дефиниција",
-        "description": "Дефиниција приказана када се кликне на појам."
+        "description": "Дефиниција приказана када се кликне на појам.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Искачући прозор",
-        "description": "Прикажи дефиницију у искачућем прозору уместо у тексту."
+        "description": "Прикажи дефиницију у искачућем прозору уместо у тексту.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Везе",
-        "description": "Листа допунских веза повезаних са овим појмом."
+        "description": "Листа допунских веза повезаних са овим појмом.",
+        "properties": [
+          {
+            "title": "Наслов везе",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

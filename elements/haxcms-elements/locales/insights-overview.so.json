@@ -56,8 +56,19 @@
   "folderFlagged": "Hubi",
   "folderFlaggedLabel": "bogag aan ku jirin gal magac leh",
   "noFolders": "Weli ma jiraan bogag la kooxeeyo.",
-  "laterTitle": "Goor dambe, iyadoo leh bixiye falanqeyn oo dhinaca server-ka ah",
-  "laterHistory": "Natiijooyin la kaydiyay iyo taariikh",
-  "laterSchedule": "Dib-u-baadhis jadwaleysan",
-  "laterCli": "Isla warbixinta oo laga helo khadka amarrada"
+  "laterTitle": "Mar dambe",
+  "laterHistory": "Baaritaannadii hore",
+  "laterSchedule": "Iskii mar kale u baarid",
+  "laterCli": "Isla warbixinta oo laga helo khadka amarrada",
+  "needsServer": "Wuxuu u baahan yahay server",
+  "pastScans": "Baaritaannadii hore",
+  "pastScansHint": "Wadarta baaritaan kasta oo goobta oo dhan, maalintii mid",
+  "measureScore": "Caafimaadka goobta",
+  "measureFix": "Hubinta bogga: in la hagaajiyo",
+  "rescanLabel": "Mar kale baar",
+  "rescanHelp": "Wuxuu gadaal ka shaqeeyaa marka qof goobtan u furo inuu wax ka beddelo oo baaritaankii ugu dambeeyay intan gaboobay.",
+  "rescanOff": "Kaliya marka aan codsado",
+  "rescanDay": "Maalin kadib",
+  "rescanWeek": "Toddobaad kadib",
+  "rescanMonth": "30 maalmood kadib"
 }

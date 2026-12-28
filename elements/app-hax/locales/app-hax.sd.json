@@ -188,5 +188,7 @@
   "selectedOnSave": "چونڊيل، محفوظ ڪرڻ تي لاڳو ٿيندو",
   "nothingAtAddressBefore": "ڪا به سائيٽ يا صفحو ناهي هتي:",
   "nothingAtAddressAfter": ". ٿي سگهي ٿو غلط ٽائيپ ٿيو هجي، يا سائيٽ آرڪائيو ٿيل هجي. توهان جون سائيٽون هيٺ آهن.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "سائيٽ جو پتو بدلايو…",
+  "changeASiteAddressName": "سائيٽ جو پتو بدلايو"
 }

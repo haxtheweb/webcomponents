@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "کاروبار دی تھاں",
+    "description": "پتہ، راہ دا لنک تے نقشہ۔ کاروبار دی تفصیل والے بلاک مطابق چلدا اے۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "سرخی",
+        "description": "پتے دے اُتے وکھائی جاندی اے۔",
+        "property": "heading"
+      },
+      {
+        "title": "نقشہ چھڈ دیو",
+        "description": "صرف پتہ تے راہ وکھاؤ۔",
+        "property": "noMap"
+      }
+    ]
+  }
+}

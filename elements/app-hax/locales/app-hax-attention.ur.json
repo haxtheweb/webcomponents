@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "سائٹ کا ڈاؤن لوڈ رک گیا",
   "jobProgress": "{title}: پیش رفت",
   "nothingShownHidden": "کسی چیز کو آپ کی توجہ کی ضرورت نہیں ({count} چھپے ہوئے)",
-  "onlyNews": "کسی چیز کو آپ کی توجہ کی ضرورت نہیں۔ نیا کیا ہے میں نئے: {count}"
+  "onlyNews": "کسی چیز کو آپ کی توجہ کی ضرورت نہیں۔ نیا کیا ہے میں نئے: {count}",
+  "stalePages": "{days} دنوں سے محفوظ نہ ہونے والے صفحات: {count}",
+  "stalePagesOne": "1 صفحہ {days} دنوں سے محفوظ نہیں ہوا",
+  "brokenLinks": "کام کرنا بند کر دینے والے بیرونی لنکس: {count}",
+  "brokenLinksOne": "1 بیرونی لنک نے کام کرنا بند کر دیا"
 }

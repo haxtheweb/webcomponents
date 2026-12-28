@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Mutu",
-        "description": "Zomwe ophunzira afunsidwa kupeza, zowonetsedwa pamutu."
+        "description": "Zomwe ophunzira afunsidwa kupeza, zowonetsedwa pamutu.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Mawu",
-        "description": "Mawu oti abisidwe. Mipata ndi zizindikiro za kalembedwe zimasiyidwa m'gululi. Mawu omwe sakukwanira amalembedwa pamene mukusintha ndipo amasiyidwa kwa ophunzira."
+        "description": "Mawu oti abisidwe. Mipata ndi zizindikiro za kalembedwe zimasiyidwa m'gululi. Mawu omwe sakukwanira amalembedwa pamene mukusintha ndipo amasiyidwa kwa ophunzira.",
+        "properties": [
+          {
+            "title": "Liwu",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Kukula kwa gululi",
-        "description": "Zilembo pa mbali iliyonse, 4 mpaka 16. Siyani chopanda kanthu kuti likwanire liwu lalitali kwambiri (mpaka 12). Kupitirira 12 kumapukusika m'mbali pa foni."
+        "description": "Zilembo pa mbali iliyonse, 4 mpaka 16. Siyani chopanda kanthu kuti likwanire liwu lalitali kwambiri (mpaka 12). Kupitirira 12 kumapukusika m'mbali pa foni.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Mawu okhotakhota",
-        "description": "Bisaninso mawu mokhotakhota. Zovuta kwambiri."
+        "description": "Bisaninso mawu mokhotakhota. Zovuta kwambiri.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Mawu obwerera",
-        "description": "Bisaninso mawu olembedwa mobwerera. Zovuta kwambiri."
+        "description": "Bisaninso mawu olembedwa mobwerera. Zovuta kwambiri.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Mtundu wowonetsa",
-        "description": "Mtundu wosankha wa chizindikiro cha pamutu, chilembo choyamba chosankhidwa ndi batani."
+        "description": "Mtundu wosankha wa chizindikiro cha pamutu, chilembo choyamba chosankhidwa ndi batani.",
+        "property": "accentColor"
       }
     ]
   }

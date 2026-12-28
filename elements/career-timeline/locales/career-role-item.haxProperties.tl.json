@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Pamagat"
+        "title": "Pamagat",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Petsa ng Pagsisimula"
+        "title": "Petsa ng Pagsisimula",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Petsa ng Pagtatapos (Opsyonal)"
+        "title": "Petsa ng Pagtatapos (Opsyonal)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Mga Kaugnay na Kasanayan",
-        "description": "Piliin ang + button para magsimulang magdagdag ng mga kasanayan"
+        "description": "Piliin ang + button para magsimulang magdagdag ng mga kasanayan",
+        "properties": [
+          {
+            "title": "Kasanayan",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Mata-duree",
-        "description": "Mata-duree dhiyeessa fi mata-duree jalqabaa keessatti mul'atu."
+        "description": "Mata-duree dhiyeessa fi mata-duree jalqabaa keessatti mul'atu.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Gosa",
         "description": "Maqaa haala fuulaa mul'ataa.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Qoradhu",
           "watch": "Daawwadhu",
           "write": "Barreessi"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Mallattoolee",
-        "description": "Tarree mallattoolee qooduu (,) n addaan baafaman."
+        "description": "Tarree mallattoolee qooduu (,) n addaan baafaman.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL Hidhoo",
-        "description": "URL qajeelchaa bakka qabiyyee fuulaa mul'atu."
+        "description": "URL qajeelchaa bakka qabiyyee fuulaa mul'atu.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Bakka Hidhoon Banamu",
         "description": "Hidhoowwan foddaa wal fakkaataa ykn foddaa haaraa keessatti bani.",
         "options": {
           "_self": "Foddaa wal fakkaataa",
           "_blank": "Foddaa haaraa"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Kan maxxanfame",
-        "description": "Daawwattoonni fuulota maxxanfaman qofa argu. Maxxansa irraa kaasuun fuula kana fi fuulota isa jala jiran hunda, baafata dabalatee, daawwattoota jalaa dhoksa; gulaaltonni seenan ammallee ni argu."
+        "description": "Daawwattoonni fuulota maxxanfaman qofa argu. Maxxansa irraa kaasuun fuula kana fi fuulota isa jala jiran hunda, baafata dabalatee, daawwattoota jalaa dhoksa; gulaaltonni seenan ammallee ni argu.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Menyuu keessatti dhoksi",
-        "description": "Fuula kana menyuu fi naanna'insa keessaa baasi. Maxxansa haquu irraa adda, fuulli uummataaf banaa ta'ee hafa, namni URL isaa qabu kamiyyuu banuu danda'a."
+        "description": "Fuula kana menyuu fi naanna'insa keessaa baasi. Maxxansa haquu irraa adda, fuulli uummataaf banaa ta'ee hafa, namni URL isaa qabu kamiyyuu banuu danda'a.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Fuula cufi",
-        "description": "Hanga hiikamutti jijjiirama fuula kanaa (qabiyyee, haala maxxansaa, haquu) dhorki. Eenyu akka arguu danda'u hin jijjiiru."
+        "description": "Hanga hiikamutti jijjiirama fuula kanaa (qabiyyee, haala maxxansaa, haquu) dhorki. Eenyu akka arguu danda'u hin jijjiiru.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Slug ofumaan uumamu bakka buusi",
-        "description": "Slug mata-duree ykn maatii irratti hundaa'uun ofumaan akka hin haaromfamne cufi."
+        "description": "Slug mata-duree ykn maatii irratti hundaa'uun ofumaan akka hin haaromfamne cufi.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Karaa",
-        "description": "Slug URL fuula kanaa."
+        "description": "Slug URL fuula kanaa.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Ibsa",
-        "description": "Ibsa walitti qabama keessattii fi barbaacha fooyyessuuf (SEO) fayyadu."
+        "description": "Ibsa walitti qabama keessattii fi barbaacha fooyyessuuf (SEO) fayyadu.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Miidiyaa",
-        "description": "Miidiyaa fuula bakka bu'u, dhiyeessa fi mul'ata tokko tokko keessatti fayyadamu."
+        "description": "Miidiyaa fuula bakka bu'u, dhiyeessa fi mul'ata tokko tokko keessatti fayyadamu.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Mata-duree fuulaa dhoksi",
-        "description": "Mata-dureen fuulaa durtiidhaan ni mul'ata. Yeroo fuulli mata-duree ofii isaatiin jalqabu, kan akka hero, dhoksi."
-      },
-      {
-        "property": "icon",
-        "title": "Mallattoo",
-        "description": "Mallattoo fuula kana waliin marsariitii keessatti walqabate."
-      },
-      {
-        "property": "accentColor",
-        "title": "Halluu calaqqisaa",
-        "description": "Halluu fuula kana waliin marsariitii keessatti walqabate."
-      },
-      {
-        "property": "noderefs",
-        "title": "Qabiyyee walqabatu",
-        "description": "Fuulota fuula kana waliin walqabatan."
-      },
-      {
-        "property": "parent",
-        "title": "Maatii",
-        "description": "Karaa fuula maatii."
-      },
-      {
-        "property": "imageFraming",
         "title": "Qindaa'ina baannarii",
-        "description": "Miidiyaan baannarii teemaa keessatti hamma iskiriinii hundaan akkamitti akka taa'u, teemota akka baannariitti agarsiisan keessatti."
+        "description": "Miidiyaan baannarii teemaa keessatti hamma iskiriinii hundaan akkamitti akka taa'u, teemota akka baannariitti agarsiisan keessatti.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Mata-duree fuulaa dhoksi",
+        "description": "Mata-dureen fuulaa durtiidhaan ni mul'ata. Yeroo fuulli mata-duree ofii isaatiin jalqabu, kan akka hero, dhoksi.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Mallattoo",
+        "description": "Mallattoo fuula kana waliin marsariitii keessatti walqabate.",
+        "property": "icon"
+      },
+      {
+        "title": "Halluu calaqqisaa",
+        "description": "Halluu fuula kana waliin marsariitii keessatti walqabate.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Qabiyyee walqabatu",
+        "description": "Fuulota fuula kana waliin walqabatan.",
+        "properties": [
+          {
+            "title": "Fuula",
+            "description": "Fuula walqabatu.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Gosa Qaamaa",
         "description": "Yoo kan biraa hin murteeffamne durtiin fuula.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Ramaddii",
           "taxonomyTerm": "Jecha ramaddii",
           "region": "Naannoo"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Dhiyeessa fuulaa",
-        "description": "Fuula kana qofaaf dhiyeessa bakka buusi."
+        "description": "Fuula kana qofaaf dhiyeessa bakka buusi.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Barreessaa",
-        "description": "Maqaa fayyadamaa nama dhumaa fuula kana jijjiiree."
-      },
-      {
-        "property": "description",
-        "title": "Ibsa",
-        "description": "Ibsa kuusaa fi fooyyessa motora barbaachaa (SEO) keessatti fayyadamu."
-      },
-      {
-        "property": "icon",
-        "title": "Mallattoo",
-        "description": "Mallattoo fuula kana wajjin marsariitii keessatti walqabatu."
-      },
-      {
-        "property": "accentColor",
-        "title": "Halluu calaqqee",
-        "description": "Halluu fuula kana wajjin marsariitii keessatti walqabatu."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Baafata keessatti dhoksi",
-        "description": "URL isaa osoo eegduu fuula kana baafata irraa dhoksi."
-      },
-      {
-        "property": "order",
-        "title": "Tartiiba",
-        "description": "Tartiiba fuulota obboleessa wajjin walbira qabamee."
+        "description": "Maqaa fayyadamaa nama dhumaa fuula kana jijjiiree.",
+        "property": "author"
       }
     ]
   }

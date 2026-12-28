@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Истилоҳ",
-        "description": "Калима ё иборае, ки хонандагон барои дидани таърифаш клик мекунанд."
+        "description": "Калима ё иборае, ки хонандагон барои дидани таърифаш клик мекунанд.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Таъриф",
-        "description": "Таърифе, ки ҳангоми клик кардани истилоҳ нишон дода мешавад."
+        "description": "Таърифе, ки ҳангоми клик кардани истилоҳ нишон дода мешавад.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Равзанаи пайдошаванда",
-        "description": "Таърифро дар равзанаи пайдошаванда, на дар дохили сатр, нишон диҳед."
+        "description": "Таърифро дар равзанаи пайдошаванда, на дар дохили сатр, нишон диҳед.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Пайвандҳо",
-        "description": "Рӯйхати пайвандҳои иловагӣ, ки бо ин истилоҳ алоқаманданд."
+        "description": "Рӯйхати пайвандҳои иловагӣ, ки бо ин истилоҳ алоқаманданд.",
+        "properties": [
+          {
+            "title": "Сарлавҳаи пайванд",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

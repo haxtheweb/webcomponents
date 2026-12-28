@@ -1,0 +1,11 @@
+{
+  "noScans": "Ende asnjë skanim i ruajtur. Skanoni të gjithë sajtin për të ruajtur të parin.",
+  "oneScan": "Skanimi i parë u ruajt më {date}. Ndryshimet shfaqen pas një skanimi në një ditë tjetër.",
+  "since": "që nga {date}",
+  "noChange": "Asnjë ndryshim",
+  "better": "më mirë",
+  "worse": "më keq",
+  "table": "Çdo skanim i ruajtur",
+  "tableRecent": "{n} skanimet e fundit të ruajtura",
+  "date": "Data"
+}

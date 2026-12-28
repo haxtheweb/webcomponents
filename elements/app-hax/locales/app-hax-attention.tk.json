@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Saýtyň ýüklenip alnyşy togtady",
   "jobProgress": "{title}: ösüş",
   "nothingShownHidden": "Hiç zat siziň ünsüňizi talap etmeýär ({count} gizlin)",
-  "onlyNews": "Hiç zat siziň ünsüňizi talap etmeýär. «Näme täze» bölüminde täze: {count}"
+  "onlyNews": "Hiç zat siziň ünsüňizi talap etmeýär. «Näme täze» bölüminde täze: {count}",
+  "stalePages": "{count} sahypa {days} günüň dowamynda ýatda saklanmady",
+  "stalePagesOne": "1 sahypa {days} günüň dowamynda ýatda saklanmady",
+  "brokenLinks": "{count} daşky baglanyşyk işlemegini bes etdi",
+  "brokenLinksOne": "1 daşky baglanyşyk işlemegini bes etdi"
 }

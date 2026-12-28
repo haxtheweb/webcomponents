@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Tepykue rysýi mba'e",
+    "description": "Peteĩ mba'e ha hepykue."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Téra",
+        "description": "Mba'éichapa héra.",
+        "property": "name"
+      },
+      {
+        "title": "Tepy",
+        "description": "Ojemoñe'ẽva'erãicha: $14, $30 guive, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Jehaipy",
+        "description": "Ñe'ẽ mbyky téra rire, ha'eháicha vegetariano térã hái.",
+        "property": "note"
+      },
+      {
+        "title": "Opáma",
+        "description": "Oñongatu henda rysýipe, ojehai joja.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Musoro wenhoroondo",
-        "description": "Zita remutsetse wenguva."
+        "description": "Zita remutsetse wenguva.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Tsananguro yeMutsetse weNguva",
-        "description": "Mavara asingamanikidzwe anotsanangura mutsetse wenguva."
+        "description": "Mavara asingamanikidzwe anotsanangura mutsetse wenguva.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Zviitiko zveMutsetse weNguva",
-        "description": "Zviitiko zviri pamutsetse wenguva"
+        "description": "Zviitiko zviri pamutsetse wenguva",
+        "properties": [
+          {
+            "title": "Musoro weChiitiko",
+            "description": "Musoro wechiitiko.",
+            "property": "heading"
+          },
+          {
+            "title": "Ruzivo rweChiitiko",
+            "description": "Mavara emuviri ane ruzivo rwechiitiko.",
+            "property": "details"
+          },
+          {
+            "title": "Mufananidzo weChiitiko",
+            "description": "Nzira yemufananidzo.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alt text yeMufananidzo weChiitiko",
+            "description": "Alt text yemufananidzo (yekusvikika).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Ruvara Rwekusimbisa",
-        "description": "Ruvara rwekusimbisa rusingamanikidzwi."
+        "description": "Ruvara rwekusimbisa rusingamanikidzwi.",
+        "property": "accentColor"
       }
     ]
   }

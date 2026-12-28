@@ -1,0 +1,9 @@
+{
+  "save": "خوندي کول",
+  "saving": "خوندي کېږي…",
+  "useDefaults": "تلوالي ارزښتونه وکاروئ",
+  "saved": "خوندي شو",
+  "saveFailed": "دا ترتیبات خوندي نه شول.",
+  "wholeNumber": "{label}: له {min} تر {max} پورې بشپړ عدد",
+  "daysOption": "{n} ورځې"
+}

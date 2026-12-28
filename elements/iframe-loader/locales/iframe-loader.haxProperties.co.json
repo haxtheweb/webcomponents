@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL di a risorsa",
-        "description": "Indirizzu di a pagina web da integrà."
+        "description": "Indirizzu di a pagina web da integrà.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Altezza",
-        "description": "Altezza di a pagina integrata."
+        "description": "Altezza di a pagina integrata.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Larghezza",
-        "description": "Larghezza di a pagina integrata."
+        "description": "Larghezza di a pagina integrata.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Schedariu di u furnitore di laburatorii",
+        "description": "Per un laburatoriu in u navigatore: u schedariu di u furnitore, un indirizzu chì finisce cù /.well-known/lab-supplier.json. Dopu aduprate Verificà i laburatorii in u bloccu per sceglierne unu. I sculari vedenu ciò chì u laburatoriu richiede è u lancianu elli stessi.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laburatoriu",
+        "description": "Riempiu quandu vo sceglite un laburatoriu in u bloccu.",
+        "property": "lab"
+      },
+      {
+        "title": "Versione di u laburatoriu",
+        "description": "Tene u laburatoriu à una sola versione, cum’è 1.2.0. Lasciate viotu per a so versione attuale.",
+        "property": "version"
+      },
+      {
         "title": "Permette i formulari",
-        "description": "Lascià a pagina incurpurata mandà formulari."
+        "description": "Lascià a pagina incurpurata mandà formulari.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Permette e finestre pop-up",
-        "description": "Lascià a pagina incurpurata apre pop-up è unghjette nove."
+        "description": "Lascià a pagina incurpurata apre pop-up è unghjette nove.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Permette i dialoghi",
-        "description": "Lascià a pagina incurpurata mostrà dialoghi d'alerta, di cunferma è di stampa."
+        "description": "Lascià a pagina incurpurata mostrà dialoghi d'alerta, di cunferma è di stampa.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Permette i scaricamenti",
-        "description": "Lascià a pagina incurpurata scaricà schedarii."
+        "description": "Lascià a pagina incurpurata scaricà schedarii.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Permette l'applicazioni nant'à st'urdinatore",
-        "description": "Lascià a pagina incurpurata dumandà d'accede à l'applicazioni di l'urdinatore o di a reta di u visitatore, cum'è una IA lucale. U navigatore dumanda prima à u visitatore."
+        "description": "Lascià a pagina incurpurata dumandà d'accede à l'applicazioni di l'urdinatore o di a reta di u visitatore, cum'è una IA lucale. U navigatore dumanda prima à u visitatore.",
+        "property": "localNetwork"
       }
     ]
   }

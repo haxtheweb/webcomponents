@@ -19,5 +19,7 @@
   "noScreen": "Ev ekran hîn ne berdest e.",
   "scannedKept": "{pages} rûpel di geroka te de {when} hatin şopandin. Ev rapor nayê parastin; karta malpera te kontrola rûpelan diparêze.",
   "scannedOneKept": "1 rûpel di geroka te de {when} hate şopandin. Ev rapor nayê parastin; karta malpera te kontrola rûpelan diparêze.",
-  "pageCheckTotals": "Kontrola van rûpelan, ku karta malpera te dihejmêre: {fix} ji bo rastkirinê, {check} ji bo vekolînê"
+  "pageCheckTotals": "Kontrola van rûpelan, ku karta malpera te dihejmêre: {fix} ji bo rastkirinê, {check} ji bo vekolînê",
+  "scannedSaved": "{pages} rûpel di geroka te de {when} hatin skankirin. Tevahî di skanên berê yên vê malperê de têne tomarkirin.",
+  "scannedOneSaved": "1 rûpel di geroka te de {when} hat skankirin. Tevahî di skanên berê yên vê malperê de têne tomarkirin."
 }

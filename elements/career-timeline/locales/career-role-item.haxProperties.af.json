@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Titel"
+        "title": "Titel",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Begindatum"
+        "title": "Begindatum",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Einddatum (opsioneel)"
+        "title": "Einddatum (opsioneel)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Geassosieerde vaardighede",
-        "description": "Kies die +-knoppie om vaardighede by te voeg"
+        "description": "Kies die +-knoppie om vaardighede by te voeg",
+        "properties": [
+          {
+            "title": "Vaardigheid",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

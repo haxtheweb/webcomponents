@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Butiran perniagaan",
+    "description": "Waktu operasi, alamat, telefon dan pautan pesanan bagi perniagaan kecil. Letakkan sekali dalam pengaki dan ia dipaparkan pada setiap halaman."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nama perniagaan",
+        "description": "Nama pada papan tanda.",
+        "property": "name"
+      },
+      {
+        "title": "Jenis perniagaan",
+        "description": "Memberitahu enjin carian apakah ia.",
+        "options": {
+          "LocalBusiness": "Perniagaan tempatan",
+          "Restaurant": "Restoran",
+          "CafeOrCoffeeShop": "Kafe atau kedai kopi",
+          "Bakery": "Kedai roti",
+          "BarOrPub": "Bar atau pub",
+          "Store": "Kedai",
+          "HairSalon": "Salun rambut atau kedai gunting",
+          "AutoRepair": "Bengkel kereta",
+          "ExerciseGym": "Gim atau studio",
+          "HomeAndConstructionBusiness": "Perkhidmatan rumah",
+          "ProfessionalService": "Perkhidmatan profesional"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Waktu operasi",
+        "description": "Hari, kemudian masa, dengan koma bertitik antara entri: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Gunakan koma untuk dua waktu buka dalam sehari.",
+        "property": "hours"
+      },
+      {
+        "title": "Zon waktu",
+        "description": "Zon waktu bagi waktu operasi, seperti America/New_York. Digunakan untuk menyatakan sama ada ia dibuka sekarang.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Ditunjukkan seperti ditulis, dan mendail apabila diketik.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mel",
+        "description": "Alamat untuk orang menulis kepada anda.",
+        "property": "email"
+      },
+      {
+        "title": "Alamat jalan",
+        "description": "Nombor dan nama jalan.",
+        "property": "street"
+      },
+      {
+        "title": "Bandar",
+        "description": "Pekan atau bandar.",
+        "property": "city"
+      },
+      {
+        "title": "Negeri atau wilayah",
+        "description": "Seperti yang ditulis pada surat.",
+        "property": "region"
+      },
+      {
+        "title": "Poskod",
+        "description": "Poskod atau kod ZIP.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Pautan pesanan atau tempahan",
+        "description": "Tempat orang memesan atau menempah.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Teks butang pesanan",
+        "description": "Contohnya Pesan dalam talian atau Tempah meja.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Pautan ulasan",
+        "description": "Tempat orang membaca dan meninggalkan ulasan tentang anda, seperti halaman anda di Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Laman ulasan",
+        "description": "Nama laman itu, seperti Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

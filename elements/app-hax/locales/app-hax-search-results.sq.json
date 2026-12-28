@@ -6,6 +6,9 @@
   "next": "Tjetri",
   "nextSites": "Sajtet e ardhshme",
   "viewNextSites": "Shiko sajtet e ardhshme në karusel",
+  "sitesShown": "Sajte të shfaqura: {count}",
+  "sitesFailed": "Sajtet tuaja nuk mund të ngarkoheshin.",
+  "tryAgain": "Provo përsëri",
   "noResults": "Asnjë rezultat",
   "noResultsCreateNewSite": "Asnjë rezultat, krijo një sajt të ri!",
   "noArchivedSites": "Nuk ka sajte të arkivuara"

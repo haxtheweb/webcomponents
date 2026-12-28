@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Uppruni",
-        "description": "URL þessa miðils."
+        "description": "URL þessa miðils.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titill",
-        "description": "Titill sem birtist undir myndbandinu."
+        "description": "Titill sem birtist undir myndbandinu.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Forsíðumynd",
-        "description": "URL forsíðumyndar."
+        "description": "URL forsíðumyndar.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Skjátextar",
+        "description": "URL fyrir skjátextaskrána. Til að bæta við fleiri tungumálum skaltu hreinsa þetta, velja myndbandið aftur og telja upp allar skrár í Textarásir.",
+        "property": "track"
+      },
+      {
         "title": "Textarásir",
-        "description": "Skjátextar, þýðingartextar, lýsingar og aðrar textarásir fyrir myndbandið."
+        "description": "Skjátextar, þýðingartextar, lýsingar og aðrar textarásir fyrir myndbandið.",
+        "properties": [
+          {
+            "title": "Skrá rásar",
+            "description": "URL fyrir skrá rásarinnar (WebVTT snið).",
+            "property": "src"
+          },
+          {
+            "title": "Merki",
+            "description": "Heiti rásarinnar (t.d. 'Enska', 'Spænska', 'Hljóðlýsing').",
+            "property": "label"
+          },
+          {
+            "title": "Tungumálakóði",
+            "description": "Tveggja stafa tungumálakóði (t.d. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Tegund rásar",
+            "description": "Tegund textarásarinnar.",
+            "options": {
+              "subtitles": "Þýðingartextar",
+              "captions": "Skjátextar",
+              "descriptions": "Lýsingar",
+              "chapters": "Kaflar",
+              "metadata": "Lýsigögn"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Upphafstími",
-        "description": "Hefja myndband á tilteknum tíma (sekúndur)."
+        "description": "Hefja myndband á tilteknum tíma (sekúndur).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Lokatími",
-        "description": "Ljúka myndbandi á tilteknum tíma (sekúndur), krefst upphafstíma."
+        "description": "Ljúka myndbandi á tilteknum tíma (sekúndur), krefst upphafstíma.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Virkja námsham",
-        "description": "Gerir hraðspólun áfram og til baka óvirka."
+        "description": "Gerir hraðspólun áfram og til baka óvirka.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Fjarlægja hnappinn „Opna á YouTube“",
-        "description": "Fjarlægir hnappinn til að opna myndbandið á YouTube."
+        "description": "Fjarlægir hnappinn til að opna myndbandið á YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Hafa með deilitengil?",
-        "description": "Veitir tengil til að deila myndbandinu."
+        "description": "Veitir tengil til að deila myndbandinu.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Fela tímastimpla",
-        "description": "Fela tímastimplana í uppskriftinni."
+        "description": "Fela tímastimplana í uppskriftinni.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Fela uppskrift",
-        "description": "Fela uppskrift sjálfgefið."
+        "description": "Fela uppskrift sjálfgefið.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Hljóðlýsingarrás",
-        "description": "URL á hljóðlýsingarrás (MP3 skrá) sem segir frá sjónrænum atriðum."
+        "description": "URL á hljóðlýsingarrás (MP3 skrá) sem segir frá sjónrænum atriðum.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Áherslulitur",
-        "description": "(úrelt) Veldu áherslulit spilarans."
+        "description": "(úrelt) Veldu áherslulit spilarans.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Gefur til kynna hvort nota eigi CORS.",
         "options": {
+          "": "",
           "anonymous": "nafnlaust",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Leyfa spilun í bakgrunni",
-        "description": "Halda áfram að spila þegar vafraflipinn missir fókus."
+        "description": "Halda áfram að spila þegar vafraflipinn missir fókus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Dökkt þema fyrir uppskrift",
-        "description": "Virkja dökkt þema fyrir uppskriftina."
+        "description": "Virkja dökkt þema fyrir uppskriftina.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Slökkva á gagnvirkni",
-        "description": "Slökkva á gagnvirkum ham sem gerir uppskriftina smellanlega."
+        "description": "Slökkva á gagnvirkum ham sem gerir uppskriftina smellanlega.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Tungumál",
-        "description": "Tungumál miðilsins."
+        "description": "Tungumál miðilsins.",
+        "property": "lang"
       }
     ]
   }

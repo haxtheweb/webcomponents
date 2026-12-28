@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Runa rikch'ayniykipa tikraykunata wikch'uychu?",
   "discardCharacterMessage": "Runa rikch'ayniykiqa mana waqaychasqa tikraykunayuqmi. Kunan wichq'aspaqa ñawpaq hinallatam saqinki.",
   "discardChanges": "Tikraykunata wikch'uy",
-  "keepEditing": "Allichaspa qatiy"
+  "keepEditing": "Allichaspa qatiy",
+  "language": "Simi",
+  "workbenchLanguage": "Llamk'anapa simin",
+  "languageHelp": "Llamk'anaqa navegadorniykipa siminta qatin, kaypi hukta mana akllaptiyki. Sapa kitiqa SEO churananpi churasqa kikin siminta hap'in.",
+  "languageFollowing": "Navegadorniykipa siminta qatichkan.",
+  "useBrowserLanguage": "Navegadorniypa siminta llamk'achiy"
 }

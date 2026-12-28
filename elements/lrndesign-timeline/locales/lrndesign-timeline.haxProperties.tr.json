@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Zaman çizelgesi başlığı",
-        "description": "Zaman çizelgesi için bir başlık."
+        "description": "Zaman çizelgesi için bir başlık.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Zaman Çizelgesi Açıklaması",
-        "description": "Zaman çizelgesini açıklayan isteğe bağlı metin."
+        "description": "Zaman çizelgesini açıklayan isteğe bağlı metin.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Zaman Çizelgesi Olayları",
-        "description": "Zaman çizelgesindeki olaylar"
+        "description": "Zaman çizelgesindeki olaylar",
+        "properties": [
+          {
+            "title": "Etkinlik başlığı",
+            "description": "Etkinliğin başlığı.",
+            "property": "heading"
+          },
+          {
+            "title": "Etkinlik ayrıntıları",
+            "description": "Etkinliğin ayrıntılarını içeren gövde metni.",
+            "property": "details"
+          },
+          {
+            "title": "Etkinlik görseli",
+            "description": "Görselin yolu.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Etkinlik görselinin alternatif metni",
+            "description": "Görselin alternatif metni (erişilebilirlik için).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Vurgu Rengi",
-        "description": "İsteğe bağlı vurgu rengi."
+        "description": "İsteğe bağlı vurgu rengi.",
+        "property": "accentColor"
       }
     ]
   }

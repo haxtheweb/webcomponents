@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Verslo vieta",
+    "description": "Adresas, maršruto nuoroda ir žemėlapis. Remiasi bloku „Verslo informacija“."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Antraštė",
+        "description": "Rodoma virš adreso.",
+        "property": "heading"
+      },
+      {
+        "title": "Nerodyti žemėlapio",
+        "description": "Rodyti tik adresą ir maršrutą.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

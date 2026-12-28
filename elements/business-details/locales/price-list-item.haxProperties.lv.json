@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Cenrāža vienums",
+    "description": "Viena lieta un tās cena."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nosaukums",
+        "description": "Kā to sauc.",
+        "property": "name"
+      },
+      {
+        "title": "Cena",
+        "description": "Kā tam jābūt rakstītam: $14, no $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Piezīme",
+        "description": "Daži vārdi aiz nosaukuma, piemēram, veģetārs vai pikants.",
+        "property": "note"
+      },
+      {
+        "title": "Izpārdots",
+        "description": "Saglabā vietu sarakstā, pārsvītrots.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

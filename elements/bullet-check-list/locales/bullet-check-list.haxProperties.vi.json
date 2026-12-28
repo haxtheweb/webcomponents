@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tiêu đề",
-        "description": "Tên của danh sách. Được đọc to làm nhãn cho nhóm ô đánh dấu."
+        "description": "Tên của danh sách. Được đọc to làm nhãn cho nhóm ô đánh dấu.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Các mục",
-        "description": "Mỗi mục là một ô đánh dấu. Người đọc không thể thay đổi các mục đã đánh dấu hoặc bị vô hiệu hóa."
+        "description": "Mỗi mục là một ô đánh dấu. Người đọc không thể thay đổi các mục đã đánh dấu hoặc bị vô hiệu hóa.",
+        "properties": [
+          {
+            "title": "Nhãn",
+            "property": "label"
+          },
+          {
+            "title": "Đã đánh dấu sẵn",
+            "description": "Hiển thị là đã xong và bị khóa.",
+            "property": "checked"
+          },
+          {
+            "title": "Vô hiệu hóa",
+            "description": "Hiển thị nhưng người đọc không thể thay đổi.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Đánh số",
-        "description": "Hiển thị danh sách đánh số thay vì dấu đầu dòng."
+        "description": "Hiển thị danh sách đánh số thay vì dấu đầu dòng.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Trạng thái",
         "description": "Đổi màu cho khớp với stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Xác nhận",
           "warning": "Cảnh báo",
           "stop": "Dừng"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID lưu trữ",
-        "description": "ID duy nhất dùng để ghi nhớ tiến độ của người đọc trên thiết bị của họ. Được tạo tự động; chỉ thay đổi để chia sẻ tiến độ giữa các danh sách hoặc để bắt đầu lại."
+        "description": "ID duy nhất dùng để ghi nhớ tiến độ của người đọc trên thiết bị của họ. Được tạo tự động; chỉ thay đổi để chia sẻ tiến độ giữa các danh sách hoặc để bắt đầu lại.",
+        "property": "storageId"
       }
     ]
   }

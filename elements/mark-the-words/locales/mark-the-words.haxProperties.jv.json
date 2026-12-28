@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pitakonan",
-        "description": "Pitakonan sing kudu diwangsuli pangguna."
+        "description": "Pitakonan sing kudu diwangsuli pangguna.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Pernyataan",
-        "description": "Pernyataan sing bakal diowahi dadi interaksi tandhani tembung."
+        "description": "Pernyataan sing bakal diowahi dadi interaksi tandhani tembung.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Wangsulan"
+        "title": "Wangsulan",
+        "properties": [
+          {
+            "title": "Bener",
+            "description": "Apa iki bener",
+            "property": "correct"
+          },
+          {
+            "title": "Wangsulan",
+            "property": "label"
+          },
+          {
+            "title": "Umpan balik, dipilih",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Umpan balik, ora dipilih",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Bisa diciutake",
-        "description": "Tampilna pitakonan iki minangka baris sing bisa dibuka lan ditutup. Mbuka siji bakal nutup pitakonan liyane sing bisa diciutake ing sacedhake."
+        "description": "Tampilna pitakonan iki minangka baris sing bisa dibuka lan ditutup. Mbuka siji bakal nutup pitakonan liyane sing bisa diciutake ing sacedhake.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Wiwiti kanthi diciutake",
-        "description": "Yen bisa diciutake, diwiwiti minangka baris tertutup sing mung nuduhake pitakonan lan statuse."
+        "description": "Yen bisa diciutake, diwiwiti minangka baris tertutup sing mung nuduhake pitakonan lan statuse.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format biji",
-        "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung)."
+        "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tujuan sinau",
-        "description": "OER Schema: tujuan sinau sing ana gandhengane karo penilaian iki."
+        "description": "OER Schema: tujuan sinau sing ana gandhengane karo penilaian iki.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jeneng kuis",
-        "description": "Jeneng kuis sing dikirim kanggo digunakake ing lingkungan adhedhasar xAPI kanggo ngenali item iki"
+        "description": "Jeneng kuis sing dikirim kanggo digunakake ing lingkungan adhedhasar xAPI kanggo ngenali item iki",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus sing dituju penilaian iki."
+        "description": "OER Schema: kursus sing dituju penilaian iki.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Titel som visas i temat och som första rubrik."
+        "description": "Titel som visas i temat och som första rubrik.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Typ",
         "description": "Visuell etikett för sidans sammanhang.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Undersök",
           "watch": "Titta",
           "write": "Skriv"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Taggar",
-        "description": "Kommaseparerad lista med taggar."
+        "description": "Kommaseparerad lista med taggar.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Länk-URL",
-        "description": "Omdirigerings-URL som visas i stället för sidans innehåll."
+        "description": "Omdirigerings-URL som visas i stället för sidans innehåll.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Länkmål",
         "description": "Öppna länkar i samma fönster eller i ett nytt fönster.",
         "options": {
           "_self": "Samma fönster",
           "_blank": "Nytt fönster"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Publicerad",
-        "description": "Besökare ser bara publicerade sidor. Om du avpublicerar sidan döljs den och alla sidor under den för besökare, även i menyer; inloggade redigerare ser dem fortfarande."
+        "description": "Besökare ser bara publicerade sidor. Om du avpublicerar sidan döljs den och alla sidor under den för besökare, även i menyer; inloggade redigerare ser dem fortfarande.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Dölj i meny",
-        "description": "Utelämna sidan från menyer och navigering. Till skillnad från att avpublicera förblir sidan offentlig och öppnas för alla som har dess URL."
+        "description": "Utelämna sidan från menyer och navigering. Till skillnad från att avpublicera förblir sidan offentlig och öppnas för alla som har dess URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Lås sidan",
-        "description": "Stoppa ändringar av den här sidan (innehåll, publiceringsstatus, radering) tills den låses upp. Det påverkar inte vem som kan se den."
+        "description": "Stoppa ändringar av den här sidan (innehåll, publiceringsstatus, radering) tills den låses upp. Det påverkar inte vem som kan se den.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Åsidosätt automatisk slug",
-        "description": "Lås slug mot automatiska uppdateringar baserade på titel eller överordnad sida."
+        "description": "Lås slug mot automatiska uppdateringar baserade på titel eller överordnad sida.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Sökväg",
-        "description": "URL-slug för den här sidan."
+        "description": "URL-slug för den här sidan.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Beskrivning",
-        "description": "Beskrivning som används i samlingar och för sökmotoroptimering."
+        "description": "Beskrivning som används i samlingar och för sökmotoroptimering.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Media som representerar sidan och används i vissa teman och vyer."
+        "description": "Media som representerar sidan och används i vissa teman och vyer.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Dölj sidtitel",
-        "description": "Sidtiteln visas som standard. Dölj den när sidan börjar med en egen rubrik, till exempel en hero."
-      },
-      {
-        "property": "icon",
-        "title": "Ikon",
-        "description": "Ikon som hör till den här sidan på webbplatsen."
-      },
-      {
-        "property": "accentColor",
-        "title": "Accentfärg",
-        "description": "Färg som hör till den här sidan på webbplatsen."
-      },
-      {
-        "property": "noderefs",
-        "title": "Relaterat innehåll",
-        "description": "Sidor som är relaterade till den här sidan."
-      },
-      {
-        "property": "parent",
-        "title": "Överordnad",
-        "description": "Sökväg till den överordnade sidan."
-      },
-      {
-        "property": "imageFraming",
         "title": "Bannerbeskärning",
-        "description": "Hur mediet placeras i temats banner vid varje skärmstorlek, i teman som visar det som en banner."
+        "description": "Hur mediet placeras i temats banner vid varje skärmstorlek, i teman som visar det som en banner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Dölj sidtitel",
+        "description": "Sidtiteln visas som standard. Dölj den när sidan börjar med en egen rubrik, till exempel en hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikon",
+        "description": "Ikon som hör till den här sidan på webbplatsen.",
+        "property": "icon"
+      },
+      {
+        "title": "Accentfärg",
+        "description": "Färg som hör till den här sidan på webbplatsen.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Relaterat innehåll",
+        "description": "Sidor som är relaterade till den här sidan.",
+        "properties": [
+          {
+            "title": "Sida",
+            "description": "Relaterad sida.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Entitetstyp",
         "description": "Standard är sida om inget annat anges.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taxonomi",
           "taxonomyTerm": "Taxonomiterm",
           "region": "Region"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Sidtema",
-        "description": "Åsidosätt temat endast för den här sidan."
+        "description": "Åsidosätt temat endast för den här sidan.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Författare",
-        "description": "Användarnamn för den som senast ändrade sidan."
-      },
-      {
-        "property": "description",
-        "title": "Beskrivning",
-        "description": "Beskrivning som används i samlingar och för sökmotoroptimering."
-      },
-      {
-        "property": "icon",
-        "title": "Ikon",
-        "description": "Ikon som är kopplad till den här sidan på webbplatsen."
-      },
-      {
-        "property": "accentColor",
-        "title": "Accentfärg",
-        "description": "Färg som är kopplad till den här sidan på webbplatsen."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Dölj i menyn",
-        "description": "Dölj sidan från menyer men behåll dess URL."
-      },
-      {
-        "property": "order",
-        "title": "Ordning",
-        "description": "Ordning i förhållande till syskonsidor."
+        "description": "Användarnamn för den som senast ändrade sidan.",
+        "property": "author"
       }
     ]
   }

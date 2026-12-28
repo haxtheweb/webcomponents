@@ -13,5 +13,10 @@
   "sendHelpSite": "Nagbubukas ng bagong issue sa repository ng site na ito. Maaari mo itong suriin bago ipadala.",
   "sendHelpHax": "Nagbubukas ng bagong issue sa haxtheweb/issues. Maaari mo itong suriin bago ipadala.",
   "already": "Naiulat na ba?",
-  "picked": "Napili: {what}"
+  "picked": "Napili: {what}",
+  "move": "Ilipat ang panel na ito",
+  "moveHelp": "I-drag para ilipat. Ginagalaw din ito ng mga arrow key; ibinabalik ito ng Home.",
+  "collapse": "I-collapse ang panel na ito",
+  "expand": "I-expand ang panel na ito",
+  "lensesOff": "Naka-off ang mga lente, kaya gumagana ang pahina gaya ng dati. I-on ang mga lente para pumili ng mga bahagi ng pahina."
 }

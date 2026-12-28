@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "ਸਿਰਲੇਖ",
-        "description": "ਥੀਮ ਵਿੱਚ ਅਤੇ ਪਹਿਲੇ ਸਿਰਲੇਖ ਵਜੋਂ ਦਿਖਾਇਆ ਸਿਰਲੇਖ।"
+        "description": "ਥੀਮ ਵਿੱਚ ਅਤੇ ਪਹਿਲੇ ਸਿਰਲੇਖ ਵਜੋਂ ਦਿਖਾਇਆ ਸਿਰਲੇਖ।",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "ਕਿਸਮ",
         "description": "ਪੰਨੇ ਦੇ ਸੰਦਰਭ ਦਾ ਦਿੱਖ ਲੇਬਲ।",
         "options": {
@@ -41,98 +40,100 @@
           "research": "ਖੋਜ ਕਰੋ",
           "watch": "ਦੇਖੋ",
           "write": "ਲਿਖੋ"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "ਟੈਗ",
-        "description": "ਕਾਮਿਆਂ ਨਾਲ ਵੱਖ ਕੀਤੀ ਟੈਗਾਂ ਦੀ ਸੂਚੀ।"
+        "description": "ਕਾਮਿਆਂ ਨਾਲ ਵੱਖ ਕੀਤੀ ਟੈਗਾਂ ਦੀ ਸੂਚੀ।",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "ਲਿੰਕ URL",
-        "description": "ਪੰਨੇ ਦੀ ਸਮੱਗਰੀ ਦੀ ਥਾਂ ਦਿਖਾਇਆ ਰੀਡਾਇਰੈਕਟ URL।"
+        "description": "ਪੰਨੇ ਦੀ ਸਮੱਗਰੀ ਦੀ ਥਾਂ ਦਿਖਾਇਆ ਰੀਡਾਇਰੈਕਟ URL।",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "ਲਿੰਕ ਟੀਚਾ",
         "description": "ਲਿੰਕ ਉਸੇ ਵਿੰਡੋ ਜਾਂ ਨਵੀਂ ਵਿੰਡੋ ਵਿੱਚ ਖੋਲ੍ਹੋ।",
         "options": {
           "_self": "ਉਹੀ ਵਿੰਡੋ",
           "_blank": "ਨਵੀਂ ਵਿੰਡੋ"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "ਪ੍ਰਕਾਸ਼ਿਤ",
-        "description": "ਦਰਸ਼ਕ ਸਿਰਫ਼ ਪ੍ਰਕਾਸ਼ਿਤ ਪੰਨੇ ਦੇਖਦੇ ਹਨ। ਅਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਨਾਲ ਇਹ ਪੰਨਾ ਅਤੇ ਇਸਦੇ ਹੇਠਲੇ ਸਾਰੇ ਪੰਨੇ ਦਰਸ਼ਕਾਂ ਤੋਂ ਲੁਕ ਜਾਂਦੇ ਹਨ, ਮੀਨੂਆਂ ਵਿੱਚ ਵੀ; ਲੌਗਇਨ ਕੀਤੇ ਸੰਪਾਦਕ ਇਸਨੂੰ ਫਿਰ ਵੀ ਦੇਖਦੇ ਹਨ।"
+        "description": "ਦਰਸ਼ਕ ਸਿਰਫ਼ ਪ੍ਰਕਾਸ਼ਿਤ ਪੰਨੇ ਦੇਖਦੇ ਹਨ। ਅਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਨਾਲ ਇਹ ਪੰਨਾ ਅਤੇ ਇਸਦੇ ਹੇਠਲੇ ਸਾਰੇ ਪੰਨੇ ਦਰਸ਼ਕਾਂ ਤੋਂ ਲੁਕ ਜਾਂਦੇ ਹਨ, ਮੀਨੂਆਂ ਵਿੱਚ ਵੀ; ਲੌਗਇਨ ਕੀਤੇ ਸੰਪਾਦਕ ਇਸਨੂੰ ਫਿਰ ਵੀ ਦੇਖਦੇ ਹਨ।",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "ਮੀਨੂ ਵਿੱਚ ਲੁਕਾਓ",
-        "description": "ਇਸ ਪੰਨੇ ਨੂੰ ਮੀਨੂਆਂ ਅਤੇ ਨੈਵੀਗੇਸ਼ਨ ਤੋਂ ਬਾਹਰ ਰੱਖੋ। ਅਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਤੋਂ ਉਲਟ, ਪੰਨਾ ਜਨਤਕ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਇਸ ਦੇ URL ਵਾਲੇ ਕਿਸੇ ਲਈ ਵੀ ਖੁੱਲ੍ਹਦਾ ਹੈ।"
+        "description": "ਇਸ ਪੰਨੇ ਨੂੰ ਮੀਨੂਆਂ ਅਤੇ ਨੈਵੀਗੇਸ਼ਨ ਤੋਂ ਬਾਹਰ ਰੱਖੋ। ਅਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਤੋਂ ਉਲਟ, ਪੰਨਾ ਜਨਤਕ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਇਸ ਦੇ URL ਵਾਲੇ ਕਿਸੇ ਲਈ ਵੀ ਖੁੱਲ੍ਹਦਾ ਹੈ।",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "ਪੰਨਾ ਲੌਕ ਕਰੋ",
-        "description": "ਅਨਲੌਕ ਹੋਣ ਤੱਕ ਇਸ ਪੰਨੇ ਵਿੱਚ ਤਬਦੀਲੀਆਂ (ਸਮੱਗਰੀ, ਪ੍ਰਕਾਸ਼ਨ ਸਥਿਤੀ, ਮਿਟਾਉਣਾ) ਰੋਕੋ। ਇਸ ਨਾਲ ਇਹ ਨਹੀਂ ਬਦਲਦਾ ਕਿ ਇਸਨੂੰ ਕੌਣ ਦੇਖ ਸਕਦਾ ਹੈ।"
+        "description": "ਅਨਲੌਕ ਹੋਣ ਤੱਕ ਇਸ ਪੰਨੇ ਵਿੱਚ ਤਬਦੀਲੀਆਂ (ਸਮੱਗਰੀ, ਪ੍ਰਕਾਸ਼ਨ ਸਥਿਤੀ, ਮਿਟਾਉਣਾ) ਰੋਕੋ। ਇਸ ਨਾਲ ਇਹ ਨਹੀਂ ਬਦਲਦਾ ਕਿ ਇਸਨੂੰ ਕੌਣ ਦੇਖ ਸਕਦਾ ਹੈ।",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "ਸਵੈਚਲਿਤ ਸਲੱਗ ਓਵਰਰਾਈਡ ਕਰੋ",
-        "description": "ਸਿਰਲੇਖ ਜਾਂ ਮੂਲ ਪੰਨੇ ਦੇ ਆਧਾਰ 'ਤੇ ਸਵੈਚਲਿਤ ਅੱਪਡੇਟਾਂ ਤੋਂ ਸਲੱਗ ਨੂੰ ਲੌਕ ਕਰੋ।"
+        "description": "ਸਿਰਲੇਖ ਜਾਂ ਮੂਲ ਪੰਨੇ ਦੇ ਆਧਾਰ 'ਤੇ ਸਵੈਚਲਿਤ ਅੱਪਡੇਟਾਂ ਤੋਂ ਸਲੱਗ ਨੂੰ ਲੌਕ ਕਰੋ।",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "ਪਾਥ",
-        "description": "ਇਸ ਪੰਨੇ ਲਈ URL ਸਲੱਗ।"
+        "description": "ਇਸ ਪੰਨੇ ਲਈ URL ਸਲੱਗ।",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "ਵੇਰਵਾ",
-        "description": "ਸੰਗ੍ਰਹਿਆਂ ਅਤੇ ਸਰਚ ਇੰਜਣ ਔਪਟੀਮਾਈਜ਼ੇਸ਼ਨ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਵੇਰਵਾ।"
+        "description": "ਸੰਗ੍ਰਹਿਆਂ ਅਤੇ ਸਰਚ ਇੰਜਣ ਔਪਟੀਮਾਈਜ਼ੇਸ਼ਨ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਵੇਰਵਾ।",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "ਮੀਡੀਆ",
-        "description": "ਪੰਨੇ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ ਮੀਡੀਆ, ਕੁਝ ਥੀਮਾਂ ਅਤੇ ਦ੍ਰਿਸ਼ਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।"
+        "description": "ਪੰਨੇ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ ਮੀਡੀਆ, ਕੁਝ ਥੀਮਾਂ ਅਤੇ ਦ੍ਰਿਸ਼ਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "ਪੰਨੇ ਦਾ ਸਿਰਲੇਖ ਲੁਕਾਓ",
-        "description": "ਪੰਨੇ ਦਾ ਸਿਰਲੇਖ ਮੂਲ ਰੂਪ ਵਿੱਚ ਦਿਖਦਾ ਹੈ। ਜਦੋਂ ਪੰਨਾ ਆਪਣੇ ਸਿਰਲੇਖ, ਜਿਵੇਂ ਹੀਰੋ, ਨਾਲ ਸ਼ੁਰੂ ਹੋਵੇ ਤਾਂ ਇਸ ਨੂੰ ਲੁਕਾਓ।"
-      },
-      {
-        "property": "icon",
-        "title": "ਆਈਕਨ",
-        "description": "ਸਾਈਟ ਵਿੱਚ ਇਸ ਪੰਨੇ ਨਾਲ ਜੁੜਿਆ ਆਈਕਨ।"
-      },
-      {
-        "property": "accentColor",
-        "title": "ਐਕਸੈਂਟ ਰੰਗ",
-        "description": "ਸਾਈਟ ਵਿੱਚ ਇਸ ਪੰਨੇ ਨਾਲ ਜੁੜਿਆ ਰੰਗ।"
-      },
-      {
-        "property": "noderefs",
-        "title": "ਸੰਬੰਧਿਤ ਸਮੱਗਰੀ",
-        "description": "ਇਸ ਪੰਨੇ ਨਾਲ ਸੰਬੰਧਿਤ ਪੰਨੇ।"
-      },
-      {
-        "property": "parent",
-        "title": "ਮੂਲ ਪੰਨਾ",
-        "description": "ਮੂਲ ਪੰਨੇ ਦਾ ਪਾਥ।"
-      },
-      {
-        "property": "imageFraming",
         "title": "ਬੈਨਰ ਫ੍ਰੇਮਿੰਗ",
-        "description": "ਜਿਹੜੇ ਥੀਮ ਮੀਡੀਆ ਨੂੰ ਬੈਨਰ ਵਜੋਂ ਦਿਖਾਉਂਦੇ ਹਨ, ਉਹਨਾਂ ਵਿੱਚ ਹਰ ਸਕ੍ਰੀਨ ਆਕਾਰ 'ਤੇ ਥੀਮ ਦੇ ਬੈਨਰ ਵਿੱਚ ਮੀਡੀਆ ਕਿਵੇਂ ਬੈਠਦਾ ਹੈ।"
+        "description": "ਜਿਹੜੇ ਥੀਮ ਮੀਡੀਆ ਨੂੰ ਬੈਨਰ ਵਜੋਂ ਦਿਖਾਉਂਦੇ ਹਨ, ਉਹਨਾਂ ਵਿੱਚ ਹਰ ਸਕ੍ਰੀਨ ਆਕਾਰ 'ਤੇ ਥੀਮ ਦੇ ਬੈਨਰ ਵਿੱਚ ਮੀਡੀਆ ਕਿਵੇਂ ਬੈਠਦਾ ਹੈ।",
+        "property": "imageFraming"
+      },
+      {
+        "title": "ਪੰਨੇ ਦਾ ਸਿਰਲੇਖ ਲੁਕਾਓ",
+        "description": "ਪੰਨੇ ਦਾ ਸਿਰਲੇਖ ਮੂਲ ਰੂਪ ਵਿੱਚ ਦਿਖਦਾ ਹੈ। ਜਦੋਂ ਪੰਨਾ ਆਪਣੇ ਸਿਰਲੇਖ, ਜਿਵੇਂ ਹੀਰੋ, ਨਾਲ ਸ਼ੁਰੂ ਹੋਵੇ ਤਾਂ ਇਸ ਨੂੰ ਲੁਕਾਓ।",
+        "property": "hideTitle"
+      },
+      {
+        "title": "ਆਈਕਨ",
+        "description": "ਸਾਈਟ ਵਿੱਚ ਇਸ ਪੰਨੇ ਨਾਲ ਜੁੜਿਆ ਆਈਕਨ।",
+        "property": "icon"
+      },
+      {
+        "title": "ਐਕਸੈਂਟ ਰੰਗ",
+        "description": "ਸਾਈਟ ਵਿੱਚ ਇਸ ਪੰਨੇ ਨਾਲ ਜੁੜਿਆ ਰੰਗ।",
+        "property": "accentColor"
+      },
+      {
+        "title": "ਸੰਬੰਧਿਤ ਸਮੱਗਰੀ",
+        "description": "ਇਸ ਪੰਨੇ ਨਾਲ ਸੰਬੰਧਿਤ ਪੰਨੇ।",
+        "properties": [
+          {
+            "title": "ਪੰਨਾ",
+            "description": "ਸੰਬੰਧਿਤ ਪੰਨਾ।",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "ਇਕਾਈ ਕਿਸਮ",
         "description": "ਜਦ ਤੱਕ ਹੋਰ ਸੈੱਟ ਨਾ ਹੋਵੇ, ਮੂਲ ਰੂਪ ਵਿੱਚ ਪੰਨਾ।",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "ਵਰਗੀਕਰਨ",
           "taxonomyTerm": "ਵਰਗੀਕਰਨ ਸ਼ਬਦ",
           "region": "ਖੇਤਰ"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "ਪੰਨਾ ਥੀਮ",
-        "description": "ਸਿਰਫ਼ ਇਸ ਪੰਨੇ ਲਈ ਥੀਮ ਓਵਰਰਾਈਡ ਕਰੋ।"
+        "description": "ਸਿਰਫ਼ ਇਸ ਪੰਨੇ ਲਈ ਥੀਮ ਓਵਰਰਾਈਡ ਕਰੋ।",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "ਲੇਖਕ",
-        "description": "ਇਸ ਪੰਨੇ ਨੂੰ ਆਖ਼ਰੀ ਵਾਰ ਸੋਧਣ ਵਾਲੇ ਵਿਅਕਤੀ ਦਾ ਉਪਭੋਗਤਾ ਨਾਮ।"
-      },
-      {
-        "property": "description",
-        "title": "ਵੇਰਵਾ",
-        "description": "ਸੰਗ੍ਰਹਿਆਂ ਅਤੇ ਖੋਜ ਇੰਜਣ ਅਨੁਕੂਲਨ (SEO) ਵਿੱਚ ਵਰਤਿਆ ਵੇਰਵਾ।"
-      },
-      {
-        "property": "icon",
-        "title": "ਆਈਕਨ",
-        "description": "ਸਾਈਟ ਵਿੱਚ ਇਸ ਪੰਨੇ ਨਾਲ ਜੁੜਿਆ ਆਈਕਨ।"
-      },
-      {
-        "property": "accentColor",
-        "title": "ਐਕਸੈਂਟ ਰੰਗ",
-        "description": "ਸਾਈਟ ਵਿੱਚ ਇਸ ਪੰਨੇ ਨਾਲ ਜੁੜਿਆ ਰੰਗ।"
-      },
-      {
-        "property": "hideInMenu",
-        "title": "ਮੀਨੂ ਵਿੱਚ ਲੁਕਾਓ",
-        "description": "ਇਸ ਪੰਨੇ ਦਾ URL ਰੱਖਦੇ ਹੋਏ ਇਸਨੂੰ ਮੀਨੂਆਂ ਤੋਂ ਲੁਕਾਓ।"
-      },
-      {
-        "property": "order",
-        "title": "ਕ੍ਰਮ",
-        "description": "ਸਹਿ-ਪੰਨਿਆਂ ਦੇ ਮੁਕਾਬਲੇ ਕ੍ਰਮ।"
+        "description": "ਇਸ ਪੰਨੇ ਨੂੰ ਆਖ਼ਰੀ ਵਾਰ ਸੋਧਣ ਵਾਲੇ ਵਿਅਕਤੀ ਦਾ ਉਪਭੋਗਤਾ ਨਾਮ।",
+        "property": "author"
       }
     ]
   }

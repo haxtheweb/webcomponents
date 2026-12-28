@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Jautājums",
-        "description": "Ko izglītojamajiem jautā. Ierakstiet mainīgā nosaukumu figūriekavās, piemēram, {d}, lai parādītu tā vērtību."
+        "description": "Ko izglītojamajiem jautā. Ierakstiet mainīgā nosaukumu figūriekavās, piemēram, {d}, lai parādītu tā vērtību.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Mērvienība",
-        "description": "Tiek rādīta kā teksts blakus atbildes laukam, piemēram, km/h."
+        "description": "Tiek rādīta kā teksts blakus atbildes laukam, piemēram, km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Atbilde",
-        "description": "Pareizais skaitlis. Atstājiet tukšu, ja atbildi aprēķina formula."
+        "description": "Pareizais skaitlis. Atstājiet tukšu, ja atbildi aprēķina formula.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formula",
-        "description": "Aprēķina atbildi no mainīgajiem, piemēram, d / (t / 60). Var izmantot + - * / ^, iekavas, sqrt() un abs(). Ja iestatīta, tiek izmantota atbildes vietā."
+        "description": "Aprēķina atbildi no mainīgajiem, piemēram, d / (t / 60). Var izmantot + - * / ^, iekavas, sqrt() un abs(). Ja iestatīta, tiek izmantota atbildes vietā.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Mainīgie",
-        "description": "Skaitļi, ko izmanto formula un jautājums. Katrs iegūst vērtību starp savu mazāko un lielāko, ar soli."
+        "description": "Skaitļi, ko izmanto formula un jautājums. Katrs iegūst vērtību starp savu mazāko un lielāko, ar soli.",
+        "properties": [
+          {
+            "title": "Nosaukums",
+            "description": "Burti, cipari un pasvītras, sākot ar burtu.",
+            "property": "name"
+          },
+          {
+            "title": "Mazākais",
+            "property": "min"
+          },
+          {
+            "title": "Lielākais",
+            "property": "max"
+          },
+          {
+            "title": "Solis",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Pielaide",
-        "description": "Cik tālu no precīzās atbildes vēl tiek ieskaitīts. 0 nozīmē precīzi vai noapaļoti līdz zemāk norādītajām decimālzīmēm."
+        "description": "Cik tālu no precīzās atbildes vēl tiek ieskaitīts. 0 nozīmē precīzi vai noapaļoti līdz zemāk norādītajām decimālzīmēm.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Pielaides veids",
         "description": "Absolūtā: plus vai mīnus pielaide. Procentuālā: plus vai mīnus šis procents no precīzās atbildes.",
         "options": {
           "absolute": "Absolūtā",
           "percent": "Procentuālā"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Decimālzīmes",
-        "description": "Izglītojamajiem lūdz noapaļot līdz šim zīmju skaitam, un atbilde tiek rādīta noapaļota. Atstājiet tukšu, lai nenoapaļotu."
+        "description": "Izglītojamajiem lūdz noapaļot līdz šim zīmju skaitam, un atbilde tiek rādīta noapaļota. Atstājiet tukšu, lai nenoapaļotu.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Mēģinājumi",
-        "description": "Cik reižu izglītojamais var pārbaudīt. 0 nozīmē neierobežoti."
+        "description": "Cik reižu izglītojamais var pārbaudīt. 0 nozīmē neierobežoti.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Jauni skaitļi katrā mēģinājumā",
-        "description": "Izvēlēties jaunas mainīgo vērtības katru reizi, kad izglītojamais mēģina vēlreiz. Tad, atgriežoties, viņa iepriekšējā atbilde netiek rādīta, tikai tas, vai tā bija pareiza."
+        "description": "Izvēlēties jaunas mainīgo vērtības katru reizi, kad izglītojamais mēģina vēlreiz. Tad, atgriežoties, viņa iepriekšējā atbilde netiek rādīta, tikai tas, vai tā bija pareiza.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Sakļaujams",
-        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi."
+        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Sākt sakļautu",
-        "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai jautājumu un tā statusu."
+        "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai jautājumu un tā statusu.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testa nosaukums",
-        "description": "Testa nosaukums, ko izmanto xAPI identifikācijai analītikas sistēmās."
+        "description": "Testa nosaukums, ko izmanto xAPI identifikācijai analītikas sistēmās.",
+        "property": "quizName"
       }
     ]
   }

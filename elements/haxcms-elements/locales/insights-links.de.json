@@ -101,5 +101,14 @@
   "result": "Ergebnis",
   "noProblems": "Jeder geprüfte externe Link hat geantwortet.",
   "noOutsideToCheck": "Keine externen Links zu prüfen.",
-  "linkFindingsHint": "Aus den Links auf jeder Seite und den Adressen der Seiten der Website"
+  "linkFindingsHint": "Aus den Links auf jeder Seite und den Adressen der Seiten der Website",
+  "needsServer": "Benötigt einen Server",
+  "recheckLabel": "Externe Links erneut prüfen",
+  "recheckHelp": "Läuft im Hintergrund, wenn jemand mit Bearbeitungsrecht diese Website öffnet. Links, die funktioniert haben und nicht mehr gehen, erscheinen in der Glocke im Dashboard.",
+  "recheckOff": "Nie",
+  "recheck7": "Jede Woche",
+  "recheck30": "Jeden Monat",
+  "recheck90": "Alle 3 Monate",
+  "lastChecked": "Zuletzt geprüft am {date}",
+  "stoppedOn": "Funktioniert seit {date} nicht mehr"
 }

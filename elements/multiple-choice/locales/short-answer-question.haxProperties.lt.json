@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Klausimas",
-        "description": "Klausimas, į kurį turi atsakyti naudotojai."
+        "description": "Klausimas, į kurį turi atsakyti naudotojai.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Galimi atsakymai"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Testo pavadinimas",
-        "description": "Testo pavadinimas, perduodamas xAPI pagrįstoms aplinkoms šiam elementui identifikuoti"
+        "title": "Galimi atsakymai",
+        "properties": [
+          {
+            "title": "Atsakymas",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Sutraukiama",
-        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, greta esantys kiti sutraukiami klausimai užsidaro."
-      },
-      {
-        "property": "collapsed",
-        "title": "Pradėti sutrauktą",
-        "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Slėpti atsakymus puslapyje",
-        "description": "Tik praktikai. Kiekvieną atsakymą išsaugo kaip maišos reikšmę, kad jo nebūtų puslapio šaltinyje. Besimokantieji vis tiek gali atspėti atsakymus iš nedidelio rinkinio, todėl niekada nenaudokite to vertinamiems darbams. Išsaugoti atsakymai redaktoriuje rodomi taškais; norėdami pakeisti, įveskite naują atsakymą."
+        "description": "Tik praktikai. Kiekvieną atsakymą išsaugo kaip maišos reikšmę, kad jo nebūtų puslapio šaltinyje. Besimokantieji vis tiek gali atspėti atsakymus iš nedidelio rinkinio, todėl niekada nenaudokite to vertinamiems darbams. Išsaugoti atsakymai redaktoriuje rodomi taškais; norėdami pakeisti, įveskite naują atsakymą.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Sutraukiama",
+        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, greta esantys kiti sutraukiami klausimai užsidaro.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Pradėti sutrauktą",
+        "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Testo pavadinimas",
+        "description": "Testo pavadinimas, perduodamas xAPI pagrįstoms aplinkoms šiam elementui identifikuoti",
+        "property": "quizName"
       }
     ]
   }

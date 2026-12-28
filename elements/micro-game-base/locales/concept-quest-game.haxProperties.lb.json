@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Iwwerschrëft vun der Quest"
+        "title": "Iwwerschrëft vun der Quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Quest",
-        "description": "De Prompt um Startbildschierm. Sot dem Spiller, wofir d'Rees ass."
+        "description": "De Prompt um Startbildschierm. Sot dem Spiller, wofir d'Rees ass.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Konzepter",
-        "description": "All Konzept ass en Haus mat engem Monster."
+        "description": "All Konzept ass en Haus mat engem Monster.",
+        "properties": [
+          {
+            "title": "Numm",
+            "property": "label"
+          },
+          {
+            "title": "Kuerze Saz, deen nom Fräischalten ugewise gëtt",
+            "property": "link"
+          },
+          {
+            "title": "Wat et ass",
+            "description": "Gëtt ugewisen, wann d'Haus fräigeschalt gëtt, an an der Widderhuelungslëscht.",
+            "property": "text"
+          },
+          {
+            "title": "Fro",
+            "description": "Gëtt gestallt, wann d'Konzept Iech fënnt. Eidel loossen, fir ze froen, wéi eng Beschreiwung derzou gehéiert.",
+            "property": "question"
+          },
+          {
+            "title": "Choixen, een pro Zeil",
+            "description": "Setzt déi RICHTEG Äntwert an déi éischt Zeil. D'Spill mëscht se duercherneen.",
+            "property": "choices"
+          },
+          {
+            "title": "Hiweis no enger falscher Äntwert",
+            "property": "hint"
+          },
+          {
+            "title": "Link fir méi ze léieren",
+            "description": "Fakultativ. Fänkt mat https:// oder / un",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Label an der Mëtt",
-        "description": "D'Iddi, op déi sech all d'Konzepter zesummenzielen."
+        "description": "D'Iddi, op déi sech all d'Konzepter zesummenzielen.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Nom Spill",
-        "description": "Optional. Ersetzt d'Këscht fir e Prompt ze kopéieren um Schlusspanel duerch däin eegenen Inhalt, zum Beispill e nächste Schrëtt oder e Link."
+        "description": "Optional. Ersetzt d'Këscht fir e Prompt ze kopéieren um Schlusspanel duerch däin eegenen Inhalt, zum Beispill e nächste Schrëtt oder e Link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Zousätzlech Knäppercher nom Spill",
-        "description": "Optional. Knäpper oder Linken, déi niewent Nach eng Kéier spillen um Schlusspanel ugewise ginn."
+        "description": "Optional. Knäpper oder Linken, déi niewent Nach eng Kéier spillen um Schlusspanel ugewise ginn.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Häerzer",
-        "description": "Falsch Äntwerten, ier d'Konzept fortleeft."
+        "description": "Falsch Äntwerten, ier d'Konzept fortleeft.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Seed vum Charakter",
-        "description": "Iergendeen Text. Dee selwechte Seed mécht ëmmer dee selwechte Charakter. Dëst ass deen selwechte Seed, deen och den HAX-Avatar benotzt."
+        "description": "Iergendeen Text. Dee selwechte Seed mécht ëmmer dee selwechte Charakter. Dëst ass deen selwechte Seed, deen och den HAX-Avatar benotzt.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Charakter vun der ugemellter Persoun benotzen",
-        "description": "Wann een bei HAX ugemellt ass, gesäit de Charakter aus wéi säin eegenen Avatar. Jiddereen anescht gesäit de Seed hei uewen."
+        "description": "Wann een bei HAX ugemellt ass, gesäit de Charakter aus wéi säin eegenen Avatar. Jiddereen anescht gesäit de Seed hei uewen.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hutt vum Charakter",
         "options": {
           "none": "Keen",
@@ -67,37 +100,38 @@
           "party": "Party",
           "pirate": "Piratt",
           "watermelon": "Waassermeloun"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Iwwerschrëft um Enn"
+        "title": "Iwwerschrëft um Enn",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Message um Enn"
+        "title": "Message um Enn",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Zeil iwwer dem Prompt",
-        "description": "Eidel loossen fir déi Standardzeil."
+        "description": "Eidel loossen fir déi Standardzeil.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt zum Kopéieren",
-        "description": "Gëtt um Schlusspanel mat engem Kopéier-Knapp ugewisen. Läsch en, fir d'Këscht ze verstoppen."
+        "description": "Gëtt um Schlusspanel mat engem Kopéier-Knapp ugewisen. Läsch en, fir d'Këscht ze verstoppen.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Numm vum Spill",
-        "description": "Benennt dëst Spill an de Fortschrëttsevenementer a bei der OER Schema-Markéierung."
+        "description": "Benennt dëst Spill an de Fortschrëttsevenementer a bei der OER Schema-Markéierung.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spill-ID",
-        "description": "Optional. Ënnerscheet dëst Spill vun anere Spiller op der Säit an de Fortschrëttsevenementer."
+        "description": "Optional. Ënnerscheet dëst Spill vun anere Spiller op der Säit an de Fortschrëttsevenementer.",
+        "property": "gameId"
       }
     ]
   }

@@ -59,8 +59,20 @@
   "showFewer": "Xiqqaa agarsiisi",
   "comingSoon": "Dhiheenyatti dhufa",
   "thresholds": "Daangaalee",
-  "thresholdsTitle": "Daangaaleen amma dhaabbataa dha.",
+  "thresholdsTitle": "Wanti akka malee dheeraa, akka malee haphii ykn akka malee moofaa jedhamu",
   "thresholdsInUse": "Dallaan barruu mata duree tokkoof keeyyatoota {perHeading} ol qaba; fuulli dheeraan keeyyatoota {longPage} ykn isaa ol qaba; fuulli qal'aan jechoota {thinWords} gadi qaba.",
   "thresholdsBody": "Marsariitii tokkoon tokkoon isaatiif ni jijjiiramu.",
-  "noWeeks": "Kutaan akka torbeetti moggaafame hin jiru."
+  "noWeeks": "Kutaan akka torbeetti moggaafame hin jiru.",
+  "needsServer": "Sarvarii barbaada",
+  "changeThresholds": "Jijjiiri",
+  "perHeadingLabel": "Keeyyatoota mata duree tokkotti",
+  "perHeadingHelp": "Kana caalaan dallaa barreeffamaati",
+  "longPageLabel": "Keeyyatoota fuula dheeraa irratti",
+  "longPageHelp": "Lakkoofsa kana ykn isaa ol",
+  "thinLabel": "Jechoota fuula qabiyyee xiqqaa qabu irratti",
+  "thinHelp": "Kanaa gad",
+  "oldLabel": "Waggoota hanga fuulli moofaa ta'utti",
+  "oldHelp": "Haaromsa keessatti tajaajila",
+  "veryOldLabel": "Waggoota hanga fuulli baay'ee moofaa ta'utti",
+  "veryOldHelp": "Moofaa dura miti"
 }

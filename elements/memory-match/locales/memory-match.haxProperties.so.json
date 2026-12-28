@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Cinwaan",
-        "description": "Tilmaanta ka muuqata madaxa, tusaale: Ku lammaanee ereyga shaqadiisa."
+        "description": "Tilmaanta ka muuqata madaxa, tusaale: Ku lammaanee ereyga shaqadiisa.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Lammaanayaal",
-        "description": "Lammaane kastaa waa labo kaar oo is-leh, badanaa erey iyo macnihiisa. Dhinac wuxuu u baahan yahay qoraal, sawir, ama labadaba."
+        "description": "Lammaane kastaa waa labo kaar oo is-leh, badanaa erey iyo macnihiisa. Dhinac wuxuu u baahan yahay qoraal, sawir, ama labadaba.",
+        "properties": [
+          {
+            "title": "Qoraalka kaarka koowaad",
+            "description": "Tusaale ahaan erayga.",
+            "property": "a"
+          },
+          {
+            "title": "Sawirka kaarka koowaad",
+            "description": "Sawir yar oo ikhtiyaari ah.",
+            "property": "aImage"
+          },
+          {
+            "title": "Sharaxaadda sawirka kaarka koowaad",
+            "description": "Qoraal beddel u ah sawirka. Waa loo baahan yahay marka kaarku qoraal lahayn.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Qoraalka kaarka labaad",
+            "description": "Tusaale ahaan macnaha.",
+            "property": "b"
+          },
+          {
+            "title": "Sawirka kaarka labaad",
+            "description": "Sawir yar oo ikhtiyaari ah.",
+            "property": "bImage"
+          },
+          {
+            "title": "Sharaxaadda sawirka kaarka labaad",
+            "description": "Qoraal beddel u ah sawirka. Waa loo baahan yahay marka kaarku qoraal lahayn.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Midabka xoojinta",
-        "description": "Midab ikhtiyaari ah oo loogu talagalay chip-ka madaxa, gadaasha kaararka iyo badhanka."
+        "description": "Midab ikhtiyaari ah oo loogu talagalay chip-ka madaxa, gadaasha kaararka iyo badhanka.",
+        "property": "accentColor"
       }
     ]
   }

@@ -56,8 +56,19 @@
   "folderFlagged": "Provjeri",
   "folderFlaggedLabel": "stranice koje nisu u imenovanoj mapi",
   "noFolders": "Još nema stranica za grupiranje.",
-  "laterTitle": "Kasnije, uz pružatelja uvida na poslužitelju",
-  "laterHistory": "Spremljeni rezultati i povijest",
-  "laterSchedule": "Zakazana ponovna skeniranja",
-  "laterCli": "Isto izvješće iz naredbenog retka"
+  "laterTitle": "Kasnije",
+  "laterHistory": "Prošla skeniranja",
+  "laterSchedule": "Samostalno ponovno skeniranje",
+  "laterCli": "Isto izvješće iz naredbenog retka",
+  "needsServer": "Potreban je poslužitelj",
+  "pastScans": "Prošla skeniranja",
+  "pastScansHint": "Zbrojevi svakog skeniranja cijelog web-mjesta, jedno dnevno",
+  "measureScore": "Zdravlje web-mjesta",
+  "measureFix": "Provjera stranica: za popraviti",
+  "rescanLabel": "Skeniraj ponovno",
+  "rescanHelp": "Izvodi se u pozadini kada netko otvori ovo web-mjesto radi uređivanja, a posljednje je skeniranje ovoliko staro.",
+  "rescanOff": "Samo kad ja zatražim",
+  "rescanDay": "Nakon jednog dana",
+  "rescanWeek": "Nakon tjedan dana",
+  "rescanMonth": "Nakon 30 dana"
 }

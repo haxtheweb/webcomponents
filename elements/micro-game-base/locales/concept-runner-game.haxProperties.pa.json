@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "ਮਿਸ਼ਨ ਦਾ ਸਿਰਲੇਖ"
+        "title": "ਮਿਸ਼ਨ ਦਾ ਸਿਰਲੇਖ",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "ਮਿਸ਼ਨ",
-        "description": "ਸ਼ੁਰੂਆਤੀ ਸਕਰੀਨ ਉੱਤੇ ਪ੍ਰੌਂਪਟ।"
+        "description": "ਸ਼ੁਰੂਆਤੀ ਸਕਰੀਨ ਉੱਤੇ ਪ੍ਰੌਂਪਟ।",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "ਸੰਕਲਪ",
-        "description": "ਚੰਗੇ ਫੜੇ ਜਾਂਦੇ ਹਨ, ਮਾੜਿਆਂ ਦੇ ਉੱਪਰੋਂ ਛਾਲ ਮਾਰੀ ਜਾਂਦੀ ਹੈ।"
+        "description": "ਚੰਗੇ ਫੜੇ ਜਾਂਦੇ ਹਨ, ਮਾੜਿਆਂ ਦੇ ਉੱਪਰੋਂ ਛਾਲ ਮਾਰੀ ਜਾਂਦੀ ਹੈ।",
+        "properties": [
+          {
+            "title": "ਨਾਮ",
+            "property": "label"
+          },
+          {
+            "title": "ਚੰਗਾ ਜਾਂ ਮਾੜਾ",
+            "options": {
+              "good": "ਚੰਗਾ",
+              "bad": "ਮਾੜਾ"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "ਇਹ ਚੰਗਾ ਜਾਂ ਮਾੜਾ ਕਿਉਂ ਹੈ",
+            "description": "ਪਾਤਰ ਦੇ ਇਸ ਨਾਲ ਮਿਲਣ 'ਤੇ ਅਤੇ ਅਖੀਰ ਦੇ ਸਾਰ ਵਿੱਚ ਦੁਬਾਰਾ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ।",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "ਦੌੜ ਦੀ ਲੰਬਾਈ ਸਕਿੰਟਾਂ ਵਿੱਚ",
-        "description": "ਆਮ ਰਫ਼ਤਾਰ ਉੱਤੇ ਦੌੜ ਲਗਭਗ ਕਿੰਨੀ ਦੇਰ ਚੱਲਦੀ ਹੈ।"
+        "description": "ਆਮ ਰਫ਼ਤਾਰ ਉੱਤੇ ਦੌੜ ਲਗਭਗ ਕਿੰਨੀ ਦੇਰ ਚੱਲਦੀ ਹੈ।",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "ਖੇਡ ਤੋਂ ਬਾਅਦ",
-        "description": "ਚੋਣਵਾਂ। ਸਮਾਪਤੀ ਪੈਨਲ ਵਿੱਚ ਪ੍ਰੌਂਪਟ ਕਾਪੀ ਕਰਨ ਵਾਲੇ ਡੱਬੇ ਦੀ ਥਾਂ ਤੁਹਾਡੀ ਆਪਣੀ ਸਮੱਗਰੀ ਰੱਖਦਾ ਹੈ, ਜਿਵੇਂ ਅਗਲਾ ਕਦਮ ਜਾਂ ਲਿੰਕ।"
+        "description": "ਚੋਣਵਾਂ। ਸਮਾਪਤੀ ਪੈਨਲ ਵਿੱਚ ਪ੍ਰੌਂਪਟ ਕਾਪੀ ਕਰਨ ਵਾਲੇ ਡੱਬੇ ਦੀ ਥਾਂ ਤੁਹਾਡੀ ਆਪਣੀ ਸਮੱਗਰੀ ਰੱਖਦਾ ਹੈ, ਜਿਵੇਂ ਅਗਲਾ ਕਦਮ ਜਾਂ ਲਿੰਕ।",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "ਖੇਡ ਤੋਂ ਬਾਅਦ ਵਾਧੂ ਬਟਨ",
-        "description": "ਚੋਣਵਾਂ। ਸਮਾਪਤੀ ਪੈਨਲ ਵਿੱਚ ਦੁਬਾਰਾ ਖੇਡੋ ਦੇ ਕੋਲ ਦਿਖਾਏ ਜਾਣ ਵਾਲੇ ਬਟਨ ਜਾਂ ਲਿੰਕ।"
+        "description": "ਚੋਣਵਾਂ। ਸਮਾਪਤੀ ਪੈਨਲ ਵਿੱਚ ਦੁਬਾਰਾ ਖੇਡੋ ਦੇ ਕੋਲ ਦਿਖਾਏ ਜਾਣ ਵਾਲੇ ਬਟਨ ਜਾਂ ਲਿੰਕ।",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "ਪਾਤਰ ਸੀਡ",
-        "description": "ਕੋਈ ਵੀ ਟੈਕਸਟ। ਇੱਕੋ ਸੀਡ ਹਮੇਸ਼ਾ ਇੱਕੋ ਪਾਤਰ ਬਣਾਉਂਦਾ ਹੈ। ਇਹ ਉਹੀ ਸੀਡ ਹੈ ਜੋ HAX ਅਵਤਾਰ ਵਰਤਦਾ ਹੈ।"
+        "description": "ਕੋਈ ਵੀ ਟੈਕਸਟ। ਇੱਕੋ ਸੀਡ ਹਮੇਸ਼ਾ ਇੱਕੋ ਪਾਤਰ ਬਣਾਉਂਦਾ ਹੈ। ਇਹ ਉਹੀ ਸੀਡ ਹੈ ਜੋ HAX ਅਵਤਾਰ ਵਰਤਦਾ ਹੈ।",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "ਸਾਈਨ ਇਨ ਕੀਤੇ ਵਿਅਕਤੀ ਦਾ ਪਾਤਰ ਵਰਤੋ",
-        "description": "ਜਦੋਂ ਕੋਈ HAX ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਪਾਤਰ ਉਸ ਦੇ ਆਪਣੇ ਅਵਤਾਰ ਵਰਗਾ ਦਿਸਦਾ ਹੈ। ਬਾਕੀ ਸਾਰੇ ਉੱਪਰਲਾ ਸੀਡ ਦੇਖਦੇ ਹਨ।"
+        "description": "ਜਦੋਂ ਕੋਈ HAX ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਪਾਤਰ ਉਸ ਦੇ ਆਪਣੇ ਅਵਤਾਰ ਵਰਗਾ ਦਿਸਦਾ ਹੈ। ਬਾਕੀ ਸਾਰੇ ਉੱਪਰਲਾ ਸੀਡ ਦੇਖਦੇ ਹਨ।",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "ਪਾਤਰ ਦੀ ਟੋਪੀ",
         "options": {
           "none": "ਕੋਈ ਨਹੀਂ",
@@ -62,40 +80,41 @@
           "party": "ਪਾਰਟੀ",
           "pirate": "ਸਮੁੰਦਰੀ ਡਾਕੂ",
           "watermelon": "ਤਰਬੂਜ਼"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "ਪਾਸ ਹੋਣ ਦਾ ਸਕੋਰ",
-        "description": "0 ਤੋਂ 1 ਤੱਕ ਦਾ ਇੱਕ ਨੰਬਰ। ਸਫ਼ਲਤਾ ਦੀ ਹੱਦ ਵਜੋਂ ਮੁਕੰਮਲ ਹੋਈ ਤਰੱਕੀ ਦੀ ਘਟਨਾ ਨਾਲ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ।"
+        "description": "0 ਤੋਂ 1 ਤੱਕ ਦਾ ਇੱਕ ਨੰਬਰ। ਸਫ਼ਲਤਾ ਦੀ ਹੱਦ ਵਜੋਂ ਮੁਕੰਮਲ ਹੋਈ ਤਰੱਕੀ ਦੀ ਘਟਨਾ ਨਾਲ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ।",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "ਸਮਾਪਤੀ ਦਾ ਸਿਰਲੇਖ"
+        "title": "ਸਮਾਪਤੀ ਦਾ ਸਿਰਲੇਖ",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "ਸਮਾਪਤੀ ਸੁਨੇਹਾ"
+        "title": "ਸਮਾਪਤੀ ਸੁਨੇਹਾ",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "ਪ੍ਰੌਂਪਟ ਤੋਂ ਉੱਪਰਲੀ ਸਤਰ"
+        "title": "ਪ੍ਰੌਂਪਟ ਤੋਂ ਉੱਪਰਲੀ ਸਤਰ",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "ਕਾਪੀ ਕਰਨ ਵਾਲਾ ਪ੍ਰੌਂਪਟ"
+        "title": "ਕਾਪੀ ਕਰਨ ਵਾਲਾ ਪ੍ਰੌਂਪਟ",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "ਖੇਡ ਦਾ ਨਾਮ",
-        "description": "ਤਰੱਕੀ ਦੀਆਂ ਘਟਨਾਵਾਂ ਅਤੇ OER Schema ਮਾਰਕਅੱਪ ਵਿੱਚ ਇਸ ਖੇਡ ਨੂੰ ਨਾਮ ਦਿੰਦਾ ਹੈ।"
+        "description": "ਤਰੱਕੀ ਦੀਆਂ ਘਟਨਾਵਾਂ ਅਤੇ OER Schema ਮਾਰਕਅੱਪ ਵਿੱਚ ਇਸ ਖੇਡ ਨੂੰ ਨਾਮ ਦਿੰਦਾ ਹੈ।",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ਖੇਡ ਆਈਡੀ",
-        "description": "ਚੋਣਵਾਂ। ਤਰੱਕੀ ਦੀਆਂ ਘਟਨਾਵਾਂ ਵਿੱਚ ਇਸ ਖੇਡ ਨੂੰ ਪੰਨੇ ਦੀਆਂ ਹੋਰ ਖੇਡਾਂ ਤੋਂ ਵੱਖ ਕਰਦਾ ਹੈ।"
+        "description": "ਚੋਣਵਾਂ। ਤਰੱਕੀ ਦੀਆਂ ਘਟਨਾਵਾਂ ਵਿੱਚ ਇਸ ਖੇਡ ਨੂੰ ਪੰਨੇ ਦੀਆਂ ਹੋਰ ਖੇਡਾਂ ਤੋਂ ਵੱਖ ਕਰਦਾ ਹੈ।",
+        "property": "gameId"
       }
     ]
   }

@@ -87,5 +87,13 @@
   "remindersText": "Bîranîn ji bo rûpelên ku di {days} rojan de destê xwe nedane.",
   "remindersTextYear": "Bîranîn ji bo rûpelên ku di salekê de destê xwe nedane.",
   "timelineDatesHint": "Li gorî kengî her rûpel hate çêkirin û cara dawî hate guhertin",
-  "noDatedChanges": "Hîn guhertinên bi dîrok tune ne"
+  "noDatedChanges": "Hîn guhertinên bi dîrok tune ne",
+  "needsServer": "Pêdiviya wê bi serverê heye",
+  "remindersHelp": "Zengila li ser maseya karî ji te re dibêje dema rûpelên weşandî evqas dem nehatine tomarkirin.",
+  "remindLabel": "Rûpelên ku ev demek in nehatine tomarkirin bîne bîra min",
+  "remindOff": "Tu carî",
+  "remind90": "3 meh",
+  "remind180": "6 meh",
+  "remind365": "Salek",
+  "remind730": "2 sal"
 }

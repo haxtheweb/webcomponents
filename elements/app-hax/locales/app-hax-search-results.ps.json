@@ -6,6 +6,9 @@
   "next": "بل",
   "nextSites": "راتلونکي سایټونه",
   "viewNextSites": "په کاروسېل کې راتلونکي سایټونه وګورئ",
+  "sitesShown": "ښودل شوي سایټونه: {count}",
+  "sitesFailed": "ستاسو سایټونه پورته نه شول.",
+  "tryAgain": "بیا هڅه وکړئ",
   "noResults": "هېڅ پایله نشته",
   "noResultsCreateNewSite": "هېڅ پایله نشته، نوی سایټ جوړ کړئ!",
   "noArchivedSites": "هیڅ آرشیف شوی سایټ نشته"

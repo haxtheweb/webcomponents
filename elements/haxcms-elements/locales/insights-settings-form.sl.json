@@ -1,0 +1,9 @@
+{
+  "save": "Shrani",
+  "saving": "Shranjevanje…",
+  "useDefaults": "Uporabi privzeto",
+  "saved": "Shranjeno",
+  "saveFailed": "Teh nastavitev ni bilo mogoče shraniti.",
+  "wholeNumber": "{label}: celo število od {min} do {max}",
+  "daysOption": "{n} dni"
+}

@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Papapy oñembopapa hag̃ua peve"
+        "title": "Papapy oñembopapa hag̃ua peve",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Papapy mboyve"
+        "title": "Papapy mboyve",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Papapy rire"
+        "title": "Papapy rire",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Ñe'ẽ papapy rendaguépe"
+        "title": "Su mil mbojaoha (techapyrã: kyguái)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Mba'épa oipapa"
+        "title": "Ñe'ẽ papapy rendaguépe",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Mombe'u kundaharape hax.cloud-pe (stories/ee450a19)"
+        "title": "Mba'épa oipapa",
+        "property": "label"
+      },
+      {
+        "title": "Mombe'u kundaharape hax.cloud-pe (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

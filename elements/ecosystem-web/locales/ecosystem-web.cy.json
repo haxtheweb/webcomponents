@@ -37,6 +37,7 @@
   "schema": "Contractau sgema",
   "rel": "Perthnasoedd",
   "dragHint": "Llusgo i symud · pinsio neu Ctrl + sgrolio i chwyddo",
+  "tileKeys": "Mae'r bysellau saeth yn mynd o deilsen i deilsen",
   "prerelease": "Cyn-ryddhau",
   "planned": "Wedi'i gynllunio",
   "gap": "Bwlch",

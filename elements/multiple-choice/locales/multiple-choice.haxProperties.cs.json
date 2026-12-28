@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Otázka",
-        "description": "Otázka, na kterou mají uživatelé odpovědět."
+        "description": "Otázka, na kterou mají uživatelé odpovědět.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Náhodné pořadí",
-        "description": "Dynamicky zamíchat odpovědi."
+        "description": "Dynamicky zamíchat odpovědi.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Jedna odpověď",
-        "description": "Povolit jen jednu odpověď."
+        "description": "Povolit jen jednu odpověď.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Odpovědi"
+        "title": "Odpovědi",
+        "properties": [
+          {
+            "title": "Odpověď",
+            "property": "label"
+          },
+          {
+            "title": "Správně",
+            "description": "Zda je tato odpověď správná.",
+            "property": "correct"
+          },
+          {
+            "title": "Obrázek",
+            "description": "Obrázek zobrazený u této odpovědi.",
+            "property": "image"
+          },
+          {
+            "title": "Alternativní text obrázku",
+            "description": "Alternativní text obrázku.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Sbalitelné",
-        "description": "Zobrazit tuto otázku jako řádek, který se otevírá a zavírá. Otevřením jedné se zavřou ostatní sbalitelné otázky vedle ní."
+        "description": "Zobrazit tuto otázku jako řádek, který se otevírá a zavírá. Otevřením jedné se zavřou ostatní sbalitelné otázky vedle ní.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Začít sbalené",
-        "description": "Pokud je sbalitelné, začne jako zavřený řádek zobrazující pouze otázku a její stav."
+        "description": "Pokud je sbalitelné, začne jako zavřený řádek zobrazující pouze otázku a její stav.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formát hodnocení",
-        "description": "OER Schema: formát hodnocení tohoto testu (např. body, známka, procenta, splnění)."
+        "description": "OER Schema: formát hodnocení tohoto testu (např. body, známka, procenta, splnění).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Výukový cíl",
-        "description": "OER Schema: výukový cíl spojený s tímto hodnocením."
+        "description": "OER Schema: výukový cíl spojený s tímto hodnocením.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Název kvízu",
-        "description": "Název kvízu používaný k identifikaci v analytických systémech xAPI."
+        "description": "Název kvízu používaný k identifikaci v analytických systémech xAPI.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurz",
-        "description": "OER Schema: kurz, pro který je toto hodnocení určeno."
+        "description": "OER Schema: kurz, pro který je toto hodnocení určeno.",
+        "property": "forCourse"
       }
     ]
   }

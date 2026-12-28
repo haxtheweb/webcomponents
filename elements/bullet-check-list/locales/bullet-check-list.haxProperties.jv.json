@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Judhul",
-        "description": "Jeneng dhaptar. Diwaca banter minangka label klompok kothak centhang."
+        "description": "Jeneng dhaptar. Diwaca banter minangka label klompok kothak centhang.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Item",
-        "description": "Saben item yaiku kothak centhang. Item sing wis dicenthang utawa dipateni ora bisa diowahi pamaca."
+        "description": "Saben item yaiku kothak centhang. Item sing wis dicenthang utawa dipateni ora bisa diowahi pamaca.",
+        "properties": [
+          {
+            "title": "Label",
+            "property": "label"
+          },
+          {
+            "title": "Wis dicenthang",
+            "description": "Ditampilake wis rampung lan dikunci.",
+            "property": "checked"
+          },
+          {
+            "title": "Dipateni",
+            "description": "Ditampilake nanging sing maca ora bisa ngganti.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Nganggo nomer",
-        "description": "Tampilake dhaptar nomer tinimbang dhaptar butir."
+        "description": "Tampilake dhaptar nomer tinimbang dhaptar butir.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Ngowahi warna supaya cocog karo stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Konfirmasi",
           "warning": "Pènget",
           "stop": "Mandheg"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID panyimpenan",
-        "description": "ID unik kanggo ngeling-eling kemajuan pamaca ing pirantine. Digawe otomatis; owahi mung kanggo nuduhake kemajuan antarane dhaptar utawa miwiti anyar."
+        "description": "ID unik kanggo ngeling-eling kemajuan pamaca ing pirantine. Digawe otomatis; owahi mung kanggo nuduhake kemajuan antarane dhaptar utawa miwiti anyar.",
+        "property": "storageId"
       }
     ]
   }

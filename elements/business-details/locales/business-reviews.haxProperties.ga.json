@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Léirmheasanna gnó",
+    "description": "An méid a dúirt custaiméirí, taobh le taobh, le nasc chuig do léirmheasanna uile. Leanann sé an bloc Sonraí gnó."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ceannteideal",
+        "description": "Taispeántar os cionn na léirmheasanna.",
+        "property": "heading"
+      }
+    ]
+  }
+}

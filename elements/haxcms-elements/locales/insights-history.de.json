@@ -1,0 +1,11 @@
+{
+  "noScans": "Noch keine Scans gespeichert. Scanne die ganze Website, um den ersten zu speichern.",
+  "oneScan": "Erster Scan am {date} gespeichert. Änderungen erscheinen nach einem Scan an einem anderen Tag.",
+  "since": "seit {date}",
+  "noChange": "Keine Änderung",
+  "better": "besser",
+  "worse": "schlechter",
+  "table": "Jeder gespeicherte Scan",
+  "tableRecent": "Die letzten {n} gespeicherten Scans",
+  "date": "Datum"
+}

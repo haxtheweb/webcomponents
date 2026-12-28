@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Runyorwa rwemitengo",
+    "description": "Zvinhu nemitengo yazvo, zvakarongwa semenyu yakadhindwa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Musoro",
+        "description": "Zita rechikamu ichi cherunyorwa, sePizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Mutsara uri pasi pemusoro",
+        "description": "Chinhu chechokwadi pane zvese zviri machiri, sekuti Mapizza ese akakura mainji 14.",
+        "property": "intro"
+      },
+      {
+        "title": "Makoramu",
+        "description": "Makoramu maviri pazvidziro zvakapamhama.",
+        "options": {
+          "1": "Rimwe",
+          "2": "Maviri"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Tụfuo mgbanwe agwa gị?",
   "discardCharacterMessage": "Agwa gị nwere mgbanwe echekwaghị. Imechi ugbu a ga-ahapụ ya ka ọ dị na mbụ.",
   "discardChanges": "Tụfuo mgbanwe",
-  "keepEditing": "Gaa n'ihu na-edezi"
+  "keepEditing": "Gaa n'ihu na-edezi",
+  "language": "Asụsụ",
+  "workbenchLanguage": "Asụsụ oche ọrụ",
+  "languageHelp": "Oche ọrụ na-eso asụsụ ihe nchọgharị gị ọ gwụla ma ị họrọ otu ebe a. Saịtị ọ bụla na-edebe asụsụ nke ya, nke edobere na ntọala SEO ya.",
+  "languageFollowing": "Na-eso asụsụ ihe nchọgharị gị.",
+  "useBrowserLanguage": "Jiri asụsụ ihe nchọgharị m"
 }

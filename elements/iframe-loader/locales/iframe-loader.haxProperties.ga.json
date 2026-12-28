@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL na hAcmhainne",
-        "description": "Seoladh an leathanaigh gréasáin atá le leabú."
+        "description": "Seoladh an leathanaigh gréasáin atá le leabú.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Airde",
-        "description": "Airde an leathanaigh leabaithe."
+        "description": "Airde an leathanaigh leabaithe.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Leithead",
-        "description": "Leithead an leathanaigh leabaithe."
+        "description": "Leithead an leathanaigh leabaithe.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Comhad soláthraí saotharlainne",
+        "description": "Le haghaidh saotharlann bhrabhsálaí: comhad an tsoláthraí, seoladh a chríochnaíonn le /.well-known/lab-supplier.json. Ansin úsáid Seiceáil na saotharlanna sa bhloc chun ceann a roghnú. Feiceann foghlaimeoirí cad a theastaíonn ón tsaotharlann agus tosaíonn siad féin í.",
+        "property": "manifest"
+      },
+      {
+        "title": "Saotharlann",
+        "description": "Líontar isteach é nuair a roghnaíonn tú saotharlann sa bhloc.",
+        "property": "lab"
+      },
+      {
+        "title": "Leagan na saotharlainne",
+        "description": "Coinnigh an tsaotharlann ar leagan amháin, amhail 1.2.0. Fág folamh le haghaidh a leagain reatha.",
+        "property": "version"
+      },
+      {
         "title": "Ceadaigh foirmeacha",
-        "description": "Lig don leathanach leabaithe foirmeacha a chur isteach."
+        "description": "Lig don leathanach leabaithe foirmeacha a chur isteach.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Ceadaigh preabfhuinneoga",
-        "description": "Lig don leathanach leabaithe preabfhuinneoga agus cluaisíní nua a oscailt."
+        "description": "Lig don leathanach leabaithe preabfhuinneoga agus cluaisíní nua a oscailt.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Ceadaigh dialóga",
-        "description": "Lig don leathanach leabaithe dialóga foláirimh, deimhnithe agus priontála a thaispeáint."
+        "description": "Lig don leathanach leabaithe dialóga foláirimh, deimhnithe agus priontála a thaispeáint.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Ceadaigh íoslódálacha",
-        "description": "Lig don leathanach leabaithe comhaid a íoslódáil."
+        "description": "Lig don leathanach leabaithe comhaid a íoslódáil.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Ceadaigh aipeanna ar an ríomhaire seo",
-        "description": "Lig don leathanach leabaithe iarraidh rochtain a fháil ar aipeanna ar ríomhaire nó ar líonra an chuairteora féin, mar AI áitiúil. Fiafraíonn an brabhsálaí den chuairteoir ar dtús."
+        "description": "Lig don leathanach leabaithe iarraidh rochtain a fháil ar aipeanna ar ríomhaire nó ar líonra an chuairteora féin, mar AI áitiúil. Fiafraíonn an brabhsálaí den chuairteoir ar dtús.",
+        "property": "localNetwork"
       }
     ]
   }

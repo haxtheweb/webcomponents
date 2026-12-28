@@ -8,5 +8,18 @@
   "search": "بحث",
   "toggleDarkMode": "تبديل الوضع الداكن",
   "pageNavigation": "التنقل بين الصفحات",
-  "lastUpdated": "آخر تحديث"
+  "lastUpdated": "آخر تحديث",
+  "viewFullPhoto": "عرض الصورة كاملة",
+  "moreFrom": "المزيد من {title}",
+  "filterLinks": "تصفية الروابط",
+  "noMatches": "لا توجد روابط مطابقة.",
+  "slideLeft": "الشريحة السابقة",
+  "slideRight": "الشريحة التالية",
+  "slideUp": "مستوى لأعلى",
+  "slideDown": "مستوى لأسفل",
+  "slideCount": "الشريحة {at} من {of}",
+  "linkedFrom": "مرتبط من",
+  "linksTo": "يرتبط بـ",
+  "noLinks": "لا شيء بعد.",
+  "connections": "الروابط"
 }

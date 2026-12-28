@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Pealkiri"
+        "title": "Pealkiri",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Alguskuupäev"
+        "title": "Alguskuupäev",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Lõppkuupäev (valikuline)"
+        "title": "Lõppkuupäev (valikuline)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Seotud oskused",
-        "description": "Oskuste lisamise alustamiseks vali nupp +"
+        "description": "Oskuste lisamise alustamiseks vali nupp +",
+        "properties": [
+          {
+            "title": "Oskus",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

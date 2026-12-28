@@ -13,5 +13,10 @@
   "sendHelpSite": "Bu saýtyň repozitoriýasynda täze mesele açýar. Ibermezden öň ony gözden geçirip bilersiňiz.",
   "sendHelpHax": "haxtheweb/issues-da täze mesele açýar. Ibermezden öň ony gözden geçirip bilersiňiz.",
   "already": "Eýýäm habar berildimi?",
-  "picked": "Saýlandy: {what}"
+  "picked": "Saýlandy: {what}",
+  "move": "Bu paneli süýşür",
+  "moveHelp": "Süýşürmek üçin süýräň. Ugur düwmeleri hem süýşürýär; Home ony ýerine gaýtarýar.",
+  "collapse": "Bu paneli ýygna",
+  "expand": "Bu paneli giňelt",
+  "lensesOff": "Linzalar öçük, şonuň üçin sahypa adatdaky ýaly işleýär. Sahypanyň böleklerini saýlamak üçin linzalary açyň."
 }

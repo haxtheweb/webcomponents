@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Chanin lista kaq",
+    "description": "Huk kaq, chanillanpas."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Suti",
+        "description": "Imam sutin.",
+        "property": "name"
+      },
+      {
+        "title": "Chanin",
+        "description": "Ñawinchana hina: $14, $30-manta, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Willay",
+        "description": "Suti qhipaman pisi simikuna, kayhina vegetariano utaq haya.",
+        "property": "note"
+      },
+      {
+        "title": "Tukusqa",
+        "description": "Listapi sitionta hap'in, siq'iwan chakasqa.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

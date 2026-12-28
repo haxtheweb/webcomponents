@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Biznesiň ýerleşýän ýeri",
+    "description": "Salgy, ýol görkezme baglanyşygy we karta. Biznes maglumatlary blogyna eýerýär."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sözbaşy",
+        "description": "Salgynyň ýokarsynda görkezilýär.",
+        "property": "heading"
+      },
+      {
+        "title": "Kartany görkezme",
+        "description": "Diňe salgyny we ýol görkezmesini görkez.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

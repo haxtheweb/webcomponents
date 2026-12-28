@@ -8,5 +8,18 @@
   "search": "Іздеу",
   "toggleDarkMode": "Қараңғы режимді ауыстыру",
   "pageNavigation": "Бет навигациясы",
-  "lastUpdated": "Соңғы жаңарту"
+  "lastUpdated": "Соңғы жаңарту",
+  "viewFullPhoto": "Толық фотоны көру",
+  "moreFrom": "{title} бойынша тағы",
+  "filterLinks": "Сілтемелерді сүзу",
+  "noMatches": "Сәйкес сілтеме жоқ.",
+  "slideLeft": "Алдыңғы слайд",
+  "slideRight": "Келесі слайд",
+  "slideUp": "Бір деңгей жоғары",
+  "slideDown": "Бір деңгей төмен",
+  "slideCount": "{of} слайдтың {at}-слайды",
+  "linkedFrom": "Сілтеме жасаған беттер",
+  "linksTo": "Сілтейтін беттер",
+  "noLinks": "Әзірге ештеңе жоқ.",
+  "connections": "Байланыстар"
 }

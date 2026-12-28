@@ -108,5 +108,6 @@
   "stay": "Ficar",
   "discardAndLeave": "Descartar e sair",
   "saveAndLeave": "Salvar e sair",
-  "toolbar": "Barra de ferramentas"
+  "toolbar": "Barra de ferramentas",
+  "pluginScreenDescription": "Adicionado por um plugin neste site"
 }

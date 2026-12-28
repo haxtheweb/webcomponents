@@ -138,5 +138,7 @@
   "undoAction": "Vrátit: {action}",
   "undone": "Vráceno: {action}",
   "unlockedPage": "{title} odemčena",
-  "withSubpages": "s podstránkami ({count})"
+  "withSubpages": "s podstránkami ({count})",
+  "pageCountOne": "1 stránka",
+  "unpublished": "Nepublikováno"
 }

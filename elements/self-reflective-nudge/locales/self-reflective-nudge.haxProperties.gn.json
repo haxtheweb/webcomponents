@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Mba'e ñemoĩ",
         "description": "Mba'éichapa temimbo'e he'i oĩ haguã. Mokõivévape oiporu 0 guive 4 peve (nota: F=0, D=1, C=2, B=3, A=4; py'a: michĩetereí=0 guive porãiterei=4).",
         "options": {
           "grade": "Nota letra reheve",
           "mood": "Py'a"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Porandu",
-        "description": "Porandu temimbo'e pe guarã. Eheja nandi eipuru hag̃ua pe ojepuru tapiaite."
+        "description": "Porandu temimbo'e pe guarã. Eheja nandi eipuru hag̃ua pe ojepuru tapiaite.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Mbopu'ã",
-        "description": "Ñemoñe'ẽ ojehechauka heta ñembohovái rehe. Ojepuru pe tenondegua ojuehegua."
+        "description": "Ñemoñe'ẽ ojehechauka heta ñembohovái rehe. Ojepuru pe tenondegua ojuehegua.",
+        "properties": [
+          {
+            "title": "Papapy michĩvéva",
+            "description": "Mbohovái michĩvéva (0 guive 4 peve) ko mbojopi ojeporuhápe. Eheja nandi ndaipóriramo límite iguy.",
+            "property": "minValue"
+          },
+          {
+            "title": "Papapy tuichavéva",
+            "description": "Mbohovái yvatevéva (0 guive 4 peve) ko mbojopi ojeporuhápe. Eheja nandi ndaipóriramo límite yvate.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Mbojopi",
+            "description": "Ñe'ẽ jevy térã ñemoñe'ẽ ojehechaukáva temimbo'épe.",
+            "property": "nudge"
+          },
+          {
+            "title": "Joajuha",
+            "description": "Kuatiarogue ehechajey hag̃ua, ndaha'éi tekotevẽ, ha'eháicha node/15 térã peteĩ URL henyhẽva.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

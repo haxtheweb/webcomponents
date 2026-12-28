@@ -56,8 +56,19 @@
   "folderFlagged": "Yoxla",
   "folderFlaggedLabel": "adlandırılmış qovluqda olmayan səhifələr",
   "noFolders": "Hələ qruplaşdırılacaq səhifə yoxdur.",
-  "laterTitle": "Sonra, server tərəfli analitika provayderi ilə",
-  "laterHistory": "Saxlanılmış nəticələr və tarixçə",
-  "laterSchedule": "Planlaşdırılmış təkrar skanlar",
-  "laterCli": "Eyni hesabat əmr sətrindən"
+  "laterTitle": "Sonra",
+  "laterHistory": "Keçmiş skanlar",
+  "laterSchedule": "Öz-özünə yenidən skan etmə",
+  "laterCli": "Eyni hesabat əmr sətrindən",
+  "needsServer": "Server tələb edir",
+  "pastScans": "Keçmiş skanlar",
+  "pastScansHint": "Hər bütün sayt skanının yekunları, gündə bir",
+  "measureScore": "Saytın vəziyyəti",
+  "measureFix": "Səhifə yoxlaması: düzəldilməli",
+  "rescanLabel": "Yenidən skan et",
+  "rescanHelp": "Kimsə bu saytı redaktə etmək üçün açdıqda və son skan bu qədər köhnə olduqda arxa fonda işləyir.",
+  "rescanOff": "Yalnız mən istədikdə",
+  "rescanDay": "Bir gündən sonra",
+  "rescanWeek": "Bir həftədən sonra",
+  "rescanMonth": "30 gündən sonra"
 }

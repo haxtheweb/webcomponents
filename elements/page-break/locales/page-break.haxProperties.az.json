@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Başlıq",
-        "description": "Temada və birinci başlıqda göstərilən başlıq."
+        "description": "Temada və birinci başlıqda göstərilən başlıq.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Növ",
         "description": "Vizual səhifə konteksti etiketi.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Araşdırın",
           "watch": "İzləyin",
           "write": "Yazın"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Teqlər",
-        "description": "Vergüllə ayrılmış teqlər siyahısı."
+        "description": "Vergüllə ayrılmış teqlər siyahısı.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Keçid URL-i",
-        "description": "Səhifə məzmunu əvəzinə göstərilən yönləndirmə URL-i."
+        "description": "Səhifə məzmunu əvəzinə göstərilən yönləndirmə URL-i.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Keçid hədəfi",
         "description": "Keçidləri eyni pəncərədə və ya yeni pəncərədə aç.",
         "options": {
           "_self": "Eyni pəncərə",
           "_blank": "Yeni pəncərə"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Dərc edilib",
-        "description": "Ziyarətçilər yalnız dərc edilmiş səhifələri görür. Dərcdən çıxarmaq bu səhifəni və altındakı bütün səhifələri ziyarətçilərdən, o cümlədən menyulardan gizlədir; daxil olmuş redaktorlar onu yenə görür."
+        "description": "Ziyarətçilər yalnız dərc edilmiş səhifələri görür. Dərcdən çıxarmaq bu səhifəni və altındakı bütün səhifələri ziyarətçilərdən, o cümlədən menyulardan gizlədir; daxil olmuş redaktorlar onu yenə görür.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Menyuda gizlət",
-        "description": "Bu səhifəni menyulardan və naviqasiyadan kənarda saxlayın. Dərcdən çıxarmaqdan fərqli olaraq, səhifə ictimai qalır və URL-i olan hər kəs üçün açılır."
+        "description": "Bu səhifəni menyulardan və naviqasiyadan kənarda saxlayın. Dərcdən çıxarmaqdan fərqli olaraq, səhifə ictimai qalır və URL-i olan hər kəs üçün açılır.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Səhifəni kilidlə",
-        "description": "Kilid açılana qədər bu səhifədə dəyişikliklərin (məzmun, dərc statusu, silmə) qarşısını al. Səhifəni kimin görə biləcəyini dəyişmir."
+        "description": "Kilid açılana qədər bu səhifədə dəyişikliklərin (məzmun, dərc statusu, silmə) qarşısını al. Səhifəni kimin görə biləcəyini dəyişmir.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Avtomatik slug-ı ləğv et",
-        "description": "Slug-ı başlıq və ya ana səhifəyə əsaslanan avtomatik yeniləmələrdən kilidlə."
+        "description": "Slug-ı başlıq və ya ana səhifəyə əsaslanan avtomatik yeniləmələrdən kilidlə.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Yol",
-        "description": "Bu səhifə üçün URL slug-ı."
+        "description": "Bu səhifə üçün URL slug-ı.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Təsvir",
-        "description": "Kolleksiyalarda və axtarış sistemi optimallaşdırmasında istifadə olunan təsvir."
+        "description": "Kolleksiyalarda və axtarış sistemi optimallaşdırmasında istifadə olunan təsvir.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Səhifəni təmsil edən media; bəzi temalarda və görünüşlərdə istifadə olunur."
+        "description": "Səhifəni təmsil edən media; bəzi temalarda və görünüşlərdə istifadə olunur.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Səhifə başlığını gizlət",
-        "description": "Səhifə başlığı standart olaraq göstərilir. Səhifə öz başlığı ilə, məsələn əsas banner ilə başlayanda onu gizlədin."
-      },
-      {
-        "property": "icon",
-        "title": "İkon",
-        "description": "Saytda bu səhifə ilə əlaqəli ikon."
-      },
-      {
-        "property": "accentColor",
-        "title": "Vurğu rəngi",
-        "description": "Saytda bu səhifə ilə əlaqəli rəng."
-      },
-      {
-        "property": "noderefs",
-        "title": "Əlaqəli məzmun",
-        "description": "Bu səhifə ilə əlaqəli səhifələr."
-      },
-      {
-        "property": "parent",
-        "title": "Ana səhifə",
-        "description": "Ana səhifənin yolu."
-      },
-      {
-        "property": "imageFraming",
         "title": "Banner çərçivəsi",
-        "description": "Medianı banner kimi göstərən temalarda, medianın hər ekran ölçüsündə temanın bannerində necə yerləşdiyi."
+        "description": "Medianı banner kimi göstərən temalarda, medianın hər ekran ölçüsündə temanın bannerində necə yerləşdiyi.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Səhifə başlığını gizlət",
+        "description": "Səhifə başlığı standart olaraq göstərilir. Səhifə öz başlığı ilə, məsələn əsas banner ilə başlayanda onu gizlədin.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "İkon",
+        "description": "Saytda bu səhifə ilə əlaqəli ikon.",
+        "property": "icon"
+      },
+      {
+        "title": "Vurğu rəngi",
+        "description": "Saytda bu səhifə ilə əlaqəli rəng.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Əlaqəli məzmun",
+        "description": "Bu səhifə ilə əlaqəli səhifələr.",
+        "properties": [
+          {
+            "title": "Səhifə",
+            "description": "Əlaqəli səhifə.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Obyekt növü",
         "description": "Başqa cür təyin edilmədikdə defolt olaraq səhifədir.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomiya",
           "taxonomyTerm": "Taksonomiya termini",
           "region": "Bölgə"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Səhifə teması",
-        "description": "Yalnız bu səhifə üçün temanı əvəz et."
+        "description": "Yalnız bu səhifə üçün temanı əvəz et.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Müəllif",
-        "description": "Bu səhifəni sonuncu dəyişdirən şəxsin istifadəçi adı."
-      },
-      {
-        "property": "description",
-        "title": "Təsvir",
-        "description": "Kolleksiyalarda və axtarış sistemi optimallaşdırmasında istifadə olunan təsvir."
-      },
-      {
-        "property": "icon",
-        "title": "İkon",
-        "description": "Saytda bu səhifə ilə əlaqələndirilən ikon."
-      },
-      {
-        "property": "accentColor",
-        "title": "Vurğu rəngi",
-        "description": "Saytda bu səhifə ilə əlaqələndirilən rəng."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Menyuda gizlət",
-        "description": "URL-i saxlamaqla bu səhifəni menyulardan gizlət."
-      },
-      {
-        "property": "order",
-        "title": "Sıra",
-        "description": "Qonşu səhifələrə nisbətən sıra."
+        "description": "Bu səhifəni sonuncu dəyişdirən şəxsin istifadəçi adı.",
+        "property": "author"
       }
     ]
   }

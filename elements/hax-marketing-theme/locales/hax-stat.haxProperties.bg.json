@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Число, до което да се брои"
+        "title": "Число, до което да се брои",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Преди числото"
+        "title": "Преди числото",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "След числото"
+        "title": "След числото",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Думи вместо число"
+        "title": "Разделител за хиляди (например запетая)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Какво брои"
+        "title": "Думи вместо число",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Адрес на историята в hax.cloud (stories/ee450a19)"
+        "title": "Какво брои",
+        "property": "label"
+      },
+      {
+        "title": "Адрес на историята в hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

@@ -56,8 +56,19 @@
   "folderFlagged": "Comprobar",
   "folderFlaggedLabel": "páxinas que non están nun cartafol con nome",
   "noFolders": "Aínda non hai páxinas que agrupar.",
-  "laterTitle": "Máis adiante, cun provedor de análises no servidor",
-  "laterHistory": "Resultados gardados e historial",
-  "laterSchedule": "Novas análises programadas",
-  "laterCli": "O mesmo informe desde a liña de ordes"
+  "laterTitle": "Máis adiante",
+  "laterHistory": "Análises anteriores",
+  "laterSchedule": "Volver analizar automaticamente",
+  "laterCli": "O mesmo informe desde a liña de ordes",
+  "needsServer": "Necesita un servidor",
+  "pastScans": "Análises anteriores",
+  "pastScansHint": "Os totais de cada análise de todo o sitio, unha ao día",
+  "measureScore": "Saúde do sitio",
+  "measureFix": "Revisión de páxinas: por corrixir",
+  "rescanLabel": "Analizar de novo",
+  "rescanHelp": "Execútase en segundo plano cando alguén abre este sitio para editalo e a última análise ten esta antigüidade.",
+  "rescanOff": "Só cando o pida",
+  "rescanDay": "Despois dun día",
+  "rescanWeek": "Despois dunha semana",
+  "rescanMonth": "Despois de 30 días"
 }

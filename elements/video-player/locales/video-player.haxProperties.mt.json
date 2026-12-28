@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Sors",
-        "description": "URL għal din il-midja."
+        "description": "URL għal din il-midja.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titlu",
-        "description": "Titlu muri taħt il-vidjo."
+        "description": "Titlu muri taħt il-vidjo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Immaġni tal-poster",
-        "description": "URL tal-immaġni tal-poster."
+        "description": "URL tal-immaġni tal-poster.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Sottotitli",
+        "description": "Il-URL tal-fajl tas-sottotitoli. Biex iżżid aktar lingwi, battal dan, erġa’ agħżel il-vidjo u elenka kull fajl f’Traċċi tat-test.",
+        "property": "track"
+      },
+      {
         "title": "Binarji tat-test",
-        "description": "Kapsjonijiet, sottotitoli, deskrizzjonijiet u binarji oħra tat-test għall-vidjo."
+        "description": "Kapsjonijiet, sottotitoli, deskrizzjonijiet u binarji oħra tat-test għall-vidjo.",
+        "properties": [
+          {
+            "title": "Fajl tat-traċċa",
+            "description": "URL għall-fajl tat-traċċa (format WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Tikketta",
+            "description": "Tikketta għat-traċċa (eż., 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Kodiċi tal-lingwa",
+            "description": "Kodiċi tal-lingwa b'żewġ ittri (eż., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Tip ta’ traċċa",
+            "description": "It-tip ta’ traċċa tat-test.",
+            "options": {
+              "subtitles": "Sottotitoli",
+              "captions": "Kapsjonijiet",
+              "descriptions": "Deskrizzjonijiet",
+              "chapters": "Kapitoli",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Ħin tal-bidu",
-        "description": "Ibda l-vidjo f'ħin speċifiku (sekondi)."
+        "description": "Ibda l-vidjo f'ħin speċifiku (sekondi).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Ħin tat-tmiem",
-        "description": "Temm il-vidjo f'ħin speċifiku (sekondi), jeħtieġ ħin tal-bidu."
+        "description": "Temm il-vidjo f'ħin speċifiku (sekondi), jeħtieġ ħin tal-bidu.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Attiva l-mod tat-tagħlim",
-        "description": "Jiddiżattiva l-fast forward u r-rewind."
+        "description": "Jiddiżattiva l-fast forward u r-rewind.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Neħħi l-buttuna Iftaħ fuq YouTube",
-        "description": "Ineħħi l-buttuna biex tiftaħ il-vidjo fuq YouTube."
+        "description": "Ineħħi l-buttuna biex tiftaħ il-vidjo fuq YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Tinkludi link biex taqsam?",
-        "description": "Jipprovdi link biex taqsam il-vidjo."
+        "description": "Jipprovdi link biex taqsam il-vidjo.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Aħbi l-ħinijiet",
-        "description": "Aħbi l-ħinijiet fuq it-traskrizzjoni."
+        "description": "Aħbi l-ħinijiet fuq it-traskrizzjoni.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Aħbi t-Traskrizzjoni",
-        "description": "Aħbi t-traskrizzjoni b'mod default."
+        "description": "Aħbi t-traskrizzjoni b'mod default.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Binarju ta' Deskrizzjoni bl-Awdjo",
-        "description": "URL għal binarju ta' deskrizzjoni bl-awdjo (fajl MP3) li jipprovdi narrazzjoni tal-elementi viżivi."
+        "description": "URL għal binarju ta' deskrizzjoni bl-awdjo (fajl MP3) li jipprovdi narrazzjoni tal-elementi viżivi.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Kulur tal-enfasi",
-        "description": "(deprekat) Agħżel il-kulur tal-aċċent għall-player."
+        "description": "(deprekat) Agħżel il-kulur tal-aċċent għall-player.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Jindika jekk għandux jintuża CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Ippermetti r-riproduzzjoni fl-isfond",
-        "description": "Ibqa' ilgħab meta t-tab tal-browser titlef il-fokus."
+        "description": "Ibqa' ilgħab meta t-tab tal-browser titlef il-fokus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Tema skura għat-traskrizzjoni",
-        "description": "Attiva t-tema skura għat-traskrizzjoni."
+        "description": "Attiva t-tema skura għat-traskrizzjoni.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Iddiżattiva l-Interattività",
-        "description": "Iddiżattiva l-mod interattiv li jagħmel it-traskrizzjoni klikkabbli."
+        "description": "Iddiżattiva l-mod interattiv li jagħmel it-traskrizzjoni klikkabbli.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Lingwa",
-        "description": "Lingwa tal-midja."
+        "description": "Lingwa tal-midja.",
+        "property": "lang"
       }
     ]
   }

@@ -6,5 +6,7 @@
   "exitFullScreen": "Haʻalele i ka ʻaoʻao piha",
   "notSupported": "Me he mea lā ʻaʻole i hoʻonohonoho ʻia kāu polokalamu kele pūnaewele e hōʻike i nā waihona PDF. ʻAʻohe pilikia, e",
   "notSupportedLink": "kaomi ma ʻaneʻi e hoʻoiho i ka waihona PDF.",
-  "download": "Hoʻoiho"
+  "download": "Hoʻoiho",
+  "opensOutside": "Wehe ʻia kēia PDF ma kona ʻaoʻao iho.",
+  "openPdf": "Wehe i ka PDF"
 }

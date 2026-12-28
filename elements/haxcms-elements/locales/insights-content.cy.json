@@ -63,5 +63,10 @@
   "comingSoon": "Ar ddod",
   "trendsTitle": "Tueddiadau",
   "trendsBody": "Geiriau a thudalennau dros amser, a beth sydd wedi newid ers y sgan diwethaf.",
-  "byTopPageHint": "Tudalennau ar frig yr amlinelliad, gyda phopeth oddi tanynt"
+  "byTopPageHint": "Tudalennau ar frig yr amlinelliad, gyda phopeth oddi tanynt",
+  "needsServer": "Angen gweinydd",
+  "trendsHint": "Newidiadau rhwng sganiau o'r safle cyfan, un y dydd",
+  "measurePages": "Tudalennau",
+  "measureWords": "Geiriau",
+  "measureParagraphs": "Paragraffau"
 }

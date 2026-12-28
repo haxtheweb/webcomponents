@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Titolo de la serĉo"
+        "title": "Titolo de la serĉo",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Serĉo",
-        "description": "La peto sur la komenca ekrano."
+        "description": "La peto sur la komenca ekrano.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Konceptoj",
-        "description": "La bonaj estas kaptataj, la malbonaj saltataj."
+        "description": "La bonaj estas kaptataj, la malbonaj saltataj.",
+        "properties": [
+          {
+            "title": "Nomo",
+            "property": "label"
+          },
+          {
+            "title": "Bona aŭ malbona",
+            "options": {
+              "good": "Bona",
+              "bad": "Malbona"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Kial ĝi estas bona aŭ malbona",
+            "description": "Montrata kiam la rolulo renkontas ĝin kaj denove en la resumo.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Daŭro de la kuro en sekundoj",
-        "description": "Proksimume kiom longe daŭras la kuro je normala rapido."
+        "description": "Proksimume kiom longe daŭras la kuro je normala rapido.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Post la ludo",
-        "description": "Libervola. Anstataŭigas la kopiindan skatolon sur la fina panelo per via propra enhavo, ekzemple sekva paŝo aŭ ligilo."
+        "description": "Libervola. Anstataŭigas la kopiindan skatolon sur la fina panelo per via propra enhavo, ekzemple sekva paŝo aŭ ligilo.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Aldonaj butonoj post la ludo",
-        "description": "Libervola. Butonoj aŭ ligiloj montrataj apud Ludi denove sur la fina panelo."
+        "description": "Libervola. Butonoj aŭ ligiloj montrataj apud Ludi denove sur la fina panelo.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Greno de la figuro",
-        "description": "Ajna teksto. La sama greno ĉiam kreas la saman figuron. Ĝi estas la sama greno, kiun uzas la HAX-avataro."
+        "description": "Ajna teksto. La sama greno ĉiam kreas la saman figuron. Ĝi estas la sama greno, kiun uzas la HAX-avataro.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Uzi la figuron de la salutinta persono",
-        "description": "Kiam iu estas salutinta en HAX, la figuro aspektas kiel ties propra avataro. Ĉiuj aliaj vidas la supran grenon."
+        "description": "Kiam iu estas salutinta en HAX, la figuro aspektas kiel ties propra avataro. Ĉiuj aliaj vidas la supran grenon.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Ĉapelo de la figuro",
         "options": {
           "none": "Neniu",
@@ -62,40 +80,41 @@
           "party": "Festo",
           "pirate": "Pirato",
           "watermelon": "Akvomelono"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Sukcesa poentaro",
-        "description": "Nombro de 0 ĝis 1. Sendata kun la evento de finita progreso kiel sukcesa sojlo."
+        "description": "Nombro de 0 ĝis 1. Sendata kun la evento de finita progreso kiel sukcesa sojlo.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Titolo de la fino"
+        "title": "Titolo de la fino",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Mesaĝo de la fino"
+        "title": "Mesaĝo de la fino",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Linio super la peto"
+        "title": "Linio super la peto",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Peto por kopii"
+        "title": "Peto por kopii",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nomo de la ludo",
-        "description": "Nomas ĉi tiun ludon en progresaj eventoj kaj en OER Schema marko."
+        "description": "Nomas ĉi tiun ludon en progresaj eventoj kaj en OER Schema marko.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Id de la ludo",
-        "description": "Libervola. Distingas ĉi tiun ludon de aliaj sur la paĝo en progresaj eventoj."
+        "description": "Libervola. Distingas ĉi tiun ludon de aliaj sur la paĝo en progresaj eventoj.",
+        "property": "gameId"
       }
     ]
   }

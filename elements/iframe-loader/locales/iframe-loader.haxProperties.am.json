@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "የሀብት URL",
-        "description": "የሚካተተው ድረ-ገጽ አድራሻ።"
+        "description": "የሚካተተው ድረ-ገጽ አድራሻ።",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "ቁመት",
-        "description": "የተካተተው ገጽ ቁመት።"
+        "description": "የተካተተው ገጽ ቁመት።",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "ስፋት",
-        "description": "የተካተተው ገጽ ስፋት።"
+        "description": "የተካተተው ገጽ ስፋት።",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "የላብ አቅራቢ ፋይል",
+        "description": "ለአሳሽ ላብ፦ የአቅራቢው ፋይል፣ በ /.well-known/lab-supplier.json የሚያልቅ አድራሻ። ከዚያ አንድ ለመምረጥ በብሎኩ ውስጥ \"ላቦቹን ፈትሽ\"ን ይጠቀሙ። ተማሪዎች ላቡ የሚያስፈልገውን አይተው ራሳቸው ይጀምሩታል።",
+        "property": "manifest"
+      },
+      {
+        "title": "ላብ",
+        "description": "በብሎኩ ውስጥ ላብ ሲመርጡ ይሞላል።",
+        "property": "lab"
+      },
+      {
+        "title": "የላብ ስሪት",
+        "description": "ላቡን በአንድ ስሪት ላይ ያቆዩት፣ ለምሳሌ 1.2.0። ለአሁኑ ስሪቱ ባዶ ይተዉት።",
+        "property": "version"
+      },
+      {
         "title": "ቅጾችን ፍቀድ",
-        "description": "የተካተተው ገጽ ቅጾችን እንዲያስገባ ይፍቀዱ።"
+        "description": "የተካተተው ገጽ ቅጾችን እንዲያስገባ ይፍቀዱ።",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "ብቅ-ባዮችን ፍቀድ",
-        "description": "የተካተተው ገጽ ብቅ-ባዮችን እና አዲስ ትሮችን እንዲከፍት ይፍቀዱ።"
+        "description": "የተካተተው ገጽ ብቅ-ባዮችን እና አዲስ ትሮችን እንዲከፍት ይፍቀዱ።",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "መገናኛ ሳጥኖችን ፍቀድ",
-        "description": "የተካተተው ገጽ የማስጠንቀቂያ፣ የማረጋገጫ እና የህትመት መገናኛ ሳጥኖችን እንዲያሳይ ይፍቀዱ።"
+        "description": "የተካተተው ገጽ የማስጠንቀቂያ፣ የማረጋገጫ እና የህትመት መገናኛ ሳጥኖችን እንዲያሳይ ይፍቀዱ።",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "ማውረዶችን ፍቀድ",
-        "description": "የተካተተው ገጽ ፋይሎችን እንዲያወርድ ይፍቀዱ።"
+        "description": "የተካተተው ገጽ ፋይሎችን እንዲያወርድ ይፍቀዱ።",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "በዚህ ኮምፒውተር ላይ ያሉ መተግበሪያዎችን ፍቀድ",
-        "description": "የተካተተው ገጽ በጎብኚው የራሱ ኮምፒውተር ወይም አውታረ መረብ ላይ ያሉ መተግበሪያዎችን፣ ለምሳሌ አካባቢያዊ ሰው ሰራሽ አስተውሎትን፣ ለመድረስ እንዲጠይቅ ይፍቀዱ። አሳሹ መጀመሪያ ጎብኚውን ይጠይቃል።"
+        "description": "የተካተተው ገጽ በጎብኚው የራሱ ኮምፒውተር ወይም አውታረ መረብ ላይ ያሉ መተግበሪያዎችን፣ ለምሳሌ አካባቢያዊ ሰው ሰራሽ አስተውሎትን፣ ለመድረስ እንዲጠይቅ ይፍቀዱ። አሳሹ መጀመሪያ ጎብኚውን ይጠይቃል።",
+        "property": "localNetwork"
       }
     ]
   }

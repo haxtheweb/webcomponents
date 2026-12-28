@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "ਸਵਾਲ",
-        "description": "ਉਪਭੋਗਤਾਵਾਂ ਦੇ ਜਵਾਬ ਦੇਣ ਲਈ ਸਵਾਲ।"
+        "description": "ਉਪਭੋਗਤਾਵਾਂ ਦੇ ਜਵਾਬ ਦੇਣ ਲਈ ਸਵਾਲ।",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "ਬੇਤਰਤੀਬ ਕਰੋ",
-        "description": "ਜਵਾਬਾਂ ਨੂੰ ਗਤੀਸ਼ੀਲ ਰੂਪ ਵਿੱਚ ਬੇਤਰਤੀਬ ਕਰੋ।"
+        "description": "ਜਵਾਬਾਂ ਨੂੰ ਗਤੀਸ਼ੀਲ ਰੂਪ ਵਿੱਚ ਬੇਤਰਤੀਬ ਕਰੋ।",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "ਇੱਕ ਜਵਾਬ",
-        "description": "ਸਿਰਫ਼ ਇੱਕ ਜਵਾਬ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।"
+        "description": "ਸਿਰਫ਼ ਇੱਕ ਜਵਾਬ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "ਜਵਾਬ"
+        "title": "ਜਵਾਬ",
+        "properties": [
+          {
+            "title": "ਜਵਾਬ",
+            "property": "label"
+          },
+          {
+            "title": "ਸਹੀ",
+            "description": "ਕੀ ਇਹ ਜਵਾਬ ਸਹੀ ਹੈ।",
+            "property": "correct"
+          },
+          {
+            "title": "ਚਿੱਤਰ",
+            "description": "ਇਸ ਜਵਾਬ ਨਾਲ ਦਿਖਾਇਆ ਚਿੱਤਰ।",
+            "property": "image"
+          },
+          {
+            "title": "ਚਿੱਤਰ ਦਾ Alt ਟੈਕਸਟ",
+            "description": "ਚਿੱਤਰ ਲਈ ਵਿਕਲਪਿਕ ਲਿਖਤ।",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ਸਮੇਟਣਯੋਗ",
-        "description": "ਇਸ ਸਵਾਲ ਨੂੰ ਖੁੱਲ੍ਹਣ ਅਤੇ ਬੰਦ ਹੋਣ ਵਾਲੀ ਕਤਾਰ ਵਜੋਂ ਦਿਖਾਓ। ਇੱਕ ਨੂੰ ਖੋਲ੍ਹਣ ਨਾਲ ਇਸ ਦੇ ਕੋਲ ਦੇ ਹੋਰ ਸਮੇਟਣਯੋਗ ਸਵਾਲ ਬੰਦ ਹੋ ਜਾਂਦੇ ਹਨ।"
+        "description": "ਇਸ ਸਵਾਲ ਨੂੰ ਖੁੱਲ੍ਹਣ ਅਤੇ ਬੰਦ ਹੋਣ ਵਾਲੀ ਕਤਾਰ ਵਜੋਂ ਦਿਖਾਓ। ਇੱਕ ਨੂੰ ਖੋਲ੍ਹਣ ਨਾਲ ਇਸ ਦੇ ਕੋਲ ਦੇ ਹੋਰ ਸਮੇਟਣਯੋਗ ਸਵਾਲ ਬੰਦ ਹੋ ਜਾਂਦੇ ਹਨ।",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ਸਮੇਟ ਕੇ ਸ਼ੁਰੂ ਕਰੋ",
-        "description": "ਸਮੇਟਣਯੋਗ ਹੋਣ 'ਤੇ, ਸਿਰਫ਼ ਸਵਾਲ ਅਤੇ ਇਸ ਦੀ ਸਥਿਤੀ ਦਿਖਾਉਣ ਵਾਲੀ ਬੰਦ ਕਤਾਰ ਵਜੋਂ ਸ਼ੁਰੂ ਕਰੋ।"
+        "description": "ਸਮੇਟਣਯੋਗ ਹੋਣ 'ਤੇ, ਸਿਰਫ਼ ਸਵਾਲ ਅਤੇ ਇਸ ਦੀ ਸਥਿਤੀ ਦਿਖਾਉਣ ਵਾਲੀ ਬੰਦ ਕਤਾਰ ਵਜੋਂ ਸ਼ੁਰੂ ਕਰੋ।",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "ਗ੍ਰੇਡਿੰਗ ਫਾਰਮੈਟ",
-        "description": "OER Schema: ਇਸ ਮੁਲਾਂਕਣ ਲਈ ਗ੍ਰੇਡਿੰਗ ਫਾਰਮੈਟ (ਜਿਵੇਂ ਅੰਕ, ਅੱਖਰ, ਪ੍ਰਤੀਸ਼ਤ, ਪੂਰਤੀ)।"
+        "description": "OER Schema: ਇਸ ਮੁਲਾਂਕਣ ਲਈ ਗ੍ਰੇਡਿੰਗ ਫਾਰਮੈਟ (ਜਿਵੇਂ ਅੰਕ, ਅੱਖਰ, ਪ੍ਰਤੀਸ਼ਤ, ਪੂਰਤੀ)।",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "ਸਿੱਖਣ ਦਾ ਉਦੇਸ਼",
-        "description": "OER Schema: ਇਸ ਮੁਲਾਂਕਣ ਨਾਲ ਜੁੜਿਆ ਸਿੱਖਣ ਦਾ ਉਦੇਸ਼।"
+        "description": "OER Schema: ਇਸ ਮੁਲਾਂਕਣ ਨਾਲ ਜੁੜਿਆ ਸਿੱਖਣ ਦਾ ਉਦੇਸ਼।",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ਕੁਇਜ਼ ਦਾ ਨਾਮ",
-        "description": "ਵਿਸ਼ਲੇਸ਼ਣ ਪ੍ਰਣਾਲੀਆਂ ਵਿੱਚ xAPI ਪਛਾਣ ਲਈ ਵਰਤਿਆ ਕੁਇਜ਼ ਨਾਮ।"
+        "description": "ਵਿਸ਼ਲੇਸ਼ਣ ਪ੍ਰਣਾਲੀਆਂ ਵਿੱਚ xAPI ਪਛਾਣ ਲਈ ਵਰਤਿਆ ਕੁਇਜ਼ ਨਾਮ।",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ਕੋਰਸ",
-        "description": "OER Schema: ਉਹ ਕੋਰਸ ਜਿਸ ਲਈ ਇਹ ਮੁਲਾਂਕਣ ਹੈ।"
+        "description": "OER Schema: ਉਹ ਕੋਰਸ ਜਿਸ ਲਈ ਇਹ ਮੁਲਾਂਕਣ ਹੈ।",
+        "property": "forCourse"
       }
     ]
   }

@@ -63,5 +63,10 @@
   "comingSoon": "Di demeke nêzîk de",
   "trendsTitle": "Meyl",
   "trendsBody": "Peyv û rûpel bi demê re, û ji venêrîna dawî ve çi guheriye.",
-  "byTopPageHint": "Rûpelên li serê xêzkirinê, bi her tiştê di binê wan de"
+  "byTopPageHint": "Rûpelên li serê xêzkirinê, bi her tiştê di binê wan de",
+  "needsServer": "Pêdiviya wê bi serverê heye",
+  "trendsHint": "Guhertinên di navbera skanên tevahiya malperê de, rojê yek",
+  "measurePages": "Rûpel",
+  "measureWords": "Peyv",
+  "measureParagraphs": "Paragraf"
 }

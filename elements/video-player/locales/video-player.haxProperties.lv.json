@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Avots",
-        "description": "Šīs multivides URL."
+        "description": "Šīs multivides URL.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Nosaukums",
-        "description": "Nosaukums, kas parādīts zem video."
+        "description": "Nosaukums, kas parādīts zem video.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Plakāta attēls",
-        "description": "Plakāta attēla URL."
+        "description": "Plakāta attēla URL.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Slēptie subtitri",
+        "description": "Subtitru faila URL. Lai pievienotu vairāk valodu, notīriet šo lauku, vēlreiz atlasiet video un norādiet visus failus sadaļā „Teksta celiņi”.",
+        "property": "track"
+      },
+      {
         "title": "Teksta celiņi",
-        "description": "Slēptie titri, subtitri, apraksti un citi video teksta celiņi."
+        "description": "Slēptie titri, subtitri, apraksti un citi video teksta celiņi.",
+        "properties": [
+          {
+            "title": "Celiņa fails",
+            "description": "Celiņa faila URL (WebVTT formātā).",
+            "property": "src"
+          },
+          {
+            "title": "Etiķete",
+            "description": "Celiņa etiķete (piem., 'Angļu', 'Spāņu', 'Audioapraksts').",
+            "property": "label"
+          },
+          {
+            "title": "Valodas kods",
+            "description": "Divu burtu valodas kods (piem., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Celiņa tips",
+            "description": "Teksta celiņa tips.",
+            "options": {
+              "subtitles": "Subtitri",
+              "captions": "Titri",
+              "descriptions": "Apraksti",
+              "chapters": "Nodaļas",
+              "metadata": "Metadati"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Sākuma laiks",
-        "description": "Sākt video noteiktā laikā (sekundēs)."
+        "description": "Sākt video noteiktā laikā (sekundēs).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Beigu laiks",
-        "description": "Beigt video noteiktā laikā (sekundēs), nepieciešams sākuma laiks."
+        "description": "Beigt video noteiktā laikā (sekundēs), nepieciešams sākuma laiks.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Iespējot mācību režīmu",
-        "description": "Atspējo ātro patīšanu uz priekšu un atpakaļ."
+        "description": "Atspējo ātro patīšanu uz priekšu un atpakaļ.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Noņemt pogu Atvērt YouTube",
-        "description": "Noņem pogu video atvēršanai YouTube."
+        "description": "Noņem pogu video atvēršanai YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Iekļaut kopīgošanas saiti?",
-        "description": "Nodrošina saiti video kopīgošanai."
+        "description": "Nodrošina saiti video kopīgošanai.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Paslēpt laikspiedolus",
-        "description": "Paslēpt laikspiedolus transkripcijā."
+        "description": "Paslēpt laikspiedolus transkripcijā.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Paslēpt transkripciju",
-        "description": "Pēc noklusējuma paslēpt transkripciju."
+        "description": "Pēc noklusējuma paslēpt transkripciju.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Audioapraksta celiņš",
-        "description": "Audioapraksta celiņa (MP3 faila) URL, kas sniedz vizuālo elementu stāstījumu."
+        "description": "Audioapraksta celiņa (MP3 faila) URL, kas sniedz vizuālo elementu stāstījumu.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Akcenta krāsa",
-        "description": "(novecojis) Izvēlieties atskaņotāja akcenta krāsu."
+        "description": "(novecojis) Izvēlieties atskaņotāja akcenta krāsu.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Norāda, vai izmantot CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Atļaut atskaņošanu fonā",
-        "description": "Turpināt atskaņošanu, kad pārlūka cilne zaudē fokusu."
+        "description": "Turpināt atskaņošanu, kad pārlūka cilne zaudē fokusu.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Tumšais motīvs transkripcijai",
-        "description": "Iespējot tumšo motīvu transkripcijai."
+        "description": "Iespējot tumšo motīvu transkripcijai.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Atspējot interaktivitāti",
-        "description": "Atspējot interaktīvo režīmu, kas padara transkripciju noklikšķināmu."
+        "description": "Atspējot interaktīvo režīmu, kas padara transkripciju noklikšķināmu.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Valoda",
-        "description": "Multivides valoda."
+        "description": "Multivides valoda.",
+        "property": "lang"
       }
     ]
   }

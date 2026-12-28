@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Prezio-zerrenda",
+    "description": "Gauzak eta haien prezioak, inprimatutako menu baten moduan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Izenburua",
+        "description": "Zerrendaren atal honen izena, adibidez Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Izenburuaren azpiko lerroa",
+        "description": "Barruko guztiari dagokion zerbait, adibidez Pizza guztiak 14 hazbetekoak dira.",
+        "property": "intro"
+      },
+      {
+        "title": "Zutabeak",
+        "description": "Bi zutabe pantaila zabaletan.",
+        "options": {
+          "1": "Bat",
+          "2": "Bi"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

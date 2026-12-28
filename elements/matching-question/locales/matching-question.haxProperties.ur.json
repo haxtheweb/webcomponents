@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "سوال",
-        "description": "صارفین کے لیے سوال۔ ڈراپ اہداف نشان زد کریں، پھر اگلے ہدف تک جوابات درج کریں۔"
+        "description": "صارفین کے لیے سوال۔ ڈراپ اہداف نشان زد کریں، پھر اگلے ہدف تک جوابات درج کریں۔",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "جوابات"
+        "title": "جوابات",
+        "properties": [
+          {
+            "title": "ہدف",
+            "property": "correct"
+          },
+          {
+            "title": "لیبل",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "سمیٹنے کے قابل",
-        "description": "اس سوال کو ایک ایسی قطار کے طور پر دکھائیں جو کھلتی اور بند ہوتی ہے۔ ایک کو کھولنے سے اس کے ساتھ والے دوسرے سمیٹنے کے قابل سوالات بند ہو جاتے ہیں۔"
+        "description": "اس سوال کو ایک ایسی قطار کے طور پر دکھائیں جو کھلتی اور بند ہوتی ہے۔ ایک کو کھولنے سے اس کے ساتھ والے دوسرے سمیٹنے کے قابل سوالات بند ہو جاتے ہیں۔",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمٹی ہوئی حالت میں شروع کریں",
-        "description": "سمیٹنے کے قابل ہونے پر، ایک بند قطار کے طور پر شروع کریں جو صرف سوال اور اس کی حالت دکھائے۔"
+        "description": "سمیٹنے کے قابل ہونے پر، ایک بند قطار کے طور پر شروع کریں جو صرف سوال اور اس کی حالت دکھائے۔",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "درجہ بندی کا فارمیٹ",
-        "description": "OER Schema: اس جانچ کا درجہ بندی فارمیٹ (مثلاً پوائنٹس، حرفی گریڈ، فیصد، تکمیل)۔"
+        "description": "OER Schema: اس جانچ کا درجہ بندی فارمیٹ (مثلاً پوائنٹس، حرفی گریڈ، فیصد، تکمیل)۔",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "تعلیمی مقصد",
-        "description": "OER Schema: اس جانچ سے وابستہ تعلیمی مقصد۔"
+        "description": "OER Schema: اس جانچ سے وابستہ تعلیمی مقصد۔",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "کوئز کا نام",
-        "description": "تجزیاتی نظاموں میں xAPI شناخت کے لیے استعمال ہونے والا کوئز کا نام۔"
+        "description": "تجزیاتی نظاموں میں xAPI شناخت کے لیے استعمال ہونے والا کوئز کا نام۔",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: وہ کورس جس کے لیے یہ جانچ ہے۔"
+        "description": "OER Schema: وہ کورس جس کے لیے یہ جانچ ہے۔",
+        "property": "forCourse"
       }
     ]
   }

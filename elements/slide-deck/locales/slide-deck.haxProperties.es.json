@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifiesto de la presentación",
-        "description": "Suelta un archivo .pptx y se convertirá automáticamente en una presentación de diapositivas. El campo se establece en la ruta del deck.json resultante."
+        "description": "Suelta un archivo .pptx y se convertirá automáticamente en una presentación de diapositivas. El campo se establece en la ruta del deck.json resultante.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narración",
-        "description": "Graba o sube lo que dices sobre cada diapositiva, con un archivo de subtítulos WebVTT opcional. Deja vacía una diapositiva si se explica sola."
+        "description": "Graba o sube lo que dices sobre cada diapositiva, con un archivo de subtítulos WebVTT opcional. Deja vacía una diapositiva si se explica sola.",
+        "properties": [
+          {
+            "title": "Diapositiva",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "Grábalo aquí o sube un mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Archivo de subtítulos (WebVTT)",
+            "description": "Opcional: subtítulos sincronizados de un archivo .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Segundos en diapositivas sin narración",
-        "description": "Cuánto tiempo permanece una diapositiva sin grabación cuando se reproduce la clase. 10 si se deja vacío."
+        "description": "Cuánto tiempo permanece una diapositiva sin grabación cuando se reproduce la clase. 10 si se deja vacío.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Diseño de la narración",
         "description": "Dónde se sitúa el reproductor de narración: debajo de la diapositiva, o a su lado en pantallas anchas y en pantalla completa. Los estudiantes pueden cambiarlo desde Diseño.",
         "options": {
           "below": "Debajo de la diapositiva",
           "side": "Junto a la diapositiva"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID de la presentación",
-        "description": "Solo es necesario cuando una página contiene más de una presentación, para que los enlaces a diapositivas sigan siendo distintos"
+        "description": "Solo es necesario cuando una página contiene más de una presentación, para que los enlaces a diapositivas sigan siendo distintos",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Permitir descarga",
-        "description": "Muestra un botón de descarga del archivo de PowerPoint original en los controles del reproductor"
+        "description": "Muestra un botón de descarga del archivo de PowerPoint original en los controles del reproductor",
+        "property": "downloadable"
       }
     ]
   }

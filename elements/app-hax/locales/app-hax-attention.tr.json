@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Site indirmesi durdu",
   "jobProgress": "{title}: ilerleme",
   "nothingShownHidden": "İlgilenmeniz gereken bir şey yok ({count} gizli)",
-  "onlyNews": "İlgilenmeniz gereken bir şey yok. Yenilikler'de yeni: {count}"
+  "onlyNews": "İlgilenmeniz gereken bir şey yok. Yenilikler'de yeni: {count}",
+  "stalePages": "{count} sayfa {days} gündür kaydedilmedi",
+  "stalePagesOne": "1 sayfa {days} gündür kaydedilmedi",
+  "brokenLinks": "{count} dış bağlantı çalışmaz oldu",
+  "brokenLinksOne": "1 dış bağlantı çalışmaz oldu"
 }

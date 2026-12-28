@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Хронология исеме",
-        "description": "Вакыт сызыгы өчен исем."
+        "description": "Вакыт сызыгы өчен исем.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Вакыт сызыгы тасвирламасы",
-        "description": "Вакыт сызыгын тасвирлаучы ихтыяри текст."
+        "description": "Вакыт сызыгын тасвирлаучы ихтыяри текст.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Вакыт сызыгы вакыйгалары",
-        "description": "Вакыт сызыгындагы вакыйгалар"
+        "description": "Вакыт сызыгындагы вакыйгалар",
+        "properties": [
+          {
+            "title": "Вакыйга башлыгы",
+            "description": "Вакыйганың башлыгы.",
+            "property": "heading"
+          },
+          {
+            "title": "Вакыйга тәфсилләре",
+            "description": "Вакыйга тәфсилләре язылган төп текст.",
+            "property": "details"
+          },
+          {
+            "title": "Вакыйга рәсеме",
+            "description": "Рәсемнең юлы.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Вакыйга рәсеменең alt тексты",
+            "description": "Рәсемнең alt тексты (үтемлелек өчен).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Ассызык төсе",
-        "description": "Өстәмә ассызык төсе."
+        "description": "Өстәмә ассызык төсе.",
+        "property": "accentColor"
       }
     ]
   }

@@ -59,5 +59,13 @@
   "titleGeneric": "Općenito",
   "titleOk": "Izgleda u redu",
   "filesList": "Popis datoteka web-mjesta",
-  "inFilesList": "Na popisu datoteka web-mjesta"
+  "inFilesList": "Na popisu datoteka web-mjesta",
+  "rebuilding": "Ponovna izgradnja…",
+  "rebuildDone": "Ponovno izgrađeno. Izmijenjene stranice: {n}.",
+  "rebuildDoneOne": "Ponovno izgrađeno. Izmijenjena 1 stranica.",
+  "rebuildSame": "Popis na svakoj stranici već je bio ispravan.",
+  "rebuildFailed": "Indeks nije bilo moguće ponovno izgraditi.",
+  "minutesNote": "YouTube videozapisi: {n} od {total}",
+  "minutesNotAsked": "YouTube videozapisi još nisu potraženi",
+  "noYoutube": "Nema YouTube videozapisa za provjeru"
 }

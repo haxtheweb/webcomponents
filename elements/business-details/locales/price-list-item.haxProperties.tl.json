@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Item sa listahan ng presyo",
+    "description": "Isang bagay at ang presyo nito."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pangalan",
+        "description": "Ang tawag dito.",
+        "property": "name"
+      },
+      {
+        "title": "Presyo",
+        "description": "Gaya ng dapat mabasa: $14, mula $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Tala",
+        "description": "Maikling salita pagkatapos ng pangalan, gaya ng vegetarian o maanghang.",
+        "property": "note"
+      },
+      {
+        "title": "Ubos na",
+        "description": "Nananatili sa listahan, na may guhit.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

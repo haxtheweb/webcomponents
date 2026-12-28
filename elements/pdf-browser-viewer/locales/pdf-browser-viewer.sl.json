@@ -6,5 +6,7 @@
   "exitFullScreen": "Izhod iz celozaslonskega načina",
   "notSupported": "Kaže, da vaš spletni brskalnik ni nastavljen za prikaz datotek PDF. Brez skrbi, samo",
   "notSupportedLink": "kliknite tukaj, da prenesete datoteko PDF.",
-  "download": "Prenesi"
+  "download": "Prenesi",
+  "opensOutside": "Ta PDF se odpre na svoji strani.",
+  "openPdf": "Odpri PDF"
 }

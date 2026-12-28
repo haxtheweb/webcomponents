@@ -8,5 +8,18 @@
   "search": "Axtar",
   "toggleDarkMode": "Qaranlıq rejimi aç/bağla",
   "pageNavigation": "Səhifə naviqasiyası",
-  "lastUpdated": "Son yeniləmə"
+  "lastUpdated": "Son yeniləmə",
+  "viewFullPhoto": "Fotoya tam ölçüdə bax",
+  "moreFrom": "{title} bölməsindən daha çox",
+  "filterLinks": "Keçidləri süz",
+  "noMatches": "Uyğun keçid yoxdur.",
+  "slideLeft": "Əvvəlki slayd",
+  "slideRight": "Növbəti slayd",
+  "slideUp": "Bir səviyyə yuxarı",
+  "slideDown": "Bir səviyyə aşağı",
+  "slideCount": "Slayd {at} / {of}",
+  "linkedFrom": "Bura keçid verənlər",
+  "linksTo": "Keçid verdikləri",
+  "noLinks": "Hələ heç nə yoxdur.",
+  "connections": "Əlaqələr"
 }

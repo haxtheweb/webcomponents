@@ -63,5 +63,10 @@
   "comingSoon": "În curând",
   "trendsTitle": "Tendințe",
   "trendsBody": "Cuvinte și pagini în timp și ce s-a modificat de la ultima scanare.",
-  "byTopPageHint": "Paginile din vârful structurii, cu tot ce se află sub ele"
+  "byTopPageHint": "Paginile din vârful structurii, cu tot ce se află sub ele",
+  "needsServer": "Necesită un server",
+  "trendsHint": "Schimbări între scanările întregului site, una pe zi",
+  "measurePages": "Pagini",
+  "measureWords": "Cuvinte",
+  "measureParagraphs": "Paragrafe"
 }

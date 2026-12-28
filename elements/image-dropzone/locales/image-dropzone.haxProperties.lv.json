@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Attēls",
-        "description": "Attēls, uz kura izglītojamie novieto etiķetes."
+        "description": "Attēls, uz kura izglītojamie novieto etiķetes.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatīvais teksts",
-        "description": "Apraksta attēlu cilvēkiem, kuri to nevar redzēt. Neatklājiet, kur jānovieto etiķetes."
+        "description": "Apraksta attēlu cilvēkiem, kuri to nevar redzēt. Neatklājiet, kur jānovieto etiķetes.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Attēla virsraksts",
-        "description": "Īss redzams attēla virsraksts, kas tiek rādīts virs tā."
+        "description": "Īss redzams attēla virsraksts, kas tiek rādīts virs tā.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Jautājums",
-        "description": "Kas izglītojamajiem jādara ar etiķetēm."
+        "description": "Kas izglītojamajiem jādara ar etiķetēm.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etiķetes un zonas",
-        "description": "Katrs vienums ir etiķete, ko izglītojamie var novietot. Piešķiriet etiķetei zonas nosaukumu, lai tās zona parādītos attēlā; etiķete bez zonas nosaukuma ir lieka un nekur nepieder. Zonu skaitļi ir procentos no attēla."
+        "description": "Katrs vienums ir etiķete, ko izglītojamie var novietot. Piešķiriet etiķetei zonas nosaukumu, lai tās zona parādītos attēlā; etiķete bez zonas nosaukuma ir lieka un nekur nepieder. Zonu skaitļi ir procentos no attēla.",
+        "properties": [
+          {
+            "title": "Etiķete",
+            "description": "Teksts, ko izglītojamie novieto.",
+            "property": "label"
+          },
+          {
+            "title": "Zonas nosaukums",
+            "description": "Kā ekrāna lasītāji sauc šīs etiķetes zonu, piemēram, „Augšējā josla”. Aprakstiet, kur tā atrodas, nevis kas tajā jāliek. Atstājiet tukšu papildu etiķetei.",
+            "property": "zone"
+          },
+          {
+            "title": "No kreisās (%)",
+            "description": "Zonas attālums no attēla kreisās malas.",
+            "property": "x"
+          },
+          {
+            "title": "No augšas (%)",
+            "description": "Zonas attālums no attēla augšējās malas.",
+            "property": "y"
+          },
+          {
+            "title": "Platums (%)",
+            "description": "Zonas platums.",
+            "property": "width"
+          },
+          {
+            "title": "Augstums (%)",
+            "description": "Zonas augstums.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Paraksts",
-        "description": "Neobligāts paraksts, kas tiek rādīts zem attēla."
+        "description": "Neobligāts paraksts, kas tiek rādīts zem attēla.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Mēģinājumi",
-        "description": "Cik reižu izglītojamais var pārbaudīt. 0 nozīmē neierobežoti."
+        "description": "Cik reižu izglītojamais var pārbaudīt. 0 nozīmē neierobežoti.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Jaukt etiķetes",
-        "description": "Rādīt etiķetes katrā apmeklējumā citā secībā."
+        "description": "Rādīt etiķetes katrā apmeklējumā citā secībā.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Sakļaujams",
-        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi."
+        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Sākt sakļautu",
-        "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai jautājumu un tā statusu."
+        "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai jautājumu un tā statusu.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vērtēšanas formāts",
-        "description": "OER Schema: šī vērtējuma vērtēšanas formāts (piemēram, punkti, atzīme ar burtu, procenti, izpilde)."
+        "description": "OER Schema: šī vērtējuma vērtēšanas formāts (piemēram, punkti, atzīme ar burtu, procenti, izpilde).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mācību mērķis",
-        "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis."
+        "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testa nosaukums",
-        "description": "Testa nosaukums, ko izmanto xAPI identifikācijai analītikas sistēmās."
+        "description": "Testa nosaukums, ko izmanto xAPI identifikācijai analītikas sistēmās.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurss",
-        "description": "OER Schema: kurss, kuram šis vērtējums paredzēts."
+        "description": "OER Schema: kurss, kuram šis vērtējums paredzēts.",
+        "property": "forCourse"
       }
     ]
   }

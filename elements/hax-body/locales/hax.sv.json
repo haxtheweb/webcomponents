@@ -152,6 +152,8 @@
   "typeForQuickActions": "Skriv '/' för snabbåtgärder",
   "addBlockHere": "Lägg till ett block här (/)",
   "leaveEditingHint": "Redigering. Tab drar in text. För att lämna redigeringsytan trycker du på Escape och sedan Tab.",
+  "blockAdded": "{block} har lagts till",
+  "blocksAdded": "Tillagda block: {count}",
   "uploadSuccessful": "Uppladdningen lyckades!",
   "cantHandleLinkType": "Tyvärr vet HAX inte hur den typen av länk ska hanteras än.",
   "pickHowToPresent": "Välj hur {type} ska presenteras",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Mallen \"{title}\" har sparats med 1 fil ({where})",
   "templateSavedInWithFiles": "Mallen \"{title}\" har sparats med {count} filer ({where})",
   "templateSavedInWithoutFiles": "Mallen \"{title}\" har sparats ({where}), men inte dess filer: {message}",
-  "uploadTooLarge": "filen är {size} MB, och den här webbplatsen tar emot filer på upp till {max} MB"
+  "uploadTooLarge": "filen är {size} MB, och den här webbplatsen tar emot filer på upp till {max} MB",
+  "whatShouldHappenWithImages": "Vad ska hända med de här bilderna?",
+  "imagesDropCancelled": "Bilderna laddades upp till webbplatsens filer men placerades inte på sidan.",
+  "noBlocksMatch": "Inga block matchar ”{text}”",
+  "blocksShown": "Visade block: {count}",
+  "openFolderTitle": "Öppna mapp",
+  "openFolder": "Öppna mappen {name}",
+  "folderEmpty": "Den här mappen är tom. Släpp filer ovanför för att ladda upp dem hit.",
+  "folderFiles": "{n} filer",
+  "uploadToFolder": "Ladda upp till mappen"
 }

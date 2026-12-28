@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "צאָל ביז װעלכער צו ציילן"
+        "title": "צאָל ביז װעלכער צו ציילן",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "פֿאַר דער צאָל"
+        "title": "פֿאַר דער צאָל",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "נאָך דער צאָל"
+        "title": "נאָך דער צאָל",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "װערטער אַנשטאָט אַ צאָל"
+        "title": "אָפּטיילער פֿון טויזנטער (למשל אַ קאָמע)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "װאָס עס ציילט"
+        "title": "װערטער אַנשטאָט אַ צאָל",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "געשיכטע־אַדרעס אויף hax.cloud (stories/ee450a19)"
+        "title": "װאָס עס ציילט",
+        "property": "label"
+      },
+      {
+        "title": "געשיכטע־אַדרעס אויף hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

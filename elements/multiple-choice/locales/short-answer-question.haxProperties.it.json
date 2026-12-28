@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Domanda",
-        "description": "Domanda a cui gli utenti devono rispondere."
+        "description": "Domanda a cui gli utenti devono rispondere.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Risposte possibili"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Nome del quiz",
-        "description": "Nome del quiz passato per l'identificazione di questo elemento negli ambienti basati su xAPI"
+        "title": "Risposte possibili",
+        "properties": [
+          {
+            "title": "Risposta",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Comprimibile",
-        "description": "Mostra questa domanda come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto."
-      },
-      {
-        "property": "collapsed",
-        "title": "Inizia compresso",
-        "description": "Se comprimibile, parte come una riga chiusa che mostra solo la domanda e il suo stato."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Nascondi le risposte nella pagina",
-        "description": "Solo per esercitazione. Salva ogni risposta come hash, così non compare nel sorgente della pagina. Gli studenti possono comunque indovinare le risposte da un piccolo insieme, quindi non usarlo mai per lavori valutati. Le risposte salvate appaiono come punti nell'editor; digita una nuova risposta per sostituirne una."
+        "description": "Solo per esercitazione. Salva ogni risposta come hash, così non compare nel sorgente della pagina. Gli studenti possono comunque indovinare le risposte da un piccolo insieme, quindi non usarlo mai per lavori valutati. Le risposte salvate appaiono come punti nell'editor; digita una nuova risposta per sostituirne una.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Comprimibile",
+        "description": "Mostra questa domanda come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Inizia compresso",
+        "description": "Se comprimibile, parte come una riga chiusa che mostra solo la domanda e il suo stato.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Nome del quiz",
+        "description": "Nome del quiz passato per l'identificazione di questo elemento negli ambienti basati su xAPI",
+        "property": "quizName"
       }
     ]
   }

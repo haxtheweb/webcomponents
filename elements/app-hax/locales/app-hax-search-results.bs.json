@@ -6,6 +6,9 @@
   "next": "Sljedeće",
   "nextSites": "Sljedeći sajtovi",
   "viewNextSites": "Prikaži sljedeće sajtove u karuselu",
+  "sitesShown": "Prikazano sajtova: {count}",
+  "sitesFailed": "Vaše sajtove nije bilo moguće učitati.",
+  "tryAgain": "Pokušaj ponovo",
   "noResults": "Nema rezultata",
   "noResultsCreateNewSite": "Nema rezultata, napravite novi sajt!",
   "noArchivedSites": "Nema arhiviranih sajtova"

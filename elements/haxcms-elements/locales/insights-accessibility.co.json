@@ -107,5 +107,8 @@
   "wcagChecksHint": "Verificazioni di e pagine arregistrate è di i parametri di u situ",
   "wcag22Caption": "Criterii di successu WCAG 2.2 AA",
   "fileMissing": "Schedariu mancante",
-  "fileMissingReason": "U schedariu d'imagine ùn hè statu trovu à st'indirizzu. Caricatelu in Schedarii o currighjite l'indirizzu nant'à a pagina."
+  "fileMissingReason": "U schedariu d'imagine ùn hè statu trovu à st'indirizzu. Caricatelu in Schedarii o currighjite l'indirizzu nant'à a pagina.",
+  "captionsYoutubeNote": "video cù sottutituli; verificate quelli automatichi",
+  "captionsNotAsked": "micca ancu circati",
+  "noYoutube": "nisuna video YouTube à circà"
 }

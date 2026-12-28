@@ -138,5 +138,7 @@
   "undoAction": "Болдырмау: {action}",
   "undone": "Болдырылмады: {action}",
   "unlockedPage": "{title} құлпы ашылды",
-  "withSubpages": "{count} ішкі бетімен"
+  "withSubpages": "{count} ішкі бетімен",
+  "pageCountOne": "1 бет",
+  "unpublished": "Жарияланбаған"
 }

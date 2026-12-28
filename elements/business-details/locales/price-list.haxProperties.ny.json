@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Mndandanda wa mitengo",
+    "description": "Zinthu ndi mitengo yake, zokonzedwa ngati menyu yosindikizidwa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Mutu",
+        "description": "Dzina la gawo ili la mndandanda, monga Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Mzere pansi pa mutu",
+        "description": "Chinthu choona pa zonse zili mmenemo, monga Ma pizza onse ndi mainchesi 14.",
+        "property": "intro"
+      },
+      {
+        "title": "Mizere yoyima",
+        "description": "Mizere yoyima iwiri pa masikirini otakata.",
+        "options": {
+          "1": "Umodzi",
+          "2": "Iwiri"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

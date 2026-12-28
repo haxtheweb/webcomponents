@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Cenrādis",
+    "description": "Lietas un to cenas, izkārtotas kā drukātā ēdienkartē."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Virsraksts",
+        "description": "Šīs saraksta daļas nosaukums, piemēram, „Picas”.",
+        "property": "heading"
+      },
+      {
+        "title": "Rinda zem virsraksta",
+        "description": "Kaut kas, kas attiecas uz visu šajā daļā, piemēram, „Visas picas ir 14 collas”.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolonnas",
+        "description": "Divas kolonnas platos ekrānos.",
+        "options": {
+          "1": "Viena",
+          "2": "Divas"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

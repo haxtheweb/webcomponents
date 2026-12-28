@@ -56,5 +56,7 @@
   "siteArchived": "Сомона бойгонӣ шуд: {title}",
   "restoreSiteTitle": "{title} барқарор шавад?",
   "restoreSiteMessage": "{title} ба сомонаҳои фаъоли шумо бармегардад.",
-  "restoreSiteConfirm": "Барқарор кардани сомона"
+  "restoreSiteConfirm": "Барқарор кардани сомона",
+  "changeAddress": "Тағйир додани нишонӣ",
+  "siteAddressChanged": "Нишонӣ тағйир ёфт: {title}"
 }

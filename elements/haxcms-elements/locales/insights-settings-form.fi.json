@@ -1,0 +1,9 @@
+{
+  "save": "Tallenna",
+  "saving": "Tallennetaan…",
+  "useDefaults": "Käytä oletuksia",
+  "saved": "Tallennettu",
+  "saveFailed": "Näitä asetuksia ei voitu tallentaa.",
+  "wholeNumber": "{label}: kokonaisluku väliltä {min}–{max}",
+  "daysOption": "{n} päivää"
+}

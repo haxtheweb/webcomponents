@@ -6,5 +6,7 @@
   "exitFullScreen": "Esce da u schermu sanu",
   "notSupported": "Pare chì u vostru navigatore web ùn hè micca cunfiguratu per mostrà i schedarii PDF. Nisun prublemu, basta",
   "notSupportedLink": "cliccà quì per scaricà u schedariu PDF.",
-  "download": "Scaricà"
+  "download": "Scaricà",
+  "opensOutside": "Stu PDF s’apre in a so propia pagina.",
+  "openPdf": "Apre u PDF"
 }

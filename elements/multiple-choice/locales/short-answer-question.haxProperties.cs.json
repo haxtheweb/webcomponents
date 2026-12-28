@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Otázka",
-        "description": "Otázka, na kterou mají uživatelé odpovědět."
+        "description": "Otázka, na kterou mají uživatelé odpovědět.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Možné odpovědi"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Název kvízu",
-        "description": "Název kvízu předávaný pro identifikaci této položky v prostředích řízených xAPI"
+        "title": "Možné odpovědi",
+        "properties": [
+          {
+            "title": "Odpověď",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Sbalitelné",
-        "description": "Zobrazit tuto otázku jako řádek, který se otevírá a zavírá. Otevřením jedné se zavřou ostatní sbalitelné otázky vedle ní."
-      },
-      {
-        "property": "collapsed",
-        "title": "Začít sbalené",
-        "description": "Pokud je sbalitelné, začne jako zavřený řádek zobrazující pouze otázku a její stav."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Skrýt odpovědi na stránce",
-        "description": "Pouze k procvičování. Každou odpověď uloží jako hash, takže není ve zdrojovém kódu stránky. Studenti mohou odpovědi z malé množiny stále uhodnout, proto to nikdy nepoužívejte pro hodnocenou práci. Uložené odpovědi se v editoru zobrazují jako tečky; zadáním nové odpovědi ji nahradíte."
+        "description": "Pouze k procvičování. Každou odpověď uloží jako hash, takže není ve zdrojovém kódu stránky. Studenti mohou odpovědi z malé množiny stále uhodnout, proto to nikdy nepoužívejte pro hodnocenou práci. Uložené odpovědi se v editoru zobrazují jako tečky; zadáním nové odpovědi ji nahradíte.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Sbalitelné",
+        "description": "Zobrazit tuto otázku jako řádek, který se otevírá a zavírá. Otevřením jedné se zavřou ostatní sbalitelné otázky vedle ní.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Začít sbalené",
+        "description": "Pokud je sbalitelné, začne jako zavřený řádek zobrazující pouze otázku a její stav.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Název kvízu",
+        "description": "Název kvízu předávaný pro identifikaci této položky v prostředích řízených xAPI",
+        "property": "quizName"
       }
     ]
   }

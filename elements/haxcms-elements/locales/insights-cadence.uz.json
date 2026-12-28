@@ -2,6 +2,7 @@
   "keyNumbers": "Asosiy raqamlar",
   "flow": "Oqim",
   "flowNote": "beshta qismdan, {n} ta dars boʻylab",
+  "flowNoteOne": "/ 5 qism, 1 ta darsda",
   "cadences": "Yakunlanadigan darslar",
   "cadencesNote": "haqiqiy kadans bilan tugaydi",
   "rests": "Pauzalar",

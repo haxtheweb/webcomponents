@@ -36,5 +36,9 @@
   "close": "Ýap",
   "levelInfo": "Maglumat",
   "levelWarn": "Duýduryş",
-  "levelError": "Ýalňyşlyk"
+  "levelError": "Ýalňyşlyk",
+  "leaveTitle": "Ýatda saklanmadyk üýtgeşmeler bilen çykylsynmy?",
+  "leaveText": "Bu ekranda üýtgeden zatlaryňyz ýatda saklanmady.",
+  "stay": "Galmak",
+  "discardAndLeave": "Üýtgeşmeleri ýatyr"
 }

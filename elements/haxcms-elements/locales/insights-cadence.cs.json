@@ -2,6 +2,7 @@
   "keyNumbers": "Klíčová čísla",
   "flow": "Plynulost",
   "flowNote": "z pěti částí, napříč lekcemi: {n}",
+  "flowNoteOne": "z pěti částí v 1 lekci",
   "cadences": "Lekce, které se uzavírají",
   "cadencesNote": "končí autentickou kadencí",
   "rests": "Pauzy",

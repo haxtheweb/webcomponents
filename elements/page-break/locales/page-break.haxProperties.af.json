@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Titel wat in die tema en eerste opskrif gewys word."
+        "description": "Titel wat in die tema en eerste opskrif gewys word.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tipe",
         "description": "Visuele bladsykonteks-etiket.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Navorsing",
           "watch": "Kyk",
           "write": "Skryf"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Etikette",
-        "description": "Kommageskeide lys van etikette."
+        "description": "Kommageskeide lys van etikette.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Skakel-URL",
-        "description": "Herlei-URL wat in plaas van bladsyinhoud gewys word."
+        "description": "Herlei-URL wat in plaas van bladsyinhoud gewys word.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Skakelteiken",
         "description": "Maak skakels in dieselfde venster of 'n nuwe venster oop.",
         "options": {
           "_self": "Dieselfde venster",
           "_blank": "Nuwe venster"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Gepubliseer",
-        "description": "Besoekers sien slegs gepubliseerde bladsye. As jy publikasie terugtrek, word hierdie bladsy en elke bladsy daaronder vir besoekers versteek, ook in kieslyste; aangemelde redigeerders sien dit steeds."
+        "description": "Besoekers sien slegs gepubliseerde bladsye. As jy publikasie terugtrek, word hierdie bladsy en elke bladsy daaronder vir besoekers versteek, ook in kieslyste; aangemelde redigeerders sien dit steeds.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Versteek in kieslys",
-        "description": "Laat hierdie bladsy uit kieslyste en navigasie. Anders as om te ontpubliseer, bly die bladsy publiek en maak oop vir enigiemand met sy URL."
+        "description": "Laat hierdie bladsy uit kieslyste en navigasie. Anders as om te ontpubliseer, bly die bladsy publiek en maak oop vir enigiemand met sy URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Sluit bladsy",
-        "description": "Keer veranderinge aan hierdie bladsy (inhoud, publikasiestatus, skrapping) totdat dit ontsluit word. Verander nie wie dit kan sien nie."
+        "description": "Keer veranderinge aan hierdie bladsy (inhoud, publikasiestatus, skrapping) totdat dit ontsluit word. Verander nie wie dit kan sien nie.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Oorheers outomatiese slak",
-        "description": "Sluit die slak teen outomatiese bywerkings gebaseer op titel of ouer."
+        "description": "Sluit die slak teen outomatiese bywerkings gebaseer op titel of ouer.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Pad",
-        "description": "URL-slak vir hierdie bladsy."
+        "description": "URL-slak vir hierdie bladsy.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Beskrywing",
-        "description": "Beskrywing wat in versamelings en soekenjinoptimalisering gebruik word."
+        "description": "Beskrywing wat in versamelings en soekenjinoptimalisering gebruik word.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Media wat die bladsy verteenwoordig, gebruik in sommige temas en aansigte."
+        "description": "Media wat die bladsy verteenwoordig, gebruik in sommige temas en aansigte.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Versteek bladsytitel",
-        "description": "Die bladsytitel wys by verstek. Versteek dit wanneer die bladsy met sy eie opskrif begin, soos 'n hoofbanier."
-      },
-      {
-        "property": "icon",
-        "title": "Ikoon",
-        "description": "Ikoon wat met hierdie bladsy op die werf geassosieer word."
-      },
-      {
-        "property": "accentColor",
-        "title": "Aksentkleur",
-        "description": "Kleur wat met hierdie bladsy op die werf geassosieer word."
-      },
-      {
-        "property": "noderefs",
-        "title": "Verwante inhoud",
-        "description": "Bladsye verwant aan hierdie bladsy."
-      },
-      {
-        "property": "parent",
-        "title": "Ouer",
-        "description": "Pad van die ouerbladsy."
-      },
-      {
-        "property": "imageFraming",
         "title": "Banieromraming",
-        "description": "Hoe die media by elke skermgrootte in die tema se banier sit, in temas wat dit as 'n banier wys."
+        "description": "Hoe die media by elke skermgrootte in die tema se banier sit, in temas wat dit as 'n banier wys.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Versteek bladsytitel",
+        "description": "Die bladsytitel wys by verstek. Versteek dit wanneer die bladsy met sy eie opskrif begin, soos 'n hoofbanier.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikoon",
+        "description": "Ikoon wat met hierdie bladsy op die werf geassosieer word.",
+        "property": "icon"
+      },
+      {
+        "title": "Aksentkleur",
+        "description": "Kleur wat met hierdie bladsy op die werf geassosieer word.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Verwante inhoud",
+        "description": "Bladsye verwant aan hierdie bladsy.",
+        "properties": [
+          {
+            "title": "Bladsy",
+            "description": "Verwante bladsy.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Entiteitstipe",
         "description": "Verstek is bladsy tensy anders gestel.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomie",
           "taxonomyTerm": "Taksonomieterm",
           "region": "Streek"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Bladsytema",
-        "description": "Oorheers die tema slegs vir hierdie bladsy."
+        "description": "Oorheers die tema slegs vir hierdie bladsy.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Outeur",
-        "description": "Gebruikersnaam van die laaste persoon wat hierdie bladsy gewysig het."
-      },
-      {
-        "property": "description",
-        "title": "Beskrywing",
-        "description": "Beskrywing gebruik in versamelings en soekenjinoptimalisering."
-      },
-      {
-        "property": "icon",
-        "title": "Ikoon",
-        "description": "Ikoon wat met hierdie bladsy op die werf geassosieer word."
-      },
-      {
-        "property": "accentColor",
-        "title": "Aksentkleur",
-        "description": "Kleur wat met hierdie bladsy op die werf geassosieer word."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Versteek in kieslys",
-        "description": "Versteek hierdie bladsy uit kieslyste terwyl die URL behou word."
-      },
-      {
-        "property": "order",
-        "title": "Volgorde",
-        "description": "Volgorde relatief tot susterbladsye."
+        "description": "Gebruikersnaam van die laaste persoon wat hierdie bladsy gewysig het.",
+        "property": "author"
       }
     ]
   }

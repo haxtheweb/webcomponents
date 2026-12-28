@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Opdrachtkop"
+        "title": "Opdrachtkop",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Opdracht",
-        "description": "De prompt op it startskerm."
+        "description": "De prompt op it startskerm.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Konsepten",
-        "description": "Goeden wurde pakt, minne wurde oerspringe."
+        "description": "Goeden wurde pakt, minne wurde oerspringe.",
+        "properties": [
+          {
+            "title": "Namme",
+            "property": "label"
+          },
+          {
+            "title": "Goed of min",
+            "options": {
+              "good": "Goed",
+              "bad": "Min"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Wêrom't it goed of min is",
+            "description": "Wurdt toand as it personaazje it tsjinkomt en nochris yn de gearfetting.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Runlingte yn sekonden",
-        "description": "Likernôch hoe lang de run duorret op normale snelheid."
+        "description": "Likernôch hoe lang de run duorret op normale snelheid.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Nei it spultsje",
-        "description": "Opsjoneel. Ferfangt it kopiearfak foar de prompt op it einpaniel troch jo eigen ynhâld, lykas in folgjende stap of in keppeling."
+        "description": "Opsjoneel. Ferfangt it kopiearfak foar de prompt op it einpaniel troch jo eigen ynhâld, lykas in folgjende stap of in keppeling.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Ekstra knoppen nei it spultsje",
-        "description": "Opsjoneel. Knoppen of keppelingen njonken Nochris spylje op it einpaniel."
+        "description": "Opsjoneel. Knoppen of keppelingen njonken Nochris spylje op it einpaniel.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Figuerseed",
-        "description": "Hokker tekst dan ek. Deselde seed makket altyd itselde figuer. Dit is deselde seed dy't de HAX-avatar brûkt."
+        "description": "Hokker tekst dan ek. Deselde seed makket altyd itselde figuer. Dit is deselde seed dy't de HAX-avatar brûkt.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Brûk it figuer fan de oanmelde persoan",
-        "description": "As immen oanmeld is by HAX, sjocht it figuer der út as harren eigen avatar. Elkenien oars sjocht de seed hjirboppe."
+        "description": "As immen oanmeld is by HAX, sjocht it figuer der út as harren eigen avatar. Elkenien oars sjocht de seed hjirboppe.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Figuerhoed",
         "options": {
           "none": "Gjin",
@@ -62,40 +80,41 @@
           "party": "Feest",
           "pirate": "Piraat",
           "watermelon": "Wettermeloen"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Slagingsskoare",
-        "description": "In getal fan 0 oant 1. Stjoerd mei it foltôgingsgebeurtenis as slagingsdrompel."
+        "description": "In getal fan 0 oant 1. Stjoerd mei it foltôgingsgebeurtenis as slagingsdrompel.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Einkop"
+        "title": "Einkop",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Einberjocht"
+        "title": "Einberjocht",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Rigel boppe de prompt"
+        "title": "Rigel boppe de prompt",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Prompt om te kopiearjen"
+        "title": "Prompt om te kopiearjen",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spultsjenamme",
-        "description": "Neamt dit spultsje yn foartgongsgebeurtenissen en OER Schema-markup."
+        "description": "Neamt dit spultsje yn foartgongsgebeurtenissen en OER Schema-markup.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spultsje-id",
-        "description": "Opsjoneel. Skiedt dit spultsje fan oaren op de side yn foartgongsgebeurtenissen."
+        "description": "Opsjoneel. Skiedt dit spultsje fan oaren op de side yn foartgongsgebeurtenissen.",
+        "property": "gameId"
       }
     ]
   }

@@ -8,5 +8,18 @@
   "search": "Хайх",
   "toggleDarkMode": "Харанхуй горим солих",
   "pageNavigation": "Хуудасны навигаци",
-  "lastUpdated": "Сүүлд шинэчилсэн"
+  "lastUpdated": "Сүүлд шинэчилсэн",
+  "viewFullPhoto": "Зургийг бүтнээр үзэх",
+  "moreFrom": "{title}-ээс өөр",
+  "filterLinks": "Холбоос шүүх",
+  "noMatches": "Тохирох холбоос алга.",
+  "slideLeft": "Өмнөх слайд",
+  "slideRight": "Дараагийн слайд",
+  "slideUp": "Нэг түвшин дээш",
+  "slideDown": "Нэг түвшин доош",
+  "slideCount": "{of} слайдын {at}-р слайд",
+  "linkedFrom": "Үүн рүү холбосон",
+  "linksTo": "Үүнээс холбосон",
+  "noLinks": "Одоогоор юу ч алга.",
+  "connections": "Холбоосууд"
 }

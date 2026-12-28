@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Número ata o que contar"
+        "title": "Número ata o que contar",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Antes do número"
+        "title": "Antes do número",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Despois do número"
+        "title": "Despois do número",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Palabras en vez dun número"
+        "title": "Separador de milleiros (por exemplo, unha coma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Que conta"
+        "title": "Palabras en vez dun número",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Enderezo da historia en hax.cloud (stories/ee450a19)"
+        "title": "Que conta",
+        "property": "label"
+      },
+      {
+        "title": "Enderezo da historia en hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

@@ -13,5 +13,10 @@
   "sendHelpSite": "Mở một issue mới trong kho mã của trang web này. Bạn có thể xem lại trước khi gửi.",
   "sendHelpHax": "Mở một issue mới trong haxtheweb/issues. Bạn có thể xem lại trước khi gửi.",
   "already": "Đã được báo cáo?",
-  "picked": "Đã chọn: {what}"
+  "picked": "Đã chọn: {what}",
+  "move": "Di chuyển bảng này",
+  "moveHelp": "Kéo để di chuyển. Phím mũi tên cũng di chuyển được; phím Home đưa về chỗ cũ.",
+  "collapse": "Thu gọn bảng này",
+  "expand": "Mở rộng bảng này",
+  "lensesOff": "Các lớp kính đang tắt nên trang hoạt động như thường. Bật chúng lên để chọn các phần của trang."
 }

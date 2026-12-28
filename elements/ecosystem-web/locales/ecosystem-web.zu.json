@@ -37,6 +37,7 @@
   "schema": "Izivumelwano ze-schema",
   "rel": "Ubudlelwano",
   "dragHint": "Hudula ukuze unyakazise · ncinza noma Ctrl + skrola ukuze usondeze",
+  "tileKeys": "Okhiye bemicibisholo basuka ethayeleni baye ethayeleni",
   "prerelease": "Ngaphambi kokukhishwa",
   "planned": "Kuhleliwe",
   "gap": "Igebe",

@@ -36,5 +36,9 @@
   "close": "Mbyll",
   "levelInfo": "Info",
   "levelWarn": "Paralajmërim",
-  "levelError": "Gabim"
+  "levelError": "Gabim",
+  "leaveTitle": "Të dilni me ndryshime të paruajtura?",
+  "leaveText": "Ajo që ndryshuat në këtë ekran nuk është ruajtur.",
+  "stay": "Qëndro",
+  "discardAndLeave": "Hidh ndryshimet"
 }

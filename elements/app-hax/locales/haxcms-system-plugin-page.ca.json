@@ -36,5 +36,9 @@
   "close": "Tanca",
   "levelInfo": "Informació",
   "levelWarn": "Avís",
-  "levelError": "Error"
+  "levelError": "Error",
+  "leaveTitle": "Vols sortir amb canvis sense desar?",
+  "leaveText": "El que has canviat en aquesta pantalla no s'ha desat.",
+  "stay": "Queda't",
+  "discardAndLeave": "Descarta els canvis"
 }

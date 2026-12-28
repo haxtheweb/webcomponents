@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Vendndodhja e biznesit",
+    "description": "Adresa, një lidhje për udhëzime rruge dhe një hartë. Ndjek bllokun Të dhënat e biznesit."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titulli",
+        "description": "Shfaqet mbi adresë.",
+        "property": "heading"
+      },
+      {
+        "title": "Mos e përfshi hartën",
+        "description": "Shfaq vetëm adresën dhe udhëzimet e rrugës.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

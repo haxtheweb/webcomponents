@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Наслов"
+        "title": "Наслов",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Датум на почеток"
+        "title": "Датум на почеток",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Датум на крај (изборно)"
+        "title": "Датум на крај (изборно)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Поврзани вештини",
-        "description": "Изберете го копчето + за да започнете да додавате вештини"
+        "description": "Изберете го копчето + за да започнете да додавате вештини",
+        "properties": [
+          {
+            "title": "Вештина",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

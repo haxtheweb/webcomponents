@@ -87,5 +87,13 @@
   "remindersText": "Meabhrúcháin do leathanaigh nár baineadh leo le {days} lá.",
   "remindersTextYear": "Meabhrúcháin do leathanaigh nár baineadh leo le bliain.",
   "timelineDatesHint": "Ón uair a rinneadh gach leathanach agus a athraíodh é go deireanach",
-  "noDatedChanges": "Níl aon athruithe dátaithe fós"
+  "noDatedChanges": "Níl aon athruithe dátaithe fós",
+  "needsServer": "Teastaíonn freastalaí",
+  "remindersHelp": "Insíonn an clog ar do bhinse oibre duit nuair nár sábháladh leathanaigh fhoilsithe leis an bhfad seo.",
+  "remindLabel": "Cuir i gcuimhne dom faoi leathanaigh nár sábháladh le",
+  "remindOff": "Riamh",
+  "remind90": "3 mhí",
+  "remind180": "6 mhí",
+  "remind365": "Bliain",
+  "remind730": "2 bhliain"
 }

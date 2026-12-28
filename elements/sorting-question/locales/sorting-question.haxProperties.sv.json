@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Fråga",
-        "description": "Frågerubrik."
+        "description": "Frågerubrik.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Layout",
         "description": "Lista: svar staplade i rader. Bildkort: en rad kort som radbryts, vart och ett med sin bild och knappar för att flytta tidigare / senare.",
         "options": {
           "": "Lista",
           "cards": "Bildkort"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Svar",
-        "description": "Svarsordningen anger den korrekta sekvensen."
+        "description": "Svarsordningen anger den korrekta sekvensen.",
+        "properties": [
+          {
+            "title": "Svar",
+            "property": "label"
+          },
+          {
+            "title": "Bild",
+            "description": "Bild som visas med det här svaret.",
+            "property": "image"
+          },
+          {
+            "title": "Bildens alt-text",
+            "description": "Alternativ text för bilden.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Hopfällbar",
-        "description": "Visa den här frågan som en rad som öppnas och stängs. När du öppnar en stängs de andra hopfällbara frågorna bredvid."
+        "description": "Visa den här frågan som en rad som öppnas och stängs. När du öppnar en stängs de andra hopfällbara frågorna bredvid.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Börja hopfälld",
-        "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status."
+        "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bedömningsformat",
-        "description": "OER Schema: bedömningsformat för den här bedömningen (t.ex. poäng, betyg, procent, slutförande)."
+        "description": "OER Schema: bedömningsformat för den här bedömningen (t.ex. poäng, betyg, procent, slutförande).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lärandemål",
-        "description": "OER Schema: lärandemål som hör till den här bedömningen."
+        "description": "OER Schema: lärandemål som hör till den här bedömningen.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Quizets namn",
-        "description": "Quiznamn som används för xAPI-identifiering i analyssystem."
+        "description": "Quiznamn som används för xAPI-identifiering i analyssystem.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs som den här bedömningen är avsedd för."
+        "description": "OER Schema: kurs som den här bedömningen är avsedd för.",
+        "property": "forCourse"
       }
     ]
   }

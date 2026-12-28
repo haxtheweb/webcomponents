@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Mata-duree",
-        "description": "Maqaa tarree. Akka mallattoo garee saanduqota mallattoo tti sagaleen dubbifama."
+        "description": "Maqaa tarree. Akka mallattoo garee saanduqota mallattoo tti sagaleen dubbifama.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Wantoota",
-        "description": "Wanti tokkoon tokkoon saanduqa mallattoo ti. Wantoonni mallatteeffaman ykn dhaamsaman dubbistootaan jijjiiramuu hin danda'an."
+        "description": "Wanti tokkoon tokkoon saanduqa mallattoo ti. Wantoonni mallatteeffaman ykn dhaamsaman dubbistootaan jijjiiramuu hin danda'an.",
+        "properties": [
+          {
+            "title": "Maqaa",
+            "property": "label"
+          },
+          {
+            "title": "Duraanuu mallattaa'eera",
+            "description": "Akka xumurameetti cufamee agarsiifama.",
+            "property": "checked"
+          },
+          {
+            "title": "Kan dhaabbate",
+            "description": "Ni agarsiifama garuu dubbistoonni jijjiiruu hin danda'an.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Lakkoofsifame",
-        "description": "Tarree tuqaalee mannaa tarree lakkoofsaa agarsiisi."
+        "description": "Tarree tuqaalee mannaa tarree lakkoofsaa agarsiisi.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Haala",
         "description": "Akka stop-note waliin walsimuuf halluuwwan jijjiira.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Mirkaneessa",
           "warning": "Akeekkachiisa",
           "stop": "Dhaabi"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID kuusaa",
-        "description": "ID addaa guddina dubbisaa meeshaa isaa irratti yaadachuuf fayyadu. Ofumaan uumama; guddina tarreewwan gidduu qooddachuuf ykn haaraa jalqabuuf qofa jijjiiri."
+        "description": "ID addaa guddina dubbisaa meeshaa isaa irratti yaadachuuf fayyadu. Ofumaan uumama; guddina tarreewwan gidduu qooddachuuf ykn haaraa jalqabuuf qofa jijjiiri.",
+        "property": "storageId"
       }
     ]
   }

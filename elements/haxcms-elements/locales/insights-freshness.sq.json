@@ -87,5 +87,13 @@
   "remindersText": "Kujtesa për faqet e paprekura prej {days} ditësh.",
   "remindersTextYear": "Kujtesa për faqet e paprekura prej një viti.",
   "timelineDatesHint": "Nga kur u krijua dhe u ndryshua për herë të fundit çdo faqe",
-  "noDatedChanges": "Ende pa ndryshime me datë"
+  "noDatedChanges": "Ende pa ndryshime me datë",
+  "needsServer": "Kërkon një server",
+  "remindersHelp": "Zilja në bankën tuaj të punës ju lajmëron kur faqet e publikuara nuk janë ruajtur për kaq kohë.",
+  "remindLabel": "Më kujto për faqet e paruajtura për",
+  "remindOff": "Kurrë",
+  "remind90": "3 muaj",
+  "remind180": "6 muaj",
+  "remind365": "Një vit",
+  "remind730": "2 vjet"
 }

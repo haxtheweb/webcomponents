@@ -138,5 +138,7 @@
   "undoAction": "დაბრუნება: {action}",
   "undone": "დაბრუნდა: {action}",
   "unlockedPage": "{title} განიბლოკა",
-  "withSubpages": "{count} ქვეგვერდით"
+  "withSubpages": "{count} ქვეგვერდით",
+  "pageCountOne": "1 გვერდი",
+  "unpublished": "გამოუქვეყნებელი"
 }

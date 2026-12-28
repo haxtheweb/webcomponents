@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontrolle të faqeve të ruajtura dhe cilësimeve të sajtit",
   "wcag22Caption": "Kriteret e suksesit WCAG 2.2 AA",
   "fileMissing": "Skedari mungon",
-  "fileMissingReason": "Skedari i imazhit nuk u gjet në këtë adresë. Ngarkojeni te Skedarët ose korrigjoni adresën në faqe."
+  "fileMissingReason": "Skedari i imazhit nuk u gjet në këtë adresë. Ngarkojeni te Skedarët ose korrigjoni adresën në faqe.",
+  "captionsYoutubeNote": "video me titra; kontrolloni ato automatike",
+  "captionsNotAsked": "ende të pakërkuara",
+  "noYoutube": "asnjë video YouTube për t’u kërkuar"
 }

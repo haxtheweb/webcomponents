@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Titulli i misionit"
+        "title": "Titulli i misionit",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Misioni",
-        "description": "Kërkesa në ekranin e fillimit."
+        "description": "Kërkesa në ekranin e fillimit.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Konceptet",
-        "description": "Të mirat kapen, të këqijat kapërcehen."
+        "description": "Të mirat kapen, të këqijat kapërcehen.",
+        "properties": [
+          {
+            "title": "Emri",
+            "property": "label"
+          },
+          {
+            "title": "I mirë apo i keq",
+            "options": {
+              "good": "I mirë",
+              "bad": "I keq"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Pse është mirë apo keq",
+            "description": "Shfaqet kur personazhi e takon dhe përsëri në përmbledhjen në fund.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Kohëzgjatja e vrapimit në sekonda",
-        "description": "Afërsisht sa zgjat vrapimi me shpejtësi normale."
+        "description": "Afërsisht sa zgjat vrapimi me shpejtësi normale.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Pas lojës",
-        "description": "Opsionale. Zëvendëson kutinë e kopjimit të kërkesës në panelin e fundit me përmbajtjen tënde, si një hap tjetër ose një lidhje."
+        "description": "Opsionale. Zëvendëson kutinë e kopjimit të kërkesës në panelin e fundit me përmbajtjen tënde, si një hap tjetër ose një lidhje.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Butona shtesë pas lojës",
-        "description": "Opsionale. Butona ose lidhje që shfaqen pranë Luaj përsëri në panelin e fundit."
+        "description": "Opsionale. Butona ose lidhje që shfaqen pranë Luaj përsëri në panelin e fundit.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Fara e personazhit",
-        "description": "Çdo tekst. E njëjta farë krijon gjithmonë të njëjtin personazh. Kjo është e njëjta farë që përdor avatari i HAX."
+        "description": "Çdo tekst. E njëjta farë krijon gjithmonë të njëjtin personazh. Kjo është e njëjta farë që përdor avatari i HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Përdor personazhin e personit të identifikuar",
-        "description": "Kur dikush është identifikuar në HAX, personazhi duket si avatari i tij. Të gjithë të tjerët shohin farën më sipër."
+        "description": "Kur dikush është identifikuar në HAX, personazhi duket si avatari i tij. Të gjithë të tjerët shohin farën më sipër.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Kapela e personazhit",
         "options": {
           "none": "Asnjë",
@@ -62,40 +80,41 @@
           "party": "Festë",
           "pirate": "Pirat",
           "watermelon": "Shalqi"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Pikët për kalim",
-        "description": "Një numër nga 0 në 1. Dërgohet me ngjarjen e progresit të përfunduar si prag suksesi."
+        "description": "Një numër nga 0 në 1. Dërgohet me ngjarjen e progresit të përfunduar si prag suksesi.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Titulli i përfundimit"
+        "title": "Titulli i përfundimit",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Mesazhi i përfundimit"
+        "title": "Mesazhi i përfundimit",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Rreshti mbi kërkesë"
+        "title": "Rreshti mbi kërkesë",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Kërkesa për t'u kopjuar"
+        "title": "Kërkesa për t'u kopjuar",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Emri i lojës",
-        "description": "I jep emër kësaj loje në ngjarjet e progresit dhe në shënimin OER Schema."
+        "description": "I jep emër kësaj loje në ngjarjet e progresit dhe në shënimin OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID e lojës",
-        "description": "Opsionale. E dallon këtë lojë nga të tjerat në faqe në ngjarjet e progresit."
+        "description": "Opsionale. E dallon këtë lojë nga të tjerat në faqe në ngjarjet e progresit.",
+        "property": "gameId"
       }
     ]
   }

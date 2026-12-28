@@ -1,0 +1,15 @@
+{
+  "hours": "営業時間",
+  "visit": "ご来店",
+  "contact": "お問い合わせ",
+  "openUntil": "{time} まで営業中",
+  "opensToday": "営業時間外（{time} に開店）",
+  "opensTomorrow": "営業時間外（明日 {time} に開店）",
+  "opensOn": "営業時間外（{day} {time} に開店）",
+  "closed": "閉店中",
+  "getDirections": "経路を調べる",
+  "mapOf": "{place} の地図",
+  "nothingYet": "このページかフッターに「店舗情報」ブロックを追加すると、その内容がここに表示されます。",
+  "readReviews": "レビューを読む",
+  "readReviewsOn": "{site} のレビューを読む"
+}

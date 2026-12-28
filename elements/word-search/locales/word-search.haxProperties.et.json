@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Pealkiri",
-        "description": "Mida õppijatel palutakse leida, kuvatakse päises."
+        "description": "Mida õppijatel palutakse leida, kuvatakse päises.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Sõnad",
-        "description": "Peidetavad sõnad. Tühikud ja kirjavahemärgid jäetakse ruudustikust välja. Sõnad, mis ei mahu, loetletakse muutmise ajal ja jäetakse õppijate jaoks välja."
+        "description": "Peidetavad sõnad. Tühikud ja kirjavahemärgid jäetakse ruudustikust välja. Sõnad, mis ei mahu, loetletakse muutmise ajal ja jäetakse õppijate jaoks välja.",
+        "properties": [
+          {
+            "title": "Sõna",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Ruudustiku suurus",
-        "description": "Tähti külje kohta, 4 kuni 16. Jäta tühjaks, et sobitada kõige pikema sõnaga (kuni 12). Üle 12 kerib telefonis külgsuunas."
+        "description": "Tähti külje kohta, 4 kuni 16. Jäta tühjaks, et sobitada kõige pikema sõnaga (kuni 12). Üle 12 kerib telefonis külgsuunas.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Diagonaalsed sõnad",
-        "description": "Peida sõnu ka diagonaalselt. Raskem."
+        "description": "Peida sõnu ka diagonaalselt. Raskem.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Tagurpidi sõnad",
-        "description": "Peida ka tagurpidi kirjutatud sõnu. Raskem."
+        "description": "Peida ka tagurpidi kirjutatud sõnu. Raskem.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Rõhuvärv",
-        "description": "Valikuline värv päise sildile, valitud esimesele tähele ja nupule."
+        "description": "Valikuline värv päise sildile, valitud esimesele tähele ja nupule.",
+        "property": "accentColor"
       }
     ]
   }

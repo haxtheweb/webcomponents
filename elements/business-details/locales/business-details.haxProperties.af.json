@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Besigheidsbesonderhede",
+    "description": "Ure, adres, foon en bestelskakel van ’n klein besigheid. Plaas dit een keer in die voetskrif en dit wys op elke bladsy."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Besigheidsnaam",
+        "description": "Die naam op die uithangbord.",
+        "property": "name"
+      },
+      {
+        "title": "Soort besigheid",
+        "description": "Sê vir soekenjins wat dit is.",
+        "options": {
+          "LocalBusiness": "Plaaslike besigheid",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Kafee of koffiewinkel",
+          "Bakery": "Bakkery",
+          "BarOrPub": "Kroeg of pub",
+          "Store": "Winkel",
+          "HairSalon": "Haarsalon of barbier",
+          "AutoRepair": "Motorherstelwerk",
+          "ExerciseGym": "Gimnasium of ateljee",
+          "HomeAndConstructionBusiness": "Huisdienste",
+          "ProfessionalService": "Professionele diens"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Ure",
+        "description": "Dae, dan tye, met ’n kommapunt tussen inskrywings: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Gebruik ’n komma vir twee oopmaaktye op een dag.",
+        "property": "hours"
+      },
+      {
+        "title": "Tydsone",
+        "description": "Waar die ure gehou word, soos America/New_York. Word gebruik om te sê of dit nou oop is.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Foon",
+        "description": "Word gewys soos geskryf, en skakel wanneer daarop getik word.",
+        "property": "phone"
+      },
+      {
+        "title": "E-pos",
+        "description": "’n Adres waarheen mense kan skryf.",
+        "property": "email"
+      },
+      {
+        "title": "Straatadres",
+        "description": "Nommer en straat.",
+        "property": "street"
+      },
+      {
+        "title": "Stad",
+        "description": "Dorp of stad.",
+        "property": "city"
+      },
+      {
+        "title": "Staat of provinsie",
+        "description": "Soos dit op pos geskryf word.",
+        "property": "region"
+      },
+      {
+        "title": "Poskode",
+        "description": "ZIP- of poskode.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Bestel- of besprekingskakel",
+        "description": "Waar mense bestel, reserveer of bespreek.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Teks van bestelknoppie",
+        "description": "Soos Bestel aanlyn of Bespreek ’n tafel.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Resensieskakel",
+        "description": "Waar mense resensies oor jou lees en los, soos jou bladsy op Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Resensiewerf",
+        "description": "Wat daardie werf genoem word, soos Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

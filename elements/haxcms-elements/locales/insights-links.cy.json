@@ -101,5 +101,14 @@
   "result": "Canlyniad",
   "noProblems": "Atebodd pob dolen allanol a wiriwyd.",
   "noOutsideToCheck": "Dim dolenni allanol i'w gwirio.",
-  "linkFindingsHint": "O'r dolenni ar bob tudalen a chyfeiriadau tudalennau'r wefan"
+  "linkFindingsHint": "O'r dolenni ar bob tudalen a chyfeiriadau tudalennau'r wefan",
+  "needsServer": "Angen gweinydd",
+  "recheckLabel": "Gwirio dolenni allanol eto",
+  "recheckHelp": "Mae'n rhedeg yn y cefndir pan fydd rhywun sy'n gallu golygu'r safle hwn yn ei agor. Mae dolenni a oedd yn gweithio ac a stopiodd yn ymddangos yn y gloch ar y dangosfwrdd.",
+  "recheckOff": "Byth",
+  "recheck7": "Bob wythnos",
+  "recheck30": "Bob mis",
+  "recheck90": "Bob 3 mis",
+  "lastChecked": "Gwiriwyd ddiwethaf {date}",
+  "stoppedOn": "Stopiodd weithio {date}"
 }

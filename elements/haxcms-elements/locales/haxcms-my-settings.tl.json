@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Itapon ang mga pagbabago sa iyong character?",
   "discardCharacterMessage": "May mga hindi naka-save na pagbabago ang iyong character. Kapag isinara ngayon, mananatili ito sa dati.",
   "discardChanges": "Itapon ang mga pagbabago",
-  "keepEditing": "Ituloy ang pag-edit"
+  "keepEditing": "Ituloy ang pag-edit",
+  "language": "Wika",
+  "workbenchLanguage": "Wika ng Workbench",
+  "languageHelp": "Sinusunod ng Workbench ang wika ng iyong browser maliban kung pumili ka rito. May sariling wika ang bawat site, na itinatakda sa mga setting ng SEO nito.",
+  "languageFollowing": "Sinusunod ang wika ng iyong browser.",
+  "useBrowserLanguage": "Gamitin ang wika ng aking browser"
 }

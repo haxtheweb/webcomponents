@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Verwerp jou karakterveranderinge?",
   "discardCharacterMessage": "Jou karakter het veranderinge wat nie gestoor is nie. As jy nou toemaak, bly dit soos dit was.",
   "discardChanges": "Verwerp veranderinge",
-  "keepEditing": "Hou aan redigeer"
+  "keepEditing": "Hou aan redigeer",
+  "language": "Taal",
+  "workbenchLanguage": "Werkbank-taal",
+  "languageHelp": "Die werkbank volg jou blaaier se taal tensy jy hier een kies. Elke werf hou sy eie taal, wat in sy SEO-instellings gestel word.",
+  "languageFollowing": "Volg jou blaaier se taal.",
+  "useBrowserLanguage": "Gebruik my blaaier se taal"
 }

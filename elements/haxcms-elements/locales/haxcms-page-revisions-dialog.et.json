@@ -149,5 +149,10 @@
   "yesterday": "Eile",
   "restoreRecordedMessage": "Lehe redaktsioon taastatud: {title}, versioon ajast {when}",
   "savedWithOtherPages": "Salvestatud koos teiste lehtede muudatustega",
-  "pageNotInSite": "Leht, mida saidil enam pole"
+  "pageNotInSite": "Leht, mida saidil enam pole",
+  "opFile": "Faili muudatus",
+  "addedWordsOne": "+1 sõna",
+  "removedWordsOne": "−1 sõna",
+  "addedLinesOne": "+1 rida",
+  "removedLinesOne": "−1 rida"
 }

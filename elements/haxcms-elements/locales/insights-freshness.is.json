@@ -87,5 +87,13 @@
   "remindersText": "Áminningar fyrir síður sem ekki hefur verið snert við í {days} daga.",
   "remindersTextYear": "Áminningar fyrir síður sem ekki hefur verið snert við í ár.",
   "timelineDatesHint": "Frá því hver síða var búin til og síðast breytt",
-  "noDatedChanges": "Engar dagsettar breytingar enn"
+  "noDatedChanges": "Engar dagsettar breytingar enn",
+  "needsServer": "Þarfnast þjóns",
+  "remindersHelp": "Bjallan á vinnubekknum lætur þig vita þegar birtar síður hafa ekki verið vistaðar svona lengi.",
+  "remindLabel": "Minna mig á síður sem hafa ekki verið vistaðar í",
+  "remindOff": "Aldrei",
+  "remind90": "3 mánuði",
+  "remind180": "6 mánuði",
+  "remind365": "Eitt ár",
+  "remind730": "2 ár"
 }

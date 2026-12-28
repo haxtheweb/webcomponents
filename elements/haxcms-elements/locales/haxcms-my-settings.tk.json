@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Gahrymanyňyzdaky üýtgeşmeler taşlansynmy?",
   "discardCharacterMessage": "Gahrymanyňyzda ýatda saklanmadyk üýtgeşmeler bar. Häzir ýapmak ony öňküsi ýaly galdyrýar.",
   "discardChanges": "Üýtgeşmeleri taşla",
-  "keepEditing": "Redaktirlemegi dowam et"
+  "keepEditing": "Redaktirlemegi dowam et",
+  "language": "Dil",
+  "workbenchLanguage": "Iş stolunyň dili",
+  "languageHelp": "Bu ýerde dil saýlamasaňyz, iş stoly brauzeriňiziň diline eýerýär. Her saýt SEO sazlamalarynda bellenen öz dilini saklaýar.",
+  "languageFollowing": "Brauzeriňiziň diline eýerilýär.",
+  "useBrowserLanguage": "Brauzerimiň dilini ulan"
 }

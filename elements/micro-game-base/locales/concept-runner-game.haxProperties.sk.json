@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Nadpis výpravy"
+        "title": "Nadpis výpravy",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Výprava",
-        "description": "Výzva na úvodnej obrazovke."
+        "description": "Výzva na úvodnej obrazovke.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Pojmy",
-        "description": "Dobré sa chytajú, zlé sa preskakujú."
+        "description": "Dobré sa chytajú, zlé sa preskakujú.",
+        "properties": [
+          {
+            "title": "Názov",
+            "property": "label"
+          },
+          {
+            "title": "Dobré alebo zlé",
+            "options": {
+              "good": "Dobré",
+              "bad": "Zlé"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Prečo je to dobré alebo zlé",
+            "description": "Zobrazí sa, keď sa s tým postava stretne, a znova v zhrnutí.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Dĺžka behu v sekundách",
-        "description": "Približne ako dlho beh trvá pri normálnej rýchlosti."
+        "description": "Približne ako dlho beh trvá pri normálnej rýchlosti.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Po hre",
-        "description": "Voliteľné. Nahradí pole s kopírovaním výzvy na záverečnom paneli vlastným obsahom, napríklad ďalším krokom alebo odkazom."
+        "description": "Voliteľné. Nahradí pole s kopírovaním výzvy na záverečnom paneli vlastným obsahom, napríklad ďalším krokom alebo odkazom.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Ďalšie tlačidlá po hre",
-        "description": "Voliteľné. Tlačidlá alebo odkazy zobrazené vedľa Hrať znova na záverečnom paneli."
+        "description": "Voliteľné. Tlačidlá alebo odkazy zobrazené vedľa Hrať znova na záverečnom paneli.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Základ postavy",
-        "description": "Ľubovoľný text. Rovnaký základ vždy vytvorí rovnakú postavu. Je to ten istý základ, aký používa avatar HAX."
+        "description": "Ľubovoľný text. Rovnaký základ vždy vytvorí rovnakú postavu. Je to ten istý základ, aký používa avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Použiť postavu prihlásenej osoby",
-        "description": "Keď je niekto prihlásený do HAX, postava vyzerá ako jeho vlastný avatar. Ostatní vidia základ uvedený vyššie."
+        "description": "Keď je niekto prihlásený do HAX, postava vyzerá ako jeho vlastný avatar. Ostatní vidia základ uvedený vyššie.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Klobúk postavy",
         "options": {
           "none": "Žiadny",
@@ -62,40 +80,41 @@
           "party": "Párty",
           "pirate": "Pirát",
           "watermelon": "Melón"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Hranica úspešnosti",
-        "description": "Číslo od 0 do 1. Odošle sa s udalosťou dokončenia ako prah úspechu."
+        "description": "Číslo od 0 do 1. Odošle sa s udalosťou dokončenia ako prah úspechu.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Nadpis záveru"
+        "title": "Nadpis záveru",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Záverečná správa"
+        "title": "Záverečná správa",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Riadok nad výzvou"
+        "title": "Riadok nad výzvou",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Výzva na skopírovanie"
+        "title": "Výzva na skopírovanie",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Názov hry",
-        "description": "Pomenuje túto hru v udalostiach priebehu a v značkách OER Schema."
+        "description": "Pomenuje túto hru v udalostiach priebehu a v značkách OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID hry",
-        "description": "Voliteľné. Odlíši túto hru od ostatných na stránke v udalostiach priebehu."
+        "description": "Voliteľné. Odlíši túto hru od ostatných na stránke v udalostiach priebehu.",
+        "property": "gameId"
       }
     ]
   }

@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Resursa URL",
-        "description": "Iegulstamās tīmekļa lapas adrese."
+        "description": "Iegulstamās tīmekļa lapas adrese.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Augstums",
-        "description": "Iegultās lapas augstums."
+        "description": "Iegultās lapas augstums.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Platums",
-        "description": "Iegultās lapas platums."
+        "description": "Iegultās lapas platums.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Laboratorijas piegādātāja fails",
+        "description": "Pārlūka laboratorijai: piegādātāja fails, adrese, kas beidzas ar /.well-known/lab-supplier.json. Pēc tam blokā izmantojiet „Pārbaudīt laboratorijas”, lai izvēlētos vienu. Izglītojamie redz, kas laboratorijai nepieciešams, un paši to sāk.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laboratorija",
+        "description": "Tiek aizpildīts, kad blokā izvēlaties laboratoriju.",
+        "property": "lab"
+      },
+      {
+        "title": "Laboratorijas versija",
+        "description": "Saglabājiet laboratorijai vienu versiju, piemēram, 1.2.0. Atstājiet tukšu, lai izmantotu pašreizējo.",
+        "property": "version"
+      },
+      {
         "title": "Atļaut veidlapas",
-        "description": "Ļaut iegultajai lapai iesniegt veidlapas."
+        "description": "Ļaut iegultajai lapai iesniegt veidlapas.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Atļaut uznirstošos logus",
-        "description": "Ļaut iegultajai lapai atvērt uznirstošos logus un jaunas cilnes."
+        "description": "Ļaut iegultajai lapai atvērt uznirstošos logus un jaunas cilnes.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Atļaut dialoglodziņus",
-        "description": "Ļaut iegultajai lapai rādīt brīdinājuma, apstiprinājuma un drukāšanas dialoglodziņus."
+        "description": "Ļaut iegultajai lapai rādīt brīdinājuma, apstiprinājuma un drukāšanas dialoglodziņus.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Atļaut lejupielādes",
-        "description": "Ļaut iegultajai lapai lejupielādēt failus."
+        "description": "Ļaut iegultajai lapai lejupielādēt failus.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Atļaut lietotnes šajā datorā",
-        "description": "Ļaut iegultajai lapai lūgt piekļuvi lietotnēm apmeklētāja datorā vai tīklā, piemēram, lokālam MI. Pārlūkprogramma vispirms jautā apmeklētājam."
+        "description": "Ļaut iegultajai lapai lūgt piekļuvi lietotnēm apmeklētāja datorā vai tīklā, piemēram, lokālam MI. Pārlūkprogramma vispirms jautā apmeklētājam.",
+        "property": "localNetwork"
       }
     ]
   }

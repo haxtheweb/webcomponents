@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Mufananidzo",
-        "description": "Wedzera mufananidzo kuuchapupu."
+        "description": "Wedzera mufananidzo kuuchapupu.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Zita Rizere",
-        "description": "Zita remunhu ari kupa uchapupu."
+        "description": "Zita remunhu ari kupa uchapupu.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Chinzvimbo kana Basa",
-        "description": "Chinzvimbo kana basa remunhu."
+        "description": "Chinzvimbo kana basa remunhu.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Chirevo",
-        "description": "Chirevo chemunyori weuchapupu."
+        "description": "Chirevo chemunyori weuchapupu.",
+        "slot": ""
+      },
+      {
+        "title": "Nyeredzi",
+        "description": "Nyeredzi dzakapiwa nemunhu, kubva pa1 kusvika pa5. Siya pasina chinhu kana pasina.",
+        "property": "rating"
+      },
+      {
+        "title": "Kwazvakabva",
+        "description": "Saiti kana bepanhau rakatorwa mashoko acho.",
+        "property": "source"
+      },
+      {
+        "title": "Chinongedzo chepekutanga",
+        "description": "Kero yemashoko acho paakatanga kuiswa.",
+        "property": "link"
       }
     ]
   }

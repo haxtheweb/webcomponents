@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "ชื่อเรื่อง"
+        "title": "ชื่อเรื่อง",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "วันที่เริ่มต้น"
+        "title": "วันที่เริ่มต้น",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "วันที่สิ้นสุด (ไม่บังคับ)"
+        "title": "วันที่สิ้นสุด (ไม่บังคับ)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "ทักษะที่เกี่ยวข้อง",
-        "description": "เลือกปุ่ม + เพื่อเริ่มเพิ่มทักษะ"
+        "description": "เลือกปุ่ม + เพื่อเริ่มเพิ่มทักษะ",
+        "properties": [
+          {
+            "title": "ทักษะ",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

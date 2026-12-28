@@ -4,5 +4,6 @@
   "rotateRight": "오른쪽으로 회전",
   "mirrorImage": "이미지 미러링",
   "openInNewWindow": "새 창에서 열기",
-  "imageTools": "이미지 도구"
+  "imageTools": "이미지 도구",
+  "imageViewer": "이미지: 화살표 키로 이동, 더하기와 빼기로 확대/축소"
 }

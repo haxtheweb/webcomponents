@@ -152,6 +152,8 @@
   "typeForQuickActions": "အမြန်လုပ်ဆောင်ချက်များအတွက် '/' ရိုက်ပါ",
   "addBlockHere": "ဤနေရာတွင် ဘလောက်ထည့်ရန် (/)",
   "leaveEditingHint": "တည်းဖြတ်နေသည်။ Tab သည် စာသားကို အတွင်းသို့ တွန်းသည်။ တည်းဖြတ်ဧရိယာမှ ထွက်ရန် Escape နှိပ်ပြီး Tab နှိပ်ပါ။",
+  "blockAdded": "{block} ထည့်ပြီးပါပြီ",
+  "blocksAdded": "ထည့်ပြီးသော ဘလောက်များ- {count}",
   "uploadSuccessful": "အပ်လုဒ် အောင်မြင်ပါပြီ!",
   "cantHandleLinkType": "စိတ်မကောင်းပါ၊ HAX သည် ထိုလင့်ခ် အမျိုးအစားကို မည်သို့ ကိုင်တွယ်ရမည် မသိသေးပါ။",
   "pickHowToPresent": "ဤ {type} ကို မည်သို့ တင်ပြမည် ရွေးပါ",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "ပုံစံခွက် \"{title}\" ကို ဖိုင် 1 ခုဖြင့် သိမ်းပြီးပါပြီ ({where})",
   "templateSavedInWithFiles": "ပုံစံခွက် \"{title}\" ကို ဖိုင် {count} ခုဖြင့် သိမ်းပြီးပါပြီ ({where})",
   "templateSavedInWithoutFiles": "ပုံစံခွက် \"{title}\" ကို သိမ်းပြီးပါပြီ ({where})၊ သို့သော် ၎င်း၏ဖိုင်များကို မသိမ်းနိုင်ပါ: {message}",
-  "uploadTooLarge": "ဖိုင်သည် {size} MB ဖြစ်ပြီး ဤဆိုက်သည် {max} MB အထိသာ လက်ခံပါသည်"
+  "uploadTooLarge": "ဖိုင်သည် {size} MB ဖြစ်ပြီး ဤဆိုက်သည် {max} MB အထိသာ လက်ခံပါသည်",
+  "whatShouldHappenWithImages": "ဤပုံများကို ဘာလုပ်သင့်သလဲ။",
+  "imagesDropCancelled": "ပုံများကို သင့်ဆိုက်ဖိုင်များသို့ တင်ပြီးပါပြီ၊ သို့သော် စာမျက်နှာပေါ်တွင် မထားရသေးပါ။",
+  "noBlocksMatch": "“{text}” နှင့် ကိုက်ညီသော ဘလောက် မရှိပါ",
+  "blocksShown": "ပြထားသော ဘလောက်များ- {count}",
+  "openFolderTitle": "ဖိုင်တွဲ ဖွင့်ရန်",
+  "openFolder": "ဖိုင်တွဲ {name} ကို ဖွင့်ရန်",
+  "folderEmpty": "ဤဖိုင်တွဲ ဗလာဖြစ်နေသည်။ ဤနေရာသို့ တင်ရန် ဖိုင်များကို အပေါ်တွင် ချပါ။",
+  "folderFiles": "ဖိုင် {n} ခု",
+  "uploadToFolder": "ဖိုင်တွဲသို့ တင်ရန်"
 }

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Muat turun laman terhenti",
   "jobProgress": "{title}: kemajuan",
   "nothingShownHidden": "Tiada apa-apa yang memerlukan perhatian anda ({count} disembunyikan)",
-  "onlyNews": "Tiada apa-apa yang memerlukan perhatian anda. Baharu dalam Apa yang baharu: {count}"
+  "onlyNews": "Tiada apa-apa yang memerlukan perhatian anda. Baharu dalam Apa yang baharu: {count}",
+  "stalePages": "{count} halaman tidak disimpan dalam {days} hari",
+  "stalePagesOne": "1 halaman tidak disimpan dalam {days} hari",
+  "brokenLinks": "{count} pautan luar berhenti berfungsi",
+  "brokenLinksOne": "1 pautan luar berhenti berfungsi"
 }

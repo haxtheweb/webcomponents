@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "عنوان",
-        "description": "فهرست جو نالو. چيڪ باڪسن جي گروپ جي ليبل طور بلند آواز ۾ پڙهيو وڃي ٿو."
+        "description": "فهرست جو نالو. چيڪ باڪسن جي گروپ جي ليبل طور بلند آواز ۾ پڙهيو وڃي ٿو.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "شيون",
-        "description": "هر شيءِ هڪ چيڪ باڪس آهي. چيڪ ٿيل يا بند ٿيل شيون پڙهندڙ بدلائي نٿا سگهن."
+        "description": "هر شيءِ هڪ چيڪ باڪس آهي. چيڪ ٿيل يا بند ٿيل شيون پڙهندڙ بدلائي نٿا سگهن.",
+        "properties": [
+          {
+            "title": "ليبل",
+            "property": "label"
+          },
+          {
+            "title": "اڳ ئي نشان لڳل",
+            "description": "مڪمل ۽ بند ٿيل طور ڏيکاريو وڃي ٿو.",
+            "property": "checked"
+          },
+          {
+            "title": "غير فعال",
+            "description": "ڏيکاريو وڃي ٿو پر پڙهندڙ ان کي بدلائي نٿا سگهن.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "انگن وارو",
-        "description": "بلٽ واري بدران انگن واري فهرست ڏيکاريو."
+        "description": "بلٽ واري بدران انگن واري فهرست ڏيکاريو.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "حالت",
         "description": "رنگن کي stop-note سان ملائڻ لاءِ بدلائي ٿو.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "تصديق",
           "warning": "خبرداري",
           "stop": "روڪيو"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "اسٽوريج id",
-        "description": "پڙهندڙ جي پيش رفت سندس ڊوائيس تي ياد رکڻ لاءِ منفرد id. پاڻمرادو ٺهيل؛ رڳو فهرستن جي وچ ۾ پيش رفت ونڊڻ يا نئين سر شروع ڪرڻ لاءِ بدلايو."
+        "description": "پڙهندڙ جي پيش رفت سندس ڊوائيس تي ياد رکڻ لاءِ منفرد id. پاڻمرادو ٺهيل؛ رڳو فهرستن جي وچ ۾ پيش رفت ونڊڻ يا نئين سر شروع ڪرڻ لاءِ بدلايو.",
+        "property": "storageId"
       }
     ]
   }

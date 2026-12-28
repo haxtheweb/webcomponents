@@ -1,0 +1,15 @@
+{
+  "hours": "Orari",
+  "visit": "Na vizitoni",
+  "contact": "Kontakt",
+  "openUntil": "Hapur deri në {time}",
+  "opensToday": "Mbyllur, hapet në {time}",
+  "opensTomorrow": "Mbyllur, hapet nesër në {time}",
+  "opensOn": "Mbyllur, hapet {day} në {time}",
+  "closed": "Mbyllur",
+  "getDirections": "Merrni udhëzime rruge",
+  "mapOf": "Harta e {place}",
+  "nothingYet": "Shtoni një bllok Të dhënat e biznesit në këtë faqe ose në fundfaqe, dhe të dhënat e tij shfaqen këtu.",
+  "readReviews": "Lexoni vlerësimet për ne",
+  "readReviewsOn": "Lexoni vlerësimet për ne në {site}"
+}

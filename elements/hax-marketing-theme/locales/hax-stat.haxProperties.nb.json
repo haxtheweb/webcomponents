@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Tall å telle opp til"
+        "title": "Tall å telle opp til",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Før tallet"
+        "title": "Før tallet",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Etter tallet"
+        "title": "Etter tallet",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Ord i stedet for et tall"
+        "title": "Tusenskilletegn (for eksempel et komma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Hva det teller"
+        "title": "Ord i stedet for et tall",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Historieadresse på hax.cloud (stories/ee450a19)"
+        "title": "Hva det teller",
+        "property": "label"
+      },
+      {
+        "title": "Historieadresse på hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

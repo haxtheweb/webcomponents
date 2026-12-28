@@ -149,5 +149,10 @@
   "yesterday": "Inné",
   "restoreRecordedMessage": "Athchóiríodh leasú an leathanaigh: {title}, an leagan ó {when}",
   "savedWithOtherPages": "Sábháilte in éineacht le hathruithe ar leathanaigh eile",
-  "pageNotInSite": "Leathanach nach bhfuil sa suíomh a thuilleadh"
+  "pageNotInSite": "Leathanach nach bhfuil sa suíomh a thuilleadh",
+  "opFile": "Athrú comhaid",
+  "addedWordsOne": "+1 fhocal",
+  "removedWordsOne": "−1 fhocal",
+  "addedLinesOne": "+1 líne",
+  "removedLinesOne": "−1 líne"
 }

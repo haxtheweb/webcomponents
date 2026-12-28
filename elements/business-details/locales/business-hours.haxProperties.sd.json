@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "ڪاروباري ڪلاڪ",
+    "description": "هاڻي کليل آهي يا نه، ۽ هفتي جو شيڊول. ڪاروبار جي تفصيلن واري بلاڪ موجب هلي ٿو."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "سرخي",
+        "description": "ڪلاڪن مٿان ڏيکاريو وڃي ٿو.",
+        "property": "heading"
+      },
+      {
+        "title": "صرف هاڻي کليل يا بند",
+        "description": "هفتو ڇڏي ڏيو.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

@@ -6,5 +6,7 @@
   "exitFullScreen": "Oħroġ mill-iskrin sħiħ",
   "notSupported": "Jidher li l-browser tiegħek mhuwiex ikkonfigurat biex juri fajls PDF. Xejn problema, sempliċement",
   "notSupportedLink": "ikklikkja hawn biex tniżżel il-fajl PDF.",
-  "download": "Niżżel"
+  "download": "Niżżel",
+  "opensOutside": "Dan il-PDF jinfetaħ fil-paġna tiegħu stess.",
+  "openPdf": "Iftaħ il-PDF"
 }

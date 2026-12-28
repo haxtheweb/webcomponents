@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "מונח",
-        "description": "המילה או הביטוי שהקוראים לוחצים עליהם כדי לראות את ההגדרה."
+        "description": "המילה או הביטוי שהקוראים לוחצים עליהם כדי לראות את ההגדרה.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "הגדרה",
-        "description": "ההגדרה המוצגת בעת לחיצה על המונח."
+        "description": "ההגדרה המוצגת בעת לחיצה על המונח.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "חלון צץ",
-        "description": "הצגת ההגדרה בחלון צץ במקום בתוך השורה."
+        "description": "הצגת ההגדרה בחלון צץ במקום בתוך השורה.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "קישורים",
-        "description": "רשימת קישורים משלימים המשויכים למונח זה."
+        "description": "רשימת קישורים משלימים המשויכים למונח זה.",
+        "properties": [
+          {
+            "title": "כותרת הקישור",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

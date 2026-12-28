@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Dades del negoci",
+    "description": "Horari, adreça, telèfon i enllaç de comandes d'un petit negoci. Posa'l una vegada al peu i es mostrarà a totes les pàgines."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nom del negoci",
+        "description": "El nom del rètol.",
+        "property": "name"
+      },
+      {
+        "title": "Tipus de negoci",
+        "description": "Indica als cercadors què és.",
+        "options": {
+          "LocalBusiness": "Negoci local",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Cafè o cafeteria",
+          "Bakery": "Fleca o pastisseria",
+          "BarOrPub": "Bar o pub",
+          "Store": "Botiga",
+          "HairSalon": "Perruqueria o barberia",
+          "AutoRepair": "Taller mecànic",
+          "ExerciseGym": "Gimnàs o estudi",
+          "HomeAndConstructionBusiness": "Serveis per a la llar",
+          "ProfessionalService": "Servei professional"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Horari",
+        "description": "Dies i després hores, amb punt i coma entre les entrades: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Fes servir una coma per a dues franges d'obertura en un mateix dia.",
+        "property": "hours"
+      },
+      {
+        "title": "Fus horari",
+        "description": "La zona on valen els horaris, com ara America/New_York. Serveix per dir si és obert ara.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telèfon",
+        "description": "Es mostra tal com s'escriu i truca quan es toca.",
+        "property": "phone"
+      },
+      {
+        "title": "Correu electrònic",
+        "description": "Una adreça on la gent pugui escriure.",
+        "property": "email"
+      },
+      {
+        "title": "Adreça",
+        "description": "Número i carrer.",
+        "property": "street"
+      },
+      {
+        "title": "Ciutat",
+        "description": "Població o ciutat.",
+        "property": "city"
+      },
+      {
+        "title": "Estat o província",
+        "description": "Tal com s'escriu al correu postal.",
+        "property": "region"
+      },
+      {
+        "title": "Codi postal",
+        "description": "Codi ZIP o postal.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Enllaç de comandes o reserves",
+        "description": "On la gent fa comandes o reserves.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Text del botó de comanda",
+        "description": "Per exemple, Demana en línia o Reserva taula.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Enllaç de ressenyes",
+        "description": "On la gent llegeix i deixa ressenyes sobre tu, com la teva pàgina a Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Lloc de ressenyes",
+        "description": "Com es diu aquest lloc, per exemple, Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

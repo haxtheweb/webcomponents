@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Maonero evatengi vebhizinisi",
+    "description": "Zvakataurwa nevatengi, zvakarongwa parutivi, nechinongedzo chemaonero ako ese. Inotevera bhuroko reRuzivo rwebhizinisi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Musoro",
+        "description": "Unoratidzwa pamusoro pemaonero.",
+        "property": "heading"
+      }
+    ]
+  }
+}

@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imagem",
-        "description": "A imagem em que os alunos colocam os rótulos."
+        "description": "A imagem em que os alunos colocam os rótulos.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Texto alternativo",
-        "description": "Descreve a imagem para pessoas que não podem vê-la. Não revele onde os rótulos vão."
+        "description": "Descreve a imagem para pessoas que não podem vê-la. Não revele onde os rótulos vão.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Título da imagem",
-        "description": "Um título curto visível para a imagem, mostrado acima dela."
+        "description": "Um título curto visível para a imagem, mostrado acima dela.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pergunta",
-        "description": "O que os alunos devem fazer com os rótulos."
+        "description": "O que os alunos devem fazer com os rótulos.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Rótulos e zonas",
-        "description": "Cada item é um rótulo que os alunos podem colocar. Dê a um rótulo um nome de zona para pôr a zona dele na imagem; um rótulo sem nome de zona é um extra que não pertence a lugar nenhum. Os números das zonas são porcentagens da imagem."
+        "description": "Cada item é um rótulo que os alunos podem colocar. Dê a um rótulo um nome de zona para pôr a zona dele na imagem; um rótulo sem nome de zona é um extra que não pertence a lugar nenhum. Os números das zonas são porcentagens da imagem.",
+        "properties": [
+          {
+            "title": "Rótulo",
+            "description": "O texto que os alunos posicionam.",
+            "property": "label"
+          },
+          {
+            "title": "Nome da zona",
+            "description": "Como os leitores de tela chamam a zona deste rótulo, por exemplo, Faixa superior. Descreva onde ela fica, não o que vai nela. Deixe em branco para um rótulo extra.",
+            "property": "zone"
+          },
+          {
+            "title": "Esquerda (%)",
+            "description": "Distância da zona até a borda esquerda da imagem.",
+            "property": "x"
+          },
+          {
+            "title": "Topo (%)",
+            "description": "Distância da zona até a borda superior da imagem.",
+            "property": "y"
+          },
+          {
+            "title": "Largura (%)",
+            "description": "Largura da zona.",
+            "property": "width"
+          },
+          {
+            "title": "Altura (%)",
+            "description": "Altura da zona.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Legenda",
-        "description": "Legenda opcional mostrada abaixo da imagem."
+        "description": "Legenda opcional mostrada abaixo da imagem.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Tentativas",
-        "description": "Quantas vezes um aluno pode verificar. 0 significa ilimitado."
+        "description": "Quantas vezes um aluno pode verificar. 0 significa ilimitado.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Embaralhar rótulos",
-        "description": "Mostrar os rótulos em uma ordem diferente a cada visita."
+        "description": "Mostrar os rótulos em uma ordem diferente a cada visita.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Recolhível",
-        "description": "Mostrar esta pergunta como uma linha que abre e fecha. Abrir uma fecha as outras perguntas recolhíveis ao lado."
+        "description": "Mostrar esta pergunta como uma linha que abre e fecha. Abrir uma fecha as outras perguntas recolhíveis ao lado.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Começar recolhido",
-        "description": "Quando recolhível, começar como uma linha fechada que mostra só a pergunta e o status."
+        "description": "Quando recolhível, começar como uma linha fechada que mostra só a pergunta e o status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato de avaliação",
-        "description": "OER Schema: formato de avaliação desta atividade avaliativa (por ex. pontos, letra, porcentagem, conclusão)."
+        "description": "OER Schema: formato de avaliação desta atividade avaliativa (por ex. pontos, letra, porcentagem, conclusão).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objetivo de aprendizagem",
-        "description": "OER Schema: objetivo de aprendizagem associado a esta avaliação."
+        "description": "OER Schema: objetivo de aprendizagem associado a esta avaliação.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome do questionário",
-        "description": "Nome do questionário usado para identificação xAPI em sistemas de análise."
+        "description": "Nome do questionário usado para identificação xAPI em sistemas de análise.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curso",
-        "description": "OER Schema: curso a que esta avaliação se destina."
+        "description": "OER Schema: curso a que esta avaliação se destina.",
+        "property": "forCourse"
       }
     ]
   }

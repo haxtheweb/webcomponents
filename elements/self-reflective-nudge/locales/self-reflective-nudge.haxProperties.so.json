@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Nooca gelinta",
         "description": "Sida ardaygu u sheego xaaladdiisa. Labaduba waxay isticmaalaan cabbir 0 ilaa 4 (darajo: F=0, D=1, C=2, B=3, A=4; niyad: aad u liita=0 ilaa aad u wanaagsan=4).",
         "options": {
           "grade": "Darajo xaraf ah",
           "mood": "Niyad"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Su'aal",
-        "description": "Su'aal loogu talagalay ardayga. Ka tag madhan si loo isticmaalo qiimaha caadiga ah ee nooca gelinta."
+        "description": "Su'aal loogu talagalay ardayga. Ka tag madhan si loo isticmaalo qiimaha caadiga ah ee nooca gelinta.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Tilmaamo",
-        "description": "Jawaab-celin lagu muujiyo kala duwanaansho jawaabo. Waxaa la isticmaalaa kala duwanaanshaha ugu horreeya ee ku habboon."
+        "description": "Jawaab-celin lagu muujiyo kala duwanaansho jawaabo. Waxaa la isticmaalaa kala duwanaanshaha ugu horreeya ee ku habboon.",
+        "properties": [
+          {
+            "title": "Qiimaha ugu yar",
+            "description": "Jawaabta ugu hooseysa (0 ilaa 4) ee xusuusintani khusayso. Banaan ka tag haddii aan xad hoose jirin.",
+            "property": "minValue"
+          },
+          {
+            "title": "Qiimaha ugu badan",
+            "description": "Jawaabta ugu sarreysa (0 ilaa 4) ee xusuusintani khusayso. Banaan ka tag haddii aan xad sare jirin.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Xusuusin jilicsan",
+            "description": "Jawaab-celin ama talo ardayga loo muujiyo.",
+            "property": "nudge"
+          },
+          {
+            "title": "Xiriiriye",
+            "description": "Bog ikhtiyaari ah oo dib loo eego, sida node/15 ama URL buuxa.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

@@ -8,5 +8,18 @@
   "search": "Otsi",
   "toggleDarkMode": "Lülita tume režiim",
   "pageNavigation": "Lehe navigatsioon",
-  "lastUpdated": "Viimati uuendatud"
+  "lastUpdated": "Viimati uuendatud",
+  "viewFullPhoto": "Vaata kogu fotot",
+  "moreFrom": "Veel saidilt {title}",
+  "filterLinks": "Filtreeri linke",
+  "noMatches": "Ükski link ei vasta.",
+  "slideLeft": "Eelmine slaid",
+  "slideRight": "Järgmine slaid",
+  "slideUp": "Tase üles",
+  "slideDown": "Tase alla",
+  "slideCount": "Slaid {at}/{of}",
+  "linkedFrom": "Lingitud lehtedelt",
+  "linksTo": "Lingib lehtedele",
+  "noLinks": "Veel pole midagi.",
+  "connections": "Seosed"
 }

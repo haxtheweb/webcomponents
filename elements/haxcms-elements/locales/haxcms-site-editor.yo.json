@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "A ó yọ àwọn àtúnṣe tí aṣàwákiri yìí pa mọ́ fún {title} kúrò. Ojú-ìwé tí a fi pamọ́ yóò wà bí ó ti wà.",
   "keptEditsDiscarded": "A ti pa àwọn àtúnṣe tí a kò fi pamọ́ sí {title} tì",
   "pageNotSaved": "A kò fi ojú-ìwé yìí pamọ́: olùpèsè kò lè fi í pamọ́. A pa àwọn àtúnṣe rẹ mọ́ nínú aṣàwákiri yìí.",
-  "pageNotSavedReason": "A kò fi ojú-ìwé yìí pamọ́: {reason} A pa àwọn àtúnṣe rẹ mọ́ nínú aṣàwákiri yìí."
+  "pageNotSavedReason": "A kò fi ojú-ìwé yìí pamọ́: {reason} A pa àwọn àtúnṣe rẹ mọ́ nínú aṣàwákiri yìí.",
+  "createdPages": "A ti ṣẹ̀dá ojú-ìwé {count}",
+  "pageMovedUp": "A gbé ojú-ìwé sókè",
+  "pageMovedDown": "A gbé ojú-ìwé sísàlẹ̀",
+  "pageMovedIn": "A gbé ojú-ìwé wọlé ní ìpele kan",
+  "pageMovedOut": "A gbé ojú-ìwé jáde ní ìpele kan",
+  "pageMoved": "A ti gbé ojú-ìwé",
+  "regionsNotShown": "{theme} kì í fi àwọn agbègbè wọ̀nyí hàn: {regions}. A pa ohun tó wà nínú wọn mọ́, yóò sì tún hàn nínú àkòrí tó ní wọn.",
+  "seeRegions": "Wo àwọn agbègbè"
 }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "价目表项目",
+    "description": "一样东西及其价格。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "名称",
+        "description": "它的名称。",
+        "property": "name"
+      },
+      {
+        "title": "价格",
+        "description": "按显示效果填写：$14、$30 起、$4 / $6。",
+        "property": "price"
+      },
+      {
+        "title": "注释",
+        "description": "名称后的简短说明，例如素食或辣味。",
+        "property": "note"
+      },
+      {
+        "title": "已售罄",
+        "description": "保留在列表中的位置，并加删除线。",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -8,5 +8,18 @@
   "search": "Որոնում",
   "toggleDarkMode": "Միացնել/անջատել մութ ռեժիմը",
   "pageNavigation": "Էջի նավարկում",
-  "lastUpdated": "Վերջին թարմացումը"
+  "lastUpdated": "Վերջին թարմացումը",
+  "viewFullPhoto": "Դիտել ամբողջ լուսանկարը",
+  "moreFrom": "Ավելին {title}-ից",
+  "filterLinks": "Զտել հղումները",
+  "noMatches": "Համապատասխան հղումներ չկան։",
+  "slideLeft": "Նախորդ սլայդ",
+  "slideRight": "Հաջորդ սլայդ",
+  "slideUp": "Մեկ մակարդակ վեր",
+  "slideDown": "Մեկ մակարդակ վար",
+  "slideCount": "Սլայդ {at}՝ {of}-ից",
+  "linkedFrom": "Հղում են այստեղ",
+  "linksTo": "Հղում է դեպի",
+  "noLinks": "Դեռ ոչինչ չկա։",
+  "connections": "Կապեր"
 }

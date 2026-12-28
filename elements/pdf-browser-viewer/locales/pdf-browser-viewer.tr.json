@@ -6,5 +6,7 @@
   "exitFullScreen": "Tam ekrandan çık",
   "notSupported": "Web tarayıcınız PDF dosyalarını görüntüleyecek şekilde yapılandırılmamış görünüyor. Sorun değil,",
   "notSupportedLink": "PDF dosyasını indirmek için buraya tıklayın.",
-  "download": "İndir"
+  "download": "İndir",
+  "opensOutside": "Bu PDF kendi sayfasında açılır.",
+  "openPdf": "PDF'yi aç"
 }

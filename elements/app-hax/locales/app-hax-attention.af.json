@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Die werfaflaai het gestop",
   "jobProgress": "{title}: vordering",
   "nothingShownHidden": "Niks het jou aandag nodig nie ({count} versteek)",
-  "onlyNews": "Niks het jou aandag nodig nie. Nuut in Wat's nuut: {count}"
+  "onlyNews": "Niks het jou aandag nodig nie. Nuut in Wat's nuut: {count}",
+  "stalePages": "{count} bladsye is in {days} dae nie gestoor nie",
+  "stalePagesOne": "1 bladsy is in {days} dae nie gestoor nie",
+  "brokenLinks": "{count} eksterne skakels werk nie meer nie",
+  "brokenLinksOne": "1 eksterne skakel werk nie meer nie"
 }

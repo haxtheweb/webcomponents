@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Uppmaningen som visas i sidhuvudet, till exempel: Matcha begreppet med dess uppgift."
+        "description": "Uppmaningen som visas i sidhuvudet, till exempel: Matcha begreppet med dess uppgift.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Par",
-        "description": "Varje par är två kort som hör ihop, oftast ett begrepp och dess betydelse. En sida behöver text, en bild eller båda."
+        "description": "Varje par är två kort som hör ihop, oftast ett begrepp och dess betydelse. En sida behöver text, en bild eller båda.",
+        "properties": [
+          {
+            "title": "Text på första kortet",
+            "description": "Till exempel termen.",
+            "property": "a"
+          },
+          {
+            "title": "Bild på första kortet",
+            "description": "Valfri liten bild.",
+            "property": "aImage"
+          },
+          {
+            "title": "Beskrivning av bilden på första kortet",
+            "description": "Alternativ text för bilden. Behövs när kortet saknar text.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Text på andra kortet",
+            "description": "Till exempel betydelsen.",
+            "property": "b"
+          },
+          {
+            "title": "Bild på andra kortet",
+            "description": "Valfri liten bild.",
+            "property": "bImage"
+          },
+          {
+            "title": "Beskrivning av bilden på andra kortet",
+            "description": "Alternativ text för bilden. Behövs när kortet saknar text.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Accentfärg",
-        "description": "Valfri färg för rubriketiketten, kortens baksidor och knappen."
+        "description": "Valfri färg för rubriketiketten, kortens baksidor och knappen.",
+        "property": "accentColor"
       }
     ]
   }

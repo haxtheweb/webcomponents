@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titre",
-        "description": "La consigne affichée dans l'en-tête, par exemple : Associez le terme à sa fonction."
+        "description": "La consigne affichée dans l'en-tête, par exemple : Associez le terme à sa fonction.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Paires",
-        "description": "Chaque paire est composée de deux cartes qui vont ensemble, en général un terme et sa signification. Un côté a besoin de texte, d'une image, ou des deux."
+        "description": "Chaque paire est composée de deux cartes qui vont ensemble, en général un terme et sa signification. Un côté a besoin de texte, d'une image, ou des deux.",
+        "properties": [
+          {
+            "title": "Texte de la première carte",
+            "description": "Par exemple le terme.",
+            "property": "a"
+          },
+          {
+            "title": "Image de la première carte",
+            "description": "Petite image facultative.",
+            "property": "aImage"
+          },
+          {
+            "title": "Description de l’image de la première carte",
+            "description": "Texte alternatif de l’image. Nécessaire quand la carte n’a pas de texte.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Texte de la deuxième carte",
+            "description": "Par exemple la définition.",
+            "property": "b"
+          },
+          {
+            "title": "Image de la deuxième carte",
+            "description": "Petite image facultative.",
+            "property": "bImage"
+          },
+          {
+            "title": "Description de l’image de la deuxième carte",
+            "description": "Texte alternatif de l’image. Nécessaire quand la carte n’a pas de texte.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Couleur d'accent",
-        "description": "Couleur facultative pour la pastille d'en-tête, le dos des cartes et le bouton."
+        "description": "Couleur facultative pour la pastille d'en-tête, le dos des cartes et le bouton.",
+        "property": "accentColor"
       }
     ]
   }

@@ -37,6 +37,7 @@
   "schema": "Contractes d'esquema",
   "rel": "Relacions",
   "dragHint": "Arrossega per desplaçar · pessiga o Ctrl + desplaçament per fer zoom",
+  "tileKeys": "Les tecles de fletxa van de fitxa en fitxa",
   "prerelease": "Versió preliminar",
   "planned": "Planificat",
   "gap": "Mancança",

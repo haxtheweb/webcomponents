@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "क्वेस्टको शीर्षक"
+        "title": "क्वेस्टको शीर्षक",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "क्वेस्ट",
-        "description": "सुरु स्क्रिनको प्रम्प्ट।"
+        "description": "सुरु स्क्रिनको प्रम्प्ट।",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "अवधारणाहरू",
-        "description": "राम्रा समातिन्छन्, नराम्रा नाघिन्छन्।"
+        "description": "राम्रा समातिन्छन्, नराम्रा नाघिन्छन्।",
+        "properties": [
+          {
+            "title": "नाम",
+            "property": "label"
+          },
+          {
+            "title": "राम्रो वा नराम्रो",
+            "options": {
+              "good": "राम्रो",
+              "bad": "नराम्रो"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "यो किन राम्रो वा नराम्रो छ",
+            "description": "पात्रले यसलाई भेट्दा र सारांशमा फेरि देखाइन्छ।",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "दौडको लम्बाइ सेकेन्डमा",
-        "description": "सामान्य गतिमा दौड करिब कति लामो हुन्छ।"
+        "description": "सामान्य गतिमा दौड करिब कति लामो हुन्छ।",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "खेलपछि",
-        "description": "ऐच्छिक। समाप्ति प्यानलमा प्रम्प्ट कपी गर्ने बक्सको सट्टा तपाईंको आफ्नै सामग्री राख्छ, जस्तै अर्को चरण वा लिङ्क।"
+        "description": "ऐच्छिक। समाप्ति प्यानलमा प्रम्प्ट कपी गर्ने बक्सको सट्टा तपाईंको आफ्नै सामग्री राख्छ, जस्तै अर्को चरण वा लिङ्क।",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "खेलपछिका थप बटनहरू",
-        "description": "ऐच्छिक। समाप्ति प्यानलमा फेरि खेल्नुहोस् को छेउमा देखिने बटन वा लिङ्कहरू।"
+        "description": "ऐच्छिक। समाप्ति प्यानलमा फेरि खेल्नुहोस् को छेउमा देखिने बटन वा लिङ्कहरू।",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "पात्रको सिड",
-        "description": "कुनै पनि पाठ। एउटै सिडले सधैँ उही पात्र बनाउँछ। HAX अवतारले प्रयोग गर्ने सिड यही हो।"
+        "description": "कुनै पनि पाठ। एउटै सिडले सधैँ उही पात्र बनाउँछ। HAX अवतारले प्रयोग गर्ने सिड यही हो।",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "साइन इन गरेको व्यक्तिको पात्र प्रयोग गर्नुहोस्",
-        "description": "कोही HAX मा साइन इन गरेको छ भने पात्र उसको आफ्नै अवतार जस्तो देखिन्छ। अरू सबैले माथिको सिड देख्छन्।"
+        "description": "कोही HAX मा साइन इन गरेको छ भने पात्र उसको आफ्नै अवतार जस्तो देखिन्छ। अरू सबैले माथिको सिड देख्छन्।",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "पात्रको टोपी",
         "options": {
           "none": "कुनै पनि होइन",
@@ -62,40 +80,41 @@
           "party": "पार्टी",
           "pirate": "समुद्री डाकु",
           "watermelon": "तरबुजा"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "उत्तीर्ण अङ्क",
-        "description": "० देखि १ सम्मको सङ्ख्या। सफलताको सीमाका रूपमा पूरा भएको प्रगति इभेन्टसँग पठाइन्छ।"
+        "description": "० देखि १ सम्मको सङ्ख्या। सफलताको सीमाका रूपमा पूरा भएको प्रगति इभेन्टसँग पठाइन्छ।",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "समाप्तिको शीर्षक"
+        "title": "समाप्तिको शीर्षक",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "समाप्तिको सन्देश"
+        "title": "समाप्तिको सन्देश",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "प्रम्प्ट माथिको पङ्क्ति"
+        "title": "प्रम्प्ट माथिको पङ्क्ति",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "कपी गर्ने प्रम्प्ट"
+        "title": "कपी गर्ने प्रम्प्ट",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "खेलको नाम",
-        "description": "प्रगति इभेन्ट र OER Schema मार्कअपमा यो खेलको नाम राख्छ।"
+        "description": "प्रगति इभेन्ट र OER Schema मार्कअपमा यो खेलको नाम राख्छ।",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "खेलको आईडी",
-        "description": "ऐच्छिक। प्रगति इभेन्टमा पृष्ठका अन्य खेलबाट यो खेललाई छुट्ट्याउँछ।"
+        "description": "ऐच्छिक। प्रगति इभेन्टमा पृष्ठका अन्य खेलबाट यो खेललाई छुट्ट्याउँछ।",
+        "property": "gameId"
       }
     ]
   }

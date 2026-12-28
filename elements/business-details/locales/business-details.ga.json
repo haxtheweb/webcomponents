@@ -1,0 +1,15 @@
+{
+  "hours": "Uaireanta",
+  "visit": "Tar ar cuairt",
+  "contact": "Teagmháil",
+  "openUntil": "Ar oscailt go dtí {time}",
+  "opensToday": "Dúnta, osclaíonn ag {time}",
+  "opensTomorrow": "Dúnta, osclaíonn amárach ag {time}",
+  "opensOn": "Dúnta, osclaíonn {day} ag {time}",
+  "closed": "Dúnta",
+  "getDirections": "Faigh treoracha",
+  "mapOf": "Léarscáil de {place}",
+  "nothingYet": "Cuir bloc Sonraí gnó leis an leathanach seo nó leis an mbuntásc, agus taispeánfar a shonraí anseo.",
+  "readReviews": "Léigh ár léirmheasanna",
+  "readReviewsOn": "Léigh ár léirmheasanna ar {site}"
+}

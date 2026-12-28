@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "输入类型",
         "description": "学生哪能报告自家个情况。两种方式都用 0 到 4 分个量表(成绩:F=0, D=1, C=2, B=3, A=4;心情:老低=0 到 老好=4)。",
         "options": {
           "grade": "字母成绩",
           "mood": "心情"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "提示问题",
-        "description": "问学生个问题。留空就用该输入类型个默认问题。"
+        "description": "问学生个问题。留空就用该输入类型个默认问题。",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "提醒",
-        "description": "针对不同回答范围显示个反馈。用第一个匹配个范围。"
+        "description": "针对不同回答范围显示个反馈。用第一个匹配个范围。",
+        "properties": [
+          {
+            "title": "最小值",
+            "description": "搿条提示适用个最低回答（0 到 4）。空辣就呒没下限。",
+            "property": "minValue"
+          },
+          {
+            "title": "最大值",
+            "description": "搿条提示适用个最高回答（0 到 4）。空辣就呒没上限。",
+            "property": "maxValue"
+          },
+          {
+            "title": "提示",
+            "description": "拨学生看个反馈或者建议。",
+            "property": "nudge"
+          },
+          {
+            "title": "链接",
+            "description": "可以勿填个复习页面，比方讲 node/15 或者完整个 URL。",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

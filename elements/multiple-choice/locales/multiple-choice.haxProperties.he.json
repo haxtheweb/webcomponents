@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "שאלה",
-        "description": "שאלה שהמשתמשים יגיבו עליה."
+        "description": "שאלה שהמשתמשים יגיבו עליה.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "סדר אקראי",
-        "description": "ערבוב התשובות באופן דינמי."
+        "description": "ערבוב התשובות באופן דינמי.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "תשובה יחידה",
-        "description": "אפשור תשובה אחת בלבד."
+        "description": "אפשור תשובה אחת בלבד.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "תשובות"
+        "title": "תשובות",
+        "properties": [
+          {
+            "title": "תשובה",
+            "property": "label"
+          },
+          {
+            "title": "נכון",
+            "description": "האם התשובה הזו נכונה.",
+            "property": "correct"
+          },
+          {
+            "title": "תמונה",
+            "description": "תמונה שמוצגת עם התשובה הזו.",
+            "property": "image"
+          },
+          {
+            "title": "טקסט חלופי לתמונה",
+            "description": "טקסט חלופי לתמונה.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ניתן לכיווץ",
-        "description": "הצג שאלה זו כשורה שנפתחת ונסגרת. פתיחת שאלה אחת סוגרת את שאר השאלות הניתנות לכיווץ שלצדה."
+        "description": "הצג שאלה זו כשורה שנפתחת ונסגרת. פתיחת שאלה אחת סוגרת את שאר השאלות הניתנות לכיווץ שלצדה.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "התחל מכווץ",
-        "description": "כשניתן לכיווץ, השאלה תתחיל כשורה סגורה שמציגה רק את השאלה ואת הסטטוס שלה."
+        "description": "כשניתן לכיווץ, השאלה תתחיל כשורה סגורה שמציגה רק את השאלה ואת הסטטוס שלה.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "פורמט ציון",
-        "description": "OER Schema: פורמט הציון להערכה זו (למשל נקודות, אות, אחוז, השלמה)."
+        "description": "OER Schema: פורמט הציון להערכה זו (למשל נקודות, אות, אחוז, השלמה).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "מטרת למידה",
-        "description": "OER Schema: מטרת הלמידה המשויכת להערכה זו."
+        "description": "OER Schema: מטרת הלמידה המשויכת להערכה זו.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "שם הבוחן",
-        "description": "שם הבוחן המשמש לזיהוי ב-xAPI במערכות אנליטיקה."
+        "description": "שם הבוחן המשמש לזיהוי ב-xAPI במערכות אנליטיקה.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "קורס",
-        "description": "OER Schema: הקורס שעבורו מיועדת הערכה זו."
+        "description": "OER Schema: הקורס שעבורו מיועדת הערכה זו.",
+        "property": "forCourse"
       }
     ]
   }

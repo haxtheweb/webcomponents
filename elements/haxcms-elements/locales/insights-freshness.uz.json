@@ -87,5 +87,13 @@
   "remindersText": "{days} kun davomida tegilmagan sahifalar uchun eslatmalar.",
   "remindersTextYear": "Bir yil davomida tegilmagan sahifalar uchun eslatmalar.",
   "timelineDatesHint": "Har bir sahifa qachon yaratilgani va oxirgi marta oʻzgartirilganidan",
-  "noDatedChanges": "Sanasi koʻrsatilgan oʻzgarishlar hali yoʻq"
+  "noDatedChanges": "Sanasi koʻrsatilgan oʻzgarishlar hali yoʻq",
+  "needsServer": "Server talab qiladi",
+  "remindersHelp": "Nashr qilingan sahifalar shuncha vaqt saqlanmasa, ustaxonangizdagi qoʻngʻiroqcha sizga xabar beradi.",
+  "remindLabel": "Shuncha vaqt saqlanmagan sahifalarni eslatish",
+  "remindOff": "Hech qachon",
+  "remind90": "3 oy",
+  "remind180": "6 oy",
+  "remind365": "Bir yil",
+  "remind730": "2 yil"
 }

@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titlu",
-        "description": "Titlul afișat în temă și ca prim titlu."
+        "description": "Titlul afișat în temă și ca prim titlu.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tip",
         "description": "Etichetă vizuală pentru contextul paginii.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Cercetați",
           "watch": "Urmăriți",
           "write": "Scrieți"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Etichete",
-        "description": "Listă de etichete separate prin virgulă."
+        "description": "Listă de etichete separate prin virgulă.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL link",
-        "description": "URL de redirecționare afișat în locul conținutului paginii."
+        "description": "URL de redirecționare afișat în locul conținutului paginii.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Ținta linkului",
         "description": "Deschide linkurile în aceeași fereastră sau într-o fereastră nouă.",
         "options": {
           "_self": "Aceeași fereastră",
           "_blank": "Fereastră nouă"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Publicată",
-        "description": "Vizitatorii văd doar paginile publicate. Anularea publicării ascunde de vizitatori, inclusiv din meniuri, această pagină și toate paginile de sub ea; editorii autentificați o văd în continuare."
+        "description": "Vizitatorii văd doar paginile publicate. Anularea publicării ascunde de vizitatori, inclusiv din meniuri, această pagină și toate paginile de sub ea; editorii autentificați o văd în continuare.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Ascunde în meniu",
-        "description": "Exclude această pagină din meniuri și navigare. Spre deosebire de anularea publicării, pagina rămâne publică și se deschide pentru oricine are URL-ul ei."
+        "description": "Exclude această pagină din meniuri și navigare. Spre deosebire de anularea publicării, pagina rămâne publică și se deschide pentru oricine are URL-ul ei.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Blochează pagina",
-        "description": "Oprește modificările acestei pagini (conținut, stare de publicare, ștergere) până când este deblocată. Nu schimbă cine o poate vedea."
+        "description": "Oprește modificările acestei pagini (conținut, stare de publicare, ștergere) până când este deblocată. Nu schimbă cine o poate vedea.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Suprascrie slug-ul automat",
-        "description": "Blochează slug-ul împotriva actualizărilor automate bazate pe titlu sau pe părinte."
+        "description": "Blochează slug-ul împotriva actualizărilor automate bazate pe titlu sau pe părinte.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Cale",
-        "description": "Slug-ul URL al acestei pagini."
+        "description": "Slug-ul URL al acestei pagini.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Descriere",
-        "description": "Descriere folosită în colecții și pentru optimizarea pentru motoarele de căutare."
+        "description": "Descriere folosită în colecții și pentru optimizarea pentru motoarele de căutare.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Conținut media care reprezintă pagina, folosit în unele teme și vizualizări."
+        "description": "Conținut media care reprezintă pagina, folosit în unele teme și vizualizări.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Ascunde titlul paginii",
-        "description": "Titlul paginii este afișat implicit. Ascunde-l când pagina începe cu propriul titlu, cum ar fi un hero."
-      },
-      {
-        "property": "icon",
-        "title": "Pictogramă",
-        "description": "Pictograma asociată acestei pagini în site."
-      },
-      {
-        "property": "accentColor",
-        "title": "Culoare de accent",
-        "description": "Culoarea asociată acestei pagini în site."
-      },
-      {
-        "property": "noderefs",
-        "title": "Conținut asociat",
-        "description": "Pagini asociate acestei pagini."
-      },
-      {
-        "property": "parent",
-        "title": "Părinte",
-        "description": "Calea paginii părinte."
-      },
-      {
-        "property": "imageFraming",
         "title": "Încadrare banner",
-        "description": "Cum se așază conținutul media în bannerul temei la fiecare dimensiune de ecran, în temele care îl afișează ca banner."
+        "description": "Cum se așază conținutul media în bannerul temei la fiecare dimensiune de ecran, în temele care îl afișează ca banner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Ascunde titlul paginii",
+        "description": "Titlul paginii este afișat implicit. Ascunde-l când pagina începe cu propriul titlu, cum ar fi un hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Pictogramă",
+        "description": "Pictograma asociată acestei pagini în site.",
+        "property": "icon"
+      },
+      {
+        "title": "Culoare de accent",
+        "description": "Culoarea asociată acestei pagini în site.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Conținut asociat",
+        "description": "Pagini asociate acestei pagini.",
+        "properties": [
+          {
+            "title": "Pagină",
+            "description": "Pagină asociată.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Tip de entitate",
         "description": "Implicit este pagină, dacă nu se setează altfel.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taxonomie",
           "taxonomyTerm": "Termen de taxonomie",
           "region": "Regiune"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Temă pagină",
-        "description": "Suprascrie tema doar pentru această pagină."
+        "description": "Suprascrie tema doar pentru această pagină.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autor",
-        "description": "Numele de utilizator al ultimei persoane care a modificat această pagină."
-      },
-      {
-        "property": "description",
-        "title": "Descriere",
-        "description": "Descriere folosită în colecții și pentru optimizarea pentru motoarele de căutare."
-      },
-      {
-        "property": "icon",
-        "title": "Pictogramă",
-        "description": "Pictograma asociată acestei pagini în site."
-      },
-      {
-        "property": "accentColor",
-        "title": "Culoare de accent",
-        "description": "Culoarea asociată acestei pagini în site."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Ascunde în meniu",
-        "description": "Ascunde această pagină din meniuri, păstrându-i URL-ul."
-      },
-      {
-        "property": "order",
-        "title": "Ordine",
-        "description": "Ordinea față de paginile de același nivel."
+        "description": "Numele de utilizator al ultimei persoane care a modificat această pagină.",
+        "property": "author"
       }
     ]
   }

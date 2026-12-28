@@ -21,5 +21,6 @@
   "demoSaved": "{region} vistað í þessari sýningu. Ekkert er sent.",
   "saveFailed": "{region} var ekki vistað: {reason}",
   "nameRequired": "Allt efni þarf heiti.",
-  "hiddenUnreadable": "ekki var hægt að lesa efni sem þessi síða sýnir ekki til að halda stöðu þess"
+  "hiddenUnreadable": "ekki var hægt að lesa efni sem þessi síða sýnir ekki til að halda stöðu þess",
+  "noConnection": "ekki náðist samband við þjóninn. Athugaðu tenginguna og vistaðu svo aftur."
 }

@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Lista de prezos",
+    "description": "Cousas e o que custan, presentadas como un menú impreso."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Título",
+        "description": "O nome desta parte da lista, como Pizzas.",
+        "property": "heading"
+      },
+      {
+        "title": "Liña baixo o título",
+        "description": "Algo certo de todo o que contén, como Todas as pizzas son de 14 polgadas.",
+        "property": "intro"
+      },
+      {
+        "title": "Columnas",
+        "description": "Dúas columnas en pantallas anchas.",
+        "options": {
+          "1": "Unha",
+          "2": "Dúas"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

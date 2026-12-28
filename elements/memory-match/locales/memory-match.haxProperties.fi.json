@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Otsikko",
-        "description": "Otsakkeessa näytettävä tehtävänanto, esimerkiksi: Yhdistä termi sen tehtävään."
+        "description": "Otsakkeessa näytettävä tehtävänanto, esimerkiksi: Yhdistä termi sen tehtävään.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Parit",
-        "description": "Jokainen pari on kaksi yhteen kuuluvaa korttia, yleensä termi ja sen merkitys. Puolella on oltava tekstiä, kuva tai molemmat."
+        "description": "Jokainen pari on kaksi yhteen kuuluvaa korttia, yleensä termi ja sen merkitys. Puolella on oltava tekstiä, kuva tai molemmat.",
+        "properties": [
+          {
+            "title": "Ensimmäisen kortin teksti",
+            "description": "Esimerkiksi käsite.",
+            "property": "a"
+          },
+          {
+            "title": "Ensimmäisen kortin kuva",
+            "description": "Valinnainen pieni kuva.",
+            "property": "aImage"
+          },
+          {
+            "title": "Ensimmäisen kortin kuvan kuvaus",
+            "description": "Kuvan vaihtoehtoinen teksti. Tarvitaan, kun kortissa ei ole tekstiä.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Toisen kortin teksti",
+            "description": "Esimerkiksi merkitys.",
+            "property": "b"
+          },
+          {
+            "title": "Toisen kortin kuva",
+            "description": "Valinnainen pieni kuva.",
+            "property": "bImage"
+          },
+          {
+            "title": "Toisen kortin kuvan kuvaus",
+            "description": "Kuvan vaihtoehtoinen teksti. Tarvitaan, kun kortissa ei ole tekstiä.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Korostusväri",
-        "description": "Valinnainen väri otsakemerkille, korttien selkäpuolille ja painikkeelle."
+        "description": "Valinnainen väri otsakemerkille, korttien selkäpuolille ja painikkeelle.",
+        "property": "accentColor"
       }
     ]
   }

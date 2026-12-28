@@ -15,5 +15,10 @@
   "discardCharacterTitle": "לבטל את השינויים בדמות שלך?",
   "discardCharacterMessage": "בדמות שלך יש שינויים שלא נשמרו. סגירה כעת תשאיר אותה כפי שהייתה.",
   "discardChanges": "ביטול השינויים",
-  "keepEditing": "המשך עריכה"
+  "keepEditing": "המשך עריכה",
+  "language": "שפה",
+  "workbenchLanguage": "שפת שולחן העבודה",
+  "languageHelp": "שולחן העבודה משתמש בשפת הדפדפן, אלא אם תבחרו כאן שפה. לכל אתר יש שפה משלו, שמוגדרת בהגדרות ה-SEO שלו.",
+  "languageFollowing": "לפי שפת הדפדפן שלכם.",
+  "useBrowserLanguage": "שימוש בשפת הדפדפן שלי"
 }

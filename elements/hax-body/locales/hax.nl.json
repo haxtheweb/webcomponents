@@ -152,6 +152,8 @@
   "typeForQuickActions": "Typ '/' voor snelle acties",
   "addBlockHere": "Hier een blok toevoegen (/)",
   "leaveEditingHint": "Bewerken. Tab laat tekst inspringen. Druk op Escape en daarna op Tab om het bewerkingsgebied te verlaten.",
+  "blockAdded": "{block} toegevoegd",
+  "blocksAdded": "Blokken toegevoegd: {count}",
   "uploadSuccessful": "Uploaden gelukt!",
   "cantHandleLinkType": "Sorry, HAX weet nog niet hoe het met dat type link moet omgaan.",
   "pickHowToPresent": "Kies hoe je deze {type} wilt presenteren",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Sjabloon \"{title}\" opgeslagen met 1 bestand ({where})",
   "templateSavedInWithFiles": "Sjabloon \"{title}\" opgeslagen met {count} bestanden ({where})",
   "templateSavedInWithoutFiles": "Sjabloon \"{title}\" opgeslagen ({where}), maar de bestanden niet: {message}",
-  "uploadTooLarge": "het bestand is {size} MB en deze site accepteert bestanden tot {max} MB"
+  "uploadTooLarge": "het bestand is {size} MB en deze site accepteert bestanden tot {max} MB",
+  "whatShouldHappenWithImages": "Wat moet er met deze afbeeldingen gebeuren?",
+  "imagesDropCancelled": "De afbeeldingen zijn naar je sitebestanden geüpload, maar niet op de pagina geplaatst.",
+  "noBlocksMatch": "Geen blokken komen overeen met \"{text}\"",
+  "blocksShown": "Getoonde blokken: {count}",
+  "openFolderTitle": "Map openen",
+  "openFolder": "Map {name} openen",
+  "folderEmpty": "Deze map is leeg. Sleep bestanden hierboven om ze hier te uploaden.",
+  "folderFiles": "{n} bestanden",
+  "uploadToFolder": "Uploaden naar map"
 }

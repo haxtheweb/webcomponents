@@ -188,5 +188,7 @@
   "selectedOnSave": "Pasirinkta, bus pritaikyta išsaugojus",
   "nothingAtAddressBefore": "Nėra svetainės ar puslapio adresu",
   "nothingAtAddressAfter": ". Gal adresas įvestas klaidingai arba svetainė archyvuota. Jūsų svetainės pateiktos žemiau.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Keisti svetainės adresą…",
+  "changeASiteAddressName": "Keisti svetainės adresą"
 }

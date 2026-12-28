@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Myndasavn",
-    "description": "Eitt myndasavn, sum vísir myndir í rist-, múrsteins- ella myndasýningarsniði."
+    "description": "Eitt myndasavn, ið vísir myndir í rutaneti, múrsteinsmynstri, heilum røðum ella sum myndarøð."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Vísingarháttur",
         "description": "Hvussu myndirnar verða vístar í myndasavninum.",
         "options": {
           "grid": "Rist",
           "masonry": "Múrsteinur",
+          "rows": "Heilar røðir",
           "gallery": "Myndasavn"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Virkið index",
-        "description": "Index á virknu myndini at byrja við í myndasavnsstilling."
+        "description": "Index á virknu myndini at byrja við í myndasavnsstilling.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Myndir",
-        "description": "Myndirnar í savninum. Verður ikki rættað her: síðuyvirlitið nýtir tað at vita, hvørjar blokkar kunnu sleppast inn."
+        "description": "Myndirnar í savninum. Verður ikki rættað her: síðuyvirlitið nýtir tað at vita, hvørjar blokkar kunnu sleppast inn.",
+        "slot": ""
       }
     ]
   }

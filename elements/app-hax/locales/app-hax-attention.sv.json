@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Nedladdningen av webbplatsen avbröts",
   "jobProgress": "{title}: förlopp",
   "nothingShownHidden": "Inget behöver din uppmärksamhet ({count} dolda)",
-  "onlyNews": "Inget behöver din uppmärksamhet. Nytt i Nyheter: {count}"
+  "onlyNews": "Inget behöver din uppmärksamhet. Nytt i Nyheter: {count}",
+  "stalePages": "{count} sidor har inte sparats på {days} dagar",
+  "stalePagesOne": "1 sida har inte sparats på {days} dagar",
+  "brokenLinks": "{count} externa länkar har slutat fungera",
+  "brokenLinksOne": "1 extern länk har slutat fungera"
 }

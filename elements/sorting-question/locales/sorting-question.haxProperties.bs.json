@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pitanje",
-        "description": "Naslov pitanja."
+        "description": "Naslov pitanja.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Raspored",
         "description": "Lista: odgovori složeni u redove. Kartice sa slikama: red kartica koji se prelama, svaka sa svojom slikom i dugmadi za pomjeranje ranije / kasnije.",
         "options": {
           "": "Lista",
           "cards": "Kartice sa slikama"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Odgovori",
-        "description": "Redoslijed odgovora određuje ispravan slijed."
+        "description": "Redoslijed odgovora određuje ispravan slijed.",
+        "properties": [
+          {
+            "title": "Odgovor",
+            "property": "label"
+          },
+          {
+            "title": "Slika",
+            "description": "Slika koja se prikazuje uz ovaj odgovor.",
+            "property": "image"
+          },
+          {
+            "title": "Alt tekst slike",
+            "description": "Alternativni tekst za sliku.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Sklopivo",
-        "description": "Prikaži ovo pitanje kao red koji se otvara i zatvara. Otvaranje jednog zatvara ostala sklopiva pitanja pored njega."
+        "description": "Prikaži ovo pitanje kao red koji se otvara i zatvara. Otvaranje jednog zatvara ostala sklopiva pitanja pored njega.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Počni sklopljeno",
-        "description": "Kada je sklopivo, počinje kao zatvoren red koji prikazuje samo pitanje i njegov status."
+        "description": "Kada je sklopivo, počinje kao zatvoren red koji prikazuje samo pitanje i njegov status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format ocjenjivanja",
-        "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovna ocjena, postotak, završenost)."
+        "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovna ocjena, postotak, završenost).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ishod učenja",
-        "description": "OER Schema: ishod učenja povezan s ovom procjenom."
+        "description": "OER Schema: ishod učenja povezan s ovom procjenom.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naziv kviza",
-        "description": "Naziv kviza koji se koristi za xAPI identifikaciju u analitičkim sistemima."
+        "description": "Naziv kviza koji se koristi za xAPI identifikaciju u analitičkim sistemima.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs kojem je ova procjena namijenjena."
+        "description": "OER Schema: kurs kojem je ova procjena namijenjena.",
+        "property": "forCourse"
       }
     ]
   }

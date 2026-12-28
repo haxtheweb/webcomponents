@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Negocio horakuna",
+    "description": "Kunan kichasqachus, semanatapas. Negocio sut'inchay bloqueta qatin."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Uma siq'i",
+        "description": "Horakunapa hawanpi rikuchikun.",
+        "property": "heading"
+      },
+      {
+        "title": "Kunan kichasqa utaq wichq'asqallata",
+        "description": "Semanata hawapi saqiy.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

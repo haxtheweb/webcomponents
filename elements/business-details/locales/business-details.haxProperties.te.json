@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "వ్యాపార వివరాలు",
+    "description": "ఒక చిన్న వ్యాపారం యొక్క వేళలు, చిరునామా, ఫోన్ మరియు ఆర్డర్ లింక్. దీన్ని ఫుటర్‌లో ఒకసారి ఉంచితే ప్రతి పేజీలో కనిపిస్తుంది."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "వ్యాపారం పేరు",
+        "description": "బోర్డుపై ఉన్న పేరు.",
+        "property": "name"
+      },
+      {
+        "title": "వ్యాపారం రకం",
+        "description": "ఇది ఏమిటో సెర్చ్ ఇంజిన్‌లకు తెలియజేస్తుంది.",
+        "options": {
+          "LocalBusiness": "స్థానిక వ్యాపారం",
+          "Restaurant": "రెస్టారెంట్",
+          "CafeOrCoffeeShop": "కేఫ్ లేదా కాఫీ షాప్",
+          "Bakery": "బేకరీ",
+          "BarOrPub": "బార్ లేదా పబ్",
+          "Store": "దుకాణం",
+          "HairSalon": "హెయిర్ సెలూన్ లేదా బార్బర్",
+          "AutoRepair": "వాహన మరమ్మతు",
+          "ExerciseGym": "జిమ్ లేదా స్టూడియో",
+          "HomeAndConstructionBusiness": "గృహ సేవలు",
+          "ProfessionalService": "వృత్తిపరమైన సేవ"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "పని వేళలు",
+        "description": "రోజులు, తర్వాత సమయాలు, నమోదుల మధ్య సెమీకోలన్ పెట్టండి: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. ఒక రోజులో రెండుసార్లు తెరిస్తే కామా ఉపయోగించండి.",
+        "property": "hours"
+      },
+      {
+        "title": "సమయ మండలం",
+        "description": "వేళలు ఏ ప్రాంతానికి చెందినవో, ఉదా. America/New_York. ఇప్పుడు తెరిచి ఉందో లేదో చెప్పడానికి ఉపయోగిస్తారు.",
+        "property": "timeZone"
+      },
+      {
+        "title": "ఫోన్",
+        "description": "రాసినట్లుగానే చూపబడుతుంది, తాకితే కాల్ చేస్తుంది.",
+        "property": "phone"
+      },
+      {
+        "title": "ఇమెయిల్",
+        "description": "ప్రజలు రాయగలిగే చిరునామా.",
+        "property": "email"
+      },
+      {
+        "title": "వీధి చిరునామా",
+        "description": "ఇంటి నంబర్ మరియు వీధి.",
+        "property": "street"
+      },
+      {
+        "title": "నగరం",
+        "description": "పట్టణం లేదా నగరం.",
+        "property": "city"
+      },
+      {
+        "title": "రాష్ట్రం లేదా ప్రావిన్స్",
+        "description": "ఉత్తరాలపై రాసే విధంగా.",
+        "property": "region"
+      },
+      {
+        "title": "పోస్టల్ కోడ్",
+        "description": "ZIP లేదా పోస్టల్ కోడ్.",
+        "property": "postalCode"
+      },
+      {
+        "title": "ఆర్డర్ లేదా బుకింగ్ లింక్",
+        "description": "ప్రజలు ఆర్డర్ చేసే, రిజర్వ్ చేసే లేదా బుక్ చేసే చోటు.",
+        "property": "orderLink"
+      },
+      {
+        "title": "ఆర్డర్ బటన్ వచనం",
+        "description": "ఉదా. ఆన్‌లైన్‌లో ఆర్డర్ చేయండి లేదా టేబుల్ బుక్ చేయండి.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "సమీక్షల లింక్",
+        "description": "ప్రజలు మీ గురించి సమీక్షలు చదివే మరియు రాసే చోటు, ఉదా. Google లో మీ పేజీ.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "సమీక్షల సైట్",
+        "description": "ఆ సైట్ పేరు, ఉదా. Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

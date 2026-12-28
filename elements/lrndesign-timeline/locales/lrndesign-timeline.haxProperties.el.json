@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Τίτλος χρονολογίου",
-        "description": "Ένας τίτλος για το χρονολόγιο."
+        "description": "Ένας τίτλος για το χρονολόγιο.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Περιγραφή χρονολογίου",
-        "description": "Προαιρετικό κείμενο που περιγράφει το χρονολόγιο."
+        "description": "Προαιρετικό κείμενο που περιγράφει το χρονολόγιο.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Γεγονότα χρονολογίου",
-        "description": "Τα γεγονότα στο χρονολόγιο"
+        "description": "Τα γεγονότα στο χρονολόγιο",
+        "properties": [
+          {
+            "title": "Επικεφαλίδα συμβάντος",
+            "description": "Η επικεφαλίδα του συμβάντος.",
+            "property": "heading"
+          },
+          {
+            "title": "Λεπτομέρειες συμβάντος",
+            "description": "Το κυρίως κείμενο με λεπτομέρειες για το συμβάν.",
+            "property": "details"
+          },
+          {
+            "title": "Εικόνα συμβάντος",
+            "description": "Η διαδρομή της εικόνας.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Εναλλακτικό κείμενο εικόνας συμβάντος",
+            "description": "Το εναλλακτικό κείμενο της εικόνας (για προσβασιμότητα).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Χρώμα έμφασης",
-        "description": "Ένα προαιρετικό χρώμα έμφασης."
+        "description": "Ένα προαιρετικό χρώμα έμφασης.",
+        "property": "accentColor"
       }
     ]
   }

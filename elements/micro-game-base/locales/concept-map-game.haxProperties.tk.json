@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Gözlegiň sözbaşysy"
+        "title": "Gözlegiň sözbaşysy",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Gözleg",
-        "description": "Başlangyç ekranda görkezilýän görkezme. Oýunçla syýahatyň näme üçindigini aýt."
+        "description": "Başlangyç ekranda görkezilýän görkezme. Oýunçla syýahatyň näme üçindigini aýt.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Düşünjeler",
-        "description": "Her düşünje kartadaky bir öýjükdir."
+        "description": "Her düşünje kartadaky bir öýjükdir.",
+        "properties": [
+          {
+            "title": "Ady",
+            "property": "label"
+          },
+          {
+            "title": "Öýjük harplary",
+            "description": "Öýjükde 3 nyşana çenli. Birinji harpy ulanmak üçin boş goýuň.",
+            "property": "glyph"
+          },
+          {
+            "title": "Tapylandan soň görkezilýän gysga söz düzümi",
+            "property": "link"
+          },
+          {
+            "title": "Bu näme",
+            "description": "Gahryman oňa degende görkezilýän bir ýa-da iki sözlem.",
+            "property": "text"
+          },
+          {
+            "title": "Giňişleýin maglumat baglanyşygy",
+            "description": "Hökmany däl. https:// ýa-da / bilen başlanýan web salgysy",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Merkezdäki ýazgy",
-        "description": "Ähli düşünjeleriň jemleýän pikiri."
+        "description": "Ähli düşünjeleriň jemleýän pikiri.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Oýundan soň",
-        "description": "Hökmany däl. Gutaryş panelindäki göçürme görkezmesi gutusyny öz mazmunyň bilen çalyşýar, meselem, indiki ädim ýa-da çykgyt."
+        "description": "Hökmany däl. Gutaryş panelindäki göçürme görkezmesi gutusyny öz mazmunyň bilen çalyşýar, meselem, indiki ädim ýa-da çykgyt.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Oýundan soňky goşmaça düwmeler",
-        "description": "Hökmany däl. Gutaryş panelinde «Ýene oýna» ýanynda görkezilýän düwmeler ýa-da çykgytlar."
+        "description": "Hökmany däl. Gutaryş panelinde «Ýene oýna» ýanynda görkezilýän düwmeler ýa-da çykgytlar.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Gahrymanyň tohumy",
-        "description": "Islendik tekst. Şol bir tohum elmydama şol bir gahrymany döredýär. Bu HAX awatarynyň ulanýan tohumy bilen birmeňzeşdir."
+        "description": "Islendik tekst. Şol bir tohum elmydama şol bir gahrymany döredýär. Bu HAX awatarynyň ulanýan tohumy bilen birmeňzeşdir.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Giren adamyň gahrymanyny ulan",
-        "description": "Biri HAX-a girende, gahryman onuň öz awatary ýaly görünýär. Beýlekiler ýokardaky tohumy görýär."
+        "description": "Biri HAX-a girende, gahryman onuň öz awatary ýaly görünýär. Beýlekiler ýokardaky tohumy görýär.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Gahrymanyň şlýapasy",
         "options": {
           "none": "Ýok",
@@ -62,37 +86,38 @@
           "party": "Toý",
           "pirate": "Garakçy",
           "watermelon": "Garpyz"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Gutaryş sözbaşysy"
+        "title": "Gutaryş sözbaşysy",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Gutaryş habary"
+        "title": "Gutaryş habary",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Görkezmäniň ýokarsyndaky setir",
-        "description": "Adaty setir üçin boş goý."
+        "description": "Adaty setir üçin boş goý.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Göçürmeli görkezme",
-        "description": "Gutaryş panelinde göçürme düwmesi bilen görkezilýär. Gutyny gizlemek üçin ony arassala."
+        "description": "Gutaryş panelinde göçürme düwmesi bilen görkezilýär. Gutyny gizlemek üçin ony arassala.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Oýnuň ady",
-        "description": "Bu oýna ösüş wakalarynda we OER Schema bellikleriniň içinde at berýär."
+        "description": "Bu oýna ösüş wakalarynda we OER Schema bellikleriniň içinde at berýär.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Oýnuň ID-si",
-        "description": "Hökmany däl. Ösüş wakalarynda bu oýny sahypadaky beýlekilerden tapawutlandyrýar."
+        "description": "Hökmany däl. Ösüş wakalarynda bu oýny sahypadaky beýlekilerden tapawutlandyrýar.",
+        "property": "gameId"
       }
     ]
   }

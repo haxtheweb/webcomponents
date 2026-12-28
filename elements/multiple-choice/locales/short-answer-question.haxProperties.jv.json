@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pitakonan",
-        "description": "Pitakonan sing kudu diwangsuli pangguna."
+        "description": "Pitakonan sing kudu diwangsuli pangguna.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Wangsulan sing Bisa"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Jeneng kuis",
-        "description": "Jeneng kuis sing dikirim kanggo digunakake ing lingkungan adhedhasar xAPI kanggo ngenali item iki"
+        "title": "Wangsulan sing Bisa",
+        "properties": [
+          {
+            "title": "Wangsulan",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Bisa diciutake",
-        "description": "Tampilna pitakonan iki minangka baris sing bisa dibuka lan ditutup. Mbuka siji bakal nutup pitakonan liyane sing bisa diciutake ing sacedhake."
-      },
-      {
-        "property": "collapsed",
-        "title": "Wiwiti kanthi diciutake",
-        "description": "Yen bisa diciutake, diwiwiti minangka baris tertutup sing mung nuduhake pitakonan lan statuse."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Delikake jawaban ing kaca",
-        "description": "Mung kanggo latihan. Nyimpen saben jawaban minangka hash supaya ora ana ing sumber kaca. Siswa isih bisa ngira-ira jawaban saka set cilik, mula aja nganti nggunakake iki kanggo tugas sing dibiji. Jawaban sing disimpen katon minangka titik ing editor; ketik jawaban anyar kanggo ngganti salah sijine."
+        "description": "Mung kanggo latihan. Nyimpen saben jawaban minangka hash supaya ora ana ing sumber kaca. Siswa isih bisa ngira-ira jawaban saka set cilik, mula aja nganti nggunakake iki kanggo tugas sing dibiji. Jawaban sing disimpen katon minangka titik ing editor; ketik jawaban anyar kanggo ngganti salah sijine.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Bisa diciutake",
+        "description": "Tampilna pitakonan iki minangka baris sing bisa dibuka lan ditutup. Mbuka siji bakal nutup pitakonan liyane sing bisa diciutake ing sacedhake.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Wiwiti kanthi diciutake",
+        "description": "Yen bisa diciutake, diwiwiti minangka baris tertutup sing mung nuduhake pitakonan lan statuse.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Jeneng kuis",
+        "description": "Jeneng kuis sing dikirim kanggo digunakake ing lingkungan adhedhasar xAPI kanggo ngenali item iki",
+        "property": "quizName"
       }
     ]
   }

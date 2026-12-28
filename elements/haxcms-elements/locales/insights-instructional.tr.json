@@ -59,8 +59,20 @@
   "showFewer": "Daha az göster",
   "comingSoon": "Yakında",
   "thresholds": "Eşikler",
-  "thresholdsTitle": "Eşikler şimdilik sabit.",
+  "thresholdsTitle": "Ne çok uzun, çok zayıf veya çok eski sayılır",
   "thresholdsInUse": "Bir metin duvarında başlık başına {perHeading} paragraftan fazlası bulunur; uzun bir sayfada {longPage} veya daha fazla paragraf bulunur; zayıf bir sayfada {thinWords} sözcükten az bulunur.",
   "thresholdsBody": "Site başına ayarlanabilir olacaklar.",
-  "noWeeks": "Hiçbir bölüm hafta olarak adlandırılmamış."
+  "noWeeks": "Hiçbir bölüm hafta olarak adlandırılmamış.",
+  "needsServer": "Sunucu gerektirir",
+  "changeThresholds": "Değiştir",
+  "perHeadingLabel": "Başlık başına paragraf",
+  "perHeadingHelp": "Bundan fazlası bir metin yığınıdır",
+  "longPageLabel": "Uzun bir sayfadaki paragraf",
+  "longPageHelp": "Bu kadar veya daha fazla",
+  "thinLabel": "Zayıf bir sayfadaki kelime",
+  "thinHelp": "Bundan azı",
+  "oldLabel": "Sayfanın eski sayılacağı yıl",
+  "oldHelp": "Güncellik bölümünde kullanılır",
+  "veryOldLabel": "Sayfanın çok eski sayılacağı yıl",
+  "veryOldHelp": "Eski süresinden önce olamaz"
 }

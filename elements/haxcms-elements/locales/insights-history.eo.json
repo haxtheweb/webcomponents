@@ -1,0 +1,11 @@
+{
+  "noScans": "Ankoraŭ neniuj konservitaj skanadoj. Skanu la tutan retejon por konservi la unuan.",
+  "oneScan": "La unua skanado konservita {date}. Ŝanĝoj montriĝas post skanado en alia tago.",
+  "since": "ekde {date}",
+  "noChange": "Neniu ŝanĝo",
+  "better": "pli bone",
+  "worse": "pli malbone",
+  "table": "Ĉiuj konservitaj skanadoj",
+  "tableRecent": "La lastaj {n} konservitaj skanadoj",
+  "date": "Dato"
+}

@@ -152,6 +152,8 @@
   "typeForQuickActions": "Çalt hereketler üçin '/' ýazyň",
   "addBlockHere": "Şu ýere blok goş (/)",
   "leaveEditingHint": "Redaktirlenýär. Tab teksti içeri süýşürýär. Redaktirleme meýdanyndan çykmak üçin Escape, soňra Tab basyň.",
+  "blockAdded": "{block} goşuldy",
+  "blocksAdded": "Goşulan bloklar: {count}",
   "uploadSuccessful": "Ýükleme üstünlikli boldy!",
   "cantHandleLinkType": "Bagyşlaň, HAX bu görnüşdäki baglanyşyk bilen nädip işlemelidigini heniz bilmeýär.",
   "pickHowToPresent": "Bu {type} nähili görkezilmelidigini saýlaň",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "\"{title}\" şablony 1 faýl bilen saklandy ({where})",
   "templateSavedInWithFiles": "\"{title}\" şablony {count} faýl bilen saklandy ({where})",
   "templateSavedInWithoutFiles": "\"{title}\" şablony saklandy ({where}), ýöne faýllary saklanmady: {message}",
-  "uploadTooLarge": "faýl {size} MB, bu saýt bolsa {max} MB çenli faýllary kabul edýär"
+  "uploadTooLarge": "faýl {size} MB, bu saýt bolsa {max} MB çenli faýllary kabul edýär",
+  "whatShouldHappenWithImages": "Bu suratlar bilen näme etmeli?",
+  "imagesDropCancelled": "Suratlar saýt faýllaryňyza ýüklendi, ýöne sahypa ýerleşdirilmedi.",
+  "noBlocksMatch": "“{text}” bilen gabat gelýän blok ýok",
+  "blocksShown": "Görkezilen bloklar: {count}",
+  "openFolderTitle": "Bukjany aç",
+  "openFolder": "{name} bukjasyny aç",
+  "folderEmpty": "Bu bukja boş. Ýüklemek üçin faýllary ýokara taşlaň.",
+  "folderFiles": "{n} faýl",
+  "uploadToFolder": "Bukja ýükle"
 }

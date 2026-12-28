@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "ព័ត៌មានអាជីវកម្ម",
+    "description": "ម៉ោងបើក អាសយដ្ឋាន ទូរសព្ទ និងតំណបញ្ជាទិញរបស់អាជីវកម្មខ្នាតតូច។ ដាក់វាក្នុងបាតកថាតែម្ដង នោះវានឹងបង្ហាញលើគ្រប់ទំព័រ។"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ឈ្មោះអាជីវកម្ម",
+        "description": "ឈ្មោះនៅលើស្លាកយីហោ។",
+        "property": "name"
+      },
+      {
+        "title": "ប្រភេទអាជីវកម្ម",
+        "description": "ប្រាប់ម៉ាស៊ីនស្វែងរកថាវាជាអ្វី។",
+        "options": {
+          "LocalBusiness": "អាជីវកម្មក្នុងស្រុក",
+          "Restaurant": "ភោជនីយដ្ឋាន",
+          "CafeOrCoffeeShop": "ហាងកាហ្វេ",
+          "Bakery": "ហាងនំ",
+          "BarOrPub": "បារ ឬផាប់",
+          "Store": "ហាងទំនិញ",
+          "HairSalon": "ហាងធ្វើសក់ ឬកាត់សក់",
+          "AutoRepair": "ជួសជុលរថយន្ត",
+          "ExerciseGym": "កន្លែងហាត់ប្រាណ ឬស្ទូឌីយោ",
+          "HomeAndConstructionBusiness": "សេវាកម្មតាមផ្ទះ",
+          "ProfessionalService": "សេវាកម្មវិជ្ជាជីវៈ"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "ម៉ោងបើក",
+        "description": "ថ្ងៃ បន្ទាប់មកម៉ោង ដោយមានចំណុចក្បៀសរវាងធាតុនីមួយៗ៖ Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed។ ប្រើក្បៀស បើបើកពីរវេនក្នុងមួយថ្ងៃ។",
+        "property": "hours"
+      },
+      {
+        "title": "ល្វែងម៉ោង",
+        "description": "ល្វែងម៉ោងនៃម៉ោងបើក ដូចជា America/New_York។ ប្រើដើម្បីប្រាប់ថាឥឡូវនេះបើកឬអត់។",
+        "property": "timeZone"
+      },
+      {
+        "title": "ទូរសព្ទ",
+        "description": "បង្ហាញដូចដែលបានសរសេរ ហើយហៅចេញពេលចុច។",
+        "property": "phone"
+      },
+      {
+        "title": "អ៊ីមែល",
+        "description": "អាសយដ្ឋានដែលមនុស្សអាចសរសេរទៅបាន។",
+        "property": "email"
+      },
+      {
+        "title": "អាសយដ្ឋានផ្លូវ",
+        "description": "លេខផ្ទះ និងផ្លូវ។",
+        "property": "street"
+      },
+      {
+        "title": "ទីក្រុង",
+        "description": "ទីប្រជុំជន ឬទីក្រុង។",
+        "property": "city"
+      },
+      {
+        "title": "រដ្ឋ ឬខេត្ត",
+        "description": "ដូចដែលសរសេរលើសំបុត្រ។",
+        "property": "region"
+      },
+      {
+        "title": "លេខកូដប្រៃសណីយ៍",
+        "description": "លេខកូដ ZIP ឬលេខកូដប្រៃសណីយ៍។",
+        "property": "postalCode"
+      },
+      {
+        "title": "តំណបញ្ជាទិញ ឬកក់",
+        "description": "កន្លែងដែលមនុស្សបញ្ជាទិញ ឬកក់ទុក។",
+        "property": "orderLink"
+      },
+      {
+        "title": "អត្ថបទលើប៊ូតុងបញ្ជាទិញ",
+        "description": "ដូចជា បញ្ជាទិញតាមអនឡាញ ឬ កក់តុ។",
+        "property": "orderLabel"
+      },
+      {
+        "title": "តំណមតិវាយតម្លៃ",
+        "description": "កន្លែងដែលមនុស្សអាន និងទុកមតិវាយតម្លៃអំពីអ្នក ដូចជាទំព័ររបស់អ្នកនៅលើ Google។",
+        "property": "reviewLink"
+      },
+      {
+        "title": "គេហទំព័រមតិវាយតម្លៃ",
+        "description": "ឈ្មោះរបស់គេហទំព័រនោះ ដូចជា Google។",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

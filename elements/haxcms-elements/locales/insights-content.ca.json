@@ -63,5 +63,10 @@
   "comingSoon": "Properament",
   "trendsTitle": "Tendències",
   "trendsBody": "Paraules i pàgines al llarg del temps, i què ha canviat des de l'última anàlisi.",
-  "byTopPageHint": "Pàgines del nivell superior de l'esquema, amb tot el que tenen a sota"
+  "byTopPageHint": "Pàgines del nivell superior de l'esquema, amb tot el que tenen a sota",
+  "needsServer": "Cal un servidor",
+  "trendsHint": "Canvis entre anàlisis de tot el lloc, una al dia",
+  "measurePages": "Pàgines",
+  "measureWords": "Paraules",
+  "measureParagraphs": "Paràgrafs"
 }

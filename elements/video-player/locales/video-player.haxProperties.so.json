@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Isha",
-        "description": "URL-ka warbaahintan."
+        "description": "URL-ka warbaahintan.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Cinwaan",
-        "description": "Cinwaanka lagu muujiyo fiidiyowga hoostiisa."
+        "description": "Cinwaanka lagu muujiyo fiidiyowga hoostiisa.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Sawirka boodhka",
-        "description": "URL-ka sawirka boodhka."
+        "description": "URL-ka sawirka boodhka.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Qoraal-hoosaadyo xidhan",
+        "description": "URL-ka faylka qoraal-hoosaadka. Si aad luqado kale ugu darto, tan nadiifi, muuqaalka mar kale dooro, fayl kastana ku qor Raadadka qoraalka.",
+        "property": "track"
+      },
+      {
         "title": "Raadadka qoraalka",
-        "description": "Qoraal-hoosaadyo, turjumaado, sharaxaado, iyo raadad kale oo qoraal ah oo fiidiyowga ah."
+        "description": "Qoraal-hoosaadyo, turjumaado, sharaxaado, iyo raadad kale oo qoraal ah oo fiidiyowga ah.",
+        "properties": [
+          {
+            "title": "Faylka raadka",
+            "description": "URL-ka faylka raadka (qaabka WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Calaamad",
+            "description": "Calaamadda raadka (tusaale, 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Koodhka luqadda",
+            "description": "Koodhka luqadda oo laba xaraf ah (tusaale, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Nooca raadka",
+            "description": "Nooca raadka qoraalka.",
+            "options": {
+              "subtitles": "Turjumaad-hoosaad",
+              "captions": "Qoraal-hoosaad",
+              "descriptions": "Sharaxaado",
+              "chapters": "Cutubyo",
+              "metadata": "Xog-sharaxeed"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Waqtiga bilowga",
-        "description": "Ka bilow fiidiyowga waqti gaar ah (ilbiriqsiyo)."
+        "description": "Ka bilow fiidiyowga waqti gaar ah (ilbiriqsiyo).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Waqtiga dhammaadka",
-        "description": "Ku dhammee fiidiyowga waqti gaar ah (ilbiriqsiyo), waxay u baahan tahay waqti bilow."
+        "description": "Ku dhammee fiidiyowga waqti gaar ah (ilbiriqsiyo), waxay u baahan tahay waqti bilow.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Daar habka waxbarashada",
-        "description": "Wuxuu damiyaa hor-u-socodsiinta degdegga ah iyo dib-u-celinta."
+        "description": "Wuxuu damiyaa hor-u-socodsiinta degdegga ah iyo dib-u-celinta.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Ka saar badhanka ka fur YouTube",
-        "description": "Wuxuu ka saaraa badhanka fiidiyowga lagu furo YouTube."
+        "description": "Wuxuu ka saaraa badhanka fiidiyowga lagu furo YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Ma ku daraysaa xiriir wadaag?",
-        "description": "Wuxuu bixiyaa xiriir lagu wadaago fiidiyowga."
+        "description": "Wuxuu bixiyaa xiriir lagu wadaago fiidiyowga.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Qari shaabadaha waqtiga",
-        "description": "Qari shaabadaha waqtiga ee qoraalka."
+        "description": "Qari shaabadaha waqtiga ee qoraalka.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Qari Qoraalka",
-        "description": "Qari qoraalka si caadi ah."
+        "description": "Qari qoraalka si caadi ah.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Raadka sharaxaadda codka",
-        "description": "URL-ka raadka sharaxaadda codka (fayl MP3 ah) oo sharxaya waxyaabaha muuqda."
+        "description": "URL-ka raadka sharaxaadda codka (fayl MP3 ah) oo sharxaya waxyaabaha muuqda.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Midabka xoojinta",
-        "description": "(duugoobay) Dooro midabka xoojinta ee ciyaaraha."
+        "description": "(duugoobay) Dooro midabka xoojinta ee ciyaaraha.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Wuxuu muujiyaa in la isticmaalayo CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Oggolow ciyaarista gadaasha",
-        "description": "Sii ciyaar marka tab-ka baadhaha uu diiradda lumiyo."
+        "description": "Sii ciyaar marka tab-ka baadhaha uu diiradda lumiyo.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Naqshad mugdi ah oo qoraalka",
-        "description": "Daar naqshadda mugdiga ee qoraalka."
+        "description": "Daar naqshadda mugdiga ee qoraalka.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Dami Isdhexgalka",
-        "description": "Dami habka isdhexgalka ee ka dhiga qoraalka mid la gujin karo."
+        "description": "Dami habka isdhexgalka ee ka dhiga qoraalka mid la gujin karo.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Luuqad",
-        "description": "Luqadda warbaahinta."
+        "description": "Luqadda warbaahinta.",
+        "property": "lang"
       }
     ]
   }

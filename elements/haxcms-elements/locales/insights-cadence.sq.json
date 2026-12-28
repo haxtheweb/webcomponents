@@ -2,6 +2,7 @@
   "keyNumbers": "Shifrat kryesore",
   "flow": "Rrjedha",
   "flowNote": "nga pesë pjesët, në {n} mësime",
+  "flowNoteOne": "nga pesë pjesët, në 1 mësim",
   "cadences": "Mësime që mbyllen",
   "cadencesNote": "mbarojnë me një kadencë autentike",
   "rests": "Pushimet",

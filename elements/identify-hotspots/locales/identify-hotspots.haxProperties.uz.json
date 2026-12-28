@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Tasvir",
-        "description": "O‘quvchilar qidiradigan rasm."
+        "description": "O‘quvchilar qidiradigan rasm.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Muqobil matn",
-        "description": "Rasmni ko‘ra olmaydigan odamlar uchun tavsiflaydi. Hech qachon sarlavha sifatida ko‘rsatilmaydi."
+        "description": "Rasmni ko‘ra olmaydigan odamlar uchun tavsiflaydi. Hech qachon sarlavha sifatida ko‘rsatilmaydi.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Sarlavha",
-        "description": "Rasm ustida ko‘rsatiladigan qisqa sarlavha."
+        "description": "Rasm ustida ko‘rsatiladigan qisqa sarlavha.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Savol",
-        "description": "O‘quvchilardan rasmda nimani topish so‘raladi."
+        "description": "O‘quvchilardan rasmda nimani topish so‘raladi.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Javoblar",
-        "description": "Har bir javob rasmdagi nomlangan oval. Joylashuv va o‘lcham rasmning foizlarida, uning yuqori chap burchagidan o‘lchanadi. Tahrirlash paytida har bir javob rasmda ajratib ko‘rsatiladi."
+        "description": "Har bir javob rasmdagi nomlangan oval. Joylashuv va o‘lcham rasmning foizlarida, uning yuqori chap burchagidan o‘lchanadi. Tahrirlash paytida har bir javob rasmda ajratib ko‘rsatiladi.",
+        "properties": [
+          {
+            "title": "Ism",
+            "description": "Oʻquvchi bu sohani topganda yoki tanlaganda eʼlon qilinadi.",
+            "property": "label"
+          },
+          {
+            "title": "Chapdan (%)",
+            "description": "Sohaning chap cheti.",
+            "property": "x"
+          },
+          {
+            "title": "Yuqoridan (%)",
+            "description": "Sohaning yuqori cheti.",
+            "property": "y"
+          },
+          {
+            "title": "Kenglik (%)",
+            "description": "Soha qanchalik keng.",
+            "property": "width"
+          },
+          {
+            "title": "Balandlik (%)",
+            "description": "Soha qanchalik baland.",
+            "property": "height"
+          },
+          {
+            "title": "Topiladigan nuqta",
+            "description": "Yoqilgan: oʻquvchilar bu sohani topishi kerak. Oʻchirilgan: xato deb hisoblanadigan nomlangan chalgʻituvchi soha.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Urinishlar",
-        "description": "O‘quvchi necha marta urinishi mumkin. 0 cheklanmagan degani."
+        "description": "O‘quvchi necha marta urinishi mumkin. 0 cheklanmagan degani.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Ruxsat etilgan xatolar",
-        "description": "Nechta xato urinishni tugatadi. 0 cheklanmagan degani va o‘quvchilarga Yakunlash tugmasi beriladi."
+        "description": "Nechta xato urinishni tugatadi. 0 cheklanmagan degani va o‘quvchilarga Yakunlash tugmasi beriladi.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Yig‘iladigan",
-        "description": "Bu savolni ochilib-yopiladigan qator sifatida ko‘rsatish. Birini ochish yonidagi boshqa yig‘iladigan savollarni yopadi."
+        "description": "Bu savolni ochilib-yopiladigan qator sifatida ko‘rsatish. Birini ochish yonidagi boshqa yig‘iladigan savollarni yopadi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Yig‘ilgan holda boshlash",
-        "description": "Yig‘iladigan bo‘lsa, faqat savol va holatni ko‘rsatadigan yopiq qator sifatida boshlanadi."
+        "description": "Yig‘iladigan bo‘lsa, faqat savol va holatni ko‘rsatadigan yopiq qator sifatida boshlanadi.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Baholash formati",
-        "description": "OER Schema: bu baholash uchun baholash formati (masalan, ballar, harf, foiz, bajarilganlik)."
+        "description": "OER Schema: bu baholash uchun baholash formati (masalan, ballar, harf, foiz, bajarilganlik).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "O‘quv maqsadi",
-        "description": "OER Schema: bu baholash bilan bog‘liq o‘quv maqsadi."
+        "description": "OER Schema: bu baholash bilan bog‘liq o‘quv maqsadi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Test nomi",
-        "description": "xAPI asosidagi muhitlarda bu elementni identifikatsiya qilish uchun uzatiladigan test nomi"
+        "description": "xAPI asosidagi muhitlarda bu elementni identifikatsiya qilish uchun uzatiladigan test nomi",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: bu baholash mo‘ljallangan kurs."
+        "description": "OER Schema: bu baholash mo‘ljallangan kurs.",
+        "property": "forCourse"
       }
     ]
   }

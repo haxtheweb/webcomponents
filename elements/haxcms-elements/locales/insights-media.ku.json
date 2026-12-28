@@ -59,5 +59,13 @@
   "titleGeneric": "Giştî",
   "titleOk": "Baş xuya dike",
   "filesList": "Lîsteya pelên malperê",
-  "inFilesList": "Di lîsteya pelên malperê de"
+  "inFilesList": "Di lîsteya pelên malperê de",
+  "rebuilding": "Ji nû ve tê avakirin…",
+  "rebuildDone": "Ji nû ve hat avakirin. {n} rûpel guherîn.",
+  "rebuildDoneOne": "Ji nû ve hat avakirin. 1 rûpel guherî.",
+  "rebuildSame": "Lîsteya her rûpelê jixwe rast bû.",
+  "rebuildFailed": "Îndeks ji nû ve nehat avakirin.",
+  "minutesNote": "{n} ji {total} vîdyoyên YouTube",
+  "minutesNotAsked": "Vîdyoyên YouTube hîn nehatine lêgerîn",
+  "noYoutube": "Tu vîdyoyên YouTube ji bo lêgerînê tune"
 }

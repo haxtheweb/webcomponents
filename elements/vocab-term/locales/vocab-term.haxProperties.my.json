@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "ဝေါဟာရ",
-        "description": "စာဖတ်သူများ ၎င်း၏အဓိပ္ပာယ်ကို ကြည့်ရန် နှိပ်သော စကားလုံး သို့မဟုတ် စကားစု။"
+        "description": "စာဖတ်သူများ ၎င်း၏အဓိပ္ပာယ်ကို ကြည့်ရန် နှိပ်သော စကားလုံး သို့မဟုတ် စကားစု။",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "အဓိပ္ပာယ်",
-        "description": "ဝေါဟာရကို နှိပ်သောအခါ ပြသော အဓိပ္ပာယ်။"
+        "description": "ဝေါဟာရကို နှိပ်သောအခါ ပြသော အဓိပ္ပာယ်။",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "ပေါ့ပ်အိုဗာ",
-        "description": "အဓိပ္ပာယ်ကို inline အစား popover တွင် ပြသရန်။"
+        "description": "အဓိပ္ပာယ်ကို inline အစား popover တွင် ပြသရန်။",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "လင့်ခ်များ",
-        "description": "ဤဝေါဟာရနှင့် ဆက်စပ်သော ဖြည့်စွက် လင့်ခ်များ စာရင်း။"
+        "description": "ဤဝေါဟာရနှင့် ဆက်စပ်သော ဖြည့်စွက် လင့်ခ်များ စာရင်း။",
+        "properties": [
+          {
+            "title": "လင့်ခ် ခေါင်းစဉ်",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

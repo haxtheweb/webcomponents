@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Ruzivo rwebhizinisi",
+    "description": "Maawa, kero, runhare nechinongedzo chekuodha chebhizinisi diki. Riise patsoka kamwe chete uye rinooneka papeji rega rega."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Zita rebhizinisi",
+        "description": "Zita riri pachikwangwani.",
+        "property": "name"
+      },
+      {
+        "title": "Rudzi rwebhizinisi",
+        "description": "Inoudza majini ekutsvaga kuti chii.",
+        "options": {
+          "LocalBusiness": "Bhizinisi remuno",
+          "Restaurant": "Resitorendi",
+          "CafeOrCoffeeShop": "Kafe kana chitoro chekofi",
+          "Bakery": "Bhekari",
+          "BarOrPub": "Bhawa",
+          "Store": "Chitoro",
+          "HairSalon": "Saroni kana mugeri",
+          "AutoRepair": "Kugadzira motokari",
+          "ExerciseGym": "Jimu kana situdhiyo",
+          "HomeAndConstructionBusiness": "Masevhisi epamba",
+          "ProfessionalService": "Sevhisi yehunyanzvi"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Maawa ekuvhura",
+        "description": "Mazuva, wozoisa nguva, uine semicolon pakati pezvinhu: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Shandisa koma kana paine kuvhura kaviri pazuva.",
+        "property": "hours"
+      },
+      {
+        "title": "Nzvimbo yenguva",
+        "description": "Nzvimbo inochengeterwa maawa acho, seAmerica/New_York. Inoshandiswa kutaura kana pakavhurwa izvozvi.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Runhare",
+        "description": "Inoratidzwa sezvayakanyorwa, uye inofona kana yabatwa.",
+        "property": "phone"
+      },
+      {
+        "title": "Email",
+        "description": "Kero inogona kunyorerwa nevanhu.",
+        "property": "email"
+      },
+      {
+        "title": "Kero yemugwagwa",
+        "description": "Nhamba nemugwagwa.",
+        "property": "street"
+      },
+      {
+        "title": "Guta",
+        "description": "Taundi kana guta.",
+        "property": "city"
+      },
+      {
+        "title": "Dunhu kana purovhinzi",
+        "description": "Sezvainonyorwa pamatsamba.",
+        "property": "region"
+      },
+      {
+        "title": "Kodhi yepositi",
+        "description": "ZIP kana kodhi yepositi.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Chinongedzo chekuodha kana chekubhuka",
+        "description": "Panoodha, panochengetera kana panobhuka vanhu.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Mavara ebhatani rekuodha",
+        "description": "Sekuti Odha paindaneti kana Bhuka tafura.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Chinongedzo chezvinotaurwa nevatengi",
+        "description": "Panoverenga nekusiya vanhu maonero avo pamusoro pako, sepeji rako paGoogle.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Saiti yemaonero evatengi",
+        "description": "Zita resaiti iyo, seGoogle.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

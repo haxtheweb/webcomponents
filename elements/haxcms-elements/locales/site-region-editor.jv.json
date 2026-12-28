@@ -21,5 +21,6 @@
   "demoSaved": "{region} disimpen ing demo iki. Ora ana sing dikirim.",
   "saveFailed": "{region} ora disimpen: {reason}",
   "nameRequired": "Saben isi butuh jeneng.",
-  "hiddenUnreadable": "isi sing ora ditampilake kaca iki ora bisa diwaca kanggo njaga panggonane"
+  "hiddenUnreadable": "isi sing ora ditampilake kaca iki ora bisa diwaca kanggo njaga panggonane",
+  "noConnection": "server ora bisa dihubungi. Priksa sambungan sampeyan, banjur simpen maneh."
 }

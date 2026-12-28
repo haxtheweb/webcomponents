@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Änderungen an deinem Charakter verwerfen?",
   "discardCharacterMessage": "Dein Charakter hat ungespeicherte Änderungen. Wenn du jetzt schließt, bleibt er, wie er war.",
   "discardChanges": "Änderungen verwerfen",
-  "keepEditing": "Weiter bearbeiten"
+  "keepEditing": "Weiter bearbeiten",
+  "language": "Sprache",
+  "workbenchLanguage": "Sprache der Werkbank",
+  "languageHelp": "Die Werkbank folgt der Sprache deines Browsers, sofern du hier keine wählst. Jede Website behält ihre eigene Sprache, die in ihren SEO-Einstellungen festgelegt ist.",
+  "languageFollowing": "Folgt der Sprache deines Browsers.",
+  "useBrowserLanguage": "Sprache meines Browsers verwenden"
 }

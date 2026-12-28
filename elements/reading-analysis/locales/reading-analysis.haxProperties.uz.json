@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Savol",
-        "description": "O‘quvchilar matndan nimani topishi kerak."
+        "description": "O‘quvchilar matndan nimani topishi kerak.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Faoliyat",
         "description": "Dalilni belgilash: o‘quvchilar har bir bayroqchani uning dalili yoniga qo‘yadi. Bittasini tanlash: o‘quvchilar savolga eng yaxshi javob beradigan yagona parchani tanlaydi.",
         "options": {
           "flag": "Dalilni belgilash",
           "one": "Birini tanlash"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "O‘quvchilar tanlaydi",
         "description": "O‘quvchi matnda nimani ko‘rsatadi. Rasmlarni har doim tanlash mumkin.",
         "options": {
           "sentence": "Gaplar",
           "paragraph": "Xatboshilar",
           "figure": "Faqat rasmlar"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Bayroqchalar",
-        "description": "O‘quvchilar qo‘yadigan yorliqlar. Har birining joyini tanlash uchun blok menyusidagi Javoblarni belgilash bandidan foydalaning."
+        "description": "O‘quvchilar qo‘yadigan yorliqlar. Har birining joyini tanlash uchun blok menyusidagi Javoblarni belgilash bandidan foydalaning.",
+        "properties": [
+          {
+            "title": "Bayroq",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Matn",
-        "description": "O‘quvchilar ishlaydigan matn. Istalgan HTML: sarlavhalar, xatboshilar, ro‘yxatlar va rasmlar."
+        "description": "O‘quvchilar ishlaydigan matn. Istalgan HTML: sarlavhalar, xatboshilar, ro‘yxatlar va rasmlar.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Urinishlar",
-        "description": "O‘quvchi necha marta tekshira oladi. 0 cheksiz degani."
+        "description": "O‘quvchi necha marta tekshira oladi. 0 cheksiz degani.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Yig‘iladigan",
-        "description": "Bu savolni ochiladigan va yopiladigan qator sifatida ko‘rsating. Bittasini ochish yonidagi boshqa yig‘iladigan savollarni yopadi."
+        "description": "Bu savolni ochiladigan va yopiladigan qator sifatida ko‘rsating. Bittasini ochish yonidagi boshqa yig‘iladigan savollarni yopadi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Yig‘ilgan holda boshlash",
-        "description": "Yig‘iladigan bo‘lsa, faqat savol va uning holatini ko‘rsatadigan yopiq qator sifatida boshlansin."
+        "description": "Yig‘iladigan bo‘lsa, faqat savol va uning holatini ko‘rsatadigan yopiq qator sifatida boshlansin.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Baholash formati",
-        "description": "OER Schema: ushbu baholash uchun baholash formati (masalan, ball, harf, foiz, bajarilganlik)."
+        "description": "OER Schema: ushbu baholash uchun baholash formati (masalan, ball, harf, foiz, bajarilganlik).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Oʻquv maqsadi",
-        "description": "OER Schema: ushbu baholash bilan bogʻliq oʻquv maqsadi."
+        "description": "OER Schema: ushbu baholash bilan bogʻliq oʻquv maqsadi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Test nomi",
-        "description": "xAPI asosidagi muhitlarda ushbu elementni aniqlash uchun uzatiladigan test nomi"
+        "description": "xAPI asosidagi muhitlarda ushbu elementni aniqlash uchun uzatiladigan test nomi",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: ushbu baholash moʻljallangan kurs."
+        "description": "OER Schema: ushbu baholash moʻljallangan kurs.",
+        "property": "forCourse"
       }
     ]
   }

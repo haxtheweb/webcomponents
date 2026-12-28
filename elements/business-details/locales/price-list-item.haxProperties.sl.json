@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Postavka cenika",
+    "description": "Ena stvar in koliko stane."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ime",
+        "description": "Kako se imenuje.",
+        "property": "name"
+      },
+      {
+        "title": "Cena",
+        "description": "Kot naj se prebere: $14, od $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Opomba",
+        "description": "Kratek pripis za imenom, na primer vegetarijansko ali pekoče.",
+        "property": "note"
+      },
+      {
+        "title": "Razprodano",
+        "description": "Ostane na svojem mestu na seznamu, prečrtano.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

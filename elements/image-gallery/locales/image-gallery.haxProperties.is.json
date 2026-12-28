@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Myndasafn",
-    "description": "Myndasafn sem birtir myndir í hnitaneti, múrsteinsútliti eða myndasýningu."
+    "description": "Myndasafn sem sýnir myndir í hnitaneti, hleðsluuppröðun, heilum röðum eða sem skyggnusýningu."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Birtingarhamur",
         "description": "Hvernig birta á myndirnar í myndasafninu.",
         "options": {
           "grid": "Hnitanet",
           "masonry": "Múrsteinsútlit",
+          "rows": "Heilar raðir",
           "gallery": "Myndasafn"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Virkt númer",
-        "description": "Númer myndarinnar sem byrjað er á í myndasafnsham."
+        "description": "Númer myndarinnar sem byrjað er á í myndasafnsham.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Myndir",
-        "description": "Myndirnar í myndasafninu. Ekki breytt hér: yfirlit síðunnar notar þetta til að vita hvaða kubbum má sleppa inn í."
+        "description": "Myndirnar í myndasafninu. Ekki breytt hér: yfirlit síðunnar notar þetta til að vita hvaða kubbum má sleppa inn í.",
+        "slot": ""
       }
     ]
   }

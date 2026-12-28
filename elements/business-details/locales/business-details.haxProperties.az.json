@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Biznes təfərrüatları",
+    "description": "Kiçik biznesin iş saatları, ünvanı, telefonu və sifariş keçidi. Onu bir dəfə altlığa yerləşdirin, hər səhifədə görünəcək."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Biznesin adı",
+        "description": "Lövhədəki ad.",
+        "property": "name"
+      },
+      {
+        "title": "Biznesin növü",
+        "description": "Axtarış sistemlərinə onun nə olduğunu bildirir.",
+        "options": {
+          "LocalBusiness": "Yerli biznes",
+          "Restaurant": "Restoran",
+          "CafeOrCoffeeShop": "Kafe və ya qəhvəxana",
+          "Bakery": "Çörəkxana",
+          "BarOrPub": "Bar və ya pab",
+          "Store": "Mağaza",
+          "HairSalon": "Gözəllik salonu və ya bərbərxana",
+          "AutoRepair": "Avtomobil təmiri",
+          "ExerciseGym": "İdman zalı və ya studiya",
+          "HomeAndConstructionBusiness": "Ev xidmətləri",
+          "ProfessionalService": "Peşəkar xidmət"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "İş saatları",
+        "description": "Əvvəlcə günlər, sonra saatlar, qeydlər arasında nöqtəli vergül: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Bir gündə iki açılış üçün vergül istifadə edin.",
+        "property": "hours"
+      },
+      {
+        "title": "Saat qurşağı",
+        "description": "Saatların aid olduğu yer, məsələn America/New_York. Hazırda açıq olub-olmadığını demək üçün istifadə olunur.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Yazıldığı kimi göstərilir və toxunduqda zəng edir.",
+        "property": "phone"
+      },
+      {
+        "title": "E-poçt",
+        "description": "İnsanların yaza biləcəyi ünvan.",
+        "property": "email"
+      },
+      {
+        "title": "Küçə ünvanı",
+        "description": "Ev nömrəsi və küçə.",
+        "property": "street"
+      },
+      {
+        "title": "Şəhər",
+        "description": "Qəsəbə və ya şəhər.",
+        "property": "city"
+      },
+      {
+        "title": "Ştat və ya vilayət",
+        "description": "Poçt göndərişlərində yazıldığı kimi.",
+        "property": "region"
+      },
+      {
+        "title": "Poçt indeksi",
+        "description": "ZIP və ya poçt indeksi.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Sifariş və ya bron keçidi",
+        "description": "İnsanların sifariş verdiyi və ya yer ayırdığı ünvan.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Sifariş düyməsinin mətni",
+        "description": "Məsələn, Onlayn sifariş et və ya Masa ayırt.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Rəylər keçidi",
+        "description": "İnsanların sizin haqqınızda rəy oxuyub yazdığı yer, məsələn Google səhifəniz.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Rəy saytı",
+        "description": "Həmin saytın adı, məsələn Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

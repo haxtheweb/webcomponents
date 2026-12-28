@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Việc tải trang web đã dừng",
   "jobProgress": "{title}: tiến độ",
   "nothingShownHidden": "Không có gì cần bạn chú ý ({count} đã ẩn)",
-  "onlyNews": "Không có gì cần bạn chú ý. Mới trong Có gì mới: {count}"
+  "onlyNews": "Không có gì cần bạn chú ý. Mới trong Có gì mới: {count}",
+  "stalePages": "{count} trang chưa được lưu trong {days} ngày",
+  "stalePagesOne": "1 trang chưa được lưu trong {days} ngày",
+  "brokenLinks": "{count} liên kết ngoài đã ngừng hoạt động",
+  "brokenLinksOne": "1 liên kết ngoài đã ngừng hoạt động"
 }

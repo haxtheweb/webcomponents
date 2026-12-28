@@ -36,5 +36,9 @@
   "close": "બંધ કરો",
   "levelInfo": "માહિતી",
   "levelWarn": "ચેતવણી",
-  "levelError": "ભૂલ"
+  "levelError": "ભૂલ",
+  "leaveTitle": "ન સાચવેલા ફેરફારો છોડીને જવું છે?",
+  "leaveText": "આ સ્ક્રીન પર તમે કરેલા ફેરફારો સાચવાયા નથી.",
+  "stay": "રહો",
+  "discardAndLeave": "ફેરફારો રદ કરો"
 }

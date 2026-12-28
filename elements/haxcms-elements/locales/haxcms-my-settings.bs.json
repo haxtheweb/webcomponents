@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Odbaciti promjene lika?",
   "discardCharacterMessage": "Vaš lik ima nesačuvane promjene. Ako sada zatvorite, ostaje kakav je bio.",
   "discardChanges": "Odbaci promjene",
-  "keepEditing": "Nastavi uređivanje"
+  "keepEditing": "Nastavi uređivanje",
+  "language": "Jezik",
+  "workbenchLanguage": "Jezik radnog stola",
+  "languageHelp": "Radni sto prati jezik vašeg preglednika osim ako ovdje odaberete drugi. Svaki sajt zadržava svoj jezik, postavljen u njegovim SEO postavkama.",
+  "languageFollowing": "Prati se jezik vašeg preglednika.",
+  "useBrowserLanguage": "Koristi jezik mog preglednika"
 }

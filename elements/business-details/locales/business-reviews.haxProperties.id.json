@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ulasan usaha",
+    "description": "Kata pelanggan, berdampingan, dengan tautan ke semua ulasan Anda. Mengikuti blok Detail usaha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Judul",
+        "description": "Ditampilkan di atas ulasan.",
+        "property": "heading"
+      }
+    ]
+  }
+}

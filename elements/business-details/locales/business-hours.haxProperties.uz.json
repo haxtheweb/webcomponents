@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Biznes ish vaqti",
+    "description": "Hozir ochiqligi va haftalik jadval. Biznes tafsilotlari blokiga ergashadi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sarlavha",
+        "description": "Ish vaqti ustida koʻrsatiladi.",
+        "property": "heading"
+      },
+      {
+        "title": "Faqat hozir ochiq yoki yopiqligi",
+        "description": "Haftalik jadvalni koʻrsatmaslik.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Mga detalye ng negosyo",
+    "description": "Oras, address, telepono at link sa pag-order ng isang maliit na negosyo. Ilagay ito nang isang beses sa footer at lalabas ito sa bawat pahina."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pangalan ng negosyo",
+        "description": "Ang pangalang nasa karatula.",
+        "property": "name"
+      },
+      {
+        "title": "Uri ng negosyo",
+        "description": "Sinasabi sa mga search engine kung ano ito.",
+        "options": {
+          "LocalBusiness": "Lokal na negosyo",
+          "Restaurant": "Restawran",
+          "CafeOrCoffeeShop": "Café o kapihan",
+          "Bakery": "Panaderya",
+          "BarOrPub": "Bar o pub",
+          "Store": "Tindahan",
+          "HairSalon": "Salon o barberya",
+          "AutoRepair": "Pagawaan ng sasakyan",
+          "ExerciseGym": "Gym o studio",
+          "HomeAndConstructionBusiness": "Mga serbisyo sa bahay",
+          "ProfessionalService": "Propesyonal na serbisyo"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Oras ng bukas",
+        "description": "Mga araw, tapos mga oras, na may tuldok-kuwit sa pagitan ng mga entry: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Gumamit ng kuwit para sa dalawang pagbubukas sa isang araw.",
+        "property": "hours"
+      },
+      {
+        "title": "Time zone",
+        "description": "Ang time zone ng mga oras, gaya ng America/New_York. Ginagamit para masabi kung bukas ito ngayon.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telepono",
+        "description": "Ipinapakita kung paano isinulat, at tumatawag kapag tinapik.",
+        "property": "phone"
+      },
+      {
+        "title": "Email",
+        "description": "Address na maaaring sulatan ng mga tao.",
+        "property": "email"
+      },
+      {
+        "title": "Address ng kalye",
+        "description": "Numero at kalye.",
+        "property": "street"
+      },
+      {
+        "title": "Lungsod",
+        "description": "Bayan o lungsod.",
+        "property": "city"
+      },
+      {
+        "title": "Estado o probinsya",
+        "description": "Gaya ng pagkakasulat sa sulat.",
+        "property": "region"
+      },
+      {
+        "title": "Postal code",
+        "description": "ZIP o postal code.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Link sa pag-order o pag-book",
+        "description": "Kung saan nag-o-order, nagpapareserba o nagbu-book ang mga tao.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Teksto ng button sa pag-order",
+        "description": "Gaya ng Mag-order online o Magpareserba ng mesa.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link ng mga review",
+        "description": "Kung saan binabasa at iniiwan ng mga tao ang mga review tungkol sa iyo, gaya ng iyong pahina sa Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Site ng mga review",
+        "description": "Ang tawag sa site na iyon, gaya ng Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

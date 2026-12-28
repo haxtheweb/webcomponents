@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "સાઇટ ડાઉનલોડ અટકી ગયું",
   "jobProgress": "{title}: પ્રગતિ",
   "nothingShownHidden": "કંઈપણ તમારું ધ્યાન માંગતું નથી ({count} છુપાયેલ)",
-  "onlyNews": "કંઈપણ તમારું ધ્યાન માંગતું નથી. નવું શું છે માં નવું: {count}"
+  "onlyNews": "કંઈપણ તમારું ધ્યાન માંગતું નથી. નવું શું છે માં નવું: {count}",
+  "stalePages": "{count} પાનાં {days} દિવસથી સાચવાયાં નથી",
+  "stalePagesOne": "1 પાનું {days} દિવસથી સાચવાયું નથી",
+  "brokenLinks": "{count} બહારની લિંક કામ કરતી બંધ થઈ",
+  "brokenLinksOne": "1 બહારની લિંક કામ કરતી બંધ થઈ"
 }

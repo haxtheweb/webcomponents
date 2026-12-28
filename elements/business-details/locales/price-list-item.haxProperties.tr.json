@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Fiyat listesi öğesi",
+    "description": "Bir ürün ve fiyatı."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ad",
+        "description": "Adı.",
+        "property": "name"
+      },
+      {
+        "title": "Fiyat",
+        "description": "Görünmesi gerektiği gibi: $14, $30'dan başlayan, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Not",
+        "description": "Addan sonra kısa sözler, örneğin vejetaryen veya acılı.",
+        "property": "note"
+      },
+      {
+        "title": "Tükendi",
+        "description": "Listedeki yerini korur, üstü çizili olarak.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

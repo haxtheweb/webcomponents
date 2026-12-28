@@ -19,5 +19,7 @@
   "noScreen": "Shaashaddan weli lama heli karo.",
   "scannedKept": "Waxaa la baaray {pages} bog browser-kaaga {when}. Warbixintan lama hayo; kaarka goobtaadu wuxuu hayaa hubintiisa bogga.",
   "scannedOneKept": "Waxaa la baaray 1 bog browser-kaaga {when}. Warbixintan lama hayo; kaarka goobtaadu wuxuu hayaa hubintiisa bogga.",
-  "pageCheckTotals": "Hubinta bogagga ee bogaggan, oo kaarka goobtaadu tiriyo: {fix} in la saxo, {check} in dib loo eego"
+  "pageCheckTotals": "Hubinta bogagga ee bogaggan, oo kaarka goobtaadu tiriyo: {fix} in la saxo, {check} in dib loo eego",
+  "scannedSaved": "{pages} bog ayaa biraawsarkaaga lagu baaray {when}. Wadarta waxaa lagu kaydiyay baaritaannadii hore ee goobtan.",
+  "scannedOneSaved": "1 bog ayaa biraawsarkaaga lagu baaray {when}. Wadarta waxaa lagu kaydiyay baaritaannadii hore ee goobtan."
 }

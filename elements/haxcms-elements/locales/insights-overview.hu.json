@@ -56,8 +56,19 @@
   "folderFlagged": "Ellenőrizendő",
   "folderFlaggedLabel": "nem elnevezett mappában lévő oldalak",
   "noFolders": "Még nincsenek csoportosítható oldalak.",
-  "laterTitle": "Később, kiszolgálóoldali elemzésszolgáltatóval",
-  "laterHistory": "Mentett eredmények és előzmények",
-  "laterSchedule": "Ütemezett újravizsgálatok",
-  "laterCli": "Ugyanez a jelentés a parancssorból"
+  "laterTitle": "Később",
+  "laterHistory": "Korábbi vizsgálatok",
+  "laterSchedule": "Automatikus újbóli vizsgálat",
+  "laterCli": "Ugyanez a jelentés a parancssorból",
+  "needsServer": "Szervert igényel",
+  "pastScans": "Korábbi vizsgálatok",
+  "pastScansHint": "A teljes webhely egyes vizsgálatainak összesítése, naponta egy",
+  "measureScore": "Webhely állapota",
+  "measureFix": "Oldalellenőrzés: javítandó",
+  "rescanLabel": "Vizsgálat újra",
+  "rescanHelp": "A háttérben fut, amikor valaki szerkesztésre megnyitja a webhelyet, és az utolsó vizsgálat ennyire régi.",
+  "rescanOff": "Csak ha kérem",
+  "rescanDay": "Egy nap után",
+  "rescanWeek": "Egy hét után",
+  "rescanMonth": "30 nap után"
 }

@@ -21,5 +21,6 @@
   "demoSaved": "{region} di vê demoyê de hat tomarkirin. Tiştek nayê şandin.",
   "saveFailed": "{region} nehat tomarkirin: {reason}",
   "nameRequired": "Her perçeyek naverokê navek hewce dike.",
-  "hiddenUnreadable": "naveroka ku ev rûpel nîşan nade nehat xwendin da ku cihê wê biparêze"
+  "hiddenUnreadable": "naveroka ku ev rûpel nîşan nade nehat xwendin da ku cihê wê biparêze",
+  "noConnection": "negihîşt serverê. Girêdana xwe kontrol bike, paşê dîsa tomar bike."
 }

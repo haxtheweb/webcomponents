@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Başlık",
-        "description": "Temada ve ilk başlıkta gösterilen başlık."
+        "description": "Temada ve ilk başlıkta gösterilen başlık.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tür",
         "description": "Görsel sayfa bağlamı etiketi.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Araştır",
           "watch": "İzle",
           "write": "Yaz"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Etiketler",
-        "description": "Virgülle ayrılmış etiket listesi."
+        "description": "Virgülle ayrılmış etiket listesi.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Bağlantı URL'si",
-        "description": "Sayfa içeriği yerine gösterilen yönlendirme URL'si."
+        "description": "Sayfa içeriği yerine gösterilen yönlendirme URL'si.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Bağlantı Hedefi",
         "description": "Bağlantıları aynı pencerede veya yeni bir pencerede aç.",
         "options": {
           "_self": "Aynı pencere",
           "_blank": "Yeni pencere"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Yayımlandı",
-        "description": "Ziyaretçiler yalnızca yayımlanmış sayfaları görür. Yayından kaldırmak, bu sayfayı ve altındaki tüm sayfaları menüler dahil ziyaretçilerden gizler; oturum açmış düzenleyiciler sayfayı görmeye devam eder."
+        "description": "Ziyaretçiler yalnızca yayımlanmış sayfaları görür. Yayından kaldırmak, bu sayfayı ve altındaki tüm sayfaları menüler dahil ziyaretçilerden gizler; oturum açmış düzenleyiciler sayfayı görmeye devam eder.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Menüde gizle",
-        "description": "Bu sayfayı menülerin ve gezinmenin dışında bırak. Yayından kaldırmanın aksine sayfa herkese açık kalır ve URL'sine sahip herkes için açılır."
+        "description": "Bu sayfayı menülerin ve gezinmenin dışında bırak. Yayından kaldırmanın aksine sayfa herkese açık kalır ve URL'sine sahip herkes için açılır.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Sayfayı kilitle",
-        "description": "Kilidi açılana kadar bu sayfada değişiklik yapılmasını (içerik, yayın durumu, silme) durdurun. Sayfayı kimlerin görebileceğini değiştirmez."
+        "description": "Kilidi açılana kadar bu sayfada değişiklik yapılmasını (içerik, yayın durumu, silme) durdurun. Sayfayı kimlerin görebileceğini değiştirmez.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Otomatik kısa adı geçersiz kıl",
-        "description": "Kısa adı başlığa veya üst sayfaya göre otomatik güncellemelere karşı kilitle."
+        "description": "Kısa adı başlığa veya üst sayfaya göre otomatik güncellemelere karşı kilitle.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Yol",
-        "description": "Bu sayfanın URL kısa adı."
+        "description": "Bu sayfanın URL kısa adı.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Açıklama",
-        "description": "Koleksiyonlarda ve arama motoru optimizasyonunda kullanılan açıklama."
+        "description": "Koleksiyonlarda ve arama motoru optimizasyonunda kullanılan açıklama.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Medya",
-        "description": "Sayfayı temsil eden, bazı tema ve görünümlerde kullanılan medya."
+        "description": "Sayfayı temsil eden, bazı tema ve görünümlerde kullanılan medya.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Sayfa başlığını gizle",
-        "description": "Sayfa başlığı varsayılan olarak gösterilir. Sayfa hero gibi kendi başlığıyla başlıyorsa gizleyin."
-      },
-      {
-        "property": "icon",
-        "title": "Simge",
-        "description": "Sitede bu sayfayla ilişkili simge."
-      },
-      {
-        "property": "accentColor",
-        "title": "Vurgu rengi",
-        "description": "Sitede bu sayfayla ilişkili renk."
-      },
-      {
-        "property": "noderefs",
-        "title": "İlgili içerik",
-        "description": "Bu sayfayla ilgili sayfalar."
-      },
-      {
-        "property": "parent",
-        "title": "Üst sayfa",
-        "description": "Üst sayfanın yolu."
-      },
-      {
-        "property": "imageFraming",
         "title": "Banner çerçeveleme",
-        "description": "Medyayı banner olarak gösteren temalarda, medyanın her ekran boyutunda temanın bannerında nasıl yerleştiği."
+        "description": "Medyayı banner olarak gösteren temalarda, medyanın her ekran boyutunda temanın bannerında nasıl yerleştiği.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Sayfa başlığını gizle",
+        "description": "Sayfa başlığı varsayılan olarak gösterilir. Sayfa hero gibi kendi başlığıyla başlıyorsa gizleyin.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Simge",
+        "description": "Sitede bu sayfayla ilişkili simge.",
+        "property": "icon"
+      },
+      {
+        "title": "Vurgu rengi",
+        "description": "Sitede bu sayfayla ilişkili renk.",
+        "property": "accentColor"
+      },
+      {
+        "title": "İlgili içerik",
+        "description": "Bu sayfayla ilgili sayfalar.",
+        "properties": [
+          {
+            "title": "Sayfa",
+            "description": "İlgili sayfa.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Varlık Türü",
         "description": "Aksi belirtilmedikçe varsayılan olarak sayfadır.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomi",
           "taxonomyTerm": "Taksonomi terimi",
           "region": "Bölge"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Sayfa teması",
-        "description": "Yalnızca bu sayfa için temayı geçersiz kıl."
+        "description": "Yalnızca bu sayfa için temayı geçersiz kıl.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Yazar",
-        "description": "Bu sayfayı en son değiştiren kişinin kullanıcı adı."
-      },
-      {
-        "property": "description",
-        "title": "Açıklama",
-        "description": "Koleksiyonlarda ve arama motoru optimizasyonunda kullanılan açıklama."
-      },
-      {
-        "property": "icon",
-        "title": "Simge",
-        "description": "Sitede bu sayfayla ilişkili simge."
-      },
-      {
-        "property": "accentColor",
-        "title": "Vurgu rengi",
-        "description": "Sitede bu sayfayla ilişkili renk."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Menüde gizle",
-        "description": "URL'sini koruyarak bu sayfayı menülerden gizle."
-      },
-      {
-        "property": "order",
-        "title": "Sıra",
-        "description": "Kardeş sayfalara göre sıra."
+        "description": "Bu sayfayı en son değiştiren kişinin kullanıcı adı.",
+        "property": "author"
       }
     ]
   }

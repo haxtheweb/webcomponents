@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Spørsmål",
-        "description": "Hva elevene skal finne i teksten."
+        "description": "Hva elevene skal finne i teksten.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Aktivitet",
         "description": "Flagg bevis: elevene fester hvert flagg ved beviset for det. Velg ett: elevene velger det ene utdraget som best svarer på spørsmålet.",
         "options": {
           "flag": "Merk bevis",
           "one": "Velg én"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Elevene velger",
         "description": "Hva en elev peker på i teksten. Figurer kan alltid velges.",
         "options": {
           "sentence": "Setninger",
           "paragraph": "Avsnitt",
           "figure": "Kun figurer"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Flagg",
-        "description": "Etikettene elevene plasserer. Bruk Marker svar i blokkmenyen for å velge hvor hver av dem hører hjemme."
+        "description": "Etikettene elevene plasserer. Bruk Marker svar i blokkmenyen for å velge hvor hver av dem hører hjemme.",
+        "properties": [
+          {
+            "title": "Flagg",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Lesetekst",
-        "description": "Teksten elevene arbeider i. All HTML: overskrifter, avsnitt, lister og figurer."
+        "description": "Teksten elevene arbeider i. All HTML: overskrifter, avsnitt, lister og figurer.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Forsøk",
-        "description": "Hvor mange ganger en elev kan sjekke. 0 betyr ubegrenset."
+        "description": "Hvor mange ganger en elev kan sjekke. 0 betyr ubegrenset.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Sammenleggbar",
-        "description": "Vis dette spørsmålet som en rad som åpnes og lukkes. Når du åpner ett, lukkes de andre sammenleggbare spørsmålene ved siden av."
+        "description": "Vis dette spørsmålet som en rad som åpnes og lukkes. Når du åpner ett, lukkes de andre sammenleggbare spørsmålene ved siden av.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Start sammenfoldet",
-        "description": "Når det er sammenleggbart, start som en lukket rad som bare viser spørsmålet og statusen."
+        "description": "Når det er sammenleggbart, start som en lukket rad som bare viser spørsmålet og statusen.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vurderingsformat",
-        "description": "OER Schema: vurderingsformat for denne vurderingen (f.eks. poeng, bokstav, prosent, fullført)."
+        "description": "OER Schema: vurderingsformat for denne vurderingen (f.eks. poeng, bokstav, prosent, fullført).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Læringsmål",
-        "description": "OER Schema: læringsmål knyttet til denne vurderingen."
+        "description": "OER Schema: læringsmål knyttet til denne vurderingen.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navn på quizen",
-        "description": "Quiznavn som sendes inn i xAPI-baserte miljøer for å identifisere dette elementet"
+        "description": "Quiznavn som sendes inn i xAPI-baserte miljøer for å identifisere dette elementet",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Emne",
-        "description": "OER Schema: emnet denne vurderingen er beregnet for."
+        "description": "OER Schema: emnet denne vurderingen er beregnet for.",
+        "property": "forCourse"
       }
     ]
   }

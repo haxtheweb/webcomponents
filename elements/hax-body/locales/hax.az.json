@@ -152,6 +152,8 @@
   "typeForQuickActions": "Sürətli əməliyyatlar üçün '/' yazın",
   "addBlockHere": "Bura blok əlavə et (/)",
   "leaveEditingHint": "Redaktə. Tab mətni girinti ilə sürüşdürür. Redaktə sahəsindən çıxmaq üçün Escape, sonra Tab basın.",
+  "blockAdded": "{block} əlavə edildi",
+  "blocksAdded": "Əlavə edilən bloklar: {count}",
   "uploadSuccessful": "Yükləmə uğurlu oldu!",
   "cantHandleLinkType": "Təəssüf ki, HAX hələ bu növ keçidi necə emal edəcəyini bilmir.",
   "pickHowToPresent": "Bu {type} necə təqdim ediləcəyini seçin",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "\"{title}\" şablonu 1 faylla saxlanıldı ({where})",
   "templateSavedInWithFiles": "\"{title}\" şablonu {count} faylla saxlanıldı ({where})",
   "templateSavedInWithoutFiles": "\"{title}\" şablonu saxlanıldı ({where}), amma faylları saxlanılmadı: {message}",
-  "uploadTooLarge": "fayl {size} MB-dır, bu sayt isə {max} MB-a qədər faylları qəbul edir"
+  "uploadTooLarge": "fayl {size} MB-dır, bu sayt isə {max} MB-a qədər faylları qəbul edir",
+  "whatShouldHappenWithImages": "Bu şəkillərlə nə edilsin?",
+  "imagesDropCancelled": "Şəkillər sayt fayllarınıza yükləndi, amma səhifəyə yerləşdirilmədi.",
+  "noBlocksMatch": "“{text}” üzrə uyğun blok yoxdur",
+  "blocksShown": "Göstərilən bloklar: {count}",
+  "openFolderTitle": "Qovluğu aç",
+  "openFolder": "{name} qovluğunu aç",
+  "folderEmpty": "Bu qovluq boşdur. Yükləmək üçün faylları yuxarıya atın.",
+  "folderFiles": "{n} fayl",
+  "uploadToFolder": "Qovluğa yüklə"
 }

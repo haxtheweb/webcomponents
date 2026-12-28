@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Данни за фирмата",
+    "description": "Работно време, адрес, телефон и връзка за поръчки на малка фирма. Поставете го веднъж в долния колонтитул и ще се показва на всяка страница."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Име на фирмата",
+        "description": "Името на табелата.",
+        "property": "name"
+      },
+      {
+        "title": "Вид дейност",
+        "description": "Показва на търсачките какво е това.",
+        "options": {
+          "LocalBusiness": "Местна фирма",
+          "Restaurant": "Ресторант",
+          "CafeOrCoffeeShop": "Кафене",
+          "Bakery": "Пекарна",
+          "BarOrPub": "Бар или пъб",
+          "Store": "Магазин",
+          "HairSalon": "Фризьорски салон или бръснарница",
+          "AutoRepair": "Автосервиз",
+          "ExerciseGym": "Фитнес или студио",
+          "HomeAndConstructionBusiness": "Услуги за дома",
+          "ProfessionalService": "Професионални услуги"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Работно време",
+        "description": "Дни, после часове, с точка и запетая между записите: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Използвайте запетая за две отваряния в един ден.",
+        "property": "hours"
+      },
+      {
+        "title": "Часова зона",
+        "description": "Зоната, по която е работното време, например America/New_York. Служи да се каже дали в момента е отворено.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Телефон",
+        "description": "Показва се както е написан и набира при докосване.",
+        "property": "phone"
+      },
+      {
+        "title": "Имейл",
+        "description": "Адрес, на който хората могат да пишат.",
+        "property": "email"
+      },
+      {
+        "title": "Улица",
+        "description": "Улица и номер.",
+        "property": "street"
+      },
+      {
+        "title": "Град",
+        "description": "Град или населено място.",
+        "property": "city"
+      },
+      {
+        "title": "Област или щат",
+        "description": "Както се пише в пощенски адрес.",
+        "property": "region"
+      },
+      {
+        "title": "Пощенски код",
+        "description": "ZIP или пощенски код.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Връзка за поръчка или резервация",
+        "description": "Където хората поръчват или правят резервации.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Текст на бутона за поръчка",
+        "description": "Например „Поръчайте онлайн“ или „Резервирайте маса“.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Връзка към отзивите",
+        "description": "Където хората четат и оставят отзиви за вас, например страницата ви в Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Сайт с отзиви",
+        "description": "Как се нарича този сайт, например Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

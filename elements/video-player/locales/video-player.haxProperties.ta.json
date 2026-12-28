@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "மூலம்",
-        "description": "இந்த ஊடகத்திற்கான URL."
+        "description": "இந்த ஊடகத்திற்கான URL.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "தலைப்பு",
-        "description": "வீடியோவின் கீழே காட்டப்படும் தலைப்பு."
+        "description": "வீடியோவின் கீழே காட்டப்படும் தலைப்பு.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "முன்னோட்டப் படம்",
-        "description": "முன்னோட்டப் பட URL."
+        "description": "முன்னோட்டப் பட URL.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "மூடிய தலைப்புகள்",
+        "description": "வசனக் கோப்பின் URL. மேலும் மொழிகளைச் சேர்க்க, இதை அழித்து, காணொளியை மீண்டும் தேர்ந்தெடுத்து, ஒவ்வொரு கோப்பையும் உரைத் தடங்களில் பட்டியலிடவும்.",
+        "property": "track"
+      },
+      {
         "title": "உரைத் தடங்கள்",
-        "description": "வீடியோவுக்கான மூடிய தலைப்புகள், வசனங்கள், விவரிப்புகள் மற்றும் பிற உரைத் தடங்கள்."
+        "description": "வீடியோவுக்கான மூடிய தலைப்புகள், வசனங்கள், விவரிப்புகள் மற்றும் பிற உரைத் தடங்கள்.",
+        "properties": [
+          {
+            "title": "தடக் கோப்பு",
+            "description": "தடக் கோப்பின் URL (WebVTT வடிவம்).",
+            "property": "src"
+          },
+          {
+            "title": "லேபிள்",
+            "description": "தடத்திற்கான லேபிள் (எ.கா., 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "மொழிக் குறியீடு",
+            "description": "இரண்டு எழுத்து மொழிக் குறியீடு (எ.கா., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "தட வகை",
+            "description": "உரைத் தடத்தின் வகை.",
+            "options": {
+              "subtitles": "வசனங்கள்",
+              "captions": "தலைப்புகள்",
+              "descriptions": "விவரிப்புகள்",
+              "chapters": "அத்தியாயங்கள்",
+              "metadata": "மெட்டாடேட்டா"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "தொடக்க நேரம்",
-        "description": "குறிப்பிட்ட நேரத்தில் (வினாடிகள்) வீடியோவைத் தொடங்கவும்."
+        "description": "குறிப்பிட்ட நேரத்தில் (வினாடிகள்) வீடியோவைத் தொடங்கவும்.",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "முடிவு நேரம்",
-        "description": "குறிப்பிட்ட நேரத்தில் (வினாடிகள்) வீடியோவை முடிக்கவும்; தொடக்க நேரம் தேவை."
+        "description": "குறிப்பிட்ட நேரத்தில் (வினாடிகள்) வீடியோவை முடிக்கவும்; தொடக்க நேரம் தேவை.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "கற்றல் பயன்முறையை இயக்கு",
-        "description": "வேகமாக முன்னோக்கி மற்றும் பின்னோக்கிச் செல்வதை முடக்குகிறது."
+        "description": "வேகமாக முன்னோக்கி மற்றும் பின்னோக்கிச் செல்வதை முடக்குகிறது.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube இல் திற பொத்தானை அகற்று",
-        "description": "YouTube இல் வீடியோவைத் திறக்கும் பொத்தானை அகற்றுகிறது."
+        "description": "YouTube இல் வீடியோவைத் திறக்கும் பொத்தானை அகற்றுகிறது.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "பகிர்வு இணைப்பைச் சேர்க்கவா?",
-        "description": "வீடியோவைப் பகிர இணைப்பை வழங்குகிறது."
+        "description": "வீடியோவைப் பகிர இணைப்பை வழங்குகிறது.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "நேர முத்திரைகளை மறை",
-        "description": "எழுத்துப்படியில் உள்ள நேர முத்திரைகளை மறை."
+        "description": "எழுத்துப்படியில் உள்ள நேர முத்திரைகளை மறை.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "எழுத்துப்படியை மறை",
-        "description": "இயல்பாக எழுத்துப்படியை மறை."
+        "description": "இயல்பாக எழுத்துப்படியை மறை.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "ஒலி விவரிப்புத் தடம்",
-        "description": "காட்சிக் கூறுகளை விவரிக்கும் ஒலி விவரிப்புத் தடத்தின் (MP3 கோப்பு) URL."
+        "description": "காட்சிக் கூறுகளை விவரிக்கும் ஒலி விவரிப்புத் தடத்தின் (MP3 கோப்பு) URL.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "அழுத்த நிறம்",
-        "description": "(காலாவதியானது) இயக்கிக்கான உச்சரிப்பு நிறத்தைத் தேர்ந்தெடுக்கவும்."
+        "description": "(காலாவதியானது) இயக்கிக்கான உச்சரிப்பு நிறத்தைத் தேர்ந்தெடுக்கவும்.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS பயன்படுத்த வேண்டுமா என்பதைக் குறிக்கிறது.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "பின்னணி இயக்கத்தை அனுமதி",
-        "description": "உலாவித் தாவல் கவனத்தை இழக்கும்போதும் தொடர்ந்து இயக்கவும்."
+        "description": "உலாவித் தாவல் கவனத்தை இழக்கும்போதும் தொடர்ந்து இயக்கவும்.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "எழுத்துப்படிக்கான இருண்ட தீம்",
-        "description": "எழுத்துப்படிக்கு இருண்ட தீமை இயக்கு."
+        "description": "எழுத்துப்படிக்கு இருண்ட தீமை இயக்கு.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "ஊடாடலை முடக்கு",
-        "description": "எழுத்துப்படியைச் சொடுக்கக்கூடியதாக்கும் ஊடாடும் பயன்முறையை முடக்கு."
+        "description": "எழுத்துப்படியைச் சொடுக்கக்கூடியதாக்கும் ஊடாடும் பயன்முறையை முடக்கு.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "மொழி",
-        "description": "ஊடகத்தின் மொழி."
+        "description": "ஊடகத்தின் மொழி.",
+        "property": "lang"
       }
     ]
   }

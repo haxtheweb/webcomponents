@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL mba'erepy",
-        "description": "Ñanduti kuatiarogue oñemoingétava rape."
+        "description": "Ñanduti kuatiarogue oñemoingétava rape.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Yvatekue",
-        "description": "Kuatiarogue oñemoingéva yvatekue."
+        "description": "Kuatiarogue oñemoingéva yvatekue.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Pekue",
-        "description": "Kuatiarogue oñemoingéva pekue."
+        "description": "Kuatiarogue oñemoingéva pekue.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Lab me'ẽhára marandurenda",
+        "description": "Lab kundahára-pegua: me'ẽhára marandurenda, kundaharape opáva /.well-known/lab-supplier.json reheve. Upéi eiporu Ehechajey lab-kuéra bloque-pe eiporavo hag̃ua peteĩ. Temimbo'e ohecha mba'épa lab oikotevẽ ha oñepyrũ ha'ekuéra voi.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Oñemyenyhẽ eiporavóvo peteĩ lab bloque-pe.",
+        "property": "lab"
+      },
+      {
+        "title": "Lab versión",
+        "description": "Eñongatu lab peteĩ versión-pe, ha'eháicha 1.2.0. Eheja nandi versión ko'ag̃aguápe g̃uarã.",
+        "property": "version"
+      },
+      {
         "title": "Emoneĩ formulario",
-        "description": "Emoneĩ kuatiarogue oñemoingéva omondo hag̃ua formulario."
+        "description": "Emoneĩ kuatiarogue oñemoingéva omondo hag̃ua formulario.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Emoneĩ ovetã osẽva",
-        "description": "Emoneĩ kuatiarogue oñemoingéva ombojuruja hag̃ua ovetã osẽva ha pestaña pyahu."
+        "description": "Emoneĩ kuatiarogue oñemoingéva ombojuruja hag̃ua ovetã osẽva ha pestaña pyahu.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Emoneĩ ñomongeta ovetã",
-        "description": "Emoneĩ kuatiarogue oñemoingéva ohechauka hag̃ua ovetã kyhyjeha, moneĩha ha imprimiha."
+        "description": "Emoneĩ kuatiarogue oñemoingéva ohechauka hag̃ua ovetã kyhyjeha, moneĩha ha imprimiha.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Emoneĩ ñemboguejy",
-        "description": "Emoneĩ kuatiarogue oñemoingéva omboguejy hag̃ua marandurenda."
+        "description": "Emoneĩ kuatiarogue oñemoingéva omboguejy hag̃ua marandurenda.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Emoneĩ aplicación ko computadora-pe",
-        "description": "Emoneĩ kuatiarogue oñemoingéva ojerure hag̃ua ohupyty aplicación ohóva computadora térã red ijehegua rehe, ha'eháicha peteĩ IA ko'águi. Kundahára oporandu raẽ ohóvape."
+        "description": "Emoneĩ kuatiarogue oñemoingéva ojerure hag̃ua ohupyty aplicación ohóva computadora térã red ijehegua rehe, ha'eháicha peteĩ IA ko'águi. Kundahára oporandu raẽ ohóvape.",
+        "property": "localNetwork"
       }
     ]
   }

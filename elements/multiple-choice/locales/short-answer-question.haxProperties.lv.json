@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Jautājums",
-        "description": "Jautājums, uz kuru lietotājiem jāatbild."
+        "description": "Jautājums, uz kuru lietotājiem jāatbild.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Iespējamās atbildes"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Testa nosaukums",
-        "description": "Testa nosaukums, ko nodod xAPI vidēm šī elementa identificēšanai"
+        "title": "Iespējamās atbildes",
+        "properties": [
+          {
+            "title": "Atbilde",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Salokāms",
-        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, tiek aizvērti pārējie blakus esošie salokāmie jautājumi."
-      },
-      {
-        "property": "collapsed",
-        "title": "Sākt salocītu",
-        "description": "Kad ir salokāms, sākt kā aizvērtu rindu, kurā redzams tikai jautājums un tā statuss."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Paslēpt atbildes lapā",
-        "description": "Tikai praksei. Saglabā katru atbildi kā jaucējvērtību, lai tā nebūtu lapas pirmkodā. Apmācāmie joprojām var uzminēt atbildes no neliela kopuma, tāpēc nekad neizmantojiet to vērtējamiem darbiem. Saglabātās atbildes redaktorā tiek rādītas kā punkti; ierakstiet jaunu atbildi, lai to aizstātu."
+        "description": "Tikai praksei. Saglabā katru atbildi kā jaucējvērtību, lai tā nebūtu lapas pirmkodā. Apmācāmie joprojām var uzminēt atbildes no neliela kopuma, tāpēc nekad neizmantojiet to vērtējamiem darbiem. Saglabātās atbildes redaktorā tiek rādītas kā punkti; ierakstiet jaunu atbildi, lai to aizstātu.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Salokāms",
+        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, tiek aizvērti pārējie blakus esošie salokāmie jautājumi.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Sākt salocītu",
+        "description": "Kad ir salokāms, sākt kā aizvērtu rindu, kurā redzams tikai jautājums un tā statuss.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Testa nosaukums",
+        "description": "Testa nosaukums, ko nodod xAPI vidēm šī elementa identificēšanai",
+        "property": "quizName"
       }
     ]
   }

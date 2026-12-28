@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Број до кој се брои"
+        "title": "Број до кој се брои",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Пред бројот"
+        "title": "Пред бројот",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "По бројот"
+        "title": "По бројот",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Зборови наместо број"
+        "title": "Разделувач за илјадарки (на пример запирка)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Што брои"
+        "title": "Зборови наместо број",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Адреса на приказната на hax.cloud (stories/ee450a19)"
+        "title": "Што брои",
+        "property": "label"
+      },
+      {
+        "title": "Адреса на приказната на hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

@@ -152,6 +152,8 @@
   "typeForQuickActions": "Πληκτρολογήστε «/» για γρήγορες ενέργειες",
   "addBlockHere": "Προσθήκη μπλοκ εδώ (/)",
   "leaveEditingHint": "Επεξεργασία. Το Tab κάνει εσοχή στο κείμενο. Για να βγείτε από την περιοχή επεξεργασίας, πατήστε Escape και μετά Tab.",
+  "blockAdded": "Προστέθηκε: {block}",
+  "blocksAdded": "Μπλοκ που προστέθηκαν: {count}",
   "uploadSuccessful": "Η μεταφόρτωση ολοκληρώθηκε με επιτυχία!",
   "cantHandleLinkType": "Λυπούμαστε, το HAX δεν ξέρει ακόμη πώς να χειριστεί αυτόν τον τύπο συνδέσμου.",
   "pickHowToPresent": "Επιλέξτε πώς θα παρουσιαστεί αυτό το {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Το πρότυπο «{title}» αποθηκεύτηκε με 1 αρχείο ({where})",
   "templateSavedInWithFiles": "Το πρότυπο «{title}» αποθηκεύτηκε με {count} αρχεία ({where})",
   "templateSavedInWithoutFiles": "Το πρότυπο «{title}» αποθηκεύτηκε ({where}), αλλά όχι τα αρχεία του: {message}",
-  "uploadTooLarge": "το αρχείο είναι {size} MB και αυτός ο ιστότοπος δέχεται αρχεία έως {max} MB"
+  "uploadTooLarge": "το αρχείο είναι {size} MB και αυτός ο ιστότοπος δέχεται αρχεία έως {max} MB",
+  "whatShouldHappenWithImages": "Τι να γίνει με αυτές τις εικόνες;",
+  "imagesDropCancelled": "Οι εικόνες μεταφορτώθηκαν στα αρχεία του ιστότοπου, αλλά δεν τοποθετήθηκαν στη σελίδα.",
+  "noBlocksMatch": "Κανένα μπλοκ δεν ταιριάζει με «{text}»",
+  "blocksShown": "Μπλοκ που εμφανίζονται: {count}",
+  "openFolderTitle": "Άνοιγμα φακέλου",
+  "openFolder": "Άνοιγμα φακέλου {name}",
+  "folderEmpty": "Ο φάκελος είναι κενός. Αποθέστε αρχεία παραπάνω για να τα μεταφορτώσετε εδώ.",
+  "folderFiles": "{n} αρχεία",
+  "uploadToFolder": "Μεταφόρτωση στον φάκελο"
 }

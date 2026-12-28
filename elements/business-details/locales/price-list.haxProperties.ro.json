@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Listă de prețuri",
+    "description": "Lucruri și cât costă, aranjate ca într-un meniu tipărit."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titlu",
+        "description": "Numele acestei părți a listei, cum ar fi Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Rândul de sub titlu",
+        "description": "Ceva valabil pentru tot ce conține, cum ar fi Toate pizzele au 14 inci.",
+        "property": "intro"
+      },
+      {
+        "title": "Coloane",
+        "description": "Două coloane pe ecranele late.",
+        "options": {
+          "1": "Una",
+          "2": "Două"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

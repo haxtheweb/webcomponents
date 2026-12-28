@@ -138,5 +138,7 @@
   "undoAction": "செயல்தவிர்: {action}",
   "undone": "செயல்தவிர்க்கப்பட்டது: {action}",
   "unlockedPage": "{title} திறக்கப்பட்டது",
-  "withSubpages": "{count} துணைப் பக்கங்களுடன்"
+  "withSubpages": "{count} துணைப் பக்கங்களுடன்",
+  "pageCountOne": "1 பக்கம்",
+  "unpublished": "வெளியிடப்படாதது"
 }

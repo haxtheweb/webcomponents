@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Árlistatétel",
+    "description": "Egy dolog és az ára."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Név",
+        "description": "Az elnevezése.",
+        "property": "name"
+      },
+      {
+        "title": "Ár",
+        "description": "Ahogyan olvasandó: $14, $30-tól, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Megjegyzés",
+        "description": "Rövid szavak a név után, például vegetáriánus vagy csípős.",
+        "property": "note"
+      },
+      {
+        "title": "Elfogyott",
+        "description": "Megtartja a helyét a listán, áthúzva.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

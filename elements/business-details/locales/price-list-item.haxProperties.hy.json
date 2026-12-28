@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Գնացուցակի տարր",
+    "description": "Մեկ բան և դրա արժեքը։"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Անուն",
+        "description": "Ինչպես է այն կոչվում։",
+        "property": "name"
+      },
+      {
+        "title": "Գին",
+        "description": "Ինչպես պետք է կարդացվի՝ $14, $30-ից, $4 / $6։",
+        "property": "price"
+      },
+      {
+        "title": "Նշում",
+        "description": "Կարճ բառեր անունից հետո, օրինակ՝ բուսական կամ կծու։",
+        "property": "note"
+      },
+      {
+        "title": "Սպառված է",
+        "description": "Պահում է իր տեղը ցանկում՝ ջնջագծված։",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

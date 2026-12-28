@@ -59,8 +59,20 @@
   "showFewer": "Ehechauka sa'ive",
   "comingSoon": "Og̃uahẽta pya'e",
   "thresholds": "Rembe'y",
-  "thresholdsTitle": "Rembe'y ndoñemoambuéi ko'ágã peve.",
+  "thresholdsTitle": "Mba'épa ipukueterei, isa'ieterei térã ituja eterei",
   "thresholdsInUse": "Moñe'ẽrã korapy oguereko hetave {perHeading} párrafo peteĩteĩ ñe'ẽ mbytépe; kuatiarogue ipukúva oguereko {longPage} térã hetave párrafo; kuatiarogue ipire'íva oguereko sa'ive {thinWords} ñe'ẽ.",
   "thresholdsBody": "Ikatúta oñemohenda peteĩteĩ tendápe.",
-  "noWeeks": "Ndaipóri pehẽngue héra arapokõindy."
+  "noWeeks": "Ndaipóri pehẽngue héra arapokõindy.",
+  "needsServer": "Oikotevẽ peteĩ servidor",
+  "changeThresholds": "Emoambue",
+  "perHeadingLabel": "Párrafo peteĩteĩ moakãhápe",
+  "perHeadingHelp": "Kóvagui hetave ha'e moñe'ẽrã korapy",
+  "longPageLabel": "Párrafo kuatiarogue pukúpe",
+  "longPageHelp": "Kóichagua térã hetave",
+  "thinLabel": "Ñe'ẽ kuatiarogue sa'ívape",
+  "thinHelp": "Kóvagui sa'ive",
+  "oldLabel": "Ary kuatiarogue tuja peve",
+  "oldHelp": "Ojeporu Ipyahúpe",
+  "veryOldLabel": "Ary kuatiarogue tujaiterei peve",
+  "veryOldHelp": "Ani tuja mboyve"
 }

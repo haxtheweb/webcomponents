@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "قيمتن جي فهرست جي شيءِ",
+    "description": "هڪ شيءِ ۽ ان جي قيمت."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "نالو",
+        "description": "ان کي ڇا سڏيو وڃي ٿو.",
+        "property": "name"
+      },
+      {
+        "title": "قيمت",
+        "description": "جيئن پڙهجڻ گهرجي: $14، $30 کان، $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "نوٽ",
+        "description": "نالي کان پوءِ مختصر لفظ، جهڙوڪ سبزي وارو يا تکو.",
+        "property": "note"
+      },
+      {
+        "title": "وڪامي ويو",
+        "description": "فهرست ۾ پنهنجي جاءِ تي رهي ٿي، مٿان ليڪ ڏنل.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

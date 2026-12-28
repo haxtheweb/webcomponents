@@ -6,5 +6,7 @@
   "exitFullScreen": "Vollbild beenden",
   "notSupported": "Es sieht so aus, als sei dein Webbrowser nicht für die Anzeige von PDF-Dateien eingerichtet. Kein Problem,",
   "notSupportedLink": "klicke hier, um die PDF-Datei herunterzuladen.",
-  "download": "Herunterladen"
+  "download": "Herunterladen",
+  "opensOutside": "Dieses PDF öffnet sich auf einer eigenen Seite.",
+  "openPdf": "PDF öffnen"
 }

@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pyetje",
-        "description": "Çfarë u pyetet nxënësve. Shkruaj emrin e një variabli në kllapa gjarpërushe, si {d}, për të shfaqur vlerën e saj."
+        "description": "Çfarë u pyetet nxënësve. Shkruaj emrin e një variabli në kllapa gjarpërushe, si {d}, për të shfaqur vlerën e saj.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Njësia",
-        "description": "Shfaqet si tekst pranë fushës së përgjigjes, për shembull km/h."
+        "description": "Shfaqet si tekst pranë fushës së përgjigjes, për shembull km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Përgjigjja",
-        "description": "Numri i saktë. Lëre bosh kur një formulë e llogarit përgjigjen."
+        "description": "Numri i saktë. Lëre bosh kur një formulë e llogarit përgjigjen.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formula",
-        "description": "Llogarit përgjigjen nga variablat, për shembull d / (t / 60). Mund të përdorë + - * / ^, kllapa, sqrt() dhe abs(). Përdoret në vend të përgjigjes kur caktohet."
+        "description": "Llogarit përgjigjen nga variablat, për shembull d / (t / 60). Mund të përdorë + - * / ^, kllapa, sqrt() dhe abs(). Përdoret në vend të përgjigjes kur caktohet.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Variablat",
-        "description": "Numrat që përdorin formula dhe pyetja. Secili merr një vlerë mes më të ulëtës dhe më të lartës, me hapa."
+        "description": "Numrat që përdorin formula dhe pyetja. Secili merr një vlerë mes më të ulëtës dhe më të lartës, me hapa.",
+        "properties": [
+          {
+            "title": "Emri",
+            "description": "Shkronja, shifra dhe nënvija, duke filluar me një shkronjë.",
+            "property": "name"
+          },
+          {
+            "title": "Më e ulëta",
+            "property": "min"
+          },
+          {
+            "title": "Më e larta",
+            "property": "max"
+          },
+          {
+            "title": "Hapi",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Toleranca",
-        "description": "Sa larg nga përgjigjja e saktë ende llogaritet. 0 do të thotë e saktë, ose e rrumbullakosur në shifrat dhjetore më poshtë."
+        "description": "Sa larg nga përgjigjja e saktë ende llogaritet. 0 do të thotë e saktë, ose e rrumbullakosur në shifrat dhjetore më poshtë.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Lloji i tolerancës",
         "description": "Absolute: plus ose minus tolerancën. Përqindje: plus ose minus atë përqindje të përgjigjes së saktë.",
         "options": {
           "absolute": "Absolut",
           "percent": "Përqindje"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Shifrat dhjetore",
-        "description": "Nxënësve u kërkohet të rrumbullakosin në kaq shifra, dhe përgjigjja shfaqet e rrumbullakosur. Lëre bosh për pa rrumbullakim."
+        "description": "Nxënësve u kërkohet të rrumbullakosin në kaq shifra, dhe përgjigjja shfaqet e rrumbullakosur. Lëre bosh për pa rrumbullakim.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Përpjekjet",
-        "description": "Sa herë mund të kontrollojë një nxënës. 0 do të thotë pa kufi."
+        "description": "Sa herë mund të kontrollojë një nxënës. 0 do të thotë pa kufi.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Numra të rinj në çdo përpjekje",
-        "description": "Nxirr vlera të reja variablash sa herë që nxënësi provon përsëri. Përgjigjja e mëparshme nuk shfaqet kur kthehen, vetëm nëse e qëlluan."
+        "description": "Nxirr vlera të reja variablash sa herë që nxënësi provon përsëri. Përgjigjja e mëparshme nuk shfaqet kur kthehen, vetëm nëse e qëlluan.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "I palosshëm",
-        "description": "Shfaqe këtë pyetje si rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj."
+        "description": "Shfaqe këtë pyetje si rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Fillo i palosur",
-        "description": "Kur është e palosshme, fillo si rresht i mbyllur që shfaq vetëm pyetjen dhe statusin."
+        "description": "Kur është e palosshme, fillo si rresht i mbyllur që shfaq vetëm pyetjen dhe statusin.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Emri i kuizit",
-        "description": "Emri i kuizit i përdorur për identifikimin xAPI në sistemet e analitikës."
+        "description": "Emri i kuizit i përdorur për identifikimin xAPI në sistemet e analitikës.",
+        "property": "quizName"
       }
     ]
   }

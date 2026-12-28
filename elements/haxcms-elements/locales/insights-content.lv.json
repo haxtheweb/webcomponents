@@ -63,5 +63,10 @@
   "comingSoon": "Drīzumā",
   "trendsTitle": "Tendences",
   "trendsBody": "Vārdi un lapas laika gaitā un kas mainījies kopš pēdējās skenēšanas.",
-  "byTopPageHint": "Lapas struktūras augšējā līmenī ar visu, kas zem tām"
+  "byTopPageHint": "Lapas struktūras augšējā līmenī ar visu, kas zem tām",
+  "needsServer": "Nepieciešams serveris",
+  "trendsHint": "Izmaiņas starp visas vietnes skenējumiem, pa vienam dienā",
+  "measurePages": "Lapas",
+  "measureWords": "Vārdi",
+  "measureParagraphs": "Rindkopas"
 }

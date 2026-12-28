@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Hvad deltagerne bliver bedt om at finde, vist i overskriften."
+        "description": "Hvad deltagerne bliver bedt om at finde, vist i overskriften.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Ord",
-        "description": "Ordene, der skal skjules. Mellemrum og tegnsætning udelades fra gitteret. Ord, der ikke passer, vises på en liste, mens du redigerer, og udelades for deltagerne."
+        "description": "Ordene, der skal skjules. Mellemrum og tegnsætning udelades fra gitteret. Ord, der ikke passer, vises på en liste, mens du redigerer, og udelades for deltagerne.",
+        "properties": [
+          {
+            "title": "Ord",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Gitterstørrelse",
-        "description": "Bogstaver pr. side, 4 til 16. Lad være tom for at tilpasse til det længste ord (op til 12). Mere end 12 ruller sidelæns på en telefon."
+        "description": "Bogstaver pr. side, 4 til 16. Lad være tom for at tilpasse til det længste ord (op til 12). Mere end 12 ruller sidelæns på en telefon.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Diagonale ord",
-        "description": "Skjul også ord diagonalt. Sværere."
+        "description": "Skjul også ord diagonalt. Sværere.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Baglæns ord",
-        "description": "Skjul også ord skrevet baglæns. Sværere."
+        "description": "Skjul også ord skrevet baglæns. Sværere.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Accentfarve",
-        "description": "Valgfri farve til overskriftsmærket, det valgte første bogstav og knappen."
+        "description": "Valgfri farve til overskriftsmærket, det valgte første bogstav og knappen.",
+        "property": "accentColor"
       }
     ]
   }

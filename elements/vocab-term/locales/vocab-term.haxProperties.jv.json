@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Istilah",
-        "description": "Tembung utawa frasa sing diklik pamaca kanggo ndeleng tegese."
+        "description": "Tembung utawa frasa sing diklik pamaca kanggo ndeleng tegese.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definisi",
-        "description": "Definisi sing katon nalika istilah diklik."
+        "description": "Definisi sing katon nalika istilah diklik.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Popover",
-        "description": "Tampilake definisi ing popover tinimbang sebaris."
+        "description": "Tampilake definisi ing popover tinimbang sebaris.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Pranala",
-        "description": "Dhaptar pranala tambahan sing gegandhengan karo istilah iki."
+        "description": "Dhaptar pranala tambahan sing gegandhengan karo istilah iki.",
+        "properties": [
+          {
+            "title": "Irah-irahan pranala",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

@@ -36,5 +36,9 @@
   "close": "Mechie",
   "levelInfo": "Ozi",
   "levelWarn": "Ịdọ aka ná ntị",
-  "levelError": "Njehie"
+  "levelError": "Njehie",
+  "leaveTitle": "Ịpụ na mgbanwe echekwaghị?",
+  "leaveText": "Echekwabeghị ihe ị gbanwere na ihuenyo a.",
+  "stay": "Nọrọ",
+  "discardAndLeave": "Tufuo mgbanwe"
 }

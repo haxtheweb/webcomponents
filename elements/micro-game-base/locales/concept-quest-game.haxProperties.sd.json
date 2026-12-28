@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "مشن جو عنوان"
+        "title": "مشن جو عنوان",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "مشن",
-        "description": "شروعاتي اسڪرين تي ڏيکاريل پرامپٽ. رانديگر کي ٻڌايو ته سفر ڪهڙي لاءِ آهي."
+        "description": "شروعاتي اسڪرين تي ڏيکاريل پرامپٽ. رانديگر کي ٻڌايو ته سفر ڪهڙي لاءِ آهي.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "تصور",
-        "description": "هر تصور هڪ گهر آهي جنهن ۾ هڪ عفريت آهي."
+        "description": "هر تصور هڪ گهر آهي جنهن ۾ هڪ عفريت آهي.",
+        "properties": [
+          {
+            "title": "نالو",
+            "property": "label"
+          },
+          {
+            "title": "انلاڪ ٿيڻ کان پوءِ ڏيکاريل مختصر جملو",
+            "property": "link"
+          },
+          {
+            "title": "اهو ڇا آهي",
+            "description": "جڏهن گهر انلاڪ ٿئي ۽ جائزي واري فهرست ۾ ڏيکاريو وڃي ٿو.",
+            "property": "text"
+          },
+          {
+            "title": "سوال",
+            "description": "جڏهن تصور توهان کي ڳولي لهي ته پڇيو وڃي ٿو. اهو پڇڻ لاءِ خالي ڇڏيو ته ڪهڙي وضاحت ان سان لاڳاپيل آهي.",
+            "property": "question"
+          },
+          {
+            "title": "چونڊون، هر سٽ ۾ هڪ",
+            "description": "صحيح جواب پهرين سٽ ۾ لکو. راند انهن کي اڳتي پوئتي ڪري ٿي.",
+            "property": "choices"
+          },
+          {
+            "title": "غلط جواب کان پوءِ اشارو",
+            "property": "hint"
+          },
+          {
+            "title": "وڌيڪ ڄاڻڻ لاءِ لنڪ",
+            "description": "اختياري. https:// يا / سان شروع ٿئي",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "مرڪز جو ليبل",
-        "description": "اهو خيال جنهن ۾ سڀ تصور ملي هڪ ٿين ٿا."
+        "description": "اهو خيال جنهن ۾ سڀ تصور ملي هڪ ٿين ٿا.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "راند کانپوءِ",
-        "description": "اختياري. ختم ٿيڻ واري پينل تي پرامپٽ نقل ڪرڻ واري دٻي جي جاءِ تي پنهنجو مواد رکي ٿو، جهڙوڪ ايندڙ قدم يا لنڪ."
+        "description": "اختياري. ختم ٿيڻ واري پينل تي پرامپٽ نقل ڪرڻ واري دٻي جي جاءِ تي پنهنجو مواد رکي ٿو، جهڙوڪ ايندڙ قدم يا لنڪ.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "راند کانپوءِ اضافي بٽڻ",
-        "description": "اختياري. ختم ٿيڻ واري پينل تي ٻيهر کيڏو جي ڀرسان ڏيکاريل بٽڻ يا لنڪ."
+        "description": "اختياري. ختم ٿيڻ واري پينل تي ٻيهر کيڏو جي ڀرسان ڏيکاريل بٽڻ يا لنڪ.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "دل",
-        "description": "تصور ڀڄڻ کان اڳ غلط جواب."
+        "description": "تصور ڀڄڻ کان اڳ غلط جواب.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "ڪردار جو سيڊ",
-        "description": "ڪو به متن. ساڳيو سيڊ هميشه ساڳيو ڪردار ٺاهي ٿو. هي اهو ئي سيڊ آهي جيڪو HAX اواتار استعمال ڪري ٿو."
+        "description": "ڪو به متن. ساڳيو سيڊ هميشه ساڳيو ڪردار ٺاهي ٿو. هي اهو ئي سيڊ آهي جيڪو HAX اواتار استعمال ڪري ٿو.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "سائن ان ٿيل شخص جو ڪردار استعمال ڪريو",
-        "description": "جڏهن ڪو HAX ۾ سائن ان هجي ٿو، ڪردار سندس پنهنجي اواتار جهڙو لڳندو آهي. ٻيا سڀ مٿيون سيڊ ڏسندا آهن."
+        "description": "جڏهن ڪو HAX ۾ سائن ان هجي ٿو، ڪردار سندس پنهنجي اواتار جهڙو لڳندو آهي. ٻيا سڀ مٿيون سيڊ ڏسندا آهن.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "ڪردار جي ٽوپي",
         "options": {
           "none": "ڪا به نه",
@@ -67,37 +100,38 @@
           "party": "پارٽي",
           "pirate": "قزاق",
           "watermelon": "تربوز"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "ختم ٿيڻ جو عنوان"
+        "title": "ختم ٿيڻ جو عنوان",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "ختم ٿيڻ جو پيغام"
+        "title": "ختم ٿيڻ جو پيغام",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "پرامپٽ مٿان لڪير",
-        "description": "ڊفالٽ لڪير لاءِ خالي ڇڏيو."
+        "description": "ڊفالٽ لڪير لاءِ خالي ڇڏيو.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "نقل ڪرڻ لاءِ پرامپٽ",
-        "description": "ختم ٿيڻ واري پينل تي نقل ڪرڻ جي بٽڻ سان ڏيکاريو ويندو آهي. دٻو لڪائڻ لاءِ ان کي صاف ڪريو."
+        "description": "ختم ٿيڻ واري پينل تي نقل ڪرڻ جي بٽڻ سان ڏيکاريو ويندو آهي. دٻو لڪائڻ لاءِ ان کي صاف ڪريو.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "راند جو نالو",
-        "description": "هن راند کي ترقي جي واقعن ۽ OER Schema مارڪ اپ ۾ نالو ڏئي ٿو."
+        "description": "هن راند کي ترقي جي واقعن ۽ OER Schema مارڪ اپ ۾ نالو ڏئي ٿو.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "راند جي ID",
-        "description": "اختياري. ترقي جي واقعن ۾ هن راند کي صفحي جي ٻين رانديون کان الڳ ڪري ٿو."
+        "description": "اختياري. ترقي جي واقعن ۾ هن راند کي صفحي جي ٻين رانديون کان الڳ ڪري ٿو.",
+        "property": "gameId"
       }
     ]
   }

@@ -19,5 +19,7 @@
   "noScreen": "Hierdie skerm is nog nie beskikbaar nie.",
   "scannedKept": "{pages} bladsye {when} in jou blaaier geskandeer. Hierdie verslag word nie gehou nie; jou werfkaart behou sy bladsykontrole.",
   "scannedOneKept": "1 bladsy {when} in jou blaaier geskandeer. Hierdie verslag word nie gehou nie; jou werfkaart behou sy bladsykontrole.",
-  "pageCheckTotals": "Bladsykontrole van hierdie bladsye, wat jou werfkaart tel: {fix} om reg te stel, {check} om na te gaan"
+  "pageCheckTotals": "Bladsykontrole van hierdie bladsye, wat jou werfkaart tel: {fix} om reg te stel, {check} om na te gaan",
+  "scannedSaved": "{pages} bladsye is {when} in jou blaaier geskandeer. Die totale word by hierdie werf se vorige skanderings gestoor.",
+  "scannedOneSaved": "1 bladsy is {when} in jou blaaier geskandeer. Die totale word by hierdie werf se vorige skanderings gestoor."
 }

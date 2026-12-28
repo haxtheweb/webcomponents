@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Източник",
-        "description": "URL за тази медия."
+        "description": "URL за тази медия.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Заглавие",
-        "description": "Заглавие, показвано под видеото."
+        "description": "Заглавие, показвано под видеото.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Постер",
-        "description": "URL на постера."
+        "description": "URL на постера.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Затворени субтитри",
+        "description": "URL адресът на файла със субтитри. За да добавите още езици, изчистете това, изберете видеото отново и избройте всички файлове в „Текстови писти“.",
+        "property": "track"
+      },
+      {
         "title": "Текстови писти",
-        "description": "Надписи, субтитри, описания и други текстови писти за видеото."
+        "description": "Надписи, субтитри, описания и други текстови писти за видеото.",
+        "properties": [
+          {
+            "title": "Файл на пистата",
+            "description": "URL на файла на пистата (формат WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Етикет",
+            "description": "Етикет на пистата (напр. 'Английски', 'Испански', 'Аудиоописание').",
+            "property": "label"
+          },
+          {
+            "title": "Код на езика",
+            "description": "Двубуквен код на езика (напр. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Тип на пистата",
+            "description": "Типът на текстовата писта.",
+            "options": {
+              "subtitles": "Субтитри",
+              "captions": "Субтитри",
+              "descriptions": "Описания",
+              "chapters": "Глави",
+              "metadata": "Метаданни"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Начален час",
-        "description": "Стартиране на видеото от определен момент (в секунди)."
+        "description": "Стартиране на видеото от определен момент (в секунди).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Краен час",
-        "description": "Спиране на видеото в определен момент (в секунди); изисква начален час."
+        "description": "Спиране на видеото в определен момент (в секунди); изисква начален час.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Включване на режим на обучение",
-        "description": "Изключва превъртането напред и назад."
+        "description": "Изключва превъртането напред и назад.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Премахване на бутона „Отваряне в YouTube“",
-        "description": "Премахва бутона за отваряне на видеото в YouTube."
+        "description": "Премахва бутона за отваряне на видеото в YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Включване на връзка за споделяне?",
-        "description": "Предоставя връзка за споделяне на видеото."
+        "description": "Предоставя връзка за споделяне на видеото.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Скриване на времевите маркери",
-        "description": "Скриване на времевите маркери в транскрипцията."
+        "description": "Скриване на времевите маркери в транскрипцията.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Скриване на транскрипцията",
-        "description": "Скриване на транскрипцията по подразбиране."
+        "description": "Скриване на транскрипцията по подразбиране.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Писта с аудиоописание",
-        "description": "URL към писта с аудиоописание (MP3 файл), която озвучава визуалните елементи."
+        "description": "URL към писта с аудиоописание (MP3 файл), която озвучава визуалните елементи.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Акцентен цвят",
-        "description": "(остаряло) Изберете акцентния цвят на плейъра."
+        "description": "(остаряло) Изберете акцентния цвят на плейъра.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Указва дали да се използва CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Разрешаване на възпроизвеждане във фонов режим",
-        "description": "Продължаване на възпроизвеждането, когато разделът на браузъра загуби фокус."
+        "description": "Продължаване на възпроизвеждането, когато разделът на браузъра загуби фокус.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Тъмна тема за транскрипцията",
-        "description": "Включване на тъмна тема за транскрипцията."
+        "description": "Включване на тъмна тема за транскрипцията.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Изключване на интерактивността",
-        "description": "Изключване на интерактивния режим, който прави транскрипцията кликаема."
+        "description": "Изключване на интерактивния режим, който прави транскрипцията кликаема.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Език",
-        "description": "Език на медията."
+        "description": "Език на медията.",
+        "property": "lang"
       }
     ]
   }

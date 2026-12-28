@@ -152,6 +152,8 @@
   "typeForQuickActions": "Upišite '/' za brze radnje",
   "addBlockHere": "Dodaj blok ovdje (/)",
   "leaveEditingHint": "Uređivanje. Tab uvlači tekst. Za izlaz iz područja uređivanja pritisnite Escape, zatim Tab.",
+  "blockAdded": "Dodan blok: {block}",
+  "blocksAdded": "Dodani blokovi: {count}",
   "uploadSuccessful": "Prijenos uspješan!",
   "cantHandleLinkType": "Nažalost, HAX još ne zna kako obraditi tu vrstu poveznice.",
   "pickHowToPresent": "Odaberite kako prikazati ovo: {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Predložak „{title}” spremljen s 1 datotekom ({where})",
   "templateSavedInWithFiles": "Predložak „{title}” spremljen, broj datoteka: {count} ({where})",
   "templateSavedInWithoutFiles": "Predložak „{title}” spremljen ({where}), ali ne i njegove datoteke: {message}",
-  "uploadTooLarge": "datoteka ima {size} MB, a ovo web-mjesto prima datoteke do {max} MB"
+  "uploadTooLarge": "datoteka ima {size} MB, a ovo web-mjesto prima datoteke do {max} MB",
+  "whatShouldHappenWithImages": "Što učiniti s ovim slikama?",
+  "imagesDropCancelled": "Slike su prenesene u datoteke vašeg web-mjesta, ali nisu postavljene na stranicu.",
+  "noBlocksMatch": "Nijedan blok ne odgovara pojmu \"{text}\"",
+  "blocksShown": "Prikazani blokovi: {count}",
+  "openFolderTitle": "Otvori mapu",
+  "openFolder": "Otvori mapu {name}",
+  "folderEmpty": "Ova je mapa prazna. Ispustite datoteke iznad da biste ih prenijeli ovamo.",
+  "folderFiles": "{n} datoteka",
+  "uploadToFolder": "Prenesi u mapu"
 }

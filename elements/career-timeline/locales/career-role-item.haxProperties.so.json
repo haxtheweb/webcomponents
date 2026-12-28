@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Cinwaan"
+        "title": "Cinwaan",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Taariikhda Bilowga"
+        "title": "Taariikhda Bilowga",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Taariikhda Dhammaadka (Ikhtiyaari)"
+        "title": "Taariikhda Dhammaadka (Ikhtiyaari)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Xirfadaha La Xidhiidha",
-        "description": "Dooro badhanka + si aad u bilowdo ku darista xirfadaha"
+        "description": "Dooro badhanka + si aad u bilowdo ku darista xirfadaha",
+        "properties": [
+          {
+            "title": "Xirfad",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

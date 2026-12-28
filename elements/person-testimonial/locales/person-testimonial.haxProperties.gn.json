@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Ta'ãnga",
-        "description": "Embojoapy ta'ãnga jehechaukaháme."
+        "description": "Embojoapy ta'ãnga jehechaukaháme.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Téra pukukue",
-        "description": "Tapicha ome'ẽva jehechaukaha réra."
+        "description": "Tapicha ome'ẽva jehechaukaha réra.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Tenda'aty térã tembiapo réra",
-        "description": "Tapicha renda'aty térã tembiapo réra."
+        "description": "Tapicha renda'aty térã tembiapo réra.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Ñe'ẽ jeguerupyre",
-        "description": "Ñe'ẽ jeguerupyre jehechaukaha apohára mba'e."
+        "description": "Ñe'ẽ jeguerupyre jehechaukaha apohára mba'e.",
+        "slot": ""
+      },
+      {
+        "title": "Mbyja",
+        "description": "Mbyja tapicha ome'ẽva, 1 guive 5 peve. Eheja nandi ndaipóriramo.",
+        "property": "rating"
+      },
+      {
+        "title": "Moõguipa ou",
+        "description": "Tenda térã kuatia ñe'ẽ ouhague.",
+        "property": "source"
+      },
+      {
+        "title": "Joaju ypykuére",
+        "description": "Ñe'ẽ kundaharape oñemosarambi ypyhaguépe.",
+        "property": "link"
       }
     ]
   }

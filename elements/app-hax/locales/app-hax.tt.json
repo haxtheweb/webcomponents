@@ -188,5 +188,7 @@
   "selectedOnSave": "Сайланган, саклагач кулланыла",
   "nothingAtAddressBefore": "Бу адреста сайт яки бит юк:",
   "nothingAtAddressAfter": ". Бәлки ул хаталы язылгандыр яки сайт архивлангандыр. Сайтларыгыз түбәндә.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Сайт адресын үзгәртү…",
+  "changeASiteAddressName": "Сайт адресын үзгәртү"
 }

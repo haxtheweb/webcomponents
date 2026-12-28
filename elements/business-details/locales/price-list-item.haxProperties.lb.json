@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Element vun der Präislëscht",
+    "description": "Eng Saach a wat se kascht."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Numm",
+        "description": "Wéi et heescht.",
+        "property": "name"
+      },
+      {
+        "title": "Präis",
+        "description": "Sou wéi e gelies soll ginn: $14, ab $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Notiz",
+        "description": "E puer Wierder nom Numm, zum Beispill vegetaresch oder schaarf.",
+        "property": "note"
+      },
+      {
+        "title": "Ausverkaaft",
+        "description": "Behält seng Plaz op der Lëscht, duerchgestrach.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

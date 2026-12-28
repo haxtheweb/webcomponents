@@ -6,6 +6,9 @@
   "next": "Kitas",
   "nextSites": "Kitos svetainės",
   "viewNextSites": "Peržiūrėti kitas svetaines karuselėje",
+  "sitesShown": "Rodoma svetainių: {count}",
+  "sitesFailed": "Nepavyko įkelti jūsų svetainių.",
+  "tryAgain": "Bandyti dar kartą",
   "noResults": "Rezultatų nėra",
   "noResultsCreateNewSite": "Rezultatų nėra – sukurkite naują svetainę!",
   "noArchivedSites": "Archyvuotų svetainių nėra"

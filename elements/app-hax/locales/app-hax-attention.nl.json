@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Het downloaden van de site is gestopt",
   "jobProgress": "{title}: voortgang",
   "nothingShownHidden": "Niets vraagt je aandacht ({count} verborgen)",
-  "onlyNews": "Niets vraagt je aandacht. Nieuw in Wat is er nieuw: {count}"
+  "onlyNews": "Niets vraagt je aandacht. Nieuw in Wat is er nieuw: {count}",
+  "stalePages": "{count} pagina's al {days} dagen niet opgeslagen",
+  "stalePagesOne": "1 pagina al {days} dagen niet opgeslagen",
+  "brokenLinks": "{count} externe links werken niet meer",
+  "brokenLinksOne": "1 externe link werkt niet meer"
 }

@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Názov",
-        "description": "Zadanie zobrazené v záhlaví, napríklad: Priraďte pojem k jeho úlohe."
+        "description": "Zadanie zobrazené v záhlaví, napríklad: Priraďte pojem k jeho úlohe.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Páry",
-        "description": "Každý pár sú dve karty, ktoré k sebe patria, zvyčajne pojem a jeho význam. Strana potrebuje text, obrázok alebo oboje."
+        "description": "Každý pár sú dve karty, ktoré k sebe patria, zvyčajne pojem a jeho význam. Strana potrebuje text, obrázok alebo oboje.",
+        "properties": [
+          {
+            "title": "Text prvej karty",
+            "description": "Napríklad pojem.",
+            "property": "a"
+          },
+          {
+            "title": "Obrázok prvej karty",
+            "description": "Voliteľný malý obrázok.",
+            "property": "aImage"
+          },
+          {
+            "title": "Opis obrázka prvej karty",
+            "description": "Alternatívny text obrázka. Je potrebný, keď karta nemá text.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Text druhej karty",
+            "description": "Napríklad význam.",
+            "property": "b"
+          },
+          {
+            "title": "Obrázok druhej karty",
+            "description": "Voliteľný malý obrázok.",
+            "property": "bImage"
+          },
+          {
+            "title": "Opis obrázka druhej karty",
+            "description": "Alternatívny text obrázka. Je potrebný, keď karta nemá text.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Farba zvýraznenia",
-        "description": "Voliteľná farba štítka v záhlaví, rubov kariet a tlačidla."
+        "description": "Voliteľná farba štítka v záhlaví, rubov kariet a tlačidla.",
+        "property": "accentColor"
       }
     ]
   }

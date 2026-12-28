@@ -13,5 +13,10 @@
   "sendHelpSite": "Opnar eitt nýtt mál í goymsluni hjá hesi síðuni. Tú kanst eftirhyggja tað, áðrenn tað verður sent.",
   "sendHelpHax": "Opnar eitt nýtt mál í haxtheweb/issues. Tú kanst eftirhyggja tað, áðrenn tað verður sent.",
   "already": "Longu fráboðað?",
-  "picked": "Valt: {what}"
+  "picked": "Valt: {what}",
+  "move": "Flyt henda panelin",
+  "moveHelp": "Drag fyri at flyta. Pílknøttar flyta hann eisini; Home setir hann aftur.",
+  "collapse": "Fald henda panelin saman",
+  "expand": "Fald henda panelin út",
+  "lensesOff": "Linsurnar eru sløktar, so síðan virkar sum vanligt. Tendra linsurnar fyri at velja partar av síðuni."
 }

@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Bảng giá",
+    "description": "Các món và giá, trình bày như thực đơn in."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Tiêu đề",
+        "description": "Tên của phần này trong bảng, ví dụ Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Dòng dưới tiêu đề",
+        "description": "Điều đúng với mọi món trong phần này, ví dụ Mọi pizza đều cỡ 14 inch.",
+        "property": "intro"
+      },
+      {
+        "title": "Cột",
+        "description": "Hai cột trên màn hình rộng.",
+        "options": {
+          "1": "Một",
+          "2": "Hai"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

@@ -59,5 +59,13 @@
   "titleGeneric": "Genel",
   "titleOk": "Sorunsuz görünüyor",
   "filesList": "Sitenin dosya listesi",
-  "inFilesList": "Sitenin dosya listesinde"
+  "inFilesList": "Sitenin dosya listesinde",
+  "rebuilding": "Yeniden oluşturuluyor…",
+  "rebuildDone": "Yeniden oluşturuldu. {n} sayfa değişti.",
+  "rebuildDoneOne": "Yeniden oluşturuldu. 1 sayfa değişti.",
+  "rebuildSame": "Her sayfanın listesi zaten doğruydu.",
+  "rebuildFailed": "Dizin yeniden oluşturulamadı.",
+  "minutesNote": "{n} / {total} YouTube videosu",
+  "minutesNotAsked": "Henüz sorgulanmamış YouTube videoları",
+  "noYoutube": "Sorgulanacak YouTube videosu yok"
 }

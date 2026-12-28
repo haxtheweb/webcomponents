@@ -2,6 +2,7 @@
   "keyNumbers": "Angka utama",
   "flow": "Aliran",
   "flowNote": "daripada lima bahagian, merentas {n} pelajaran",
+  "flowNoteOne": "daripada lima bahagian, merentas 1 pelajaran",
   "cadences": "Pelajaran yang ditutup",
   "cadencesNote": "berakhir dengan kadens autentik",
   "rests": "Rehat",

@@ -188,5 +188,7 @@
   "selectedOnSave": "已选择，保存后生效",
   "nothingAtAddressBefore": "此地址没有站点或页面：",
   "nothingAtAddressAfter": "。可能输入有误，或该站点已归档。你的站点列在下方。",
-  "haxFutureTraveler": "HAX 未来旅行者"
+  "haxFutureTraveler": "HAX 未来旅行者",
+  "changeASiteAddress": "更改站点地址…",
+  "changeASiteAddressName": "更改站点地址"
 }

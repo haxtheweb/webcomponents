@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Tiêu đề"
+        "title": "Tiêu đề",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Ngày bắt đầu"
+        "title": "Ngày bắt đầu",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Ngày kết thúc (tùy chọn)"
+        "title": "Ngày kết thúc (tùy chọn)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Kỹ năng liên quan",
-        "description": "Chọn nút + để bắt đầu thêm kỹ năng"
+        "description": "Chọn nút + để bắt đầu thêm kỹ năng",
+        "properties": [
+          {
+            "title": "Kỹ năng",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

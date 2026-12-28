@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "الرقم الذي يُعدّ حتى يبلغه"
+        "title": "الرقم الذي يُعدّ حتى يبلغه",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "قبل الرقم"
+        "title": "قبل الرقم",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "بعد الرقم"
+        "title": "بعد الرقم",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "كلمات بدلًا من رقم"
+        "title": "فاصل الآلاف (مثل الفاصلة)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "ما يعدّه"
+        "title": "كلمات بدلًا من رقم",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "عنوان القصة على hax.cloud ‏(stories/ee450a19)"
+        "title": "ما يعدّه",
+        "property": "label"
+      },
+      {
+        "title": "عنوان القصة على hax.cloud ‏(stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

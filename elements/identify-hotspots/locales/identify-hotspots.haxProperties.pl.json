@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Obraz",
-        "description": "Obraz, który przeszukują uczący się."
+        "description": "Obraz, który przeszukują uczący się.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Tekst alternatywny",
-        "description": "Opisuje obraz dla osób, które go nie widzą. Nigdy nie jest wyświetlany jako tytuł."
+        "description": "Opisuje obraz dla osób, które go nie widzą. Nigdy nie jest wyświetlany jako tytuł.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Tytuł",
-        "description": "Krótki widoczny tytuł wyświetlany nad obrazem."
+        "description": "Krótki widoczny tytuł wyświetlany nad obrazem.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pytanie",
-        "description": "Co uczący się mają znaleźć na obrazie."
+        "description": "Co uczący się mają znaleźć na obrazie.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Odpowiedzi",
-        "description": "Każda odpowiedź to nazwany owal na obrazie. Położenie i rozmiar są procentami obrazu, mierzonymi od jego lewego górnego rogu. Podczas edycji każda odpowiedź jest obrysowana na obrazie."
+        "description": "Każda odpowiedź to nazwany owal na obrazie. Położenie i rozmiar są procentami obrazu, mierzonymi od jego lewego górnego rogu. Podczas edycji każda odpowiedź jest obrysowana na obrazie.",
+        "properties": [
+          {
+            "title": "Nazwa",
+            "description": "Odczytywane, gdy uczeń znajdzie lub wybierze ten obszar.",
+            "property": "label"
+          },
+          {
+            "title": "Od lewej (%)",
+            "description": "Lewa krawędź obszaru.",
+            "property": "x"
+          },
+          {
+            "title": "Od góry (%)",
+            "description": "Górna krawędź obszaru.",
+            "property": "y"
+          },
+          {
+            "title": "Szerokość (%)",
+            "description": "Jak szeroki jest obszar.",
+            "property": "width"
+          },
+          {
+            "title": "Wysokość (%)",
+            "description": "Jak wysoki jest obszar.",
+            "property": "height"
+          },
+          {
+            "title": "Obszar do znalezienia",
+            "description": "Włączone: uczniowie muszą znaleźć ten obszar. Wyłączone: nazwana zmyłka liczona jako pudło.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Próby",
-        "description": "Ile razy uczący się może próbować. 0 oznacza bez limitu."
+        "description": "Ile razy uczący się może próbować. 0 oznacza bez limitu.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Dozwolone chybienia",
-        "description": "Ile chybień kończy próbę. 0 oznacza bez limitu, a uczący się dostają przycisk Zakończ."
+        "description": "Ile chybień kończy próbę. 0 oznacza bez limitu, a uczący się dostają przycisk Zakończ.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Zwijana",
-        "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka inne zwijane pytania obok."
+        "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka inne zwijane pytania obok.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Zacznij zwinięte",
-        "description": "Gdy jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego stan."
+        "description": "Gdy jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego stan.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format oceniania",
-        "description": "OER Schema: format oceniania tej oceny (np. punkty, litera, procent, ukończenie)."
+        "description": "OER Schema: format oceniania tej oceny (np. punkty, litera, procent, ukończenie).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cel kształcenia",
-        "description": "OER Schema: cel kształcenia powiązany z tą oceną."
+        "description": "OER Schema: cel kształcenia powiązany z tą oceną.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nazwa quizu",
-        "description": "Nazwa quizu przekazywana do identyfikacji tego elementu w środowiskach opartych na xAPI"
+        "description": "Nazwa quizu przekazywana do identyfikacji tego elementu w środowiskach opartych na xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs, dla którego przeznaczona jest ta ocena."
+        "description": "OER Schema: kurs, dla którego przeznaczona jest ta ocena.",
+        "property": "forCourse"
       }
     ]
   }

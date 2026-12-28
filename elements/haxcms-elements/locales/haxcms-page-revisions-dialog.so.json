@@ -149,5 +149,10 @@
   "yesterday": "Shalay",
   "restoreRecordedMessage": "Dib-u-eegista bogga waa la soo celiyay: {title}, nooca {when}",
   "savedWithOtherPages": "Waxaa lala keydiyay isbeddellada bogag kale",
-  "pageNotInSite": "Bog aan hadda ku jirin goobta"
+  "pageNotInSite": "Bog aan hadda ku jirin goobta",
+  "opFile": "Isbeddel fayl",
+  "addedWordsOne": "+1 eray",
+  "removedWordsOne": "−1 eray",
+  "addedLinesOne": "+1 sadar",
+  "removedLinesOne": "−1 sadar"
 }

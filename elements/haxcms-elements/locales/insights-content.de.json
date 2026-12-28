@@ -63,5 +63,10 @@
   "comingSoon": "Demnächst verfügbar",
   "trendsTitle": "Trends",
   "trendsBody": "Wörter und Seiten im Zeitverlauf und was sich seit der letzten Prüfung geändert hat.",
-  "byTopPageHint": "Seiten auf oberster Ebene der Gliederung, mit allem darunter"
+  "byTopPageHint": "Seiten auf oberster Ebene der Gliederung, mit allem darunter",
+  "needsServer": "Benötigt einen Server",
+  "trendsHint": "Änderungen zwischen Scans der ganzen Website, einer pro Tag",
+  "measurePages": "Seiten",
+  "measureWords": "Wörter",
+  "measureParagraphs": "Absätze"
 }

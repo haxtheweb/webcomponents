@@ -36,5 +36,9 @@
   "close": "වසන්න",
   "levelInfo": "තොරතුරු",
   "levelWarn": "අවවාදය",
-  "levelError": "දෝෂය"
+  "levelError": "දෝෂය",
+  "leaveTitle": "නොසුරකින ලද වෙනස්කම් සමඟ පිටවන්නද?",
+  "leaveText": "මෙම තිරයේ ඔබ කළ වෙනස්කම් සුරැකී නැත.",
+  "stay": "රැඳී සිටින්න",
+  "discardAndLeave": "වෙනස්කම් ඉවතලන්න"
 }

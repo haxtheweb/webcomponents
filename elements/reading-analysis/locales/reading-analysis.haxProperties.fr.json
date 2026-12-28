@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Question",
-        "description": "Ce que les apprenants doivent trouver dans le texte."
+        "description": "Ce que les apprenants doivent trouver dans le texte.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Activité",
         "description": "Signaler les preuves : les apprenants collent chaque drapeau à côté de sa preuve. Sélectionner un seul : les apprenants choisissent le passage unique qui répond le mieux à la question.",
         "options": {
           "flag": "Signaler les preuves",
           "one": "Choisir une réponse"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Les apprenants sélectionnent",
         "description": "Ce qu'un apprenant désigne dans le texte. Les figures peuvent toujours être sélectionnées.",
         "options": {
           "sentence": "Phrases",
           "paragraph": "Paragraphes",
           "figure": "Figures uniquement"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Drapeaux",
-        "description": "Les étiquettes que placent les apprenants. Utilise Marquer les réponses dans le menu du bloc pour choisir où va chacune."
+        "description": "Les étiquettes que placent les apprenants. Utilise Marquer les réponses dans le menu du bloc pour choisir où va chacune.",
+        "properties": [
+          {
+            "title": "Signalement",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Texte",
-        "description": "Le texte sur lequel travaillent les apprenants. Tout HTML : titres, paragraphes, listes et figures."
+        "description": "Le texte sur lequel travaillent les apprenants. Tout HTML : titres, paragraphes, listes et figures.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Tentatives",
-        "description": "Nombre de vérifications possibles pour un apprenant. 0 signifie illimité."
+        "description": "Nombre de vérifications possibles pour un apprenant. 0 signifie illimité.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Repliable",
-        "description": "Affiche cette question sous forme de ligne qui s'ouvre et se ferme. Ouvrir une question ferme les autres questions repliables voisines."
+        "description": "Affiche cette question sous forme de ligne qui s'ouvre et se ferme. Ouvrir une question ferme les autres questions repliables voisines.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Démarrer replié",
-        "description": "Si repliable, la question démarre sous forme de ligne fermée qui n'affiche que la question et son statut."
+        "description": "Si repliable, la question démarre sous forme de ligne fermée qui n'affiche que la question et son statut.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de notation",
-        "description": "OER Schema : format de notation de cette évaluation (p. ex. points, lettre, pourcentage, achèvement)."
+        "description": "OER Schema : format de notation de cette évaluation (p. ex. points, lettre, pourcentage, achèvement).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objectif d'apprentissage",
-        "description": "OER Schema : objectif d'apprentissage associé à cette évaluation."
+        "description": "OER Schema : objectif d'apprentissage associé à cette évaluation.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nom du quiz",
-        "description": "Nom du quiz transmis pour identifier cet élément dans les environnements basés sur xAPI"
+        "description": "Nom du quiz transmis pour identifier cet élément dans les environnements basés sur xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cours",
-        "description": "OER Schema : cours auquel cette évaluation est destinée."
+        "description": "OER Schema : cours auquel cette évaluation est destinée.",
+        "property": "forCourse"
       }
     ]
   }

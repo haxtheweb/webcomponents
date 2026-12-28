@@ -138,5 +138,7 @@
   "undoAction": "Бекор кардан: {action}",
   "undone": "Бекор шуд: {action}",
   "unlockedPage": "Қулфи {title} кушода шуд",
-  "withSubpages": "бо {count} зерсаҳифа"
+  "withSubpages": "бо {count} зерсаҳифа",
+  "pageCountOne": "1 саҳифа",
+  "unpublished": "Нашрнашуда"
 }

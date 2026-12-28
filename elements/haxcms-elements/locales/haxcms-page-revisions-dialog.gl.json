@@ -149,5 +149,10 @@
   "yesterday": "Onte",
   "restoreRecordedMessage": "Revisión da páxina restaurada: {title}, a versión de {when}",
   "savedWithOtherPages": "Gardado xunto con cambios noutras páxinas",
-  "pageNotInSite": "Unha páxina que xa non está no sitio"
+  "pageNotInSite": "Unha páxina que xa non está no sitio",
+  "opFile": "Cambio de ficheiro",
+  "addedWordsOne": "+1 palabra",
+  "removedWordsOne": "−1 palabra",
+  "addedLinesOne": "+1 liña",
+  "removedLinesOne": "−1 liña"
 }

@@ -1,0 +1,11 @@
+{
+  "noScans": "Níl aon scanadh sábháilte fós. Scan an suíomh iomlán chun an chéad cheann a shábháil.",
+  "oneScan": "Sábháladh an chéad scanadh {date}. Taispeántar athruithe tar éis scanadh lá eile.",
+  "since": "ó {date}",
+  "noChange": "Gan athrú",
+  "better": "níos fearr",
+  "worse": "níos measa",
+  "table": "Gach scanadh sábháilte",
+  "tableRecent": "Na {n} scanadh sábháilte is déanaí",
+  "date": "Dáta"
+}

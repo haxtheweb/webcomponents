@@ -101,5 +101,14 @@
   "result": "Wynik",
   "noProblems": "Każde sprawdzone łącze zewnętrzne odpowiedziało.",
   "noOutsideToCheck": "Brak łączy zewnętrznych do sprawdzenia.",
-  "linkFindingsHint": "Na podstawie linków na każdej stronie i adresów stron witryny"
+  "linkFindingsHint": "Na podstawie linków na każdej stronie i adresów stron witryny",
+  "needsServer": "Wymaga serwera",
+  "recheckLabel": "Sprawdzaj linki zewnętrzne ponownie",
+  "recheckHelp": "Działa w tle, gdy witrynę otworzy ktoś, kto może ją edytować. Linki, które przestały działać, pojawiają się pod dzwonkiem na pulpicie.",
+  "recheckOff": "Nigdy",
+  "recheck7": "Co tydzień",
+  "recheck30": "Co miesiąc",
+  "recheck90": "Co 3 miesiące",
+  "lastChecked": "Ostatnie sprawdzenie: {date}",
+  "stoppedOn": "Przestał działać: {date}"
 }

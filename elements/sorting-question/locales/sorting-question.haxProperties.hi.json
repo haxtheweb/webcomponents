@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "प्रश्न",
-        "description": "प्रश्न शीर्षक।"
+        "description": "प्रश्न शीर्षक।",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "लेआउट",
         "description": "सूची: उत्तर पंक्तियों में एक के नीचे एक। छवि कार्ड: कार्डों की एक पंक्ति जो अगली पंक्ति में चली जाती है, हर कार्ड अपनी छवि और पहले / बाद में ले जाने वाले बटनों के साथ।",
         "options": {
           "": "सूची",
           "cards": "छवि कार्ड"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "उत्तर",
-        "description": "उत्तरों का क्रम सही अनुक्रम तय करता है।"
+        "description": "उत्तरों का क्रम सही अनुक्रम तय करता है।",
+        "properties": [
+          {
+            "title": "उत्तर",
+            "property": "label"
+          },
+          {
+            "title": "छवि",
+            "description": "इस उत्तर के साथ दिखाई जाने वाली छवि।",
+            "property": "image"
+          },
+          {
+            "title": "छवि का alt टेक्स्ट",
+            "description": "छवि के लिए वैकल्पिक टेक्स्ट।",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "संक्षिप्त करने योग्य",
-        "description": "इस प्रश्न को ऐसी पंक्ति के रूप में दिखाएँ जो खुलती और बंद होती है। एक को खोलने पर उसके पास के अन्य संक्षिप्त होने वाले प्रश्न बंद हो जाते हैं।"
+        "description": "इस प्रश्न को ऐसी पंक्ति के रूप में दिखाएँ जो खुलती और बंद होती है। एक को खोलने पर उसके पास के अन्य संक्षिप्त होने वाले प्रश्न बंद हो जाते हैं।",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "संक्षिप्त रूप में शुरू करें",
-        "description": "संक्षिप्त करने योग्य होने पर, यह केवल प्रश्न और उसकी स्थिति दिखाने वाली बंद पंक्ति के रूप में शुरू होता है।"
+        "description": "संक्षिप्त करने योग्य होने पर, यह केवल प्रश्न और उसकी स्थिति दिखाने वाली बंद पंक्ति के रूप में शुरू होता है।",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "ग्रेडिंग प्रारूप",
-        "description": "OER Schema: इस मूल्यांकन का ग्रेडिंग प्रारूप (जैसे अंक, अक्षर ग्रेड, प्रतिशत, पूर्णता)।"
+        "description": "OER Schema: इस मूल्यांकन का ग्रेडिंग प्रारूप (जैसे अंक, अक्षर ग्रेड, प्रतिशत, पूर्णता)।",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "अधिगम उद्देश्य",
-        "description": "OER Schema: इस मूल्यांकन से जुड़ा अधिगम उद्देश्य।"
+        "description": "OER Schema: इस मूल्यांकन से जुड़ा अधिगम उद्देश्य।",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "क्विज़ का नाम",
-        "description": "एनालिटिक्स प्रणालियों में xAPI पहचान के लिए प्रयुक्त क्विज़ नाम।"
+        "description": "एनालिटिक्स प्रणालियों में xAPI पहचान के लिए प्रयुक्त क्विज़ नाम।",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "पाठ्यक्रम",
-        "description": "OER Schema: वह पाठ्यक्रम जिसके लिए यह मूल्यांकन है।"
+        "description": "OER Schema: वह पाठ्यक्रम जिसके लिए यह मूल्यांकन है।",
+        "property": "forCourse"
       }
     ]
   }

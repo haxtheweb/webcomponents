@@ -188,5 +188,7 @@
   "selectedOnSave": "Sélectionné, appliqué à l’enregistrement",
   "nothingAtAddressBefore": "Il n’y a aucun site ni aucune page à",
   "nothingAtAddressAfter": ". L’adresse est peut-être mal saisie, ou le site est peut-être archivé. Vos sites sont ci-dessous.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Changer l’adresse d’un site…",
+  "changeASiteAddressName": "Changer l’adresse d’un site"
 }

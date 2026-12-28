@@ -152,6 +152,8 @@
   "typeForQuickActions": "Teipiwch '/' ar gyfer gweithredoedd cyflym",
   "addBlockHere": "Ychwanegu bloc yma (/)",
   "leaveEditingHint": "Yn golygu. Mae Tab yn mewnoli testun. I adael yr ardal olygu, pwyswch Escape, yna Tab.",
+  "blockAdded": "Ychwanegwyd {block}",
+  "blocksAdded": "Blociau a ychwanegwyd: {count}",
   "uploadSuccessful": "Llwytho i fyny'n llwyddiannus!",
   "cantHandleLinkType": "Mae'n ddrwg gennym, nid yw HAX yn gwybod sut i drin y math hwnnw o ddolen eto.",
   "pickHowToPresent": "Dewiswch sut i gyflwyno'r {type} hwn",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Cadwyd y templed \"{title}\" gydag 1 ffeil ({where})",
   "templateSavedInWithFiles": "Cadwyd y templed \"{title}\" gyda {count} ffeil ({where})",
   "templateSavedInWithoutFiles": "Cadwyd y templed \"{title}\" ({where}), ond nid ei ffeiliau: {message}",
-  "uploadTooLarge": "mae'r ffeil yn {size} MB, ac mae'r wefan hon yn derbyn ffeiliau hyd at {max} MB"
+  "uploadTooLarge": "mae'r ffeil yn {size} MB, ac mae'r wefan hon yn derbyn ffeiliau hyd at {max} MB",
+  "whatShouldHappenWithImages": "Beth ddylai ddigwydd gyda'r delweddau hyn?",
+  "imagesDropCancelled": "Cafodd y delweddau eu huwchlwytho i ffeiliau eich safle ond heb eu gosod ar y dudalen.",
+  "noBlocksMatch": "Does dim blociau'n cyfateb i \"{text}\"",
+  "blocksShown": "Blociau a ddangosir: {count}",
+  "openFolderTitle": "Agor ffolder",
+  "openFolder": "Agor ffolder {name}",
+  "folderEmpty": "Mae'r ffolder hon yn wag. Gollyngwch ffeiliau uchod i'w huwchlwytho yma.",
+  "folderFiles": "{n} ffeil",
+  "uploadToFolder": "Uwchlwytho i'r ffolder"
 }

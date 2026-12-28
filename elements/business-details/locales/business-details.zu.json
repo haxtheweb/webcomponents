@@ -1,0 +1,15 @@
+{
+  "hours": "Amahora okuvula",
+  "visit": "Sivakashele",
+  "contact": "Xhumana nathi",
+  "openUntil": "Kuvuliwe kuze kube ngu-{time}",
+  "opensToday": "Kuvaliwe, kuvulwa ngo-{time}",
+  "opensTomorrow": "Kuvaliwe, kuvulwa kusasa ngo-{time}",
+  "opensOn": "Kuvaliwe, kuvulwa nge-{day} ngo-{time}",
+  "closed": "Kuvaliwe",
+  "getDirections": "Thola indlela eya khona",
+  "mapOf": "Imephu ye-{place}",
+  "nothingYet": "Engeza ibhulokhi yemininingwane yebhizinisi kuleli khasi noma onyaweni lwekhasi, imininingwane yayo izovela lapha.",
+  "readReviews": "Funda ukubuyekeza ngathi",
+  "readReviewsOn": "Funda ukubuyekeza ngathi ku-{site}"
+}

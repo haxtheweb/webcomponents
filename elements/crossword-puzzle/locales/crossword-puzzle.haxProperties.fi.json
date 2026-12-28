@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Otsikko",
-        "description": "Ristisanatehtävän yläpuolella näytettävä otsikko tai kysymys."
+        "description": "Ristisanatehtävän yläpuolella näytettävä otsikko tai kysymys.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Sanat",
-        "description": "Jokainen sana ja sen vihje. Ruudukko luodaan tästä luettelosta: pisin sana sijoitetaan ensin ja muut risteävät sen kanssa yhteisissä kirjaimissa."
+        "description": "Jokainen sana ja sen vihje. Ruudukko luodaan tästä luettelosta: pisin sana sijoitetaan ensin ja muut risteävät sen kanssa yhteisissä kirjaimissa.",
+        "properties": [
+          {
+            "title": "Sana",
+            "description": "Vastaus. Välilyönnit ja välimerkit jätetään ruudukosta pois.",
+            "property": "label"
+          },
+          {
+            "title": "Vihje",
+            "description": "Mitä oppijat lukevat päätelläkseen sanan.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Yritykset",
-        "description": "Montako kertaa oppija voi tarkistaa. 0 tarkoittaa rajoittamatonta."
+        "description": "Montako kertaa oppija voi tarkistaa. 0 tarkoittaa rajoittamatonta.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Korostusväri",
-        "description": "Valinnainen väri otsakemerkille, aktiiviselle sanalle ja toimintopainikkeille."
+        "description": "Valinnainen väri otsakemerkille, aktiiviselle sanalle ja toimintopainikkeille.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Kutistettava",
-        "description": "Näytä tämä ristisanatehtävä avautuvana ja sulkeutuvana rivinä. Yhden avaaminen sulkee viereiset kutistettavat kysymykset."
+        "description": "Näytä tämä ristisanatehtävä avautuvana ja sulkeutuvana rivinä. Yhden avaaminen sulkee viereiset kutistettavat kysymykset.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Aloita kutistettuna",
-        "description": "Kun kutistettava, aloita suljettuna rivinä, joka näyttää vain otsikon ja tilan."
+        "description": "Kun kutistettava, aloita suljettuna rivinä, joka näyttää vain otsikon ja tilan.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Arviointimuoto",
-        "description": "OER Schema: tämän arvioinnin arviointimuoto (esim. pisteet, kirjain, prosentti, suoritus)."
+        "description": "OER Schema: tämän arvioinnin arviointimuoto (esim. pisteet, kirjain, prosentti, suoritus).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Oppimistavoite",
-        "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite."
+        "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tietovisan nimi",
-        "description": "Tietovisan nimi, jota käytetään xAPI-tunnistukseen analytiikkajärjestelmissä."
+        "description": "Tietovisan nimi, jota käytetään xAPI-tunnistukseen analytiikkajärjestelmissä.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurssi",
-        "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu."
+        "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu.",
+        "property": "forCourse"
       }
     ]
   }

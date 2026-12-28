@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "It-tniżżil tas-sit waqaf",
   "jobProgress": "{title}: progress",
   "nothingShownHidden": "Xejn ma jeħtieġ l-attenzjoni tiegħek ({count} moħbija)",
-  "onlyNews": "Xejn ma jeħtieġ l-attenzjoni tiegħek. Ġodda f'X'hemm ġdid: {count}"
+  "onlyNews": "Xejn ma jeħtieġ l-attenzjoni tiegħek. Ġodda f'X'hemm ġdid: {count}",
+  "stalePages": "{count} paġni ma ġewx issejvjati f’{days} jum",
+  "stalePagesOne": "Paġna 1 ma ġietx issejvjata f’{days} jum",
+  "brokenLinks": "{count} links esterni waqfu jaħdmu",
+  "brokenLinksOne": "Link estern 1 waqaf jaħdem"
 }

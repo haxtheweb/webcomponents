@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Pamagat",
-        "description": "Ang prompt na ipinapakita sa header, halimbawa: Itugma ang termino sa trabaho nito."
+        "description": "Ang prompt na ipinapakita sa header, halimbawa: Itugma ang termino sa trabaho nito.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Mga pares",
-        "description": "Bawat pares ay dalawang card na magkapareha, karaniwang termino at kahulugan nito. Kailangan ng bawat panig ng teksto, larawan, o pareho."
+        "description": "Bawat pares ay dalawang card na magkapareha, karaniwang termino at kahulugan nito. Kailangan ng bawat panig ng teksto, larawan, o pareho.",
+        "properties": [
+          {
+            "title": "Teksto ng unang kard",
+            "description": "Halimbawa, ang termino.",
+            "property": "a"
+          },
+          {
+            "title": "Larawan ng unang kard",
+            "description": "Opsyonal na maliit na larawan.",
+            "property": "aImage"
+          },
+          {
+            "title": "Paglalarawan ng larawan ng unang kard",
+            "description": "Alternatibong teksto para sa larawan. Kailangan kapag walang teksto ang kard.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Teksto ng ikalawang kard",
+            "description": "Halimbawa, ang kahulugan.",
+            "property": "b"
+          },
+          {
+            "title": "Larawan ng ikalawang kard",
+            "description": "Opsyonal na maliit na larawan.",
+            "property": "bImage"
+          },
+          {
+            "title": "Paglalarawan ng larawan ng ikalawang kard",
+            "description": "Alternatibong teksto para sa larawan. Kailangan kapag walang teksto ang kard.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Kulay ng accent",
-        "description": "Opsyonal na kulay para sa header chip, likod ng mga card at button."
+        "description": "Opsyonal na kulay para sa header chip, likod ng mga card at button.",
+        "property": "accentColor"
       }
     ]
   }

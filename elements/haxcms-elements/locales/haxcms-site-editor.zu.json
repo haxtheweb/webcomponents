@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Ukuhlela lesi siphequluli esikugcinele i-{title} kuzosuswa. Ikhasi elilondoloziwe lihlala linjalo.",
   "keptEditsDiscarded": "Ukuhlela okungalondoloziwe kwe-{title} kulahliwe",
   "pageNotSaved": "Leli khasi alilondolozwanga: iseva ayikwazanga ukulilondoloza. Ukuhlela kwakho kugcinwe kulesi siphequluli.",
-  "pageNotSavedReason": "Leli khasi alilondolozwanga: {reason} Ukuhlela kwakho kugcinwe kulesi siphequluli."
+  "pageNotSavedReason": "Leli khasi alilondolozwanga: {reason} Ukuhlela kwakho kugcinwe kulesi siphequluli.",
+  "createdPages": "Amakhasi angu-{count} adaliwe",
+  "pageMovedUp": "Ikhasi lenyusiwe",
+  "pageMovedDown": "Ikhasi lehlisiwe",
+  "pageMovedIn": "Ikhasi lingeniswe ngaphakathi ngezinga",
+  "pageMovedOut": "Ikhasi likhishelwe ngaphandle ngezinga",
+  "pageMoved": "Ikhasi lihanjisiwe",
+  "regionsNotShown": "I-{theme} ayizibonisi lezi zifunda: {regions}. Okukuzo kuyagcinwa, futhi kubuye kuboniswe etimini enazo.",
+  "seeRegions": "Buka izifunda"
 }

@@ -1,0 +1,9 @@
+{
+  "save": "Spara",
+  "saving": "Sparar…",
+  "useDefaults": "Använd standardvärden",
+  "saved": "Sparad",
+  "saveFailed": "Det gick inte att spara de här inställningarna.",
+  "wholeNumber": "{label}: ett heltal från {min} till {max}",
+  "daysOption": "{n} dagar"
+}

@@ -56,5 +56,7 @@
   "siteArchived": "Spletno mesto arhivirano: {title}",
   "restoreSiteTitle": "Obnovim {title}?",
   "restoreSiteMessage": "{title} se vrne med vaša aktivna spletna mesta.",
-  "restoreSiteConfirm": "Obnovi spletno mesto"
+  "restoreSiteConfirm": "Obnovi spletno mesto",
+  "changeAddress": "Spremeni naslov",
+  "siteAddressChanged": "Naslov spremenjen: {title}"
 }

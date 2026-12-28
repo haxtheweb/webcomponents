@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "כותרת"
+        "title": "כותרת",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "תאריך התחלה"
+        "title": "תאריך התחלה",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "תאריך סיום (אופציונלי)"
+        "title": "תאריך סיום (אופציונלי)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "מיומנויות קשורות",
-        "description": "בחרו בכפתור + כדי להתחיל להוסיף מיומנויות"
+        "description": "בחרו בכפתור + כדי להתחיל להוסיף מיומנויות",
+        "properties": [
+          {
+            "title": "מיומנות",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

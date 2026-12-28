@@ -152,6 +152,8 @@
   "typeForQuickActions": "הקלידו '/' לפעולות מהירות",
   "addBlockHere": "הוספת בלוק כאן (/)",
   "leaveEditingHint": "עריכה. Tab מזיח טקסט. כדי לצאת מאזור העריכה, הקישו Escape ואז Tab.",
+  "blockAdded": "{block} נוסף",
+  "blocksAdded": "בלוקים שנוספו: {count}",
   "uploadSuccessful": "ההעלאה הצליחה!",
   "cantHandleLinkType": "מצטערים, HAX עדיין לא יודע לטפל בסוג קישור זה.",
   "pickHowToPresent": "בחרו כיצד להציג {type} זה",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "התבנית \"{title}\" נשמרה עם קובץ אחד ({where})",
   "templateSavedInWithFiles": "התבנית \"{title}\" נשמרה עם {count} קבצים ({where})",
   "templateSavedInWithoutFiles": "התבנית \"{title}\" נשמרה ({where}), אך לא הקבצים שלה: {message}",
-  "uploadTooLarge": "גודל הקובץ {size} MB, ואתר זה מקבל קבצים עד {max} MB"
+  "uploadTooLarge": "גודל הקובץ {size} MB, ואתר זה מקבל קבצים עד {max} MB",
+  "whatShouldHappenWithImages": "מה לעשות עם התמונות האלה?",
+  "imagesDropCancelled": "התמונות הועלו לקבצי האתר אך לא הוצבו בדף.",
+  "noBlocksMatch": "אין בלוקים שתואמים ל„{text}”",
+  "blocksShown": "בלוקים מוצגים: {count}",
+  "openFolderTitle": "פתיחת תיקייה",
+  "openFolder": "פתיחת התיקייה {name}",
+  "folderEmpty": "התיקייה ריקה. גררו קבצים למעלה כדי להעלות אותם לכאן.",
+  "folderFiles": "{n} קבצים",
+  "uploadToFolder": "העלאה לתיקייה"
 }

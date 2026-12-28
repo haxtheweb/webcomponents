@@ -149,5 +149,10 @@
   "yesterday": "Semalam",
   "restoreRecordedMessage": "Semakan halaman dipulihkan: {title}, versi dari {when}",
   "savedWithOtherPages": "Disimpan bersama perubahan pada halaman lain",
-  "pageNotInSite": "Halaman yang tiada lagi dalam laman"
+  "pageNotInSite": "Halaman yang tiada lagi dalam laman",
+  "opFile": "Perubahan fail",
+  "addedWordsOne": "+1 perkataan",
+  "removedWordsOne": "−1 perkataan",
+  "addedLinesOne": "+1 baris",
+  "removedLinesOne": "−1 baris"
 }

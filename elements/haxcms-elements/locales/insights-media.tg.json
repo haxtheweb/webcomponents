@@ -59,5 +59,13 @@
   "titleGeneric": "Умумӣ",
   "titleOk": "Хуб менамояд",
   "filesList": "Рӯйхати файлҳои сомона",
-  "inFilesList": "Дар рӯйхати файлҳои сомона"
+  "inFilesList": "Дар рӯйхати файлҳои сомона",
+  "rebuilding": "Аз нав сохта мешавад…",
+  "rebuildDone": "Аз нав сохта шуд. {n} саҳифа тағйир ёфт.",
+  "rebuildDoneOne": "Аз нав сохта шуд. 1 саҳифа тағйир ёфт.",
+  "rebuildSame": "Рӯйхати ҳар саҳифа аллакай дуруст буд.",
+  "rebuildFailed": "Индексро аз нав сохтан нашуд.",
+  "minutesNote": "{n} аз {total} видеои YouTube",
+  "minutesNotAsked": "Видеоҳои YouTube ҳанӯз ҷустуҷӯ нашудаанд",
+  "noYoutube": "Видеои YouTube барои ҷустуҷӯ нест"
 }

@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Tajuk misi"
+        "title": "Tajuk misi",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Misi",
-        "description": "Gesaan yang ditunjukkan pada skrin permulaan. Beritahu pemain tujuan perjalanan ini."
+        "description": "Gesaan yang ditunjukkan pada skrin permulaan. Beritahu pemain tujuan perjalanan ini.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Konsep",
-        "description": "Setiap konsep ialah satu jubin pada peta."
+        "description": "Setiap konsep ialah satu jubin pada peta.",
+        "properties": [
+          {
+            "title": "Nama",
+            "property": "label"
+          },
+          {
+            "title": "Huruf jubin",
+            "description": "Sehingga 3 aksara pada jubin. Biarkan kosong untuk menggunakan huruf pertama.",
+            "property": "glyph"
+          },
+          {
+            "title": "Frasa pendek ditunjukkan selepas ia ditemui",
+            "property": "link"
+          },
+          {
+            "title": "Apa itu",
+            "description": "Satu atau dua ayat ditunjukkan apabila watak menyentuhnya.",
+            "property": "text"
+          },
+          {
+            "title": "Pautan ketahui lebih lanjut",
+            "description": "Pilihan. Alamat web yang bermula dengan https:// atau /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Label tengah",
-        "description": "Idea yang menyatukan semua konsep."
+        "description": "Idea yang menyatukan semua konsep.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Selepas permainan",
-        "description": "Pilihan. Menggantikan kotak salin gesaan pada panel tamat dengan kandungan anda sendiri, seperti langkah seterusnya atau pautan."
+        "description": "Pilihan. Menggantikan kotak salin gesaan pada panel tamat dengan kandungan anda sendiri, seperti langkah seterusnya atau pautan.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Butang tambahan selepas permainan",
-        "description": "Pilihan. Butang atau pautan yang dipaparkan di sebelah Main lagi pada panel tamat."
+        "description": "Pilihan. Butang atau pautan yang dipaparkan di sebelah Main lagi pada panel tamat.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Benih watak",
-        "description": "Sebarang teks. Benih yang sama sentiasa menghasilkan watak yang sama. Ini benih yang sama digunakan oleh avatar HAX."
+        "description": "Sebarang teks. Benih yang sama sentiasa menghasilkan watak yang sama. Ini benih yang sama digunakan oleh avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Guna watak orang yang log masuk",
-        "description": "Apabila seseorang log masuk ke HAX, watak kelihatan seperti avatar mereka sendiri. Orang lain melihat benih di atas."
+        "description": "Apabila seseorang log masuk ke HAX, watak kelihatan seperti avatar mereka sendiri. Orang lain melihat benih di atas.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Topi watak",
         "options": {
           "none": "Tiada",
@@ -62,37 +86,38 @@
           "party": "Parti",
           "pirate": "Lanun",
           "watermelon": "Tembikai"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Tajuk penamat"
+        "title": "Tajuk penamat",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Mesej penamat"
+        "title": "Mesej penamat",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Baris di atas gesaan",
-        "description": "Biarkan kosong untuk baris lalai."
+        "description": "Biarkan kosong untuk baris lalai.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Gesaan untuk disalin",
-        "description": "Dipaparkan pada panel tamat dengan butang salin. Kosongkan untuk menyembunyikan kotak."
+        "description": "Dipaparkan pada panel tamat dengan butang salin. Kosongkan untuk menyembunyikan kotak.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nama permainan",
-        "description": "Menamakan permainan ini dalam acara kemajuan dan markup OER Schema."
+        "description": "Menamakan permainan ini dalam acara kemajuan dan markup OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID permainan",
-        "description": "Pilihan. Membezakan permainan ini daripada yang lain pada halaman dalam acara kemajuan."
+        "description": "Pilihan. Membezakan permainan ini daripada yang lain pada halaman dalam acara kemajuan.",
+        "property": "gameId"
       }
     ]
   }

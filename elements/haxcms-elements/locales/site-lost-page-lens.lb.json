@@ -13,5 +13,10 @@
   "sendHelpSite": "Mécht en neien Issue am Repository vun dësem Site op. Dir kënnt en nokucken, ier e geschéckt gëtt.",
   "sendHelpHax": "Mécht en neien Issue an haxtheweb/issues op. Dir kënnt en nokucken, ier e geschéckt gëtt.",
   "already": "Scho gemellt?",
-  "picked": "Ausgewielt: {what}"
+  "picked": "Ausgewielt: {what}",
+  "move": "Dëse Panneau verréckelen",
+  "moveHelp": "Zéie fir ze verréckelen. D'Feiltaste verréckelen en och; Home setzt en zréck.",
+  "collapse": "Dëse Panneau zesummeklappen",
+  "expand": "Dëse Panneau opklappen",
+  "lensesOff": "D'Lënse sinn aus, dofir funktionéiert d'Säit wéi gewinnt. Schalt d'Lënsen un, fir Deeler vun der Säit auszewielen."
 }

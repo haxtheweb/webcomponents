@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Surat",
-        "description": "Syna surat goşuň."
+        "description": "Syna surat goşuň.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Doly ady",
-        "description": "Syn berýän adamyň ady."
+        "description": "Syn berýän adamyň ady.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Wezipe ýa-da iş ady",
-        "description": "Adamyň wezipesi ýa-da iş ady."
+        "description": "Adamyň wezipesi ýa-da iş ady.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Sitata",
-        "description": "Syn awtorynyň sitatasy."
+        "description": "Syn awtorynyň sitatasy.",
+        "slot": ""
+      },
+      {
+        "title": "Ýyldyzlar",
+        "description": "Adamyň beren ýyldyzlary, 1-den 5-e çenli. Ýyldyz ýok bolsa boş goýuň.",
+        "property": "rating"
+      },
+      {
+        "title": "Nireden alnan",
+        "description": "Sitatanyň alnan saýty ýa-da gazeti.",
+        "property": "source"
+      },
+      {
+        "title": "Asyl nusga baglanyşyk",
+        "description": "Sitatanyň ilki çap edilen salgysy.",
+        "property": "link"
       }
     ]
   }

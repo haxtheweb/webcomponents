@@ -6,6 +6,9 @@
   "next": "Nächst",
   "nextSites": "Nächst Sitë",
   "viewNextSites": "Nächst Sitë am Karussell ukucken",
+  "sitesShown": "Ugewise Siten: {count}",
+  "sitesFailed": "Är Siten konnten net geluede ginn.",
+  "tryAgain": "Nach eng Kéier probéieren",
   "noResults": "Keng Resultater",
   "noResultsCreateNewSite": "Keng Resultater, erstellt eng nei Site!",
   "noArchivedSites": "Keng archivéiert Websäiten"

@@ -21,5 +21,6 @@
   "demoSaved": "{region} kay demopi waqaychasqa. Manam imapas kachakunchu.",
   "saveFailed": "{region} mana waqaychakurqanchu: {reason}",
   "nameRequired": "Sapa willakuy rakiqa sutiyuq kanan.",
-  "hiddenUnreadable": "kay p'anqa mana rikuchisqan willakuyqa mana ñawinchakurqanchu maypi kasqanta waqaychanapaq"
+  "hiddenUnreadable": "kay p'anqa mana rikuchisqan willakuyqa mana ñawinchakurqanchu maypi kasqanta waqaychanapaq",
+  "noConnection": "servidorman mana chayayta atikurqanchu. T'inkiyniykita qhawariy, chaymanta hukmanta waqaychay."
 }

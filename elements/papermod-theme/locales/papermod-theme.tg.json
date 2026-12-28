@@ -8,5 +8,18 @@
   "search": "Ҷустуҷӯ",
   "toggleDarkMode": "Иваз кардани ҳолати торик",
   "pageNavigation": "Паймоиши саҳифа",
-  "lastUpdated": "Охирин навсозӣ"
+  "lastUpdated": "Охирин навсозӣ",
+  "viewFullPhoto": "Дидани акси пурра",
+  "moreFrom": "Боз аз {title}",
+  "filterLinks": "Филтри пайвандҳо",
+  "noMatches": "Ҳеҷ пайванди мувофиқ нест.",
+  "slideLeft": "Слайди қаблӣ",
+  "slideRight": "Слайди навбатӣ",
+  "slideUp": "Як сатҳ боло",
+  "slideDown": "Як сатҳ поён",
+  "slideCount": "Слайди {at} аз {of}",
+  "linkedFrom": "Пайванд аз",
+  "linksTo": "Пайванд ба",
+  "noLinks": "Ҳанӯз чизе нест.",
+  "connections": "Робитаҳо"
 }

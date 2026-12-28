@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "صورة",
-        "description": "الصورة التي يبحث فيها المتعلمون."
+        "description": "الصورة التي يبحث فيها المتعلمون.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "نص بديل",
-        "description": "يصف الصورة لمن لا يستطيعون رؤيتها. لا يُعرض أبدًا كعنوان."
+        "description": "يصف الصورة لمن لا يستطيعون رؤيتها. لا يُعرض أبدًا كعنوان.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "العنوان",
-        "description": "عنوان قصير ظاهر يُعرض فوق الصورة."
+        "description": "عنوان قصير ظاهر يُعرض فوق الصورة.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "سؤال",
-        "description": "ما يُطلب من المتعلمين العثور عليه في الصورة."
+        "description": "ما يُطلب من المتعلمين العثور عليه في الصورة.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "الإجابات",
-        "description": "كل إجابة شكل بيضاوي مسمّى على الصورة. الموضع والحجم نسب مئوية من الصورة، مقاسة من زاويتها العلوية اليسرى. أثناء التحرير، تُحاط كل إجابة بإطار على الصورة."
+        "description": "كل إجابة شكل بيضاوي مسمّى على الصورة. الموضع والحجم نسب مئوية من الصورة، مقاسة من زاويتها العلوية اليسرى. أثناء التحرير، تُحاط كل إجابة بإطار على الصورة.",
+        "properties": [
+          {
+            "title": "الاسم",
+            "description": "يُعلَن عنها عندما يعثر المتعلم على هذه المساحة أو يحددها.",
+            "property": "label"
+          },
+          {
+            "title": "اليسار (%)",
+            "description": "الحافة اليسرى للمساحة.",
+            "property": "x"
+          },
+          {
+            "title": "الأعلى (%)",
+            "description": "الحافة العليا للمساحة.",
+            "property": "y"
+          },
+          {
+            "title": "العرض (%)",
+            "description": "مدى اتساع المساحة.",
+            "property": "width"
+          },
+          {
+            "title": "الارتفاع (%)",
+            "description": "مدى ارتفاع المساحة.",
+            "property": "height"
+          },
+          {
+            "title": "نقطة ساخنة يجب العثور عليها",
+            "description": "تشغيل: يجب على المتعلمين العثور على هذه المساحة. إيقاف: فخ مسمّى يُحتسب خطأ.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "المحاولات",
-        "description": "عدد المرات التي يمكن للمتعلم المحاولة فيها. يعني 0 عددًا غير محدود."
+        "description": "عدد المرات التي يمكن للمتعلم المحاولة فيها. يعني 0 عددًا غير محدود.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "الإخفاقات المسموح بها",
-        "description": "عدد الإخفاقات التي تنهي المحاولة. يعني 0 عددًا غير محدود، ويحصل المتعلمون على زر إنهاء."
+        "description": "عدد الإخفاقات التي تنهي المحاولة. يعني 0 عددًا غير محدود، ويحصل المتعلمون على زر إنهاء.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "قابل للطي",
-        "description": "اعرض هذا السؤال كصف يُفتح ويُغلق. فتح أحدها يغلق الأسئلة القابلة للطي الأخرى بجانبه."
+        "description": "اعرض هذا السؤال كصف يُفتح ويُغلق. فتح أحدها يغلق الأسئلة القابلة للطي الأخرى بجانبه.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "البدء مطويًا",
-        "description": "عند تفعيل الطي، ابدأ كصف مغلق لا يُظهر سوى السؤال وحالته."
+        "description": "عند تفعيل الطي، ابدأ كصف مغلق لا يُظهر سوى السؤال وحالته.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "صيغة التقييم",
-        "description": "OER Schema: صيغة التقييم لهذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال)."
+        "description": "OER Schema: صيغة التقييم لهذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "هدف التعلّم",
-        "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم."
+        "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "اسم الاختبار",
-        "description": "اسم الاختبار الممرَّر للاستخدام في البيئات المعتمدة على xAPI لتعريف هذا العنصر"
+        "description": "اسم الاختبار الممرَّر للاستخدام في البيئات المعتمدة على xAPI لتعريف هذا العنصر",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "المقرر",
-        "description": "OER Schema: المقرر المقصود بهذا التقييم."
+        "description": "OER Schema: المقرر المقصود بهذا التقييم.",
+        "property": "forCourse"
       }
     ]
   }

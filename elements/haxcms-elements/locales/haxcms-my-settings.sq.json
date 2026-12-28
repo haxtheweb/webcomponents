@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Të hidhen poshtë ndryshimet e personazhit?",
   "discardCharacterMessage": "Personazhi juaj ka ndryshime që nuk janë ruajtur. Mbyllja tani e lë siç ishte.",
   "discardChanges": "Hidh poshtë ndryshimet",
-  "keepEditing": "Vazhdo redaktimin"
+  "keepEditing": "Vazhdo redaktimin",
+  "language": "Gjuha",
+  "workbenchLanguage": "Gjuha e bankës së punës",
+  "languageHelp": "Banka e punës ndjek gjuhën e shfletuesit tuaj, përveç nëse zgjidhni një tjetër këtu. Çdo sajt mban gjuhën e vet, të caktuar te cilësimet e tij SEO.",
+  "languageFollowing": "Po ndiqet gjuha e shfletuesit tuaj.",
+  "useBrowserLanguage": "Përdor gjuhën e shfletuesit tim"
 }

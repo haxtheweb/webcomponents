@@ -59,5 +59,13 @@
   "titleGeneric": "Umumiy",
   "titleOk": "Joyida",
   "filesList": "Saytning fayllar roʻyxati",
-  "inFilesList": "Saytning fayllar roʻyxatida"
+  "inFilesList": "Saytning fayllar roʻyxatida",
+  "rebuilding": "Qayta qurilmoqda…",
+  "rebuildDone": "Qayta qurildi. {n} ta sahifa oʻzgardi.",
+  "rebuildDoneOne": "Qayta qurildi. 1 ta sahifa oʻzgardi.",
+  "rebuildSame": "Har bir sahifaning roʻyxati allaqachon toʻgʻri edi.",
+  "rebuildFailed": "Indeksni qayta qurib boʻlmadi.",
+  "minutesNote": "{n} / {total} ta YouTube videosi",
+  "minutesNotAsked": "Hali qidirilmagan YouTube videolari",
+  "noYoutube": "Qidiriladigan YouTube videolari yoʻq"
 }

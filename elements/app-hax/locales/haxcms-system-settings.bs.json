@@ -89,7 +89,7 @@
   "info": "Informacija",
   "comingSoon": "Uskoro",
   "systemSettings": "Postavke sistema",
-  "systemSettingsDescription": "Kontrole na nivou sistema za status okruženja, komplete, teme, dozvoljene blokove, integracije, zadane postavke medija, zadane konfiguracijske postavke i globalni prilagođeni kod.",
+  "systemSettingsDescription": "Kontrole na nivou sistema za status izvršavanja, komplete, teme, dozvoljene blokove, zadane postavke medija i konfiguracije te globalni prilagođeni kod.",
   "loadingSkeletonOptions": "Učitavanje opcija kompleta…",
   "dragDropSkeleton": "Prevucite i ispustite JSON datoteku kompleta da je dodate u korisničke komplete.",
   "uploadEndpointUnavailable": "Krajnja tačka za otpremanje nije dostupna za ovu pozadinu.",

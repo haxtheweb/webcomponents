@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Lokacija podjetja",
+    "description": "Naslov, povezava do navodil za pot in zemljevid. Sledi bloku Podatki o podjetju."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naslov",
+        "description": "Prikazan nad naslovom.",
+        "property": "heading"
+      },
+      {
+        "title": "Izpusti zemljevid",
+        "description": "Prikaži samo naslov in navodila za pot.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

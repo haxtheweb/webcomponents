@@ -149,5 +149,10 @@
   "yesterday": "Včera",
   "restoreRecordedMessage": "Revízia stránky obnovená: {title}, verzia z {when}",
   "savedWithOtherPages": "Uložené spolu so zmenami iných stránok",
-  "pageNotInSite": "Stránka, ktorá už nie je súčasťou webu"
+  "pageNotInSite": "Stránka, ktorá už nie je súčasťou webu",
+  "opFile": "Zmena súboru",
+  "addedWordsOne": "+1 slovo",
+  "removedWordsOne": "−1 slovo",
+  "addedLinesOne": "+1 riadok",
+  "removedLinesOne": "−1 riadok"
 }

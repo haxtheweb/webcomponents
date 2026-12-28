@@ -138,5 +138,7 @@
   "undoAction": "Hoʻihoʻi: {action}",
   "undone": "Ua hoʻihoʻi ʻia: {action}",
   "unlockedPage": "Ua wehe ʻia ka laka o {title}",
-  "withSubpages": "me {count} ʻaoʻao lalo"
+  "withSubpages": "me {count} ʻaoʻao lalo",
+  "pageCountOne": "1 ʻaoʻao",
+  "unpublished": "Paʻi ʻole ʻia"
 }

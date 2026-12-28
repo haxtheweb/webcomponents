@@ -19,5 +19,7 @@
   "noScreen": "Bu ekran hələ əlçatan deyil.",
   "scannedKept": "{when} brauzerinizdə {pages} səhifə skan edildi. Bu hesabat saxlanılmır; sayt kartınız öz səhifə yoxlamasını saxlayır.",
   "scannedOneKept": "{when} brauzerinizdə 1 səhifə skan edildi. Bu hesabat saxlanılmır; sayt kartınız öz səhifə yoxlamasını saxlayır.",
-  "pageCheckTotals": "Sayt kartınızın saydığı bu səhifələrin yoxlaması: düzəldiləcək {fix}, nəzərdən keçiriləcək {check}"
+  "pageCheckTotals": "Sayt kartınızın saydığı bu səhifələrin yoxlaması: düzəldiləcək {fix}, nəzərdən keçiriləcək {check}",
+  "scannedSaved": "Brauzerinizdə {pages} səhifə skan edildi ({when}). Yekunlar bu saytın keçmiş skanlarında saxlanıldı.",
+  "scannedOneSaved": "Brauzerinizdə 1 səhifə skan edildi ({when}). Yekunlar bu saytın keçmiş skanlarında saxlanıldı."
 }

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Ua kū ka hoʻoili iho ʻana o ke kahua",
   "jobProgress": "{title}: holomua",
   "nothingShownHidden": "ʻAʻohe mea e pono ai kou nānā ({count} i hūnā ʻia)",
-  "onlyNews": "ʻAʻohe mea e pono ai kou nānā. Hou ma Nā mea hou: {count}"
+  "onlyNews": "ʻAʻohe mea e pono ai kou nānā. Hou ma Nā mea hou: {count}",
+  "stalePages": "ʻAʻole i mālama ʻia nā ʻaoʻao {count} i loko o {days} lā",
+  "stalePagesOne": "ʻAʻole i mālama ʻia 1 ʻaoʻao i loko o {days} lā",
+  "brokenLinks": "Ua pau ka hana ʻana o nā loulou o waho he {count}",
+  "brokenLinksOne": "Ua pau ka hana ʻana o 1 loulou o waho"
 }

@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "De ændringer, denne browser har gemt for {title}, fjernes. Den gemte side forbliver, som den er.",
   "keptEditsDiscarded": "De ikke-gemte ændringer af {title} er kasseret",
   "pageNotSaved": "Siden blev ikke gemt: serveren kunne ikke gemme den. Dine ændringer opbevares i denne browser.",
-  "pageNotSavedReason": "Siden blev ikke gemt: {reason} Dine ændringer opbevares i denne browser."
+  "pageNotSavedReason": "Siden blev ikke gemt: {reason} Dine ændringer opbevares i denne browser.",
+  "createdPages": "{count} sider oprettet",
+  "pageMovedUp": "Siden er flyttet op",
+  "pageMovedDown": "Siden er flyttet ned",
+  "pageMovedIn": "Siden er flyttet et niveau ind",
+  "pageMovedOut": "Siden er flyttet et niveau ud",
+  "pageMoved": "Siden er flyttet",
+  "regionsNotShown": "{theme} viser ikke disse områder: {regions}. Indholdet i dem bevares og vises igen i et tema, der har dem.",
+  "seeRegions": "Se områder"
 }

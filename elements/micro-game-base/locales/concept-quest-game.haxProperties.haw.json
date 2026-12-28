@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Poʻomanaʻo o ka huakaʻi"
+        "title": "Poʻomanaʻo o ka huakaʻi",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Huakaʻi",
-        "description": "Ke koi e hōʻike ʻia ma ka pale hoʻomaka. E haʻi i ka mea pāʻani i ke kumu o ka huakaʻi."
+        "description": "Ke koi e hōʻike ʻia ma ka pale hoʻomaka. E haʻi i ka mea pāʻani i ke kumu o ka huakaʻi.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Nā manaʻo",
-        "description": "He hale kēlā me kēia manaʻo me kekahi monster."
+        "description": "He hale kēlā me kēia manaʻo me kekahi monster.",
+        "properties": [
+          {
+            "title": "Inoa",
+            "property": "label"
+          },
+          {
+            "title": "Māmalaʻōlelo pōkole i hōʻike ʻia ma hope o ka wehe ʻana",
+            "property": "link"
+          },
+          {
+            "title": "He aha ia",
+            "description": "Hōʻike ʻia ke wehe ka hale a ma ka papa nānā hou.",
+            "property": "text"
+          },
+          {
+            "title": "Nīnau",
+            "description": "Nīnau ʻia ke loaʻa ʻoe i ka manaʻo. E waiho hakahaka e nīnau i ka wehewehe e pili ana iā ia.",
+            "property": "question"
+          },
+          {
+            "title": "Nā koho, hoʻokahi ma ka lālani",
+            "description": "E waiho i ka pane POLOLEI ma ka lālani mua. Na ka pāʻani e kāwili iā lākou.",
+            "property": "choices"
+          },
+          {
+            "title": "ʻŌlelo kōkua ma hope o ka pane hewa",
+            "property": "hint"
+          },
+          {
+            "title": "Loulou e aʻo hou aku",
+            "description": "Koho. Hoʻomaka me https:// a i ʻole /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Kapa waena",
-        "description": "Ka manaʻo i hui pū ʻia e nā manaʻo a pau."
+        "description": "Ka manaʻo i hui pū ʻia e nā manaʻo a pau.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Ma hope o ka pāʻani",
-        "description": "Koho. Hoʻololi i ka pahu kope koi ma ka papa hoʻopau me kāu ʻike ponoʻī, e like me ka hana aʻe a i ʻole he loulou."
+        "description": "Koho. Hoʻololi i ka pahu kope koi ma ka papa hoʻopau me kāu ʻike ponoʻī, e like me ka hana aʻe a i ʻole he loulou.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Nā pihi hou ma hope o ka pāʻani",
-        "description": "Koho. Nā pihi a i ʻole nā loulou i hōʻike ʻia ma ka ʻaoʻao o E pāʻani hou ma ka papa hoʻopau."
+        "description": "Koho. Nā pihi a i ʻole nā loulou i hōʻike ʻia ma ka ʻaoʻao o E pāʻani hou ma ka papa hoʻopau.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Nā puʻuwai",
-        "description": "Nā pane hewa ma mua o ka pakele ʻana o ka manaʻo."
+        "description": "Nā pane hewa ma mua o ka pakele ʻana o ka manaʻo.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Hua o ke kanaka",
-        "description": "Kekahi ʻōlelo. Hana mau ka hua like i ke kanaka like. ʻO ia ka hua like a ka avatar HAX e hoʻohana ai."
+        "description": "Kekahi ʻōlelo. Hana mau ka hua like i ke kanaka like. ʻO ia ka hua like a ka avatar HAX e hoʻohana ai.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "E hoʻohana i ke kanaka o ka mea i komo",
-        "description": "Inā komo kekahi i HAX, e like ke kanaka me kā lākou avatar ponoʻī. ʻIke nā mea ʻē aʻe i ka hua ma luna."
+        "description": "Inā komo kekahi i HAX, e like ke kanaka me kā lākou avatar ponoʻī. ʻIke nā mea ʻē aʻe i ka hua ma luna.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Pāpale o ke kanaka",
         "options": {
           "none": "ʻAʻohe",
@@ -67,37 +100,38 @@
           "party": "Pāʻina",
           "pirate": "Pōā moana",
           "watermelon": "Waimelona"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Poʻomanaʻo hoʻopau"
+        "title": "Poʻomanaʻo hoʻopau",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Memo hoʻopau"
+        "title": "Memo hoʻopau",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Laina ma luna o ke koi",
-        "description": "E waiho ʻole no ka laina maʻamau."
+        "description": "E waiho ʻole no ka laina maʻamau.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Koi e kope ai",
-        "description": "Hōʻike ʻia ma ka papa hoʻopau me ke pihi kope. E holoi e hūnā i ka pahu."
+        "description": "Hōʻike ʻia ma ka papa hoʻopau me ke pihi kope. E holoi e hūnā i ka pahu.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Inoa pāʻani",
-        "description": "Hoʻohua i ka inoa o kēia pāʻani ma nā hanana holomua a me ka māka OER Schema."
+        "description": "Hoʻohua i ka inoa o kēia pāʻani ma nā hanana holomua a me ka māka OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID pāʻani",
-        "description": "Koho. Hoʻokaʻawale i kēia pāʻani mai nā mea ʻē aʻe ma ka ʻaoʻao ma nā hanana holomua."
+        "description": "Koho. Hoʻokaʻawale i kēia pāʻani mai nā mea ʻē aʻe ma ka ʻaoʻao ma nā hanana holomua.",
+        "property": "gameId"
       }
     ]
   }

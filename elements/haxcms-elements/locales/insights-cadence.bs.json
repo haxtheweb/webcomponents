@@ -2,6 +2,7 @@
   "keyNumbers": "Ključni brojevi",
   "flow": "Tok",
   "flowNote": "od pet dijelova, kroz lekcije: {n}",
+  "flowNoteOne": "od pet dijelova, u 1 lekciji",
   "cadences": "Lekcije koje se zatvaraju",
   "cadencesNote": "završavaju autentičnom kadencom",
   "rests": "Pauze",

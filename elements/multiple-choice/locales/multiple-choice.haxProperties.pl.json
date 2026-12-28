@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pytanie",
-        "description": "Pytanie, na które użytkownicy mają odpowiedzieć."
+        "description": "Pytanie, na które użytkownicy mają odpowiedzieć.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Losuj",
-        "description": "Dynamicznie losuj kolejność odpowiedzi."
+        "description": "Dynamicznie losuj kolejność odpowiedzi.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Jedna odpowiedź",
-        "description": "Zezwól tylko na jedną odpowiedź."
+        "description": "Zezwól tylko na jedną odpowiedź.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Odpowiedzi"
+        "title": "Odpowiedzi",
+        "properties": [
+          {
+            "title": "Odpowiedź",
+            "property": "label"
+          },
+          {
+            "title": "Poprawna",
+            "description": "Czy ta odpowiedź jest poprawna.",
+            "property": "correct"
+          },
+          {
+            "title": "Obraz",
+            "description": "Obraz wyświetlany przy tej odpowiedzi.",
+            "property": "image"
+          },
+          {
+            "title": "Tekst alternatywny obrazu",
+            "description": "Tekst alternatywny obrazu.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Zwijane",
-        "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka sąsiednie pytania zwijane."
+        "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka sąsiednie pytania zwijane.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Zacznij zwinięte",
-        "description": "Gdy pytanie jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego status."
+        "description": "Gdy pytanie jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format oceniania",
-        "description": "OER Schema: format oceniania tego sprawdzianu (np. punkty, litera, procent, ukończenie)."
+        "description": "OER Schema: format oceniania tego sprawdzianu (np. punkty, litera, procent, ukończenie).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cel uczenia się",
-        "description": "OER Schema: cel uczenia się powiązany z tym sprawdzianem."
+        "description": "OER Schema: cel uczenia się powiązany z tym sprawdzianem.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nazwa quizu",
-        "description": "Nazwa quizu używana do identyfikacji xAPI w systemach analitycznych."
+        "description": "Nazwa quizu używana do identyfikacji xAPI w systemach analitycznych.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs, dla którego przeznaczony jest ten sprawdzian."
+        "description": "OER Schema: kurs, dla którego przeznaczony jest ten sprawdzian.",
+        "property": "forCourse"
       }
     ]
   }

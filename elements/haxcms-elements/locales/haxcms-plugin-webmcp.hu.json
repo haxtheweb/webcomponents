@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "Egy ügynök ezen a lapon ezt kéri végrehajtani a webhelyén.",
+  "webmcpDelete": "Ez tartalmat törölhet vagy átrendezhet.",
+  "webmcpAllow": "Engedélyezés egyszer",
+  "webmcpRefuse": "Nem engedélyezem",
+  "webmcpMore": "és még {count}"
+}

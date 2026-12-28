@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Erey",
-        "description": "Ereyga ama weedha akhristayaashu gujiyaan si ay u arkaan qeexiddeeda."
+        "description": "Ereyga ama weedha akhristayaashu gujiyaan si ay u arkaan qeexiddeeda.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Qeexid",
-        "description": "Qeexidda muuqata marka ereyga la gujiyo."
+        "description": "Qeexidda muuqata marka ereyga la gujiyo.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Daaqad soo booda",
-        "description": "Ku muuji qeexidda popover halkii gudaha qoraalka."
+        "description": "Ku muuji qeexidda popover halkii gudaha qoraalka.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Xiriiriyeyaal",
-        "description": "Liis xiriiriyeyaal dheeraad ah oo la xiriira ereygan."
+        "description": "Liis xiriiriyeyaal dheeraad ah oo la xiriira ereygan.",
+        "properties": [
+          {
+            "title": "Cinwaanka xiriiriyaha",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

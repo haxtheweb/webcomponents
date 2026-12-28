@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Laika joslas nosaukums",
-        "description": "Laika joslas nosaukums."
+        "description": "Laika joslas nosaukums.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Laika joslas apraksts",
-        "description": "Neobligāts teksts, kas apraksta laika joslu."
+        "description": "Neobligāts teksts, kas apraksta laika joslu.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Laika joslas notikumi",
-        "description": "Notikumi laika joslā"
+        "description": "Notikumi laika joslā",
+        "properties": [
+          {
+            "title": "Notikuma virsraksts",
+            "description": "Notikuma virsraksts.",
+            "property": "heading"
+          },
+          {
+            "title": "Notikuma informācija",
+            "description": "Pamatteksts ar informāciju par notikumu.",
+            "property": "details"
+          },
+          {
+            "title": "Notikuma attēls",
+            "description": "Attēla ceļš.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Notikuma attēla alternatīvais teksts",
+            "description": "Attēla alternatīvais teksts (pieejamībai).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Akcenta krāsa",
-        "description": "Neobligāta akcenta krāsa."
+        "description": "Neobligāta akcenta krāsa.",
+        "property": "accentColor"
       }
     ]
   }

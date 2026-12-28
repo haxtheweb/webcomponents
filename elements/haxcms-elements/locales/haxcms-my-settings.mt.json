@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Tarmi l-bidliet fil-karattru tiegħek?",
   "discardCharacterMessage": "Il-karattru tiegħek għandu bidliet mhux issejvjati. Jekk tagħlaq issa jibqa' kif kien.",
   "discardChanges": "Armi l-bidliet",
-  "keepEditing": "Kompli editja"
+  "keepEditing": "Kompli editja",
+  "language": "Lingwa",
+  "workbenchLanguage": "Lingwa tal-bank tax-xogħol",
+  "languageHelp": "Il-bank tax-xogħol isegwi l-lingwa tal-brawżer tiegħek sakemm ma tagħżilx oħra hawn. Kull sit iżomm il-lingwa tiegħu, issettjata fis-settings SEO tiegħu.",
+  "languageFollowing": "Qed tiġi segwita l-lingwa tal-brawżer tiegħek.",
+  "useBrowserLanguage": "Uża l-lingwa tal-brawżer tiegħi"
 }

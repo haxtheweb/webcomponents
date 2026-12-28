@@ -149,5 +149,10 @@
   "yesterday": "เมื่อวาน",
   "restoreRecordedMessage": "กู้คืนเวอร์ชันของหน้าแล้ว: {title} เวอร์ชันจาก {when}",
   "savedWithOtherPages": "บันทึกพร้อมกับการเปลี่ยนแปลงในหน้าอื่น",
-  "pageNotInSite": "หน้าที่ไม่อยู่ในไซต์แล้ว"
+  "pageNotInSite": "หน้าที่ไม่อยู่ในไซต์แล้ว",
+  "opFile": "การเปลี่ยนแปลงไฟล์",
+  "addedWordsOne": "+1 คำ",
+  "removedWordsOne": "−1 คำ",
+  "addedLinesOne": "+1 บรรทัด",
+  "removedLinesOne": "−1 บรรทัด"
 }

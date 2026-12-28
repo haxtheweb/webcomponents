@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Ressurs-URL",
-        "description": "Adressen til nettsiden som skal bygges inn."
+        "description": "Adressen til nettsiden som skal bygges inn.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Høyde",
-        "description": "Høyden på den innebygde siden."
+        "description": "Høyden på den innebygde siden.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Bredde",
-        "description": "Bredden på den innebygde siden."
+        "description": "Bredden på den innebygde siden.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fil fra lableverandør",
+        "description": "For en lab i nettleseren: leverandørens fil, en adresse som slutter på /.well-known/lab-supplier.json. Bruk deretter Sjekk labene i blokken for å velge en. De lærende ser hva laben trenger, og starter den selv.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Fylles ut når du velger en lab i blokken.",
+        "property": "lab"
+      },
+      {
+        "title": "Labversjon",
+        "description": "Hold laben på én versjon, f.eks. 1.2.0. La stå tomt for gjeldende versjon.",
+        "property": "version"
+      },
+      {
         "title": "Tillat skjemaer",
-        "description": "La den innebygde siden sende inn skjemaer."
+        "description": "La den innebygde siden sende inn skjemaer.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Tillat popup-vinduer",
-        "description": "La den innebygde siden åpne popup-vinduer og nye faner."
+        "description": "La den innebygde siden åpne popup-vinduer og nye faner.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Tillat dialogbokser",
-        "description": "La den innebygde siden vise varsel-, bekreftelses- og utskriftsdialoger."
+        "description": "La den innebygde siden vise varsel-, bekreftelses- og utskriftsdialoger.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Tillat nedlastinger",
-        "description": "La den innebygde siden laste ned filer."
+        "description": "La den innebygde siden laste ned filer.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Tillat apper på denne datamaskinen",
-        "description": "La den innebygde siden be om tilgang til apper på den besøkendes egen datamaskin eller nettverk, for eksempel en lokal KI. Nettleseren spør den besøkende først."
+        "description": "La den innebygde siden be om tilgang til apper på den besøkendes egen datamaskin eller nettverk, for eksempel en lokal KI. Nettleseren spør den besøkende først.",
+        "property": "localNetwork"
       }
     ]
   }

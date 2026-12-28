@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Le modifiche conservate da questo browser per {title} saranno rimosse. La pagina salvata resta com'è.",
   "keptEditsDiscarded": "Modifiche non salvate a {title} annullate",
   "pageNotSaved": "Questa pagina non è stata salvata: il server non è riuscito a salvarla. Le tue modifiche sono conservate in questo browser.",
-  "pageNotSavedReason": "Questa pagina non è stata salvata: {reason} Le tue modifiche sono conservate in questo browser."
+  "pageNotSavedReason": "Questa pagina non è stata salvata: {reason} Le tue modifiche sono conservate in questo browser.",
+  "createdPages": "{count} pagine create",
+  "pageMovedUp": "Pagina spostata in su",
+  "pageMovedDown": "Pagina spostata in giù",
+  "pageMovedIn": "Pagina spostata dentro di un livello",
+  "pageMovedOut": "Pagina spostata fuori di un livello",
+  "pageMoved": "Pagina spostata",
+  "regionsNotShown": "{theme} non mostra queste regioni: {regions}. Il loro contenuto viene conservato e ricompare in un tema che le ha.",
+  "seeRegions": "Vedi le regioni"
 }

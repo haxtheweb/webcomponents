@@ -1,0 +1,9 @@
+{
+  "save": "Sačuvaj",
+  "saving": "Čuvanje…",
+  "useDefaults": "Koristi zadane vrijednosti",
+  "saved": "Spremljeno",
+  "saveFailed": "Ove postavke nije bilo moguće sačuvati.",
+  "wholeNumber": "{label}: cijeli broj od {min} do {max}",
+  "daysOption": "{n} dana"
+}

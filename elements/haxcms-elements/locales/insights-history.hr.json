@@ -1,0 +1,11 @@
+{
+  "noScans": "Još nema spremljenih skeniranja. Skenirajte cijelo web-mjesto da biste spremili prvo.",
+  "oneScan": "Prvo skeniranje spremljeno {date}. Promjene se prikazuju nakon skeniranja drugog dana.",
+  "since": "od {date}",
+  "noChange": "Bez promjene",
+  "better": "bolje",
+  "worse": "lošije",
+  "table": "Sva spremljena skeniranja",
+  "tableRecent": "Posljednja spremljena skeniranja: {n}",
+  "date": "Datum"
+}

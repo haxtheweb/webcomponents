@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Informations sur l’entreprise",
+    "description": "Horaires, adresse, téléphone et lien de commande d’une petite entreprise. Placez-le une fois dans le pied de page et il s’affiche sur toutes les pages."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nom de l’entreprise",
+        "description": "Le nom sur l’enseigne.",
+        "property": "name"
+      },
+      {
+        "title": "Type d’entreprise",
+        "description": "Indique aux moteurs de recherche de quoi il s’agit.",
+        "options": {
+          "LocalBusiness": "Commerce local",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Café",
+          "Bakery": "Boulangerie",
+          "BarOrPub": "Bar ou pub",
+          "Store": "Magasin",
+          "HairSalon": "Salon de coiffure ou barbier",
+          "AutoRepair": "Garage automobile",
+          "ExerciseGym": "Salle de sport ou studio",
+          "HomeAndConstructionBusiness": "Services à domicile",
+          "ProfessionalService": "Services professionnels"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Horaires",
+        "description": "Les jours, puis les heures, avec un point-virgule entre les entrées : Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Utilisez une virgule pour deux plages d’ouverture dans une journée.",
+        "property": "hours"
+      },
+      {
+        "title": "Fuseau horaire",
+        "description": "Le fuseau des horaires, par exemple America/New_York. Sert à indiquer si c’est ouvert en ce moment.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Téléphone",
+        "description": "Affiché tel qu’écrit, et lance l’appel quand on le touche.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mail",
+        "description": "Une adresse à laquelle on peut écrire.",
+        "property": "email"
+      },
+      {
+        "title": "Adresse",
+        "description": "Numéro et rue.",
+        "property": "street"
+      },
+      {
+        "title": "Ville",
+        "description": "Ville ou commune.",
+        "property": "city"
+      },
+      {
+        "title": "État ou province",
+        "description": "Comme on l’écrit sur le courrier.",
+        "property": "region"
+      },
+      {
+        "title": "Code postal",
+        "description": "Code postal ou ZIP.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Lien de commande ou de réservation",
+        "description": "Là où l’on commande ou réserve.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Texte du bouton de commande",
+        "description": "Par exemple « Commander en ligne » ou « Réserver une table ».",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Lien vers les avis",
+        "description": "Là où l’on lit et laisse des avis sur vous, comme votre page sur Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Site d’avis",
+        "description": "Le nom de ce site, par exemple Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

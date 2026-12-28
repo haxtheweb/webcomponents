@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "ቃል",
-        "description": "አንባቢዎች ፍቺውን ለማየት ጠቅ የሚያደርጉት ቃል ወይም ሐረግ።"
+        "description": "አንባቢዎች ፍቺውን ለማየት ጠቅ የሚያደርጉት ቃል ወይም ሐረግ።",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "ትርጉም",
-        "description": "ቃሉ ጠቅ ሲደረግ የሚታይ ትርጉም።"
+        "description": "ቃሉ ጠቅ ሲደረግ የሚታይ ትርጉም።",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "ብቅ-ባይ",
-        "description": "ትርጉሙን በመስመር ውስጥ ሳይሆን በብቅ-ባይ ውስጥ አሳይ።"
+        "description": "ትርጉሙን በመስመር ውስጥ ሳይሆን በብቅ-ባይ ውስጥ አሳይ።",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "አገናኞች",
-        "description": "ከዚህ ቃል ጋር የተያያዙ ተጨማሪ አገናኞች ዝርዝር።"
+        "description": "ከዚህ ቃል ጋር የተያያዙ ተጨማሪ አገናኞች ዝርዝር።",
+        "properties": [
+          {
+            "title": "የአገናኝ ርዕስ",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

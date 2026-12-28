@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titill",
-        "description": "Fyrirmælin sem sýnd eru í hausnum, til dæmis: Paraðu hugtakið við hlutverk þess."
+        "description": "Fyrirmælin sem sýnd eru í hausnum, til dæmis: Paraðu hugtakið við hlutverk þess.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pör",
-        "description": "Hvert par er tvö spjöld sem eiga saman, venjulega hugtak og merking þess. Hlið þarf texta, mynd eða hvort tveggja."
+        "description": "Hvert par er tvö spjöld sem eiga saman, venjulega hugtak og merking þess. Hlið þarf texta, mynd eða hvort tveggja.",
+        "properties": [
+          {
+            "title": "Texti fyrra spjalds",
+            "description": "Til dæmis hugtakið.",
+            "property": "a"
+          },
+          {
+            "title": "Mynd fyrra spjalds",
+            "description": "Valfrjáls lítil mynd.",
+            "property": "aImage"
+          },
+          {
+            "title": "Lýsing á mynd fyrra spjalds",
+            "description": "Annar texti fyrir myndina. Nauðsynlegur þegar spjaldið er án texta.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Texti seinna spjalds",
+            "description": "Til dæmis merkingin.",
+            "property": "b"
+          },
+          {
+            "title": "Mynd seinna spjalds",
+            "description": "Valfrjáls lítil mynd.",
+            "property": "bImage"
+          },
+          {
+            "title": "Lýsing á mynd seinna spjalds",
+            "description": "Annar texti fyrir myndina. Nauðsynlegur þegar spjaldið er án texta.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Áherslulitur",
-        "description": "Valfrjáls litur fyrir haus-merkið, bakhlið spjaldanna og hnappinn."
+        "description": "Valfrjáls litur fyrir haus-merkið, bakhlið spjaldanna og hnappinn.",
+        "property": "accentColor"
       }
     ]
   }

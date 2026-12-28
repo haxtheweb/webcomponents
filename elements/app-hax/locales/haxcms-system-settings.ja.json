@@ -89,7 +89,7 @@
   "info": "情報",
   "comingSoon": "近日公開",
   "systemSettings": "システム設定",
-  "systemSettingsDescription": "実行状況、キット、テーマ、許可するブロック、連携、メディアの既定値、構成の既定値、全体のカスタムコードを管理するシステム設定。",
+  "systemSettingsDescription": "実行状況、キット、テーマ、許可するブロック、メディアの既定値、構成の既定値、グローバルなカスタムコードをシステム全体で管理します。",
   "loadingSkeletonOptions": "キットのオプションを読み込み中…",
   "dragDropSkeleton": "キットの JSON ファイルをドラッグ&ドロップしてユーザーキットに追加します。",
   "uploadEndpointUnavailable": "このバックエンドではアップロード用エンドポイントを利用できません。",

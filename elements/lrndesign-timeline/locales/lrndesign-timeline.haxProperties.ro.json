@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titlul cronologiei",
-        "description": "Un titlu pentru cronologie."
+        "description": "Un titlu pentru cronologie.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Descrierea cronologiei",
-        "description": "Text opțional care descrie cronologia."
+        "description": "Text opțional care descrie cronologia.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Evenimentele cronologiei",
-        "description": "Evenimentele din cronologie"
+        "description": "Evenimentele din cronologie",
+        "properties": [
+          {
+            "title": "Titlul evenimentului",
+            "description": "Titlul pentru eveniment.",
+            "property": "heading"
+          },
+          {
+            "title": "Detaliile evenimentului",
+            "description": "Textul cu detaliile evenimentului.",
+            "property": "details"
+          },
+          {
+            "title": "Imaginea evenimentului",
+            "description": "Calea imaginii.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Text alternativ pentru imaginea evenimentului",
+            "description": "Textul alternativ al imaginii (pentru accesibilitate).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Culoare de accent",
-        "description": "O culoare de accent opțională."
+        "description": "O culoare de accent opțională.",
+        "property": "accentColor"
       }
     ]
   }

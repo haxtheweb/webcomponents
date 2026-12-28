@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Ára rysýi réra",
-        "description": "Peteĩ téra ára rysýipe g̃uarã."
+        "description": "Peteĩ téra ára rysýipe g̃uarã.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Ára Rysýi Ñemoha'ãnga",
-        "description": "Moñe'ẽrã ojeporavokuaáva omombe'úva ára rysýi."
+        "description": "Moñe'ẽrã ojeporavokuaáva omombe'úva ára rysýi.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Ára Rysýi Mba'e Oikóva",
-        "description": "Mba'e oikóva ára rysýipe"
+        "description": "Mba'e oikóva ára rysýipe",
+        "properties": [
+          {
+            "title": "Mba'ehu moakãha",
+            "description": "Mba'ehu moakãha.",
+            "property": "heading"
+          },
+          {
+            "title": "Mba'ehu mba'emimi",
+            "description": "Moñe'ẽrã tete mba'ehu mba'emimi reheve.",
+            "property": "details"
+          },
+          {
+            "title": "Mba'ehu ra'ãnga",
+            "description": "Ta'ãnga rape.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Mba'ehu ra'ãnga alt moñe'ẽrã",
+            "description": "Ta'ãnga alt moñe'ẽrã (jeikekatúrã).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Sa'y ojehechaukavéva",
-        "description": "Sa'y ojehechaukavéva ikatúramo."
+        "description": "Sa'y ojehechaukavéva ikatúramo.",
+        "property": "accentColor"
       }
     ]
   }

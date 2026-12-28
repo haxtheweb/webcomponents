@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Въпрос",
-        "description": "Заглавие на въпроса."
+        "description": "Заглавие на въпроса.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Оформление",
         "description": "Списък: отговори, подредени в редове. Карти с изображения: ред от карти, който се пренася, всяка със своето изображение и бутони за преместване по-рано / по-късно.",
         "options": {
           "": "Списък",
           "cards": "Карти с изображения"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Отговори",
-        "description": "Редът на отговорите определя правилната последователност."
+        "description": "Редът на отговорите определя правилната последователност.",
+        "properties": [
+          {
+            "title": "Отговор",
+            "property": "label"
+          },
+          {
+            "title": "Изображение",
+            "description": "Изображение, показвано с този отговор.",
+            "property": "image"
+          },
+          {
+            "title": "Алтернативен текст на изображението",
+            "description": "Алтернативен текст за изображението.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Сгъваем",
-        "description": "Показвайте този въпрос като ред, който се отваря и затваря. Отварянето на един затваря другите сгъваеми въпроси до него."
+        "description": "Показвайте този въпрос като ред, който се отваря и затваря. Отварянето на един затваря другите сгъваеми въпроси до него.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Започни сгънат",
-        "description": "Когато е сгъваем, започва като затворен ред, който показва само въпроса и неговия статус."
+        "description": "Когато е сгъваем, започва като затворен ред, който показва само въпроса и неговия статус.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Формат на оценяване",
-        "description": "OER Schema: формат на оценяване за това задание (напр. точки, буква, процент, изпълнение)."
+        "description": "OER Schema: формат на оценяване за това задание (напр. точки, буква, процент, изпълнение).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Учебна цел",
-        "description": "OER Schema: учебна цел, свързана с това задание."
+        "description": "OER Schema: учебна цел, свързана с това задание.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Име на теста",
-        "description": "Име на теста за идентификация чрез xAPI в системи за анализ."
+        "description": "Име на теста за идентификация чрез xAPI в системи за анализ.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: курс, за който е предназначено това задание."
+        "description": "OER Schema: курс, за който е предназначено това задание.",
+        "property": "forCourse"
       }
     ]
   }

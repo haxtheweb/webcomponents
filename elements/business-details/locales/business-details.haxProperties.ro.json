@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Detalii despre afacere",
+    "description": "Programul, adresa, telefonul și linkul de comandă ale unei mici afaceri. Pune-l o dată în subsol și apare pe toate paginile."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Numele afacerii",
+        "description": "Numele de pe firmă.",
+        "property": "name"
+      },
+      {
+        "title": "Tipul afacerii",
+        "description": "Le spune motoarelor de căutare ce este.",
+        "options": {
+          "LocalBusiness": "Afacere locală",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Cafenea",
+          "Bakery": "Brutărie",
+          "BarOrPub": "Bar sau pub",
+          "Store": "Magazin",
+          "HairSalon": "Salon de coafură sau frizerie",
+          "AutoRepair": "Service auto",
+          "ExerciseGym": "Sală de sport sau studio",
+          "HomeAndConstructionBusiness": "Servicii pentru casă",
+          "ProfessionalService": "Servicii profesionale"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Program",
+        "description": "Zilele, apoi orele, cu punct și virgulă între intrări: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Folosește o virgulă pentru două intervale de deschidere într-o zi.",
+        "property": "hours"
+      },
+      {
+        "title": "Fus orar",
+        "description": "Fusul în care sunt date orele, de exemplu America/New_York. Folosit pentru a spune dacă este deschis acum.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Afișat așa cum e scris și sună la atingere.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mail",
+        "description": "O adresă la care se poate scrie.",
+        "property": "email"
+      },
+      {
+        "title": "Adresa stradală",
+        "description": "Număr și stradă.",
+        "property": "street"
+      },
+      {
+        "title": "Oraș",
+        "description": "Localitate sau oraș.",
+        "property": "city"
+      },
+      {
+        "title": "Județ sau stat",
+        "description": "Așa cum se scrie pe corespondență.",
+        "property": "region"
+      },
+      {
+        "title": "Cod poștal",
+        "description": "Cod ZIP sau poștal.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Link pentru comenzi sau rezervări",
+        "description": "Unde se comandă sau se rezervă.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Textul butonului de comandă",
+        "description": "De exemplu, Comandă online sau Rezervă o masă.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link către recenzii",
+        "description": "Unde se citesc și se lasă recenzii despre tine, cum ar fi pagina ta pe Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Site de recenzii",
+        "description": "Cum se numește acel site, de exemplu Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

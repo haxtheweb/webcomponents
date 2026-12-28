@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "ਚਿੱਤਰ",
-        "description": "ਪ੍ਰਸੰਸਾ-ਪੱਤਰ ਵਿੱਚ ਚਿੱਤਰ ਜੋੜੋ।"
+        "description": "ਪ੍ਰਸੰਸਾ-ਪੱਤਰ ਵਿੱਚ ਚਿੱਤਰ ਜੋੜੋ।",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "ਪੂਰਾ ਨਾਮ",
-        "description": "ਪ੍ਰਸੰਸਾ-ਪੱਤਰ ਦੇਣ ਵਾਲੇ ਵਿਅਕਤੀ ਦਾ ਨਾਮ।"
+        "description": "ਪ੍ਰਸੰਸਾ-ਪੱਤਰ ਦੇਣ ਵਾਲੇ ਵਿਅਕਤੀ ਦਾ ਨਾਮ।",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "ਅਹੁਦਾ ਜਾਂ ਨੌਕਰੀ ਦਾ ਸਿਰਲੇਖ",
-        "description": "ਵਿਅਕਤੀ ਦਾ ਅਹੁਦਾ ਜਾਂ ਨੌਕਰੀ ਦਾ ਸਿਰਲੇਖ।"
+        "description": "ਵਿਅਕਤੀ ਦਾ ਅਹੁਦਾ ਜਾਂ ਨੌਕਰੀ ਦਾ ਸਿਰਲੇਖ।",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "ਹਵਾਲਾ",
-        "description": "ਪ੍ਰਸੰਸਾ-ਪੱਤਰ ਲੇਖਕ ਦਾ ਹਵਾਲਾ।"
+        "description": "ਪ੍ਰਸੰਸਾ-ਪੱਤਰ ਲੇਖਕ ਦਾ ਹਵਾਲਾ।",
+        "slot": ""
+      },
+      {
+        "title": "ਤਾਰੇ",
+        "description": "ਵਿਅਕਤੀ ਵੱਲੋਂ ਦਿੱਤੇ ਤਾਰੇ, 1 ਤੋਂ 5 ਤੱਕ। ਕੋਈ ਨਹੀਂ ਤਾਂ ਖਾਲੀ ਛੱਡੋ।",
+        "property": "rating"
+      },
+      {
+        "title": "ਇਹ ਕਿੱਥੋਂ ਆਇਆ",
+        "description": "ਉਹ ਸਾਈਟ ਜਾਂ ਅਖ਼ਬਾਰ ਜਿੱਥੋਂ ਇਹ ਹਵਾਲਾ ਲਿਆ ਗਿਆ ਹੈ।",
+        "property": "source"
+      },
+      {
+        "title": "ਮੂਲ ਦਾ ਲਿੰਕ",
+        "description": "ਉਸ ਥਾਂ ਦਾ ਪਤਾ ਜਿੱਥੇ ਹਵਾਲਾ ਪਹਿਲੀ ਵਾਰ ਪੋਸਟ ਕੀਤਾ ਗਿਆ ਸੀ।",
+        "property": "link"
       }
     ]
   }

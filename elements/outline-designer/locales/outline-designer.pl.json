@@ -138,5 +138,7 @@
   "undoAction": "Cofnij: {action}",
   "undone": "Cofnięto: {action}",
   "unlockedPage": "Odblokowano {title}",
-  "withSubpages": "z podstronami ({count})"
+  "withSubpages": "z podstronami ({count})",
+  "pageCountOne": "1 strona",
+  "unpublished": "Nieopublikowana"
 }

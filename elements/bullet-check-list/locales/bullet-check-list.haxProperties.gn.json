@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Téra",
-        "description": "Lista réra. Oñemoñe'ẽ hatãme ka'irũ jehechajeyrã aty teraguã ramo."
+        "description": "Lista réra. Oñemoñe'ẽ hatãme ka'irũ jehechajeyrã aty teraguã ramo.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Mba'ekuéra",
-        "description": "Peteĩteĩ mba'e ha'e ka'irũ jehechajeyrã. Moñe'ẽhára ndaikatúi omoambue mba'e oñemarkáva térã ojeiko'ỹva."
+        "description": "Peteĩteĩ mba'e ha'e ka'irũ jehechajeyrã. Moñe'ẽhára ndaikatúi omoambue mba'e oñemarkáva térã ojeiko'ỹva.",
+        "properties": [
+          {
+            "title": "Teramoĩ",
+            "property": "label"
+          },
+          {
+            "title": "Ojehechaukapyréma",
+            "description": "Ojehechauka ojapopyréva ha oñembotypyre ramo.",
+            "property": "checked"
+          },
+          {
+            "title": "Ojepe'apyre",
+            "description": "Ojehechauka ha katu moñe'ẽhára ndaikatúi omoambue.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Papapy reheve",
-        "description": "Ehechauka lista papapy reheve kyta rendaguépe."
+        "description": "Ehechauka lista papapy reheve kyta rendaguépe.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Tekotee",
         "description": "Omoambue sa'ykuéra ojogua hag̃ua stop-note ndive.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Moneĩ",
           "warning": "Ñemomarandu",
           "stop": "Pyta"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Ñongatu id",
-        "description": "Id peteĩñoha ojeipurúva oñembomandu'a hag̃ua moñe'ẽhára iñakãrapu'ã imba'épe. Ojejapo ijeheguínte; emoambue añoite remoambue hag̃ua iñakãrapu'ã lista pa'ũme térã reñepyrũjey hag̃ua."
+        "description": "Id peteĩñoha ojeipurúva oñembomandu'a hag̃ua moñe'ẽhára iñakãrapu'ã imba'épe. Ojejapo ijeheguínte; emoambue añoite remoambue hag̃ua iñakãrapu'ã lista pa'ũme térã reñepyrũjey hag̃ua.",
+        "property": "storageId"
       }
     ]
   }

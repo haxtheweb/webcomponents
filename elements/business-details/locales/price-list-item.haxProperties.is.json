@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Atriði í verðlista",
+    "description": "Einn hlutur og hvað hann kostar."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nafn",
+        "description": "Hvað það heitir.",
+        "property": "name"
+      },
+      {
+        "title": "Verð",
+        "description": "Eins og það á að lesast: $14, frá $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Athugasemd",
+        "description": "Stutt orð á eftir heitinu, til dæmis grænmetisréttur eða sterkt.",
+        "property": "note"
+      },
+      {
+        "title": "Uppselt",
+        "description": "Heldur sæti sínu á listanum, yfirstrikað.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

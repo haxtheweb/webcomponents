@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Lahla utshintsho lomlinganiswa wakho?",
   "discardCharacterMessage": "Umlinganiswa wakho unotshintsho olungagcinwanga. Ukuvala ngoku kumshiya enjengoko ebenjalo.",
   "discardChanges": "Lahla utshintsho",
-  "keepEditing": "Qhubeka uhlela"
+  "keepEditing": "Qhubeka uhlela",
+  "language": "Ulwimi",
+  "workbenchLanguage": "Ulwimi lwebhentshi yokusebenza",
+  "languageHelp": "Ibhentshi yokusebenza ilandela ulwimi lwebhrawuza yakho ngaphandle kokuba ukhetha olunye apha. Isayithi nganye igcina olwayo ulwimi, olusetwa kwiisetingi zayo ze-SEO.",
+  "languageFollowing": "Kulandelwa ulwimi lwebhrawuza yakho.",
+  "useBrowserLanguage": "Sebenzisa ulwimi lwebhrawuza yam"
 }

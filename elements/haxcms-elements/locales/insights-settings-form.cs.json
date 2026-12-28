@@ -1,0 +1,9 @@
+{
+  "save": "Uložit",
+  "saving": "Ukládání…",
+  "useDefaults": "Použít výchozí",
+  "saved": "Uloženo",
+  "saveFailed": "Tato nastavení se nepodařilo uložit.",
+  "wholeNumber": "{label}: celé číslo od {min} do {max}",
+  "daysOption": "{n} dní"
+}

@@ -89,7 +89,7 @@
   "info": "Tiedote",
   "comingSoon": "Tulossa pian",
   "systemSettings": "Järjestelmäasetukset",
-  "systemSettingsDescription": "Järjestelmätason säätimet ajonaikaiselle tilalle, paketeille, teemoille, sallituille lohkoille, integraatioille, median oletuksille, määritysten oletuksille ja yleiselle mukautetulle koodille.",
+  "systemSettingsDescription": "Järjestelmätason säädöt ajonaikaiselle tilalle, paketeille, teemoille, sallituille lohkoille, median oletuksille, määritysten oletuksille ja yleiselle mukautetulle koodille.",
   "loadingSkeletonOptions": "Ladataan pakettien asetuksia…",
   "dragDropSkeleton": "Vedä ja pudota paketin JSON-tiedosto lisätäksesi sen käyttäjän paketteihin.",
   "uploadEndpointUnavailable": "Latauksen päätepiste ei ole käytettävissä tällä taustapalvelulla.",

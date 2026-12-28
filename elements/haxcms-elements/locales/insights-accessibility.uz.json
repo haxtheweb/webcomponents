@@ -107,5 +107,8 @@
   "wcagChecksHint": "Saqlangan sahifalar va sayt sozlamalarini tekshirish",
   "wcag22Caption": "WCAG 2.2 AA muvaffaqiyat mezonlari",
   "fileMissing": "Fayl yoʻq",
-  "fileMissingReason": "Rasm fayli bu manzilda topilmadi. Uni Fayllarga yuklang yoki sahifadagi manzilni tuzating."
+  "fileMissingReason": "Rasm fayli bu manzilda topilmadi. Uni Fayllarga yuklang yoki sahifadagi manzilni tuzating.",
+  "captionsYoutubeNote": "ta subtitrli video; avtomatiklarini tekshiring",
+  "captionsNotAsked": "ta hali qidirilmagan",
+  "noYoutube": "qidiriladigan YouTube videolari yoʻq"
 }

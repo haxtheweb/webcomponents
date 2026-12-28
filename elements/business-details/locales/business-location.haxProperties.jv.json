@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Lokasi usaha",
+    "description": "Alamat, pranala arah dalan lan peta. Manut blok Rincian usaha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Irah-irahan",
+        "description": "Ditampilake ing ndhuwur alamat.",
+        "property": "heading"
+      },
+      {
+        "title": "Aja tampilake peta",
+        "description": "Tampilake alamat lan arah dalan wae.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

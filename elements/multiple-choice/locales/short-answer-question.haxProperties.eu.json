@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Galdera",
-        "description": "Erabiltzaileek erantzun beharreko galdera."
+        "description": "Erabiltzaileek erantzun beharreko galdera.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Erantzun posibleak"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Galdetegiaren izena",
-        "description": "xAPI bidezko inguruneetan elementu hau identifikatzeko pasatzen den galdetegiaren izena"
+        "title": "Erantzun posibleak",
+        "properties": [
+          {
+            "title": "Erantzuna",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Tolesgarria",
-        "description": "Erakutsi galdera hau ireki eta ixten den errenkada gisa. Bat irekitzean, ondoko beste galdera tolesgarriak itxi egiten dira."
-      },
-      {
-        "property": "collapsed",
-        "title": "Hasi tolestuta",
-        "description": "Tolesgarria denean, itxitako errenkada gisa hasten da, galdera eta haren egoera soilik erakutsiz."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Ezkutatu erantzunak orrian",
-        "description": "Praktikarako soilik. Erantzun bakoitza hash gisa gordetzen du, orriaren iturburuan egon ez dadin. Ikasleek oraindik asma ditzakete erantzunak multzo txiki batetik, beraz, ez erabili inoiz hau ebaluatutako lanetarako. Gordetako erantzunak puntu gisa agertzen dira editorean; idatzi erantzun berri bat bat ordezkatzeko."
+        "description": "Praktikarako soilik. Erantzun bakoitza hash gisa gordetzen du, orriaren iturburuan egon ez dadin. Ikasleek oraindik asma ditzakete erantzunak multzo txiki batetik, beraz, ez erabili inoiz hau ebaluatutako lanetarako. Gordetako erantzunak puntu gisa agertzen dira editorean; idatzi erantzun berri bat bat ordezkatzeko.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Tolesgarria",
+        "description": "Erakutsi galdera hau ireki eta ixten den errenkada gisa. Bat irekitzean, ondoko beste galdera tolesgarriak itxi egiten dira.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Hasi tolestuta",
+        "description": "Tolesgarria denean, itxitako errenkada gisa hasten da, galdera eta haren egoera soilik erakutsiz.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Galdetegiaren izena",
+        "description": "xAPI bidezko inguruneetan elementu hau identifikatzeko pasatzen den galdetegiaren izena",
+        "property": "quizName"
       }
     ]
   }

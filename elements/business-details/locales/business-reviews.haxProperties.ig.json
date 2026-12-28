@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Nyocha azụmahịa",
+    "description": "Ihe ndị ahịa kwuru, n'akụkụ ibe ha, ya na njikọ gaa na nyocha gị niile. Na-eso ngọngọ Nkọwa azụmahịa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isiokwu",
+        "description": "A na-egosi ya n'elu nyocha.",
+        "property": "heading"
+      }
+    ]
+  }
+}

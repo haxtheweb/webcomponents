@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Suuraa",
-        "description": "Ragaa sanatti suuraa dabali."
+        "description": "Ragaa sanatti suuraa dabali.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Maqaa Guutuu",
-        "description": "Maqaa nama ragaa kennu."
+        "description": "Maqaa nama ragaa kennu.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Gahee ykn Mata-duree Hojii",
-        "description": "Gahee ykn mata-duree hojii namichaa."
+        "description": "Gahee ykn mata-duree hojii namichaa.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Waraabbii",
-        "description": "Waraabbii barreessaa ragaa irraa."
+        "description": "Waraabbii barreessaa ragaa irraa.",
+        "slot": ""
+      },
+      {
+        "title": "Urjiiwwan",
+        "description": "Urjiiwwan namichi kenne, 1 hanga 5. Homaa yoo hin jirre duwwaa dhiisi.",
+        "property": "rating"
+      },
+      {
+        "title": "Eessaa akka dhufe",
+        "description": "Marsariitii ykn gaazexaa waraabbiin irraa fudhatame.",
+        "property": "source"
+      },
+      {
+        "title": "Geessituu gara isa jalqabaa",
+        "description": "Teessoo waraabbiin jalqaba itti maxxanfame.",
+        "property": "link"
       }
     ]
   }

@@ -138,5 +138,7 @@
   "undoAction": "Ka noqo: {action}",
   "undone": "Laga noqday: {action}",
   "unlockedPage": "{title} waa la furay",
-  "withSubpages": "iyo {count} bog-hoosaad"
+  "withSubpages": "iyo {count} bog-hoosaad",
+  "pageCountOne": "1 bog",
+  "unpublished": "Aan la daabicin"
 }

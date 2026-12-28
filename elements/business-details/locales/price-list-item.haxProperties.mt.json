@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Oġġett fil-lista tal-prezzijiet",
+    "description": "Ħaġa waħda u kemm tiswa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isem",
+        "description": "Kif tissejjaħ.",
+        "property": "name"
+      },
+      {
+        "title": "Prezz",
+        "description": "Kif għandu jinqara: $14, minn $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Nota",
+        "description": "Kliem qasir wara l-isem, bħal veġetarjan jew pikkanti.",
+        "property": "note"
+      },
+      {
+        "title": "Spiċċa",
+        "description": "Iżomm postu fil-lista, maqtugħ b’linja.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

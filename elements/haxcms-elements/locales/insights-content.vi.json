@@ -63,5 +63,10 @@
   "comingSoon": "Sắp ra mắt",
   "trendsTitle": "Xu hướng",
   "trendsBody": "Số từ và số trang theo thời gian, và những gì đã thay đổi kể từ lần quét trước.",
-  "byTopPageHint": "Các trang cấp cao nhất trong dàn ý, cùng mọi thứ bên dưới"
+  "byTopPageHint": "Các trang cấp cao nhất trong dàn ý, cùng mọi thứ bên dưới",
+  "needsServer": "Cần máy chủ",
+  "trendsHint": "Thay đổi giữa các lần quét toàn trang web, mỗi ngày một lần",
+  "measurePages": "Trang",
+  "measureWords": "Từ",
+  "measureParagraphs": "Đoạn văn"
 }

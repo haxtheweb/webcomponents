@@ -8,5 +8,18 @@
   "search": "Søk",
   "toggleDarkMode": "Slå mørk modus av/på",
   "pageNavigation": "Sidenavigasjon",
-  "lastUpdated": "Sist oppdatert"
+  "lastUpdated": "Sist oppdatert",
+  "viewFullPhoto": "Vis hele bildet",
+  "moreFrom": "Mer fra {title}",
+  "filterLinks": "Filtrer lenker",
+  "noMatches": "Ingen lenker samsvarer.",
+  "slideLeft": "Forrige lysbilde",
+  "slideRight": "Neste lysbilde",
+  "slideUp": "Opp ett nivå",
+  "slideDown": "Ned ett nivå",
+  "slideCount": "Lysbilde {at} av {of}",
+  "linkedFrom": "Lenket fra",
+  "linksTo": "Lenker til",
+  "noLinks": "Ingenting ennå.",
+  "connections": "Forbindelser"
 }

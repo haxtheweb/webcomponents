@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Wêne",
-        "description": "Wêneyê ku fêrxwaz lê digerin."
+        "description": "Wêneyê ku fêrxwaz lê digerin.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Nivîsa alternatîf",
-        "description": "Wêneyê ji bo kesên ku nikarin wê bibînin rave dike. Tu carî wekî sernav nayê nîşandan."
+        "description": "Wêneyê ji bo kesên ku nikarin wê bibînin rave dike. Tu carî wekî sernav nayê nîşandan.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Sernav",
-        "description": "Sernavekî kurt ê xuya ku li jora wêneyê tê nîşandan."
+        "description": "Sernavekî kurt ê xuya ku li jora wêneyê tê nîşandan.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pirs",
-        "description": "Ji fêrxwazan tê xwestin ku di wêneyê de çi bibînin."
+        "description": "Ji fêrxwazan tê xwestin ku di wêneyê de çi bibînin.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Bersiv",
-        "description": "Her bersiv hêlîkeke bi nav e li ser wêneyê. Cih û mezinahî ji sedî yên wêneyê ne, ji quncika wê ya jor-çep tên pîvandin. Dema sererastkirinê, her bersiv li ser wêneyê xêzkirî ye."
+        "description": "Her bersiv hêlîkeke bi nav e li ser wêneyê. Cih û mezinahî ji sedî yên wêneyê ne, ji quncika wê ya jor-çep tên pîvandin. Dema sererastkirinê, her bersiv li ser wêneyê xêzkirî ye.",
+        "properties": [
+          {
+            "title": "Nav",
+            "description": "Dema xwendekar vê qadê dibîne an hildibijêre tê ragihandin.",
+            "property": "label"
+          },
+          {
+            "title": "Çep (%)",
+            "description": "Qiraxa çepê ya qadê.",
+            "property": "x"
+          },
+          {
+            "title": "Jor (%)",
+            "description": "Qiraxa jorîn a qadê.",
+            "property": "y"
+          },
+          {
+            "title": "Firehî (%)",
+            "description": "Qad çiqas fireh e.",
+            "property": "width"
+          },
+          {
+            "title": "Bilindahî (%)",
+            "description": "Qad çiqas bilind e.",
+            "property": "height"
+          },
+          {
+            "title": "Xala germ a ku were dîtin",
+            "description": "Vekirî: divê xwendekar vê qadê bibînin. Girtî: xefikeke navkirî ku wek şaşî tê hesibandin.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Hewl",
-        "description": "Fêrxwazek çend caran dikare biceribîne. 0 tê wateya bêsînor."
+        "description": "Fêrxwazek çend caran dikare biceribîne. 0 tê wateya bêsînor.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Şaşiyên destûrdayî",
-        "description": "Çend şaşî hewlekê diqedînin. 0 tê wateya bêsînor, û fêrxwaz bişkoka Biqedîne distînin."
+        "description": "Çend şaşî hewlekê diqedînin. 0 tê wateya bêsînor, û fêrxwaz bişkoka Biqedîne distînin.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Qatbar",
-        "description": "Vê pirsê wekî rêzeke ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên qatbar ên li kêleka wê digire."
+        "description": "Vê pirsê wekî rêzeke ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên qatbar ên li kêleka wê digire.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qatkirî dest pê bike",
-        "description": "Dema qatbar be, wekî rêzeke girtî dest pê bike ku tenê pirs û rewşa wê nîşan dide."
+        "description": "Dema qatbar be, wekî rêzeke girtî dest pê bike ku tenê pirs û rewşa wê nîşan dide.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formata notkirinê",
-        "description": "OER Schema: formata notkirinê ji bo vê nirxandinê (wek puan, tîp, ji sedî, temamkirin)."
+        "description": "OER Schema: formata notkirinê ji bo vê nirxandinê (wek puan, tîp, ji sedî, temamkirin).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Armanca fêrbûnê",
-        "description": "OER Schema: armanca fêrbûnê ya bi vê nirxandinê ve girêdayî."
+        "description": "OER Schema: armanca fêrbûnê ya bi vê nirxandinê ve girêdayî.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navê quizê",
-        "description": "Navê quizê ku ji bo naskirina vê hêmanê di hawîrdorên bi xAPI de tê şandin"
+        "description": "Navê quizê ku ji bo naskirina vê hêmanê di hawîrdorên bi xAPI de tê şandin",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ders",
-        "description": "OER Schema: dersa ku ev nirxandin jê re ye."
+        "description": "OER Schema: dersa ku ev nirxandin jê re ye.",
+        "property": "forCourse"
       }
     ]
   }

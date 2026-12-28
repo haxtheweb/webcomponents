@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Ọnụọgụ a ga-agụ ruo"
+        "title": "Ọnụọgụ a ga-agụ ruo",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Tupu ọnụọgụ ahụ"
+        "title": "Tupu ọnụọgụ ahụ",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Mgbe ọnụọgụ ahụ gasịrị"
+        "title": "Mgbe ọnụọgụ ahụ gasịrị",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Okwu kama ọnụọgụ"
+        "title": "Ihe nkewa puku (dịka rikom)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Ihe ọ na-agụ"
+        "title": "Okwu kama ọnụọgụ",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adreesị akụkọ na hax.cloud (stories/ee450a19)"
+        "title": "Ihe ọ na-agụ",
+        "property": "label"
+      },
+      {
+        "title": "Adreesị akụkọ na hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

@@ -6,5 +6,7 @@
   "exitFullScreen": "Ka bax shaashad buuxda",
   "notSupported": "Waxay u muuqataa in browserkaagu aan loo habeynin inuu muujiyo faylasha PDF. Ha welwelin, kaliya",
   "notSupportedLink": "halkan taabo si aad u soo dejiso faylka PDF.",
-  "download": "Soo deji"
+  "download": "Soo deji",
+  "opensOutside": "PDF-kani wuxuu ka furmaa boggiisa gaarka ah.",
+  "openPdf": "Fur PDF-ka"
 }

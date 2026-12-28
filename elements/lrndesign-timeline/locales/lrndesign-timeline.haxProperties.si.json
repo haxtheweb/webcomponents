@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "කාලරේඛා මාතෘකාව",
-        "description": "කාලරේඛාව සඳහා මාතෘකාවක්."
+        "description": "කාලරේඛාව සඳහා මාතෘකාවක්.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "කාලරේඛා විස්තරය",
-        "description": "කාලරේඛාව විස්තර කරන විකල්ප පෙළ."
+        "description": "කාලරේඛාව විස්තර කරන විකල්ප පෙළ.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "කාලරේඛා සිදුවීම්",
-        "description": "කාලරේඛාවේ සිදුවීම්"
+        "description": "කාලරේඛාවේ සිදුවීම්",
+        "properties": [
+          {
+            "title": "සිදුවීමේ ශීර්ෂය",
+            "description": "සිදුවීම සඳහා ශීර්ෂය.",
+            "property": "heading"
+          },
+          {
+            "title": "සිදුවීමේ විස්තර",
+            "description": "සිදුවීමේ විස්තර සහිත ප්‍රධාන පෙළ.",
+            "property": "details"
+          },
+          {
+            "title": "සිදුවීමේ රූපය",
+            "description": "රූපයේ මාර්ගය.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "සිදුවීමේ රූපයේ විකල්ප පෙළ",
+            "description": "රූපයේ විකල්ප පෙළ (ප්‍රවේශ්‍යතාව සඳහා).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "උච්චාරණ වර්ණය",
-        "description": "විකල්ප උච්චාරණ වර්ණයක්."
+        "description": "විකල්ප උච්චාරණ වර්ණයක්.",
+        "property": "accentColor"
       }
     ]
   }

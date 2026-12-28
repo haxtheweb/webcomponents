@@ -138,5 +138,7 @@
   "undoAction": "Anulează: {action}",
   "undone": "Anulat: {action}",
   "unlockedPage": "{title} a fost deblocată",
-  "withSubpages": "cu {count} subpagini"
+  "withSubpages": "cu {count} subpagini",
+  "pageCountOne": "1 pagină",
+  "unpublished": "Nepublicată"
 }

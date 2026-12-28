@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Sisendi tüüp",
         "description": "Kuidas õppija teatab, kuidas tal läheb. Mõlemad kasutavad skaalat 0 kuni 4 (hinne: F=0, D=1, C=2, B=3, A=4; tuju: väga madal=0 kuni suurepärane=4).",
         "options": {
           "grade": "Tähthinne",
           "mood": "Tuju"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Küsimus",
-        "description": "Õppijale esitatav küsimus. Jäta tühjaks, et kasutada sisendi tüübi vaikeväärtust."
+        "description": "Õppijale esitatav küsimus. Jäta tühjaks, et kasutada sisendi tüübi vaikeväärtust.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Tõuked",
-        "description": "Tagasiside, mida näidatakse vastuste vahemiku korral. Kasutatakse esimest sobivat vahemikku."
+        "description": "Tagasiside, mida näidatakse vastuste vahemiku korral. Kasutatakse esimest sobivat vahemikku.",
+        "properties": [
+          {
+            "title": "Väikseim väärtus",
+            "description": "Madalaim vastus (0 kuni 4), millele see tõuge kehtib. Kui alampiiri pole, jäta tühjaks.",
+            "property": "minValue"
+          },
+          {
+            "title": "Suurim väärtus",
+            "description": "Kõrgeim vastus (0 kuni 4), millele see tõuge kehtib. Kui ülempiiri pole, jäta tühjaks.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Õrn tõuge",
+            "description": "Õpilasele näidatav tagasiside või soovitus.",
+            "property": "nudge"
+          },
+          {
+            "title": "Link",
+            "description": "Valikuline ülevaatamiseks mõeldud leht, näiteks node/15 või täielik URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

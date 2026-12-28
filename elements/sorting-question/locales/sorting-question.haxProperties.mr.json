@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "प्रश्न",
-        "description": "प्रश्न शीर्षक."
+        "description": "प्रश्न शीर्षक.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "मांडणी",
         "description": "यादी: उत्तरे ओळींमध्ये एकाखाली एक रचलेली. प्रतिमा कार्ड: पुढच्या ओळीत गुंडाळणारी कार्डांची रांग, प्रत्येकात त्याची प्रतिमा आणि आधी / नंतर हलवण्याची बटणे.",
         "options": {
           "": "यादी",
           "cards": "प्रतिमा कार्ड"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "उत्तरे",
-        "description": "उत्तरांचा क्रम योग्य अनुक्रम ठरवतो."
+        "description": "उत्तरांचा क्रम योग्य अनुक्रम ठरवतो.",
+        "properties": [
+          {
+            "title": "उत्तर",
+            "property": "label"
+          },
+          {
+            "title": "प्रतिमा",
+            "description": "या उत्तरासोबत दाखवली जाणारी प्रतिमा.",
+            "property": "image"
+          },
+          {
+            "title": "प्रतिमेचा alt text",
+            "description": "प्रतिमेसाठी पर्यायी मजकूर.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "संकुचित करण्यायोग्य",
-        "description": "हा प्रश्न उघडणाऱ्या आणि बंद होणाऱ्या ओळीच्या स्वरूपात दाखवा. एक उघडल्यास त्याच्या शेजारील इतर संकुचित करण्यायोग्य प्रश्न बंद होतात."
+        "description": "हा प्रश्न उघडणाऱ्या आणि बंद होणाऱ्या ओळीच्या स्वरूपात दाखवा. एक उघडल्यास त्याच्या शेजारील इतर संकुचित करण्यायोग्य प्रश्न बंद होतात.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "संकुचित स्थितीत सुरू करा",
-        "description": "संकुचित करण्यायोग्य असताना, फक्त प्रश्न आणि त्याची स्थिती दाखवणाऱ्या बंद ओळीच्या स्वरूपात सुरू करा."
+        "description": "संकुचित करण्यायोग्य असताना, फक्त प्रश्न आणि त्याची स्थिती दाखवणाऱ्या बंद ओळीच्या स्वरूपात सुरू करा.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "श्रेणीकरण स्वरूप",
-        "description": "OER Schema: या मूल्यमापनासाठी श्रेणीकरण स्वरूप (उदा. गुण, अक्षर, टक्केवारी, पूर्णता)."
+        "description": "OER Schema: या मूल्यमापनासाठी श्रेणीकरण स्वरूप (उदा. गुण, अक्षर, टक्केवारी, पूर्णता).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "अध्ययन उद्दिष्ट",
-        "description": "OER Schema: या मूल्यमापनाशी संबंधित अध्ययन उद्दिष्ट."
+        "description": "OER Schema: या मूल्यमापनाशी संबंधित अध्ययन उद्दिष्ट.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "प्रश्नमंजुषेचे नाव",
-        "description": "विश्लेषण प्रणालींमध्ये xAPI ओळखीसाठी वापरले जाणारे प्रश्नमंजुषेचे नाव."
+        "description": "विश्लेषण प्रणालींमध्ये xAPI ओळखीसाठी वापरले जाणारे प्रश्नमंजुषेचे नाव.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "अभ्यासक्रम",
-        "description": "OER Schema: हे मूल्यमापन ज्या अभ्यासक्रमासाठी आहे तो."
+        "description": "OER Schema: हे मूल्यमापन ज्या अभ्यासक्रमासाठी आहे तो.",
+        "property": "forCourse"
       }
     ]
   }

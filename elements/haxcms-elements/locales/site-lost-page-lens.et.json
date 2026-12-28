@@ -13,5 +13,10 @@
   "sendHelpSite": "Avab selle saidi hoidlas uue issue. Saad selle enne saatmist üle vaadata.",
   "sendHelpHax": "Avab haxtheweb/issues all uue issue. Saad selle enne saatmist üle vaadata.",
   "already": "Juba teatatud?",
-  "picked": "Valitud: {what}"
+  "picked": "Valitud: {what}",
+  "move": "Liiguta seda paneeli",
+  "moveHelp": "Liigutamiseks lohista. Ka nooleklahvid liigutavad; Home paneb tagasi.",
+  "collapse": "Ahenda see paneel",
+  "expand": "Laienda see paneel",
+  "lensesOff": "Läätsed on väljas, seega leht töötab nagu tavaliselt. Lehe osade valimiseks lülita läätsed sisse."
 }

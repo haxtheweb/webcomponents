@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Isihloko",
-        "description": "Isihloko okanye umbuzo oboniswa ngaphezulu kwephazili."
+        "description": "Isihloko okanye umbuzo oboniswa ngaphezulu kwephazili.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Amagama",
-        "description": "Igama ngalinye nesikhokelo salo. Igridi yenziwa ngolu luhlu: elona gama lide libekwa kuqala kwaye amanye aliwela koonobumba ekwabelwana ngabo."
+        "description": "Igama ngalinye nesikhokelo salo. Igridi yenziwa ngolu luhlu: elona gama lide libekwa kuqala kwaye amanye aliwela koonobumba ekwabelwana ngabo.",
+        "properties": [
+          {
+            "title": "Igama",
+            "description": "Impendulo. Izithuba neziphumlisi zishiywa ngaphandle kwigridi.",
+            "property": "label"
+          },
+          {
+            "title": "Umkhondo",
+            "description": "Oko abafundi bakufundayo ukuze bafumane igama.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Iinzame",
-        "description": "Kangaphi umfundi anokujonga. 0 kuthetha akunamda."
+        "description": "Kangaphi umfundi anokujonga. 0 kuthetha akunamda.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Umbala wogxininiso",
-        "description": "Umbala ongakhethwa wetshiphu yesihloko, igama elisebenzayo namaqhosha esenzo."
+        "description": "Umbala ongakhethwa wetshiphu yesihloko, igama elisebenzayo namaqhosha esenzo.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Iyasongeka",
-        "description": "Bonisa le phazili njengomqolo ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ecaleni kwawo."
+        "description": "Bonisa le phazili njengomqolo ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ecaleni kwawo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qala usongiwe",
-        "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa isihloko nesimo saso kuphela."
+        "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa isihloko nesimo saso kuphela.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Ifomathi yokumaka",
-        "description": "OER Schema: ifomathi yokumaka yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa)."
+        "description": "OER Schema: ifomathi yokumaka yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Injongo yokufunda",
-        "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo."
+        "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Igama lovavanyo",
-        "description": "Igama lovavanyo elisetyenziselwa ukuchonga kwe-xAPI kwiinkqubo zohlalutyo."
+        "description": "Igama lovavanyo elisetyenziselwa ukuchonga kwe-xAPI kwiinkqubo zohlalutyo.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ikhosi",
-        "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona."
+        "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Ofbylding",
-        "description": "In ôfbylding oan it tsjûgenis tafoegje."
+        "description": "In ôfbylding oan it tsjûgenis tafoegje.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Folsleine namme",
-        "description": "Namme fan de persoan dy't it tsjûgenis jout."
+        "description": "Namme fan de persoan dy't it tsjûgenis jout.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Funksje of baantitel",
-        "description": "Funksje of baantitel fan de persoan."
+        "description": "Funksje of baantitel fan de persoan.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Sitaat",
-        "description": "Sitaat fan de auteur fan it tsjûgenis."
+        "description": "Sitaat fan de auteur fan it tsjûgenis.",
+        "slot": ""
+      },
+      {
+        "title": "Stjerren",
+        "description": "Tal stjerren dat de persoan joech, fan 1 oant 5. Lit leech foar gjin.",
+        "property": "rating"
+      },
+      {
+        "title": "Wêr't it weikomt",
+        "description": "De webstek of krante dêr't it sitaat út komt.",
+        "property": "source"
+      },
+      {
+        "title": "Keppeling nei it orizjineel",
+        "description": "Adres fan it sitaat dêr't it foar it earst pleatst is.",
+        "property": "link"
       }
     ]
   }

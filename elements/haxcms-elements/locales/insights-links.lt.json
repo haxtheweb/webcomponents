@@ -101,5 +101,14 @@
   "result": "Rezultatas",
   "noProblems": "Atsakė kiekviena patikrinta išorinė nuoroda.",
   "noOutsideToCheck": "Nėra išorinių nuorodų, kurias reikėtų patikrinti.",
-  "linkFindingsHint": "Pagal kiekvieno puslapio nuorodas ir svetainės puslapių adresus"
+  "linkFindingsHint": "Pagal kiekvieno puslapio nuorodas ir svetainės puslapių adresus",
+  "needsServer": "Reikia serverio",
+  "recheckLabel": "Vėl tikrinti išorines nuorodas",
+  "recheckHelp": "Vykdoma fone, kai svetainę atidaro galintis ją redaguoti žmogus. Veikusios ir nustojusios veikti nuorodos rodomos valdymo skydelio varpelyje.",
+  "recheckOff": "Niekada",
+  "recheck7": "Kas savaitę",
+  "recheck30": "Kas mėnesį",
+  "recheck90": "Kas 3 mėnesius",
+  "lastChecked": "Paskutinį kartą tikrinta {date}",
+  "stoppedOn": "Nustojo veikti {date}"
 }

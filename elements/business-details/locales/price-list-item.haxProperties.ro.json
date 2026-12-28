@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Element din lista de prețuri",
+    "description": "Un lucru și cât costă."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nume",
+        "description": "Cum se numește.",
+        "property": "name"
+      },
+      {
+        "title": "Preț",
+        "description": "Așa cum trebuie citit: $14, de la $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Notă",
+        "description": "Cuvinte scurte după nume, cum ar fi vegetarian sau picant.",
+        "property": "note"
+      },
+      {
+        "title": "Stoc epuizat",
+        "description": "Își păstrează locul în listă, tăiat cu o linie.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

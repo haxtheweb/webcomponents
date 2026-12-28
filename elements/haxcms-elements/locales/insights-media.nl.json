@@ -59,5 +59,13 @@
   "titleGeneric": "Algemeen",
   "titleOk": "Ziet er goed uit",
   "filesList": "De bestandslijst van de site",
-  "inFilesList": "In de bestandslijst van de site"
+  "inFilesList": "In de bestandslijst van de site",
+  "rebuilding": "Opnieuw opbouwen…",
+  "rebuildDone": "Opnieuw opgebouwd. {n} pagina's gewijzigd.",
+  "rebuildDoneOne": "Opnieuw opgebouwd. 1 pagina gewijzigd.",
+  "rebuildSame": "De lijst van elke pagina klopte al.",
+  "rebuildFailed": "De index kon niet opnieuw worden opgebouwd.",
+  "minutesNote": "{n} van {total} YouTube-video's",
+  "minutesNotAsked": "YouTube-video's nog niet opgezocht",
+  "noYoutube": "Geen YouTube-video's om op te zoeken"
 }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ubicació del negoci",
+    "description": "L'adreça, un enllaç per arribar-hi i un mapa. Segueix el bloc de dades del negoci."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Encapçalament",
+        "description": "Es mostra sobre l'adreça.",
+        "property": "heading"
+      },
+      {
+        "title": "Omet el mapa",
+        "description": "Mostra només l'adreça i com arribar-hi.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

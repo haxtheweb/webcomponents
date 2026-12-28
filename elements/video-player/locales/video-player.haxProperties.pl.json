@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Źródło",
-        "description": "URL tych multimediów."
+        "description": "URL tych multimediów.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Tytuł",
-        "description": "Tytuł wyświetlany pod wideo."
+        "description": "Tytuł wyświetlany pod wideo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Obraz plakatu",
-        "description": "URL obrazu plakatu."
+        "description": "URL obrazu plakatu.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Napisy",
+        "description": "Adres URL pliku napisów. Aby dodać więcej języków, wyczyść to pole, ponownie wybierz film i wymień wszystkie pliki w sekcji Ścieżki tekstowe.",
+        "property": "track"
+      },
+      {
         "title": "Ścieżki tekstowe",
-        "description": "Napisy, napisy dla niesłyszących, opisy i inne ścieżki tekstowe wideo."
+        "description": "Napisy, napisy dla niesłyszących, opisy i inne ścieżki tekstowe wideo.",
+        "properties": [
+          {
+            "title": "Plik ścieżki",
+            "description": "URL pliku ścieżki (format WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Etykieta",
+            "description": "Etykieta ścieżki (np. 'Angielski', 'Hiszpański', 'Audiodeskrypcja').",
+            "property": "label"
+          },
+          {
+            "title": "Kod języka",
+            "description": "Dwuliterowy kod języka (np. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Typ ścieżki",
+            "description": "Typ ścieżki tekstowej.",
+            "options": {
+              "subtitles": "Napisy",
+              "captions": "Napisy dla niesłyszących",
+              "descriptions": "Opisy",
+              "chapters": "Rozdziały",
+              "metadata": "Metadane"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Czas rozpoczęcia",
-        "description": "Rozpocznij wideo w określonym momencie (sekundy)."
+        "description": "Rozpocznij wideo w określonym momencie (sekundy).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Czas zakończenia",
-        "description": "Zakończ wideo w określonym momencie (sekundy); wymaga czasu rozpoczęcia."
+        "description": "Zakończ wideo w określonym momencie (sekundy); wymaga czasu rozpoczęcia.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Włącz tryb nauki",
-        "description": "Wyłącza przewijanie do przodu i do tyłu."
+        "description": "Wyłącza przewijanie do przodu i do tyłu.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Usuń przycisk otwierania w YouTube",
-        "description": "Usuwa przycisk otwierania wideo w YouTube."
+        "description": "Usuwa przycisk otwierania wideo w YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Dołączyć link do udostępniania?",
-        "description": "Udostępnia link do wideo."
+        "description": "Udostępnia link do wideo.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Ukryj znaczniki czasu",
-        "description": "Ukryj znaczniki czasu w transkrypcji."
+        "description": "Ukryj znaczniki czasu w transkrypcji.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Ukryj transkrypcję",
-        "description": "Domyślnie ukryj transkrypcję."
+        "description": "Domyślnie ukryj transkrypcję.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Ścieżka audiodeskrypcji",
-        "description": "URL ścieżki audiodeskrypcji (plik MP3), która opisuje słownie elementy wizualne."
+        "description": "URL ścieżki audiodeskrypcji (plik MP3), która opisuje słownie elementy wizualne.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Kolor akcentu",
-        "description": "(przestarzałe) Wybierz kolor akcentu odtwarzacza."
+        "description": "(przestarzałe) Wybierz kolor akcentu odtwarzacza.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Określa, czy używać CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Zezwól na odtwarzanie w tle",
-        "description": "Kontynuuj odtwarzanie, gdy karta przeglądarki straci fokus."
+        "description": "Kontynuuj odtwarzanie, gdy karta przeglądarki straci fokus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Ciemny motyw transkrypcji",
-        "description": "Włącz ciemny motyw transkrypcji."
+        "description": "Włącz ciemny motyw transkrypcji.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Wyłącz interaktywność",
-        "description": "Wyłącz tryb interaktywny, w którym transkrypcję można klikać."
+        "description": "Wyłącz tryb interaktywny, w którym transkrypcję można klikać.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Język",
-        "description": "Język multimediów."
+        "description": "Język multimediów.",
+        "property": "lang"
       }
     ]
   }

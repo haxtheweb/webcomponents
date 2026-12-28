@@ -1,0 +1,9 @@
+{
+  "save": "Gem",
+  "saving": "Gemmer…",
+  "useDefaults": "Brug standardværdier",
+  "saved": "Gemt",
+  "saveFailed": "Disse indstillinger kunne ikke gemmes.",
+  "wholeNumber": "{label}: et helt tal fra {min} til {max}",
+  "daysOption": "{n} dage"
+}

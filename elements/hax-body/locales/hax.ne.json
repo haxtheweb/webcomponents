@@ -152,6 +152,8 @@
   "typeForQuickActions": "छिटो कार्यहरूका लागि '/' टाइप गर्नुहोस्",
   "addBlockHere": "यहाँ ब्लक थप्नुहोस् (/)",
   "leaveEditingHint": "सम्पादन हुँदै। Tab ले पाठ इन्डेन्ट गर्छ। सम्पादन क्षेत्र छोड्न Escape थिच्नुहोस्, त्यसपछि Tab।",
+  "blockAdded": "{block} थपियो",
+  "blocksAdded": "थपिएका ब्लक: {count}",
   "uploadSuccessful": "अपलोड सफल भयो!",
   "cantHandleLinkType": "माफ गर्नुहोस्, HAX लाई त्यस प्रकारको लिङ्क कसरी सम्हाल्ने अझै थाहा छैन।",
   "pickHowToPresent": "यो {type} कसरी प्रस्तुत गर्ने छान्नुहोस्",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "टेम्प्लेट \"{title}\" १ फाइलसहित सुरक्षित भयो ({where})",
   "templateSavedInWithFiles": "टेम्प्लेट \"{title}\" {count} फाइलसहित सुरक्षित भयो ({where})",
   "templateSavedInWithoutFiles": "टेम्प्लेट \"{title}\" सुरक्षित भयो ({where}), तर यसका फाइलहरू भएनन्: {message}",
-  "uploadTooLarge": "फाइल {size} MB छ, र यो साइटले {max} MB सम्मका फाइलहरू लिन्छ"
+  "uploadTooLarge": "फाइल {size} MB छ, र यो साइटले {max} MB सम्मका फाइलहरू लिन्छ",
+  "whatShouldHappenWithImages": "यी तस्बिरहरूलाई के गर्ने?",
+  "imagesDropCancelled": "तस्बिरहरू तपाईंको साइटका फाइलमा अपलोड भए, तर पृष्ठमा राखिएनन्।",
+  "noBlocksMatch": "\"{text}\" सँग मिल्ने कुनै ब्लक छैन",
+  "blocksShown": "देखाइएका ब्लक: {count}",
+  "openFolderTitle": "फोल्डर खोल्नुहोस्",
+  "openFolder": "फोल्डर {name} खोल्नुहोस्",
+  "folderEmpty": "यो फोल्डर खाली छ। यहाँ अपलोड गर्न माथि फाइल छोड्नुहोस्।",
+  "folderFiles": "{n} फाइलहरू",
+  "uploadToFolder": "फोल्डरमा अपलोड गर्नुहोस्"
 }

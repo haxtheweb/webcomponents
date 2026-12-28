@@ -36,5 +36,9 @@
   "close": "Pa á dé",
   "levelInfo": "Ìsọfúnni",
   "levelWarn": "Ìkìlọ̀",
-  "levelError": "Àṣìṣe"
+  "levelError": "Àṣìṣe",
+  "leaveTitle": "Kúrò pẹ̀lú àwọn àyípadà tí a kò fi pamọ́?",
+  "leaveText": "A kò tíì fi ohun tí o yí padà lórí ojú ìbòjú yìí pamọ́.",
+  "stay": "Dúró",
+  "discardAndLeave": "Fagi lé àwọn àyípadà"
 }

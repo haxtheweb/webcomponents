@@ -56,8 +56,19 @@
   "folderFlagged": "Sjekk",
   "folderFlaggedLabel": "sider som ikke er i en navngitt mappe",
   "noFolders": "Ingen sider å gruppere ennå.",
-  "laterTitle": "Senere, med en innsiktsleverandør på serversiden",
-  "laterHistory": "Lagrede resultater og historikk",
-  "laterSchedule": "Planlagte nye skanninger",
-  "laterCli": "Den samme rapporten fra kommandolinjen"
+  "laterTitle": "Senere",
+  "laterHistory": "Tidligere skanninger",
+  "laterSchedule": "Automatisk ny skanning",
+  "laterCli": "Den samme rapporten fra kommandolinjen",
+  "needsServer": "Krever en server",
+  "pastScans": "Tidligere skanninger",
+  "pastScansHint": "Totaltallene for hver skanning av hele nettstedet, én om dagen",
+  "measureScore": "Nettstedets helse",
+  "measureFix": "Sidesjekk: må rettes",
+  "rescanLabel": "Skann på nytt",
+  "rescanHelp": "Kjører i bakgrunnen når noen åpner dette nettstedet for å redigere det, og den siste skanningen er så gammel.",
+  "rescanOff": "Bare når jeg ber om det",
+  "rescanDay": "Etter en dag",
+  "rescanWeek": "Etter en uke",
+  "rescanMonth": "Etter 30 dager"
 }

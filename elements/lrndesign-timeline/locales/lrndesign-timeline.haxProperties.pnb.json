@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "ٹائم لائن دا سرناواں",
-        "description": "ٹائم لائن لئی سرناواں۔"
+        "description": "ٹائم لائن لئی سرناواں۔",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "ٹائم لائن دی تفصیل",
-        "description": "ٹائم لائن بیان کرن والا اختیاری متن۔"
+        "description": "ٹائم لائن بیان کرن والا اختیاری متن۔",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "ٹائم لائن دے واقعے",
-        "description": "ٹائم لائن دے واقعے"
+        "description": "ٹائم لائن دے واقعے",
+        "properties": [
+          {
+            "title": "واقعے دی سرخی",
+            "description": "واقعے لئی سرخی۔",
+            "property": "heading"
+          },
+          {
+            "title": "واقعے دی تفصیل",
+            "description": "واقعے دی تفصیل والی مُڈھلی لکھت۔",
+            "property": "details"
+          },
+          {
+            "title": "واقعے دی تصویر",
+            "description": "تصویر دا راہ۔",
+            "property": "imagesrc"
+          },
+          {
+            "title": "واقعے دی تصویر دا alt متن",
+            "description": "تصویر دا alt متن (رسائی لئی)۔",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "نمایاں رنگ",
-        "description": "اختیاری نمایاں رنگ۔"
+        "description": "اختیاری نمایاں رنگ۔",
+        "property": "accentColor"
       }
     ]
   }

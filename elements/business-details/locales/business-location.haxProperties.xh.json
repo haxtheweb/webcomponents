@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Indawo yeshishini",
+    "description": "Idilesi, ikhonkco lemiyalelo yendlela nemephu. Ilandela ibhloko yeenkcukacha zeshishini."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isihloko",
+        "description": "Siboniswa ngaphezu kwedilesi.",
+        "property": "heading"
+      },
+      {
+        "title": "Ishiye ngaphandle imephu",
+        "description": "Bonisa idilesi nemiyalelo yendlela kuphela.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

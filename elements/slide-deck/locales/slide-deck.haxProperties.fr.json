@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifeste de la présentation",
-        "description": "Déposez un fichier .pptx et il est automatiquement converti en diaporama. Le champ reçoit le chemin du fichier deck.json obtenu."
+        "description": "Déposez un fichier .pptx et il est automatiquement converti en diaporama. Le champ reçoit le chemin du fichier deck.json obtenu.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narration",
-        "description": "Enregistrez ou téléversez ce que vous dites sur chaque diapositive, avec un fichier de sous-titres WebVTT facultatif. Laissez une diapositive vide si elle se suffit à elle-même."
+        "description": "Enregistrez ou téléversez ce que vous dites sur chaque diapositive, avec un fichier de sous-titres WebVTT facultatif. Laissez une diapositive vide si elle se suffit à elle-même.",
+        "properties": [
+          {
+            "title": "Diapositive",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "Enregistrez-le ici ou téléversez un mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Fichier de sous-titres (WebVTT)",
+            "description": "Facultatif : sous-titres minutés depuis un fichier .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Secondes sur les diapositives sans narration",
-        "description": "Durée d'affichage d'une diapositive sans enregistrement pendant la lecture du cours. 10 si vide."
+        "description": "Durée d'affichage d'une diapositive sans enregistrement pendant la lecture du cours. 10 si vide.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Disposition de la narration",
         "description": "Emplacement du lecteur de narration : sous la diapositive, ou à côté sur les écrans larges et en plein écran. Les apprenants peuvent le changer depuis Disposition.",
         "options": {
           "below": "Sous la diapositive",
           "side": "À côté de la diapositive"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Identifiant de la présentation",
-        "description": "Nécessaire uniquement quand une page contient plusieurs présentations, pour que les liens de diapositives restent distincts"
+        "description": "Nécessaire uniquement quand une page contient plusieurs présentations, pour que les liens de diapositives restent distincts",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Autoriser le téléchargement",
-        "description": "Afficher un bouton de téléchargement du fichier PowerPoint d’origine dans les commandes du lecteur"
+        "description": "Afficher un bouton de téléchargement du fichier PowerPoint d’origine dans les commandes du lecteur",
+        "property": "downloadable"
       }
     ]
   }

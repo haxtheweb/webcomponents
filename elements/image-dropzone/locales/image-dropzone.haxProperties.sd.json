@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "تصوير",
-        "description": "اها تصوير جنهن تي سکندڙ ليبل رکن ٿا."
+        "description": "اها تصوير جنهن تي سکندڙ ليبل رکن ٿا.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "متبادل متن",
-        "description": "انهن ماڻهن لاءِ تصوير بيان ڪري ٿو جيڪي ان کي ڏسي نٿا سگهن. اهو نه ٻڌايو ته ليبل ڪٿي وڃن ٿا."
+        "description": "انهن ماڻهن لاءِ تصوير بيان ڪري ٿو جيڪي ان کي ڏسي نٿا سگهن. اهو نه ٻڌايو ته ليبل ڪٿي وڃن ٿا.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "تصوير جو عنوان",
-        "description": "تصوير لاءِ مختصر نظر ايندڙ عنوان، ان جي مٿان ڏيکاريل."
+        "description": "تصوير لاءِ مختصر نظر ايندڙ عنوان، ان جي مٿان ڏيکاريل.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "سوال",
-        "description": "سکندڙن کي ليبلن سان ڇا ڪرڻ لاءِ چيو ويو آهي."
+        "description": "سکندڙن کي ليبلن سان ڇا ڪرڻ لاءِ چيو ويو آهي.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "ليبل ۽ زون",
-        "description": "هر شيءِ هڪ ليبل آهي جيڪو سکندڙ رکي سگهن ٿا. ليبل جو زون تصوير تي رکڻ لاءِ ان کي زون جو نالو ڏيو؛ زون جي نالي کان سواءِ ليبل اضافي آهي جيڪو ڪٿي به تعلق نٿو رکي. زون جا انگ تصوير جا سيڪڙا آهن."
+        "description": "هر شيءِ هڪ ليبل آهي جيڪو سکندڙ رکي سگهن ٿا. ليبل جو زون تصوير تي رکڻ لاءِ ان کي زون جو نالو ڏيو؛ زون جي نالي کان سواءِ ليبل اضافي آهي جيڪو ڪٿي به تعلق نٿو رکي. زون جا انگ تصوير جا سيڪڙا آهن.",
+        "properties": [
+          {
+            "title": "ليبل",
+            "description": "متن جيڪو سکيا وٺندڙ رکن ٿا.",
+            "property": "label"
+          },
+          {
+            "title": "زون جو نالو",
+            "description": "اسڪرين ريڊر هن ليبل جي زون کي جنهن نالي سان سڏين، جهڙوڪ مٿين پٽي. بيان ڪريو ته اهو ڪٿي آهي، نه ته اتي ڇا وڃي ٿو. اضافي ليبل لاءِ خالي ڇڏيو.",
+            "property": "zone"
+          },
+          {
+            "title": "کاٻو (%)",
+            "description": "تصوير جي کاٻي ڪناري کان زون جو مفاصلو.",
+            "property": "x"
+          },
+          {
+            "title": "مٿي (%)",
+            "description": "تصوير جي مٿين ڪناري کان زون جو مفاصلو.",
+            "property": "y"
+          },
+          {
+            "title": "ويڪر (%)",
+            "description": "زون جي ويڪر.",
+            "property": "width"
+          },
+          {
+            "title": "اوچائي (%)",
+            "description": "زون جي اوچائي.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "ڪيپشن",
-        "description": "تصوير هيٺان ڏيکاريل اختياري ڪيپشن."
+        "description": "تصوير هيٺان ڏيکاريل اختياري ڪيپشن.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "ڪوششون",
-        "description": "سکندڙ ڪيترا ڀيرا جانچي سگهي ٿو. 0 جو مطلب لامحدود."
+        "description": "سکندڙ ڪيترا ڀيرا جانچي سگهي ٿو. 0 جو مطلب لامحدود.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "ليبل ملايو",
-        "description": "هر دوري تي ليبل مختلف ترتيب ۾ ڏيکاريو."
+        "description": "هر دوري تي ليبل مختلف ترتيب ۾ ڏيکاريو.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "سمٽجڻ لائق",
-        "description": "هن سوال کي اهڙي قطار طور ڏيکاريو جيڪا کلي ۽ بند ٿئي. هڪ کولڻ سان ان جي ڀرسان ٻيا سمٽجڻ لائق سوال بند ٿي وڃن ٿا."
+        "description": "هن سوال کي اهڙي قطار طور ڏيکاريو جيڪا کلي ۽ بند ٿئي. هڪ کولڻ سان ان جي ڀرسان ٻيا سمٽجڻ لائق سوال بند ٿي وڃن ٿا.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمٽيل شروع ڪريو",
-        "description": "جڏهن سمٽجڻ لائق هجي، بند قطار طور شروع ڪري جيڪا رڳو سوال ۽ حالت ڏيکاري."
+        "description": "جڏهن سمٽجڻ لائق هجي، بند قطار طور شروع ڪري جيڪا رڳو سوال ۽ حالت ڏيکاري.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "درجه بندي جو فارميٽ",
-        "description": "OER Schema: هن جائزي لاءِ درجه بندي جو فارميٽ (مثال طور پوائنٽس، اکر، سيڪڙو، مڪمل ٿيڻ)."
+        "description": "OER Schema: هن جائزي لاءِ درجه بندي جو فارميٽ (مثال طور پوائنٽس، اکر، سيڪڙو، مڪمل ٿيڻ).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "سکيا جو مقصد",
-        "description": "OER Schema: هن جائزي سان لاڳاپيل سکيا جو مقصد."
+        "description": "OER Schema: هن جائزي سان لاڳاپيل سکيا جو مقصد.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ڪوئز جو نالو",
-        "description": "تجزياتي سسٽمن ۾ xAPI سڃاڻپ لاءِ استعمال ٿيندڙ ڪوئز جو نالو."
+        "description": "تجزياتي سسٽمن ۾ xAPI سڃاڻپ لاءِ استعمال ٿيندڙ ڪوئز جو نالو.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ڪورس",
-        "description": "OER Schema: ڪورس جنهن لاءِ هي جائزو آهي."
+        "description": "OER Schema: ڪورس جنهن لاءِ هي جائزو آهي.",
+        "property": "forCourse"
       }
     ]
   }

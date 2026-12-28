@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "کاروبار دی تفصیل",
+    "description": "نکے کاروبار دا ویلا، پتہ، فون تے آرڈر لنک۔ ایہنوں اک واری فوٹر وچ رکھو تے ایہہ ہر صفحے تے دسے گا۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "کاروبار دا ناں",
+        "description": "بورڈ تے لکھیا ناں۔",
+        "property": "name"
+      },
+      {
+        "title": "کاروبار دی قسم",
+        "description": "سرچ انجناں نوں دسدا اے کہ ایہہ کیہ اے۔",
+        "options": {
+          "LocalBusiness": "مقامی کاروبار",
+          "Restaurant": "ریسٹورنٹ",
+          "CafeOrCoffeeShop": "کیفے یا کافی شاپ",
+          "Bakery": "بیکری",
+          "BarOrPub": "بار یا پب",
+          "Store": "دکان",
+          "HairSalon": "ہیئر سیلون یا نائی",
+          "AutoRepair": "گڈی دی مرمت",
+          "ExerciseGym": "جِم یا سٹوڈیو",
+          "HomeAndConstructionBusiness": "گھریلو سیواواں",
+          "ProfessionalService": "پیشہ ور سیوا"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "کھلن دا ویلا",
+        "description": "دن، فیر ویلا، ہر اندراج وچکار سیمی کولن: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed۔ اک دن وچ دو واری کھلن لئی کامہ ورتو۔",
+        "property": "hours"
+      },
+      {
+        "title": "ٹائم زون",
+        "description": "جتھوں دے ویلے نال اوقات رکھے نیں، جیویں America/New_York۔ ایہہ دسن لئی ورتیا جاندا اے کہ ہن کھلا اے کہ نہیں۔",
+        "property": "timeZone"
+      },
+      {
+        "title": "فون",
+        "description": "جیویں لکھیا اے اونویں وکھایا جاندا اے، تے دبان تے کال ملدی اے۔",
+        "property": "phone"
+      },
+      {
+        "title": "ای میل",
+        "description": "اک پتہ جتھے لوک لکھ سکن۔",
+        "property": "email"
+      },
+      {
+        "title": "گلی دا پتہ",
+        "description": "نمبر تے گلی۔",
+        "property": "street"
+      },
+      {
+        "title": "شہر",
+        "description": "قصبہ یا شہر۔",
+        "property": "city"
+      },
+      {
+        "title": "ریاست یا صوبہ",
+        "description": "جیویں ڈاک اُتے لکھیا جاندا اے۔",
+        "property": "region"
+      },
+      {
+        "title": "پوسٹل کوڈ",
+        "description": "ZIP یا پوسٹل کوڈ۔",
+        "property": "postalCode"
+      },
+      {
+        "title": "آرڈر یا بکنگ لنک",
+        "description": "جتھے لوک آرڈر، ریزرو یا بک کردے نیں۔",
+        "property": "orderLink"
+      },
+      {
+        "title": "آرڈر بٹن دی لکھت",
+        "description": "جیویں آن لائن آرڈر کرو یا میز بک کرو۔",
+        "property": "orderLabel"
+      },
+      {
+        "title": "رائیاں دا لنک",
+        "description": "جتھے لوک تہاڈے بارے رائیاں پڑھدے تے دیندے نیں، جیویں Google تے تہاڈا صفحہ۔",
+        "property": "reviewLink"
+      },
+      {
+        "title": "رائیاں والی سائٹ",
+        "description": "اوس سائٹ دا ناں، جیویں Google۔",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

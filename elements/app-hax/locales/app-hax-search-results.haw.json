@@ -6,6 +6,9 @@
   "next": "Aʻe",
   "nextSites": "Nā pūnaewele aʻe",
   "viewNextSites": "Nānā i nā pūnaewele aʻe ma ke kalakuʻela",
+  "sitesShown": "Nā kahua i hōʻike ʻia: {count}",
+  "sitesFailed": "ʻAʻole hiki ke hoʻouka i kou mau kahua.",
+  "tryAgain": "Hoʻāʻo hou",
   "noResults": "ʻAʻohe hualoaʻa",
   "noResultsCreateNewSite": "ʻAʻohe hualoaʻa, E hana i pūnaewele hou!",
   "noArchivedSites": "ʻAʻohe pūnaewele i waihona ʻia"

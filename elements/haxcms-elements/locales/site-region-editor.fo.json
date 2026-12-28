@@ -21,5 +21,6 @@
   "demoSaved": "{region} goymt í hesi framsýningini. Einki verður sent.",
   "saveFailed": "{region} varð ikki goymt: {reason}",
   "nameRequired": "Alt innihald hevur brúk fyri einum navni.",
-  "hiddenUnreadable": "innihald, sum henda síðan ikki vísir, kundi ikki lesast fyri at varðveita sítt pláss"
+  "hiddenUnreadable": "innihald, sum henda síðan ikki vísir, kundi ikki lesast fyri at varðveita sítt pláss",
+  "noConnection": "tað bar ikki til at fáa samband við ambætaran. Kanna sambandið og goym so aftur."
 }

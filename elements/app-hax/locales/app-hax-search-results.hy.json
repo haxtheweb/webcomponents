@@ -6,6 +6,9 @@
   "next": "Հաջորդ",
   "nextSites": "Հաջորդ կայքեր",
   "viewNextSites": "Դիտել հաջորդ կայքերը կարուսելում",
+  "sitesShown": "Ցուցադրված կայքեր՝ {count}",
+  "sitesFailed": "Ձեր կայքերը չհաջողվեց բեռնել։",
+  "tryAgain": "Կրկին փորձել",
   "noResults": "Արդյունքներ չկան",
   "noResultsCreateNewSite": "Արդյունքներ չկան, ստեղծեք նոր կայք!",
   "noArchivedSites": "Արխիվացված կայքեր չկան"

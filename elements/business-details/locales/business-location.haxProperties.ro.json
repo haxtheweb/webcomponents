@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Locația afacerii",
+    "description": "Adresa, un link cu indicații și o hartă. Urmează blocul Detalii despre afacere."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titlu",
+        "description": "Afișat deasupra adresei.",
+        "property": "heading"
+      },
+      {
+        "title": "Fără hartă",
+        "description": "Afișează doar adresa și indicațiile.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

@@ -6,6 +6,9 @@
   "next": "આગળનું",
   "nextSites": "આગળની સાઇટ્સ",
   "viewNextSites": "કેરોસેલમાં આગળની સાઇટ્સ જુઓ",
+  "sitesShown": "બતાવેલી સાઇટ્સ: {count}",
+  "sitesFailed": "તમારી સાઇટ્સ લોડ કરી શકાઈ નથી.",
+  "tryAgain": "ફરી પ્રયાસ કરો",
   "noResults": "કોઈ પરિણામ નથી",
   "noResultsCreateNewSite": "કોઈ પરિણામ નથી, નવી સાઇટ બનાવો!",
   "noArchivedSites": "કોઈ આર્કાઇવ કરેલી સાઇટ નથી"

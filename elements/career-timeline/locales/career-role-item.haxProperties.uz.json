@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Sarlavha"
+        "title": "Sarlavha",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Boshlanish sanasi"
+        "title": "Boshlanish sanasi",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Tugash sanasi (ixtiyoriy)"
+        "title": "Tugash sanasi (ixtiyoriy)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Tegishli koʻnikmalar",
-        "description": "Koʻnikmalar qoʻshishni boshlash uchun + tugmasini tanlang"
+        "description": "Koʻnikmalar qoʻshishni boshlash uchun + tugmasini tanlang",
+        "properties": [
+          {
+            "title": "Koʻnikma",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

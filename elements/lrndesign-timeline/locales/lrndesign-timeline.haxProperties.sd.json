@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "ٽائيم لائين جو عنوان",
-        "description": "ٽائيم لائن لاءِ عنوان."
+        "description": "ٽائيم لائن لاءِ عنوان.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "ٽائيم لائن جي وضاحت",
-        "description": "ٽائيم لائن بيان ڪندڙ اختياري متن."
+        "description": "ٽائيم لائن بيان ڪندڙ اختياري متن.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "ٽائيم لائن جا واقعا",
-        "description": "ٽائيم لائن ۾ واقعا"
+        "description": "ٽائيم لائن ۾ واقعا",
+        "properties": [
+          {
+            "title": "واقعي جي سرخي",
+            "description": "واقعي لاءِ سرخي.",
+            "property": "heading"
+          },
+          {
+            "title": "واقعي جا تفصيل",
+            "description": "واقعي جي تفصيلن وارو بنيادي متن.",
+            "property": "details"
+          },
+          {
+            "title": "واقعي جي تصوير",
+            "description": "تصوير جو رستو.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "واقعي جي تصوير جو alt متن",
+            "description": "تصوير جو alt متن (رسائي لاءِ).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "نمايان رنگ",
-        "description": "اختياري نمايان رنگ."
+        "description": "اختياري نمايان رنگ.",
+        "property": "accentColor"
       }
     ]
   }

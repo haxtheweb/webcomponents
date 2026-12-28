@@ -138,5 +138,7 @@
   "undoAction": "ביטול: {action}",
   "undone": "בוטל: {action}",
   "unlockedPage": "הנעילה של {title} בוטלה",
-  "withSubpages": "עם {count} דפי משנה"
+  "withSubpages": "עם {count} דפי משנה",
+  "pageCountOne": "דף אחד",
+  "unpublished": "לא פורסם"
 }

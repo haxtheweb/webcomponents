@@ -1,0 +1,11 @@
+{
+  "noScans": "Ongar skanningar goymdar enn. Skanna alla heimasíðuna fyri at goyma ta fyrstu.",
+  "oneScan": "Fyrsta skanning goymd {date}. Broytingar síggjast eftir eina skanning ein annan dag.",
+  "since": "síðan {date}",
+  "noChange": "Eingin broyting",
+  "better": "betri",
+  "worse": "verri",
+  "table": "Allar goymdar skanningar",
+  "tableRecent": "Seinastu {n} goymdu skanningarnar",
+  "date": "Dagfesting"
+}

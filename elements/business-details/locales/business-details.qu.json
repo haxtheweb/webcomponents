@@ -1,0 +1,15 @@
+{
+  "hours": "Horakuna",
+  "visit": "Watukamuwayku",
+  "contact": "Rimapayawayku",
+  "openUntil": "{time}-kama kichasqa",
+  "opensToday": "Wichq'asqa, {time}-ta kichakun",
+  "opensTomorrow": "Wichq'asqa, paqarin {time}-ta kichakun",
+  "opensOn": "Wichq'asqa, {day} {time}-ta kichakun",
+  "closed": "Wichq'asqa",
+  "getDirections": "Ñanta tapuy",
+  "mapOf": "{place}-pa mapan",
+  "nothingYet": "Kay panqaman utaq chaki suyuman huk Negocio sut'inchay bloqueta yapay, hinaspa sut'inchayninkuna kaypi rikukunqa.",
+  "readReviews": "Ñuqaykumanta rimasqankuta ñawinchay",
+  "readReviewsOn": "{site}-pi ñuqaykumanta rimasqankuta ñawinchay"
+}

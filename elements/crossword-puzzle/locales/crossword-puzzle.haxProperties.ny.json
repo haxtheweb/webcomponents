@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Mutu",
-        "description": "Mutu kapena funso lowonetsedwa pamwamba pa mawu odutsana."
+        "description": "Mutu kapena funso lowonetsedwa pamwamba pa mawu odutsana.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Mawu",
-        "description": "Liwu lililonse ndi chidziwitso chake. Gululi limapangidwa kuchokera ku mndandanda uwu: liwu lalitali kwambiri limayikidwa koyamba ndipo enawo amalidutsa pa zilembo zogawana."
+        "description": "Liwu lililonse ndi chidziwitso chake. Gululi limapangidwa kuchokera ku mndandanda uwu: liwu lalitali kwambiri limayikidwa koyamba ndipo enawo amalidutsa pa zilembo zogawana.",
+        "properties": [
+          {
+            "title": "Liwu",
+            "description": "Yankho. Mipata ndi zizindikiro zopumira zimasiyidwa mu gulidi.",
+            "property": "label"
+          },
+          {
+            "title": "Chithandizo",
+            "description": "Zimene ophunzira amawerenga kuti apeze liwulo.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Kuyesa",
-        "description": "Kangati wophunzira angayang'ane. 0 imatanthauza mopanda malire."
+        "description": "Kangati wophunzira angayang'ane. 0 imatanthauza mopanda malire.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Mtundu wowonetsa",
-        "description": "Mtundu wosankha wa chizindikiro cha pamutu, liwu logwira ntchito ndi mabatani a zochita."
+        "description": "Mtundu wosankha wa chizindikiro cha pamutu, liwu logwira ntchito ndi mabatani a zochita.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Yopindika",
-        "description": "Onetsani mawu odutsana awa ngati mzere womwe umatseguka ndi kutseka. Kutsegula limodzi kumatseka mafunso ena opindika omwe ali pafupi nalo."
+        "description": "Onetsani mawu odutsana awa ngati mzere womwe umatseguka ndi kutseka. Kutsegula limodzi kumatseka mafunso ena opindika omwe ali pafupi nalo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Yambani mopindidwa",
-        "description": "Ikakhala yopindika, yambani ngati mzere wotsekedwa womwe umawonetsa mutu ndi momwe zilili kokha."
+        "description": "Ikakhala yopindika, yambani ngati mzere wotsekedwa womwe umawonetsa mutu ndi momwe zilili kokha.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Mtundu wa kupereka magiredi",
-        "description": "OER Schema: mtundu wa kupereka magiredi pa kuyesa uku (mwachitsanzo mapointi, chilembo, peresenti, kumaliza)."
+        "description": "OER Schema: mtundu wa kupereka magiredi pa kuyesa uku (mwachitsanzo mapointi, chilembo, peresenti, kumaliza).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cholinga cha maphunziro",
-        "description": "OER Schema: cholinga cha maphunziro chogwirizana ndi kuyesa uku."
+        "description": "OER Schema: cholinga cha maphunziro chogwirizana ndi kuyesa uku.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Dzina la mayeso",
-        "description": "Dzina la mayeso logwiritsidwa ntchito pozindikiritsa xAPI m'machitidwe owunika."
+        "description": "Dzina la mayeso logwiritsidwa ntchito pozindikiritsa xAPI m'machitidwe owunika.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Maphunziro",
-        "description": "OER Schema: maphunziro omwe kuyesa uku kwapangidwira."
+        "description": "OER Schema: maphunziro omwe kuyesa uku kwapangidwira.",
+        "property": "forCourse"
       }
     ]
   }

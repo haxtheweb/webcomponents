@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Getal om nei op te tellen"
+        "title": "Getal om nei op te tellen",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Foar it getal"
+        "title": "Foar it getal",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Nei it getal"
+        "title": "Nei it getal",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Wurden ynstee fan in getal"
+        "title": "Skiedingsteken foar tûzentallen (bygelyks in komma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Wat it telt"
+        "title": "Wurden ynstee fan in getal",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Ferhaaladres op hax.cloud (stories/ee450a19)"
+        "title": "Wat it telt",
+        "property": "label"
+      },
+      {
+        "title": "Ferhaaladres op hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

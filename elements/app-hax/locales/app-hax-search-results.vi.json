@@ -6,6 +6,9 @@
   "next": "Tiếp",
   "nextSites": "Các trang web tiếp theo",
   "viewNextSites": "Xem các trang web tiếp theo trong băng chuyền",
+  "sitesShown": "Số trang web hiển thị: {count}",
+  "sitesFailed": "Không tải được các trang web của bạn.",
+  "tryAgain": "Thử lại",
   "noResults": "Không có kết quả",
   "noResultsCreateNewSite": "Không có kết quả, hãy tạo trang web mới!",
   "noArchivedSites": "Không có trang web nào được lưu trữ"

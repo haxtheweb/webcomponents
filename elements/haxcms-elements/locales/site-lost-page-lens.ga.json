@@ -13,5 +13,10 @@
   "sendHelpSite": "Osclaíonn sé saincheist nua ar stór an tsuímh seo. Is féidir leat í a athbhreithniú sula seoltar í.",
   "sendHelpHax": "Osclaíonn sé saincheist nua in haxtheweb/issues. Is féidir leat í a athbhreithniú sula seoltar í.",
   "already": "Tuairiscithe cheana?",
-  "picked": "Roghnaithe: {what}"
+  "picked": "Roghnaithe: {what}",
+  "move": "Bog an painéal seo",
+  "moveHelp": "Tarraing chun é a bhogadh. Bogann na saigheadeochracha é freisin; cuireann Home ar ais é.",
+  "collapse": "Laghdaigh an painéal seo",
+  "expand": "Leathnaigh an painéal seo",
+  "lensesOff": "Tá na lionsaí as, mar sin oibríonn an leathanach mar is gnách. Cuir na lionsaí ar siúl chun codanna den leathanach a phiocadh."
 }

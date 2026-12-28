@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Uhlobo lokufaka",
         "description": "Indlela umfundi abika ngayo ukuthi wenza kanjani. Kokubili kusebenzisa isikali esingu-0 kuya ku-4 (izinga: F=0, D=1, C=2, B=3, A=4; isimo sengqondo: phansi kakhulu=0 kuya kuhle kakhulu=4).",
         "options": {
           "grade": "Izinga elinohlamvu",
           "mood": "Isimo sengqondo"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Umbuzo",
-        "description": "Umbuzo womfundi. Yiyeke ingenalutho ukuze kusetshenziswe okuzenzakalelayo kohlobo lokufaka."
+        "description": "Umbuzo womfundi. Yiyeke ingenalutho ukuze kusetshenziswe okuzenzakalelayo kohlobo lokufaka.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Izikhumbuzo",
-        "description": "Impendulo eboniswa ebangeni lezimpendulo. Kusetshenziswa ibanga lokuqala elifanayo."
+        "description": "Impendulo eboniswa ebangeni lezimpendulo. Kusetshenziswa ibanga lokuqala elifanayo.",
+        "properties": [
+          {
+            "title": "Inani elincane",
+            "description": "Impendulo ephansi kakhulu (0 kuya ku-4) lesi sikhumbuzo esisebenza kuyo. Shiya kungenalutho uma ungekho umkhawulo ophansi.",
+            "property": "minValue"
+          },
+          {
+            "title": "Inani elikhulu",
+            "description": "Impendulo ephezulu kakhulu (0 kuya ku-4) lesi sikhumbuzo esisebenza kuyo. Shiya kungenalutho uma ungekho umkhawulo ophezulu.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Isikhumbuzo",
+            "description": "Impendulo yokubuyekeza noma isiphakamiso esiboniswa umfundi.",
+            "property": "nudge"
+          },
+          {
+            "title": "Isixhumanisi",
+            "description": "Ikhasi lokubuyekeza, uma uthanda, njenge-node/15 noma i-URL egcwele.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

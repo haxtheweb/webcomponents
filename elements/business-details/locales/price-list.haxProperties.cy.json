@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Rhestr brisiau",
+    "description": "Pethau a'u cost, wedi'u gosod fel bwydlen brintiedig."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pennawd",
+        "description": "Enw'r rhan hon o'r rhestr, fel Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Llinell o dan y pennawd",
+        "description": "Rhywbeth sy'n wir am bopeth ynddi, fel Mae pob pizza yn 14 modfedd.",
+        "property": "intro"
+      },
+      {
+        "title": "Colofnau",
+        "description": "Dwy golofn ar sgriniau llydan.",
+        "options": {
+          "1": "Un",
+          "2": "Dau"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

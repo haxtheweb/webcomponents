@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Тоолох тоо"
+        "title": "Тоолох тоо",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Тооны өмнө"
+        "title": "Тооны өмнө",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Тооны дараа"
+        "title": "Тооны дараа",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Тооны оронд үг"
+        "title": "Мянгатын тусгаарлагч (жишээ нь таслал)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Юуг тоолдог"
+        "title": "Тооны оронд үг",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud дээрх түүхийн хаяг (stories/ee450a19)"
+        "title": "Юуг тоолдог",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud дээрх түүхийн хаяг (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

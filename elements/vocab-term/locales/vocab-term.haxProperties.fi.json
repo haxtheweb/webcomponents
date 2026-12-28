@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termi",
-        "description": "Sana tai fraasi, jota lukijat napsauttavat nähdäkseen sen määritelmän."
+        "description": "Sana tai fraasi, jota lukijat napsauttavat nähdäkseen sen määritelmän.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Määritelmä",
-        "description": "Määritelmä, joka näytetään, kun termiä napsautetaan."
+        "description": "Määritelmä, joka näytetään, kun termiä napsautetaan.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Ponnahdusikkuna",
-        "description": "Näytä määritelmä ponnahdusikkunassa tekstin sijaan."
+        "description": "Näytä määritelmä ponnahdusikkunassa tekstin sijaan.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Linkit",
-        "description": "Luettelo tähän termiin liittyvistä lisälinkeistä."
+        "description": "Luettelo tähän termiin liittyvistä lisälinkeistä.",
+        "properties": [
+          {
+            "title": "Linkin otsikko",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

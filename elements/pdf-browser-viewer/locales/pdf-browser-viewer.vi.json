@@ -6,5 +6,7 @@
   "exitFullScreen": "Thoát toàn màn hình",
   "notSupported": "Có vẻ trình duyệt web của bạn chưa được cấu hình để hiển thị tệp PDF. Đừng lo, chỉ cần",
   "notSupportedLink": "nhấp vào đây để tải tệp PDF xuống.",
-  "download": "Tải xuống"
+  "download": "Tải xuống",
+  "opensOutside": "Tệp PDF này mở trên trang riêng.",
+  "openPdf": "Mở tệp PDF"
 }

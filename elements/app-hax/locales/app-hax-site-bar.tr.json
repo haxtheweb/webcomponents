@@ -56,5 +56,7 @@
   "siteArchived": "Site arşivlendi: {title}",
   "restoreSiteTitle": "{title} geri yüklensin mi?",
   "restoreSiteMessage": "{title} etkin sitelerinize geri döner.",
-  "restoreSiteConfirm": "Siteyi geri yükle"
+  "restoreSiteConfirm": "Siteyi geri yükle",
+  "changeAddress": "Adresi değiştir",
+  "siteAddressChanged": "Adres değiştirildi: {title}"
 }

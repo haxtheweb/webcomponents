@@ -149,5 +149,10 @@
   "yesterday": "Ahir",
   "restoreRecordedMessage": "Revisió de pàgina restaurada: {title}, la versió de {when}",
   "savedWithOtherPages": "Desat juntament amb canvis en altres pàgines",
-  "pageNotInSite": "Una pàgina que ja no és al lloc"
+  "pageNotInSite": "Una pàgina que ja no és al lloc",
+  "opFile": "Canvi de fitxer",
+  "addedWordsOne": "+1 paraula",
+  "removedWordsOne": "−1 paraula",
+  "addedLinesOne": "+1 línia",
+  "removedLinesOne": "−1 línia"
 }

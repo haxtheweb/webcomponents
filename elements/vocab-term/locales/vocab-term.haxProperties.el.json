@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Όρος",
-        "description": "Η λέξη ή φράση στην οποία κάνουν κλικ οι αναγνώστες για να δουν τον ορισμό της."
+        "description": "Η λέξη ή φράση στην οποία κάνουν κλικ οι αναγνώστες για να δουν τον ορισμό της.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Ορισμός",
-        "description": "Ορισμός που εμφανίζεται όταν γίνεται κλικ στον όρο."
+        "description": "Ορισμός που εμφανίζεται όταν γίνεται κλικ στον όρο.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Αναδυόμενο πλαίσιο",
-        "description": "Εμφάνιση του ορισμού σε αναδυόμενο πλαίσιο αντί μέσα στο κείμενο."
+        "description": "Εμφάνιση του ορισμού σε αναδυόμενο πλαίσιο αντί μέσα στο κείμενο.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Σύνδεσμοι",
-        "description": "Λίστα συμπληρωματικών συνδέσμων που σχετίζονται με αυτόν τον όρο."
+        "description": "Λίστα συμπληρωματικών συνδέσμων που σχετίζονται με αυτόν τον όρο.",
+        "properties": [
+          {
+            "title": "Τίτλος συνδέσμου",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

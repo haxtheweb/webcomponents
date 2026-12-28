@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Namba ya kuhesabu hadi"
+        "title": "Namba ya kuhesabu hadi",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Kabla ya namba"
+        "title": "Kabla ya namba",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Baada ya namba"
+        "title": "Baada ya namba",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Maneno badala ya namba"
+        "title": "Kitenganishi cha maelfu (kwa mfano koma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Inahesabu nini"
+        "title": "Maneno badala ya namba",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Anwani ya hadithi kwenye hax.cloud (stories/ee450a19)"
+        "title": "Inahesabu nini",
+        "property": "label"
+      },
+      {
+        "title": "Anwani ya hadithi kwenye hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

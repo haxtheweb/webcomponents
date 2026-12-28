@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Sarlavha",
-        "description": "Ro‘yxat nomi. Katakchalar guruhining yorlig‘i sifatida ovoz chiqarib o‘qiladi."
+        "description": "Ro‘yxat nomi. Katakchalar guruhining yorlig‘i sifatida ovoz chiqarib o‘qiladi.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Bandlar",
-        "description": "Har bir band — belgilash katakchasi. Belgilangan yoki o‘chirilgan bandlarni o‘quvchilar o‘zgartira olmaydi."
+        "description": "Har bir band — belgilash katakchasi. Belgilangan yoki o‘chirilgan bandlarni o‘quvchilar o‘zgartira olmaydi.",
+        "properties": [
+          {
+            "title": "Yorliq",
+            "property": "label"
+          },
+          {
+            "title": "Oldindan belgilangan",
+            "description": "Bajarilgan deb koʻrsatiladi va qulflanadi.",
+            "property": "checked"
+          },
+          {
+            "title": "Oʻchirilgan",
+            "description": "Koʻrsatiladi, lekin oʻquvchilar uni oʻzgartira olmaydi.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Raqamlangan",
-        "description": "Belgili ro‘yxat o‘rniga raqamli ro‘yxatni ko‘rsatish."
+        "description": "Belgili ro‘yxat o‘rniga raqamli ro‘yxatni ko‘rsatish.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Holat",
         "description": "Ranglarni stop-note ga moslab o‘zgartiradi.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Tasdiq",
           "warning": "Ogohlantirish",
           "stop": "To‘xta"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Saqlash ID si",
-        "description": "O‘quvchi yutuqlarini uning qurilmasida eslab qolish uchun noyob ID. Avtomatik yaratiladi; faqat ro‘yxatlar orasida yutuqlarni ulashish yoki noldan boshlash uchun o‘zgartiring."
+        "description": "O‘quvchi yutuqlarini uning qurilmasida eslab qolish uchun noyob ID. Avtomatik yaratiladi; faqat ro‘yxatlar orasida yutuqlarni ulashish yoki noldan boshlash uchun o‘zgartiring.",
+        "property": "storageId"
       }
     ]
   }

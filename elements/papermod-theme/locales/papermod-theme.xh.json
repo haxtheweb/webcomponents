@@ -8,5 +8,18 @@
   "search": "Khangela",
   "toggleDarkMode": "Tshintsha imowudi emnyama",
   "pageNavigation": "Ukuhamba kwiphepha",
-  "lastUpdated": "Ihlaziywe okokugqibela"
+  "lastUpdated": "Ihlaziywe okokugqibela",
+  "viewFullPhoto": "Jonga ifoto epheleleyo",
+  "moreFrom": "Okungaphezulu kwi-{title}",
+  "filterLinks": "Hluza amakhonkco",
+  "noMatches": "Akukho makhonkco ahambelanayo.",
+  "slideLeft": "Isilayidi sangaphambili",
+  "slideRight": "Isilayidi esilandelayo",
+  "slideUp": "Nyuka inqanaba",
+  "slideDown": "Yehla inqanaba",
+  "slideCount": "Isilayidi {at} se-{of}",
+  "linkedFrom": "Ikhonkco livela ku-",
+  "linksTo": "Ikhonkco liya ku-",
+  "noLinks": "Akukho nto okwangoku.",
+  "connections": "Unxibelelwano"
 }

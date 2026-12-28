@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Întrebare",
-        "description": "Ce trebuie să găsească cursanții în text."
+        "description": "Ce trebuie să găsească cursanții în text.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Activitate",
         "description": "Marcarea dovezilor: cursanții pun fiecare marcaj lângă dovada corespunzătoare. Selectarea unuia: cursanții aleg singurul pasaj care răspunde cel mai bine la întrebare.",
         "options": {
           "flag": "Marchează dovezile",
           "one": "Selectați unul"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Cursanții selectează",
         "description": "Ce indică un cursant în text. Figurile pot fi selectate întotdeauna.",
         "options": {
           "sentence": "Propoziții",
           "paragraph": "Paragrafe",
           "figure": "Doar figuri"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Marcaje",
-        "description": "Etichetele pe care le plasează cursanții. Folosește Marchează răspunsurile din meniul blocului pentru a alege unde trebuie pus fiecare."
+        "description": "Etichetele pe care le plasează cursanții. Folosește Marchează răspunsurile din meniul blocului pentru a alege unde trebuie pus fiecare.",
+        "properties": [
+          {
+            "title": "Semnalare",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Text",
-        "description": "Textul în care lucrează cursanții. Orice HTML: titluri, paragrafe, liste și figuri."
+        "description": "Textul în care lucrează cursanții. Orice HTML: titluri, paragrafe, liste și figuri.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Încercări",
-        "description": "De câte ori poate verifica un cursant. 0 înseamnă nelimitat."
+        "description": "De câte ori poate verifica un cursant. 0 înseamnă nelimitat.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Pliabil",
-        "description": "Afișează această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea."
+        "description": "Afișează această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pornește pliat",
-        "description": "Când este pliabil, pornește ca un rând închis care arată doar întrebarea și starea ei."
+        "description": "Când este pliabil, pornește ca un rând închis care arată doar întrebarea și starea ei.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de notare",
-        "description": "OER Schema: formatul de notare pentru această evaluare (de ex. puncte, literă, procent, finalizare)."
+        "description": "OER Schema: formatul de notare pentru această evaluare (de ex. puncte, literă, procent, finalizare).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obiectiv de învățare",
-        "description": "OER Schema: obiectivul de învățare asociat acestei evaluări."
+        "description": "OER Schema: obiectivul de învățare asociat acestei evaluări.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Numele testului",
-        "description": "Numele testului transmis pentru identificarea acestui element în medii bazate pe xAPI"
+        "description": "Numele testului transmis pentru identificarea acestui element în medii bazate pe xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curs",
-        "description": "OER Schema: cursul căruia îi este destinată această evaluare."
+        "description": "OER Schema: cursul căruia îi este destinată această evaluare.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,6 +6,9 @@
   "next": "Èyí tó kàn",
   "nextSites": "Àwọn ojú òpó tó kàn",
   "viewNextSites": "Wo àwọn ojú òpó tó kàn nínú àtẹ ìyípo",
+  "sitesShown": "Àwọn ojú-òpó tí a fi hàn: {count}",
+  "sitesFailed": "Kò ṣeé ṣe láti ṣí àwọn ojú-òpó rẹ.",
+  "tryAgain": "Tún gbìyànjú",
   "noResults": "Kò sí èsì",
   "noResultsCreateNewSite": "Kò sí èsì, Ṣẹ̀dá ojú òpó tuntun!",
   "noArchivedSites": "Kò sí ojú-òpó tí a fi pamọ́"

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "تصوير",
-        "description": "شاهدي ۾ تصوير شامل ڪريو."
+        "description": "شاهدي ۾ تصوير شامل ڪريو.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "پورو نالو",
-        "description": "شاهدي ڏيندڙ شخص جو نالو."
+        "description": "شاهدي ڏيندڙ شخص جو نالو.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "عهدو يا نوڪري جو عنوان",
-        "description": "شخص جو عهدو يا نوڪري جو عنوان."
+        "description": "شخص جو عهدو يا نوڪري جو عنوان.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "اقتباس",
-        "description": "شاهدي جي ليکڪ جو اقتباس."
+        "description": "شاهدي جي ليکڪ جو اقتباس.",
+        "slot": ""
+      },
+      {
+        "title": "ستارا",
+        "description": "ماڻهوءَ جا ڏنل ستارا، 1 کان 5 تائين. ڪو نه رکڻ لاءِ خالي ڇڏيو.",
+        "property": "rating"
+      },
+      {
+        "title": "اهو ڪٿان آيو",
+        "description": "اها سائيٽ يا اخبار جتان اقتباس ورتو ويو آهي.",
+        "property": "source"
+      },
+      {
+        "title": "اصل ڏانهن لنڪ",
+        "description": "اقتباس جو اهو پتو جتي اهو پهرين شايع ٿيو.",
+        "property": "link"
       }
     ]
   }

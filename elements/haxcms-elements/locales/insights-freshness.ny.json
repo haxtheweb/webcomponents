@@ -87,5 +87,13 @@
   "remindersText": "Zikumbutso za masamba osakhudzidwa m'masiku {days}.",
   "remindersTextYear": "Zikumbutso za masamba osakhudzidwa m'chaka chimodzi.",
   "timelineDatesHint": "Kuchokera pamene tsamba lililonse linapangidwa ndi kusinthidwa komaliza",
-  "noDatedChanges": "Palibe zosintha zokhala ndi tsiku pakali pano"
+  "noDatedChanges": "Palibe zosintha zokhala ndi tsiku pakali pano",
+  "needsServer": "Ikufunika seva",
+  "remindersHelp": "Belu pa malo anu ogwirira ntchito limakuuzani masamba osindikizidwa akakhala osasungidwa kwa nthawi yaitali chonchi.",
+  "remindLabel": "Ndikumbutseni za masamba osasungidwa kwa",
+  "remindOff": "Ayi ndithu",
+  "remind90": "Miyezi 3",
+  "remind180": "Miyezi 6",
+  "remind365": "Chaka chimodzi",
+  "remind730": "Zaka 2"
 }

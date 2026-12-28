@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "网站下载停脱了",
   "jobProgress": "{title}：进度",
   "nothingShownHidden": "呒没啥要侬关心个（{count} 只隐藏了）",
-  "onlyNews": "呒没啥要侬关心个。新功能里有新个：{count}"
+  "onlyNews": "呒没啥要侬关心个。新功能里有新个：{count}",
+  "stalePages": "{count} 只页面有 {days} 天呒没保存了",
+  "stalePagesOne": "1 只页面有 {days} 天呒没保存了",
+  "brokenLinks": "{count} 个外部链接勿好用了",
+  "brokenLinksOne": "1 个外部链接勿好用了"
 }

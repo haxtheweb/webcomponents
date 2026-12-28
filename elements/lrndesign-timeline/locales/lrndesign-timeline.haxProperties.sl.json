@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Naslov časovnice",
-        "description": "Naslov časovnice."
+        "description": "Naslov časovnice.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Opis časovnice",
-        "description": "Neobvezno besedilo, ki opisuje časovnico."
+        "description": "Neobvezno besedilo, ki opisuje časovnico.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Dogodki na časovnici",
-        "description": "Dogodki na časovnici"
+        "description": "Dogodki na časovnici",
+        "properties": [
+          {
+            "title": "Naslov dogodka",
+            "description": "Naslov tega dogodka.",
+            "property": "heading"
+          },
+          {
+            "title": "Podrobnosti dogodka",
+            "description": "Glavno besedilo s podrobnostmi o dogodku.",
+            "property": "details"
+          },
+          {
+            "title": "Slika dogodka",
+            "description": "Pot do slike.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Nadomestno besedilo slike dogodka",
+            "description": "Nadomestno besedilo slike (za dostopnost).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Poudarna barva",
-        "description": "Neobvezna poudarna barva."
+        "description": "Neobvezna poudarna barva.",
+        "property": "accentColor"
       }
     ]
   }

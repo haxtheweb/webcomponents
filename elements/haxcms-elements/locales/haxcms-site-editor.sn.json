@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Zvakapepetwa zvakachengetwa nebrowser iyi zve{title} zvichabviswa. Peji yakachengetwa inosara sezvayakaita.",
   "keptEditsDiscarded": "Zvakapepetwa zvisina kuchengetwa zve{title} zvaraswa",
   "pageNotSaved": "Peji iyi haina kuchengetwa: sevha haina kukwanisa kuichengeta. Zvawakapepeta zvakachengetwa mubrowser iyi.",
-  "pageNotSavedReason": "Peji iyi haina kuchengetwa: {reason} Zvawakapepeta zvakachengetwa mubrowser iyi."
+  "pageNotSavedReason": "Peji iyi haina kuchengetwa: {reason} Zvawakapepeta zvakachengetwa mubrowser iyi.",
+  "createdPages": "Mapeji {count} agadzirwa",
+  "pageMovedUp": "Peji rakwidzwa",
+  "pageMovedDown": "Peji radzikiswa",
+  "pageMovedIn": "Peji rapinzwa mukati danho rimwe",
+  "pageMovedOut": "Peji raburitswa kunze danho rimwe",
+  "pageMoved": "Peji ratamiswa",
+  "regionsNotShown": "{theme} hariratidzi matunhu aya: {regions}. Zviri maari zvinochengetwa, uye zvinooneka zvakare mudingindira rine matunhu aya.",
+  "seeRegions": "Ona matunhu"
 }

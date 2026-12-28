@@ -59,8 +59,20 @@
   "showFewer": "Hōʻike i ka liʻiliʻi",
   "comingSoon": "E hiki koke mai ana",
   "thresholds": "Nā palena",
-  "thresholdsTitle": "Paʻa nā palena i kēia manawa.",
+  "thresholdsTitle": "Nā mea i helu ʻia he lōʻihi loa, lahilahi loa a kahiko loa paha",
   "thresholdsInUse": "He ʻoi aku ma mua o {perHeading} paukū no kēlā me kēia poʻo ko ka pā kikokikona; he {longPage} paukū a ʻoi aku ko ka ʻaoʻao lōʻihi; he ma lalo o {thinWords} hua ʻōlelo ko ka ʻaoʻao lahilahi.",
   "thresholdsBody": "E hiki ana ke hoʻololi ʻia no kēlā me kēia pūnaewele.",
-  "noWeeks": "ʻAʻohe māhele i kapa ʻia he mau pule."
+  "noWeeks": "ʻAʻohe māhele i kapa ʻia he mau pule.",
+  "needsServer": "Pono i kikowaena",
+  "changeThresholds": "Hoʻololi",
+  "perHeadingLabel": "Nā paukū no kēlā me kēia poʻo",
+  "perHeadingHelp": "ʻOi aku ma mua o kēia he paia kikokikona",
+  "longPageLabel": "Nā paukū ma kahi ʻaoʻao lōʻihi",
+  "longPageHelp": "Kēia nui a ʻoi aku",
+  "thinLabel": "Nā huaʻōlelo ma kahi ʻaoʻao lahilahi",
+  "thinHelp": "Emi iho ma mua o kēia",
+  "oldLabel": "Nā makahiki a kahiko kahi ʻaoʻao",
+  "oldHelp": "Hoʻohana ʻia ma ka ʻāpana Hou",
+  "veryOldLabel": "Nā makahiki a kahiko loa kahi ʻaoʻao",
+  "veryOldHelp": "ʻAʻole ma mua o ke kahiko"
 }

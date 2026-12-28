@@ -6,5 +6,7 @@
   "exitFullScreen": "Avslutt fullskjerm",
   "notSupported": "Det ser ut til at nettleseren din ikke er satt opp til å vise PDF-filer. Ingen fare, bare",
   "notSupportedLink": "klikk her for å laste ned PDF-filen.",
-  "download": "Last ned"
+  "download": "Last ned",
+  "opensOutside": "Denne PDF-en åpnes på en egen side.",
+  "openPdf": "Åpne PDF-en"
 }

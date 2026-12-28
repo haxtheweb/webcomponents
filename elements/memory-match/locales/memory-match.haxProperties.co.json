@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titulu",
-        "description": "A cunsigna mustrata in u capu, per esempiu: Accuppiate u termine cù a so funzione."
+        "description": "A cunsigna mustrata in u capu, per esempiu: Accuppiate u termine cù a so funzione.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Paghji",
-        "description": "Ogni paghju hè duie carte chì vanu inseme, di solitu un termine è u so significatu. Un latu hà bisognu di testu, d'una maghjina, o di i dui."
+        "description": "Ogni paghju hè duie carte chì vanu inseme, di solitu un termine è u so significatu. Un latu hà bisognu di testu, d'una maghjina, o di i dui.",
+        "properties": [
+          {
+            "title": "Testu di a prima carta",
+            "description": "Per esempiu u termine.",
+            "property": "a"
+          },
+          {
+            "title": "Imagine di a prima carta",
+            "description": "Piccula imagine facultativa.",
+            "property": "aImage"
+          },
+          {
+            "title": "Discrizzione di l’imagine di a prima carta",
+            "description": "Testu alternativu per l’imagine. Necessariu quandu a carta ùn hà micca testu.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Testu di a seconda carta",
+            "description": "Per esempiu u significatu.",
+            "property": "b"
+          },
+          {
+            "title": "Imagine di a seconda carta",
+            "description": "Piccula imagine facultativa.",
+            "property": "bImage"
+          },
+          {
+            "title": "Discrizzione di l’imagine di a seconda carta",
+            "description": "Testu alternativu per l’imagine. Necessariu quandu a carta ùn hà micca testu.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Culore d'accentu",
-        "description": "Culore facultativu per l'etichetta di u capu, u daretu di e carte è u buttone."
+        "description": "Culore facultativu per l'etichetta di u capu, u daretu di e carte è u buttone.",
+        "property": "accentColor"
       }
     ]
   }

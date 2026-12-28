@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "මාතෘකාව",
-        "description": "තේමාවේ සහ පළමු ශීර්ෂයේ පෙන්වන මාතෘකාව."
+        "description": "තේමාවේ සහ පළමු ශීර්ෂයේ පෙන්වන මාතෘකාව.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "වර්ගය",
         "description": "දෘශ්‍ය පිටු සන්දර්භ ලේබලය.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "පර්යේෂණය",
           "watch": "නරඹන්න",
           "write": "ලියන්න"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "ටැග",
-        "description": "කොමා වලින් වෙන් කළ ටැග ලැයිස්තුව."
+        "description": "කොමා වලින් වෙන් කළ ටැග ලැයිස්තුව.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "සබැඳි URL",
-        "description": "පිටු අන්තර්ගතය වෙනුවට පෙන්වන යළි-යොමු URL."
+        "description": "පිටු අන්තර්ගතය වෙනුවට පෙන්වන යළි-යොමු URL.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "සබැඳි ඉලක්කය",
         "description": "සබැඳි එම කවුළුවේ හෝ නව කවුළුවක විවෘත කරන්න.",
         "options": {
           "_self": "එම කවුළුවම",
           "_blank": "නව කවුළුව"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "ප්‍රකාශිත",
-        "description": "අමුත්තන්ට පෙනෙන්නේ ප්‍රකාශිත පිටු පමණි. ප්‍රකාශනය ඉවත් කිරීමෙන් මෙම පිටුව සහ එයට යටින් ඇති සෑම පිටුවක්ම මෙනු ද ඇතුළුව අමුත්තන්ගෙන් සැඟවේ; පිවිසී සිටින සංස්කාරකවරුන්ට එය තවමත් පෙනේ."
+        "description": "අමුත්තන්ට පෙනෙන්නේ ප්‍රකාශිත පිටු පමණි. ප්‍රකාශනය ඉවත් කිරීමෙන් මෙම පිටුව සහ එයට යටින් ඇති සෑම පිටුවක්ම මෙනු ද ඇතුළුව අමුත්තන්ගෙන් සැඟවේ; පිවිසී සිටින සංස්කාරකවරුන්ට එය තවමත් පෙනේ.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "මෙනුවේ සඟවන්න",
-        "description": "මෙම පිටුව මෙනු සහ සංචාලනයෙන් ඉවත් කරන්න. ප්‍රකාශනය ඉවත් කිරීම මෙන් නොව, පිටුව පොදු ලෙස පවතින අතර එහි URL ඇති ඕනෑම අයෙකුට විවෘත වේ."
+        "description": "මෙම පිටුව මෙනු සහ සංචාලනයෙන් ඉවත් කරන්න. ප්‍රකාශනය ඉවත් කිරීම මෙන් නොව, පිටුව පොදු ලෙස පවතින අතර එහි URL ඇති ඕනෑම අයෙකුට විවෘත වේ.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "පිටුව අගුළු දමන්න",
-        "description": "අගුළු හරින තෙක් මෙම පිටුවේ වෙනස්කම් (අන්තර්ගතය, ප්‍රකාශන තත්ත්වය, මැකීම) නවත්වන්න. එය දැකිය හැක්කේ කාටද යන්න වෙනස් නොවේ."
+        "description": "අගුළු හරින තෙක් මෙම පිටුවේ වෙනස්කම් (අන්තර්ගතය, ප්‍රකාශන තත්ත්වය, මැකීම) නවත්වන්න. එය දැකිය හැක්කේ කාටද යන්න වෙනස් නොවේ.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "ස්වයංක්‍රීය slug අභිබවන්න",
-        "description": "මාතෘකාව හෝ මාපිය පිටුව අනුව ස්වයංක්‍රීය යාවත්කාලීන කිරීම්වලින් slug එක අගුළු දමන්න."
+        "description": "මාතෘකාව හෝ මාපිය පිටුව අනුව ස්වයංක්‍රීය යාවත්කාලීන කිරීම්වලින් slug එක අගුළු දමන්න.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "මාර්ගය",
-        "description": "මෙම පිටුව සඳහා URL slug."
+        "description": "මෙම පිටුව සඳහා URL slug.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "විස්තරය",
-        "description": "එකතු සහ සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණය සඳහා භාවිත වන විස්තරය."
+        "description": "එකතු සහ සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණය සඳහා භාවිත වන විස්තරය.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "මාධ්‍ය",
-        "description": "පිටුව නියෝජනය කරන මාධ්‍ය, සමහර තේමා සහ දසුන්වල භාවිත වේ."
+        "description": "පිටුව නියෝජනය කරන මාධ්‍ය, සමහර තේමා සහ දසුන්වල භාවිත වේ.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "පිටු මාතෘකාව සඟවන්න",
-        "description": "පිටු මාතෘකාව පෙරනිමියෙන් පෙන්වයි. පිටුව hero වැනි තමන්ගේම ශීර්ෂයකින් ආරම්භ වන විට එය සඟවන්න."
-      },
-      {
-        "property": "icon",
-        "title": "නිරූපකය",
-        "description": "අඩවියේ මෙම පිටුවට සම්බන්ධ නිරූපකය."
-      },
-      {
-        "property": "accentColor",
-        "title": "උච්චාරණ වර්ණය",
-        "description": "අඩවියේ මෙම පිටුවට සම්බන්ධ වර්ණය."
-      },
-      {
-        "property": "noderefs",
-        "title": "ආශ්‍රිත අන්තර්ගතය",
-        "description": "මෙම පිටුවට ආශ්‍රිත පිටු."
-      },
-      {
-        "property": "parent",
-        "title": "මාපිය",
-        "description": "මාපිය පිටුවේ මාර්ගය."
-      },
-      {
-        "property": "imageFraming",
         "title": "බැනර් රාමුකරණය",
-        "description": "මාධ්‍ය බැනරයක් ලෙස පෙන්වන තේමාවල, එක් එක් තිර ප්‍රමාණයේදී තේමාවේ බැනරය තුළ මාධ්‍ය පිහිටන ආකාරය."
+        "description": "මාධ්‍ය බැනරයක් ලෙස පෙන්වන තේමාවල, එක් එක් තිර ප්‍රමාණයේදී තේමාවේ බැනරය තුළ මාධ්‍ය පිහිටන ආකාරය.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "පිටු මාතෘකාව සඟවන්න",
+        "description": "පිටු මාතෘකාව පෙරනිමියෙන් පෙන්වයි. පිටුව hero වැනි තමන්ගේම ශීර්ෂයකින් ආරම්භ වන විට එය සඟවන්න.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "නිරූපකය",
+        "description": "අඩවියේ මෙම පිටුවට සම්බන්ධ නිරූපකය.",
+        "property": "icon"
+      },
+      {
+        "title": "උච්චාරණ වර්ණය",
+        "description": "අඩවියේ මෙම පිටුවට සම්බන්ධ වර්ණය.",
+        "property": "accentColor"
+      },
+      {
+        "title": "ආශ්‍රිත අන්තර්ගතය",
+        "description": "මෙම පිටුවට ආශ්‍රිත පිටු.",
+        "properties": [
+          {
+            "title": "පිටුව",
+            "description": "අදාළ පිටුව.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "ඒකක වර්ගය",
         "description": "වෙනත් ලෙස සකසා නොමැති නම් පෙරනිමියෙන් පිටුව වේ.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "වර්ගීකරණය",
           "taxonomyTerm": "වර්ගීකරණ පදය",
           "region": "කලාපය"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "පිටු තේමාව",
-        "description": "මෙම පිටුව සඳහා පමණක් තේමාව අභිබවන්න."
+        "description": "මෙම පිටුව සඳහා පමණක් තේමාව අභිබවන්න.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "කර්තෘ",
-        "description": "මෙම පිටුව අවසන් වරට වෙනස් කළ පුද්ගලයාගේ පරිශීලක නාමය."
-      },
-      {
-        "property": "description",
-        "title": "විස්තරය",
-        "description": "එකතුවල සහ සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණයේ (SEO) භාවිත විස්තරය."
-      },
-      {
-        "property": "icon",
-        "title": "නිරූපකය",
-        "description": "අඩවියේ මෙම පිටුවට සම්බන්ධ නිරූපකය."
-      },
-      {
-        "property": "accentColor",
-        "title": "උච්චාරණ වර්ණය",
-        "description": "අඩවියේ මෙම පිටුවට සම්බන්ධ වර්ණය."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "මෙනුවේ සඟවන්න",
-        "description": "URL එක තබා ගනිමින් මෙම පිටුව මෙනුවලින් සඟවන්න."
-      },
-      {
-        "property": "order",
-        "title": "අනුපිළිවෙල",
-        "description": "සහෝදර පිටුවලට සාපේක්ෂ අනුපිළිවෙල."
+        "description": "මෙම පිටුව අවසන් වරට වෙනස් කළ පුද්ගලයාගේ පරිශීලක නාමය.",
+        "property": "author"
       }
     ]
   }

@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL ya Çavkaniyê",
-        "description": "Navnîşana rûpela webê ya ku tê bicihkirin."
+        "description": "Navnîşana rûpela webê ya ku tê bicihkirin.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Bilindahî",
-        "description": "Bilindahiya rûpela bicihkirî."
+        "description": "Bilindahiya rûpela bicihkirî.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Firehî",
-        "description": "Firehiya rûpela bicihkirî."
+        "description": "Firehiya rûpela bicihkirî.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Pelê dabînkerê labê",
+        "description": "Ji bo laba gerokê: pelê dabînker, navnîşaneke ku bi /.well-known/lab-supplier.json diqede. Paşê di blokê de Laban kontrol bike bi kar bîne da ku yekê hilbijêrî. Xwendekar dibînin lab pêdiviya xwe bi çi heye û bi xwe didin destpêkirin.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Dema tu di blokê de labekê hildibijêrî tê dagirtin.",
+        "property": "lab"
+      },
+      {
+        "title": "Guhertoya labê",
+        "description": "Labê li guhertoyekê bihêle, wek 1.2.0. Ji bo guhertoya wê ya heyî vala bihêle.",
+        "property": "version"
+      },
+      {
         "title": "Destûrê bide forman",
-        "description": "Bihêle rûpela bicîkirî forman bişîne."
+        "description": "Bihêle rûpela bicîkirî forman bişîne.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Destûrê bide pencereyên derketî",
-        "description": "Bihêle rûpela bicîkirî pencereyên derketî û tabên nû veke."
+        "description": "Bihêle rûpela bicîkirî pencereyên derketî û tabên nû veke.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Destûrê bide diyalogan",
-        "description": "Bihêle rûpela bicîkirî diyalogên hişyarî, pejirandin û çapkirinê nîşan bide."
+        "description": "Bihêle rûpela bicîkirî diyalogên hişyarî, pejirandin û çapkirinê nîşan bide.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Destûrê bide daxistinan",
-        "description": "Bihêle rûpela bicîkirî pelan daxîne."
+        "description": "Bihêle rûpela bicîkirî pelan daxîne.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Destûrê bide sepanên li ser vê komputerê",
-        "description": "Bihêle rûpela bicîkirî daxwaz bike ku bigihîje sepanên li ser komputer an tora mêvan bi xwe, wekî AI ya herêmî. Gerok pêşî ji mêvan dipirse."
+        "description": "Bihêle rûpela bicîkirî daxwaz bike ku bigihîje sepanên li ser komputer an tora mêvan bi xwe, wekî AI ya herêmî. Gerok pêşî ji mêvan dipirse.",
+        "property": "localNetwork"
       }
     ]
   }

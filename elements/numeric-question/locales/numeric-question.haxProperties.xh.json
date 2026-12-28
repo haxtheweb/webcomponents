@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Umbuzo",
-        "description": "Oko abafundi babuzwa kona. Bhala igama lento eguquguqukayo kwizibiyeli ezigoso, njenge-{d}, ukubonisa ixabiso layo."
+        "description": "Oko abafundi babuzwa kona. Bhala igama lento eguquguqukayo kwizibiyeli ezigoso, njenge-{d}, ukubonisa ixabiso layo.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Iyunithi",
-        "description": "Iboniswa njengesicatshulwa ecaleni kwendawo yempendulo, umzekelo km/h."
+        "description": "Iboniswa njengesicatshulwa ecaleni kwendawo yempendulo, umzekelo km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Impendulo",
-        "description": "Inani elichanekileyo. Shiya kungenanto xa ifomula isonjulula impendulo."
+        "description": "Inani elichanekileyo. Shiya kungenanto xa ifomula isonjulula impendulo.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Ifomula",
-        "description": "Isonjulula impendulo kwizinto eziguquguqukayo, umzekelo d / (t / 60). Ingasebenzisa + - * / ^, izibiyeli, sqrt() kunye ne-abs(). Isetyenziswa endaweni yempendulo xa isetiwe."
+        "description": "Isonjulula impendulo kwizinto eziguquguqukayo, umzekelo d / (t / 60). Ingasebenzisa + - * / ^, izibiyeli, sqrt() kunye ne-abs(). Isetyenziswa endaweni yempendulo xa isetiwe.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Izinto eziguquguqukayo",
-        "description": "Amanani asetyenziswa yifomula nombuzo. Ngalinye lithatha ixabiso phakathi kwelona lisezantsi nelona liphezulu, ngamanyathelo."
+        "description": "Amanani asetyenziswa yifomula nombuzo. Ngalinye lithatha ixabiso phakathi kwelona lisezantsi nelona liphezulu, ngamanyathelo.",
+        "properties": [
+          {
+            "title": "Igama",
+            "description": "Oonobumba, amadijithi nemigca engezantsi, kuqalwa ngonobumba.",
+            "property": "name"
+          },
+          {
+            "title": "Elona lisezantsi",
+            "property": "min"
+          },
+          {
+            "title": "Elona liphezulu",
+            "property": "max"
+          },
+          {
+            "title": "Inyathelo",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Ukunyamezela",
-        "description": "Kude kangakanani kwimpendulo echanekileyo kusabalwa. 0 kuthetha ngqo, okanye kujikelezwe kwiindawo zedesimali ezingezantsi."
+        "description": "Kude kangakanani kwimpendulo echanekileyo kusabalwa. 0 kuthetha ngqo, okanye kujikelezwe kwiindawo zedesimali ezingezantsi.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Uhlobo lokunyamezela",
         "description": "Ngokupheleleyo: dibanisa okanye uthabathe ukunyamezela. Ipesenti: dibanisa okanye uthabathe loo pesenti yempendulo echanekileyo.",
         "options": {
           "absolute": "Ngokupheleleyo",
           "percent": "Ipesenti"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Iindawo zedesimali",
-        "description": "Abafundi bacelwa ukuba bajikeleze kwezi ndawo, kwaye impendulo iboniswa ijikelezwe kuzo. Shiya kungenanto ukuba akukho kujikeleza."
+        "description": "Abafundi bacelwa ukuba bajikeleze kwezi ndawo, kwaye impendulo iboniswa ijikelezwe kuzo. Shiya kungenanto ukuba akukho kujikeleza.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Iinzame",
-        "description": "Kangaphi umfundi anokujonga. 0 kuthetha akunamda."
+        "description": "Kangaphi umfundi anokujonga. 0 kuthetha akunamda.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Amanani amatsha kwinzame nganye",
-        "description": "Khupha amaxabiso amatsha ezinto eziguquguqukayo ngalo lonke ixesha umfundi ezama kwakhona. Impendulo yakhe yangaphambili ayiboniswa xa ebuya, kuphela ukuba ebeyichanile na."
+        "description": "Khupha amaxabiso amatsha ezinto eziguquguqukayo ngalo lonke ixesha umfundi ezama kwakhona. Impendulo yakhe yangaphambili ayiboniswa xa ebuya, kuphela ukuba ebeyichanile na.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Iyasongeka",
-        "description": "Bonisa lo mbuzo njengomqolo ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ecaleni kwawo."
+        "description": "Bonisa lo mbuzo njengomqolo ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ecaleni kwawo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qala usongiwe",
-        "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa umbuzo nesimo sawo kuphela."
+        "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa umbuzo nesimo sawo kuphela.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Igama lovavanyo",
-        "description": "Igama lovavanyo elisetyenziselwa ukuchonga kwe-xAPI kwiinkqubo zohlalutyo."
+        "description": "Igama lovavanyo elisetyenziselwa ukuchonga kwe-xAPI kwiinkqubo zohlalutyo.",
+        "property": "quizName"
       }
     ]
   }

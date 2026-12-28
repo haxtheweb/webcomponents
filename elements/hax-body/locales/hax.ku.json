@@ -152,6 +152,8 @@
   "typeForQuickActions": "Ji bo çalakiyên bilez '/' binivîse",
   "addBlockHere": "Li vir blokekê zêde bike (/)",
   "leaveEditingHint": "Sererastkirin. Tab nivîsê dikişîne hundir. Ji bo derketina ji qada sererastkirinê, Escape bitikîne, paşê Tab.",
+  "blockAdded": "{block} hat zêdekirin",
+  "blocksAdded": "Blokên zêdekirî: {count}",
   "uploadSuccessful": "Barkirin bi serkeftî bû!",
   "cantHandleLinkType": "Mixabin, HAX hêj nizane bi wî cureyê girêdanê çi bike.",
   "pickHowToPresent": "Hilbijêre ka ev {type} çawa were pêşkêşkirin",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Şablona \"{title}\" bi 1 pelî hat tomarkirin ({where})",
   "templateSavedInWithFiles": "Şablona \"{title}\" bi {count} pelan hat tomarkirin ({where})",
   "templateSavedInWithoutFiles": "Şablona \"{title}\" hat tomarkirin ({where}), lê ne pelên wê: {message}",
-  "uploadTooLarge": "pel {size} MB ye, û ev malper pelan heta {max} MB qebûl dike"
+  "uploadTooLarge": "pel {size} MB ye, û ev malper pelan heta {max} MB qebûl dike",
+  "whatShouldHappenWithImages": "Bi van wêneyan çi were kirin?",
+  "imagesDropCancelled": "Wêne li pelên malpera te hatin barkirin lê li ser rûpelê nehatin danîn.",
+  "noBlocksMatch": "Tu blok bi \"{text}\" re li hev nayê",
+  "blocksShown": "Blokên nîşandayî: {count}",
+  "openFolderTitle": "Peldankê veke",
+  "openFolder": "Peldanka {name} veke",
+  "folderEmpty": "Ev peldank vala ye. Pelan li jor berde da ku li vir werin barkirin.",
+  "folderFiles": "{n} pel",
+  "uploadToFolder": "Li peldankê barke"
 }

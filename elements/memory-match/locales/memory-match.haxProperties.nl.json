@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "De opdracht die in de kop wordt getoond, bijvoorbeeld: Koppel het begrip aan de functie."
+        "description": "De opdracht die in de kop wordt getoond, bijvoorbeeld: Koppel het begrip aan de functie.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Paren",
-        "description": "Elk paar bestaat uit twee kaarten die bij elkaar horen, meestal een begrip en de betekenis. Een kant heeft tekst, een afbeelding of beide nodig."
+        "description": "Elk paar bestaat uit twee kaarten die bij elkaar horen, meestal een begrip en de betekenis. Een kant heeft tekst, een afbeelding of beide nodig.",
+        "properties": [
+          {
+            "title": "Tekst van de eerste kaart",
+            "description": "Bijvoorbeeld de term.",
+            "property": "a"
+          },
+          {
+            "title": "Afbeelding van de eerste kaart",
+            "description": "Optionele kleine afbeelding.",
+            "property": "aImage"
+          },
+          {
+            "title": "Beschrijving van de afbeelding op de eerste kaart",
+            "description": "Alternatieve tekst voor de afbeelding. Nodig wanneer de kaart geen tekst heeft.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Tekst van de tweede kaart",
+            "description": "Bijvoorbeeld de betekenis.",
+            "property": "b"
+          },
+          {
+            "title": "Afbeelding van de tweede kaart",
+            "description": "Optionele kleine afbeelding.",
+            "property": "bImage"
+          },
+          {
+            "title": "Beschrijving van de afbeelding op de tweede kaart",
+            "description": "Alternatieve tekst voor de afbeelding. Nodig wanneer de kaart geen tekst heeft.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Accentkleur",
-        "description": "Optionele kleur voor het kopetiket, de achterkanten van de kaarten en de knop."
+        "description": "Optionele kleur voor het kopetiket, de achterkanten van de kaarten en de knop.",
+        "property": "accentColor"
       }
     ]
   }

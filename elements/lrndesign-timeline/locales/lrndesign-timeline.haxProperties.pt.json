@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Título da linha do tempo",
-        "description": "Um título para a linha do tempo."
+        "description": "Um título para a linha do tempo.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Descrição da linha do tempo",
-        "description": "Texto opcional que descreve a linha do tempo."
+        "description": "Texto opcional que descreve a linha do tempo.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Eventos da linha do tempo",
-        "description": "Os eventos da linha do tempo"
+        "description": "Os eventos da linha do tempo",
+        "properties": [
+          {
+            "title": "Título do evento",
+            "description": "O título do evento.",
+            "property": "heading"
+          },
+          {
+            "title": "Detalhes do evento",
+            "description": "O texto principal com os detalhes do evento.",
+            "property": "details"
+          },
+          {
+            "title": "Imagem do evento",
+            "description": "O caminho da imagem.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Texto alternativo da imagem do evento",
+            "description": "O texto alternativo da imagem (para acessibilidade).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Cor de destaque",
-        "description": "Uma cor de destaque opcional."
+        "description": "Uma cor de destaque opcional.",
+        "property": "accentColor"
       }
     ]
   }

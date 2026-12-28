@@ -21,5 +21,6 @@
   "demoSaved": "{region} salvat f'din id-demo. Ma jintbagħat xejn.",
   "saveFailed": "{region} ma ġiex salvat: {reason}",
   "nameRequired": "Kull biċċa kontenut teħtieġ isem.",
-  "hiddenUnreadable": "kontenut li din il-paġna ma turix ma setax jinqara biex iżomm postu"
+  "hiddenUnreadable": "kontenut li din il-paġna ma turix ma setax jinqara biex iżomm postu",
+  "noConnection": "is-server ma setax jintlaħaq. Iċċekkja l-konnessjoni tiegħek, imbagħad erġa’ ssejvja."
 }

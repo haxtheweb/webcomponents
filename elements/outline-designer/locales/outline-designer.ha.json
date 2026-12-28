@@ -138,5 +138,7 @@
   "undoAction": "Soke: {action}",
   "undone": "An soke: {action}",
   "unlockedPage": "An buɗe kullen {title}",
-  "withSubpages": "tare da ƙananan shafuka {count}"
+  "withSubpages": "tare da ƙananan shafuka {count}",
+  "pageCountOne": "Shafi 1",
+  "unpublished": "Ba a wallafa ba"
 }

@@ -8,5 +8,18 @@
   "search": "Leita",
   "toggleDarkMode": "Skift myrkan hátt",
   "pageNavigation": "Síðuleiðsla",
-  "lastUpdated": "Seinast dagført"
+  "lastUpdated": "Seinast dagført",
+  "viewFullPhoto": "Sí alla myndina",
+  "moreFrom": "Meira frá {title}",
+  "filterLinks": "Filtrera leinki",
+  "noMatches": "Eingi leinki samsvara.",
+  "slideLeft": "Undanfarna glæra",
+  "slideRight": "Næsta glæra",
+  "slideUp": "Eitt stig upp",
+  "slideDown": "Eitt stig niður",
+  "slideCount": "Glæra {at} av {of}",
+  "linkedFrom": "Leinkjað frá",
+  "linksTo": "Leinkjar til",
+  "noLinks": "Einki enn.",
+  "connections": "Sambond"
 }

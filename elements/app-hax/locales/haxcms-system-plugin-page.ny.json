@@ -36,5 +36,9 @@
   "close": "Tsekani",
   "levelInfo": "Zambiri",
   "levelWarn": "Chenjezo",
-  "levelError": "Cholakwika"
+  "levelError": "Cholakwika",
+  "leaveTitle": "Kuchoka ndi zosintha zosasungidwa?",
+  "leaveText": "Zimene mwasintha pa sikirini iyi sizinasungidwe.",
+  "stay": "Khalani",
+  "discardAndLeave": "Tayani zosintha"
 }

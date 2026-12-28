@@ -63,5 +63,10 @@
   "comingSoon": "Hamarosan",
   "trendsTitle": "Trendek",
   "trendsBody": "Szavak és oldalak az idő függvényében, és mi változott a legutóbbi vizsgálat óta.",
-  "byTopPageHint": "A vázlat legfelső szintjén lévő oldalak, minden alattuk lévővel együtt"
+  "byTopPageHint": "A vázlat legfelső szintjén lévő oldalak, minden alattuk lévővel együtt",
+  "needsServer": "Szervert igényel",
+  "trendsHint": "Változások a teljes webhely vizsgálatai között, naponta egy",
+  "measurePages": "Oldalak",
+  "measureWords": "Szavak",
+  "measureParagraphs": "Bekezdések"
 }

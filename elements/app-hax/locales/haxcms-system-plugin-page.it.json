@@ -36,5 +36,9 @@
   "close": "Chiudi",
   "levelInfo": "Info",
   "levelWarn": "Avviso",
-  "levelError": "Errore"
+  "levelError": "Errore",
+  "leaveTitle": "Uscire con modifiche non salvate?",
+  "leaveText": "Ciò che hai modificato in questa schermata non è stato salvato.",
+  "stay": "Resta",
+  "discardAndLeave": "Scarta modifiche"
 }

@@ -56,8 +56,19 @@
   "folderFlagged": "Prüfen",
   "folderFlaggedLabel": "Seiten, die nicht in einem benannten Ordner liegen",
   "noFolders": "Noch keine Seiten zu gruppieren.",
-  "laterTitle": "Später, mit einem serverseitigen Insights-Anbieter",
-  "laterHistory": "Gespeicherte Ergebnisse und Verlauf",
-  "laterSchedule": "Geplante erneute Prüfungen",
-  "laterCli": "Derselbe Bericht über die Befehlszeile"
+  "laterTitle": "Später",
+  "laterHistory": "Frühere Scans",
+  "laterSchedule": "Von selbst erneut scannen",
+  "laterCli": "Derselbe Bericht über die Befehlszeile",
+  "needsServer": "Benötigt einen Server",
+  "pastScans": "Frühere Scans",
+  "pastScansHint": "Die Summen jedes Scans der ganzen Website, einer pro Tag",
+  "measureScore": "Website-Zustand",
+  "measureFix": "Seitenprüfung: zu beheben",
+  "rescanLabel": "Erneut scannen",
+  "rescanHelp": "Läuft im Hintergrund, wenn jemand diese Website zum Bearbeiten öffnet und der letzte Scan so alt ist.",
+  "rescanOff": "Nur auf Anforderung",
+  "rescanDay": "Nach einem Tag",
+  "rescanWeek": "Nach einer Woche",
+  "rescanMonth": "Nach 30 Tagen"
 }

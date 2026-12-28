@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Vaizdų galerija",
-    "description": "Galerija, pateikianti vaizdus tinklelio, mūro arba skaidrių peržiūros išdėstymu."
+    "description": "Galerija, rodanti vaizdus tinkleliu, mūrijimo išdėstymu, ištisomis eilutėmis arba skaidrių demonstracija."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Rodymo režimas",
         "description": "Kaip pateikti vaizdus galerijoje.",
         "options": {
           "grid": "Tinklelis",
           "masonry": "Mūras",
+          "rows": "Ištisos eilutės",
           "gallery": "Galerija"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktyvus indeksas",
-        "description": "Aktyvaus vaizdo, nuo kurio pradedama galerijos režimu, indeksas."
+        "description": "Aktyvaus vaizdo, nuo kurio pradedama galerijos režimu, indeksas.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Vaizdai",
-        "description": "Galerijos vaizdai. Čia neredaguojama: puslapio struktūra tai naudoja, kad žinotų, kuriuos blokus galima įmesti."
+        "description": "Galerijos vaizdai. Čia neredaguojama: puslapio struktūra tai naudoja, kad žinotų, kuriuos blokus galima įmesti.",
+        "slot": ""
       }
     ]
   }

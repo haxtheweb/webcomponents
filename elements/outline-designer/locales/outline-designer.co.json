@@ -138,5 +138,7 @@
   "undoAction": "Annullà: {action}",
   "undone": "Annullatu: {action}",
   "unlockedPage": "{title} aperta",
-  "withSubpages": "cù {count} sottupagine"
+  "withSubpages": "cù {count} sottupagine",
+  "pageCountOne": "1 pagina",
+  "unpublished": "Micca publicata"
 }

@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Getal om naar op te tellen"
+        "title": "Getal om naar op te tellen",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Voor het getal"
+        "title": "Voor het getal",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Na het getal"
+        "title": "Na het getal",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Woorden in plaats van een getal"
+        "title": "Scheidingsteken voor duizendtallen (bijvoorbeeld een komma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Wat het telt"
+        "title": "Woorden in plaats van een getal",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Verhaaladres op hax.cloud (stories/ee450a19)"
+        "title": "Wat het telt",
+        "property": "label"
+      },
+      {
+        "title": "Verhaaladres op hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

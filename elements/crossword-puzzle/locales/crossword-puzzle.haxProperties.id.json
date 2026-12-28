@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Judul",
-        "description": "Judul atau pertanyaan yang ditampilkan di atas teka-teki silang."
+        "description": "Judul atau pertanyaan yang ditampilkan di atas teka-teki silang.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Kata",
-        "description": "Setiap kata dan petunjuknya. Kisi dibuat dari daftar ini: kata terpanjang ditempatkan pertama dan kata lain menyilanginya pada huruf yang sama."
+        "description": "Setiap kata dan petunjuknya. Kisi dibuat dari daftar ini: kata terpanjang ditempatkan pertama dan kata lain menyilanginya pada huruf yang sama.",
+        "properties": [
+          {
+            "title": "Kata",
+            "description": "Jawabannya. Spasi dan tanda baca tidak dimasukkan ke kisi.",
+            "property": "label"
+          },
+          {
+            "title": "Petunjuk",
+            "description": "Yang dibaca pelajar untuk menebak katanya.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Percobaan",
-        "description": "Berapa kali pelajar dapat memeriksa. 0 berarti tidak terbatas."
+        "description": "Berapa kali pelajar dapat memeriksa. 0 berarti tidak terbatas.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Warna aksen",
-        "description": "Warna opsional untuk label judul, kata aktif, dan tombol aksi."
+        "description": "Warna opsional untuk label judul, kata aktif, dan tombol aksi.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Dapat diciutkan",
-        "description": "Tampilkan teka-teki silang ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya."
+        "description": "Tampilkan teka-teki silang ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Mulai dalam keadaan tertutup",
-        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan judul dan statusnya."
+        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan judul dan statusnya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format penilaian",
-        "description": "OER Schema: format penilaian untuk asesmen ini (mis. poin, huruf, persen, penyelesaian)."
+        "description": "OER Schema: format penilaian untuk asesmen ini (mis. poin, huruf, persen, penyelesaian).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tujuan pembelajaran",
-        "description": "OER Schema: tujuan pembelajaran yang terkait dengan asesmen ini."
+        "description": "OER Schema: tujuan pembelajaran yang terkait dengan asesmen ini.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nama kuis",
-        "description": "Nama kuis yang digunakan untuk identifikasi xAPI dalam sistem analitik."
+        "description": "Nama kuis yang digunakan untuk identifikasi xAPI dalam sistem analitik.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus yang dituju oleh asesmen ini."
+        "description": "OER Schema: kursus yang dituju oleh asesmen ini.",
+        "property": "forCourse"
       }
     ]
   }

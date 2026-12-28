@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Câu hỏi",
-        "description": "Câu hỏi dành cho người học. Viết tên biến trong dấu ngoặc nhọn, như {d}, để hiển thị giá trị của nó."
+        "description": "Câu hỏi dành cho người học. Viết tên biến trong dấu ngoặc nhọn, như {d}, để hiển thị giá trị của nó.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Đơn vị",
-        "description": "Hiển thị dạng văn bản bên cạnh ô trả lời, ví dụ km/h."
+        "description": "Hiển thị dạng văn bản bên cạnh ô trả lời, ví dụ km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Đáp án",
-        "description": "Số đúng. Để trống khi công thức tính ra đáp án."
+        "description": "Số đúng. Để trống khi công thức tính ra đáp án.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Công thức",
-        "description": "Tính đáp án từ các biến, ví dụ d / (t / 60). Có thể dùng + - * / ^, dấu ngoặc, sqrt() và abs(). Được dùng thay cho đáp án khi được đặt."
+        "description": "Tính đáp án từ các biến, ví dụ d / (t / 60). Có thể dùng + - * / ^, dấu ngoặc, sqrt() và abs(). Được dùng thay cho đáp án khi được đặt.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Biến",
-        "description": "Các số mà công thức và câu hỏi sử dụng. Mỗi số nhận một giá trị giữa mức thấp nhất và cao nhất, theo bước."
+        "description": "Các số mà công thức và câu hỏi sử dụng. Mỗi số nhận một giá trị giữa mức thấp nhất và cao nhất, theo bước.",
+        "properties": [
+          {
+            "title": "Tên",
+            "description": "Chữ cái, chữ số và dấu gạch dưới, bắt đầu bằng chữ cái.",
+            "property": "name"
+          },
+          {
+            "title": "Thấp nhất",
+            "property": "min"
+          },
+          {
+            "title": "Cao nhất",
+            "property": "max"
+          },
+          {
+            "title": "Bước",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Dung sai",
-        "description": "Mức chênh lệch so với đáp án chính xác vẫn được tính. 0 nghĩa là chính xác, hoặc làm tròn đến số chữ số thập phân bên dưới."
+        "description": "Mức chênh lệch so với đáp án chính xác vẫn được tính. 0 nghĩa là chính xác, hoặc làm tròn đến số chữ số thập phân bên dưới.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Loại dung sai",
         "description": "Tuyệt đối: cộng hoặc trừ dung sai. Phần trăm: cộng hoặc trừ phần trăm đó của đáp án chính xác.",
         "options": {
           "absolute": "Tuyệt đối",
           "percent": "Phần trăm"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Số chữ số thập phân",
-        "description": "Người học được yêu cầu làm tròn đến số chữ số này, và đáp án được hiển thị đã làm tròn. Để trống nếu không làm tròn."
+        "description": "Người học được yêu cầu làm tròn đến số chữ số này, và đáp án được hiển thị đã làm tròn. Để trống nếu không làm tròn.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Số lần thử",
-        "description": "Số lần người học có thể kiểm tra. 0 nghĩa là không giới hạn."
+        "description": "Số lần người học có thể kiểm tra. 0 nghĩa là không giới hạn.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Số mới mỗi lần thử",
-        "description": "Tạo giá trị biến mới mỗi khi người học thử lại. Khi quay lại, câu trả lời trước đó sẽ không hiển thị, chỉ cho biết họ đúng hay sai."
+        "description": "Tạo giá trị biến mới mỗi khi người học thử lại. Khi quay lại, câu trả lời trước đó sẽ không hiển thị, chỉ cho biết họ đúng hay sai.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Thu gọn được",
-        "description": "Hiển thị câu hỏi này dưới dạng một hàng có thể mở và đóng. Mở một hàng sẽ đóng các câu hỏi thu gọn khác bên cạnh."
+        "description": "Hiển thị câu hỏi này dưới dạng một hàng có thể mở và đóng. Mở một hàng sẽ đóng các câu hỏi thu gọn khác bên cạnh.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Bắt đầu ở dạng thu gọn",
-        "description": "Khi thu gọn được, bắt đầu dưới dạng hàng đóng chỉ hiển thị câu hỏi và trạng thái."
+        "description": "Khi thu gọn được, bắt đầu dưới dạng hàng đóng chỉ hiển thị câu hỏi và trạng thái.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tên bài kiểm tra",
-        "description": "Tên bài kiểm tra dùng để nhận dạng xAPI trong các hệ thống phân tích."
+        "description": "Tên bài kiểm tra dùng để nhận dạng xAPI trong các hệ thống phân tích.",
+        "property": "quizName"
       }
     ]
   }

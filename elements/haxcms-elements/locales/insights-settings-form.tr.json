@@ -1,0 +1,9 @@
+{
+  "save": "Kaydet",
+  "saving": "Kaydediliyor…",
+  "useDefaults": "Varsayılanları kullan",
+  "saved": "Kaydedildi",
+  "saveFailed": "Bu ayarlar kaydedilemedi.",
+  "wholeNumber": "{label}: {min} ile {max} arasında bir tam sayı",
+  "daysOption": "{n} gün"
+}

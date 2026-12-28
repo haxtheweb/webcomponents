@@ -188,5 +188,7 @@
   "selectedOnSave": "Elektita, efikas kiam vi konservas",
   "nothingAtAddressBefore": "Ne estas retejo aŭ paĝo ĉe",
   "nothingAtAddressAfter": ". Eble ĝi estas mistajpita, aŭ la retejo estas arkivita. Viaj retejoj estas sube.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Ŝanĝi adreson de retejo…",
+  "changeASiteAddressName": "Ŝanĝi adreson de retejo"
 }

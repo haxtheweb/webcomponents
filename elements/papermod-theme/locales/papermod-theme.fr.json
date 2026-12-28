@@ -8,5 +8,18 @@
   "search": "Rechercher",
   "toggleDarkMode": "Activer/désactiver le mode sombre",
   "pageNavigation": "Navigation de page",
-  "lastUpdated": "Dernière mise à jour"
+  "lastUpdated": "Dernière mise à jour",
+  "viewFullPhoto": "Voir la photo en entier",
+  "moreFrom": "Plus de {title}",
+  "filterLinks": "Filtrer les liens",
+  "noMatches": "Aucun lien ne correspond.",
+  "slideLeft": "Diapositive précédente",
+  "slideRight": "Diapositive suivante",
+  "slideUp": "Monter d’un niveau",
+  "slideDown": "Descendre d’un niveau",
+  "slideCount": "Diapositive {at} sur {of}",
+  "linkedFrom": "Cité par",
+  "linksTo": "Liens vers",
+  "noLinks": "Rien pour le moment.",
+  "connections": "Connexions"
 }

@@ -59,5 +59,13 @@
   "titleGeneric": "Cha jumla",
   "titleOk": "Inaonekana sawa",
   "filesList": "Orodha ya faili za tovuti",
-  "inFilesList": "Katika orodha ya faili za tovuti"
+  "inFilesList": "Katika orodha ya faili za tovuti",
+  "rebuilding": "Inajenga upya…",
+  "rebuildDone": "Imejengwa upya. Kurasa {n} zimebadilika.",
+  "rebuildDoneOne": "Imejengwa upya. Ukurasa 1 umebadilika.",
+  "rebuildSame": "Orodha ya kila ukurasa ilikuwa tayari sahihi.",
+  "rebuildFailed": "Faharasa haikuweza kujengwa upya.",
+  "minutesNote": "Video {n} kati ya {total} za YouTube",
+  "minutesNotAsked": "Video za YouTube bado hazijatafutwa",
+  "noYoutube": "Hakuna video za YouTube za kutafuta"
 }

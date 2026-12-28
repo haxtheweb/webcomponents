@@ -1,0 +1,11 @@
+{
+  "noScans": "Akukho zikeni zigciniweyo okwangoku. Skena isayithi yonke ukuze ugcine eyokuqala.",
+  "oneScan": "Iskeni sokuqala sigcinwe {date}. Utshintsho luboniswa emva kweskeni sangolunye usuku.",
+  "since": "ukususela {date}",
+  "noChange": "Akukho tshintsho",
+  "better": "bhetele",
+  "worse": "mbi ngakumbi",
+  "table": "Zonke iiskeni ezigciniweyo",
+  "tableRecent": "Iiskeni ezigciniweyo zokugqibela ezingu-{n}",
+  "date": "Umhla"
+}

@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "入力タイプ",
         "description": "学生が自分の調子を報告する方法です。どちらも0〜4の尺度を使用します（成績：F=0、D=1、C=2、B=3、A=4、気分：とても低い=0〜とても良い=4）。",
         "options": {
           "grade": "文字の成績",
           "mood": "気分"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "質問",
-        "description": "学生への質問です。空欄の場合は入力タイプの既定値を使用します。"
+        "description": "学生への質問です。空欄の場合は入力タイプの既定値を使用します。",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "ヒント",
-        "description": "回答の範囲に応じて表示されるフィードバックです。最初に一致した範囲が使用されます。"
+        "description": "回答の範囲に応じて表示されるフィードバックです。最初に一致した範囲が使用されます。",
+        "properties": [
+          {
+            "title": "最小値",
+            "description": "このナッジを適用する最も低い回答（0～4）。空欄なら下限はありません。",
+            "property": "minValue"
+          },
+          {
+            "title": "最大値",
+            "description": "このナッジを適用する最も高い回答（0～4）。空欄なら上限はありません。",
+            "property": "maxValue"
+          },
+          {
+            "title": "ナッジ",
+            "description": "学生に表示するフィードバックや提案。",
+            "property": "nudge"
+          },
+          {
+            "title": "リンク",
+            "description": "復習用の任意のページ（例: node/15 や完全な URL）。",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

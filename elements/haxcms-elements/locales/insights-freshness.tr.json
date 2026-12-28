@@ -87,5 +87,13 @@
   "remindersText": "{days} gündür dokunulmayan sayfalar için hatırlatıcılar.",
   "remindersTextYear": "Bir yıldır dokunulmayan sayfalar için hatırlatıcılar.",
   "timelineDatesHint": "Her sayfanın oluşturulduğu ve en son değiştirildiği zamana göre",
-  "noDatedChanges": "Henüz tarihli değişiklik yok"
+  "noDatedChanges": "Henüz tarihli değişiklik yok",
+  "needsServer": "Sunucu gerektirir",
+  "remindersHelp": "Yayımlanmış sayfalar bu kadar süre kaydedilmediğinde çalışma masanızdaki zil size haber verir.",
+  "remindLabel": "Şu süredir kaydedilmeyen sayfaları hatırlat",
+  "remindOff": "Hiçbir zaman",
+  "remind90": "3 ay",
+  "remind180": "6 ay",
+  "remind365": "Bir yıl",
+  "remind730": "2 yıl"
 }

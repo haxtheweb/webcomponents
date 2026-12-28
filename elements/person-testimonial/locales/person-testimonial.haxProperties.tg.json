@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Тасвир",
-        "description": "Ба тавсиянома тасвир илова кунед."
+        "description": "Ба тавсиянома тасвир илова кунед.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Номи пурра",
-        "description": "Номи шахсе, ки тавсиянома медиҳад."
+        "description": "Номи шахсе, ки тавсиянома медиҳад.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Вазифа ё унвони корӣ",
-        "description": "Вазифа ё унвони кории шахс."
+        "description": "Вазифа ё унвони кории шахс.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Иқтибос",
-        "description": "Иқтибос аз муаллифи тавсиянома."
+        "description": "Иқтибос аз муаллифи тавсиянома.",
+        "slot": ""
+      },
+      {
+        "title": "Ситораҳо",
+        "description": "Ситораҳое, ки шахс додааст, аз 1 то 5. Агар набошанд, холӣ гузоред.",
+        "property": "rating"
+      },
+      {
+        "title": "Аз куҷо гирифта шудааст",
+        "description": "Сомона ё нашрияе, ки иқтибос аз он аст.",
+        "property": "source"
+      },
+      {
+        "title": "Пайванд ба нусхаи аслӣ",
+        "description": "Нишонии ҷое, ки иқтибос бори аввал нашр шуда буд.",
+        "property": "link"
       }
     ]
   }

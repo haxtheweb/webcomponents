@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Fro",
-        "description": "Fro fir d'Benotzer. Zilplazen markéieren, dann Äntwerten bis zum nächste Zil oplëschten."
+        "description": "Fro fir d'Benotzer. Zilplazen markéieren, dann Äntwerten bis zum nächste Zil oplëschten.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Äntwerten"
+        "title": "Äntwerten",
+        "properties": [
+          {
+            "title": "Zil",
+            "property": "correct"
+          },
+          {
+            "title": "Bezeechnung",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Zesummeklappbar",
-        "description": "Weis dës Fro als Zeil, déi sech opmaacht an zougeet. Wann eng opgemaach gëtt, ginn déi aner zesummeklappbar Froen niewendrun zougemaach."
+        "description": "Weis dës Fro als Zeil, déi sech opmaacht an zougeet. Wann eng opgemaach gëtt, ginn déi aner zesummeklappbar Froen niewendrun zougemaach.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Zesummegeklappt starten",
-        "description": "Wann zesummeklappbar, fänkt et als zougemaachten Zeil un, déi nëmmen d'Fro an hire Status weist."
+        "description": "Wann zesummeklappbar, fänkt et als zougemaachten Zeil un, déi nëmmen d'Fro an hire Status weist.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bewäertungsformat",
-        "description": "OER Schema: Bewäertungsformat fir dës Bewäertung (z. B. Punkten, Buschtaf, Prozent, Ofschloss)."
+        "description": "OER Schema: Bewäertungsformat fir dës Bewäertung (z. B. Punkten, Buschtaf, Prozent, Ofschloss).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Léierzil",
-        "description": "OER Schema: Léierzil, dat mat dëser Bewäertung verbonnen ass."
+        "description": "OER Schema: Léierzil, dat mat dëser Bewäertung verbonnen ass.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Numm vum Quiz",
-        "description": "Quiznumm fir d'xAPI-Identifikatioun an Analysesystemer."
+        "description": "Quiznumm fir d'xAPI-Identifikatioun an Analysesystemer.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cours",
-        "description": "OER Schema: Cours, fir deen dës Bewäertung geduecht ass."
+        "description": "OER Schema: Cours, fir deen dës Bewäertung geduecht ass.",
+        "property": "forCourse"
       }
     ]
   }

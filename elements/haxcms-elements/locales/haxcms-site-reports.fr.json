@@ -19,5 +19,7 @@
   "noScreen": "Cet écran n'est pas encore disponible.",
   "scannedKept": "{pages} pages analysées dans votre navigateur {when}. Ce rapport n’est pas conservé ; la fiche de votre site conserve sa vérification des pages.",
   "scannedOneKept": "1 page analysée dans votre navigateur {when}. Ce rapport n’est pas conservé ; la fiche de votre site conserve sa vérification des pages.",
-  "pageCheckTotals": "Vérification de ces pages, comptée sur la fiche de votre site : {fix} à corriger, {check} à revoir"
+  "pageCheckTotals": "Vérification de ces pages, comptée sur la fiche de votre site : {fix} à corriger, {check} à revoir",
+  "scannedSaved": "{pages} pages analysées dans votre navigateur {when}. Les totaux sont enregistrés dans les analyses passées de ce site.",
+  "scannedOneSaved": "1 page analysée dans votre navigateur {when}. Les totaux sont enregistrés dans les analyses passées de ce site."
 }

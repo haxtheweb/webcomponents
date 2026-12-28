@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Papa kumukūʻai",
+    "description": "Nā mea a me ko lākou kumukūʻai, i hoʻonohonoho ʻia e like me ka papa ʻaina i paʻi ʻia."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Poʻo",
+        "description": "Ka inoa o kēia ʻāpana o ka papa inoa, e laʻa Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Laina ma lalo o ke poʻo",
+        "description": "He mea ʻoiaʻiʻo no nā mea a pau i loko, e laʻa He 14 ʻīniha nā pizza a pau.",
+        "property": "intro"
+      },
+      {
+        "title": "Nā kolamu",
+        "description": "ʻElua kolamu ma nā pale laulā.",
+        "options": {
+          "1": "Hoʻokahi",
+          "2": "ʻElua"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

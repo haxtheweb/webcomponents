@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Prislista",
+    "description": "Saker och vad de kostar, uppställda som en tryckt meny."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Rubrik",
+        "description": "Namnet på den här delen av listan, t.ex. Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Rad under rubriken",
+        "description": "Något som gäller allt i den, t.ex. Alla pizzor är 14 tum.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolumner",
+        "description": "Två kolumner på breda skärmar.",
+        "options": {
+          "1": "En",
+          "2": "Två"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

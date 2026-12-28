@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Tajuk garis masa",
-        "description": "Tajuk untuk garis masa."
+        "description": "Tajuk untuk garis masa.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Perihalan Garis Masa",
-        "description": "Teks pilihan yang menerangkan garis masa."
+        "description": "Teks pilihan yang menerangkan garis masa.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Peristiwa Garis Masa",
-        "description": "Peristiwa dalam garis masa"
+        "description": "Peristiwa dalam garis masa",
+        "properties": [
+          {
+            "title": "Tajuk acara",
+            "description": "Tajuk untuk acara itu.",
+            "property": "heading"
+          },
+          {
+            "title": "Butiran acara",
+            "description": "Teks isi dengan butiran acara.",
+            "property": "details"
+          },
+          {
+            "title": "Imej acara",
+            "description": "Laluan imej.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Teks alt imej acara",
+            "description": "Teks alt imej (untuk kebolehcapaian).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Warna Aksen",
-        "description": "Warna aksen pilihan."
+        "description": "Warna aksen pilihan.",
+        "property": "accentColor"
       }
     ]
   }

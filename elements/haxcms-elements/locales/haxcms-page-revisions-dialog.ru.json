@@ -149,5 +149,10 @@
   "yesterday": "Вчера",
   "restoreRecordedMessage": "Редакция страницы восстановлена: {title}, версия от {when}",
   "savedWithOtherPages": "Сохранено вместе с изменениями других страниц",
-  "pageNotInSite": "Страница, которой больше нет на сайте"
+  "pageNotInSite": "Страница, которой больше нет на сайте",
+  "opFile": "Изменение файла",
+  "addedWordsOne": "+1 слово",
+  "removedWordsOne": "−1 слово",
+  "addedLinesOne": "+1 строка",
+  "removedLinesOne": "−1 строка"
 }

@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "కాలక్రమం శీర్షిక",
-        "description": "టైమ్‌లైన్ కోసం ఒక శీర్షిక."
+        "description": "టైమ్‌లైన్ కోసం ఒక శీర్షిక.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "టైమ్‌లైన్ వివరణ",
-        "description": "టైమ్‌లైన్‌ను వివరించే ఐచ్ఛిక వచనం."
+        "description": "టైమ్‌లైన్‌ను వివరించే ఐచ్ఛిక వచనం.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "టైమ్‌లైన్ సంఘటనలు",
-        "description": "టైమ్‌లైన్‌లోని సంఘటనలు"
+        "description": "టైమ్‌లైన్‌లోని సంఘటనలు",
+        "properties": [
+          {
+            "title": "ఈవెంట్ శీర్షిక",
+            "description": "ఈవెంట్‌కు శీర్షిక.",
+            "property": "heading"
+          },
+          {
+            "title": "ఈవెంట్ వివరాలు",
+            "description": "ఈవెంట్ వివరాలతో కూడిన ప్రధాన వచనం.",
+            "property": "details"
+          },
+          {
+            "title": "ఈవెంట్ చిత్రం",
+            "description": "చిత్రం యొక్క పాత్.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "ఈవెంట్ చిత్రం ప్రత్యామ్నాయ వచనం",
+            "description": "చిత్రం యొక్క ప్రత్యామ్నాయ వచనం (ప్రాప్యత కోసం).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "యాక్సెంట్ రంగు",
-        "description": "ఐచ్ఛిక యాక్సెంట్ రంగు."
+        "description": "ఐచ్ఛిక యాక్సెంట్ రంగు.",
+        "property": "accentColor"
       }
     ]
   }

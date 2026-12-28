@@ -8,5 +8,18 @@
   "search": "Iskanje",
   "toggleDarkMode": "Preklopi temni način",
   "pageNavigation": "Navigacija po straneh",
-  "lastUpdated": "Zadnja posodobitev"
+  "lastUpdated": "Zadnja posodobitev",
+  "viewFullPhoto": "Poglej celotno fotografijo",
+  "moreFrom": "Več iz: {title}",
+  "filterLinks": "Filtriraj povezave",
+  "noMatches": "Nobena povezava se ne ujema.",
+  "slideLeft": "Prejšnja prosojnica",
+  "slideRight": "Naslednja prosojnica",
+  "slideUp": "Raven višje",
+  "slideDown": "Raven nižje",
+  "slideCount": "Prosojnica {at} od {of}",
+  "linkedFrom": "Povezano iz",
+  "linksTo": "Povezuje na",
+  "noLinks": "Še nič.",
+  "connections": "Povezave"
 }

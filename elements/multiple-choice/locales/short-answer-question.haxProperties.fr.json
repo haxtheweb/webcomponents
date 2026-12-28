@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Question",
-        "description": "Question à laquelle les utilisateurs doivent répondre."
+        "description": "Question à laquelle les utilisateurs doivent répondre.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Réponses possibles"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Nom du quiz",
-        "description": "Nom du quiz transmis pour identifier cet élément dans les environnements basés sur xAPI"
+        "title": "Réponses possibles",
+        "properties": [
+          {
+            "title": "Réponse",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Repliable",
-        "description": "Affiche cette question sous forme de ligne qui s'ouvre et se ferme. Ouvrir une question ferme les autres questions repliables voisines."
-      },
-      {
-        "property": "collapsed",
-        "title": "Démarrer replié",
-        "description": "Si repliable, la question démarre sous forme de ligne fermée qui n'affiche que la question et son statut."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Masquer les réponses dans la page",
-        "description": "Entraînement uniquement. Enregistre chaque réponse sous forme de hachage afin qu'elle n'apparaisse pas dans le code source de la page. Les apprenants peuvent encore deviner les réponses parmi un petit ensemble : ne l'utilisez donc jamais pour un travail noté. Les réponses enregistrées s'affichent sous forme de points dans l'éditeur ; saisissez une nouvelle réponse pour en remplacer une."
+        "description": "Entraînement uniquement. Enregistre chaque réponse sous forme de hachage afin qu'elle n'apparaisse pas dans le code source de la page. Les apprenants peuvent encore deviner les réponses parmi un petit ensemble : ne l'utilisez donc jamais pour un travail noté. Les réponses enregistrées s'affichent sous forme de points dans l'éditeur ; saisissez une nouvelle réponse pour en remplacer une.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Repliable",
+        "description": "Affiche cette question sous forme de ligne qui s'ouvre et se ferme. Ouvrir une question ferme les autres questions repliables voisines.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Démarrer replié",
+        "description": "Si repliable, la question démarre sous forme de ligne fermée qui n'affiche que la question et son statut.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Nom du quiz",
+        "description": "Nom du quiz transmis pour identifier cet élément dans les environnements basés sur xAPI",
+        "property": "quizName"
       }
     ]
   }

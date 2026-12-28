@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "D'Opgab am Kapp, zum Beispill: Verbann de Begrëff mat senger Aufgab."
+        "description": "D'Opgab am Kapp, zum Beispill: Verbann de Begrëff mat senger Aufgab.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Paren",
-        "description": "All Pair sinn zwou Kaarten, déi zesummegehéieren, normalerweis e Begrëff a seng Bedeitung. Eng Säit brauch Text, e Bild oder béides."
+        "description": "All Pair sinn zwou Kaarten, déi zesummegehéieren, normalerweis e Begrëff a seng Bedeitung. Eng Säit brauch Text, e Bild oder béides.",
+        "properties": [
+          {
+            "title": "Text vun der éischter Kaart",
+            "description": "Zum Beispill de Begrëff.",
+            "property": "a"
+          },
+          {
+            "title": "Bild vun der éischter Kaart",
+            "description": "Fakultativ klengt Bild.",
+            "property": "aImage"
+          },
+          {
+            "title": "Beschreiwung vum Bild vun der éischter Kaart",
+            "description": "Alternativen Text fir d'Bild. Néideg, wann d'Kaart keen Text huet.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Text vun der zweeter Kaart",
+            "description": "Zum Beispill d'Bedeitung.",
+            "property": "b"
+          },
+          {
+            "title": "Bild vun der zweeter Kaart",
+            "description": "Fakultativ klengt Bild.",
+            "property": "bImage"
+          },
+          {
+            "title": "Beschreiwung vum Bild vun der zweeter Kaart",
+            "description": "Alternativen Text fir d'Bild. Néideg, wann d'Kaart keen Text huet.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Akzentfaarf",
-        "description": "Optional Faarf fir de Kapp-Chip, d'Réckseite vun de Kaarten an de Knäppchen."
+        "description": "Optional Faarf fir de Kapp-Chip, d'Réckseite vun de Kaarten an de Knäppchen.",
+        "property": "accentColor"
       }
     ]
   }

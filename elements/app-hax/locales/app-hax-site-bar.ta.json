@@ -56,5 +56,7 @@
   "siteArchived": "தளம் காப்பகப்படுத்தப்பட்டது: {title}",
   "restoreSiteTitle": "{title} ஐ மீட்டெடுக்கவா?",
   "restoreSiteMessage": "{title} உங்கள் செயலில் உள்ள தளங்களுக்குத் திரும்பும்.",
-  "restoreSiteConfirm": "தளத்தை மீட்டெடு"
+  "restoreSiteConfirm": "தளத்தை மீட்டெடு",
+  "changeAddress": "முகவரியை மாற்று",
+  "siteAddressChanged": "முகவரி மாற்றப்பட்டது: {title}"
 }

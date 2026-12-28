@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Бизнес мәгълүматы",
+    "description": "Кече бизнесның эш вакыты, адресы, телефоны һәм заказ сылтамасы. Аны аскы өлешкә бер тапкыр куйсагыз, һәр биттә күренә."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Бизнес исеме",
+        "description": "Элмә тактадагы исем.",
+        "property": "name"
+      },
+      {
+        "title": "Бизнес төре",
+        "description": "Эзләү системаларына аның нәрсә икәнен белдерә.",
+        "options": {
+          "LocalBusiness": "Җирле бизнес",
+          "Restaurant": "Ресторан",
+          "CafeOrCoffeeShop": "Кафе яки каһвәханә",
+          "Bakery": "Икмәк-булка кибете",
+          "BarOrPub": "Бар яки паб",
+          "Store": "Кибет",
+          "HairSalon": "Чәчтарашханә яки матурлык салоны",
+          "AutoRepair": "Автомобиль төзәтү",
+          "ExerciseGym": "Спорт залы яки студия",
+          "HomeAndConstructionBusiness": "Йорт хезмәтләре",
+          "ProfessionalService": "Һөнәри хезмәт"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Эш вакыты",
+        "description": "Башта көннәр, аннары вакыт, язмалар арасына нокталы өтер куегыз: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Көнгә ике тапкыр ачылса, өтер кулланыгыз.",
+        "property": "hours"
+      },
+      {
+        "title": "Сәгать поясы",
+        "description": "Эш вакыты исәпләнә торган пояс, мәсәлән America/New_York. Хәзер ачыкмы икәнен әйтү өчен кулланыла.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Телефон",
+        "description": "Язылганча күрсәтелә, басканда шалтырата.",
+        "property": "phone"
+      },
+      {
+        "title": "Эл. почта",
+        "description": "Кешеләр хат яза ала торган адрес.",
+        "property": "email"
+      },
+      {
+        "title": "Урам адресы",
+        "description": "Йорт номеры һәм урам.",
+        "property": "street"
+      },
+      {
+        "title": "Шәһәр",
+        "description": "Шәһәр яки бистә.",
+        "property": "city"
+      },
+      {
+        "title": "Өлкә яки штат",
+        "description": "Хатта язылганча.",
+        "property": "region"
+      },
+      {
+        "title": "Почта индексы",
+        "description": "ZIP яки почта индексы.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Заказ яки брондау сылтамасы",
+        "description": "Кешеләр заказ бирә яки брондый торган урын.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Заказ төймәсенең тексты",
+        "description": "Мәсәлән, «Онлайн заказ бирү» яки «Өстәл брондау».",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Фикерләр сылтамасы",
+        "description": "Кешеләр сезнең турыда фикерләр укый һәм калдыра торган урын, мәсәлән Google-дагы битегез.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Фикерләр сайты",
+        "description": "Ул сайт ничек атала, мәсәлән Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

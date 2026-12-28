@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "శీర్షిక"
+        "title": "శీర్షిక",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "ప్రారంభ తేదీ"
+        "title": "ప్రారంభ తేదీ",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "ముగింపు తేదీ (ఐచ్ఛికం)"
+        "title": "ముగింపు తేదీ (ఐచ్ఛికం)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "అనుబంధ నైపుణ్యాలు",
-        "description": "నైపుణ్యాలను జోడించడం ప్రారంభించడానికి + బటన్‌ను ఎంచుకోండి"
+        "description": "నైపుణ్యాలను జోడించడం ప్రారంభించడానికి + బటన్‌ను ఎంచుకోండి",
+        "properties": [
+          {
+            "title": "నైపుణ్యం",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Listahan ng presyo",
+    "description": "Mga bagay at ang presyo ng mga ito, na nakaayos na parang naka-print na menu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Heading",
+        "description": "Ang pangalan ng bahaging ito ng listahan, gaya ng Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Linya sa ilalim ng heading",
+        "description": "Isang bagay na totoo sa lahat ng nasa loob nito, gaya ng Lahat ng pizza ay 14 na pulgada.",
+        "property": "intro"
+      },
+      {
+        "title": "Mga column",
+        "description": "Dalawang column sa malalapad na screen.",
+        "options": {
+          "1": "Isa",
+          "2": "Dalawa"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

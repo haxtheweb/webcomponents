@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ធាតុក្នុងបញ្ជីតម្លៃ",
+    "description": "របស់មួយ និងតម្លៃរបស់វា។"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ឈ្មោះ",
+        "description": "វាហៅថាអ្វី។",
+        "property": "name"
+      },
+      {
+        "title": "តម្លៃ",
+        "description": "ដូចដែលគួរអាន៖ $14, ចាប់ពី $30, $4 / $6។",
+        "property": "price"
+      },
+      {
+        "title": "កំណត់ចំណាំ",
+        "description": "ពាក្យខ្លីបន្ទាប់ពីឈ្មោះ ដូចជា បួស ឬ ហឹរ។",
+        "property": "note"
+      },
+      {
+        "title": "លក់អស់",
+        "description": "នៅរក្សាកន្លែងក្នុងបញ្ជី ដោយគូសឆូត។",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

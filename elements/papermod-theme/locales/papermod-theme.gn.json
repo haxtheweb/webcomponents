@@ -8,5 +8,18 @@
   "search": "Eheka",
   "toggleDarkMode": "Embojevy pytũ reko",
   "pageNavigation": "Kuatiarogue jeguata",
-  "lastUpdated": "Ñembopyahu paha"
+  "lastUpdated": "Ñembopyahu paha",
+  "viewFullPhoto": "Ehecha ta'ãnga tuichakue",
+  "moreFrom": "{title}-gui hetave",
+  "filterLinks": "Emboguapy joaju",
+  "noMatches": "Ndaipóri joaju ojoguáva.",
+  "slideLeft": "Ta'ãngarupa mboyvegua",
+  "slideRight": "Ta'ãngarupa upeigua",
+  "slideUp": "Ejupi peteĩ nivel",
+  "slideDown": "Eguejy peteĩ nivel",
+  "slideCount": "Ta'ãngarupa {at} {of}-gui",
+  "linkedFrom": "Ojejoaju ko'águi",
+  "linksTo": "Ojoaju ko'ápe",
+  "noLinks": "Ndaipóri gueteri mba'eve.",
+  "connections": "Joaju"
 }

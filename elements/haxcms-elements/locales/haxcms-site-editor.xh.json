@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Uhlelo le bhrawuza eyalugcinela {title} luya kususwa. Iphepha eligciniweyo lihlala linjalo.",
   "keptEditsDiscarded": "Uhlelo olungagcinwanga ku-{title} lulahliwe",
   "pageNotSaved": "Eli phepha aligcinwanga: iseva ayikwazanga ukuligcina. Uhlelo lwakho lugcinwe kule bhrawuza.",
-  "pageNotSavedReason": "Eli phepha aligcinwanga: {reason} Uhlelo lwakho lugcinwe kule bhrawuza."
+  "pageNotSavedReason": "Eli phepha aligcinwanga: {reason} Uhlelo lwakho lugcinwe kule bhrawuza.",
+  "createdPages": "Amaphepha angu-{count} enziwe",
+  "pageMovedUp": "Iphepha linyuswe",
+  "pageMovedDown": "Iphepha lihlisiwe",
+  "pageMovedIn": "Iphepha lifakwe ngaphakathi ngenqanaba",
+  "pageMovedOut": "Iphepha likhutshelwe ngaphandle ngenqanaba",
+  "pageMoved": "Iphepha lihanjisiwe",
+  "regionsNotShown": "{theme} ayiyibonisi le mimandla: {regions}. Oko kukuyo kuyagcinwa, kwaye kuphinda kuboniswe kumxholo onayo.",
+  "seeRegions": "Jonga imimandla"
 }

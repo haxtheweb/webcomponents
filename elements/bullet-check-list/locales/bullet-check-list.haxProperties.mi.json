@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Taitara",
-        "description": "Te ingoa o te rārangi. Ka pānuitia ā-waha hei tapanga mō te rōpū pouaka taki."
+        "description": "Te ingoa o te rārangi. Ka pānuitia ā-waha hei tapanga mō te rōpū pouaka taki.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Ngā tūemi",
-        "description": "He pouaka taki ia tūemi. Kāore e taea e ngā kaipānui te panoni i ngā tūemi kua tohua, kua monokia rānei."
+        "description": "He pouaka taki ia tūemi. Kāore e taea e ngā kaipānui te panoni i ngā tūemi kua tohua, kua monokia rānei.",
+        "properties": [
+          {
+            "title": "Tapanga",
+            "property": "label"
+          },
+          {
+            "title": "Kua tohua kē",
+            "description": "Ka whakaaturia kua oti, kua rakaina.",
+            "property": "checked"
+          },
+          {
+            "title": "Kua monokia",
+            "description": "Ka whakaaturia engari kāore e taea e ngā kaipānui te huri.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Kua tauhia",
-        "description": "Whakaaturia he rārangi tau, kaua he rārangi matatā."
+        "description": "Whakaaturia he rārangi tau, kaua he rārangi matatā.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Tūnga",
         "description": "Ka huri i ngā tae kia hāngai ki te stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Whakaūnga",
           "warning": "Whakatūpato",
           "stop": "Kāti"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID rokiroki",
-        "description": "He ID ahurei hei mahara i te ahunga whakamua o te kaipānui ki tōna pūrere. Ka waihangatia aunoatia; panonitia anake hei tiri i te ahunga whakamua i waenga i ngā rārangi, hei tīmata hou rānei."
+        "description": "He ID ahurei hei mahara i te ahunga whakamua o te kaipānui ki tōna pūrere. Ka waihangatia aunoatia; panonitia anake hei tiri i te ahunga whakamua i waenga i ngā rārangi, hei tīmata hou rānei.",
+        "property": "storageId"
       }
     ]
   }

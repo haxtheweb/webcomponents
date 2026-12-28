@@ -1,0 +1,9 @@
+{
+  "save": "Sábháil",
+  "saving": "Á shábháil…",
+  "useDefaults": "Úsáid réamhshocruithe",
+  "saved": "Sábháilte",
+  "saveFailed": "Níorbh fhéidir na socruithe seo a shábháil.",
+  "wholeNumber": "{label}: slánuimhir ó {min} go {max}",
+  "daysOption": "{n} lá"
+}

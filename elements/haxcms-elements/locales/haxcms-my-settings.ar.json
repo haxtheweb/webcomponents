@@ -15,5 +15,10 @@
   "discardCharacterTitle": "تجاهل تغييرات شخصيتك؟",
   "discardCharacterMessage": "لدى شخصيتك تغييرات غير محفوظة. الإغلاق الآن يتركها كما كانت.",
   "discardChanges": "تجاهل التغييرات",
-  "keepEditing": "متابعة التحرير"
+  "keepEditing": "متابعة التحرير",
+  "language": "اللغة",
+  "workbenchLanguage": "لغة منضدة العمل",
+  "languageHelp": "تتبع منضدة العمل لغة متصفحك ما لم تختر لغة هنا. يحتفظ كل موقع بلغته الخاصة، المضبوطة في إعدادات SEO الخاصة به.",
+  "languageFollowing": "تتبع لغة متصفحك.",
+  "useBrowserLanguage": "استخدام لغة متصفحي"
 }

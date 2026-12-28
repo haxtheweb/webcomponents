@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Whakaaturanga huinga",
-        "description": "Whakatakahia he kōnae .pptx, ā, ka huri aunoa hei huinga kiriata. Ka tautuhia te āpure ki te ara deck.json ka puta."
+        "description": "Whakatakahia he kōnae .pptx, ā, ka huri aunoa hei huinga kiriata. Ka tautuhia te āpure ki te ara deck.json ka puta.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Pānui reo",
-        "description": "Hopukina, tukuatu rānei ō kōrero mō ia kiriata, me tētahi kōnae kupu hauraro WebVTT kōwhiri. Waiho tētahi kiriata kia wātea mēnā e mārama ana anō."
+        "description": "Hopukina, tukuatu rānei ō kōrero mō ia kiriata, me tētahi kōnae kupu hauraro WebVTT kōwhiri. Waiho tētahi kiriata kia wātea mēnā e mārama ana anō.",
+        "properties": [
+          {
+            "title": "Kiriata",
+            "property": "title"
+          },
+          {
+            "title": "Oro",
+            "description": "Hopukina ki konei, tukuake rānei he mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Kōnae kupu hauraro (WebVTT)",
+            "description": "Kōwhiringa: ngā kupu hauraro wā mai i tētahi kōnae .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Hēkona ki ngā kiriata kāore he whakapuaki",
-        "description": "Te roa e noho ai tētahi kiriata kāore he mea i hopukina ina whakatangihia te kauhau. 10 mēnā ka waiho wātea."
+        "description": "Te roa e noho ai tētahi kiriata kāore he mea i hopukina ina whakatangihia te kauhau. 10 mēnā ka waiho wātea.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Tahora whakapuaki",
         "description": "Te wāhi e noho ai te pūrei whakapuaki: i raro i te kiriata, i te taha rānei i ngā mata whānui me te mata katoa. Ka taea e ngā ākonga te panoni mai i Tahora.",
         "options": {
           "below": "I raro i te kiriata",
           "side": "I te taha o te kiriata"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID papa kiriata",
-        "description": "Me whai anake ina neke atu i te kotahi te papa kiriata kei tētahi whārangi, kia rerekē tonu ai ngā hono kiriata"
+        "description": "Me whai anake ina neke atu i te kotahi te papa kiriata kei tētahi whārangi, kia rerekē tonu ai ngā hono kiriata",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Tukua te tikiake",
-        "description": "Whakaaturia he pātene tikiake mō te kōnae PowerPoint taketake i ngā mana kaipāho"
+        "description": "Whakaaturia he pātene tikiake mō te kōnae PowerPoint taketake i ngā mana kaipāho",
+        "property": "downloadable"
       }
     ]
   }

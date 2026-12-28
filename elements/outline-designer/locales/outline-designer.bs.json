@@ -138,5 +138,7 @@
   "undoAction": "Poništi: {action}",
   "undone": "Poništeno: {action}",
   "unlockedPage": "Otključana {title}",
-  "withSubpages": "s podstranicama ({count})"
+  "withSubpages": "s podstranicama ({count})",
+  "pageCountOne": "1 stranica",
+  "unpublished": "Neobjavljeno"
 }

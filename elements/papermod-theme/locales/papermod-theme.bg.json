@@ -8,5 +8,18 @@
   "search": "Търсене",
   "toggleDarkMode": "Превключване на тъмен режим",
   "pageNavigation": "Навигация в страницата",
-  "lastUpdated": "Последна актуализация"
+  "lastUpdated": "Последна актуализация",
+  "viewFullPhoto": "Преглед на цялата снимка",
+  "moreFrom": "Още от {title}",
+  "filterLinks": "Филтриране на връзките",
+  "noMatches": "Няма съвпадащи връзки.",
+  "slideLeft": "Предишен слайд",
+  "slideRight": "Следващ слайд",
+  "slideUp": "Едно ниво нагоре",
+  "slideDown": "Едно ниво надолу",
+  "slideCount": "Слайд {at} от {of}",
+  "linkedFrom": "Свързано от",
+  "linksTo": "Води към",
+  "noLinks": "Все още нищо.",
+  "connections": "Връзки"
 }

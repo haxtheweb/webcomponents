@@ -89,7 +89,7 @@
   "info": "Impormasyon",
   "comingSoon": "Malapit na",
   "systemSettings": "Mga setting ng system",
-  "systemSettingsDescription": "Mga kontrol sa antas ng system para sa runtime status, mga Kit, mga tema, mga pinapayagang block, mga integrasyon, mga default ng media, mga default ng pagsasaayos, at pandaigdigang custom code.",
+  "systemSettingsDescription": "Mga kontrol sa antas ng system para sa status ng runtime, mga Kit, tema, pinapayagang bloke, default sa media, default sa configuration, at pandaigdigang custom code.",
   "loadingSkeletonOptions": "Nilo-load ang mga opsyon ng Kit…",
   "dragDropSkeleton": "I-drag at i-drop ang isang JSON file ng Kit para idagdag ito sa mga Kit ng user.",
   "uploadEndpointUnavailable": "Hindi available ang upload endpoint para sa backend na ito.",

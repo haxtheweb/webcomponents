@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Thư viện ảnh",
-    "description": "Thư viện trình bày hình ảnh theo bố cục lưới, xếp gạch hoặc trình chiếu."
+    "description": "Thư viện ảnh trình bày hình ảnh theo bố cục lưới, xếp gạch, hàng đầy hoặc trình chiếu."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Chế độ hiển thị",
         "description": "Cách trình bày hình ảnh trong thư viện.",
         "options": {
           "grid": "Lưới",
           "masonry": "Xếp gạch",
+          "rows": "Hàng đầy",
           "gallery": "Thư viện ảnh"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Chỉ mục hiện hoạt",
-        "description": "Chỉ mục của hình ảnh bắt đầu ở chế độ thư viện ảnh."
+        "description": "Chỉ mục của hình ảnh bắt đầu ở chế độ thư viện ảnh.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Hình ảnh",
-        "description": "Hình ảnh trong thư viện. Không chỉnh sửa ở đây: dàn ý trang dùng nó để biết khối nào có thể thả vào bên trong."
+        "description": "Hình ảnh trong thư viện. Không chỉnh sửa ở đây: dàn ý trang dùng nó để biết khối nào có thể thả vào bên trong.",
+        "slot": ""
       }
     ]
   }

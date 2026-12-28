@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Swali",
-        "description": "Swali ambalo watumiaji watajibu."
+        "description": "Swali ambalo watumiaji watajibu.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Changanya",
-        "description": "Changanya majibu kwa nasibu."
+        "description": "Changanya majibu kwa nasibu.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Jibu moja",
-        "description": "Ruhusu jibu moja tu."
+        "description": "Ruhusu jibu moja tu.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Majibu"
+        "title": "Majibu",
+        "properties": [
+          {
+            "title": "Jibu",
+            "property": "label"
+          },
+          {
+            "title": "Sahihi",
+            "description": "Iwapo jibu hili ni sahihi.",
+            "property": "correct"
+          },
+          {
+            "title": "Picha",
+            "description": "Picha inayoonyeshwa pamoja na jibu hili.",
+            "property": "image"
+          },
+          {
+            "title": "Maandishi mbadala ya picha",
+            "description": "Maandishi mbadala ya picha.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Inayokunjika",
-        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika yaliyo kando yake."
+        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika yaliyo kando yake.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Anza ikiwa imekunjwa",
-        "description": "Inapokunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee."
+        "description": "Inapokunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Muundo wa kupanga alama",
-        "description": "OER Schema: muundo wa kupanga alama wa tathmini hii (k.m. pointi, herufi, asilimia, ukamilishaji)."
+        "description": "OER Schema: muundo wa kupanga alama wa tathmini hii (k.m. pointi, herufi, asilimia, ukamilishaji).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lengo la kujifunza",
-        "description": "OER Schema: lengo la kujifunza linalohusiana na tathmini hii."
+        "description": "OER Schema: lengo la kujifunza linalohusiana na tathmini hii.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jina la jaribio",
-        "description": "Jina la jaribio linalotumika kwa utambulisho wa xAPI katika mifumo ya uchanganuzi."
+        "description": "Jina la jaribio linalotumika kwa utambulisho wa xAPI katika mifumo ya uchanganuzi.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kozi",
-        "description": "OER Schema: kozi ambayo tathmini hii imekusudiwa."
+        "description": "OER Schema: kozi ambayo tathmini hii imekusudiwa.",
+        "property": "forCourse"
       }
     ]
   }

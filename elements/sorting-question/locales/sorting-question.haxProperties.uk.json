@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Запитання",
-        "description": "Заголовок питання."
+        "description": "Заголовок питання.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Макет",
         "description": "Список: відповіді розміщено рядками одна під одною. Картки із зображеннями: ряд карток із перенесенням, кожна зі своїм зображенням і кнопками переміщення раніше / пізніше.",
         "options": {
           "": "Список",
           "cards": "Картки із зображеннями"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Відповіді",
-        "description": "Порядок відповідей визначає правильну послідовність."
+        "description": "Порядок відповідей визначає правильну послідовність.",
+        "properties": [
+          {
+            "title": "Відповідь",
+            "property": "label"
+          },
+          {
+            "title": "Зображення",
+            "description": "Зображення, що показується з цією відповіддю.",
+            "property": "image"
+          },
+          {
+            "title": "Alt-текст зображення",
+            "description": "Альтернативний текст для зображення.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Згортний",
-        "description": "Показувати це запитання як рядок, що відкривається й закривається. Відкриття одного закриває інші згортні запитання поруч."
+        "description": "Показувати це запитання як рядок, що відкривається й закривається. Відкриття одного закриває інші згортні запитання поруч.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Починати згорнутим",
-        "description": "Якщо запитання згортне, починати із закритого рядка, у якому видно лише запитання та його статус."
+        "description": "Якщо запитання згортне, починати із закритого рядка, у якому видно лише запитання та його статус.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Формат оцінювання",
-        "description": "OER Schema: формат оцінювання для цього завдання (напр. бали, літера, відсоток, виконання)."
+        "description": "OER Schema: формат оцінювання для цього завдання (напр. бали, літера, відсоток, виконання).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Навчальна мета",
-        "description": "OER Schema: навчальна мета, пов'язана з цим завданням."
+        "description": "OER Schema: навчальна мета, пов'язана з цим завданням.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Назва тесту",
-        "description": "Назва тесту для ідентифікації xAPI в аналітичних системах."
+        "description": "Назва тесту для ідентифікації xAPI в аналітичних системах.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: курс, для якого призначене це завдання."
+        "description": "OER Schema: курс, для якого призначене це завдання.",
+        "property": "forCourse"
       }
     ]
   }

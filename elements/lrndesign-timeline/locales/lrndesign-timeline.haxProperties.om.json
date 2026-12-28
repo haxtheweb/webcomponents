@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Mata duree sarara yeroo",
-        "description": "Mata duree yeroo-tarreeffamaaf."
+        "description": "Mata duree yeroo-tarreeffamaaf.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Ibsa Yeroo-tarreeffamaa",
-        "description": "Barreeffama dirqama hin taane yeroo-tarreeffama ibsu."
+        "description": "Barreeffama dirqama hin taane yeroo-tarreeffama ibsu.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Taateewwan Yeroo-tarreeffamaa",
-        "description": "Taateewwan yeroo-tarreeffama keessaa"
+        "description": "Taateewwan yeroo-tarreeffama keessaa",
+        "properties": [
+          {
+            "title": "Mata duree taatee",
+            "description": "Mata duree taatee sanaa.",
+            "property": "heading"
+          },
+          {
+            "title": "Bal'ina taatee",
+            "description": "Barreeffama ijoo bal'ina taatee sanaa qabu.",
+            "property": "details"
+          },
+          {
+            "title": "Fakkii taatee",
+            "description": "Karaa fakkii.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Barruu alt fakkii taatee",
+            "description": "Barruu alt fakkii (dhaqqabamummaaf).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Halluu Calaqqee",
-        "description": "Halluu calaqqee filannoo."
+        "description": "Halluu calaqqee filannoo.",
+        "property": "accentColor"
       }
     ]
   }

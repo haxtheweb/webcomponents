@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titolo",
-        "description": "Titolo montrata en la temo kaj la unua titolo."
+        "description": "Titolo montrata en la temo kaj la unua titolo.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tipo",
         "description": "Vida kunteksta etikedo de la paĝo.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Esplori",
           "watch": "Spekti",
           "write": "Skribi"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Etikedoj",
-        "description": "Komo-apartigita listo de etikedoj."
+        "description": "Komo-apartigita listo de etikedoj.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Ligila URL",
-        "description": "Alidirekta URL montrata anstataŭ la paĝa enhavo."
+        "description": "Alidirekta URL montrata anstataŭ la paĝa enhavo.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Ligila celo",
         "description": "Malfermi ligilojn en la sama fenestro aŭ en nova fenestro.",
         "options": {
           "_self": "Sama fenestro",
           "_blank": "Nova fenestro"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Publikigita",
-        "description": "Vizitantoj vidas nur publikigitajn paĝojn. Malpublikigo kaŝas ĉi tiun paĝon kaj ĉiujn paĝojn sub ĝi de vizitantoj, ankaŭ en menuoj; ensalutintaj redaktantoj ankoraŭ vidas ĝin."
+        "description": "Vizitantoj vidas nur publikigitajn paĝojn. Malpublikigo kaŝas ĉi tiun paĝon kaj ĉiujn paĝojn sub ĝi de vizitantoj, ankaŭ en menuoj; ensalutintaj redaktantoj ankoraŭ vidas ĝin.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Kaŝi en menuo",
-        "description": "Ellasi ĉi tiun paĝon el menuoj kaj navigado. Male al malpublikigo, la paĝo restas publika kaj malfermiĝas por ĉiu ajn kun ĝia URL."
+        "description": "Ellasi ĉi tiun paĝon el menuoj kaj navigado. Male al malpublikigo, la paĝo restas publika kaj malfermiĝas por ĉiu ajn kun ĝia URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Ŝlosi paĝon",
-        "description": "Malhelpi ŝanĝojn al ĉi tiu paĝo (enhavo, publikiga stato, forigo) ĝis ĝi estos malŝlosita. Ne ŝanĝas, kiu povas vidi ĝin."
+        "description": "Malhelpi ŝanĝojn al ĉi tiu paĝo (enhavo, publikiga stato, forigo) ĝis ĝi estos malŝlosita. Ne ŝanĝas, kiu povas vidi ĝin.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Transpasi aŭtomatan slug",
-        "description": "Ŝlosi la slug kontraŭ aŭtomataj ĝisdatigoj laŭ titolo aŭ gepatro."
+        "description": "Ŝlosi la slug kontraŭ aŭtomataj ĝisdatigoj laŭ titolo aŭ gepatro.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Vojo",
-        "description": "URL-slug por ĉi tiu paĝo."
+        "description": "URL-slug por ĉi tiu paĝo.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Priskribo",
-        "description": "Priskribo uzata en kolektoj kaj serĉilo-optimumigo."
+        "description": "Priskribo uzata en kolektoj kaj serĉilo-optimumigo.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Aŭdvidaĵo",
-        "description": "Aŭdvidaĵo, kiu reprezentas la paĝon, uzata en kelkaj temoj kaj vidoj."
+        "description": "Aŭdvidaĵo, kiu reprezentas la paĝon, uzata en kelkaj temoj kaj vidoj.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Kaŝi paĝotitolon",
-        "description": "La paĝotitolo montriĝas defaŭlte. Kaŝu ĝin kiam la paĝo komenciĝas per sia propra titolo, ekzemple heroa sekcio."
-      },
-      {
-        "property": "icon",
-        "title": "Piktogramo",
-        "description": "Piktogramo asociita kun ĉi tiu paĝo en la retejo."
-      },
-      {
-        "property": "accentColor",
-        "title": "Akcenta koloro",
-        "description": "Koloro asociita kun ĉi tiu paĝo en la retejo."
-      },
-      {
-        "property": "noderefs",
-        "title": "Rilata enhavo",
-        "description": "Paĝoj rilataj al ĉi tiu paĝo."
-      },
-      {
-        "property": "parent",
-        "title": "Gepatro",
-        "description": "Vojo de la gepatra paĝo."
-      },
-      {
-        "property": "imageFraming",
         "title": "Kadrigo de la kapbildo",
-        "description": "Kiel la aŭdvidaĵo sidas en la kapbildo de la etoso je ĉiu ekrangrando, en etosoj kiuj montras ĝin kiel kapbildon."
+        "description": "Kiel la aŭdvidaĵo sidas en la kapbildo de la etoso je ĉiu ekrangrando, en etosoj kiuj montras ĝin kiel kapbildon.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Kaŝi paĝotitolon",
+        "description": "La paĝotitolo montriĝas defaŭlte. Kaŝu ĝin kiam la paĝo komenciĝas per sia propra titolo, ekzemple heroa sekcio.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Piktogramo",
+        "description": "Piktogramo asociita kun ĉi tiu paĝo en la retejo.",
+        "property": "icon"
+      },
+      {
+        "title": "Akcenta koloro",
+        "description": "Koloro asociita kun ĉi tiu paĝo en la retejo.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Rilata enhavo",
+        "description": "Paĝoj rilataj al ĉi tiu paĝo.",
+        "properties": [
+          {
+            "title": "Paĝo",
+            "description": "Rilata paĝo.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Enta tipo",
         "description": "Defaŭlte paĝo, krom se alie agordita.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomio",
           "taxonomyTerm": "Taksonomia termino",
           "region": "Regiono"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Paĝa temo",
-        "description": "Transpasi la temon nur por ĉi tiu paĝo."
+        "description": "Transpasi la temon nur por ĉi tiu paĝo.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Aŭtoro",
-        "description": "Uzantnomo de la lasta persono, kiu modifis ĉi tiun paĝon."
-      },
-      {
-        "property": "description",
-        "title": "Priskribo",
-        "description": "Priskribo uzata en kolektoj kaj por serĉilo-optimumigo."
-      },
-      {
-        "property": "icon",
-        "title": "Piktogramo",
-        "description": "Piktogramo asociita kun ĉi tiu paĝo en la retejo."
-      },
-      {
-        "property": "accentColor",
-        "title": "Akcenta koloro",
-        "description": "Koloro asociita kun ĉi tiu paĝo en la retejo."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Kaŝi en menuo",
-        "description": "Kaŝi ĉi tiun paĝon de menuoj, konservante ĝian URL."
-      },
-      {
-        "property": "order",
-        "title": "Ordo",
-        "description": "Ordo rilate al samnivelaj paĝoj."
+        "description": "Uzantnomo de la lasta persono, kiu modifis ĉi tiun paĝon.",
+        "property": "author"
       }
     ]
   }

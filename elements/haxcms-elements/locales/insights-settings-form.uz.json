@@ -1,0 +1,9 @@
+{
+  "save": "Saqlash",
+  "saving": "Saqlanmoqda…",
+  "useDefaults": "Standart qiymatlardan foydalanish",
+  "saved": "Saqlandi",
+  "saveFailed": "Bu sozlamalarni saqlab boʻlmadi.",
+  "wholeNumber": "{label}: {min} dan {max} gacha butun son",
+  "daysOption": "{n} kun"
+}

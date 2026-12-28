@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Bedriuwslokaasje",
+    "description": "It adres, in rûtekeppeling en in kaart. Folget it blok Bedriuwsgegevens."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kop",
+        "description": "Wurdt boppe it adres toand.",
+        "property": "heading"
+      },
+      {
+        "title": "Kaart fuortlitte",
+        "description": "Toan allinnich it adres en de rûtebeskriuwing.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

@@ -56,5 +56,7 @@
   "siteArchived": "سایټ آرشیف شو: {title}",
   "restoreSiteTitle": "{title} بېرته راګرځوئ؟",
   "restoreSiteMessage": "{title} بېرته ستاسو فعالو سایټونو ته ځي.",
-  "restoreSiteConfirm": "سایټ بېرته راوګرځوئ"
+  "restoreSiteConfirm": "سایټ بېرته راوګرځوئ",
+  "changeAddress": "پته بدله کړئ",
+  "siteAddressChanged": "پته بدله شوه: {title}"
 }

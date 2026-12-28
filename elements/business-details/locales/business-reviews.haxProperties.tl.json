@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Mga review ng negosyo",
+    "description": "Ang sinabi ng mga customer, magkakatabi, na may link sa lahat ng iyong review. Sumusunod sa bloke na Mga detalye ng negosyo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Heading",
+        "description": "Ipinapakita sa itaas ng mga review.",
+        "property": "heading"
+      }
+    ]
+  }
+}

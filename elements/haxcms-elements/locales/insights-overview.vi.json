@@ -56,8 +56,19 @@
   "folderFlagged": "Kiểm tra",
   "folderFlaggedLabel": "trang không nằm trong thư mục có tên",
   "noFolders": "Chưa có trang nào để nhóm.",
-  "laterTitle": "Sau này, với nhà cung cấp thông tin chi tiết phía máy chủ",
-  "laterHistory": "Kết quả đã lưu và lịch sử",
-  "laterSchedule": "Quét lại theo lịch",
-  "laterCli": "Cùng báo cáo đó từ dòng lệnh"
+  "laterTitle": "Sau này",
+  "laterHistory": "Các lần quét trước",
+  "laterSchedule": "Tự quét lại",
+  "laterCli": "Cùng báo cáo đó từ dòng lệnh",
+  "needsServer": "Cần máy chủ",
+  "pastScans": "Các lần quét trước",
+  "pastScansHint": "Tổng số của mỗi lần quét toàn trang web, mỗi ngày một lần",
+  "measureScore": "Tình trạng trang web",
+  "measureFix": "Kiểm tra trang: cần sửa",
+  "rescanLabel": "Quét lại",
+  "rescanHelp": "Chạy nền khi có người mở trang web này để sửa và lần quét trước đã cũ đến mức này.",
+  "rescanOff": "Chỉ khi tôi yêu cầu",
+  "rescanDay": "Sau một ngày",
+  "rescanWeek": "Sau một tuần",
+  "rescanMonth": "Sau 30 ngày"
 }

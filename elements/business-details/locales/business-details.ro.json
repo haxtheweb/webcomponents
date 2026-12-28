@@ -1,0 +1,15 @@
+{
+  "hours": "Program",
+  "visit": "Vizitează-ne",
+  "contact": "Contact",
+  "openUntil": "Deschis până la {time}",
+  "opensToday": "Închis, se deschide la {time}",
+  "opensTomorrow": "Închis, se deschide mâine la {time}",
+  "opensOn": "Închis, se deschide {day} la {time}",
+  "closed": "Închis",
+  "getDirections": "Obține indicații",
+  "mapOf": "Harta pentru {place}",
+  "nothingYet": "Adaugă un bloc Detalii despre afacere pe această pagină sau în subsol, iar detaliile vor apărea aici.",
+  "readReviews": "Citește recenziile noastre",
+  "readReviewsOn": "Citește recenziile noastre pe {site}"
+}

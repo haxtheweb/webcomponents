@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Hủy các thay đổi nhân vật?",
   "discardCharacterMessage": "Nhân vật của bạn có thay đổi chưa lưu. Đóng bây giờ sẽ giữ nguyên như cũ.",
   "discardChanges": "Hủy thay đổi",
-  "keepEditing": "Tiếp tục chỉnh sửa"
+  "keepEditing": "Tiếp tục chỉnh sửa",
+  "language": "Ngôn ngữ",
+  "workbenchLanguage": "Ngôn ngữ bàn làm việc",
+  "languageHelp": "Bàn làm việc dùng theo ngôn ngữ trình duyệt của bạn trừ khi bạn chọn một ngôn ngữ ở đây. Mỗi trang web giữ ngôn ngữ riêng, đặt trong cài đặt SEO của trang đó.",
+  "languageFollowing": "Đang theo ngôn ngữ trình duyệt của bạn.",
+  "useBrowserLanguage": "Dùng ngôn ngữ trình duyệt của tôi"
 }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ħinijiet tan-negozju",
+    "description": "Jekk hux miftuħ issa, u l-ġimgħa. Isegwi l-blokk Dettalji tan-negozju."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Intestatura",
+        "description": "Jidher fuq il-ħinijiet.",
+        "property": "heading"
+      },
+      {
+        "title": "Miftuħ jew magħluq issa biss",
+        "description": "Ħalli l-ġimgħa barra.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

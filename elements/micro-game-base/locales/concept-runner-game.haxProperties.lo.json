@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "ຫົວຂໍ້ພາລະກິດ"
+        "title": "ຫົວຂໍ້ພາລະກິດ",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "ພາລະກິດ",
-        "description": "ຂໍ້ຄວາມໃນໜ້າເລີ່ມຕົ້ນ."
+        "description": "ຂໍ້ຄວາມໃນໜ້າເລີ່ມຕົ້ນ.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "ແນວຄິດ",
-        "description": "ອັນດີຈັບ, ອັນບໍ່ດີໂດດຂ້າມ."
+        "description": "ອັນດີຈັບ, ອັນບໍ່ດີໂດດຂ້າມ.",
+        "properties": [
+          {
+            "title": "ຊື່",
+            "property": "label"
+          },
+          {
+            "title": "ດີ ຫຼື ບໍ່ດີ",
+            "options": {
+              "good": "ດີ",
+              "bad": "ບໍ່ດີ"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "ເປັນຫຍັງຈຶ່ງດີ ຫຼື ບໍ່ດີ",
+            "description": "ສະແດງເມື່ອຕົວລະຄອນພົບມັນ ແລະ ອີກຄັ້ງໃນການສະຫຼຸບ.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "ຄວາມຍາວການແລ່ນເປັນວິນາທີ",
-        "description": "ປະມານວ່າການແລ່ນໃຊ້ເວລາດົນເທົ່າໃດດ້ວຍຄວາມໄວປົກກະຕິ."
+        "description": "ປະມານວ່າການແລ່ນໃຊ້ເວລາດົນເທົ່າໃດດ້ວຍຄວາມໄວປົກກະຕິ.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "ຫຼັງເກມ",
-        "description": "ທາງເລືອກ. ແທນທີ່ກ່ອງສຳເນົາຄຳສັ່ງໃນແຜງສຸດທ້າຍດ້ວຍເນື້ອຫາຂອງທ່ານເອງ ເຊັ່ນ ຂັ້ນຕອນຕໍ່ໄປ ຫຼື ລິ້ງ."
+        "description": "ທາງເລືອກ. ແທນທີ່ກ່ອງສຳເນົາຄຳສັ່ງໃນແຜງສຸດທ້າຍດ້ວຍເນື້ອຫາຂອງທ່ານເອງ ເຊັ່ນ ຂັ້ນຕອນຕໍ່ໄປ ຫຼື ລິ້ງ.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "ປຸ່ມເພີ່ມເຕີມຫຼັງເກມ",
-        "description": "ທາງເລືອກ. ປຸ່ມ ຫຼື ລິ້ງທີ່ສະແດງຂ້າງ ຫຼິ້ນອີກ ໃນແຜງສຸດທ້າຍ."
+        "description": "ທາງເລືອກ. ປຸ່ມ ຫຼື ລິ້ງທີ່ສະແດງຂ້າງ ຫຼິ້ນອີກ ໃນແຜງສຸດທ້າຍ.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "ເມັດພັນຕົວລະຄອນ",
-        "description": "ຂໍ້ຄວາມໃດກໍໄດ້. ເມັດພັນດຽວກັນຈະສ້າງຕົວລະຄອນດຽວກັນສະເໝີ. ນີ້ແມ່ນເມັດພັນດຽວກັບທີ່ອາວາຕາ HAX ໃຊ້."
+        "description": "ຂໍ້ຄວາມໃດກໍໄດ້. ເມັດພັນດຽວກັນຈະສ້າງຕົວລະຄອນດຽວກັນສະເໝີ. ນີ້ແມ່ນເມັດພັນດຽວກັບທີ່ອາວາຕາ HAX ໃຊ້.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "ໃຊ້ຕົວລະຄອນຂອງຄົນທີ່ເຂົ້າສູ່ລະບົບ",
-        "description": "ເມື່ອມີຄົນເຂົ້າສູ່ລະບົບ HAX ຕົວລະຄອນຈະເບິ່ງຄືອາວາຕາຂອງເຂົາເຈົ້າເອງ. ຄົນອື່ນທັງໝົດຈະເຫັນເມັດພັນຂ້າງເທິງ."
+        "description": "ເມື່ອມີຄົນເຂົ້າສູ່ລະບົບ HAX ຕົວລະຄອນຈະເບິ່ງຄືອາວາຕາຂອງເຂົາເຈົ້າເອງ. ຄົນອື່ນທັງໝົດຈະເຫັນເມັດພັນຂ້າງເທິງ.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "ໝວກຕົວລະຄອນ",
         "options": {
           "none": "ບໍ່ມີ",
@@ -62,40 +80,41 @@
           "party": "ງານລ້ຽງ",
           "pirate": "ໂຈນສະຫຼັດ",
           "watermelon": "ໝາກໂມ"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "ຄະແນນຜ່ານ",
-        "description": "ຕົວເລກຈາກ 0 ເຖິງ 1. ສົ່ງພ້ອມເຫດການຄວາມຄືບໜ້າທີ່ສຳເລັດເປັນເກນຄວາມສຳເລັດ."
+        "description": "ຕົວເລກຈາກ 0 ເຖິງ 1. ສົ່ງພ້ອມເຫດການຄວາມຄືບໜ້າທີ່ສຳເລັດເປັນເກນຄວາມສຳເລັດ.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "ຫົວຂໍ້ຕອນຈົບ"
+        "title": "ຫົວຂໍ້ຕອນຈົບ",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "ຂໍ້ຄວາມຕອນຈົບ"
+        "title": "ຂໍ້ຄວາມຕອນຈົບ",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "ແຖວຢູ່ເໜືອຄຳສັ່ງ"
+        "title": "ແຖວຢູ່ເໜືອຄຳສັ່ງ",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "ຄຳສັ່ງທີ່ຈະສຳເນົາ"
+        "title": "ຄຳສັ່ງທີ່ຈະສຳເນົາ",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "ຊື່ເກມ",
-        "description": "ຕັ້ງຊື່ເກມນີ້ໃນເຫດການຄວາມຄືບໜ້າ ແລະ ມາກອັບ OER Schema."
+        "description": "ຕັ້ງຊື່ເກມນີ້ໃນເຫດການຄວາມຄືບໜ້າ ແລະ ມາກອັບ OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID ເກມ",
-        "description": "ທາງເລືອກ. ແຍກເກມນີ້ອອກຈາກເກມອື່ນໃນໜ້າໃນເຫດການຄວາມຄືບໜ້າ."
+        "description": "ທາງເລືອກ. ແຍກເກມນີ້ອອກຈາກເກມອື່ນໃນໜ້າໃນເຫດການຄວາມຄືບໜ້າ.",
+        "property": "gameId"
       }
     ]
   }

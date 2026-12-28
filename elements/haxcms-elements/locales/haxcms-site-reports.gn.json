@@ -19,5 +19,7 @@
   "noScreen": "Ko mba'erechaha ndaipóri gueteri.",
   "scannedKept": "Ojehesa'ỹijo {pages} kuatiarogue nde kundahárape {when}. Ko marandu ndojeñongatúi; nde ñanduti renda kuatia'i oñongatu kuatiarogue ñehesa'ỹijo.",
   "scannedOneKept": "Ojehesa'ỹijo 1 kuatiarogue nde kundahárape {when}. Ko marandu ndojeñongatúi; nde ñanduti renda kuatia'i oñongatu kuatiarogue ñehesa'ỹijo.",
-  "pageCheckTotals": "Ko'ã kuatiarogue ñehesa'ỹijo, nde ñanduti renda kuatia'i oipapáva: {fix} oñemyatyrõva'erã, {check} ojehechajeyva'erã"
+  "pageCheckTotals": "Ko'ã kuatiarogue ñehesa'ỹijo, nde ñanduti renda kuatia'i oipapáva: {fix} oñemyatyrõva'erã, {check} ojehechajeyva'erã",
+  "scannedSaved": "Ojehechapa {pages} kuatiarogue ne kundahára-pe {when}. Papapypaha oñeñongatu ko tenda jehechajey ymaguarépe.",
+  "scannedOneSaved": "Ojehechapa 1 kuatiarogue ne kundahára-pe {when}. Papapypaha oñeñongatu ko tenda jehechajey ymaguarépe."
 }

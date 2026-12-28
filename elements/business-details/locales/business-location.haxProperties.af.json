@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Besigheidsligging",
+    "description": "Die adres, ’n aanwysingskakel en ’n kaart. Volg die Besigheidsbesonderhede-blok."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Opskrif",
+        "description": "Word bo die adres gewys.",
+        "property": "heading"
+      },
+      {
+        "title": "Laat die kaart weg",
+        "description": "Wys net die adres en aanwysings.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

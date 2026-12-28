@@ -149,5 +149,10 @@
   "yesterday": "پرون",
   "restoreRecordedMessage": "د پاڼې بیاکتنه بېرته راوګرځول شوه: {title}، د {when} نسخه",
   "savedWithOtherPages": "د نورو پاڼو د بدلونونو سره یوځای خوندي شو",
-  "pageNotInSite": "هغه پاڼه چې نور په سایټ کې نشته"
+  "pageNotInSite": "هغه پاڼه چې نور په سایټ کې نشته",
+  "opFile": "د فایل بدلون",
+  "addedWordsOne": "+۱ کلمه",
+  "removedWordsOne": "−۱ کلمه",
+  "addedLinesOne": "+۱ کرښه",
+  "removedLinesOne": "−۱ کرښه"
 }

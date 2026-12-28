@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "要计数到的数字"
+        "title": "要计数到的数字",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "数字前"
+        "title": "数字前",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "数字后"
+        "title": "数字后",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "用文字代替数字"
+        "title": "千位分隔符（例如逗号）",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "统计的内容"
+        "title": "用文字代替数字",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud 上的故事地址（stories/ee450a19）"
+        "title": "统计的内容",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud 上的故事地址（stories/ee450a19）",
+        "property": "story"
       }
     ]
   }

@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Jautājums",
-        "description": "Ko izglītojamajiem jāatrod tekstā."
+        "description": "Ko izglītojamajiem jāatrod tekstā.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Aktivitāte",
         "description": "Atzīmēt pierādījumus: izglītojamie pielīmē katru karodziņu blakus tā pierādījumam. Atlasīt vienu: izglītojamie izvēlas vienīgo fragmentu, kas vislabāk atbild uz jautājumu.",
         "options": {
           "flag": "Atzīmēt pierādījumus",
           "one": "Atlasīt vienu"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Izglītojamie atlasa",
         "description": "Uz ko izglītojamais norāda tekstā. Attēlus vienmēr var atlasīt.",
         "options": {
           "sentence": "Teikumi",
           "paragraph": "Rindkopas",
           "figure": "Tikai attēli"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Karodziņi",
-        "description": "Etiķetes, ko izglītojamie novieto. Bloka izvēlnē izmantojiet “Atzīmēt atbildes”, lai izvēlētos, kur jāliek katra."
+        "description": "Etiķetes, ko izglītojamie novieto. Bloka izvēlnē izmantojiet “Atzīmēt atbildes”, lai izvēlētos, kur jāliek katra.",
+        "properties": [
+          {
+            "title": "Karogs",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Teksts",
-        "description": "Teksts, ar kuru strādā izglītojamie. Jebkāds HTML: virsraksti, rindkopas, saraksti un attēli."
+        "description": "Teksts, ar kuru strādā izglītojamie. Jebkāds HTML: virsraksti, rindkopas, saraksti un attēli.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Mēģinājumi",
-        "description": "Cik reizes izglītojamais var pārbaudīt. 0 nozīmē neierobežoti."
+        "description": "Cik reizes izglītojamais var pārbaudīt. 0 nozīmē neierobežoti.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Salokāms",
-        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, tiek aizvērti pārējie blakus esošie salokāmie jautājumi."
+        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, tiek aizvērti pārējie blakus esošie salokāmie jautājumi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Sākt salocītu",
-        "description": "Kad ir salokāms, sākt kā aizvērtu rindu, kurā redzams tikai jautājums un tā statuss."
+        "description": "Kad ir salokāms, sākt kā aizvērtu rindu, kurā redzams tikai jautājums un tā statuss.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vērtēšanas formāts",
-        "description": "OER Schema: šī vērtējuma formāts (piem., punkti, burts, procenti, izpilde)."
+        "description": "OER Schema: šī vērtējuma formāts (piem., punkti, burts, procenti, izpilde).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mācību mērķis",
-        "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis."
+        "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testa nosaukums",
-        "description": "Testa nosaukums, ko nodod xAPI vidēm šī elementa identificēšanai"
+        "description": "Testa nosaukums, ko nodod xAPI vidēm šī elementa identificēšanai",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurss",
-        "description": "OER Schema: kurss, kuram paredzēts šis vērtējums."
+        "description": "OER Schema: kurss, kuram paredzēts šis vērtējums.",
+        "property": "forCourse"
       }
     ]
   }

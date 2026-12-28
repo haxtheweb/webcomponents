@@ -63,5 +63,10 @@
   "comingSoon": "Dhiheenyatti dhufa",
   "trendsTitle": "Adeemsa",
   "trendsBody": "Jechoota fi fuulota yeroo keessa, fi waan sakatta'iinsa dhumaa booda jijjiirame.",
-  "byTopPageHint": "Fuulota gubbaa outline irra jiran, waan jala isaanii jiru hunda waliin"
+  "byTopPageHint": "Fuulota gubbaa outline irra jiran, waan jala isaanii jiru hunda waliin",
+  "needsServer": "Sarvarii barbaada",
+  "trendsHint": "Jijjiiramoota sakatta'iinsa marsariitii guutuu gidduu, guyyaatti tokko",
+  "measurePages": "Fuulota",
+  "measureWords": "Jechoota",
+  "measureParagraphs": "Keeyyatoota"
 }

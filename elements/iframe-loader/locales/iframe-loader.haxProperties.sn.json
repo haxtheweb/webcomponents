@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL yeZviwanikwa",
-        "description": "Kero yepeji rewebhu rekuisa mukati."
+        "description": "Kero yepeji rewebhu rekuisa mukati.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Kureba",
-        "description": "Kureba kwepeji rakaiswa mukati."
+        "description": "Kureba kwepeji rakaiswa mukati.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Upamhi",
-        "description": "Upamhi hwepeji rakaiswa mukati."
+        "description": "Upamhi hwepeji rakaiswa mukati.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Faira remupakuri welab",
+        "description": "Kune lab yepabrowser: faira remupakuri, kero inopera ne /.well-known/lab-supplier.json. Wozoshandisa Tarisa malab mubhuroko kusarudza imwe. Vadzidzi vanoona zvinodiwa nelab voitanga vega.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Inozadzwa kana wasarudza lab mubhuroko.",
+        "property": "lab"
+      },
+      {
+        "title": "Vhezheni yelab",
+        "description": "Chengeta lab pavhezheni imwe, se1.2.0. Siya pasina chinhu kuti ushandise vhezheni yayo yazvino.",
+        "property": "version"
+      },
+      {
         "title": "Bvumira mafomu",
-        "description": "Rega peji yakaiswa mukati itumire mafomu."
+        "description": "Rega peji yakaiswa mukati itumire mafomu.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Bvumira mawindo anoputika",
-        "description": "Rega peji yakaiswa mukati ivhure mawindo anoputika nematebhu matsva."
+        "description": "Rega peji yakaiswa mukati ivhure mawindo anoputika nematebhu matsva.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Bvumira mabhokisi enhaurirano",
-        "description": "Rega peji yakaiswa mukati iratidze mabhokisi eyambiro, esimbiso neekudhinda."
+        "description": "Rega peji yakaiswa mukati iratidze mabhokisi eyambiro, esimbiso neekudhinda.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Bvumira kudhawunirodha",
-        "description": "Rega peji yakaiswa mukati idhawunirodhe mafaira."
+        "description": "Rega peji yakaiswa mukati idhawunirodhe mafaira.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Bvumira maapp ari pakombiyuta iyi",
-        "description": "Rega peji yakaiswa mukati ikumbire kusvika kumaapp ari pakombiyuta kana network yemushanyi, akadai seAI yepedyo. Browser inotanga kubvunza mushanyi."
+        "description": "Rega peji yakaiswa mukati ikumbire kusvika kumaapp ari pakombiyuta kana network yemushanyi, akadai seAI yepedyo. Browser inotanga kubvunza mushanyi.",
+        "property": "localNetwork"
       }
     ]
   }

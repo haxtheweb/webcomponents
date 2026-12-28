@@ -37,6 +37,7 @@
   "schema": "Skemakontrakten",
   "rel": "Relaasjes",
   "dragHint": "Sleep om te ferskowen · knyp of Ctrl + skowe om te zoomen",
+  "tileKeys": "Mei de pylktoetsen geane jo fan tegel nei tegel",
   "prerelease": "Foarútjefte",
   "planned": "Pland",
   "gap": "Gat",

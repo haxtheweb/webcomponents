@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Título",
-        "description": "La consigna que se muestra en la cabecera, por ejemplo: Relaciona el término con su función."
+        "description": "La consigna que se muestra en la cabecera, por ejemplo: Relaciona el término con su función.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Parejas",
-        "description": "Cada pareja son dos cartas que van juntas, normalmente un término y su significado. Cada lado necesita texto, una imagen o ambos."
+        "description": "Cada pareja son dos cartas que van juntas, normalmente un término y su significado. Cada lado necesita texto, una imagen o ambos.",
+        "properties": [
+          {
+            "title": "Texto de la primera carta",
+            "description": "Por ejemplo, el término.",
+            "property": "a"
+          },
+          {
+            "title": "Imagen de la primera carta",
+            "description": "Imagen pequeña opcional.",
+            "property": "aImage"
+          },
+          {
+            "title": "Descripción de la imagen de la primera carta",
+            "description": "Texto alternativo de la imagen. Necesario cuando la carta no tiene texto.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Texto de la segunda carta",
+            "description": "Por ejemplo, el significado.",
+            "property": "b"
+          },
+          {
+            "title": "Imagen de la segunda carta",
+            "description": "Imagen pequeña opcional.",
+            "property": "bImage"
+          },
+          {
+            "title": "Descripción de la imagen de la segunda carta",
+            "description": "Texto alternativo de la imagen. Necesario cuando la carta no tiene texto.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Color de acento",
-        "description": "Color opcional para la etiqueta de la cabecera, el reverso de las cartas y el botón."
+        "description": "Color opcional para la etiqueta de la cabecera, el reverso de las cartas y el botón.",
+        "property": "accentColor"
       }
     ]
   }

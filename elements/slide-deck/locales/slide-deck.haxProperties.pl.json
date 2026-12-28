@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifest prezentacji",
-        "description": "Upuść plik .pptx, a zostanie automatycznie przekonwertowany na pokaz slajdów. Pole zostanie ustawione na ścieżkę do utworzonego pliku deck.json."
+        "description": "Upuść plik .pptx, a zostanie automatycznie przekonwertowany na pokaz slajdów. Pole zostanie ustawione na ścieżkę do utworzonego pliku deck.json.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narracja",
-        "description": "Nagraj lub prześlij to, co mówisz do każdego slajdu, z opcjonalnym plikiem napisów WebVTT. Pozostaw slajd pusty, jeśli nie wymaga wyjaśnień."
+        "description": "Nagraj lub prześlij to, co mówisz do każdego slajdu, z opcjonalnym plikiem napisów WebVTT. Pozostaw slajd pusty, jeśli nie wymaga wyjaśnień.",
+        "properties": [
+          {
+            "title": "Slajd",
+            "property": "title"
+          },
+          {
+            "title": "Dźwięk",
+            "description": "Nagraj tutaj lub prześlij plik mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Plik napisów (WebVTT)",
+            "description": "Opcjonalnie: napisy z kodami czasowymi z pliku .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekundy na slajdach bez narracji",
-        "description": "Jak długo slajd bez nagrania pozostaje wyświetlany podczas odtwarzania wykładu. 10, gdy pole jest puste."
+        "description": "Jak długo slajd bez nagrania pozostaje wyświetlany podczas odtwarzania wykładu. 10, gdy pole jest puste.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Układ narracji",
         "description": "Gdzie znajduje się odtwarzacz narracji: pod slajdem lub obok niego na szerokich ekranach i w trybie pełnoekranowym. Uczący się mogą to zmienić w menu Układ.",
         "options": {
           "below": "Pod slajdem",
           "side": "Obok slajdu"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Identyfikator prezentacji",
-        "description": "Potrzebne tylko, gdy strona zawiera więcej niż jedną prezentację, aby linki do slajdów były odrębne"
+        "description": "Potrzebne tylko, gdy strona zawiera więcej niż jedną prezentację, aby linki do slajdów były odrębne",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Zezwól na pobieranie",
-        "description": "Pokaż przycisk pobierania oryginalnego pliku PowerPoint w elementach sterujących odtwarzacza"
+        "description": "Pokaż przycisk pobierania oryginalnego pliku PowerPoint w elementach sterujących odtwarzacza",
+        "property": "downloadable"
       }
     ]
   }

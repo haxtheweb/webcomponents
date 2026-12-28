@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Tarree gatii",
+    "description": "Waantotaa fi gatii isaanii, akka meenuu maxxanfameetti qindaa'an."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Mata duree",
+        "description": "Maqaa kutaa tarree kanaa, kan akka Piizaa.",
+        "property": "heading"
+      },
+      {
+        "title": "Sarara mata duree jalaa",
+        "description": "Waan dhugaa waan isa keessa jiru hundaaf, kan akka Piizaan hundi inchii 14 dha.",
+        "property": "intro"
+      },
+      {
+        "title": "Utubaawwan",
+        "description": "Iskiriinii bal'aa irratti utubaawwan lama.",
+        "options": {
+          "1": "Tokko",
+          "2": "Lama"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

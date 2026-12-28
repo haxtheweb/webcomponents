@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "任务标题"
+        "title": "任务标题",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "任务",
-        "description": "开始画面上显示个提示词。告诉玩家这趟旅程是做啥个。"
+        "description": "开始画面上显示个提示词。告诉玩家这趟旅程是做啥个。",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "概念",
-        "description": "每个概念是一间有怪物个屋。"
+        "description": "每个概念是一间有怪物个屋。",
+        "properties": [
+          {
+            "title": "名字",
+            "property": "label"
+          },
+          {
+            "title": "解锁以后显示个短句",
+            "property": "link"
+          },
+          {
+            "title": "伊是啥",
+            "description": "房子解锁个辰光搭复习列表里会显示。",
+            "property": "text"
+          },
+          {
+            "title": "问题",
+            "description": "概念寻着侬个辰光问个问题。空辣就问哪条描述是讲伊个。",
+            "property": "question"
+          },
+          {
+            "title": "选项，一行一个",
+            "description": "拿对个答案放辣头一行。游戏会打乱次序。",
+            "property": "choices"
+          },
+          {
+            "title": "答错以后个提示",
+            "property": "hint"
+          },
+          {
+            "title": "了解更多个链接",
+            "description": "可以勿填。用 https:// 或者 / 开头",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "中间标签",
-        "description": "所有概念合起来个那个想法。"
+        "description": "所有概念合起来个那个想法。",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "游戏结束后",
-        "description": "可选。用侬自家个内容，比方下一步或者链接，换掉结束面板上个复制提示词框。"
+        "description": "可选。用侬自家个内容，比方下一步或者链接，换掉结束面板上个复制提示词框。",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "游戏结束后个额外按钮",
-        "description": "可选。勒结束面板上「再玩一遍」旁边显示个按钮或者链接。"
+        "description": "可选。勒结束面板上「再玩一遍」旁边显示个按钮或者链接。",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "爱心",
-        "description": "概念逃脱之前个错误答案。"
+        "description": "概念逃脱之前个错误答案。",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "角色种子",
-        "description": "随便啥文字。同样个种子永远生成同样个角色。这搭 HAX 头像用个是同一个种子。"
+        "description": "随便啥文字。同样个种子永远生成同样个角色。这搭 HAX 头像用个是同一个种子。",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "用已登录个人个角色",
-        "description": "有人登录 HAX 个辰光，角色看上去像伊自家个头像。其他人看到个是上头个种子。"
+        "description": "有人登录 HAX 个辰光，角色看上去像伊自家个头像。其他人看到个是上头个种子。",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "角色帽子",
         "options": {
           "none": "呒没",
@@ -67,37 +100,38 @@
           "party": "派对",
           "pirate": "海盗",
           "watermelon": "西瓜"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "结束标题"
+        "title": "结束标题",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "结束消息"
+        "title": "结束消息",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "提示词上头一行",
-        "description": "留空就用默认个一行。"
+        "description": "留空就用默认个一行。",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "要复制个提示词",
-        "description": "带复制按钮显示勒结束面板上。清空就隐藏这个框。"
+        "description": "带复制按钮显示勒结束面板上。清空就隐藏这个框。",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "游戏名称",
-        "description": "勒进度事件同 OER Schema 标记里给这个游戏命名。"
+        "description": "勒进度事件同 OER Schema 标记里给这个游戏命名。",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "游戏 ID",
-        "description": "可选。勒进度事件里，让这个游戏同页面上其他游戏区分开来。"
+        "description": "可选。勒进度事件里，让这个游戏同页面上其他游戏区分开来。",
+        "property": "gameId"
       }
     ]
   }

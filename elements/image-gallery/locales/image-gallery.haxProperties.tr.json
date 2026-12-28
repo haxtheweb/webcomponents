@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Görsel Galerisi",
-    "description": "Görselleri ızgara, duvar örgüsü veya slayt gösterisi düzenlerinde sunan bir galeri."
+    "description": "Görselleri ızgara, döşeme, tam satır veya slayt gösterisi düzeninde sunan bir galeri."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Görüntüleme modu",
         "description": "Görsellerin galeride nasıl sunulacağı.",
         "options": {
           "grid": "Izgara",
           "masonry": "Duvar örgüsü",
+          "rows": "Tam satırlar",
           "gallery": "Galeri"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Etkin dizin",
-        "description": "Galeri modunda başlanacak etkin görselin dizini."
+        "description": "Galeri modunda başlanacak etkin görselin dizini.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Görseller",
-        "description": "Galerideki görseller. Burada düzenlenmez: sayfa ana hattı, içine hangi blokların bırakılabileceğini bilmek için bunu kullanır."
+        "description": "Galerideki görseller. Burada düzenlenmez: sayfa ana hattı, içine hangi blokların bırakılabileceğini bilmek için bunu kullanır.",
+        "slot": ""
       }
     ]
   }

@@ -59,5 +59,13 @@
   "titleGeneric": "Všeobecný",
   "titleOk": "Vyzerá v poriadku",
   "filesList": "Zoznam súborov stránky",
-  "inFilesList": "V zozname súborov stránky"
+  "inFilesList": "V zozname súborov stránky",
+  "rebuilding": "Zostavuje sa nanovo…",
+  "rebuildDone": "Zostavené nanovo. Zmenené stránky: {n}.",
+  "rebuildDoneOne": "Zostavené nanovo. Zmenila sa 1 stránka.",
+  "rebuildSame": "Zoznamy na všetkých stránkach už boli správne.",
+  "rebuildFailed": "Index sa nepodarilo zostaviť nanovo.",
+  "minutesNote": "{n} z {total} videí na YouTube",
+  "minutesNotAsked": "Videá na YouTube zatiaľ nezistené",
+  "noYoutube": "Žiadne videá na YouTube na zistenie"
 }

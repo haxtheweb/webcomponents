@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "اصطلاح",
-        "description": "اهو لفظ يا جملو جنهن تي پڙهندڙ ان جي وصف ڏسڻ لاءِ ڪلڪ ڪن ٿا."
+        "description": "اهو لفظ يا جملو جنهن تي پڙهندڙ ان جي وصف ڏسڻ لاءِ ڪلڪ ڪن ٿا.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "تعريف",
-        "description": "اصطلاح تي ڪلڪ ڪرڻ وقت ڏيکاريل تعريف."
+        "description": "اصطلاح تي ڪلڪ ڪرڻ وقت ڏيکاريل تعريف.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "پاپ اوور",
-        "description": "تعريف ان لائن بدران پاپ اوور ۾ ڏيکاريو."
+        "description": "تعريف ان لائن بدران پاپ اوور ۾ ڏيکاريو.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "لنڪون",
-        "description": "هن اصطلاح سان لاڳاپيل اضافي لنڪن جي لسٽ."
+        "description": "هن اصطلاح سان لاڳاپيل اضافي لنڪن جي لسٽ.",
+        "properties": [
+          {
+            "title": "لنڪ جو عنوان",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

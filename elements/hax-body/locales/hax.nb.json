@@ -152,6 +152,8 @@
   "typeForQuickActions": "Skriv '/' for hurtighandlinger",
   "addBlockHere": "Legg til en blokk her (/)",
   "leaveEditingHint": "Redigering. Tab rykker inn tekst. For å forlate redigeringsområdet, trykk Escape og deretter Tab.",
+  "blockAdded": "{block} lagt til",
+  "blocksAdded": "Blokker lagt til: {count}",
   "uploadSuccessful": "Opplastingen var vellykket!",
   "cantHandleLinkType": "Beklager, HAX vet ikke hvordan den lenketypen skal håndteres ennå.",
   "pickHowToPresent": "Velg hvordan denne {type} skal presenteres",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Malen «{title}» er lagret med 1 fil ({where})",
   "templateSavedInWithFiles": "Malen «{title}» er lagret med {count} filer ({where})",
   "templateSavedInWithoutFiles": "Malen «{title}» er lagret ({where}), men ikke filene: {message}",
-  "uploadTooLarge": "filen er {size} MB, og dette nettstedet tar imot filer på opptil {max} MB"
+  "uploadTooLarge": "filen er {size} MB, og dette nettstedet tar imot filer på opptil {max} MB",
+  "whatShouldHappenWithImages": "Hva skal skje med disse bildene?",
+  "imagesDropCancelled": "Bildene ble lastet opp til filene på nettstedet, men ikke satt inn på siden.",
+  "noBlocksMatch": "Ingen blokker samsvarer med «{text}»",
+  "blocksShown": "Blokker vist: {count}",
+  "openFolderTitle": "Åpne mappe",
+  "openFolder": "Åpne mappen {name}",
+  "folderEmpty": "Denne mappen er tom. Slipp filer ovenfor for å laste dem opp hit.",
+  "folderFiles": "{n} filer",
+  "uploadToFolder": "Last opp til mappen"
 }

@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "ይህ አሳሽ ለ{title} ያቆያቸው አርትዖቶች ይወገዳሉ። የተቀመጠው ገጽ እንዳለ ይቆያል።",
   "keptEditsDiscarded": "የ{title} ያልተቀመጡ አርትዖቶች ተጥለዋል",
   "pageNotSaved": "ይህ ገጽ አልተቀመጠም፦ አገልጋዩ ሊያስቀምጠው አልቻለም። አርትዖቶችዎ በዚህ አሳሽ ውስጥ ተቀምጠዋል።",
-  "pageNotSavedReason": "ይህ ገጽ አልተቀመጠም፦ {reason} አርትዖቶችዎ በዚህ አሳሽ ውስጥ ተቀምጠዋል።"
+  "pageNotSavedReason": "ይህ ገጽ አልተቀመጠም፦ {reason} አርትዖቶችዎ በዚህ አሳሽ ውስጥ ተቀምጠዋል።",
+  "createdPages": "{count} ገጾች ተፈጥረዋል",
+  "pageMovedUp": "ገጹ ወደ ላይ ተንቀሳቅሷል",
+  "pageMovedDown": "ገጹ ወደ ታች ተንቀሳቅሷል",
+  "pageMovedIn": "ገጹ አንድ ደረጃ ወደ ውስጥ ተንቀሳቅሷል",
+  "pageMovedOut": "ገጹ አንድ ደረጃ ወደ ውጭ ተንቀሳቅሷል",
+  "pageMoved": "ገጹ ተንቀሳቅሷል",
+  "regionsNotShown": "{theme} እነዚህን ክልሎች አያሳይም፦ {regions}። በውስጣቸው ያለው ይጠበቃል፣ እነሱ ባሉት ገጽታ ውስጥም እንደገና ይታያል።",
+  "seeRegions": "ክልሎቹን ተመልከት"
 }

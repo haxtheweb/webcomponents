@@ -63,5 +63,10 @@
   "comingSoon": "곧 제공 예정",
   "trendsTitle": "추세",
   "trendsBody": "시간에 따른 단어 및 페이지 수와 마지막 검사 이후 변경 사항.",
-  "byTopPageHint": "개요 최상위 페이지와 그 아래의 모든 항목"
+  "byTopPageHint": "개요 최상위 페이지와 그 아래의 모든 항목",
+  "needsServer": "서버 필요",
+  "trendsHint": "하루에 한 번 하는 전체 사이트 검사 간의 변화",
+  "measurePages": "페이지",
+  "measureWords": "단어",
+  "measureParagraphs": "단락"
 }

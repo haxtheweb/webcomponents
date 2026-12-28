@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "De bewurkings dy't dizze browser foar {title} bewarre hat, wurde fuorthelle. De bewarre side bliuwt sa't se is.",
   "keptEditsDiscarded": "De net-bewarre bewurkings oan {title} fuortsmiten",
   "pageNotSaved": "Dizze side is net bewarre: de server koe it net bewarje. Jo bewurkings wurde yn dizze browser bewarre.",
-  "pageNotSavedReason": "Dizze side is net bewarre: {reason} Jo bewurkings wurde yn dizze browser bewarre."
+  "pageNotSavedReason": "Dizze side is net bewarre: {reason} Jo bewurkings wurde yn dizze browser bewarre.",
+  "createdPages": "{count} siden makke",
+  "pageMovedUp": "Side omheech ferpleatst",
+  "pageMovedDown": "Side omleech ferpleatst",
+  "pageMovedIn": "Side in nivo djipper ferpleatst",
+  "pageMovedOut": "Side in nivo heger ferpleatst",
+  "pageMoved": "Side ferpleatst",
+  "regionsNotShown": "{theme} toant dizze regio's net: {regions}. De ynhâld dêrfan bliuwt bewarre en ferskynt wer yn in tema dat se hat.",
+  "seeRegions": "Regio's besjen"
 }

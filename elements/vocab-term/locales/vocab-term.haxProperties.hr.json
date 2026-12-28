@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Pojam",
-        "description": "Riječ ili izraz koji čitatelji kliknu da vide definiciju."
+        "description": "Riječ ili izraz koji čitatelji kliknu da vide definiciju.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definicija",
-        "description": "Definicija prikazana kada se klikne pojam."
+        "description": "Definicija prikazana kada se klikne pojam.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Skočni okvir",
-        "description": "Prikaži definiciju u skočnom okviru umjesto unutar teksta."
+        "description": "Prikaži definiciju u skočnom okviru umjesto unutar teksta.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Poveznice",
-        "description": "Popis dodatnih poveznica povezanih s ovim pojmom."
+        "description": "Popis dodatnih poveznica povezanih s ovim pojmom.",
+        "properties": [
+          {
+            "title": "Naslov poveznice",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

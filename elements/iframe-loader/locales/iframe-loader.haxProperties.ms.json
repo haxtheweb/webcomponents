@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL Sumber",
-        "description": "Alamat halaman web untuk dibenamkan."
+        "description": "Alamat halaman web untuk dibenamkan.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Ketinggian",
-        "description": "Ketinggian halaman terbenam."
+        "description": "Ketinggian halaman terbenam.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Lebar",
-        "description": "Lebar halaman terbenam."
+        "description": "Lebar halaman terbenam.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fail pembekal makmal",
+        "description": "Untuk makmal pelayar: fail pembekal, iaitu alamat yang berakhir dengan /.well-known/lab-supplier.json. Kemudian gunakan Semak makmal dalam blok untuk memilih satu. Pelajar melihat apa yang diperlukan makmal dan memulakannya sendiri.",
+        "property": "manifest"
+      },
+      {
+        "title": "Makmal",
+        "description": "Diisi apabila anda memilih makmal dalam blok.",
+        "property": "lab"
+      },
+      {
+        "title": "Versi makmal",
+        "description": "Kekalkan makmal pada satu versi, seperti 1.2.0. Biarkan kosong untuk versi semasanya.",
+        "property": "version"
+      },
+      {
         "title": "Benarkan borang",
-        "description": "Benarkan halaman terbenam menghantar borang."
+        "description": "Benarkan halaman terbenam menghantar borang.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Benarkan tetingkap timbul",
-        "description": "Benarkan halaman terbenam membuka tetingkap timbul dan tab baharu."
+        "description": "Benarkan halaman terbenam membuka tetingkap timbul dan tab baharu.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Benarkan dialog",
-        "description": "Benarkan halaman terbenam memaparkan dialog amaran, pengesahan dan cetak."
+        "description": "Benarkan halaman terbenam memaparkan dialog amaran, pengesahan dan cetak.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Benarkan muat turun",
-        "description": "Benarkan halaman terbenam memuat turun fail."
+        "description": "Benarkan halaman terbenam memuat turun fail.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Benarkan aplikasi pada komputer ini",
-        "description": "Benarkan halaman terbenam meminta untuk mencapai aplikasi pada komputer atau rangkaian pelawat sendiri, seperti AI setempat. Pelayar akan bertanya kepada pelawat dahulu."
+        "description": "Benarkan halaman terbenam meminta untuk mencapai aplikasi pada komputer atau rangkaian pelawat sendiri, seperti AI setempat. Pelayar akan bertanya kepada pelawat dahulu.",
+        "property": "localNetwork"
       }
     ]
   }

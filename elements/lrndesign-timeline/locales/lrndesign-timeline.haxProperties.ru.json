@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Название хронологии",
-        "description": "Название временной шкалы."
+        "description": "Название временной шкалы.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Описание временной шкалы",
-        "description": "Необязательный текст, описывающий временную шкалу."
+        "description": "Необязательный текст, описывающий временную шкалу.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "События временной шкалы",
-        "description": "События на временной шкале"
+        "description": "События на временной шкале",
+        "properties": [
+          {
+            "title": "Заголовок события",
+            "description": "Заголовок этого события.",
+            "property": "heading"
+          },
+          {
+            "title": "Подробности события",
+            "description": "Основной текст с подробностями о событии.",
+            "property": "details"
+          },
+          {
+            "title": "Изображение события",
+            "description": "Путь к изображению.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Альтернативный текст изображения события",
+            "description": "Альтернативный текст изображения (для доступности).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Акцентный цвет",
-        "description": "Необязательный акцентный цвет."
+        "description": "Необязательный акцентный цвет.",
+        "property": "accentColor"
       }
     ]
   }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ubicación del negocio",
+    "description": "La dirección, un enlace para llegar y un mapa. Sigue el bloque de datos del negocio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Encabezado",
+        "description": "Se muestra encima de la dirección.",
+        "property": "heading"
+      },
+      {
+        "title": "Omitir el mapa",
+        "description": "Mostrar solo la dirección y cómo llegar.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

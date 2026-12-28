@@ -87,5 +87,13 @@
   "remindersText": "Lembretes para páxinas que non se tocaron en {days} días.",
   "remindersTextYear": "Lembretes para páxinas que non se tocaron nun ano.",
   "timelineDatesHint": "A partir de cando se creou e se modificou por última vez cada páxina",
-  "noDatedChanges": "Aínda non hai cambios con data"
+  "noDatedChanges": "Aínda non hai cambios con data",
+  "needsServer": "Necesita un servidor",
+  "remindersHelp": "A campá do teu banco de traballo avísate cando hai páxinas publicadas que levan este tempo sen gardarse.",
+  "remindLabel": "Lembrarme as páxinas sen gardar desde hai",
+  "remindOff": "Nunca",
+  "remind90": "3 meses",
+  "remind180": "6 meses",
+  "remind365": "Un ano",
+  "remind730": "2 anos"
 }

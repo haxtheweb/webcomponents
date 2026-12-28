@@ -6,5 +6,7 @@
   "exitFullScreen": "الخروج من وضع ملء الشاشة",
   "notSupported": "يبدو أن متصفح الويب لديك غير مهيأ لعرض ملفات PDF. لا بأس، فقط",
   "notSupportedLink": "انقر هنا لتنزيل ملف PDF.",
-  "download": "تنزيل"
+  "download": "تنزيل",
+  "opensOutside": "يُفتح ملف PDF هذا في صفحة خاصة به.",
+  "openPdf": "فتح ملف PDF"
 }

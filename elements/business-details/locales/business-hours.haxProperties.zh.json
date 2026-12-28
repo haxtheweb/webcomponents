@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "营业时间",
+    "description": "显示现在是否营业以及一周营业时间。内容取自“商家信息”块。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "标题",
+        "description": "显示在营业时间上方。",
+        "property": "heading"
+      },
+      {
+        "title": "仅显示当前是否营业",
+        "description": "不显示一周时间表。",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

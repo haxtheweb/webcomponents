@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Lleoliad y busnes",
+    "description": "Y cyfeiriad, dolen gyfarwyddiadau a map. Mae'n dilyn y bloc Manylion busnes."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pennawd",
+        "description": "Dangosir uwchben y cyfeiriad.",
+        "property": "heading"
+      },
+      {
+        "title": "Peidio â chynnwys y map",
+        "description": "Dangos y cyfeiriad a'r cyfarwyddiadau yn unig.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

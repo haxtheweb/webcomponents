@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ra'ayoyin kasuwanci",
+    "description": "Abin da abokan ciniki suka faɗa, gefe da gefe, tare da hanyar haɗi zuwa duk ra'ayoyinka. Yana bin tubalin Bayanan kasuwanci."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kanun labari",
+        "description": "Ana nuna shi a saman ra'ayoyin.",
+        "property": "heading"
+      }
+    ]
+  }
+}

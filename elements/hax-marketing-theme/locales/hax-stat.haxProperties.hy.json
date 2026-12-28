@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Թիվ, մինչև որը հաշվել"
+        "title": "Թիվ, մինչև որը հաշվել",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Թվից առաջ"
+        "title": "Թվից առաջ",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Թվից հետո"
+        "title": "Թվից հետո",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Բառեր՝ թվի փոխարեն"
+        "title": "Հազարավորների բաժանիչ (օրինակ՝ ստորակետ)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Ինչ է հաշվում"
+        "title": "Բառեր՝ թվի փոխարեն",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Պատմության հասցեն hax.cloud-ում (stories/ee450a19)"
+        "title": "Ինչ է հաշվում",
+        "property": "label"
+      },
+      {
+        "title": "Պատմության հասցեն hax.cloud-ում (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

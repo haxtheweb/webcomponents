@@ -101,5 +101,14 @@
   "result": "Kết quả",
   "noProblems": "Mọi liên kết bên ngoài đã kiểm tra đều phản hồi.",
   "noOutsideToCheck": "Không có liên kết bên ngoài nào để kiểm tra.",
-  "linkFindingsHint": "Dựa trên các liên kết trên mỗi trang và địa chỉ các trang của trang web"
+  "linkFindingsHint": "Dựa trên các liên kết trên mỗi trang và địa chỉ các trang của trang web",
+  "needsServer": "Cần máy chủ",
+  "recheckLabel": "Kiểm tra lại liên kết ngoài",
+  "recheckHelp": "Chạy nền khi người có quyền sửa trang web này mở nó. Các liên kết từng hoạt động rồi ngừng sẽ hiện ở chuông trên bảng điều khiển.",
+  "recheckOff": "Không bao giờ",
+  "recheck7": "Hằng tuần",
+  "recheck30": "Hằng tháng",
+  "recheck90": "3 tháng một lần",
+  "lastChecked": "Kiểm tra lần cuối {date}",
+  "stoppedOn": "Ngừng hoạt động {date}"
 }

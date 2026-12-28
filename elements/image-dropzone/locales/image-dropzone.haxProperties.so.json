@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Sawir",
-        "description": "Sawirka ardaydu calaamadaha dul dhigaan."
+        "description": "Sawirka ardaydu calaamadaha dul dhigaan.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Qoraal beddel ah",
-        "description": "Wuxuu u sharxaa sawirka dadka aan arki karin. Ha muujin meesha calaamaduhu galayaan."
+        "description": "Wuxuu u sharxaa sawirka dadka aan arki karin. Ha muujin meesha calaamaduhu galayaan.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Cinwaanka sawirka",
-        "description": "Cinwaan gaaban oo muuqda oo sawirka ah, oo ka muuqda korkiisa."
+        "description": "Cinwaan gaaban oo muuqda oo sawirka ah, oo ka muuqda korkiisa.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Su'aal",
-        "description": "Waxa ardayda laga codsanayo inay ku sameeyaan calaamadaha."
+        "description": "Waxa ardayda laga codsanayo inay ku sameeyaan calaamadaha.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Calaamadaha iyo aagagga",
-        "description": "Shay kastaa waa calaamad ay ardaydu dhigi karaan. Calaamad sii magac aag si aad aaggeeda u dhigto sawirka; calaamad aan magac aag lahayn waa dheeraad aan meelna ka tirsanayn. Tirooyinka aagga waa boqolleyda sawirka."
+        "description": "Shay kastaa waa calaamad ay ardaydu dhigi karaan. Calaamad sii magac aag si aad aaggeeda u dhigto sawirka; calaamad aan magac aag lahayn waa dheeraad aan meelna ka tirsanayn. Tirooyinka aagga waa boqolleyda sawirka.",
+        "properties": [
+          {
+            "title": "Calaamad",
+            "description": "Qoraalka ay ardaydu meelaynayaan.",
+            "property": "label"
+          },
+          {
+            "title": "Magaca aagga",
+            "description": "Waxa akhriyeyaasha shaashaddu ugu yeeraan aagga calaamaddan, sida Xarigga sare. Sharax meesha uu ku yaal, ha sheegin waxa la gelinayo. Banaan ka tag haddii ay tahay calaamad dheeraad ah.",
+            "property": "zone"
+          },
+          {
+            "title": "Bidix (%)",
+            "description": "Masaafada aaggu u jiro geeska bidix ee sawirka.",
+            "property": "x"
+          },
+          {
+            "title": "Sare (%)",
+            "description": "Masaafada aaggu u jiro geeska sare ee sawirka.",
+            "property": "y"
+          },
+          {
+            "title": "Ballac (%)",
+            "description": "Ballaca aagga.",
+            "property": "width"
+          },
+          {
+            "title": "Dherer (%)",
+            "description": "Dhererka aagga.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Qoraal sharraxaad",
-        "description": "Qoraal sharraxaad ikhtiyaari ah oo ka muuqda sawirka hoostiisa."
+        "description": "Qoraal sharraxaad ikhtiyaari ah oo ka muuqda sawirka hoostiisa.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Isku dayada",
-        "description": "Immisa jeer ayuu ardaygu hubin karaa. 0 macnaheedu waa xad la'aan."
+        "description": "Immisa jeer ayuu ardaygu hubin karaa. 0 macnaheedu waa xad la'aan.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Isku qas calaamadaha",
-        "description": "Muuji calaamadaha habab kala duwan booqasho kasta."
+        "description": "Muuji calaamadaha habab kala duwan booqasho kasta.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "La isku duubi karo",
-        "description": "U muuji su'aashan sida saf la furo oo la xiro. Furitaanka mid wuxuu xiraa su'aalaha kale ee la isku duubi karo ee agtiisa ah."
+        "description": "U muuji su'aashan sida saf la furo oo la xiro. Furitaanka mid wuxuu xiraa su'aalaha kale ee la isku duubi karo ee agtiisa ah.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ku bilow isagoo duuban",
-        "description": "Marka la isku duubi karo, ku bilow saf xiran oo muujiya su'aasha iyo xaaladdeeda oo keliya."
+        "description": "Marka la isku duubi karo, ku bilow saf xiran oo muujiya su'aasha iyo xaaladdeeda oo keliya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Qaabka qiimaynta",
-        "description": "OER Schema: qaabka qiimaynta ee qiimayntan (tusaale dhibco, xaraf, boqolley, dhammaystir)."
+        "description": "OER Schema: qaabka qiimaynta ee qiimayntan (tusaale dhibco, xaraf, boqolley, dhammaystir).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ujeeddada waxbarasho",
-        "description": "OER Schema: ujeeddada waxbarasho ee la xiriirta qiimayntan."
+        "description": "OER Schema: ujeeddada waxbarasho ee la xiriirta qiimayntan.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Magaca kedisada",
-        "description": "Magaca kedisada loo isticmaalo aqoonsiga xAPI ee nidaamyada falanqaynta."
+        "description": "Magaca kedisada loo isticmaalo aqoonsiga xAPI ee nidaamyada falanqaynta.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Koorso",
-        "description": "OER Schema: koorsada qiimayntan loogu talagalay."
+        "description": "OER Schema: koorsada qiimayntan loogu talagalay.",
+        "property": "forCourse"
       }
     ]
   }

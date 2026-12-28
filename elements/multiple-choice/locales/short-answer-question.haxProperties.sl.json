@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vprašanje",
-        "description": "Vprašanje, na katerega naj odgovorijo uporabniki."
+        "description": "Vprašanje, na katerega naj odgovorijo uporabniki.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Možni odgovori"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Ime kviza",
-        "description": "Ime kviza, posredovano za identifikacijo tega elementa v okoljih, ki jih poganja xAPI"
+        "title": "Možni odgovori",
+        "properties": [
+          {
+            "title": "Odgovor",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Zložljivo",
-        "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Ko odprete eno, se druga zložljiva vprašanja ob njej zaprejo."
-      },
-      {
-        "property": "collapsed",
-        "title": "Začni zloženo",
-        "description": "Če je zložljivo, začni kot zaprto vrstico, ki prikazuje samo vprašanje in njegovo stanje."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Skrij odgovore na strani",
-        "description": "Samo za vajo. Vsak odgovor shrani kot zgoščeno vrednost, da ni v izvorni kodi strani. Učenci lahko odgovore iz majhnega nabora še vedno uganejo, zato tega nikoli ne uporabljajte za ocenjevano delo. Shranjeni odgovori so v urejevalniku prikazani kot pike; za zamenjavo vnesite nov odgovor."
+        "description": "Samo za vajo. Vsak odgovor shrani kot zgoščeno vrednost, da ni v izvorni kodi strani. Učenci lahko odgovore iz majhnega nabora še vedno uganejo, zato tega nikoli ne uporabljajte za ocenjevano delo. Shranjeni odgovori so v urejevalniku prikazani kot pike; za zamenjavo vnesite nov odgovor.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Zložljivo",
+        "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Ko odprete eno, se druga zložljiva vprašanja ob njej zaprejo.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Začni zloženo",
+        "description": "Če je zložljivo, začni kot zaprto vrstico, ki prikazuje samo vprašanje in njegovo stanje.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Ime kviza",
+        "description": "Ime kviza, posredovano za identifikacijo tega elementa v okoljih, ki jih poganja xAPI",
+        "property": "quizName"
       }
     ]
   }

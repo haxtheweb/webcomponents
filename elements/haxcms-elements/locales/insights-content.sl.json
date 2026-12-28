@@ -63,5 +63,10 @@
   "comingSoon": "Kmalu na voljo",
   "trendsTitle": "Trendi",
   "trendsBody": "Besede in strani skozi čas ter kaj se je spremenilo od zadnjega pregleda.",
-  "byTopPageHint": "Strani na vrhu orisa z vsem, kar je pod njimi"
+  "byTopPageHint": "Strani na vrhu orisa z vsem, kar je pod njimi",
+  "needsServer": "Potrebuje strežnik",
+  "trendsHint": "Spremembe med pregledi celotnega spletišča, eden na dan",
+  "measurePages": "Strani",
+  "measureWords": "Besede",
+  "measureParagraphs": "Odstavki"
 }

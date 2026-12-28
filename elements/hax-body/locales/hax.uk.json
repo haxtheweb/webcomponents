@@ -152,6 +152,8 @@
   "typeForQuickActions": "Введіть '/' для швидких дій",
   "addBlockHere": "Додати блок тут (/)",
   "leaveEditingHint": "Редагування. Tab робить відступ тексту. Щоб вийти з області редагування, натисніть Escape, а потім Tab.",
+  "blockAdded": "Додано: {block}",
+  "blocksAdded": "Додано блоків: {count}",
   "uploadSuccessful": "Завантаження успішне!",
   "cantHandleLinkType": "На жаль, HAX ще не вміє обробляти такий тип посилання.",
   "pickHowToPresent": "Виберіть, як подати цей {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Шаблон «{title}» збережено з 1 файлом ({where})",
   "templateSavedInWithFiles": "Шаблон «{title}» збережено, файлів: {count} ({where})",
   "templateSavedInWithoutFiles": "Шаблон «{title}» збережено ({where}), але без файлів: {message}",
-  "uploadTooLarge": "файл має розмір {size} МБ, а цей сайт приймає файли до {max} МБ"
+  "uploadTooLarge": "файл має розмір {size} МБ, а цей сайт приймає файли до {max} МБ",
+  "whatShouldHappenWithImages": "Що зробити з цими зображеннями?",
+  "imagesDropCancelled": "Зображення завантажено у файли сайту, але не розміщено на сторінці.",
+  "noBlocksMatch": "Немає блоків за запитом «{text}»",
+  "blocksShown": "Показано блоків: {count}",
+  "openFolderTitle": "Відкрити папку",
+  "openFolder": "Відкрити папку {name}",
+  "folderEmpty": "Ця папка порожня. Перетягніть файли вище, щоб завантажити їх сюди.",
+  "folderFiles": "Файлів: {n}",
+  "uploadToFolder": "Завантажити в папку"
 }

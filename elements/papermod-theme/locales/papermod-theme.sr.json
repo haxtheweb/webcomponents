@@ -8,5 +8,18 @@
   "search": "Претрага",
   "toggleDarkMode": "Укључи/искључи тамни режим",
   "pageNavigation": "Навигација странице",
-  "lastUpdated": "Последње ажурирано"
+  "lastUpdated": "Последње ажурирано",
+  "viewFullPhoto": "Погледај целу фотографију",
+  "moreFrom": "Још из {title}",
+  "filterLinks": "Филтрирај везе",
+  "noMatches": "Ниједна веза не одговара.",
+  "slideLeft": "Претходни слајд",
+  "slideRight": "Следећи слајд",
+  "slideUp": "Ниво горе",
+  "slideDown": "Ниво доле",
+  "slideCount": "Слајд {at} од {of}",
+  "linkedFrom": "Повезано са страница",
+  "linksTo": "Води на",
+  "noLinks": "Још нема ничега.",
+  "connections": "Везе"
 }

@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Oppdragsoverskrift"
+        "title": "Oppdragsoverskrift",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Oppdrag",
-        "description": "Ledeteksten som vises på startskjermen. Fortell spilleren hva reisen er til for."
+        "description": "Ledeteksten som vises på startskjermen. Fortell spilleren hva reisen er til for.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Begreper",
-        "description": "Hvert begrep er en rute på kartet."
+        "description": "Hvert begrep er en rute på kartet.",
+        "properties": [
+          {
+            "title": "Navn",
+            "property": "label"
+          },
+          {
+            "title": "Bokstaver på brikken",
+            "description": "Opptil 3 tegn på brikken. La stå tomt for å bruke første bokstav.",
+            "property": "glyph"
+          },
+          {
+            "title": "Kort frase som vises når den er funnet",
+            "property": "link"
+          },
+          {
+            "title": "Hva det er",
+            "description": "En eller to setninger som vises når figuren berører den.",
+            "property": "text"
+          },
+          {
+            "title": "Lenke for å lære mer",
+            "description": "Valgfritt. En nettadresse som begynner med https:// eller /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Midtetikett",
-        "description": "Ideen alle begrepene til sammen peker mot."
+        "description": "Ideen alle begrepene til sammen peker mot.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Etter spillet",
-        "description": "Valgfritt. Erstatter boksen med ledetekst å kopiere på avslutningspanelet med ditt eget innhold, for eksempel et neste steg eller en lenke."
+        "description": "Valgfritt. Erstatter boksen med ledetekst å kopiere på avslutningspanelet med ditt eget innhold, for eksempel et neste steg eller en lenke.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Ekstra knapper etter spillet",
-        "description": "Valgfritt. Knapper eller lenker som vises ved siden av Spill igjen på avslutningspanelet."
+        "description": "Valgfritt. Knapper eller lenker som vises ved siden av Spill igjen på avslutningspanelet.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Figurfrø",
-        "description": "Hvilken som helst tekst. Samme frø gir alltid samme figur. Dette er samme frø som HAX-avataren bruker."
+        "description": "Hvilken som helst tekst. Samme frø gir alltid samme figur. Dette er samme frø som HAX-avataren bruker.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Bruk figuren til den innloggede personen",
-        "description": "Når noen er logget inn i HAX, ser figuren ut som personens egen avatar. Alle andre ser frøet ovenfor."
+        "description": "Når noen er logget inn i HAX, ser figuren ut som personens egen avatar. Alle andre ser frøet ovenfor.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Figurens hatt",
         "options": {
           "none": "Ingen",
@@ -62,37 +86,38 @@
           "party": "Fest",
           "pirate": "Pirat",
           "watermelon": "Vannmelon"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Avslutningsoverskrift"
+        "title": "Avslutningsoverskrift",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Avslutningsmelding"
+        "title": "Avslutningsmelding",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Linje over ledeteksten",
-        "description": "La stå tom for standardlinjen."
+        "description": "La stå tom for standardlinjen.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Ledetekst å kopiere",
-        "description": "Vises på avslutningspanelet med en kopieringsknapp. Tøm feltet for å skjule boksen."
+        "description": "Vises på avslutningspanelet med en kopieringsknapp. Tøm feltet for å skjule boksen.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spillnavn",
-        "description": "Gir dette spillet navn i fremdriftshendelser og OER Schema-markup."
+        "description": "Gir dette spillet navn i fremdriftshendelser og OER Schema-markup.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spill-id",
-        "description": "Valgfritt. Skiller dette spillet fra andre på siden i fremdriftshendelser."
+        "description": "Valgfritt. Skiller dette spillet fra andre på siden i fremdriftshendelser.",
+        "property": "gameId"
       }
     ]
   }

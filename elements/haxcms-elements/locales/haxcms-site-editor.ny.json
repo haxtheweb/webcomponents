@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Zosintha zimene msakatuli uyu anasungira {title} zidzachotsedwa. Tsamba losungidwa limakhala monga lilili.",
   "keptEditsDiscarded": "Zosintha zosasungidwa za {title} zatayidwa",
   "pageNotSaved": "Tsamba ili silinasungidwe: seva sinathe kulisunga. Zosintha zanu zasungidwa mu msakatuli uyu.",
-  "pageNotSavedReason": "Tsamba ili silinasungidwe: {reason} Zosintha zanu zasungidwa mu msakatuli uyu."
+  "pageNotSavedReason": "Tsamba ili silinasungidwe: {reason} Zosintha zanu zasungidwa mu msakatuli uyu.",
+  "createdPages": "Masamba {count} apangidwa",
+  "pageMovedUp": "Tsamba lasunthidwa mmwamba",
+  "pageMovedDown": "Tsamba lasunthidwa pansi",
+  "pageMovedIn": "Tsamba lalowetsedwa mkati mlingo umodzi",
+  "pageMovedOut": "Tsamba latulutsidwa kunja mlingo umodzi",
+  "pageMoved": "Tsamba lasunthidwa",
+  "regionsNotShown": "{theme} siionetsa madera awa: {regions}. Zomwe zili mmenemo zasungidwa, ndipo zidzaonekanso mu mawonekedwe amene ali nawo.",
+  "seeRegions": "Onani madera"
 }

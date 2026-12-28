@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "سوال",
-        "description": "سیکھنے والوں کو متن میں کیا تلاش کرنا ہے۔"
+        "description": "سیکھنے والوں کو متن میں کیا تلاش کرنا ہے۔",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "سرگرمی",
         "description": "ثبوت پر جھنڈی لگائیں: سیکھنے والے ہر جھنڈی اس کے ثبوت کے ساتھ لگاتے ہیں۔ ایک منتخب کریں: سیکھنے والے وہ واحد حصہ چنتے ہیں جو سوال کا بہترین جواب دیتا ہو۔",
         "options": {
           "flag": "ثبوت نشان زد کریں",
           "one": "ایک منتخب کریں"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "سیکھنے والے منتخب کرتے ہیں",
         "description": "سیکھنے والا متن میں کس چیز کی طرف اشارہ کرتا ہے۔ اشکال ہمیشہ منتخب کی جا سکتی ہیں۔",
         "options": {
           "sentence": "جملے",
           "paragraph": "پیراگراف",
           "figure": "صرف اشکال"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "جھنڈیاں",
-        "description": "وہ لیبل جو سیکھنے والے لگاتے ہیں۔ ہر ایک کی جگہ چننے کے لیے بلاک مینو میں جوابات نشان زد کریں استعمال کریں۔"
+        "description": "وہ لیبل جو سیکھنے والے لگاتے ہیں۔ ہر ایک کی جگہ چننے کے لیے بلاک مینو میں جوابات نشان زد کریں استعمال کریں۔",
+        "properties": [
+          {
+            "title": "فلیگ",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "متن",
-        "description": "وہ متن جس میں سیکھنے والے کام کرتے ہیں۔ کوئی بھی HTML: سرخیاں، پیراگراف، فہرستیں اور اشکال۔"
+        "description": "وہ متن جس میں سیکھنے والے کام کرتے ہیں۔ کوئی بھی HTML: سرخیاں، پیراگراف، فہرستیں اور اشکال۔",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "کوششیں",
-        "description": "سیکھنے والا کتنی بار جانچ سکتا ہے۔ 0 کا مطلب لامحدود ہے۔"
+        "description": "سیکھنے والا کتنی بار جانچ سکتا ہے۔ 0 کا مطلب لامحدود ہے۔",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "سمیٹنے کے قابل",
-        "description": "اس سوال کو ایک ایسی قطار کے طور پر دکھائیں جو کھلتی اور بند ہوتی ہے۔ ایک کو کھولنے سے اس کے ساتھ والے دوسرے سمیٹنے کے قابل سوالات بند ہو جاتے ہیں۔"
+        "description": "اس سوال کو ایک ایسی قطار کے طور پر دکھائیں جو کھلتی اور بند ہوتی ہے۔ ایک کو کھولنے سے اس کے ساتھ والے دوسرے سمیٹنے کے قابل سوالات بند ہو جاتے ہیں۔",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمٹی ہوئی حالت میں شروع کریں",
-        "description": "سمیٹنے کے قابل ہونے پر، ایک بند قطار کے طور پر شروع کریں جو صرف سوال اور اس کی حالت دکھائے۔"
+        "description": "سمیٹنے کے قابل ہونے پر، ایک بند قطار کے طور پر شروع کریں جو صرف سوال اور اس کی حالت دکھائے۔",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "درجہ بندی کا فارمیٹ",
-        "description": "OER Schema: اس جانچ کا درجہ بندی فارمیٹ (مثلاً پوائنٹس، حرفی گریڈ، فیصد، تکمیل)۔"
+        "description": "OER Schema: اس جانچ کا درجہ بندی فارمیٹ (مثلاً پوائنٹس، حرفی گریڈ، فیصد، تکمیل)۔",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "تعلیمی مقصد",
-        "description": "OER Schema: اس جانچ سے وابستہ تعلیمی مقصد۔"
+        "description": "OER Schema: اس جانچ سے وابستہ تعلیمی مقصد۔",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "کوئز کا نام",
-        "description": "xAPI پر مبنی ماحول میں اس آئٹم کی شناخت کے لیے دیا جانے والا کوئز کا نام"
+        "description": "xAPI پر مبنی ماحول میں اس آئٹم کی شناخت کے لیے دیا جانے والا کوئز کا نام",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: وہ کورس جس کے لیے یہ جانچ ہے۔"
+        "description": "OER Schema: وہ کورس جس کے لیے یہ جانچ ہے۔",
+        "property": "forCourse"
       }
     ]
   }

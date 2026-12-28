@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Getal om tot op te tel"
+        "title": "Getal om tot op te tel",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Voor die getal"
+        "title": "Voor die getal",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Ná die getal"
+        "title": "Ná die getal",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Woorde in plaas van 'n getal"
+        "title": "Duisendeskeier (byvoorbeeld ’n komma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Wat dit tel"
+        "title": "Woorde in plaas van 'n getal",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Storie-adres op hax.cloud (stories/ee450a19)"
+        "title": "Wat dit tel",
+        "property": "label"
+      },
+      {
+        "title": "Storie-adres op hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

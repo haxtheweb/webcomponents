@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Bildgalleri",
-    "description": "Ett galleri som visar bilder i rutnät, murverk eller som bildspel."
+    "description": "Ett galleri som visar bilder i rutnät, masonry, hela rader eller bildspel."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Visningsläge",
         "description": "Hur bilderna i galleriet ska visas.",
         "options": {
           "grid": "Rutnät",
           "masonry": "Murverk",
+          "rows": "Hela rader",
           "gallery": "Galleri"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktivt index",
-        "description": "Index för den aktiva bilden att börja på i galleriläge."
+        "description": "Index för den aktiva bilden att börja på i galleriläge.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Bilder",
-        "description": "Bilderna i galleriet. Redigeras inte här: sidöversikten använder det för att veta vilka block som kan släppas i den."
+        "description": "Bilderna i galleriet. Redigeras inte här: sidöversikten använder det för att veta vilka block som kan släppas i den.",
+        "slot": ""
       }
     ]
   }

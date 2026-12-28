@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Arotake pakihi",
+    "description": "Ngā kōrero a ngā kiritaki, e naho ana tētahi ki tētahi, me te hono ki ō arotake katoa. E whai ana i te paraka Taipitopito pakihi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Upoko",
+        "description": "Ka whakaaturia i runga ake i ngā arotake.",
+        "property": "heading"
+      }
+    ]
+  }
+}

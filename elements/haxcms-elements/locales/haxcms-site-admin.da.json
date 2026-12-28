@@ -108,5 +108,6 @@
   "stay": "Bliv",
   "discardAndLeave": "Kassér og forlad",
   "saveAndLeave": "Gem og forlad",
-  "toolbar": "Værktøjslinje"
+  "toolbar": "Værktøjslinje",
+  "pluginScreenDescription": "Tilføjet af et plugin på dette websted"
 }

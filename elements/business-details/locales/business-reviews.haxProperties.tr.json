@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "İşletme yorumları",
+    "description": "Müşterilerin söyledikleri yan yana, tüm yorumlarınıza bir bağlantıyla. İşletme bilgileri bloğunu izler."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Başlık",
+        "description": "Yorumların üstünde gösterilir.",
+        "property": "heading"
+      }
+    ]
+  }
+}

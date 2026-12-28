@@ -19,5 +19,7 @@
   "noScreen": "Bu ekran entek elýeterli däl.",
   "scannedKept": "{when} brauzeriňizde {pages} sahypa skanirlendi. Bu hasabat saklanmaýar; saýt kartyňyz öz sahypa barlagyny saklaýar.",
   "scannedOneKept": "{when} brauzeriňizde 1 sahypa skanirlendi. Bu hasabat saklanmaýar; saýt kartyňyz öz sahypa barlagyny saklaýar.",
-  "pageCheckTotals": "Saýt kartyňyzyň hasaplaýan bu sahypalarynyň barlagy: düzetmeli {fix}, gözden geçirmeli {check}"
+  "pageCheckTotals": "Saýt kartyňyzyň hasaplaýan bu sahypalarynyň barlagy: düzetmeli {fix}, gözden geçirmeli {check}",
+  "scannedSaved": "Brauzeriňizde {pages} sahypa skanirlendi ({when}). Jemler bu saýtyň geçen skanirlemelerine ýazyldy.",
+  "scannedOneSaved": "Brauzeriňizde 1 sahypa skanirlendi ({when}). Jemler bu saýtyň geçen skanirlemelerine ýazyldy."
 }

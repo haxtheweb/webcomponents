@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Umfanekiso",
-        "description": "Yongeza umfanekiso kubungqina."
+        "description": "Yongeza umfanekiso kubungqina.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Igama eliPheleleyo",
-        "description": "Igama lomntu onika ubungqina."
+        "description": "Igama lomntu onika ubungqina.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Isikhundla okanye iTayitile yoMsebenzi",
-        "description": "Isikhundla okanye itayitile yomsebenzi yomntu."
+        "description": "Isikhundla okanye itayitile yomsebenzi yomntu.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Isicatshulwa",
-        "description": "Isicatshulwa esivela kumbhali wobungqina."
+        "description": "Isicatshulwa esivela kumbhali wobungqina.",
+        "slot": ""
+      },
+      {
+        "title": "Iinkwenkwezi",
+        "description": "Iinkwenkwezi ezinikwe ngumntu, ukusuka ku-1 ukuya ku-5. Shiya kungenanto ukuba azikho.",
+        "property": "rating"
+      },
+      {
+        "title": "Apho ivela khona",
+        "description": "Isayithi okanye iphepha-ndaba ekuthathwe kulo ingcaphulo.",
+        "property": "source"
+      },
+      {
+        "title": "Ikhonkco kweyoqobo",
+        "description": "Idilesi yengcaphulo apho yapapashwa khona okokuqala.",
+        "property": "link"
       }
     ]
   }

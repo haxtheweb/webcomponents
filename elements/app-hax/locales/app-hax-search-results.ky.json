@@ -6,6 +6,9 @@
   "next": "Кийинки",
   "nextSites": "Кийинки сайттар",
   "viewNextSites": "Каруселдеги кийинки сайттарды көрүү",
+  "sitesShown": "Көрсөтүлгөн сайттар: {count}",
+  "sitesFailed": "Сайттарыңыз жүктөлгөн жок.",
+  "tryAgain": "Кайра аракет кылуу",
   "noResults": "Натыйжа жок",
   "noResultsCreateNewSite": "Натыйжа жок, жаңы сайт түзүңүз!",
   "noArchivedSites": "Архивделген сайттар жок"

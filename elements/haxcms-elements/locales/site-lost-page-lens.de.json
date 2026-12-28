@@ -13,5 +13,10 @@
   "sendHelpSite": "Öffnet ein neues Issue im Repository dieser Website. Du kannst es vor dem Senden prüfen.",
   "sendHelpHax": "Öffnet ein neues Issue in haxtheweb/issues. Du kannst es vor dem Senden prüfen.",
   "already": "Schon gemeldet?",
-  "picked": "Ausgewählt: {what}"
+  "picked": "Ausgewählt: {what}",
+  "move": "Dieses Fenster verschieben",
+  "moveHelp": "Zum Verschieben ziehen. Auch die Pfeiltasten verschieben es; mit Pos1 kommt es zurück.",
+  "collapse": "Dieses Fenster einklappen",
+  "expand": "Dieses Fenster ausklappen",
+  "lensesOff": "Die Linsen sind aus, daher funktioniert die Seite wie gewohnt. Schalte die Linsen ein, um Teile der Seite auszuwählen."
 }

@@ -59,5 +59,13 @@
   "titleGeneric": "กว้างเกินไป",
   "titleOk": "ดูเรียบร้อยดี",
   "filesList": "รายการไฟล์ของไซต์",
-  "inFilesList": "ในรายการไฟล์ของไซต์"
+  "inFilesList": "ในรายการไฟล์ของไซต์",
+  "rebuilding": "กำลังสร้างใหม่…",
+  "rebuildDone": "สร้างใหม่แล้ว เปลี่ยน {n} หน้า",
+  "rebuildDoneOne": "สร้างใหม่แล้ว เปลี่ยน 1 หน้า",
+  "rebuildSame": "รายการของทุกหน้าถูกต้องอยู่แล้ว",
+  "rebuildFailed": "สร้างดัชนีใหม่ไม่ได้",
+  "minutesNote": "วิดีโอ YouTube {n} จาก {total} รายการ",
+  "minutesNotAsked": "ยังไม่ได้ค้นหาข้อมูลวิดีโอ YouTube",
+  "noYoutube": "ไม่มีวิดีโอ YouTube ให้ค้นหาข้อมูล"
 }

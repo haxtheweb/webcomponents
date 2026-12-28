@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Mutu wa ulendo"
+        "title": "Mutu wa ulendo",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Ulendo",
-        "description": "Malangizo a pa sikirini yoyambira."
+        "description": "Malangizo a pa sikirini yoyambira.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Malingaliro",
-        "description": "Abwino amatengedwa, oipa amalumphidwa."
+        "description": "Abwino amatengedwa, oipa amalumphidwa.",
+        "properties": [
+          {
+            "title": "Dzina",
+            "property": "label"
+          },
+          {
+            "title": "Chabwino kapena choipa",
+            "options": {
+              "good": "Chabwino",
+              "bad": "Choipa"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Chifukwa chake chili chabwino kapena choipa",
+            "description": "Zimaonetsedwa munthu wa pamasewera akachipeza komanso mu chidule.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Utali wa kuthamanga mu masekondi",
-        "description": "Pafupifupi nthawi yomwe kuthamanga kumatenga pa liwiro lachibadwa."
+        "description": "Pafupifupi nthawi yomwe kuthamanga kumatenga pa liwiro lachibadwa.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Masewera atatha",
-        "description": "Si lofunika. Limalowa m'malo mwa bokosi lokopera malangizo pa gawo lomaliza ndi zomwe mwalemba, monga sitepe yotsatira kapena ulalo."
+        "description": "Si lofunika. Limalowa m'malo mwa bokosi lokopera malangizo pa gawo lomaliza ndi zomwe mwalemba, monga sitepe yotsatira kapena ulalo.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Mabatani owonjezera masewera atatha",
-        "description": "Si ofunika. Mabatani kapena maulalo owonetsedwa pafupi ndi Sewerani kachiwiri pa gawo lomaliza."
+        "description": "Si ofunika. Mabatani kapena maulalo owonetsedwa pafupi ndi Sewerani kachiwiri pa gawo lomaliza.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Mbewu ya munthu",
-        "description": "Mawu aliwonse. Mbewu yomweyo imapanga munthu yemweyo nthawi zonse. Iyi ndi mbewu yomwe avatar ya HAX imagwiritsa ntchito."
+        "description": "Mawu aliwonse. Mbewu yomweyo imapanga munthu yemweyo nthawi zonse. Iyi ndi mbewu yomwe avatar ya HAX imagwiritsa ntchito.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Gwiritsani ntchito munthu wa amene walowa",
-        "description": "Wina akalowa mu HAX, munthuyo amawoneka ngati avatar yake. Ena onse amaona mbewu ya pamwambapa."
+        "description": "Wina akalowa mu HAX, munthuyo amawoneka ngati avatar yake. Ena onse amaona mbewu ya pamwambapa.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Chipewa cha munthu",
         "options": {
           "none": "Palibe",
@@ -62,40 +80,41 @@
           "party": "Phwando",
           "pirate": "Wachifwamba wa panyanja",
           "watermelon": "Chivwende"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Chiwerengero chopambana",
-        "description": "Nambala kuchokera pa 0 mpaka 1. Imatumizidwa ndi chochitika cha kumaliza kupita patsogolo ngati malire a kupambana."
+        "description": "Nambala kuchokera pa 0 mpaka 1. Imatumizidwa ndi chochitika cha kumaliza kupita patsogolo ngati malire a kupambana.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Mutu womaliza"
+        "title": "Mutu womaliza",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Uthenga womaliza"
+        "title": "Uthenga womaliza",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Mzere pamwamba pa malangizo"
+        "title": "Mzere pamwamba pa malangizo",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Malangizo oti mukopere"
+        "title": "Malangizo oti mukopere",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Dzina la masewera",
-        "description": "Limatchula masewerawa mu zochitika za kupita patsogolo ndi chizindikiro cha OER Schema."
+        "description": "Limatchula masewerawa mu zochitika za kupita patsogolo ndi chizindikiro cha OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID ya masewera",
-        "description": "Si lofunika. Limasiyanitsa masewerawa ndi ena patsamba mu zochitika za kupita patsogolo."
+        "description": "Si lofunika. Limasiyanitsa masewerawa ndi ena patsamba mu zochitika za kupita patsogolo.",
+        "property": "gameId"
       }
     ]
   }

@@ -149,5 +149,10 @@
   "yesterday": "Inanahi",
   "restoreRecordedMessage": "Kua whakahokia te putanga whārangi: {title}, te putanga mai i {when}",
   "savedWithOtherPages": "I tiakina tahi me ngā panonitanga ki ētahi atu whārangi",
-  "pageNotInSite": "He whārangi kua kore i te pae"
+  "pageNotInSite": "He whārangi kua kore i te pae",
+  "opFile": "Panonitanga kōnae",
+  "addedWordsOne": "+1 kupu",
+  "removedWordsOne": "−1 kupu",
+  "addedLinesOne": "+1 rārangi",
+  "removedLinesOne": "−1 rārangi"
 }

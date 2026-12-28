@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Orari di apertura",
+    "description": "Se ora è aperto, e l’orario della settimana. Segue il blocco Dati dell’attività."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Intestazione",
+        "description": "Mostrata sopra gli orari.",
+        "property": "heading"
+      },
+      {
+        "title": "Solo aperto o chiuso adesso",
+        "description": "Non mostrare la settimana.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

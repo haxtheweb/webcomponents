@@ -2,6 +2,7 @@
   "keyNumbers": "ቁልፍ ቁጥሮች",
   "flow": "ፍሰት",
   "flowNote": "ከአምስቱ ክፍሎች፣ በ{n} ትምህርቶች ውስጥ",
+  "flowNoteOne": "ከአምስቱ ክፍሎች፣ በ1 ትምህርት ውስጥ",
   "cadences": "የሚዘጉ ትምህርቶች",
   "cadencesNote": "በእውነተኛ ካዳንስ ያበቃሉ",
   "rests": "እረፍቶች",

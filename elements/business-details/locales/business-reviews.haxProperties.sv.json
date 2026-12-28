@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Företagets omdömen",
+    "description": "Vad kunderna har sagt, sida vid sida, med en länk till alla dina omdömen. Följer blocket med företagsuppgifter."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Rubrik",
+        "description": "Visas ovanför omdömena.",
+        "property": "heading"
+      }
+    ]
+  }
+}

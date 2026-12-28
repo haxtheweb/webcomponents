@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "소스",
-        "description": "이 미디어의 URL."
+        "description": "이 미디어의 URL.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "제목",
-        "description": "동영상 아래에 표시되는 제목."
+        "description": "동영상 아래에 표시되는 제목.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "포스터 이미지",
-        "description": "포스터 이미지 URL."
+        "description": "포스터 이미지 URL.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "자막",
+        "description": "자막 파일의 URL입니다. 언어를 더 추가하려면 이 칸을 비우고 동영상을 다시 선택한 다음 '텍스트 트랙'에 모든 파일을 등록하세요.",
+        "property": "track"
+      },
+      {
         "title": "텍스트 트랙",
-        "description": "비디오의 폐쇄 자막, 자막, 설명 및 기타 텍스트 트랙입니다."
+        "description": "비디오의 폐쇄 자막, 자막, 설명 및 기타 텍스트 트랙입니다.",
+        "properties": [
+          {
+            "title": "트랙 파일",
+            "description": "트랙 파일의 URL(WebVTT 형식)입니다.",
+            "property": "src"
+          },
+          {
+            "title": "레이블",
+            "description": "트랙의 레이블(예: 'English', 'Spanish', 'Audio Description')입니다.",
+            "property": "label"
+          },
+          {
+            "title": "언어 코드",
+            "description": "두 글자 언어 코드(예: 'en', 'es', 'fr')입니다.",
+            "property": "srclang"
+          },
+          {
+            "title": "트랙 유형",
+            "description": "텍스트 트랙의 유형입니다.",
+            "options": {
+              "subtitles": "자막",
+              "captions": "폐쇄 자막",
+              "descriptions": "설명",
+              "chapters": "챕터",
+              "metadata": "메타데이터"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "시작 시간",
-        "description": "지정한 시간(초)부터 동영상을 시작합니다."
+        "description": "지정한 시간(초)부터 동영상을 시작합니다.",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "종료 시간",
-        "description": "지정한 시간(초)에 동영상을 종료합니다. 시작 시간이 필요합니다."
+        "description": "지정한 시간(초)에 동영상을 종료합니다. 시작 시간이 필요합니다.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "학습 모드 사용",
-        "description": "빨리 감기와 되감기를 비활성화합니다."
+        "description": "빨리 감기와 되감기를 비활성화합니다.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube에서 열기 버튼 제거",
-        "description": "YouTube에서 동영상을 여는 버튼을 제거합니다."
+        "description": "YouTube에서 동영상을 여는 버튼을 제거합니다.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "공유 링크를 포함할까요?",
-        "description": "동영상을 공유할 수 있는 링크를 제공합니다."
+        "description": "동영상을 공유할 수 있는 링크를 제공합니다.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "타임스탬프 숨기기",
-        "description": "대본의 타임스탬프를 숨깁니다."
+        "description": "대본의 타임스탬프를 숨깁니다.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "대본 숨기기",
-        "description": "기본적으로 대본을 숨깁니다."
+        "description": "기본적으로 대본을 숨깁니다.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "화면 해설 트랙",
-        "description": "시각적 요소를 음성으로 설명하는 화면 해설 트랙(MP3 파일)의 URL입니다."
+        "description": "시각적 요소를 음성으로 설명하는 화면 해설 트랙(MP3 파일)의 URL입니다.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "강조 색상",
-        "description": "(사용 중단됨) 플레이어의 강조 색상을 선택합니다."
+        "description": "(사용 중단됨) 플레이어의 강조 색상을 선택합니다.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS 사용 여부를 지정합니다.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "백그라운드 재생 허용",
-        "description": "브라우저 탭이 포커스를 잃어도 계속 재생합니다."
+        "description": "브라우저 탭이 포커스를 잃어도 계속 재생합니다.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "대본 다크 테마",
-        "description": "대본에 다크 테마를 사용합니다."
+        "description": "대본에 다크 테마를 사용합니다.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "상호작용 비활성화",
-        "description": "대본을 클릭할 수 있게 하는 상호작용 모드를 비활성화합니다."
+        "description": "대본을 클릭할 수 있게 하는 상호작용 모드를 비활성화합니다.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "언어",
-        "description": "미디어의 언어."
+        "description": "미디어의 언어.",
+        "property": "lang"
       }
     ]
   }

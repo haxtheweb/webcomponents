@@ -188,5 +188,7 @@
   "selectedOnSave": "Roghnaithe, cuirfear i bhfeidhm é nuair a shábhálann tú",
   "nothingAtAddressBefore": "Níl suíomh ná leathanach ag",
   "nothingAtAddressAfter": ". B’fhéidir go bhfuil sé mílitrithe, nó go bhfuil an suíomh cartlannaithe. Tá do shuíomhanna thíos.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Athraigh seoladh suímh…",
+  "changeASiteAddressName": "Athraigh seoladh suímh"
 }

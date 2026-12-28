@@ -56,8 +56,19 @@
   "folderFlagged": "לבדיקה",
   "folderFlaggedLabel": "דפים שאינם בתיקייה בעלת שם",
   "noFolders": "עדיין אין דפים לקיבוץ.",
-  "laterTitle": "בהמשך, עם ספק תובנות בצד השרת",
-  "laterHistory": "תוצאות שמורות והיסטוריה",
-  "laterSchedule": "סריקות חוזרות מתוזמנות",
-  "laterCli": "אותו דוח משורת הפקודה"
+  "laterTitle": "בהמשך",
+  "laterHistory": "סריקות קודמות",
+  "laterSchedule": "סריקה חוזרת אוטומטית",
+  "laterCli": "אותו דוח משורת הפקודה",
+  "needsServer": "דורש שרת",
+  "pastScans": "סריקות קודמות",
+  "pastScansHint": "הסיכומים של כל סריקה של האתר כולו, אחת ביום",
+  "measureScore": "בריאות האתר",
+  "measureFix": "בדיקת דפים: לתיקון",
+  "rescanLabel": "סריקה חוזרת",
+  "rescanHelp": "פועל ברקע כשמישהו פותח את האתר לעריכה והסריקה האחרונה כבר בגיל הזה.",
+  "rescanOff": "רק כשאבקש",
+  "rescanDay": "אחרי יום",
+  "rescanWeek": "אחרי שבוע",
+  "rescanMonth": "אחרי 30 יום"
 }

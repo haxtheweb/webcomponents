@@ -101,5 +101,14 @@
   "result": "ውጤት",
   "noProblems": "እያንዳንዱ የተፈተሸ ውጫዊ አገናኝ መልስ ሰጥቷል።",
   "noOutsideToCheck": "የሚፈተሹ ውጫዊ አገናኞች የሉም።",
-  "linkFindingsHint": "በእያንዳንዱ ገጽ ላይ ካሉ አገናኞችና ከድረ ገጹ ገጾች አድራሻዎች"
+  "linkFindingsHint": "በእያንዳንዱ ገጽ ላይ ካሉ አገናኞችና ከድረ ገጹ ገጾች አድራሻዎች",
+  "needsServer": "አገልጋይ ያስፈልገዋል",
+  "recheckLabel": "ውጫዊ አገናኞችን እንደገና ፈትሽ",
+  "recheckHelp": "ይህን ድረ-ገጽ ማርትዕ የሚችል ሰው ሲከፍተው በጀርባ ይሠራል። ይሠሩ የነበሩና የቆሙ አገናኞች በዳሽቦርዱ ደወል ላይ ይታያሉ።",
+  "recheckOff": "በፍጹም",
+  "recheck7": "በየሳምንቱ",
+  "recheck30": "በየወሩ",
+  "recheck90": "በየ3 ወሩ",
+  "lastChecked": "መጨረሻ የተፈተሸው {date}",
+  "stoppedOn": "መሥራት ያቆመው {date}"
 }

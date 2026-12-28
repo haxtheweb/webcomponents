@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Он цагийн хэлхээсийн гарчиг",
-        "description": "Цагийн хэлхээсийн гарчиг."
+        "description": "Цагийн хэлхээсийн гарчиг.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Цагийн хэлхээсийн тайлбар",
-        "description": "Цагийн хэлхээсийг тайлбарласан нэмэлт текст."
+        "description": "Цагийн хэлхээсийг тайлбарласан нэмэлт текст.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Цагийн хэлхээсийн үйл явдлууд",
-        "description": "Цагийн хэлхээс дэх үйл явдлууд"
+        "description": "Цагийн хэлхээс дэх үйл явдлууд",
+        "properties": [
+          {
+            "title": "Үйл явдлын гарчиг",
+            "description": "Үйл явдлын гарчиг.",
+            "property": "heading"
+          },
+          {
+            "title": "Үйл явдлын дэлгэрэнгүй",
+            "description": "Үйл явдлын дэлгэрэнгүйг агуулсан үндсэн бичвэр.",
+            "property": "details"
+          },
+          {
+            "title": "Үйл явдлын зураг",
+            "description": "Зургийн зам.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Үйл явдлын зургийн alt текст",
+            "description": "Зургийн alt текст (хүртээмжийн төлөө).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Онцлох өнгө",
-        "description": "Нэмэлт онцлох өнгө."
+        "description": "Нэмэлт онцлох өнгө.",
+        "property": "accentColor"
       }
     ]
   }

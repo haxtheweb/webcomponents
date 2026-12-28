@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Número hasta el que contar"
+        "title": "Número hasta el que contar",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Antes del número"
+        "title": "Antes del número",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Después del número"
+        "title": "Después del número",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Palabras en lugar de un número"
+        "title": "Separador de miles (por ejemplo, una coma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Qué cuenta"
+        "title": "Palabras en lugar de un número",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Dirección de la historia en hax.cloud (stories/ee450a19)"
+        "title": "Qué cuenta",
+        "property": "label"
+      },
+      {
+        "title": "Dirección de la historia en hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

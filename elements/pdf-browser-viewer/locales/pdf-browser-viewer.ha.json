@@ -6,5 +6,7 @@
   "exitFullScreen": "Fita daga cikakken allo",
   "notSupported": "Da alama ba a saita burauzarka don nuna fayilolin PDF ba. Babu damuwa, kawai",
   "notSupportedLink": "danna nan don sauke fayil ɗin PDF.",
-  "download": "Sauke"
+  "download": "Sauke",
+  "opensOutside": "Wannan PDF yana buɗewa a shafinsa na kansa.",
+  "openPdf": "Buɗe PDF"
 }

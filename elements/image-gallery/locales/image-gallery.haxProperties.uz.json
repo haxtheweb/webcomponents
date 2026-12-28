@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Rasmlar galereyasi",
-    "description": "Rasmlarni toʻr, gʻishtsimon yoki slayd-shou maketlarida taqdim etuvchi galereya."
+    "description": "Rasmlarni toʻr, mozaika, toʻliq qator yoki slayd-shou koʻrinishida koʻrsatadigan galereya."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Koʻrsatish rejimi",
         "description": "Galereyada rasmlarni qanday taqdim etish.",
         "options": {
           "grid": "Toʻr",
           "masonry": "Gʻishtsimon",
+          "rows": "Toʻliq qatorlar",
           "gallery": "Galereya"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Faol indeks",
-        "description": "Galereya rejimida boshlanadigan faol rasm indeksi."
+        "description": "Galereya rejimida boshlanadigan faol rasm indeksi.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Rasmlar",
-        "description": "Galereyadagi rasmlar. Bu yerda tahrirlanmaydi: sahifa tuzilmasi ichiga qaysi bloklarni tashlash mumkinligini bilish uchun undan foydalanadi."
+        "description": "Galereyadagi rasmlar. Bu yerda tahrirlanmaydi: sahifa tuzilmasi ichiga qaysi bloklarni tashlash mumkinligini bilish uchun undan foydalanadi.",
+        "slot": ""
       }
     ]
   }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "किंमत यादीतील वस्तू",
+    "description": "एक वस्तू आणि तिची किंमत."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "नाव",
+        "description": "तिला काय म्हणतात.",
+        "property": "name"
+      },
+      {
+        "title": "किंमत",
+        "description": "जशी वाचायला हवी तशी: $14, $30 पासून, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "टीप",
+        "description": "नावानंतरचे थोडे शब्द, जसे शाकाहारी किंवा तिखट.",
+        "property": "note"
+      },
+      {
+        "title": "संपले",
+        "description": "यादीत आपली जागा कायम ठेवते, खोडलेल्या स्वरूपात.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imej",
-        "description": "Gambar yang dicari oleh pelajar."
+        "description": "Gambar yang dicari oleh pelajar.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Teks alternatif",
-        "description": "Menghuraikan gambar untuk orang yang tidak dapat melihatnya. Ia tidak pernah dipaparkan sebagai tajuk."
+        "description": "Menghuraikan gambar untuk orang yang tidak dapat melihatnya. Ia tidak pernah dipaparkan sebagai tajuk.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Tajuk",
-        "description": "Tajuk pendek yang kelihatan, dipaparkan di atas gambar."
+        "description": "Tajuk pendek yang kelihatan, dipaparkan di atas gambar.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Soalan",
-        "description": "Apa yang pelajar diminta cari dalam gambar."
+        "description": "Apa yang pelajar diminta cari dalam gambar.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Jawapan",
-        "description": "Setiap jawapan ialah bujur bernama pada gambar. Kedudukan dan saiz ialah peratusan gambar, diukur dari bucu kiri atasnya. Semasa menyunting, setiap jawapan digariskan pada gambar."
+        "description": "Setiap jawapan ialah bujur bernama pada gambar. Kedudukan dan saiz ialah peratusan gambar, diukur dari bucu kiri atasnya. Semasa menyunting, setiap jawapan digariskan pada gambar.",
+        "properties": [
+          {
+            "title": "Nama",
+            "description": "Diumumkan apabila pelajar menemui atau memilih kawasan ini.",
+            "property": "label"
+          },
+          {
+            "title": "Kiri (%)",
+            "description": "Tepi kiri kawasan.",
+            "property": "x"
+          },
+          {
+            "title": "Atas (%)",
+            "description": "Tepi atas kawasan.",
+            "property": "y"
+          },
+          {
+            "title": "Lebar (%)",
+            "description": "Selebar mana kawasan itu.",
+            "property": "width"
+          },
+          {
+            "title": "Tinggi (%)",
+            "description": "Setinggi mana kawasan itu.",
+            "property": "height"
+          },
+          {
+            "title": "Titik panas untuk dicari",
+            "description": "Hidup: pelajar mesti mencari kawasan ini. Mati: umpan bernama yang dikira sebagai tersasar.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Cubaan",
-        "description": "Berapa kali pelajar boleh mencuba. 0 bermaksud tanpa had."
+        "description": "Berapa kali pelajar boleh mencuba. 0 bermaksud tanpa had.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Kesilapan yang dibenarkan",
-        "description": "Berapa banyak kesilapan yang menamatkan cubaan. 0 bermaksud tanpa had, dan pelajar mendapat butang Selesai."
+        "description": "Berapa banyak kesilapan yang menamatkan cubaan. 0 bermaksud tanpa had, dan pelajar mendapat butang Selesai.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Boleh dilipat",
-        "description": "Tunjukkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya."
+        "description": "Tunjukkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Mula dalam keadaan dilipat",
-        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya."
+        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format penggredan",
-        "description": "OER Schema: format penggredan untuk penilaian ini (cth. mata, huruf, peratus, penyiapan)."
+        "description": "OER Schema: format penggredan untuk penilaian ini (cth. mata, huruf, peratus, penyiapan).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objektif pembelajaran",
-        "description": "OER Schema: objektif pembelajaran yang dikaitkan dengan penilaian ini."
+        "description": "OER Schema: objektif pembelajaran yang dikaitkan dengan penilaian ini.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nama kuiz",
-        "description": "Nama kuiz yang dihantar untuk digunakan dalam persekitaran berasaskan xAPI bagi mengenal pasti item ini"
+        "description": "Nama kuiz yang dihantar untuk digunakan dalam persekitaran berasaskan xAPI bagi mengenal pasti item ini",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus yang dimaksudkan untuk penilaian ini."
+        "description": "OER Schema: kursus yang dimaksudkan untuk penilaian ini.",
+        "property": "forCourse"
       }
     ]
   }

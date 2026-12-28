@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Heiti",
-        "description": "Heiti, sum verður víst í evninum og sum fyrsta yvirskrift."
+        "description": "Heiti, sum verður víst í evninum og sum fyrsta yvirskrift.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Slag",
         "description": "Sjónligt samanhangsheiti fyri síðuna.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Granska",
           "watch": "Hygg",
           "write": "Skriva"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Frámerki",
-        "description": "Listi av frámerkjum, skilt sundur við komma."
+        "description": "Listi av frámerkjum, skilt sundur við komma.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Leinki-URL",
-        "description": "Víðaristillingar-URL, sum verður víst í staðin fyri síðuinnihald."
+        "description": "Víðaristillingar-URL, sum verður víst í staðin fyri síðuinnihald.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Leinkjumál",
         "description": "Lat leinki upp í sama vindeyga ella í nýggjum vindeyga.",
         "options": {
           "_self": "Sama vindeyga",
           "_blank": "Nýtt vindeyga"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Útgivið",
-        "description": "Vitjandi síggja bara útgivnar síður. Verður útgávan tikin aftur, verða henda síðan og allar síður undir henni fjaldar fyri vitjandi, eisini í valmyndum; innritaðir ritstjórar síggja tær framvegis."
+        "description": "Vitjandi síggja bara útgivnar síður. Verður útgávan tikin aftur, verða henda síðan og allar síður undir henni fjaldar fyri vitjandi, eisini í valmyndum; innritaðir ritstjórar síggja tær framvegis.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Fjal í valmynd",
-        "description": "Lat hesa síðuna vera uttan fyri valmyndir og navigatión. Ólíkt tí at taka útgávu aftur, verður síðan almenn og opnast fyri øllum við URL hennara."
+        "description": "Lat hesa síðuna vera uttan fyri valmyndir og navigatión. Ólíkt tí at taka útgávu aftur, verður síðan almenn og opnast fyri øllum við URL hennara.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Læs síðu",
-        "description": "Steðga broytingum á hesi síðuni (innihald, útgávustøða, striking), til hon verður læst upp. Tað broytir ikki, hvør kann síggja hana."
+        "description": "Steðga broytingum á hesi síðuni (innihald, útgávustøða, striking), til hon verður læst upp. Tað broytir ikki, hvør kann síggja hana.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Ger sjálvvirkna slóðnavnið ógildugt",
-        "description": "Læs slóðnavnið, so tað ikki verður sjálvvirkið dagført eftir heiti ella yvirsíðu."
+        "description": "Læs slóðnavnið, so tað ikki verður sjálvvirkið dagført eftir heiti ella yvirsíðu.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Slóð",
-        "description": "URL-slóðnavn til hesa síðuna."
+        "description": "URL-slóðnavn til hesa síðuna.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Lýsing",
-        "description": "Lýsing nýtt í søvnum og leitimotoroptimering."
+        "description": "Lýsing nýtt í søvnum og leitimotoroptimering.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Miðil",
-        "description": "Miðil, sum umboðar síðuna, nýttur í summum evnum og vísingum."
+        "description": "Miðil, sum umboðar síðuna, nýttur í summum evnum og vísingum.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Fjal síðuheiti",
-        "description": "Síðuheitið verður víst sum standard. Fjal tað, tá síðan byrjar við síni egnu yvirskrift, so sum einum hero."
-      },
-      {
-        "property": "icon",
-        "title": "Ímynd",
-        "description": "Ímynd, ið er knýtt at hesi síðuni á heimasíðuni."
-      },
-      {
-        "property": "accentColor",
-        "title": "Dámlitur",
-        "description": "Litur, ið er knýttur at hesi síðuni á heimasíðuni."
-      },
-      {
-        "property": "noderefs",
-        "title": "Viðkomandi innihald",
-        "description": "Síður, ið eru knýttar at hesi síðuni."
-      },
-      {
-        "property": "parent",
-        "title": "Yvirsíða",
-        "description": "Slóð til yvirsíðuna."
-      },
-      {
-        "property": "imageFraming",
         "title": "Innramming av borða",
-        "description": "Hvussu miðilin situr í borðanum hjá temanum við hvørja skíggjastødd, í temum sum vísa hann sum borða."
+        "description": "Hvussu miðilin situr í borðanum hjá temanum við hvørja skíggjastødd, í temum sum vísa hann sum borða.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Fjal síðuheiti",
+        "description": "Síðuheitið verður víst sum standard. Fjal tað, tá síðan byrjar við síni egnu yvirskrift, so sum einum hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ímynd",
+        "description": "Ímynd, ið er knýtt at hesi síðuni á heimasíðuni.",
+        "property": "icon"
+      },
+      {
+        "title": "Dámlitur",
+        "description": "Litur, ið er knýttur at hesi síðuni á heimasíðuni.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Viðkomandi innihald",
+        "description": "Síður, ið eru knýttar at hesi síðuni.",
+        "properties": [
+          {
+            "title": "Síða",
+            "description": "Tilknýtt síða.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Eindarslag",
         "description": "Er síða, um einki annað er ásett.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Flokking",
           "taxonomyTerm": "Flokkingarheiti",
           "region": "Øki"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Síðuevni",
-        "description": "Nýt annað evni bert á hesi síðuni."
+        "description": "Nýt annað evni bert á hesi síðuni.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Høvundur",
-        "description": "Brúkaranavn hjá tí seinasta, sum broytti hesa síðuna."
-      },
-      {
-        "property": "description",
-        "title": "Lýsing",
-        "description": "Lýsing, sum verður nýtt í søvnum og til leitimotoroptimering."
-      },
-      {
-        "property": "icon",
-        "title": "Ímynd",
-        "description": "Ímynd knýtt at hesi síðuni á heimasíðuni."
-      },
-      {
-        "property": "accentColor",
-        "title": "Dámlitur",
-        "description": "Litur knýttur at hesi síðuni á heimasíðuni."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Fjal í valmynd",
-        "description": "Fjal hesa síðuna í valmyndum, men varðveit URL hennara."
-      },
-      {
-        "property": "order",
-        "title": "Raðfylgja",
-        "description": "Raðfylgja í mun til systkinsíður."
+        "description": "Brúkaranavn hjá tí seinasta, sum broytti hesa síðuna.",
+        "property": "author"
       }
     ]
   }

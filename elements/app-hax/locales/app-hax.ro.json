@@ -188,5 +188,7 @@
   "selectedOnSave": "Selectată, se aplică la salvare",
   "nothingAtAddressBefore": "Nu există niciun site sau pagină la",
   "nothingAtAddressAfter": ". Poate fi scris greșit sau site-ul poate fi arhivat. Site-urile dvs. sunt mai jos.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Schimbă adresa unui site…",
+  "changeASiteAddressName": "Schimbă adresa unui site"
 }

@@ -56,8 +56,19 @@
   "folderFlagged": "Préiwen",
   "folderFlaggedLabel": "Säiten, déi net an engem benannten Dossier sinn",
   "noFolders": "Nach keng Säiten ze gruppéieren.",
-  "laterTitle": "Méi spéit, mat engem Abléck-Ubidder op der Server-Säit",
-  "laterHistory": "Gespäichert Resultater a Geschicht",
-  "laterSchedule": "Geplangt nei Scans",
-  "laterCli": "De selwechte Rapport vun der Kommandozeil"
+  "laterTitle": "Méi spéit",
+  "laterHistory": "Fréier Scannen",
+  "laterSchedule": "Automatescht neit Scannen",
+  "laterCli": "De selwechte Rapport vun der Kommandozeil",
+  "needsServer": "Brauch e Server",
+  "pastScans": "Fréier Scannen",
+  "pastScansHint": "D'Gesamtzuele vun all Scan vum ganze Site, een den Dag",
+  "measureScore": "Gesondheet vun der Websäit",
+  "measureFix": "Säitepréiwung: ze flécken",
+  "rescanLabel": "Nach eng Kéier scannen",
+  "rescanHelp": "Leeft am Hannergrond, wann een dëse Site opmécht, fir en z'änneren, an de leschte Scan esou al ass.",
+  "rescanOff": "Nëmme wann ech et froen",
+  "rescanDay": "No engem Dag",
+  "rescanWeek": "No enger Woch",
+  "rescanMonth": "No 30 Deeg"
 }

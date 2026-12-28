@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "शीर्षक",
-        "description": "थीम और पहले शीर्षक में दिखाया जाने वाला शीर्षक।"
+        "description": "थीम और पहले शीर्षक में दिखाया जाने वाला शीर्षक।",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "प्रकार",
         "description": "पृष्ठ के संदर्भ का दृश्य लेबल।",
         "options": {
@@ -41,98 +40,100 @@
           "research": "शोध करें",
           "watch": "देखें",
           "write": "लिखें"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "टैग",
-        "description": "अल्पविराम से अलग की गई टैग सूची।"
+        "description": "अल्पविराम से अलग की गई टैग सूची।",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "लिंक URL",
-        "description": "पृष्ठ सामग्री के बजाय दिखाया जाने वाला रीडायरेक्ट URL।"
+        "description": "पृष्ठ सामग्री के बजाय दिखाया जाने वाला रीडायरेक्ट URL।",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "लिंक लक्ष्य",
         "description": "लिंक उसी विंडो या नई विंडो में खोलें।",
         "options": {
           "_self": "वही विंडो",
           "_blank": "नई विंडो"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "प्रकाशित",
-        "description": "आगंतुकों को केवल प्रकाशित पेज दिखते हैं। अप्रकाशित करने पर यह पेज और इसके नीचे के सभी पेज आगंतुकों से, मेन्यू में भी, छिप जाते हैं; लॉग-इन किए हुए संपादक इसे देख सकते हैं।"
+        "description": "आगंतुकों को केवल प्रकाशित पेज दिखते हैं। अप्रकाशित करने पर यह पेज और इसके नीचे के सभी पेज आगंतुकों से, मेन्यू में भी, छिप जाते हैं; लॉग-इन किए हुए संपादक इसे देख सकते हैं।",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "मेनू में छिपाएँ",
-        "description": "इस पेज को मेनू और नेविगेशन से बाहर रखें। अप्रकाशित करने के विपरीत, पेज सार्वजनिक रहता है और उसके URL वाले किसी के लिए भी खुलता है।"
+        "description": "इस पेज को मेनू और नेविगेशन से बाहर रखें। अप्रकाशित करने के विपरीत, पेज सार्वजनिक रहता है और उसके URL वाले किसी के लिए भी खुलता है।",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "पृष्ठ लॉक करें",
-        "description": "अनलॉक होने तक इस पेज में बदलाव (सामग्री, प्रकाशन स्थिति, हटाना) रोकता है। इससे यह नहीं बदलता कि इसे कौन देख सकता है।"
+        "description": "अनलॉक होने तक इस पेज में बदलाव (सामग्री, प्रकाशन स्थिति, हटाना) रोकता है। इससे यह नहीं बदलता कि इसे कौन देख सकता है।",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "स्वचालित स्लग ओवरराइड करें",
-        "description": "शीर्षक या पैरेंट के आधार पर स्वचालित अपडेट से स्लग को लॉक करें।"
+        "description": "शीर्षक या पैरेंट के आधार पर स्वचालित अपडेट से स्लग को लॉक करें।",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "पथ",
-        "description": "इस पृष्ठ का URL स्लग।"
+        "description": "इस पृष्ठ का URL स्लग।",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "विवरण",
-        "description": "संग्रहों और सर्च इंजन ऑप्टिमाइज़ेशन में उपयोग किया जाने वाला विवरण।"
+        "description": "संग्रहों और सर्च इंजन ऑप्टिमाइज़ेशन में उपयोग किया जाने वाला विवरण।",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "मीडिया",
-        "description": "पृष्ठ को दर्शाने वाला मीडिया, जो कुछ थीम और दृश्यों में उपयोग होता है।"
+        "description": "पृष्ठ को दर्शाने वाला मीडिया, जो कुछ थीम और दृश्यों में उपयोग होता है।",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "पेज शीर्षक छिपाएँ",
-        "description": "पेज शीर्षक डिफ़ॉल्ट रूप से दिखता है। जब पेज अपने शीर्षक से शुरू हो, जैसे हीरो, तब इसे छिपाएँ।"
-      },
-      {
-        "property": "icon",
-        "title": "आइकन",
-        "description": "साइट में इस पेज से जुड़ा आइकन।"
-      },
-      {
-        "property": "accentColor",
-        "title": "एक्सेंट रंग",
-        "description": "साइट में इस पेज से जुड़ा रंग।"
-      },
-      {
-        "property": "noderefs",
-        "title": "संबंधित सामग्री",
-        "description": "इस पेज से संबंधित पेज।"
-      },
-      {
-        "property": "parent",
-        "title": "पैरेंट",
-        "description": "पैरेंट पृष्ठ का पथ।"
-      },
-      {
-        "property": "imageFraming",
         "title": "बैनर फ़्रेमिंग",
-        "description": "जो थीम मीडिया को बैनर के रूप में दिखाती हैं, उनमें हर स्क्रीन आकार पर मीडिया थीम के बैनर में कैसे बैठता है।"
+        "description": "जो थीम मीडिया को बैनर के रूप में दिखाती हैं, उनमें हर स्क्रीन आकार पर मीडिया थीम के बैनर में कैसे बैठता है।",
+        "property": "imageFraming"
+      },
+      {
+        "title": "पेज शीर्षक छिपाएँ",
+        "description": "पेज शीर्षक डिफ़ॉल्ट रूप से दिखता है। जब पेज अपने शीर्षक से शुरू हो, जैसे हीरो, तब इसे छिपाएँ।",
+        "property": "hideTitle"
+      },
+      {
+        "title": "आइकन",
+        "description": "साइट में इस पेज से जुड़ा आइकन।",
+        "property": "icon"
+      },
+      {
+        "title": "एक्सेंट रंग",
+        "description": "साइट में इस पेज से जुड़ा रंग।",
+        "property": "accentColor"
+      },
+      {
+        "title": "संबंधित सामग्री",
+        "description": "इस पेज से संबंधित पेज।",
+        "properties": [
+          {
+            "title": "पेज",
+            "description": "संबंधित पेज।",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "इकाई प्रकार",
         "description": "अन्यथा सेट न होने पर डिफ़ॉल्ट रूप से पृष्ठ।",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "वर्गीकरण",
           "taxonomyTerm": "वर्गीकरण शब्द",
           "region": "क्षेत्र"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "पृष्ठ थीम",
-        "description": "केवल इस पृष्ठ के लिए थीम ओवरराइड करें।"
+        "description": "केवल इस पृष्ठ के लिए थीम ओवरराइड करें।",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "लेखक",
-        "description": "इस पृष्ठ को अंतिम बार संशोधित करने वाले व्यक्ति का उपयोगकर्ता नाम।"
-      },
-      {
-        "property": "description",
-        "title": "विवरण",
-        "description": "संग्रहों और सर्च इंजन ऑप्टिमाइज़ेशन में प्रयुक्त विवरण।"
-      },
-      {
-        "property": "icon",
-        "title": "आइकन",
-        "description": "साइट में इस पृष्ठ से जुड़ा आइकन।"
-      },
-      {
-        "property": "accentColor",
-        "title": "एक्सेंट रंग",
-        "description": "साइट में इस पृष्ठ से जुड़ा रंग।"
-      },
-      {
-        "property": "hideInMenu",
-        "title": "मेनू में छिपाएँ",
-        "description": "इस पृष्ठ का URL बनाए रखते हुए इसे मेनू से छिपाएँ।"
-      },
-      {
-        "property": "order",
-        "title": "क्रम",
-        "description": "सहोदर पृष्ठों के सापेक्ष क्रम।"
+        "description": "इस पृष्ठ को अंतिम बार संशोधित करने वाले व्यक्ति का उपयोगकर्ता नाम।",
+        "property": "author"
       }
     ]
   }

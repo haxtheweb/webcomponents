@@ -59,8 +59,20 @@
   "showFewer": "Bonisa ezimbalwa",
   "comingSoon": "Kuyeza kungekudala",
   "thresholds": "Imida",
-  "thresholdsTitle": "Imida imisiwe okwangoku.",
+  "thresholdsTitle": "Okubalwa njengokude kakhulu, okubhityileyo kakhulu okanye okudala kakhulu",
   "thresholdsInUse": "Udonga lombhalo lunemihlathi engaphezu kwe-{perHeading} kwintloko nganye; iphepha elide linemihlathi engu-{longPage} nangaphezulu; iphepha elibhityileyo linamagama angaphantsi kwe-{thinWords}.",
   "thresholdsBody": "Iya kulungiseka kwisiza ngasinye.",
-  "noWeeks": "Akukho macandelo athiywe njengeeveki."
+  "noWeeks": "Akukho macandelo athiywe njengeeveki.",
+  "needsServer": "Ifuna iseva",
+  "changeThresholds": "Tshintsha",
+  "perHeadingLabel": "Imihlathi kwisihloko ngasinye",
+  "perHeadingHelp": "Ngaphezu koku ludonga lombhalo",
+  "longPageLabel": "Imihlathi kwiphepha elide",
+  "longPageHelp": "Oku kuninzi okanye ngaphezulu",
+  "thinLabel": "Amagama kwiphepha elibhityileyo",
+  "thinHelp": "Ngaphantsi koku",
+  "oldLabel": "Iminyaka de iphepha libe lidala",
+  "oldHelp": "Isetyenziswa kuButsha",
+  "veryOldLabel": "Iminyaka de iphepha libe lidala kakhulu",
+  "veryOldHelp": "Hayi kwangoko ngaphambi kokuba libe lidala"
 }

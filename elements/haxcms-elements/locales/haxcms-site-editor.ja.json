@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "このブラウザが {title} 用に保持していた編集は削除されます。保存済みのページはそのままです。",
   "keptEditsDiscarded": "{title} の未保存の編集を破棄しました",
   "pageNotSaved": "このページは保存されませんでした: サーバーが保存できませんでした。編集内容はこのブラウザに保持されています。",
-  "pageNotSavedReason": "このページは保存されませんでした: {reason} 編集内容はこのブラウザに保持されています。"
+  "pageNotSavedReason": "このページは保存されませんでした: {reason} 編集内容はこのブラウザに保持されています。",
+  "createdPages": "{count}件のページを作成しました",
+  "pageMovedUp": "ページを上に移動しました",
+  "pageMovedDown": "ページを下に移動しました",
+  "pageMovedIn": "ページを1階層下げました",
+  "pageMovedOut": "ページを1階層上げました",
+  "pageMoved": "ページを移動しました",
+  "regionsNotShown": "{theme} は次のリージョンを表示しません: {regions}。内容は保持され、これらがあるテーマでは再び表示されます。",
+  "seeRegions": "リージョンを見る"
 }

@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Tip ta' input",
         "description": "Kif l-istudent jirrapporta kif qed jimxi. It-tnejn jużaw skala minn 0 sa 4 (grad: F=0, D=1, C=2, B=3, A=4; burdata: baxx ħafna=0 sa eċċellenti=4).",
         "options": {
           "grade": "Grad bl-ittra",
           "mood": "Burdata"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Mistoqsija",
-        "description": "Mistoqsija għall-istudent. Ħalliha vojta biex tuża d-default għat-tip ta' input."
+        "description": "Mistoqsija għall-istudent. Ħalliha vojta biex tuża d-default għat-tip ta' input.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Spinti",
-        "description": "Il-feedback muri għal firxa ta' tweġibiet. Tintuża l-ewwel firxa li taqbel."
+        "description": "Il-feedback muri għal firxa ta' tweġibiet. Tintuża l-ewwel firxa li taqbel.",
+        "properties": [
+          {
+            "title": "Valur minimu",
+            "description": "L-aktar tweġiba baxxa (0 sa 4) li tapplika għaliha din l-ispinta. Ħalli vojt biex ma jkunx hemm limitu t’isfel.",
+            "property": "minValue"
+          },
+          {
+            "title": "Valur massimu",
+            "description": "L-ogħla tweġiba (0 sa 4) li tapplika għaliha din l-ispinta. Ħalli vojt biex ma jkunx hemm limitu ta’ fuq.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Spinta",
+            "description": "Feedback jew suġġeriment muri lill-istudent.",
+            "property": "nudge"
+          },
+          {
+            "title": "Link",
+            "description": "Paġna mhux obbligatorja għar-reviżjoni, bħal node/15 jew URL sħiħ.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

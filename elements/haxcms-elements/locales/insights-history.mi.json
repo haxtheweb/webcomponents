@@ -1,0 +1,11 @@
+{
+  "noScans": "Kāore anō he matawai kua tiakina. Matawaitia te pae katoa hei tiaki i te mea tuatahi.",
+  "oneScan": "I tiakina te matawai tuatahi i {date}. Ka puta ngā rerekētanga whai muri i tētahi matawai i tētahi atu rā.",
+  "since": "mai i {date}",
+  "noChange": "Kāore he panonitanga",
+  "better": "pai ake",
+  "worse": "kino ake",
+  "table": "Ngā matawai katoa kua tiakina",
+  "tableRecent": "Ngā matawai {n} whakamutunga kua tiakina",
+  "date": "Rā"
+}

@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Inndatatype",
         "description": "Hvordan studenten melder fra om hvordan det går. Begge bruker en skala fra 0 til 4 (karakter: F=0, D=1, C=2, B=3, A=4; humør: svært lavt=0 til veldig bra=4).",
         "options": {
           "grade": "Bokstavkarakter",
           "mood": "Humør"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Spørsmål",
-        "description": "Spørsmål til studenten. La feltet stå tomt for å bruke standarden for inndatatypen."
+        "description": "Spørsmål til studenten. La feltet stå tomt for å bruke standarden for inndatatypen.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Dytt",
-        "description": "Tilbakemelding som vises for et område av svar. Det første samsvarende området brukes."
+        "description": "Tilbakemelding som vises for et område av svar. Det første samsvarende området brukes.",
+        "properties": [
+          {
+            "title": "Minsteverdi",
+            "description": "Laveste svar (0 til 4) denne påminnelsen gjelder for. La stå tomt for ingen nedre grense.",
+            "property": "minValue"
+          },
+          {
+            "title": "Maksimumsverdi",
+            "description": "Høyeste svar (0 til 4) denne påminnelsen gjelder for. La stå tomt for ingen øvre grense.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Påminnelse",
+            "description": "Tilbakemelding eller forslag som vises til studenten.",
+            "property": "nudge"
+          },
+          {
+            "title": "Lenke",
+            "description": "Valgfri side til repetisjon, f.eks. node/15 eller en full URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

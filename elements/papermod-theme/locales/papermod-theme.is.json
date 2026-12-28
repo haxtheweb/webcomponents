@@ -8,5 +8,18 @@
   "search": "Leita",
   "toggleDarkMode": "Kveikja/slökkva á dökkri stillingu",
   "pageNavigation": "Leiðsögn síðu",
-  "lastUpdated": "Síðast uppfært"
+  "lastUpdated": "Síðast uppfært",
+  "viewFullPhoto": "Skoða myndina í heild",
+  "moreFrom": "Meira frá {title}",
+  "filterLinks": "Sía tengla",
+  "noMatches": "Engir tenglar passa.",
+  "slideLeft": "Fyrri glæra",
+  "slideRight": "Næsta glæra",
+  "slideUp": "Upp um stig",
+  "slideDown": "Niður um stig",
+  "slideCount": "Glæra {at} af {of}",
+  "linkedFrom": "Tengt frá",
+  "linksTo": "Tengir á",
+  "noLinks": "Ekkert enn.",
+  "connections": "Tengsl"
 }

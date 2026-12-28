@@ -1,0 +1,11 @@
+{
+  "noScans": "Dim sganiau wedi'u cadw eto. Sganiwch y safle cyfan i gadw'r un cyntaf.",
+  "oneScan": "Cadwyd y sgan cyntaf {date}. Mae newidiadau'n ymddangos ar ôl sgan ar ddiwrnod arall.",
+  "since": "ers {date}",
+  "noChange": "Dim newid",
+  "better": "gwell",
+  "worse": "gwaeth",
+  "table": "Pob sgan a gadwyd",
+  "tableRecent": "Y {n} sgan diwethaf a gadwyd",
+  "date": "Dyddiad"
+}

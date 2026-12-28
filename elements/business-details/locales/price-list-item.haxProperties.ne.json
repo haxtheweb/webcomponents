@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "मूल्य सूचीको वस्तु",
+    "description": "एउटा वस्तु र त्यसको मूल्य।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "नाम",
+        "description": "यसलाई के भनिन्छ।",
+        "property": "name"
+      },
+      {
+        "title": "मूल्य",
+        "description": "पढिनुपर्ने जस्तै: $14, $30 देखि, $4 / $6।",
+        "property": "price"
+      },
+      {
+        "title": "टिप्पणी",
+        "description": "नामपछिका केही शब्द, जस्तै शाकाहारी वा पिरो।",
+        "property": "note"
+      },
+      {
+        "title": "सकियो",
+        "description": "काटिएको रूपमा सूचीमा आफ्नो ठाउँमै रहन्छ।",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

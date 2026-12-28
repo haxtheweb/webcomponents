@@ -152,6 +152,8 @@
   "typeForQuickActions": "ತ್ವರಿತ ಕ್ರಿಯೆಗಳಿಗಾಗಿ '/' ಟೈಪ್ ಮಾಡಿ",
   "addBlockHere": "ಇಲ್ಲಿ ಬ್ಲಾಕ್ ಸೇರಿಸಿ (/)",
   "leaveEditingHint": "ಸಂಪಾದನೆ. Tab ಪಠ್ಯವನ್ನು ಇಂಡೆಂಟ್ ಮಾಡುತ್ತದೆ. ಸಂಪಾದನಾ ಪ್ರದೇಶದಿಂದ ಹೊರಬರಲು Escape, ನಂತರ Tab ಒತ್ತಿ.",
+  "blockAdded": "{block} ಸೇರಿಸಲಾಗಿದೆ",
+  "blocksAdded": "ಸೇರಿಸಿದ ಬ್ಲಾಕ್‌ಗಳು: {count}",
   "uploadSuccessful": "ಅಪ್‌ಲೋಡ್ ಯಶಸ್ವಿಯಾಗಿದೆ!",
   "cantHandleLinkType": "ಕ್ಷಮಿಸಿ, ಆ ಪ್ರಕಾರದ ಲಿಂಕ್ ಅನ್ನು ಹೇಗೆ ನಿರ್ವಹಿಸಬೇಕೆಂದು HAX ಗೆ ಇನ್ನೂ ತಿಳಿದಿಲ್ಲ.",
   "pickHowToPresent": "ಈ {type} ಅನ್ನು ಹೇಗೆ ಪ್ರಸ್ತುತಪಡಿಸಬೇಕೆಂದು ಆರಿಸಿ",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "\"{title}\" ಟೆಂಪ್ಲೇಟ್ 1 ಫೈಲ್‌ನೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ ({where})",
   "templateSavedInWithFiles": "\"{title}\" ಟೆಂಪ್ಲೇಟ್ {count} ಫೈಲ್‌ಗಳೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ ({where})",
   "templateSavedInWithoutFiles": "\"{title}\" ಟೆಂಪ್ಲೇಟ್ ಉಳಿಸಲಾಗಿದೆ ({where}), ಆದರೆ ಅದರ ಫೈಲ್‌ಗಳನ್ನು ಉಳಿಸಿಲ್ಲ: {message}",
-  "uploadTooLarge": "ಫೈಲ್ {size} MB ಇದೆ, ಮತ್ತು ಈ ಸೈಟ್ {max} MB ವರೆಗಿನ ಫೈಲ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತದೆ"
+  "uploadTooLarge": "ಫೈಲ್ {size} MB ಇದೆ, ಮತ್ತು ಈ ಸೈಟ್ {max} MB ವರೆಗಿನ ಫೈಲ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತದೆ",
+  "whatShouldHappenWithImages": "ಈ ಚಿತ್ರಗಳನ್ನು ಏನು ಮಾಡಬೇಕು?",
+  "imagesDropCancelled": "ಚಿತ್ರಗಳನ್ನು ನಿಮ್ಮ ಸೈಟ್ ಫೈಲ್‌ಗಳಿಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ, ಆದರೆ ಪುಟದಲ್ಲಿ ಇರಿಸಿಲ್ಲ.",
+  "noBlocksMatch": "\"{text}\" ಗೆ ಯಾವುದೇ ಬ್ಲಾಕ್‌ಗಳು ಹೊಂದುವುದಿಲ್ಲ",
+  "blocksShown": "ತೋರಿಸಲಾದ ಬ್ಲಾಕ್‌ಗಳು: {count}",
+  "openFolderTitle": "ಫೋಲ್ಡರ್ ತೆರೆಯಿರಿ",
+  "openFolder": "{name} ಫೋಲ್ಡರ್ ತೆರೆಯಿರಿ",
+  "folderEmpty": "ಈ ಫೋಲ್ಡರ್ ಖಾಲಿಯಾಗಿದೆ. ಇಲ್ಲಿಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಮೇಲೆ ಫೈಲ್‌ಗಳನ್ನು ಎಳೆದು ಬಿಡಿ.",
+  "folderFiles": "{n} ಫೈಲ್‌ಗಳು",
+  "uploadToFolder": "ಫೋಲ್ಡರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
 }

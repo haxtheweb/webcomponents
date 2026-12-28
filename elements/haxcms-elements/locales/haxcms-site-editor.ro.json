@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Editările păstrate de acest browser pentru {title} vor fi eliminate. Pagina salvată rămâne așa cum este.",
   "keptEditsDiscarded": "S-a renunțat la editările nesalvate ale {title}",
   "pageNotSaved": "Această pagină nu a fost salvată: serverul nu a putut-o salva. Editările dvs. sunt păstrate în acest browser.",
-  "pageNotSavedReason": "Această pagină nu a fost salvată: {reason} Editările dvs. sunt păstrate în acest browser."
+  "pageNotSavedReason": "Această pagină nu a fost salvată: {reason} Editările dvs. sunt păstrate în acest browser.",
+  "createdPages": "{count} pagini create",
+  "pageMovedUp": "Pagina a fost mutată mai sus",
+  "pageMovedDown": "Pagina a fost mutată mai jos",
+  "pageMovedIn": "Pagina a coborât un nivel în ierarhie",
+  "pageMovedOut": "Pagina a urcat un nivel în ierarhie",
+  "pageMoved": "Pagina a fost mutată",
+  "regionsNotShown": "{theme} nu afișează aceste regiuni: {regions}. Conținutul lor se păstrează și reapare într-o temă care le are.",
+  "seeRegions": "Vezi regiunile"
 }

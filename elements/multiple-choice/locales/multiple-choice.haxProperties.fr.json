@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Question",
-        "description": "Question à laquelle les utilisateurs doivent répondre."
+        "description": "Question à laquelle les utilisateurs doivent répondre.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Ordre aléatoire",
-        "description": "Mélanger les réponses de façon dynamique."
+        "description": "Mélanger les réponses de façon dynamique.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Réponse unique",
-        "description": "N'autoriser qu'une seule réponse."
+        "description": "N'autoriser qu'une seule réponse.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Réponses"
+        "title": "Réponses",
+        "properties": [
+          {
+            "title": "Réponse",
+            "property": "label"
+          },
+          {
+            "title": "Correct",
+            "description": "Indique si cette réponse est correcte.",
+            "property": "correct"
+          },
+          {
+            "title": "Image",
+            "description": "Image affichée avec cette réponse.",
+            "property": "image"
+          },
+          {
+            "title": "Texte alternatif de l’image",
+            "description": "Texte alternatif de l’image.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Repliable",
-        "description": "Affiche cette question sous forme de ligne qui s'ouvre et se ferme. Ouvrir une question ferme les autres questions repliables voisines."
+        "description": "Affiche cette question sous forme de ligne qui s'ouvre et se ferme. Ouvrir une question ferme les autres questions repliables voisines.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Démarrer replié",
-        "description": "Si repliable, la question démarre sous forme de ligne fermée qui n'affiche que la question et son statut."
+        "description": "Si repliable, la question démarre sous forme de ligne fermée qui n'affiche que la question et son statut.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de notation",
-        "description": "OER Schema : format de notation de cette évaluation (p. ex. points, lettre, pourcentage, achèvement)."
+        "description": "OER Schema : format de notation de cette évaluation (p. ex. points, lettre, pourcentage, achèvement).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objectif d'apprentissage",
-        "description": "OER Schema : objectif d'apprentissage associé à cette évaluation."
+        "description": "OER Schema : objectif d'apprentissage associé à cette évaluation.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nom du quiz",
-        "description": "Nom du quiz utilisé pour l'identification xAPI dans les systèmes d'analyse."
+        "description": "Nom du quiz utilisé pour l'identification xAPI dans les systèmes d'analyse.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cours",
-        "description": "OER Schema : cours auquel cette évaluation est destinée."
+        "description": "OER Schema : cours auquel cette évaluation est destinée.",
+        "property": "forCourse"
       }
     ]
   }

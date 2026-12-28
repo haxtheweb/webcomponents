@@ -13,5 +13,10 @@
   "sendHelpSite": "Öppnar ett nytt ärende i den här webbplatsens kodförråd. Du kan granska det innan det skickas.",
   "sendHelpHax": "Öppnar ett nytt ärende i haxtheweb/issues. Du kan granska det innan det skickas.",
   "already": "Redan rapporterat?",
-  "picked": "Valt: {what}"
+  "picked": "Valt: {what}",
+  "move": "Flytta den här panelen",
+  "moveHelp": "Dra för att flytta. Piltangenterna flyttar den också; Home sätter tillbaka den.",
+  "collapse": "Fäll ihop den här panelen",
+  "expand": "Fäll ut den här panelen",
+  "lensesOff": "Linserna är av, så sidan fungerar som vanligt. Slå på linserna för att välja delar av sidan."
 }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Ero de prezlisto",
+    "description": "Unu afero kaj kiom ĝi kostas."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nomo",
+        "description": "Kiel ĝi nomiĝas.",
+        "property": "name"
+      },
+      {
+        "title": "Prezo",
+        "description": "Kiel ĝi legiĝu: $14, ekde $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Noto",
+        "description": "Mallongaj vortoj post la nomo, ekzemple vegetara aŭ spica.",
+        "property": "note"
+      },
+      {
+        "title": "Elĉerpita",
+        "description": "Konservas sian lokon en la listo, trastrekita.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

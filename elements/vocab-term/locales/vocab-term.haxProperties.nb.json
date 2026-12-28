@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Begrep",
-        "description": "Ordet eller uttrykket lesere klikker på for å se definisjonen."
+        "description": "Ordet eller uttrykket lesere klikker på for å se definisjonen.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definisjon",
-        "description": "Definisjon som vises når det klikkes på begrepet."
+        "description": "Definisjon som vises når det klikkes på begrepet.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Sprettoppvindu",
-        "description": "Vis definisjonen i et sprettoppvindu i stedet for i teksten."
+        "description": "Vis definisjonen i et sprettoppvindu i stedet for i teksten.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Lenker",
-        "description": "Liste over tilleggslenker knyttet til dette begrepet."
+        "description": "Liste over tilleggslenker knyttet til dette begrepet.",
+        "properties": [
+          {
+            "title": "Lenketittel",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

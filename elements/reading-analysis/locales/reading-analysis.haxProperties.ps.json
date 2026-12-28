@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "پوښتنه",
-        "description": "زده کوونکي باید په متن کې څه ومومي."
+        "description": "زده کوونکي باید په متن کې څه ومومي.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "فعالیت",
         "description": "شاهد ته بیرغ لګول: زده کوونکي هر بیرغ د هغه د شاهد تر څنګ ږدي. یو ټاکل: زده کوونکي هغه یوازینۍ برخه غوره کوي چې پوښتنې ته تر ټولو ښه ځواب ورکوي.",
         "options": {
           "flag": "شواهد په نښه کړئ",
           "one": "یو وټاکئ"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "زده کوونکي ټاکي",
         "description": "زده کوونکی په متن کې څه ته اشاره کوي. انځورونه تل ټاکل کېدای شي.",
         "options": {
           "sentence": "جملې",
           "paragraph": "پراګرافونه",
           "figure": "یوازې انځورونه"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "بیرغونه",
-        "description": "هغه لیبلونه چې زده کوونکي یې لګوي. د بلاک په مینو کې ځوابونه نښه کړئ وکاروئ ترڅو وټاکئ چې هر یو چېرته ځای لري."
+        "description": "هغه لیبلونه چې زده کوونکي یې لګوي. د بلاک په مینو کې ځوابونه نښه کړئ وکاروئ ترڅو وټاکئ چې هر یو چېرته ځای لري.",
+        "properties": [
+          {
+            "title": "نښه",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "متن",
-        "description": "هغه متن چې زده کوونکي پکې کار کوي. هر ډول HTML: سرلیکونه، پراګرافونه، لېستونه او انځورونه."
+        "description": "هغه متن چې زده کوونکي پکې کار کوي. هر ډول HTML: سرلیکونه، پراګرافونه، لېستونه او انځورونه.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "هڅې",
-        "description": "زده کوونکی څو ځله کتلای شي. 0 یعنې بې حده."
+        "description": "زده کوونکی څو ځله کتلای شي. 0 یعنې بې حده.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "د ټولیدو وړ",
-        "description": "دا پوښتنه د داسې قطار په توګه وښایاست چې خلاصیږي او بندیږي. یو خلاصول د هغه ترڅنګ نورې د ټولیدو وړ پوښتنې بندوي."
+        "description": "دا پوښتنه د داسې قطار په توګه وښایاست چې خلاصیږي او بندیږي. یو خلاصول د هغه ترڅنګ نورې د ټولیدو وړ پوښتنې بندوي.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ټول شوی پیل کړئ",
-        "description": "کله چې د ټولیدو وړ وي، د بند قطار په توګه پیل کړئ چې یوازې پوښتنه او د هغې حالت ښیي."
+        "description": "کله چې د ټولیدو وړ وي، د بند قطار په توګه پیل کړئ چې یوازې پوښتنه او د هغې حالت ښیي.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "د نمرو بڼه",
-        "description": "OER Schema: د دې ارزونې د نمرو بڼه (لکه نمرې، توری، سلنه، بشپړتیا)."
+        "description": "OER Schema: د دې ارزونې د نمرو بڼه (لکه نمرې، توری، سلنه، بشپړتیا).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "د زده کړې موخه",
-        "description": "OER Schema: د دې ارزونې پورې تړلې د زده کړې موخه."
+        "description": "OER Schema: د دې ارزونې پورې تړلې د زده کړې موخه.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "د ازموینې نوم",
-        "description": "د ازموینې نوم چې په xAPI چاپېریالونو کې د دې توکي د پېژندنې لپاره لېږل کېږي"
+        "description": "د ازموینې نوم چې په xAPI چاپېریالونو کې د دې توکي د پېژندنې لپاره لېږل کېږي",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: هغه کورس چې دا ارزونه ورته ټاکل شوې."
+        "description": "OER Schema: هغه کورس چې دا ارزونه ورته ټاکل شوې.",
+        "property": "forCourse"
       }
     ]
   }

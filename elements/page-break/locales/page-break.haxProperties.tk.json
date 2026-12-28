@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Ady",
-        "description": "Temada we birinji sözbaşyda görkezilýän at."
+        "description": "Temada we birinji sözbaşyda görkezilýän at.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Görnüşi",
         "description": "Sahypanyň wizual kontekst belgisi.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Gözleg",
           "watch": "Tomaşa ediň",
           "write": "Ýazyň"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Bellikler",
-        "description": "Otur bilen aýrylan bellikler sanawy."
+        "description": "Otur bilen aýrylan bellikler sanawy.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Baglanyşyk URL-i",
-        "description": "Sahypanyň mazmunynyň ýerine görkezilýän ugrukdyrma URL-i."
+        "description": "Sahypanyň mazmunynyň ýerine görkezilýän ugrukdyrma URL-i.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Baglanyşyk maksady",
         "description": "Baglanyşyklary şol bir penjirede ýa-da täze penjirede açyň.",
         "options": {
           "_self": "Şol bir penjire",
           "_blank": "Täze penjire"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Çap edilen",
-        "description": "Myhmanlar diňe çap edilen sahypalary görýär. Çapdan aýyrmak bu sahypany we onuň aşagyndaky ähli sahypalary myhmanlardan, şol sanda menýulardan hem gizleýär; ulgama giren redaktorlar ony ýene-de görýär."
+        "description": "Myhmanlar diňe çap edilen sahypalary görýär. Çapdan aýyrmak bu sahypany we onuň aşagyndaky ähli sahypalary myhmanlardan, şol sanda menýulardan hem gizleýär; ulgama giren redaktorlar ony ýene-de görýär.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Menýuda gizle",
-        "description": "Bu sahypany menýulardan we nawigasiýadan aýyryň. Neşirden aýyrmakdan tapawutlylykda, sahypa köpçülige açyk galýar we URL-i bolan islendik adam üçin açylýar."
+        "description": "Bu sahypany menýulardan we nawigasiýadan aýyryň. Neşirden aýyrmakdan tapawutlylykda, sahypa köpçülige açyk galýar we URL-i bolan islendik adam üçin açylýar.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Sahypany gulpla",
-        "description": "Gulpy açylýança bu sahypany üýtgetmegi (mazmun, çap ediliş ýagdaýy, pozmak) duruz. Ony kimiň görüp bilýändigini üýtgetmeýär."
+        "description": "Gulpy açylýança bu sahypany üýtgetmegi (mazmun, çap ediliş ýagdaýy, pozmak) duruz. Ony kimiň görüp bilýändigini üýtgetmeýär.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Awtomatik slugy üýtget",
-        "description": "Slugy ada ýa-da ene sahypa esaslanýan awtomatik täzelenmelerden gulpla."
+        "description": "Slugy ada ýa-da ene sahypa esaslanýan awtomatik täzelenmelerden gulpla.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Ýol",
-        "description": "Bu sahypa üçin URL slugy."
+        "description": "Bu sahypa üçin URL slugy.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Düşündiriş",
-        "description": "Ýygyndylarda we gözleg ulgamlary üçin optimizasiýada ulanylýan beýan."
+        "description": "Ýygyndylarda we gözleg ulgamlary üçin optimizasiýada ulanylýan beýan.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Sahypany aňladýan, käbir temalarda we görnüşlerde ulanylýan media."
+        "description": "Sahypany aňladýan, käbir temalarda we görnüşlerde ulanylýan media.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Sahypanyň adyny gizle",
-        "description": "Sahypanyň ady adatça görkezilýär. Sahypa baş banner ýaly öz sözbaşysy bilen başlananda ony gizläň."
-      },
-      {
-        "property": "icon",
-        "title": "Nyşan",
-        "description": "Saýtda bu sahypa bilen baglanyşykly nyşan."
-      },
-      {
-        "property": "accentColor",
-        "title": "Aksent reňki",
-        "description": "Saýtda bu sahypa bilen baglanyşykly reňk."
-      },
-      {
-        "property": "noderefs",
-        "title": "Degişli mazmun",
-        "description": "Bu sahypa degişli sahypalar."
-      },
-      {
-        "property": "parent",
-        "title": "Ene sahypa",
-        "description": "Ene sahypanyň ýoly."
-      },
-      {
-        "property": "imageFraming",
         "title": "Banneriň çarçuwalanyşy",
-        "description": "Ony banner hökmünde görkezýän temalarda medianyň her ekran ölçeginde temanyň bannerinde nähili ýerleşýändigi."
+        "description": "Ony banner hökmünde görkezýän temalarda medianyň her ekran ölçeginde temanyň bannerinde nähili ýerleşýändigi.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Sahypanyň adyny gizle",
+        "description": "Sahypanyň ady adatça görkezilýär. Sahypa baş banner ýaly öz sözbaşysy bilen başlananda ony gizläň.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Nyşan",
+        "description": "Saýtda bu sahypa bilen baglanyşykly nyşan.",
+        "property": "icon"
+      },
+      {
+        "title": "Aksent reňki",
+        "description": "Saýtda bu sahypa bilen baglanyşykly reňk.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Degişli mazmun",
+        "description": "Bu sahypa degişli sahypalar.",
+        "properties": [
+          {
+            "title": "Sahypa",
+            "description": "Degişli sahypa.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Obýekt görnüşi",
         "description": "Başgaça bellenmedik bolsa, deslapky ýagdaýda sahypa.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomiýa",
           "taxonomyTerm": "Taksonomiýa termini",
           "region": "Sebit"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Sahypa temasy",
-        "description": "Diňe bu sahypa üçin temany üýtget."
+        "description": "Diňe bu sahypa üçin temany üýtget.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Awtor",
-        "description": "Bu sahypany iň soňky üýtgeden adamyň ulanyjy ady."
-      },
-      {
-        "property": "description",
-        "title": "Düşündiriş",
-        "description": "Ýygyndylarda we gözleg ulgamy optimizasiýasynda ulanylýan düşündiriş."
-      },
-      {
-        "property": "icon",
-        "title": "Nyşan",
-        "description": "Saýtda bu sahypa bilen baglanyşykly nyşan."
-      },
-      {
-        "property": "accentColor",
-        "title": "Aksent reňki",
-        "description": "Saýtda bu sahypa bilen baglanyşykly reňk."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Menýuda gizle",
-        "description": "URL-ini saklap, bu sahypany menýulardan gizle."
-      },
-      {
-        "property": "order",
-        "title": "Tertip",
-        "description": "Dogan sahypalara görä tertip."
+        "description": "Bu sahypany iň soňky üýtgeden adamyň ulanyjy ady.",
+        "property": "author"
       }
     ]
   }

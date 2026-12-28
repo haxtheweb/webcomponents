@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Besigheidsresensies",
+    "description": "Wat klante gesê het, langs mekaar, met ’n skakel na al jou resensies. Volg die Besigheidsbesonderhede-blok."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Opskrif",
+        "description": "Word bo die resensies gewys.",
+        "property": "heading"
+      }
+    ]
+  }
+}

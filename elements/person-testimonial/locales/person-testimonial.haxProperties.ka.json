@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "სურათი",
-        "description": "გამოხმაურებაზე სურათის დამატება."
+        "description": "გამოხმაურებაზე სურათის დამატება.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "სრული სახელი",
-        "description": "გამოხმაურების ავტორის სახელი."
+        "description": "გამოხმაურების ავტორის სახელი.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "თანამდებობა ან პოზიცია",
-        "description": "პიროვნების თანამდებობა ან პოზიცია."
+        "description": "პიროვნების თანამდებობა ან პოზიცია.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "ციტატა",
-        "description": "ციტატა გამოხმაურების ავტორისგან."
+        "description": "ციტატა გამოხმაურების ავტორისგან.",
+        "slot": ""
+      },
+      {
+        "title": "ვარსკვლავები",
+        "description": "ადამიანის მიერ მიცემული ვარსკვლავები, 1-დან 5-მდე. თუ არ არის, დატოვეთ ცარიელი.",
+        "property": "rating"
+      },
+      {
+        "title": "საიდან არის",
+        "description": "საიტი ან გაზეთი, საიდანაც ციტატაა.",
+        "property": "source"
+      },
+      {
+        "title": "ორიგინალის ბმული",
+        "description": "ციტატის მისამართი იქ, სადაც პირველად გამოქვეყნდა.",
+        "property": "link"
       }
     ]
   }

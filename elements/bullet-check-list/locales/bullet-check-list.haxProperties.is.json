@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titill",
-        "description": "Heiti listans. Lesið upphátt sem merki hóps gátreitanna."
+        "description": "Heiti listans. Lesið upphátt sem merki hóps gátreitanna.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Atriði",
-        "description": "Hvert atriði er gátreitur. Lesendur geta ekki breytt atriðum sem eru hökuð eða óvirk."
+        "description": "Hvert atriði er gátreitur. Lesendur geta ekki breytt atriðum sem eru hökuð eða óvirk.",
+        "properties": [
+          {
+            "title": "Merki",
+            "property": "label"
+          },
+          {
+            "title": "Þegar hakað við",
+            "description": "Sýnt sem lokið og læst.",
+            "property": "checked"
+          },
+          {
+            "title": "Óvirkt",
+            "description": "Sýnt en lesendur geta ekki breytt því.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Númerað",
-        "description": "Sýna númeraðan lista í stað punktalista."
+        "description": "Sýna númeraðan lista í stað punktalista.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Staða",
         "description": "Breytir litunum til samræmis við stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Staðfesting",
           "warning": "Viðvörun",
           "stop": "Stopp"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Auðkenni geymslu",
-        "description": "Einkvæmt auðkenni sem notað er til að muna framvindu lesanda í tæki hans. Búið til sjálfkrafa; breyttu aðeins til að deila framvindu milli lista eða byrja upp á nýtt."
+        "description": "Einkvæmt auðkenni sem notað er til að muna framvindu lesanda í tæki hans. Búið til sjálfkrafa; breyttu aðeins til að deila framvindu milli lista eða byrja upp á nýtt.",
+        "property": "storageId"
       }
     ]
   }

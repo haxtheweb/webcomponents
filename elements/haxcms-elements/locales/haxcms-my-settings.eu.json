@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Zure pertsonaiaren aldaketak baztertu?",
   "discardCharacterMessage": "Zure pertsonaiak gorde gabeko aldaketak ditu. Orain ixten baduzu, lehen zegoen bezala geratuko da.",
   "discardChanges": "Baztertu aldaketak",
-  "keepEditing": "Jarraitu editatzen"
+  "keepEditing": "Jarraitu editatzen",
+  "language": "Hizkuntza",
+  "workbenchLanguage": "Lan-mahaiaren hizkuntza",
+  "languageHelp": "Lan-mahaiak zure nabigatzailearen hizkuntzari jarraitzen dio, hemen beste bat aukeratu ezean. Gune bakoitzak bere hizkuntza gordetzen du, bere SEO ezarpenetan ezarria.",
+  "languageFollowing": "Zure nabigatzailearen hizkuntzari jarraitzen.",
+  "useBrowserLanguage": "Erabili nire nabigatzailearen hizkuntza"
 }

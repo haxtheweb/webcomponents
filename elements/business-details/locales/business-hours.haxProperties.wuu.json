@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "营业时间",
+    "description": "显示现在开勿开，搭一个礼拜个时间。内容跟“商家信息”区块走。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "标题",
+        "description": "显示辣营业时间上头。",
+        "property": "heading"
+      },
+      {
+        "title": "只显示现在开勿开",
+        "description": "勿显示一个礼拜个时间。",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

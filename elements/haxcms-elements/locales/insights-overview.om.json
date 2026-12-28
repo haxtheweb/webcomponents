@@ -56,8 +56,19 @@
   "folderFlagged": "Mirkaneessi",
   "folderFlaggedLabel": "fuulota kuusaa maqaa qabu keessa hin jirre",
   "noFolders": "Ammallee fuulli garee keessa galu hin jiru.",
-  "laterTitle": "Booda, dhiyeessaa hubannoo sarvaraa waliin",
-  "laterHistory": "Bu'aa olkaa'ame fi seenaa",
-  "laterSchedule": "Sakatta'iinsa yeroon qindaa'e",
-  "laterCli": "Gabaasa wal fakkaatu sarara ajajaa irraa"
+  "laterTitle": "Booda",
+  "laterHistory": "Sakatta'iinsa darbe",
+  "laterSchedule": "Ofii isaatiin irra deebi'ee sakatta'uu",
+  "laterCli": "Gabaasa wal fakkaatu sarara ajajaa irraa",
+  "needsServer": "Sarvarii barbaada",
+  "pastScans": "Sakatta'iinsa darbe",
+  "pastScansHint": "Ida'ama sakatta'iinsa marsariitii guutuu hundaa, guyyaatti tokko",
+  "measureScore": "Fayyaa marsariitii",
+  "measureFix": "Sakatta'a fuulaa: kan sirreeffamu",
+  "rescanLabel": "Irra deebi'ii sakatta'i",
+  "rescanHelp": "Yeroo namni marsariitii kana gulaaluuf banuu fi sakatta'iinsi dhumaa hammana moofaa ta'u duubaan hojjeta.",
+  "rescanOff": "Yeroo ani gaafadhu qofa",
+  "rescanDay": "Guyyaa tokko booda",
+  "rescanWeek": "Torban tokko booda",
+  "rescanMonth": "Guyyaa 30 booda"
 }

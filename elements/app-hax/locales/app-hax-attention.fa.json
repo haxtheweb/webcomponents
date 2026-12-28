@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "بارگیری سایت متوقف شد",
   "jobProgress": "{title}: پیشرفت",
   "nothingShownHidden": "چیزی نیاز به توجه شما ندارد ({count} پنهان)",
-  "onlyNews": "چیزی نیاز به توجه شما ندارد. موارد جدید در «تازه‌ها»: {count}"
+  "onlyNews": "چیزی نیاز به توجه شما ندارد. موارد جدید در «تازه‌ها»: {count}",
+  "stalePages": "{count} صفحه در {days} روز گذشته ذخیره نشده است",
+  "stalePagesOne": "۱ صفحه در {days} روز گذشته ذخیره نشده است",
+  "brokenLinks": "{count} پیوند بیرونی از کار افتاده است",
+  "brokenLinksOne": "۱ پیوند بیرونی از کار افتاده است"
 }

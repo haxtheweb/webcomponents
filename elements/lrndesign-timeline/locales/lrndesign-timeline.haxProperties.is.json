@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titill tímalínu",
-        "description": "Titill tímalínunnar."
+        "description": "Titill tímalínunnar.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Lýsing tímalínu",
-        "description": "Valfrjáls texti sem lýsir tímalínunni."
+        "description": "Valfrjáls texti sem lýsir tímalínunni.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Atburðir tímalínu",
-        "description": "Atburðirnir á tímalínunni"
+        "description": "Atburðirnir á tímalínunni",
+        "properties": [
+          {
+            "title": "Fyrirsögn atburðar",
+            "description": "Fyrirsögn atburðarins.",
+            "property": "heading"
+          },
+          {
+            "title": "Nánar um atburðinn",
+            "description": "Meginmálið með upplýsingum um atburðinn.",
+            "property": "details"
+          },
+          {
+            "title": "Mynd atburðar",
+            "description": "Slóð myndarinnar.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alt-texti fyrir mynd atburðar",
+            "description": "Alt-texti myndarinnar (vegna aðgengis).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Áherslulitur",
-        "description": "Valfrjáls áherslulitur."
+        "description": "Valfrjáls áherslulitur.",
+        "property": "accentColor"
       }
     ]
   }

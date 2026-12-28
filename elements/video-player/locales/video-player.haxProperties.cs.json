@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Zdroj",
-        "description": "URL tohoto média."
+        "description": "URL tohoto média.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Název",
-        "description": "Název zobrazený pod videem."
+        "description": "Název zobrazený pod videem.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Plakátový obrázek",
-        "description": "URL plakátového obrázku."
+        "description": "URL plakátového obrázku.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Skryté titulky",
+        "description": "URL souboru titulků. Chcete-li přidat další jazyky, pole vymažte, znovu vyberte video a uveďte všechny soubory v části Textové stopy.",
+        "property": "track"
+      },
+      {
         "title": "Textové stopy",
-        "description": "Skryté titulky, titulky, popisy a další textové stopy videa."
+        "description": "Skryté titulky, titulky, popisy a další textové stopy videa.",
+        "properties": [
+          {
+            "title": "Soubor stopy",
+            "description": "URL souboru stopy (formát WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Popisek",
+            "description": "Popisek stopy (např. 'Angličtina', 'Španělština', 'Zvukový popis').",
+            "property": "label"
+          },
+          {
+            "title": "Kód jazyka",
+            "description": "Dvoupísmenný kód jazyka (např. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Typ stopy",
+            "description": "Typ textové stopy.",
+            "options": {
+              "subtitles": "Titulky",
+              "captions": "Skryté titulky",
+              "descriptions": "Popisy",
+              "chapters": "Kapitoly",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Čas začátku",
-        "description": "Spustit video v určitém čase (sekundy)."
+        "description": "Spustit video v určitém čase (sekundy).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Čas konce",
-        "description": "Ukončit video v určitém čase (sekundy), vyžaduje čas začátku."
+        "description": "Ukončit video v určitém čase (sekundy), vyžaduje čas začátku.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Zapnout režim učení",
-        "description": "Zakáže rychlé přetáčení vpřed a vzad."
+        "description": "Zakáže rychlé přetáčení vpřed a vzad.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Odebrat tlačítko Otevřít na YouTube",
-        "description": "Odebere tlačítko pro otevření videa na YouTube."
+        "description": "Odebere tlačítko pro otevření videa na YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Zahrnout odkaz ke sdílení?",
-        "description": "Poskytne odkaz ke sdílení videa."
+        "description": "Poskytne odkaz ke sdílení videa.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Skrýt časové značky",
-        "description": "Skrýt časové značky v přepisu."
+        "description": "Skrýt časové značky v přepisu.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Skrýt přepis",
-        "description": "Ve výchozím stavu skrýt přepis."
+        "description": "Ve výchozím stavu skrýt přepis.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Stopa zvukového popisu",
-        "description": "URL stopy zvukového popisu (soubor MP3), která poskytuje komentář k vizuálním prvkům."
+        "description": "URL stopy zvukového popisu (soubor MP3), která poskytuje komentář k vizuálním prvkům.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Zvýrazňující barva",
-        "description": "(zastaralé) Vyberte barvu zvýraznění přehrávače."
+        "description": "(zastaralé) Vyberte barvu zvýraznění přehrávače.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Určuje, zda použít CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Povolit přehrávání na pozadí",
-        "description": "Pokračovat v přehrávání, když karta prohlížeče ztratí fokus."
+        "description": "Pokračovat v přehrávání, když karta prohlížeče ztratí fokus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Tmavý motiv přepisu",
-        "description": "Zapnout tmavý motiv pro přepis."
+        "description": "Zapnout tmavý motiv pro přepis.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Vypnout interaktivitu",
-        "description": "Vypnout interaktivní režim, který dělá přepis klikatelným."
+        "description": "Vypnout interaktivní režim, který dělá přepis klikatelným.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Jazyk",
-        "description": "Jazyk média."
+        "description": "Jazyk média.",
+        "property": "lang"
       }
     ]
   }

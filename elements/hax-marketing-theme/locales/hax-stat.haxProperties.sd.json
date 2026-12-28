@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "ڪهڙي انگ تائين ڳڻجي"
+        "title": "ڪهڙي انگ تائين ڳڻجي",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "انگ کان اڳ"
+        "title": "انگ کان اڳ",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "انگ کان پوءِ"
+        "title": "انگ کان پوءِ",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "انگ بدران لفظ"
+        "title": "هزارن جو جداڪار (مثال طور ڪاما)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "اهو ڇا ڳڻي ٿو"
+        "title": "انگ بدران لفظ",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud تي ڪهاڻي جو پتو (stories/ee450a19)"
+        "title": "اهو ڇا ڳڻي ٿو",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud تي ڪهاڻي جو پتو (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

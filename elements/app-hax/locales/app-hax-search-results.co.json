@@ -6,6 +6,9 @@
   "next": "Seguente",
   "nextSites": "Siti seguenti",
   "viewNextSites": "Vede i siti seguenti in u carusellu",
+  "sitesShown": "Siti mustrati: {count}",
+  "sitesFailed": "I vostri siti ùn anu micca pussutu esse caricati.",
+  "tryAgain": "Pruvà torna",
   "noResults": "Nisunu risultatu",
   "noResultsCreateNewSite": "Nisunu risultatu, create un situ novu!",
   "noArchivedSites": "Nisunu situ archiviatu"

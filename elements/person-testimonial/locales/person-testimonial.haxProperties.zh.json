@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "图像",
-        "description": "为推荐语添加图像。"
+        "description": "为推荐语添加图像。",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "全名",
-        "description": "提供推荐语的人的姓名。"
+        "description": "提供推荐语的人的姓名。",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "职位或职称",
-        "description": "此人的职位或职称。"
+        "description": "此人的职位或职称。",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "引语",
-        "description": "推荐语作者的引语。"
+        "description": "推荐语作者的引语。",
+        "slot": ""
+      },
+      {
+        "title": "星级",
+        "description": "此人给出的星级，1 到 5。留空则不显示。",
+        "property": "rating"
+      },
+      {
+        "title": "出处",
+        "description": "引语所在的网站或报刊。",
+        "property": "source"
+      },
+      {
+        "title": "原文链接",
+        "description": "引语最初发布位置的地址。",
+        "property": "link"
       }
     ]
   }

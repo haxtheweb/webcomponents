@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Titill"
+        "title": "Titill",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Upphafsdagur"
+        "title": "Upphafsdagur",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Lokadagur (valfrjálst)"
+        "title": "Lokadagur (valfrjálst)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Tengd færni",
-        "description": "Veldu + hnappinn til að byrja að bæta við færni"
+        "description": "Veldu + hnappinn til að byrja að bæta við færni",
+        "properties": [
+          {
+            "title": "Færni",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

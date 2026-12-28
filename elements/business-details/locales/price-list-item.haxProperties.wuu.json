@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "价目表项目",
+    "description": "一样物事搭伊个价钿。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "名字",
+        "description": "伊叫啥。",
+        "property": "name"
+      },
+      {
+        "title": "价钿",
+        "description": "照要显示个样子写：$14、$30 起、$4 / $6。",
+        "property": "price"
+      },
+      {
+        "title": "注释",
+        "description": "名字后头个短说明，比方讲素菜或者辣个。",
+        "property": "note"
+      },
+      {
+        "title": "卖光了",
+        "description": "辣列表里位子还留牢，划一条线。",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

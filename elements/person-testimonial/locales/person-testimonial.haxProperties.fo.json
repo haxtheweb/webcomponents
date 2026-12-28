@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Mynd",
-        "description": "Legg eina mynd afturat ummælinum."
+        "description": "Legg eina mynd afturat ummælinum.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Fult navn",
-        "description": "Navn á persóninum, sum gevur ummælið."
+        "description": "Navn á persóninum, sum gevur ummælið.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Starv ella starvsheiti",
-        "description": "Starv ella starvsheiti hjá persóninum."
+        "description": "Starv ella starvsheiti hjá persóninum.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Sitat",
-        "description": "Sitat frá høvundinum at ummælinum."
+        "description": "Sitat frá høvundinum at ummælinum.",
+        "slot": ""
+      },
+      {
+        "title": "Stjørnur",
+        "description": "Stjørnur, persónurin gav, frá 1 til 5. Lat standa tómt fyri ongar.",
+        "property": "rating"
+      },
+      {
+        "title": "Hvaðani tað kom",
+        "description": "Heimasíðan ella blaðið, sum sitatið er úr.",
+        "property": "source"
+      },
+      {
+        "title": "Leinki til upprunan",
+        "description": "Adressan hjá sitatinum, har tað fyrst varð lagt út.",
+        "property": "link"
       }
     ]
   }

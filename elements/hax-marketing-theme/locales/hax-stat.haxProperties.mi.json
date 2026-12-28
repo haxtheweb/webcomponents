@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Te tau hei tatau atu ki"
+        "title": "Te tau hei tatau atu ki",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "I mua i te tau"
+        "title": "I mua i te tau",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "I muri i te tau"
+        "title": "I muri i te tau",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "He kupu hei whakakapi i te tau"
+        "title": "Tohu wehe mano (hei tauira, he piko)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Te mea e tatauria ana"
+        "title": "He kupu hei whakakapi i te tau",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Wāhitau kōrero i hax.cloud (stories/ee450a19)"
+        "title": "Te mea e tatauria ana",
+        "property": "label"
+      },
+      {
+        "title": "Wāhitau kōrero i hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

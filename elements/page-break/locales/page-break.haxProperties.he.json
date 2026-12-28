@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "כותרת",
-        "description": "הכותרת המוצגת בערכת הנושא ובכותרת הראשונה."
+        "description": "הכותרת המוצגת בערכת הנושא ובכותרת הראשונה.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "סוג",
         "description": "תווית חזותית להקשר העמוד.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "מחקר",
           "watch": "צפייה",
           "write": "כתיבה"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "תגיות",
-        "description": "רשימת תגיות מופרדות בפסיקים."
+        "description": "רשימת תגיות מופרדות בפסיקים.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL של קישור",
-        "description": "URL להפניה המוצג במקום תוכן העמוד."
+        "description": "URL להפניה המוצג במקום תוכן העמוד.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "יעד הקישור",
         "description": "פתיחת קישורים באותו חלון או בחלון חדש.",
         "options": {
           "_self": "אותו חלון",
           "_blank": "חלון חדש"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "פורסם",
-        "description": "מבקרים רואים רק דפים שפורסמו. ביטול הפרסום מסתיר מהמבקרים את הדף הזה ואת כל הדפים שתחתיו, כולל בתפריטים; עורכים מחוברים עדיין רואים אותו."
+        "description": "מבקרים רואים רק דפים שפורסמו. ביטול הפרסום מסתיר מהמבקרים את הדף הזה ואת כל הדפים שתחתיו, כולל בתפריטים; עורכים מחוברים עדיין רואים אותו.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "הסתרה בתפריט",
-        "description": "השמטת דף זה מהתפריטים ומהניווט. בניגוד לביטול פרסום, הדף נשאר ציבורי ונפתח לכל מי שיש לו את ה־URL שלו."
+        "description": "השמטת דף זה מהתפריטים ומהניווט. בניגוד לביטול פרסום, הדף נשאר ציבורי ונפתח לכל מי שיש לו את ה־URL שלו.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "נעילת העמוד",
-        "description": "מניעת שינויים בדף זה (תוכן, מצב פרסום, מחיקה) עד לביטול הנעילה. לא משנה מי יכול לראות אותו."
+        "description": "מניעת שינויים בדף זה (תוכן, מצב פרסום, מחיקה) עד לביטול הנעילה. לא משנה מי יכול לראות אותו.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "עקיפת כתובת אוטומטית",
-        "description": "נעילת הכתובת מפני עדכונים אוטומטיים על סמך הכותרת או עמוד ההורה."
+        "description": "נעילת הכתובת מפני עדכונים אוטומטיים על סמך הכותרת או עמוד ההורה.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "נתיב",
-        "description": "כתובת ה-URL המקוצרת של עמוד זה."
+        "description": "כתובת ה-URL המקוצרת של עמוד זה.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "תיאור",
-        "description": "תיאור המשמש באוספים ובקידום אתרים במנועי חיפוש."
+        "description": "תיאור המשמש באוספים ובקידום אתרים במנועי חיפוש.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "מדיה",
-        "description": "מדיה המייצגת את העמוד, המשמשת בחלק מערכות הנושא והתצוגות."
+        "description": "מדיה המייצגת את העמוד, המשמשת בחלק מערכות הנושא והתצוגות.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "הסתרת כותרת הדף",
-        "description": "כותרת הדף מוצגת כברירת מחדל. הסתירו אותה כשהדף מתחיל בכותרת משלו, כמו באנר ראשי."
-      },
-      {
-        "property": "icon",
-        "title": "סמל",
-        "description": "הסמל המשויך לדף הזה באתר."
-      },
-      {
-        "property": "accentColor",
-        "title": "צבע הדגשה",
-        "description": "הצבע המשויך לדף הזה באתר."
-      },
-      {
-        "property": "noderefs",
-        "title": "תוכן קשור",
-        "description": "דפים הקשורים לדף הזה."
-      },
-      {
-        "property": "parent",
-        "title": "הורה",
-        "description": "הנתיב של עמוד ההורה."
-      },
-      {
-        "property": "imageFraming",
         "title": "מסגור הבאנר",
-        "description": "איך המדיה ממוקמת בבאנר של ערכת העיצוב בכל גודל מסך, בערכות שמציגות אותה כבאנר."
+        "description": "איך המדיה ממוקמת בבאנר של ערכת העיצוב בכל גודל מסך, בערכות שמציגות אותה כבאנר.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "הסתרת כותרת הדף",
+        "description": "כותרת הדף מוצגת כברירת מחדל. הסתירו אותה כשהדף מתחיל בכותרת משלו, כמו באנר ראשי.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "סמל",
+        "description": "הסמל המשויך לדף הזה באתר.",
+        "property": "icon"
+      },
+      {
+        "title": "צבע הדגשה",
+        "description": "הצבע המשויך לדף הזה באתר.",
+        "property": "accentColor"
+      },
+      {
+        "title": "תוכן קשור",
+        "description": "דפים הקשורים לדף הזה.",
+        "properties": [
+          {
+            "title": "דף",
+            "description": "דף קשור.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "סוג ישות",
         "description": "ברירת המחדל היא עמוד, אלא אם הוגדר אחרת.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "טקסונומיה",
           "taxonomyTerm": "מונח טקסונומיה",
           "region": "אזור"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "ערכת נושא לעמוד",
-        "description": "עקיפת ערכת הנושא עבור עמוד זה בלבד."
+        "description": "עקיפת ערכת הנושא עבור עמוד זה בלבד.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "מחבר",
-        "description": "שם המשתמש של האדם האחרון ששינה את העמוד."
-      },
-      {
-        "property": "description",
-        "title": "תיאור",
-        "description": "תיאור המשמש באוספים ובקידום אתרים במנועי חיפוש."
-      },
-      {
-        "property": "icon",
-        "title": "סמל",
-        "description": "הסמל המשויך לעמוד זה באתר."
-      },
-      {
-        "property": "accentColor",
-        "title": "צבע הדגשה",
-        "description": "הצבע המשויך לעמוד זה באתר."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "הסתרה בתפריט",
-        "description": "הסתרת עמוד זה מהתפריטים תוך שמירה על כתובת ה-URL שלו."
-      },
-      {
-        "property": "order",
-        "title": "סדר",
-        "description": "הסדר ביחס לעמודים אחים."
+        "description": "שם המשתמש של האדם האחרון ששינה את העמוד.",
+        "property": "author"
       }
     ]
   }

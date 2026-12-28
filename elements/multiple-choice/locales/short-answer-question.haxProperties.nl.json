@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Vraag waarop gebruikers antwoorden."
+        "description": "Vraag waarop gebruikers antwoorden.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Mogelijke antwoorden"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Naam van de quiz",
-        "description": "Quiznaam die wordt doorgegeven in xAPI-omgevingen om dit item te identificeren"
+        "title": "Mogelijke antwoorden",
+        "properties": [
+          {
+            "title": "Antwoord",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Inklapbaar",
-        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
-      },
-      {
-        "property": "collapsed",
-        "title": "Begin ingeklapt",
-        "description": "Begin bij inklapbaar als een gesloten rij die alleen de vraag en de status toont."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Antwoorden in de pagina verbergen",
-        "description": "Alleen om te oefenen. Slaat elk antwoord op als hash, zodat het niet in de paginabron staat. Leerlingen kunnen antwoorden uit een kleine set nog steeds raden, dus gebruik dit nooit voor beoordeeld werk. Opgeslagen antwoorden verschijnen als puntjes in de editor; typ een nieuw antwoord om er een te vervangen."
+        "description": "Alleen om te oefenen. Slaat elk antwoord op als hash, zodat het niet in de paginabron staat. Leerlingen kunnen antwoorden uit een kleine set nog steeds raden, dus gebruik dit nooit voor beoordeeld werk. Opgeslagen antwoorden verschijnen als puntjes in de editor; typ een nieuw antwoord om er een te vervangen.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Inklapbaar",
+        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Begin ingeklapt",
+        "description": "Begin bij inklapbaar als een gesloten rij die alleen de vraag en de status toont.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Naam van de quiz",
+        "description": "Quiznaam die wordt doorgegeven in xAPI-omgevingen om dit item te identificeren",
+        "property": "quizName"
       }
     ]
   }

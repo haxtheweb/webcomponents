@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Judhul",
-        "description": "Pitakon sing ditampilake ing judhul, contone: Cocokake istilah karo gaweane."
+        "description": "Pitakon sing ditampilake ing judhul, contone: Cocokake istilah karo gaweane.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pasangan",
-        "description": "Saben pasangan yaiku rong kertu sing sagandhengan, biasane istilah lan tegese. Siji sisih butuh teks, gambar utawa loro-lorone."
+        "description": "Saben pasangan yaiku rong kertu sing sagandhengan, biasane istilah lan tegese. Siji sisih butuh teks, gambar utawa loro-lorone.",
+        "properties": [
+          {
+            "title": "Teks kertu kapisan",
+            "description": "Contone istilahe.",
+            "property": "a"
+          },
+          {
+            "title": "Gambar kertu kapisan",
+            "description": "Gambar cilik, ora wajib.",
+            "property": "aImage"
+          },
+          {
+            "title": "Katrangan gambar kertu kapisan",
+            "description": "Teks alternatif kanggo gambar. Dibutuhake yen kertu ora ana tekse.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Teks kertu kapindho",
+            "description": "Contone tegese.",
+            "property": "b"
+          },
+          {
+            "title": "Gambar kertu kapindho",
+            "description": "Gambar cilik, ora wajib.",
+            "property": "bImage"
+          },
+          {
+            "title": "Katrangan gambar kertu kapindho",
+            "description": "Teks alternatif kanggo gambar. Dibutuhake yen kertu ora ana tekse.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Warna aksen",
-        "description": "Warna pilihan kanggo chip judhul, mburine kertu lan tombol."
+        "description": "Warna pilihan kanggo chip judhul, mburine kertu lan tombol.",
+        "property": "accentColor"
       }
     ]
   }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "শিরোনাম"
+        "title": "শিরোনাম",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "শুরুর তারিখ"
+        "title": "শুরুর তারিখ",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "শেষের তারিখ (ঐচ্ছিক)"
+        "title": "শেষের তারিখ (ঐচ্ছিক)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "সংশ্লিষ্ট দক্ষতা",
-        "description": "দক্ষতা যোগ করা শুরু করতে + বাটন নির্বাচন করুন"
+        "description": "দক্ষতা যোগ করা শুরু করতে + বাটন নির্বাচন করুন",
+        "properties": [
+          {
+            "title": "দক্ষতা",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -138,5 +138,7 @@
   "undoAction": "تراجع: {action}",
   "undone": "تم التراجع: {action}",
   "unlockedPage": "تم فتح قفل {title}",
-  "withSubpages": "مع {count} صفحات فرعية"
+  "withSubpages": "مع {count} صفحات فرعية",
+  "pageCountOne": "صفحة واحدة",
+  "unpublished": "غير منشورة"
 }

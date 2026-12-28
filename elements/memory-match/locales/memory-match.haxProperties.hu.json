@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Cím",
-        "description": "A fejlécben megjelenő feladat, például: Párosítsd a fogalmat a szerepével."
+        "description": "A fejlécben megjelenő feladat, például: Párosítsd a fogalmat a szerepével.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Párok",
-        "description": "Minden pár két összetartozó kártya, általában egy fogalom és a jelentése. Egy oldalnak szöveg, kép vagy mindkettő kell."
+        "description": "Minden pár két összetartozó kártya, általában egy fogalom és a jelentése. Egy oldalnak szöveg, kép vagy mindkettő kell.",
+        "properties": [
+          {
+            "title": "Az első kártya szövege",
+            "description": "Például a szakkifejezés.",
+            "property": "a"
+          },
+          {
+            "title": "Az első kártya képe",
+            "description": "Nem kötelező kis kép.",
+            "property": "aImage"
+          },
+          {
+            "title": "Az első kártya képének leírása",
+            "description": "A kép helyettesítő szövege. Akkor szükséges, ha a kártyán nincs szöveg.",
+            "property": "aAlt"
+          },
+          {
+            "title": "A második kártya szövege",
+            "description": "Például a jelentés.",
+            "property": "b"
+          },
+          {
+            "title": "A második kártya képe",
+            "description": "Nem kötelező kis kép.",
+            "property": "bImage"
+          },
+          {
+            "title": "A második kártya képének leírása",
+            "description": "A kép helyettesítő szövege. Akkor szükséges, ha a kártyán nincs szöveg.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Kiemelőszín",
-        "description": "Opcionális szín a fejléccímkéhez, a kártyák hátoldalához és a gombhoz."
+        "description": "Opcionális szín a fejléccímkéhez, a kártyák hátoldalához és a gombhoz.",
+        "property": "accentColor"
       }
     ]
   }

@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Бизнес мәліметтері",
+    "description": "Шағын бизнестің жұмыс уақыты, мекенжайы, телефоны және тапсырыс сілтемесі. Оны төменгі деректемеге бір рет орналастырсаңыз, әр бетте көрсетіледі."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Бизнес атауы",
+        "description": "Маңдайшадағы атау.",
+        "property": "name"
+      },
+      {
+        "title": "Бизнес түрі",
+        "description": "Іздеу жүйелеріне оның не екенін білдіреді.",
+        "options": {
+          "LocalBusiness": "Жергілікті бизнес",
+          "Restaurant": "Мейрамхана",
+          "CafeOrCoffeeShop": "Кафе немесе кофехана",
+          "Bakery": "Наубайхана",
+          "BarOrPub": "Бар немесе паб",
+          "Store": "Дүкен",
+          "HairSalon": "Шаштараз немесе сұлулық салоны",
+          "AutoRepair": "Автокөлік жөндеу",
+          "ExerciseGym": "Спортзал немесе студия",
+          "HomeAndConstructionBusiness": "Үй қызметтері",
+          "ProfessionalService": "Кәсіби қызмет"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Жұмыс уақыты",
+        "description": "Алдымен күндер, сосын уақыт, жазбалардың арасына нүктелі үтір қойыңыз: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Күніне екі рет ашылса, үтір қолданыңыз.",
+        "property": "hours"
+      },
+      {
+        "title": "Уақыт белдеуі",
+        "description": "Жұмыс уақыты есептелетін белдеу, мысалы America/New_York. Қазір ашық-жабығын айту үшін пайдаланылады.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Телефон",
+        "description": "Жазылғандай көрсетіледі, басқанда қоңырау шалады.",
+        "property": "phone"
+      },
+      {
+        "title": "Электрондық пошта",
+        "description": "Адамдар хат жаза алатын мекенжай.",
+        "property": "email"
+      },
+      {
+        "title": "Көше мекенжайы",
+        "description": "Үй нөмірі мен көше.",
+        "property": "street"
+      },
+      {
+        "title": "Қала",
+        "description": "Қала немесе елді мекен.",
+        "property": "city"
+      },
+      {
+        "title": "Облыс немесе провинция",
+        "description": "Хатта жазылатын түрде.",
+        "property": "region"
+      },
+      {
+        "title": "Пошта индексі",
+        "description": "ZIP немесе пошта индексі.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Тапсырыс немесе брондау сілтемесі",
+        "description": "Адамдар тапсырыс беретін немесе брондайтын жер.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Тапсырыс түймесінің мәтіні",
+        "description": "Мысалы, «Онлайн тапсырыс беру» немесе «Үстел брондау».",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Пікірлер сілтемесі",
+        "description": "Адамдар сіз туралы пікір оқып, қалдыратын жер, мысалы Google-дағы парақшаңыз.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Пікірлер сайты",
+        "description": "Ол сайт қалай аталады, мысалы Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

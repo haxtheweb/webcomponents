@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Термин",
-        "description": "Оқырмандар анықтамасын көру үшін басатын сөз немесе тіркес."
+        "description": "Оқырмандар анықтамасын көру үшін басатын сөз немесе тіркес.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Анықтама",
-        "description": "Терминді басқанда көрсетілетін анықтама."
+        "description": "Терминді басқанда көрсетілетін анықтама.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Қалқымалы терезе",
-        "description": "Анықтаманы мәтін ішінде емес, қалқымалы терезеде көрсету."
+        "description": "Анықтаманы мәтін ішінде емес, қалқымалы терезеде көрсету.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Сілтемелер",
-        "description": "Осы терминге байланысты қосымша сілтемелер тізімі."
+        "description": "Осы терминге байланысты қосымша сілтемелер тізімі.",
+        "properties": [
+          {
+            "title": "Сілтеме атауы",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

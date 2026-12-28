@@ -56,5 +56,7 @@
   "siteArchived": "Etinyela saịtị n'ebe nchekwa: {title}",
   "restoreSiteTitle": "Weghachi {title}?",
   "restoreSiteMessage": "{title} na-alaghachi na saịtị gị na-arụ ọrụ.",
-  "restoreSiteConfirm": "Weghachi saịtị"
+  "restoreSiteConfirm": "Weghachi saịtị",
+  "changeAddress": "Gbanwee adreesị",
+  "siteAddressChanged": "Agbanweela adreesị: {title}"
 }

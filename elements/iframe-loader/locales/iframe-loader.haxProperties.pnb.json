@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "وسیلے دا URL",
-        "description": "جیہڑا ویب صفحہ پاؤنا اے اوہدا پتہ۔"
+        "description": "جیہڑا ویب صفحہ پاؤنا اے اوہدا پتہ۔",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "اُچائی",
-        "description": "پائے گئے صفحے دی اُچائی۔"
+        "description": "پائے گئے صفحے دی اُچائی۔",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "چوڑائی",
-        "description": "پائے گئے صفحے دی چوڑائی۔"
+        "description": "پائے گئے صفحے دی چوڑائی۔",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "لیب سپلائر دی فائل",
+        "description": "براؤزر لیب لئی: سپلائر دی فائل، اک پتہ جیہڑا /.well-known/lab-supplier.json تے مکدا ہووے۔ فیر اک چنن لئی بلاک وچ ”لیباں جانچو“ ورتو۔ سکھن والے ویکھدے نیں کہ لیب نوں کیہ چاہیدا اے تے آپ شروع کردے نیں۔",
+        "property": "manifest"
+      },
+      {
+        "title": "لیب",
+        "description": "جدوں تسیں بلاک وچ لیب چندے او تے بھر جاندا اے۔",
+        "property": "lab"
+      },
+      {
+        "title": "لیب دا ورژن",
+        "description": "لیب نوں اک ورژن تے رکھو، جیویں 1.2.0۔ موجودہ ورژن لئی خالی چھڈو۔",
+        "property": "version"
+      },
+      {
         "title": "فارماں دی اجازت دیو",
-        "description": "ایمبیڈ کیتے صفحے نوں فارم جمع کران دیو۔"
+        "description": "ایمبیڈ کیتے صفحے نوں فارم جمع کران دیو۔",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "پاپ اپ دی اجازت دیو",
-        "description": "ایمبیڈ کیتے صفحے نوں پاپ اپ تے نویاں ٹیباں کھولن دیو۔"
+        "description": "ایمبیڈ کیتے صفحے نوں پاپ اپ تے نویاں ٹیباں کھولن دیو۔",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "ڈائیلاگاں دی اجازت دیو",
-        "description": "ایمبیڈ کیتے صفحے نوں الرٹ، تصدیق تے پرنٹ ڈائیلاگ وکھان دیو۔"
+        "description": "ایمبیڈ کیتے صفحے نوں الرٹ، تصدیق تے پرنٹ ڈائیلاگ وکھان دیو۔",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "ڈاؤن لوڈاں دی اجازت دیو",
-        "description": "ایمبیڈ کیتے صفحے نوں فائلاں ڈاؤن لوڈ کرن دیو۔"
+        "description": "ایمبیڈ کیتے صفحے نوں فائلاں ڈاؤن لوڈ کرن دیو۔",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "ایس کمپیوٹر تے ایپاں دی اجازت دیو",
-        "description": "ایمبیڈ کیتے صفحے نوں وزٹر دے اپنے کمپیوٹر یا نیٹ ورک تے ایپاں تک اپڑن لئی پُچھن دیو، جیویں کوئی مقامی AI۔ براؤزر پہلاں وزٹر نوں پُچھدا اے۔"
+        "description": "ایمبیڈ کیتے صفحے نوں وزٹر دے اپنے کمپیوٹر یا نیٹ ورک تے ایپاں تک اپڑن لئی پُچھن دیو، جیویں کوئی مقامی AI۔ براؤزر پہلاں وزٹر نوں پُچھدا اے۔",
+        "property": "localNetwork"
       }
     ]
   }

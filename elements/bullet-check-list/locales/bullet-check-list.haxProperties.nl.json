@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Naam van de lijst. Wordt voorgelezen als label van de groep selectievakjes."
+        "description": "Naam van de lijst. Wordt voorgelezen als label van de groep selectievakjes.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Items",
-        "description": "Elk item is een selectievakje. Aangevinkte of uitgeschakelde items kunnen niet door lezers worden gewijzigd."
+        "description": "Elk item is een selectievakje. Aangevinkte of uitgeschakelde items kunnen niet door lezers worden gewijzigd.",
+        "properties": [
+          {
+            "title": "Label",
+            "property": "label"
+          },
+          {
+            "title": "Al aangevinkt",
+            "description": "Wordt als gedaan en vergrendeld getoond.",
+            "property": "checked"
+          },
+          {
+            "title": "Uitgeschakeld",
+            "description": "Wordt getoond, maar lezers kunnen het niet wijzigen.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Genummerd",
-        "description": "Een genummerde lijst tonen in plaats van een opsommingslijst."
+        "description": "Een genummerde lijst tonen in plaats van een opsommingslijst.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Wijzigt de kleuren zodat ze passen bij stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Bevestiging",
           "warning": "Waarschuwing",
           "stop": "Stoppen"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Opslag-ID",
-        "description": "Unieke ID om de voortgang van lezers op hun apparaat te onthouden. Wordt automatisch gegenereerd; wijzig hem alleen om voortgang tussen lijsten te delen of om opnieuw te beginnen."
+        "description": "Unieke ID om de voortgang van lezers op hun apparaat te onthouden. Wordt automatisch gegenereerd; wijzig hem alleen om voortgang tussen lijsten te delen of om opnieuw te beginnen.",
+        "property": "storageId"
       }
     ]
   }

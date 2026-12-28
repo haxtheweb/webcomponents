@@ -6,6 +6,9 @@
   "next": "次へ",
   "nextSites": "次のサイト",
   "viewNextSites": "カルーセルで次のサイトを表示",
+  "sitesShown": "表示中のサイト: {count}",
+  "sitesFailed": "サイトを読み込めませんでした。",
+  "tryAgain": "もう一度",
   "noResults": "結果なし",
   "noResultsCreateNewSite": "結果がありません。新しいサイトを作成しましょう!",
   "noArchivedSites": "アーカイブ済みのサイトはありません"

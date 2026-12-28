@@ -138,5 +138,7 @@
   "undoAction": "Dzosa: {action}",
   "undone": "Zvadzoserwa: {action}",
   "unlockedPage": "{title} ravhurwa",
-  "withSubpages": "nemapeji madiki {count}"
+  "withSubpages": "nemapeji madiki {count}",
+  "pageCountOne": "Peji 1",
+  "unpublished": "Harina kuburitswa"
 }

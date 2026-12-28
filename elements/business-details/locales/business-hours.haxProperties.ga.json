@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Uaireanta gnó",
+    "description": "An bhfuil sé ar oscailt anois, agus an tseachtain. Leanann sé an bloc Sonraí gnó."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ceannteideal",
+        "description": "Taispeántar os cionn na n-uaireanta.",
+        "property": "heading"
+      },
+      {
+        "title": "Ar oscailt nó dúnta anois amháin",
+        "description": "Fág an tseachtain ar lár.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

@@ -89,7 +89,7 @@
   "info": "Ulwazi",
   "comingSoon": "Kuyeza maduze",
   "systemSettings": "Izilungiselelo zesistimu",
-  "systemSettingsDescription": "Izilawuli zezinga lesistimu zesimo sokusebenza, Amakhithi, amatimu, amabhulokhi avunyelwe, ukuhlanganiswa, okuzenzakalelayo kwemidiya, okuzenzakalelayo kokulungiselelwa, nekhodi yangokwezifiso yesistimu yonke.",
+  "systemSettingsDescription": "Izilawuli zezinga lesistimu zesimo sokusebenza, Amakhithi, izingqikithi, amabhulokhi avunyelwe, okuzenzakalelayo kwemidiya, okuzenzakalelayo kokulungiselelwa, nekhodi yangokwezifiso yomhlaba wonke.",
   "loadingSkeletonOptions": "Kulayishwa izinketho zeKhithi…",
   "dragDropSkeleton": "Hudula uphonse ifayela le-JSON leKhithi ukuze ulengeze kuMakhithi omsebenzisi.",
   "uploadEndpointUnavailable": "Indawo yokugcina yokulayisha ayitholakali kule backend.",

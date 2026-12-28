@@ -101,5 +101,14 @@
   "result": "Natiijo",
   "noProblems": "Xiriiriye kasta oo dibadda ah oo la hubiyay wuu jawaabay.",
   "noOutsideToCheck": "Ma jiraan xiriiriyeyaal dibadda ah oo la hubiyo.",
-  "linkFindingsHint": "Laga soo qaatay xiriiriyeyaasha bog kasta iyo cinwaannada bogagga goobta"
+  "linkFindingsHint": "Laga soo qaatay xiriiriyeyaasha bog kasta iyo cinwaannada bogagga goobta",
+  "needsServer": "Wuxuu u baahan yahay server",
+  "recheckLabel": "Mar kale hubi xiriiriyeyaasha dibadda",
+  "recheckHelp": "Wuxuu gadaal ka shaqeeyaa marka qof goobtan wax ka beddeli kara uu furo. Xiriiriyeyaashii shaqaynayay ee joogsaday waxay ka muuqdaan gambaleelka guddiga.",
+  "recheckOff": "Marnaba",
+  "recheck7": "Toddobaad kasta",
+  "recheck30": "Bil kasta",
+  "recheck90": "3-dii biloodba mar",
+  "lastChecked": "Markii ugu dambeysay ee la hubiyay {date}",
+  "stoppedOn": "Wuxuu shaqada joojiyay {date}"
 }

@@ -56,8 +56,19 @@
   "folderFlagged": "Da verificare",
   "folderFlaggedLabel": "pagine non in una cartella con nome",
   "noFolders": "Ancora nessuna pagina da raggruppare.",
-  "laterTitle": "In futuro, con un provider di insights lato server",
-  "laterHistory": "Risultati salvati e cronologia",
-  "laterSchedule": "Nuove analisi pianificate",
-  "laterCli": "Lo stesso report dalla riga di comando"
+  "laterTitle": "Dopo",
+  "laterHistory": "Analisi precedenti",
+  "laterSchedule": "Nuova analisi automatica",
+  "laterCli": "Lo stesso report dalla riga di comando",
+  "needsServer": "Richiede un server",
+  "pastScans": "Analisi precedenti",
+  "pastScansHint": "I totali di ogni analisi dell’intero sito, una al giorno",
+  "measureScore": "Salute del sito",
+  "measureFix": "Controllo pagine: da correggere",
+  "rescanLabel": "Analizza di nuovo",
+  "rescanHelp": "Viene eseguito in background quando qualcuno apre questo sito per modificarlo e l’ultima analisi è così vecchia.",
+  "rescanOff": "Solo quando lo chiedo",
+  "rescanDay": "Dopo un giorno",
+  "rescanWeek": "Dopo una settimana",
+  "rescanMonth": "Dopo 30 giorni"
 }

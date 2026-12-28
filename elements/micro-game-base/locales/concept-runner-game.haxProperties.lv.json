@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Piedzīvojuma virsraksts"
+        "title": "Piedzīvojuma virsraksts",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Piedzīvojums",
-        "description": "Uzvedne sākuma ekrānā."
+        "description": "Uzvedne sākuma ekrānā.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Jēdzieni",
-        "description": "Labos satver, sliktos pārlec."
+        "description": "Labos satver, sliktos pārlec.",
+        "properties": [
+          {
+            "title": "Nosaukums",
+            "property": "label"
+          },
+          {
+            "title": "Labs vai slikts",
+            "options": {
+              "good": "Labs",
+              "bad": "Slikts"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Kāpēc tas ir labs vai slikts",
+            "description": "Tiek rādīts, kad tēls to sastop, un vēlreiz kopsavilkumā.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Skrējiena garums sekundēs",
-        "description": "Aptuveni cik ilgi skrējiens ilgst parastā ātrumā."
+        "description": "Aptuveni cik ilgi skrējiens ilgst parastā ātrumā.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Pēc spēles",
-        "description": "Pēc izvēles. Aizstāj uzvednes kopēšanas lodziņu noslēguma panelī ar tavu saturu, piemēram, nākamo soli vai saiti."
+        "description": "Pēc izvēles. Aizstāj uzvednes kopēšanas lodziņu noslēguma panelī ar tavu saturu, piemēram, nākamo soli vai saiti.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Papildu pogas pēc spēles",
-        "description": "Pēc izvēles. Pogas vai saites, kas noslēguma panelī redzamas blakus pogai Spēlēt vēlreiz."
+        "description": "Pēc izvēles. Pogas vai saites, kas noslēguma panelī redzamas blakus pogai Spēlēt vēlreiz.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Tēla sēkla",
-        "description": "Jebkurš teksts. Viena un tā pati sēkla vienmēr izveido vienu un to pašu tēlu. Šī ir tā pati sēkla, ko izmanto HAX avatars."
+        "description": "Jebkurš teksts. Viena un tā pati sēkla vienmēr izveido vienu un to pašu tēlu. Šī ir tā pati sēkla, ko izmanto HAX avatars.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Izmantot pierakstījušās personas tēlu",
-        "description": "Kad kāds ir pierakstījies HAX, tēls izskatās kā viņa paša avatars. Visi pārējie redz augstāk norādīto sēklu."
+        "description": "Kad kāds ir pierakstījies HAX, tēls izskatās kā viņa paša avatars. Visi pārējie redz augstāk norādīto sēklu.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Tēla cepure",
         "options": {
           "none": "Nav",
@@ -62,40 +80,41 @@
           "party": "Ballīte",
           "pirate": "Pirāts",
           "watermelon": "Arbūzs"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Izturēšanas rezultāts",
-        "description": "Skaitlis no 0 līdz 1. Tiek nosūtīts kopā ar pabeigtā progresa notikumu kā sekmīguma slieksnis."
+        "description": "Skaitlis no 0 līdz 1. Tiek nosūtīts kopā ar pabeigtā progresa notikumu kā sekmīguma slieksnis.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Noslēguma virsraksts"
+        "title": "Noslēguma virsraksts",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Noslēguma ziņa"
+        "title": "Noslēguma ziņa",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Rinda virs uzvednes"
+        "title": "Rinda virs uzvednes",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Kopējamā uzvedne"
+        "title": "Kopējamā uzvedne",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spēles nosaukums",
-        "description": "Nosauc šo spēli progresa notikumos un OER Schema marķējumā."
+        "description": "Nosauc šo spēli progresa notikumos un OER Schema marķējumā.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spēles id",
-        "description": "Pēc izvēles. Progresa notikumos atšķir šo spēli no citām lapā."
+        "description": "Pēc izvēles. Progresa notikumos atšķir šo spēli no citām lapā.",
+        "property": "gameId"
       }
     ]
   }

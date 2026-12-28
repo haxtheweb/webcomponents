@@ -36,5 +36,9 @@
   "close": "Lukk",
   "levelInfo": "Info",
   "levelWarn": "Advarsel",
-  "levelError": "Feil"
+  "levelError": "Feil",
+  "leaveTitle": "Vil du gå med ulagrede endringer?",
+  "leaveText": "Det du har endret på denne skjermen, er ikke lagret.",
+  "stay": "Bli",
+  "discardAndLeave": "Forkast endringer"
 }

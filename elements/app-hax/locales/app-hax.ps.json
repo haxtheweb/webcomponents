@@ -188,5 +188,7 @@
   "selectedOnSave": "ټاکل شوی، د خوندي کولو پر مهال پلي کېږي",
   "nothingAtAddressBefore": "هېڅ سایټ یا پاڼه نشته په",
   "nothingAtAddressAfter": ". کېدای شي غلط لیکل شوی وي، یا سایټ آرشیف شوی وي. ستاسو سایټونه لاندې دي.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "د سایټ پته بدله کړئ…",
+  "changeASiteAddressName": "د سایټ پته بدلول"
 }

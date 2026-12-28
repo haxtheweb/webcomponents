@@ -8,5 +8,18 @@
   "search": "Пребарај",
   "toggleDarkMode": "Вклучи/исклучи темен режим",
   "pageNavigation": "Навигација низ страници",
-  "lastUpdated": "Последно ажурирано"
+  "lastUpdated": "Последно ажурирано",
+  "viewFullPhoto": "Види ја целата фотографија",
+  "moreFrom": "Повеќе од {title}",
+  "filterLinks": "Филтрирај врски",
+  "noMatches": "Нема врски што одговараат.",
+  "slideLeft": "Претходен слајд",
+  "slideRight": "Следен слајд",
+  "slideUp": "Едно ниво нагоре",
+  "slideDown": "Едно ниво надолу",
+  "slideCount": "Слајд {at} од {of}",
+  "linkedFrom": "Врски од",
+  "linksTo": "Врски кон",
+  "noLinks": "Сè уште нема ништо.",
+  "connections": "Врски"
 }

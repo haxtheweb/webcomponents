@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL yr Adnodd",
-        "description": "Cyfeiriad y dudalen we i'w mewnblannu."
+        "description": "Cyfeiriad y dudalen we i'w mewnblannu.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Uchder",
-        "description": "Uchder y dudalen a fewnblannwyd."
+        "description": "Uchder y dudalen a fewnblannwyd.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Lled",
-        "description": "Lled y dudalen a fewnblannwyd."
+        "description": "Lled y dudalen a fewnblannwyd.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Ffeil cyflenwr lab",
+        "description": "Ar gyfer lab porwr: ffeil y cyflenwr, cyfeiriad sy'n gorffen â /.well-known/lab-supplier.json. Yna defnyddiwch Gwirio'r labiau yn y bloc i ddewis un. Mae dysgwyr yn gweld beth sydd ei angen ar y lab ac yn ei gychwyn eu hunain.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Caiff ei lenwi pan ddewiswch lab yn y bloc.",
+        "property": "lab"
+      },
+      {
+        "title": "Fersiwn y lab",
+        "description": "Cadwch y lab ar un fersiwn, fel 1.2.0. Gadewch yn wag ar gyfer ei fersiwn presennol.",
+        "property": "version"
+      },
+      {
         "title": "Caniatáu ffurflenni",
-        "description": "Gadael i'r dudalen wedi'i mewnosod gyflwyno ffurflenni."
+        "description": "Gadael i'r dudalen wedi'i mewnosod gyflwyno ffurflenni.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Caniatáu ffenestri naid",
-        "description": "Gadael i'r dudalen wedi'i mewnosod agor ffenestri naid a thabiau newydd."
+        "description": "Gadael i'r dudalen wedi'i mewnosod agor ffenestri naid a thabiau newydd.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Caniatáu deialogau",
-        "description": "Gadael i'r dudalen wedi'i mewnosod ddangos deialogau rhybudd, cadarnhau ac argraffu."
+        "description": "Gadael i'r dudalen wedi'i mewnosod ddangos deialogau rhybudd, cadarnhau ac argraffu.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Caniatáu lawrlwythiadau",
-        "description": "Gadael i'r dudalen wedi'i mewnosod lawrlwytho ffeiliau."
+        "description": "Gadael i'r dudalen wedi'i mewnosod lawrlwytho ffeiliau.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Caniatáu apiau ar y cyfrifiadur hwn",
-        "description": "Gadael i'r dudalen wedi'i mewnosod ofyn am gyrraedd apiau ar gyfrifiadur neu rwydwaith yr ymwelydd ei hun, fel AI lleol. Mae'r porwr yn gofyn i'r ymwelydd yn gyntaf."
+        "description": "Gadael i'r dudalen wedi'i mewnosod ofyn am gyrraedd apiau ar gyfrifiadur neu rwydwaith yr ymwelydd ei hun, fel AI lleol. Mae'r porwr yn gofyn i'r ymwelydd yn gyntaf.",
+        "property": "localNetwork"
       }
     ]
   }

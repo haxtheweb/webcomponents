@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pertanyaan",
-        "description": "Pertanyaan yang harus dijawab pengguna."
+        "description": "Pertanyaan yang harus dijawab pengguna.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Jawaban yang Mungkin"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Nama kuis",
-        "description": "Nama kuis yang diteruskan untuk digunakan di lingkungan berbasis xAPI guna mengidentifikasi item ini"
+        "title": "Jawaban yang Mungkin",
+        "properties": [
+          {
+            "title": "Jawaban",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Dapat diciutkan",
-        "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu pertanyaan akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya."
-      },
-      {
-        "property": "collapsed",
-        "title": "Mulai dalam keadaan diciutkan",
-        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Sembunyikan jawaban di halaman",
-        "description": "Hanya untuk latihan. Menyimpan setiap jawaban sebagai hash agar tidak ada di sumber halaman. Pelajar masih bisa menebak jawaban dari kumpulan kecil, jadi jangan pernah gunakan ini untuk tugas yang dinilai. Jawaban tersimpan ditampilkan sebagai titik di editor; ketik jawaban baru untuk menggantinya."
+        "description": "Hanya untuk latihan. Menyimpan setiap jawaban sebagai hash agar tidak ada di sumber halaman. Pelajar masih bisa menebak jawaban dari kumpulan kecil, jadi jangan pernah gunakan ini untuk tugas yang dinilai. Jawaban tersimpan ditampilkan sebagai titik di editor; ketik jawaban baru untuk menggantinya.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Dapat diciutkan",
+        "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu pertanyaan akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Mulai dalam keadaan diciutkan",
+        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Nama kuis",
+        "description": "Nama kuis yang diteruskan untuk digunakan di lingkungan berbasis xAPI guna mengidentifikasi item ini",
+        "property": "quizName"
       }
     ]
   }

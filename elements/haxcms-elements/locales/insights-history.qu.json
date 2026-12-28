@@ -1,0 +1,11 @@
+{
+  "noScans": "Manaraq waqaychasqa escaneokuna kanchu. Ñawpaq kaqta waqaychanapaq llapan kitita escaneay.",
+  "oneScan": "Ñawpaq escaneo {date} waqaychasqa. Tikraykunaqa huk p'unchawpi escaneo qhipaman rikukun.",
+  "since": "{date}-manta",
+  "noChange": "Mana tikray",
+  "better": "aswan allin",
+  "worse": "aswan mana allin",
+  "table": "Llapan waqaychasqa escaneokuna",
+  "tableRecent": "Qhipa {n} waqaychasqa escaneokuna",
+  "date": "P'unchaw"
+}

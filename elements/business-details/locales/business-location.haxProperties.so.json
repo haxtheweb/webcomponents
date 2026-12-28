@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Goobta ganacsiga",
+    "description": "Cinwaanka, xiriiriyaha jihooyinka iyo khariidad. Wuxuu raacaa baloogga Faahfaahinta ganacsiga."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Cinwaan",
+        "description": "Waxaa lagu muujiyaa cinwaanka korkiisa.",
+        "property": "heading"
+      },
+      {
+        "title": "Khariidadda ha ku darin",
+        "description": "Muuji cinwaanka iyo jihooyinka oo keliya.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

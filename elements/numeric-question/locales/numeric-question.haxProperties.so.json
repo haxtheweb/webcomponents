@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Su'aal",
-        "description": "Waxa ardayda la weydiinayo. Ku qor magaca doorsoome qaansooyin qalloocan, sida {d}, si aad u muujiso qiimihiisa."
+        "description": "Waxa ardayda la weydiinayo. Ku qor magaca doorsoome qaansooyin qalloocan, sida {d}, si aad u muujiso qiimihiisa.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Cabbir",
-        "description": "Wuxuu u muuqdaa qoraal ku ag yaal goobta jawaabta, tusaale km/h."
+        "description": "Wuxuu u muuqdaa qoraal ku ag yaal goobta jawaabta, tusaale km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Jawaab",
-        "description": "Tirada saxda ah. Ka tag madhan marka qaacido xisaabiso jawaabta."
+        "description": "Tirada saxda ah. Ka tag madhan marka qaacido xisaabiso jawaabta.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Qaacido",
-        "description": "Wuxuu jawaabta ka xisaabiyaa doorsoomayaasha, tusaale d / (t / 60). Wuxuu isticmaali karaa + - * / ^, qaansooyin, sqrt() iyo abs(). Waxaa loo isticmaalaa halkii jawaabta marka la dejiyo."
+        "description": "Wuxuu jawaabta ka xisaabiyaa doorsoomayaasha, tusaale d / (t / 60). Wuxuu isticmaali karaa + - * / ^, qaansooyin, sqrt() iyo abs(). Waxaa loo isticmaalaa halkii jawaabta marka la dejiyo.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Doorsoomayaasha",
-        "description": "Tirooyinka qaacidada iyo su'aashu isticmaalaan. Mid kastaa wuxuu qaataa qiime u dhexeeya kan ugu hooseeya iyo kan ugu sarreeya, tallaabooyin ahaan."
+        "description": "Tirooyinka qaacidada iyo su'aashu isticmaalaan. Mid kastaa wuxuu qaataa qiime u dhexeeya kan ugu hooseeya iyo kan ugu sarreeya, tallaabooyin ahaan.",
+        "properties": [
+          {
+            "title": "Magac",
+            "description": "Xarfo, godad tiro iyo hoos-xariiqyo, oo xaraf ku bilaabma.",
+            "property": "name"
+          },
+          {
+            "title": "Ugu hooseeya",
+            "property": "min"
+          },
+          {
+            "title": "Ugu sarreeya",
+            "property": "max"
+          },
+          {
+            "title": "Tallaabo",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Dulqaad",
-        "description": "Inta ay jawaabta saxda ah ka fogaan karto oo weli la tiriyo. 0 macnaheedu waa sax, ama loo soo koobay meelaha jajab tobanlaha hoose."
+        "description": "Inta ay jawaabta saxda ah ka fogaan karto oo weli la tiriyo. 0 macnaheedu waa sax, ama loo soo koobay meelaha jajab tobanlaha hoose.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Nooca dulqaadka",
         "description": "Go'an: plus ama minus dulqaadka. Boqolley: plus ama minus boqolleydaas jawaabta saxda ah.",
         "options": {
           "absolute": "Go'an",
           "percent": "Boqolley"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Meelaha jajab tobanlaha",
-        "description": "Ardayda waxaa laga codsadaa inay u soo koobaan inta meelood, jawaabtana waa la muujiyaa iyadoo loo soo koobay. Ka tag madhan si aan loo soo koobin."
+        "description": "Ardayda waxaa laga codsadaa inay u soo koobaan inta meelood, jawaabtana waa la muujiyaa iyadoo loo soo koobay. Ka tag madhan si aan loo soo koobin.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Isku dayada",
-        "description": "Immisa jeer ayuu ardaygu hubin karaa. 0 macnaheedu waa xad la'aan."
+        "description": "Immisa jeer ayuu ardaygu hubin karaa. 0 macnaheedu waa xad la'aan.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Tirooyin cusub isku day kasta",
-        "description": "Keen qiimayaal doorsoome oo cusub mar kasta oo ardaygu isku dayo mar kale. Jawaabtoodii hore markaas lama muujiyo markay soo noqdaan, kaliya inay saxeen iyo in kale."
+        "description": "Keen qiimayaal doorsoome oo cusub mar kasta oo ardaygu isku dayo mar kale. Jawaabtoodii hore markaas lama muujiyo markay soo noqdaan, kaliya inay saxeen iyo in kale.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "La isku duubi karo",
-        "description": "U muuji su'aashan sida saf la furo oo la xiro. Furitaanka mid wuxuu xiraa su'aalaha kale ee la isku duubi karo ee agtiisa ah."
+        "description": "U muuji su'aashan sida saf la furo oo la xiro. Furitaanka mid wuxuu xiraa su'aalaha kale ee la isku duubi karo ee agtiisa ah.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ku bilow isagoo duuban",
-        "description": "Marka la isku duubi karo, ku bilow saf xiran oo muujiya su'aasha iyo xaaladdeeda oo keliya."
+        "description": "Marka la isku duubi karo, ku bilow saf xiran oo muujiya su'aasha iyo xaaladdeeda oo keliya.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Magaca kedisada",
-        "description": "Magaca kedisada loo isticmaalo aqoonsiga xAPI ee nidaamyada falanqaynta."
+        "description": "Magaca kedisada loo isticmaalo aqoonsiga xAPI ee nidaamyada falanqaynta.",
+        "property": "quizName"
       }
     ]
   }

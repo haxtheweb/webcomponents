@@ -56,5 +56,7 @@
   "siteArchived": "A ti fi ojú-òpó pamọ́ sí àkójọ: {title}",
   "restoreSiteTitle": "Dá {title} padà?",
   "restoreSiteMessage": "{title} yóò padà sí àwọn ojú-òpó rẹ tí ń ṣiṣẹ́.",
-  "restoreSiteConfirm": "Dá ojú-òpó padà"
+  "restoreSiteConfirm": "Dá ojú-òpó padà",
+  "changeAddress": "Yí àdírẹ́sì padà",
+  "siteAddressChanged": "A ti yí àdírẹ́sì padà: {title}"
 }

@@ -1,0 +1,15 @@
+{
+  "hours": "Jam buka",
+  "visit": "Kunjungi kami",
+  "contact": "Kontak",
+  "openUntil": "Buka sampai {time}",
+  "opensToday": "Tutup, buka pukul {time}",
+  "opensTomorrow": "Tutup, buka besok pukul {time}",
+  "opensOn": "Tutup, buka {day} pukul {time}",
+  "closed": "Tutup",
+  "getDirections": "Dapatkan petunjuk arah",
+  "mapOf": "Peta {place}",
+  "nothingYet": "Tambahkan blok Detail usaha ke halaman ini atau ke footer, lalu detailnya akan tampil di sini.",
+  "readReviews": "Baca ulasan tentang kami",
+  "readReviewsOn": "Baca ulasan tentang kami di {site}"
+}

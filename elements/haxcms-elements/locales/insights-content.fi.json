@@ -63,5 +63,10 @@
   "comingSoon": "Tulossa pian",
   "trendsTitle": "Trendit",
   "trendsBody": "Sanat ja sivut ajan myötä sekä mitä on muuttunut edellisen tarkistuksen jälkeen.",
-  "byTopPageHint": "Rungon ylimmän tason sivut ja kaikki niiden alla"
+  "byTopPageHint": "Rungon ylimmän tason sivut ja kaikki niiden alla",
+  "needsServer": "Vaatii palvelimen",
+  "trendsHint": "Muutokset koko sivuston läpikäyntien välillä, yksi päivässä",
+  "measurePages": "Sivut",
+  "measureWords": "Sanat",
+  "measureParagraphs": "Kappaleet"
 }

@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titolo",
-        "description": "Nomo de la listo. Laŭtlegata kiel la etikedo de la grupo de markobutonoj."
+        "description": "Nomo de la listo. Laŭtlegata kiel la etikedo de la grupo de markobutonoj.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Eroj",
-        "description": "Ĉiu ero estas markobutono. Markitaj aŭ malŝaltitaj eroj ne povas esti ŝanĝitaj de legantoj."
+        "description": "Ĉiu ero estas markobutono. Markitaj aŭ malŝaltitaj eroj ne povas esti ŝanĝitaj de legantoj.",
+        "properties": [
+          {
+            "title": "Etikedo",
+            "property": "label"
+          },
+          {
+            "title": "Jam markita",
+            "description": "Montrata kiel farita kaj ŝlosita.",
+            "property": "checked"
+          },
+          {
+            "title": "Malŝaltita",
+            "description": "Montrata, sed legantoj ne povas ŝanĝi ĝin.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numerita",
-        "description": "Montri numeritan liston anstataŭ bulan."
+        "description": "Montri numeritan liston anstataŭ bulan.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Stato",
         "description": "Ŝanĝas la kolorojn por kongrui kun stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Konfirmo",
           "warning": "Averto",
           "stop": "Halto"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Konserva identigilo",
-        "description": "Unika identigilo uzata por memori la progreson de leganto en ria aparato. Aŭtomate generita; ŝanĝu ĝin nur por kunhavigi progreson inter listoj aŭ por rekomenci de nulo."
+        "description": "Unika identigilo uzata por memori la progreson de leganto en ria aparato. Aŭtomate generita; ŝanĝu ĝin nur por kunhavigi progreson inter listoj aŭ por rekomenci de nulo.",
+        "property": "storageId"
       }
     ]
   }

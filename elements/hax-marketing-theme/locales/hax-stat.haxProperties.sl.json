@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Število, do katerega šteje"
+        "title": "Število, do katerega šteje",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Pred številom"
+        "title": "Pred številom",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Za številom"
+        "title": "Za številom",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Besede namesto števila"
+        "title": "Ločilo tisočic (na primer vejica)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Kaj šteje"
+        "title": "Besede namesto števila",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Naslov zgodbe na hax.cloud (stories/ee450a19)"
+        "title": "Kaj šteje",
+        "property": "label"
+      },
+      {
+        "title": "Naslov zgodbe na hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

@@ -152,6 +152,8 @@
   "typeForQuickActions": "Ehai '/' rembiapo pya'e hag̃ua",
   "addBlockHere": "Embojoapy peteĩ bloque ko'ápe (/)",
   "leaveEditingHint": "Ñembosako'i. Tab omomombyry moñe'ẽrã. Resẽ hag̃ua ñembosako'i rendágui, eikutu Escape, upéi Tab.",
+  "blockAdded": "Oñembojoapy {block}",
+  "blocksAdded": "Bloque oñembojoapýva: {count}",
   "uploadSuccessful": "Ñehupi oiko porã!",
   "cantHandleLinkType": "Ñyrõ, HAX ndoikuaái gueteri mba'éichapa oiporu ko joajuha reko.",
   "pickHowToPresent": "Eiporavo mba'éichapa rehechaukáta ko {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Tembiecharã \"{title}\" oñeñongatúma 1 marandurenda ndive ({where})",
   "templateSavedInWithFiles": "Tembiecharã \"{title}\" oñeñongatúma {count} marandurenda ndive ({where})",
   "templateSavedInWithoutFiles": "Tembiecharã \"{title}\" oñeñongatúma ({where}), ha katu ndaha'éi imarandurenda kuéra: {message}",
-  "uploadTooLarge": "marandurenda ha'e {size} MB, ha ko ñanduti renda oguerahakuaa marandurenda {max} MB peve"
+  "uploadTooLarge": "marandurenda ha'e {size} MB, ha ko ñanduti renda oguerahakuaa marandurenda {max} MB peve",
+  "whatShouldHappenWithImages": "Mba'épa ojejapova'erã ko'ã ta'ãnga rehe?",
+  "imagesDropCancelled": "Ta'ãnga ojehupi ne tenda marandurendápe ha katu noñemoĩri kuatiaroguépe.",
+  "noBlocksMatch": "Ni peteĩ bloque ndojoguái \"{text}\"-pe",
+  "blocksShown": "Bloque ojehechaukáva: {count}",
+  "openFolderTitle": "Eipe'a ñongatuha",
+  "openFolder": "Eipe'a ñongatuha {name}",
+  "folderEmpty": "Ko ñongatuha nandi. Eity marandurenda yvate ehupi hag̃ua ko'ápe.",
+  "folderFiles": "{n} marandurenda",
+  "uploadToFolder": "Ehupi ñongatuhápe"
 }

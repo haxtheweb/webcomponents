@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Terminas",
-        "description": "Žodis ar frazė, kurią skaitytojai spusteli, kad pamatytų jos apibrėžimą."
+        "description": "Žodis ar frazė, kurią skaitytojai spusteli, kad pamatytų jos apibrėžimą.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Apibrėžtis",
-        "description": "Apibrėžtis, rodoma spustelėjus terminą."
+        "description": "Apibrėžtis, rodoma spustelėjus terminą.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Iššokantis langas",
-        "description": "Rodyti apibrėžtį iššokančiame lange, o ne tekste."
+        "description": "Rodyti apibrėžtį iššokančiame lange, o ne tekste.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Nuorodos",
-        "description": "Su šiuo terminu susijusių papildomų nuorodų sąrašas."
+        "description": "Su šiuo terminu susijusių papildomų nuorodų sąrašas.",
+        "properties": [
+          {
+            "title": "Nuorodos pavadinimas",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

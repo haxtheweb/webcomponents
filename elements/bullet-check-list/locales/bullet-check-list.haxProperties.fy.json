@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Namme fan de list. Lûdop foarlêzen as it label fan de groep karfakjes."
+        "description": "Namme fan de list. Lûdop foarlêzen as it label fan de groep karfakjes.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Items",
-        "description": "Elk item is in karfakje. Ofkrúste of útskeakele items kinne net troch lêzers feroare wurde."
+        "description": "Elk item is in karfakje. Ofkrúste of útskeakele items kinne net troch lêzers feroare wurde.",
+        "properties": [
+          {
+            "title": "Label",
+            "property": "label"
+          },
+          {
+            "title": "Al oanfinke",
+            "description": "Wurdt as dien en op slot toand.",
+            "property": "checked"
+          },
+          {
+            "title": "Utskeakele",
+            "description": "Wurdt toand, mar lêzers kinne it net feroarje.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Nûmere",
-        "description": "In nûmere list sjen litte ynstee fan in list mei opsommingstekens."
+        "description": "In nûmere list sjen litte ynstee fan in list mei opsommingstekens.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Feroaret de kleuren sadat se by stop-note passe.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Befêstiging",
           "warning": "Warskôging",
           "stop": "Stopje"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Opslach-id",
-        "description": "Unike id dy't brûkt wurdt om de fuortgong fan de lêzer op harren apparaat te ûnthâlden. Automatysk generearre; feroarje allinnich om fuortgong tusken listen te dielen of om fris te begjinnen."
+        "description": "Unike id dy't brûkt wurdt om de fuortgong fan de lêzer op harren apparaat te ûnthâlden. Automatysk generearre; feroarje allinnich om fuortgong tusken listen te dielen of om fris te begjinnen.",
+        "property": "storageId"
       }
     ]
   }

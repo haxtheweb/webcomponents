@@ -6,5 +6,7 @@
   "exitFullScreen": "Iskiriinii guutuu keessaa ba'i",
   "notSupported": "Biraauzariin kee faayilii PDF agarsiisuuf qophaa'uu hin fakkaatu. Rakkoo hin qabu, kan godhu",
   "notSupportedLink": "PDF buufachuuf asitti cuqaasi.",
-  "download": "Buufadhu"
+  "download": "Buufadhu",
+  "opensOutside": "PDF kun fuula mataa isaa irratti banama.",
+  "openPdf": "PDF bani"
 }

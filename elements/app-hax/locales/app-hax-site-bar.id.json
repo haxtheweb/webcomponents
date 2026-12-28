@@ -56,5 +56,7 @@
   "siteArchived": "Situs diarsipkan: {title}",
   "restoreSiteTitle": "Pulihkan {title}?",
   "restoreSiteMessage": "{title} kembali ke situs aktif Anda.",
-  "restoreSiteConfirm": "Pulihkan situs"
+  "restoreSiteConfirm": "Pulihkan situs",
+  "changeAddress": "Ubah alamat",
+  "siteAddressChanged": "Alamat diubah: {title}"
 }

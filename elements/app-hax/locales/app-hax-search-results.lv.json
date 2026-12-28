@@ -6,6 +6,9 @@
   "next": "Nākamais",
   "nextSites": "Nākamās vietnes",
   "viewNextSites": "Skatīt nākamās vietnes karuselī",
+  "sitesShown": "Parādītās vietnes: {count}",
+  "sitesFailed": "Jūsu vietnes neizdevās ielādēt.",
+  "tryAgain": "Mēģināt vēlreiz",
   "noResults": "Nav rezultātu",
   "noResultsCreateNewSite": "Nav rezultātu. Izveidojiet jaunu vietni!",
   "noArchivedSites": "Nav arhivētu vietņu"

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "İşletme konumu",
+    "description": "Adres, yol tarifi bağlantısı ve harita. İşletme bilgileri bloğunu izler."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Başlık",
+        "description": "Adresin üstünde gösterilir.",
+        "property": "heading"
+      },
+      {
+        "title": "Haritayı gösterme",
+        "description": "Yalnızca adresi ve yol tarifini göster.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

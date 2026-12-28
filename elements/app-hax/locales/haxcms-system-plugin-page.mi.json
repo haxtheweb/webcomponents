@@ -36,5 +36,9 @@
   "close": "Katia",
   "levelInfo": "Mōhiohio",
   "levelWarn": "Whakatūpato",
-  "levelError": "Hapa"
+  "levelError": "Hapa",
+  "leaveTitle": "Wehe atu me ngā panonitanga kāore i tiakina?",
+  "leaveText": "Kāore anō kia tiakina ngā mea i hurihia e koe i tēnei mata.",
+  "stay": "Noho",
+  "discardAndLeave": "Whakarere panonitanga"
 }

@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Кадәр санала торган сан"
+        "title": "Кадәр санала торган сан",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Сан алдыннан"
+        "title": "Сан алдыннан",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Саннан соң"
+        "title": "Саннан соң",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Сан урынына сүзләр"
+        "title": "Меңнәрне аергыч (мәсәлән, өтер)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Нәрсәне саный"
+        "title": "Сан урынына сүзләр",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud'тагы хикәя адресы (stories/ee450a19)"
+        "title": "Нәрсәне саный",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud'тагы хикәя адресы (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

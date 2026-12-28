@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Cím"
+        "title": "Cím",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Kezdő dátum"
+        "title": "Kezdő dátum",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Záró dátum (opcionális)"
+        "title": "Záró dátum (opcionális)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Kapcsolódó készségek",
-        "description": "A készségek hozzáadásához kattints a + gombra"
+        "description": "A készségek hozzáadásához kattints a + gombra",
+        "properties": [
+          {
+            "title": "Készség",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Begriff",
-        "description": "Das Wort oder die Wendung, auf die Lesende klicken, um die Definition zu sehen."
+        "description": "Das Wort oder die Wendung, auf die Lesende klicken, um die Definition zu sehen.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definition",
-        "description": "Definition, die beim Anklicken des Begriffs angezeigt wird."
+        "description": "Definition, die beim Anklicken des Begriffs angezeigt wird.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Popover",
-        "description": "Die Definition in einem Popover statt inline anzeigen."
+        "description": "Die Definition in einem Popover statt inline anzeigen.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Links",
-        "description": "Liste ergänzender Links zu diesem Begriff."
+        "description": "Liste ergänzender Links zu diesem Begriff.",
+        "properties": [
+          {
+            "title": "Linktitel",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

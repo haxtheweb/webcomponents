@@ -1,0 +1,11 @@
+{
+  "noScans": "Henüz kaydedilmiş tarama yok. İlkini kaydetmek için tüm siteyi tarayın.",
+  "oneScan": "İlk tarama {date} tarihinde kaydedildi. Değişiklikler başka bir gün yapılan taramadan sonra görünür.",
+  "since": "{date} tarihinden beri",
+  "noChange": "Değişiklik yok",
+  "better": "daha iyi",
+  "worse": "daha kötü",
+  "table": "Kaydedilen her tarama",
+  "tableRecent": "Kaydedilen son {n} tarama",
+  "date": "Tarih"
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Post i prislistan",
+    "description": "En sak och vad den kostar."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Namn",
+        "description": "Vad den heter.",
+        "property": "name"
+      },
+      {
+        "title": "Pris",
+        "description": "Så som det ska läsas: $14, från $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Anteckning",
+        "description": "Korta ord efter namnet, t.ex. vegetarisk eller stark.",
+        "property": "note"
+      },
+      {
+        "title": "Slutsåld",
+        "description": "Behåller sin plats i listan, överstruken.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

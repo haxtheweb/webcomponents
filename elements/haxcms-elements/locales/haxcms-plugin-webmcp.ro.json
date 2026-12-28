@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "Un agent din această filă cere să facă asta pe site-ul tău.",
+  "webmcpDelete": "Aceasta poate șterge sau reorganiza conținut.",
+  "webmcpAllow": "Permite o dată",
+  "webmcpRefuse": "Nu permite",
+  "webmcpMore": "și încă {count}"
+}

@@ -8,5 +8,18 @@
   "search": "Cari",
   "toggleDarkMode": "Togol mod gelap",
   "pageNavigation": "Navigasi halaman",
-  "lastUpdated": "Kemas kini terakhir"
+  "lastUpdated": "Kemas kini terakhir",
+  "viewFullPhoto": "Lihat foto penuh",
+  "moreFrom": "Lagi daripada {title}",
+  "filterLinks": "Tapis pautan",
+  "noMatches": "Tiada pautan sepadan.",
+  "slideLeft": "Slaid sebelumnya",
+  "slideRight": "Slaid seterusnya",
+  "slideUp": "Naik satu tahap",
+  "slideDown": "Turun satu tahap",
+  "slideCount": "Slaid {at} daripada {of}",
+  "linkedFrom": "Dipaut daripada",
+  "linksTo": "Memaut ke",
+  "noLinks": "Belum ada apa-apa.",
+  "connections": "Hubungan"
 }

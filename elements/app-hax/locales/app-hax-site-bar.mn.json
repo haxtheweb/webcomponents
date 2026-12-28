@@ -56,5 +56,7 @@
   "siteArchived": "Сайт архивлагдлаа: {title}",
   "restoreSiteTitle": "{title}-г сэргээх үү?",
   "restoreSiteMessage": "{title} таны идэвхтэй сайтууд руу буцна.",
-  "restoreSiteConfirm": "Сайт сэргээх"
+  "restoreSiteConfirm": "Сайт сэргээх",
+  "changeAddress": "Хаяг өөрчлөх",
+  "siteAddressChanged": "Хаяг өөрчлөгдлөө: {title}"
 }

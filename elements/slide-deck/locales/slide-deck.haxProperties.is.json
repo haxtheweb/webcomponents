@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Lýsingarskrá glærusetts",
-        "description": "Slepptu .pptx skrá og henni er sjálfkrafa breytt í glærusett. Reiturinn er stilltur á slóð deck.json skrárinnar sem verður til."
+        "description": "Slepptu .pptx skrá og henni er sjálfkrafa breytt í glærusett. Reiturinn er stilltur á slóð deck.json skrárinnar sem verður til.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Frásögn",
-        "description": "Taktu upp eða hladdu upp því sem þú segir yfir hverri glæru, með valfrjálsri WebVTT-skjátextaskrá. Skildu glæru eftir auða ef hún skýrir sig sjálf."
+        "description": "Taktu upp eða hladdu upp því sem þú segir yfir hverri glæru, með valfrjálsri WebVTT-skjátextaskrá. Skildu glæru eftir auða ef hún skýrir sig sjálf.",
+        "properties": [
+          {
+            "title": "Glæra",
+            "property": "title"
+          },
+          {
+            "title": "Hljóð",
+            "description": "Taktu upp hér eða hlaðaðu upp mp3-skrá.",
+            "property": "audio"
+          },
+          {
+            "title": "Skjátextaskrá (WebVTT)",
+            "description": "Valfrjálst: tímasettir skjátextar úr .vtt-skrá.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekúndur á glærum án upplesturs",
-        "description": "Hversu lengi glæra án upptöku er sýnd þegar fyrirlesturinn spilar. 10 ef autt."
+        "description": "Hversu lengi glæra án upptöku er sýnd þegar fyrirlesturinn spilar. 10 ef autt.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Útlit upplesturs",
         "description": "Hvar upplestrarspilarinn er: fyrir neðan glæruna, eða við hlið hennar á breiðum skjám og á öllum skjánum. Nemendur geta breytt því í Útliti.",
         "options": {
           "below": "Fyrir neðan glæruna",
           "side": "Við hlið glærunnar"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Auðkenni glærusafns",
-        "description": "Aðeins þörf þegar síða inniheldur fleiri en eitt glærusafn, svo glærutenglar haldist aðgreindir"
+        "description": "Aðeins þörf þegar síða inniheldur fleiri en eitt glærusafn, svo glærutenglar haldist aðgreindir",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Leyfa niðurhal",
-        "description": "Sýna niðurhalshnapp fyrir upprunalegu PowerPoint-skrána í stjórntækjum spilarans"
+        "description": "Sýna niðurhalshnapp fyrir upprunalegu PowerPoint-skrána í stjórntækjum spilarans",
+        "property": "downloadable"
       }
     ]
   }

@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "પ્રશ્ન",
-        "description": "પ્રશ્ન હેડર."
+        "description": "પ્રશ્ન હેડર.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "લેઆઉટ",
         "description": "સૂચિ: જવાબો પંક્તિઓમાં એકની નીચે એક ગોઠવાયેલા. છબી કાર્ડ્સ: કાર્ડ્સની એક પંક્તિ જે આગળની લાઇનમાં વીંટળાય છે, દરેક તેની છબી અને આગળ / પાછળ ખસેડવાના બટનો સાથે.",
         "options": {
           "": "સૂચિ",
           "cards": "છબી કાર્ડ્સ"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "જવાબો",
-        "description": "જવાબોનો ક્રમ સાચો અનુક્રમ નક્કી કરે છે."
+        "description": "જવાબોનો ક્રમ સાચો અનુક્રમ નક્કી કરે છે.",
+        "properties": [
+          {
+            "title": "જવાબ",
+            "property": "label"
+          },
+          {
+            "title": "છબી",
+            "description": "આ જવાબ સાથે બતાવાતી છબી.",
+            "property": "image"
+          },
+          {
+            "title": "છબીનું Alt ટેક્સ્ટ",
+            "description": "છબી માટેનું વૈકલ્પિક લખાણ.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "સંકેલી શકાય તેવું",
-        "description": "આ પ્રશ્નને ખૂલતી અને બંધ થતી હરોળ તરીકે બતાવો. એક ખોલવાથી બાજુના અન્ય સંકેલી શકાય તેવા પ્રશ્નો બંધ થાય છે."
+        "description": "આ પ્રશ્નને ખૂલતી અને બંધ થતી હરોળ તરીકે બતાવો. એક ખોલવાથી બાજુના અન્ય સંકેલી શકાય તેવા પ્રશ્નો બંધ થાય છે.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "સંકેલેલું શરૂ કરો",
-        "description": "સંકેલી શકાય તેવું હોય ત્યારે, ફક્ત પ્રશ્ન અને તેની સ્થિતિ બતાવતી બંધ હરોળ તરીકે શરૂ થાય છે."
+        "description": "સંકેલી શકાય તેવું હોય ત્યારે, ફક્ત પ્રશ્ન અને તેની સ્થિતિ બતાવતી બંધ હરોળ તરીકે શરૂ થાય છે.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "ગ્રેડિંગ ફૉર્મેટ",
-        "description": "OER Schema: આ મૂલ્યાંકન માટે ગ્રેડિંગ ફૉર્મેટ (દા.ત. પોઇન્ટ, અક્ષર, ટકા, પૂર્ણતા)."
+        "description": "OER Schema: આ મૂલ્યાંકન માટે ગ્રેડિંગ ફૉર્મેટ (દા.ત. પોઇન્ટ, અક્ષર, ટકા, પૂર્ણતા).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "શીખવાનો ઉદ્દેશ",
-        "description": "OER Schema: આ મૂલ્યાંકન સાથે સંકળાયેલ શીખવાનો ઉદ્દેશ."
+        "description": "OER Schema: આ મૂલ્યાંકન સાથે સંકળાયેલ શીખવાનો ઉદ્દેશ.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ક્વિઝનું નામ",
-        "description": "વિશ્લેષણ સિસ્ટમમાં xAPI ઓળખ માટે વપરાતું ક્વિઝનું નામ."
+        "description": "વિશ્લેષણ સિસ્ટમમાં xAPI ઓળખ માટે વપરાતું ક્વિઝનું નામ.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "અભ્યાસક્રમ",
-        "description": "OER Schema: આ મૂલ્યાંકન જે અભ્યાસક્રમ માટે છે."
+        "description": "OER Schema: આ મૂલ્યાંકન જે અભ્યાસક્રમ માટે છે.",
+        "property": "forCourse"
       }
     ]
   }

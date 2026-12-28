@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Terme",
-        "description": "Le mot ou l'expression sur lequel les lecteurs cliquent pour voir sa définition."
+        "description": "Le mot ou l'expression sur lequel les lecteurs cliquent pour voir sa définition.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Définition",
-        "description": "Définition affichée lors d'un clic sur le terme."
+        "description": "Définition affichée lors d'un clic sur le terme.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Infobulle contextuelle",
-        "description": "Afficher la définition dans une fenêtre contextuelle plutôt que dans le texte."
+        "description": "Afficher la définition dans une fenêtre contextuelle plutôt que dans le texte.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Liens",
-        "description": "Liste de liens complémentaires associés à ce terme."
+        "description": "Liste de liens complémentaires associés à ce terme.",
+        "properties": [
+          {
+            "title": "Titre du lien",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

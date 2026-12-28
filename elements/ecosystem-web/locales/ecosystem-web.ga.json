@@ -37,6 +37,7 @@
   "schema": "Conarthaí scéimre",
   "rel": "Gaolta",
   "dragHint": "Tarraing chun peanáil · cuir na méara le chéile nó Ctrl + scrollaigh chun zúmáil",
+  "tileKeys": "Téann na saigheadeochracha ó thíl go tíl",
   "prerelease": "Réamheisiúint",
   "planned": "Pleanáilte",
   "gap": "Bearna",

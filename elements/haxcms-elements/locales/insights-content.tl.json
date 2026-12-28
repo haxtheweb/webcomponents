@@ -63,5 +63,10 @@
   "comingSoon": "Malapit na",
   "trendsTitle": "Mga trend",
   "trendsBody": "Mga salita at pahina sa paglipas ng panahon, at kung ano ang nagbago mula noong huling scan.",
-  "byTopPageHint": "Mga pahina sa itaas ng outline, kasama ang lahat ng nasa ilalim nila"
+  "byTopPageHint": "Mga pahina sa itaas ng outline, kasama ang lahat ng nasa ilalim nila",
+  "needsServer": "Kailangan ng server",
+  "trendsHint": "Mga pagbabago sa pagitan ng mga scan ng buong site, isa bawat araw",
+  "measurePages": "Mga pahina",
+  "measureWords": "Mga salita",
+  "measureParagraphs": "Mga talata"
 }

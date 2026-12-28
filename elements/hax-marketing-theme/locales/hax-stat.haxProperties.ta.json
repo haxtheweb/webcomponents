@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "எண்ண வேண்டிய எண்"
+        "title": "எண்ண வேண்டிய எண்",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "எண்ணுக்கு முன்"
+        "title": "எண்ணுக்கு முன்",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "எண்ணுக்குப் பின்"
+        "title": "எண்ணுக்குப் பின்",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "எண்ணுக்குப் பதிலாகச் சொற்கள்"
+        "title": "ஆயிரங்கள் பிரிப்பான் (எடுத்துக்காட்டாக காற்புள்ளி)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "அது எதை எண்ணுகிறது"
+        "title": "எண்ணுக்குப் பதிலாகச் சொற்கள்",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud இல் கதையின் முகவரி (stories/ee450a19)"
+        "title": "அது எதை எண்ணுகிறது",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud இல் கதையின் முகவரி (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

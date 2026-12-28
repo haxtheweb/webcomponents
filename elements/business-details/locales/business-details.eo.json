@@ -1,0 +1,15 @@
+{
+  "hours": "Malfermhoroj",
+  "visit": "Vizitu nin",
+  "contact": "Kontakto",
+  "openUntil": "Malfermita ĝis {time}",
+  "opensToday": "Fermita, malfermiĝas je {time}",
+  "opensTomorrow": "Fermita, malfermiĝas morgaŭ je {time}",
+  "opensOn": "Fermita, malfermiĝas {day} je {time}",
+  "closed": "Fermita",
+  "getDirections": "Ricevi vojindikojn",
+  "mapOf": "Mapo de {place}",
+  "nothingYet": "Aldonu blokon Entreprenaj detaloj al ĉi tiu paĝo aŭ al la piedlinio, kaj ĝiaj detaloj aperos ĉi tie.",
+  "readReviews": "Legu niajn recenzojn",
+  "readReviewsOn": "Legu niajn recenzojn ĉe {site}"
+}

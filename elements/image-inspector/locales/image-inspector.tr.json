@@ -4,5 +4,6 @@
   "rotateRight": "Sağa döndür",
   "mirrorImage": "Görseli yansıt",
   "openInNewWindow": "Yeni pencerede aç",
-  "imageTools": "Görsel araçları"
+  "imageTools": "Görsel araçları",
+  "imageViewer": "Görsel: ok tuşları hareket ettirir, artı ve eksi yakınlaştırır"
 }

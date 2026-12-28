@@ -56,5 +56,7 @@
   "siteArchived": "បានទុកគេហទំព័រក្នុងបណ្ណសារ៖ {title}",
   "restoreSiteTitle": "ស្ដារ {title}?",
   "restoreSiteMessage": "{title} ត្រឡប់ទៅគេហទំព័រសកម្មរបស់អ្នកវិញ។",
-  "restoreSiteConfirm": "ស្ដារគេហទំព័រ"
+  "restoreSiteConfirm": "ស្ដារគេហទំព័រ",
+  "changeAddress": "ប្ដូរអាសយដ្ឋាន",
+  "siteAddressChanged": "បានប្ដូរអាសយដ្ឋាន៖ {title}"
 }

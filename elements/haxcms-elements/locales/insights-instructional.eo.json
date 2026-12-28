@@ -59,8 +59,20 @@
   "showFewer": "Montri malpli",
   "comingSoon": "Baldaŭ venos",
   "thresholds": "Sojloj",
-  "thresholdsTitle": "Sojloj estas fiksitaj nuntempe.",
+  "thresholdsTitle": "Kio estas konsiderata tro longa, tro maldika aŭ tro malnova",
   "thresholdsInUse": "Teksta muro havas pli ol {perHeading} alineojn por titolo; longa paĝo havas {longPage} aŭ pli da alineoj; maldika paĝo havas malpli ol {thinWords} vortojn.",
   "thresholdsBody": "Ili estos agordeblaj por ĉiu retejo.",
-  "noWeeks": "Neniu sekcio estas nomita kiel semajno."
+  "noWeeks": "Neniu sekcio estas nomita kiel semajno.",
+  "needsServer": "Bezonas servilon",
+  "changeThresholds": "Ŝanĝi",
+  "perHeadingLabel": "Alineoj por unu titolo",
+  "perHeadingHelp": "Pli ol tio estas muro de teksto",
+  "longPageLabel": "Alineoj en longa paĝo",
+  "longPageHelp": "Tiom aŭ pli",
+  "thinLabel": "Vortoj en maldika paĝo",
+  "thinHelp": "Malpli ol tio",
+  "oldLabel": "Jaroj ĝis paĝo estas malnova",
+  "oldHelp": "Uzata en Freŝeco",
+  "veryOldLabel": "Jaroj ĝis paĝo estas tre malnova",
+  "veryOldHelp": "Ne pli frue ol malnova"
 }

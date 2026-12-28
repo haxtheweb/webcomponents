@@ -188,5 +188,7 @@
   "selectedOnSave": "Dipilih, berkuat kuasa apabila anda simpan",
   "nothingAtAddressBefore": "Tiada laman atau halaman di",
   "nothingAtAddressAfter": ". Mungkin salah taip, atau laman itu mungkin telah diarkibkan. Laman anda ada di bawah.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Tukar alamat laman…",
+  "changeASiteAddressName": "Tukar alamat laman"
 }

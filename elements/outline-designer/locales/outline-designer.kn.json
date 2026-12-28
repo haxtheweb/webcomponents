@@ -138,5 +138,7 @@
   "undoAction": "ರದ್ದುಗೊಳಿಸಿ: {action}",
   "undone": "ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ: {action}",
   "unlockedPage": "{title} ಅನ್‌ಲಾಕ್ ಮಾಡಲಾಗಿದೆ",
-  "withSubpages": "{count} ಉಪ-ಪುಟಗಳೊಂದಿಗೆ"
+  "withSubpages": "{count} ಉಪ-ಪುಟಗಳೊಂದಿಗೆ",
+  "pageCountOne": "1 ಪುಟ",
+  "unpublished": "ಅಪ್ರಕಟಿತ"
 }

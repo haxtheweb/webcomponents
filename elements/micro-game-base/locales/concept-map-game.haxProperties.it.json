@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Titolo della missione"
+        "title": "Titolo della missione",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Missione",
-        "description": "Il messaggio mostrato nella schermata iniziale. Spiega al giocatore a cosa serve il viaggio."
+        "description": "Il messaggio mostrato nella schermata iniziale. Spiega al giocatore a cosa serve il viaggio.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Concetti",
-        "description": "Ogni concetto è una tessera sulla mappa."
+        "description": "Ogni concetto è una tessera sulla mappa.",
+        "properties": [
+          {
+            "title": "Nome",
+            "property": "label"
+          },
+          {
+            "title": "Lettere sulla tessera",
+            "description": "Fino a 3 caratteri sulla tessera. Lascia vuoto per usare la prima lettera.",
+            "property": "glyph"
+          },
+          {
+            "title": "Breve frase mostrata dopo il ritrovamento",
+            "property": "link"
+          },
+          {
+            "title": "Che cos’è",
+            "description": "Una o due frasi mostrate quando il personaggio lo tocca.",
+            "property": "text"
+          },
+          {
+            "title": "Link per saperne di più",
+            "description": "Facoltativo. Un indirizzo web che inizia con https:// o /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Etichetta centrale",
-        "description": "L'idea a cui portano tutti i concetti."
+        "description": "L'idea a cui portano tutti i concetti.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Dopo il gioco",
-        "description": "Facoltativo. Sostituisce il riquadro per copiare il prompt nel pannello finale con un tuo contenuto, come un passo successivo o un link."
+        "description": "Facoltativo. Sostituisce il riquadro per copiare il prompt nel pannello finale con un tuo contenuto, come un passo successivo o un link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Pulsanti extra dopo il gioco",
-        "description": "Facoltativo. Pulsanti o link mostrati accanto a Gioca ancora nel pannello finale."
+        "description": "Facoltativo. Pulsanti o link mostrati accanto a Gioca ancora nel pannello finale.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Seme del personaggio",
-        "description": "Un testo qualsiasi. Lo stesso seme crea sempre lo stesso personaggio. È lo stesso seme usato dall'avatar di HAX."
+        "description": "Un testo qualsiasi. Lo stesso seme crea sempre lo stesso personaggio. È lo stesso seme usato dall'avatar di HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Usa il personaggio della persona connessa",
-        "description": "Quando qualcuno ha effettuato l'accesso a HAX, il personaggio assomiglia al suo avatar. Tutti gli altri vedono il seme qui sopra."
+        "description": "Quando qualcuno ha effettuato l'accesso a HAX, il personaggio assomiglia al suo avatar. Tutti gli altri vedono il seme qui sopra.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Cappello del personaggio",
         "options": {
           "none": "Nessuno",
@@ -62,37 +86,38 @@
           "party": "Festa",
           "pirate": "Pirata",
           "watermelon": "Anguria"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Titolo finale"
+        "title": "Titolo finale",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Messaggio finale"
+        "title": "Messaggio finale",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Riga sopra il prompt",
-        "description": "Lascia vuoto per la riga predefinita."
+        "description": "Lascia vuoto per la riga predefinita.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt da copiare",
-        "description": "Mostrato nel pannello finale con un pulsante di copia. Cancellalo per nascondere il riquadro."
+        "description": "Mostrato nel pannello finale con un pulsante di copia. Cancellalo per nascondere il riquadro.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nome del gioco",
-        "description": "Dà un nome a questo gioco negli eventi di avanzamento e nel markup OER Schema."
+        "description": "Dà un nome a questo gioco negli eventi di avanzamento e nel markup OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID del gioco",
-        "description": "Facoltativo. Distingue questo gioco dagli altri nella pagina negli eventi di avanzamento."
+        "description": "Facoltativo. Distingue questo gioco dagli altri nella pagina negli eventi di avanzamento.",
+        "property": "gameId"
       }
     ]
   }

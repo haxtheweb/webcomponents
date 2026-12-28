@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Titolo"
+        "title": "Titolo",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Komenca dato"
+        "title": "Komenca dato",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Fina dato (nedeviga)"
+        "title": "Fina dato (nedeviga)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Rilataj kapabloj",
-        "description": "Elektu la butonon + por komenci aldoni kapablojn"
+        "description": "Elektu la butonon + por komenci aldoni kapablojn",
+        "properties": [
+          {
+            "title": "Lerto",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

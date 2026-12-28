@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Isi okwu njem"
+        "title": "Isi okwu njem",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Njem",
-        "description": "Ntụziaka dị na ihuenyo mmalite."
+        "description": "Ntụziaka dị na ihuenyo mmalite.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Echiche",
-        "description": "A na-ejide ndị mara mma, a na-awụpụ n'elu ndị ọjọọ."
+        "description": "A na-ejide ndị mara mma, a na-awụpụ n'elu ndị ọjọọ.",
+        "properties": [
+          {
+            "title": "Aha",
+            "property": "label"
+          },
+          {
+            "title": "Ọma ma ọ bụ ọjọọ",
+            "options": {
+              "good": "Ọma",
+              "bad": "Ọjọọ"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Ihe mere o ji dị mma ma ọ bụ njọ",
+            "description": "A na-egosi ya mgbe agwa ahụ zutere ya, ọzọkwa na nchịkọta.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Ogologo ọsọ n'ime sekọnd",
-        "description": "Ihe dị ka ogologo oge ọsọ ahụ na-adịru n'ọsọ nkịtị."
+        "description": "Ihe dị ka ogologo oge ọsọ ahụ na-adịru n'ọsọ nkịtị.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Mgbe egwuregwu gasịrị",
-        "description": "Nhọrọ. Na-dochi igbe detuo-ntụziaka dị n'ọkpụkpụ ngwụcha site n'ọdịnaya nke gị, dịka nzọụkwụ na-esote ma ọ bụ njikọ."
+        "description": "Nhọrọ. Na-dochi igbe detuo-ntụziaka dị n'ọkpụkpụ ngwụcha site n'ọdịnaya nke gị, dịka nzọụkwụ na-esote ma ọ bụ njikọ.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Bọtịnụ ndị ọzọ mgbe egwuregwu gasịrị",
-        "description": "Nhọrọ. Bọtịnụ ma ọ bụ njikọ e gosiri n'akụkụ Gbaa ọzọ na ọkpụkpụ ngwụcha."
+        "description": "Nhọrọ. Bọtịnụ ma ọ bụ njikọ e gosiri n'akụkụ Gbaa ọzọ na ọkpụkpụ ngwụcha.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Mkpụrụ agbụrụ",
-        "description": "Ederede ọ bụla. Otu mkpụrụ na-eme otu agbụrụ mgbe niile. Nke a bụ otu mkpụrụ ahụ HAX avatar na-eji."
+        "description": "Ederede ọ bụla. Otu mkpụrụ na-eme otu agbụrụ mgbe niile. Nke a bụ otu mkpụrụ ahụ HAX avatar na-eji.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Jiri agbụrụ onye banyere",
-        "description": "Mgbe onye banyere na HAX, agbụrụ ahụ na-adị ka avatar nke ya. Mmadụ ndị ọzọ na-ahụ mkpụrụ dị n'elu."
+        "description": "Mgbe onye banyere na HAX, agbụrụ ahụ na-adị ka avatar nke ya. Mmadụ ndị ọzọ na-ahụ mkpụrụ dị n'elu.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Okpu agbụrụ",
         "options": {
           "none": "Ọ nweghị",
@@ -62,40 +80,41 @@
           "party": "Oriri",
           "pirate": "Onye ohi n'oké osimiri",
           "watermelon": "Watamelọn"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Akara ịgafe",
-        "description": "Ọnụọgụ site na 0 ruo 1. Eziga ya na ihe omume ọganihu emechara dị ka ọnụ ụzọ ọga nke ọma."
+        "description": "Ọnụọgụ site na 0 ruo 1. Eziga ya na ihe omume ọganihu emechara dị ka ọnụ ụzọ ọga nke ọma.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Isi okwu ngwụcha"
+        "title": "Isi okwu ngwụcha",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Ozi ngwụcha"
+        "title": "Ozi ngwụcha",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Ahịrị dị n'elu ntụziaka"
+        "title": "Ahịrị dị n'elu ntụziaka",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Ntụziaka ị ga-edepụta"
+        "title": "Ntụziaka ị ga-edepụta",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Aha egwuregwu",
-        "description": "Na-enye egwuregwu a aha n'ihe omume ọganihu na ntụpọ OER Schema."
+        "description": "Na-enye egwuregwu a aha n'ihe omume ọganihu na ntụpọ OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Id egwuregwu",
-        "description": "Nhọrọ. Na-ekewa egwuregwu a n'ebe ndị ọzọ dị na peeji ahụ n'ihe omume ọganihu."
+        "description": "Nhọrọ. Na-ekewa egwuregwu a n'ebe ndị ọzọ dị na peeji ahụ n'ihe omume ọganihu.",
+        "property": "gameId"
       }
     ]
   }

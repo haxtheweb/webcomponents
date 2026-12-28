@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Uri ng input",
         "description": "Paano iniuulat ng mag-aaral ang kanyang lagay. Parehong gumagamit ng sukat na 0 hanggang 4 (marka: F=0, D=1, C=2, B=3, A=4; mood: napakababa=0 hanggang napakaganda=4).",
         "options": {
           "grade": "Markang titik",
           "mood": "Mood"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Tanong",
-        "description": "Tanong para sa mag-aaral. Iwanang walang laman para gamitin ang default ng uri ng input."
+        "description": "Tanong para sa mag-aaral. Iwanang walang laman para gamitin ang default ng uri ng input.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Mga paalala",
-        "description": "Puna na ipinapakita para sa isang saklaw ng mga sagot. Ang unang tumutugmang saklaw ang ginagamit."
+        "description": "Puna na ipinapakita para sa isang saklaw ng mga sagot. Ang unang tumutugmang saklaw ang ginagamit.",
+        "properties": [
+          {
+            "title": "Pinakamababang halaga",
+            "description": "Pinakamababang tugon (0 hanggang 4) na saklaw ng paalalang ito. Iwang blangko kung walang mababang limitasyon.",
+            "property": "minValue"
+          },
+          {
+            "title": "Pinakamataas na halaga",
+            "description": "Pinakamataas na tugon (0 hanggang 4) na saklaw ng paalalang ito. Iwang blangko kung walang mataas na limitasyon.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Paalala",
+            "description": "Feedback o mungkahing ipinapakita sa mag-aaral.",
+            "property": "nudge"
+          },
+          {
+            "title": "Link",
+            "description": "Opsyonal na pahinang babalikan, gaya ng node/15 o buong URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

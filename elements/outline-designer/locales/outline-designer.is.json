@@ -138,5 +138,7 @@
   "undoAction": "Afturkalla: {action}",
   "undone": "Afturkallað: {action}",
   "unlockedPage": "{title} aflæst",
-  "withSubpages": "með {count} undirsíðum"
+  "withSubpages": "með {count} undirsíðum",
+  "pageCountOne": "1 síða",
+  "unpublished": "Óbirt"
 }

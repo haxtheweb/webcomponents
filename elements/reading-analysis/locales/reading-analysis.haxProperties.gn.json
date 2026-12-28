@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Porandu",
-        "description": "Mba'épa temimbo'ekuéra ojuhuva'erã moñe'ẽrãme."
+        "description": "Mba'épa temimbo'ekuéra ojuhuva'erã moñe'ẽrãme.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Tembiapo",
         "description": "Ñemohendapy jehechauka: temimbo'ekuéra omboja peteĩteĩ poyvi'i iñemohendapy ykére. Eiporavo peteĩ: temimbo'ekuéra oiporavo pe pehẽ peteĩva ombohováiva porãvéva porandúpe.",
         "options": {
           "flag": "Emoîmba ñemoĩ",
           "one": "Eiporavo peteĩ"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Temimbo'ekuéra oiporavo",
         "description": "Mba'épa temimbo'e ohechauka moñe'ẽrãme. Ta'anga ikatu meme oñeporavo.",
         "options": {
           "sentence": "Ñe'ẽnguéra",
           "paragraph": "Párrafo",
           "figure": "Ta'anga añoite"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Poyvi'i",
-        "description": "Téra temimbo'ekuéra omoĩva. Eiporu Ehechauka mbohovái bloque poravorãme eiporavo hag̃ua moõpa oĩva'erã peteĩteĩ."
+        "description": "Téra temimbo'ekuéra omoĩva. Eiporu Ehechauka mbohovái bloque poravorãme eiporavo hag̃ua moõpa oĩva'erã peteĩteĩ.",
+        "properties": [
+          {
+            "title": "Flag",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Moñe'ẽrã",
-        "description": "Moñe'ẽrã temimbo'ekuéra omba'apohápe. Oimeraẽ HTML: titulo, ñe'ẽpehẽ, lista ha ta'anga."
+        "description": "Moñe'ẽrã temimbo'ekuéra omba'apohápe. Oimeraẽ HTML: titulo, ñe'ẽpehẽ, lista ha ta'anga.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Ñeha'ã",
-        "description": "Mboy jey temimbo'e ikatu ohecha. 0 he'ise ndaipóri tope."
+        "description": "Mboy jey temimbo'e ikatu ohecha. 0 he'ise ndaipóri tope.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Oñembohýiva",
-        "description": "Eresẽ ko porandu peteĩ rysýi ojeipe'a ha oñemboty ramo. Ojeipe'a vove peteĩ, oñemboty ambue porandu oñembohýiva ijykére."
+        "description": "Eresẽ ko porandu peteĩ rysýi ojeipe'a ha oñemboty ramo. Ojeipe'a vove peteĩ, oñemboty ambue porandu oñembohýiva ijykére.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Eñepyrũ mbohýipe",
-        "description": "Oñembohýiva vove, oñepyrũ rysýi tipapáva ramo ohechaukáva añoite porandu ha hembiapo."
+        "description": "Oñembohýiva vove, oñepyrũ rysýi tipapáva ramo ohechaukáva añoite porandu ha hembiapo.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Jehechakuaa reko",
-        "description": "OER Schema: jehechakuaa reko ko ñeha'ãme g̃uarã (techapyrã kyta, tai, porcentaje, ñemohu'ã)."
+        "description": "OER Schema: jehechakuaa reko ko ñeha'ãme g̃uarã (techapyrã kyta, tai, porcentaje, ñemohu'ã).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ñembo'e jehupytyrã",
-        "description": "OER Schema: ñembo'e jehupytyrã ojoajúva ko ñeha'ã ndive."
+        "description": "OER Schema: ñembo'e jehupytyrã ojoajúva ko ñeha'ã ndive.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ñeha'ã réra",
-        "description": "Ñeha'ã réra oñembohasáva ojeporu hag̃ua tenda xAPI rehegua ojeikuaa hag̃ua ko mba'e"
+        "description": "Ñeha'ã réra oñembohasáva ojeporu hag̃ua tenda xAPI rehegua ojeikuaa hag̃ua ko mba'e",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Mbo'esyry",
-        "description": "OER Schema: mbo'esyry ko ñeha'ã oñembosako'iha."
+        "description": "OER Schema: mbo'esyry ko ñeha'ã oñembosako'iha.",
+        "property": "forCourse"
       }
     ]
   }

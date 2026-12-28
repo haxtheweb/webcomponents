@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "قیمت لسٹ دی چیز",
+    "description": "اک چیز تے اوہدی قیمت۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ناں",
+        "description": "ایہنوں کیہ آکھدے نیں۔",
+        "property": "name"
+      },
+      {
+        "title": "قیمت",
+        "description": "جیویں پڑھنا چاہیدا: $14، $30 توں، $4 / $6۔",
+        "property": "price"
+      },
+      {
+        "title": "نوٹ",
+        "description": "ناں مگروں نکے لفظ، جیویں سبزی والا یا مرچاں والا۔",
+        "property": "note"
+      },
+      {
+        "title": "وِک گیا",
+        "description": "لسٹ وچ اپنی تھاں رکھدا اے، اُتے لکیر پھری۔",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

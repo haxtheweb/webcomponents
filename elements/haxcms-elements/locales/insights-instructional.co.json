@@ -59,8 +59,20 @@
   "showFewer": "Mustrà menu",
   "comingSoon": "Prestu dispunibule",
   "thresholds": "Soglie",
-  "thresholdsTitle": "E soglie sò fisse per avà.",
+  "thresholdsTitle": "Ciò chì conta cum’è troppu longu, troppu magru o troppu vechju",
   "thresholdsInUse": "Un muru di testu hà più di {perHeading} paragrafi per titulu; una pagina longa hà {longPage} paragrafi o più; una pagina magra hà menu di {thinWords} parolle.",
   "thresholdsBody": "Seranu adattabili per ogni situ.",
-  "noWeeks": "Nisuna sezzione ùn hè chjamata cum'è settimana."
+  "noWeeks": "Nisuna sezzione ùn hè chjamata cum'è settimana.",
+  "needsServer": "Richiede un servitore",
+  "changeThresholds": "Mudificà",
+  "perHeadingLabel": "Paragrafi per titulu",
+  "perHeadingHelp": "Più di questu hè un muru di testu",
+  "longPageLabel": "Paragrafi in una pagina longa",
+  "longPageHelp": "Stu numeru o più",
+  "thinLabel": "Parolle in una pagina magra",
+  "thinHelp": "Menu di questu",
+  "oldLabel": "Anni prima ch’una pagina sia vechja",
+  "oldHelp": "Adupratu in Freschezza",
+  "veryOldLabel": "Anni prima ch’una pagina sia assai vechja",
+  "veryOldHelp": "Micca prima di « vechja »"
 }

@@ -56,5 +56,7 @@
   "siteArchived": "साइट संग्रहित केली: {title}",
   "restoreSiteTitle": "{title} पुनर्संचयित करायची?",
   "restoreSiteMessage": "{title} तुमच्या सक्रिय साइट्समध्ये परत जाते.",
-  "restoreSiteConfirm": "साइट पुनर्संचयित करा"
+  "restoreSiteConfirm": "साइट पुनर्संचयित करा",
+  "changeAddress": "पत्ता बदला",
+  "siteAddressChanged": "पत्ता बदलला: {title}"
 }

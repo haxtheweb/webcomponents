@@ -188,5 +188,7 @@
   "selectedOnSave": "Izbrano, uveljavi se ob shranjevanju",
   "nothingAtAddressBefore": "Na naslovu ni spletnega mesta ali strani:",
   "nothingAtAddressAfter": ". Morda je napačno vpisan ali pa je spletno mesto arhivirano. Vaša spletna mesta so spodaj.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Spremeni naslov spletišča…",
+  "changeASiteAddressName": "Spremeni naslov spletišča"
 }

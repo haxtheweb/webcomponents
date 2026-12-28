@@ -1,0 +1,15 @@
+{
+  "hours": "Opnunartími",
+  "visit": "Komdu í heimsókn",
+  "contact": "Hafa samband",
+  "openUntil": "Opið til {time}",
+  "opensToday": "Lokað, opnar kl. {time}",
+  "opensTomorrow": "Lokað, opnar á morgun kl. {time}",
+  "opensOn": "Lokað, opnar {day} kl. {time}",
+  "closed": "Lokað",
+  "getDirections": "Fá leiðarlýsingu",
+  "mapOf": "Kort af {place}",
+  "nothingYet": "Bættu kubbnum Upplýsingar um fyrirtæki við þessa síðu eða í fótinn og upplýsingarnar birtast hér.",
+  "readReviews": "Lestu umsagnir um okkur",
+  "readReviewsOn": "Lestu umsagnir um okkur á {site}"
+}

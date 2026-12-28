@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Nosaukums"
+        "title": "Nosaukums",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Sākuma datums"
+        "title": "Sākuma datums",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Beigu datums (neobligāts)"
+        "title": "Beigu datums (neobligāts)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Saistītās prasmes",
-        "description": "Izvēlieties pogu +, lai sāktu pievienot prasmes"
+        "description": "Izvēlieties pogu +, lai sāktu pievienot prasmes",
+        "properties": [
+          {
+            "title": "Prasme",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

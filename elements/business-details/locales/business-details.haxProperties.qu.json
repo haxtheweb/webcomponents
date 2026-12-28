@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Negocio sut'inchay",
+    "description": "Huch'uy negociopa horankuna, tiyanan, telefonon, mañakuna t'inkinpas. Chaki suyupi huk kutilla churay, sapa panqapim rikukunqa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Negocio suti",
+        "description": "Letrero nisqapi suti.",
+        "property": "name"
+      },
+      {
+        "title": "Negocio laya",
+        "description": "Maskana motorkunaman ima kasqanta willan.",
+        "options": {
+          "LocalBusiness": "Llaqta negocio",
+          "Restaurant": "Mikhuna wasi",
+          "CafeOrCoffeeShop": "Café wasi",
+          "Bakery": "T'anta wasi",
+          "BarOrPub": "Bar utaq pub",
+          "Store": "Qhatu",
+          "HairSalon": "Chukcha rutuna wasi utaq barbería",
+          "AutoRepair": "Carro allichay",
+          "ExerciseGym": "Gimnasio utaq estudio",
+          "HomeAndConstructionBusiness": "Wasi yanapaykuna",
+          "ProfessionalService": "Yachayniyuq yanapay"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Horakuna",
+        "description": "P'unchawkuna, chaymanta horakuna, sapanka ukhupi punto y coma nisqawan: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Huk p'unchawpi iskay kichakuypaq comata llamk'achiy.",
+        "property": "hours"
+      },
+      {
+        "title": "Pacha suyu",
+        "description": "Horakuna maypi hap'isqa, kayhina America/New_York. Kunan kichasqachus kasqanta ninapaq llamk'achisqa.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefono",
+        "description": "Qillqasqa hinalla rikuchikun, ñit'iptiyki waqyan.",
+        "property": "phone"
+      },
+      {
+        "title": "Correo electrónico",
+        "description": "Runakuna qillqanankupaq tiyana.",
+        "property": "email"
+      },
+      {
+        "title": "Calle tiyana",
+        "description": "Yupay, callepas.",
+        "property": "street"
+      },
+      {
+        "title": "Llaqta",
+        "description": "Llaqta utaq hatun llaqta.",
+        "property": "city"
+      },
+      {
+        "title": "Estado utaq provincia",
+        "description": "Cartapi qillqasqa hinalla.",
+        "property": "region"
+      },
+      {
+        "title": "Código postal",
+        "description": "ZIP utaq código postal.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Mañakuy utaq reserva t'inki",
+        "description": "Maypim runakuna mañakunku, reservanku.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Mañakuna botonpa qillqan",
+        "description": "Kayhina Internetpi mañakuy utaq Mesata reservay.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Rimasqakuna t'inki",
+        "description": "Maypim runakuna qammanta rimasqankuta ñawinchanku, saqinkupas, kayhina Google-pi panqayki.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Rimasqakuna kiti",
+        "description": "Chay kitipa sutin, kayhina Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Frage",
-        "description": "Was die Lernenden im Text finden sollen."
+        "description": "Was die Lernenden im Text finden sollen.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Aktivität",
         "description": "Belege markieren: Lernende kleben jedes Fähnchen neben den Beleg dafür. Eins auswählen: Lernende wählen die eine Passage, die die Frage am besten beantwortet.",
         "options": {
           "flag": "Belege markieren",
           "one": "Eines auswählen"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Lernende wählen aus",
         "description": "Worauf Lernende im Text zeigen. Abbildungen können immer ausgewählt werden.",
         "options": {
           "sentence": "Sätze",
           "paragraph": "Absätze",
           "figure": "Nur Abbildungen"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Fähnchen",
-        "description": "Die Bezeichnungen, die Lernende setzen. Verwende Antworten markieren im Blockmenü, um festzulegen, wo jede hingehört."
+        "description": "Die Bezeichnungen, die Lernende setzen. Verwende Antworten markieren im Blockmenü, um festzulegen, wo jede hingehört.",
+        "properties": [
+          {
+            "title": "Markierung",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Text",
-        "description": "Der Text, mit dem Lernende arbeiten. Beliebiges HTML: Überschriften, Absätze, Listen und Abbildungen."
+        "description": "Der Text, mit dem Lernende arbeiten. Beliebiges HTML: Überschriften, Absätze, Listen und Abbildungen.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Versuche",
-        "description": "Wie oft Lernende prüfen können. 0 bedeutet unbegrenzt."
+        "description": "Wie oft Lernende prüfen können. 0 bedeutet unbegrenzt.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Einklappbar",
-        "description": "Zeigt diese Frage als Zeile an, die sich öffnen und schließen lässt. Das Öffnen einer Frage schließt die anderen einklappbaren Fragen daneben."
+        "description": "Zeigt diese Frage als Zeile an, die sich öffnen und schließen lässt. Das Öffnen einer Frage schließt die anderen einklappbaren Fragen daneben.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Eingeklappt starten",
-        "description": "Wenn einklappbar, wird zunächst eine geschlossene Zeile angezeigt, die nur die Frage und ihren Status enthält."
+        "description": "Wenn einklappbar, wird zunächst eine geschlossene Zeile angezeigt, die nur die Frage und ihren Status enthält.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bewertungsformat",
-        "description": "OER Schema: Bewertungsformat für diese Prüfung (z. B. Punkte, Buchstabe, Prozent, Abschluss)."
+        "description": "OER Schema: Bewertungsformat für diese Prüfung (z. B. Punkte, Buchstabe, Prozent, Abschluss).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lernziel",
-        "description": "OER Schema: Mit dieser Prüfung verknüpftes Lernziel."
+        "description": "OER Schema: Mit dieser Prüfung verknüpftes Lernziel.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Name des Quiz",
-        "description": "Quizname, der in xAPI-gesteuerten Umgebungen zur Identifizierung dieses Elements übergeben wird"
+        "description": "Quizname, der in xAPI-gesteuerten Umgebungen zur Identifizierung dieses Elements übergeben wird",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: Kurs, für den diese Prüfung vorgesehen ist."
+        "description": "OER Schema: Kurs, für den diese Prüfung vorgesehen ist.",
+        "property": "forCourse"
       }
     ]
   }

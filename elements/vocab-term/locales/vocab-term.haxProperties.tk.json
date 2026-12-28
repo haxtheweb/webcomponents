@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termin",
-        "description": "Okyjylaryň manysyny görmek üçin basýan sözi ýa-da jümlesi."
+        "description": "Okyjylaryň manysyny görmek üçin basýan sözi ýa-da jümlesi.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Kesgitleme",
-        "description": "Termine basylanda görkezilýän kesgitleme."
+        "description": "Termine basylanda görkezilýän kesgitleme.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Açylýan penjire",
-        "description": "Kesgitlemäni setiriň içinde däl-de, açylýan penjirede görkez."
+        "description": "Kesgitlemäni setiriň içinde däl-de, açylýan penjirede görkez.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Baglanyşyklar",
-        "description": "Bu termin bilen baglanyşykly goşmaça baglanyşyklaryň sanawy."
+        "description": "Bu termin bilen baglanyşykly goşmaça baglanyşyklaryň sanawy.",
+        "properties": [
+          {
+            "title": "Baglanyşygyň sözbaşysy",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

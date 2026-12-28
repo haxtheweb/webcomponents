@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Ofbylding",
-        "description": "De ôfbylding dêr't learlingen labels op pleatse."
+        "description": "De ôfbylding dêr't learlingen labels op pleatse.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternative tekst",
-        "description": "Beskriuwt de ôfbylding foar minsken dy't him net sjen kinne. Ferrie net wêr't de labels hinne moatte."
+        "description": "Beskriuwt de ôfbylding foar minsken dy't him net sjen kinne. Ferrie net wêr't de labels hinne moatte.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Ofbyldingstitel",
-        "description": "In koarte sichtbere titel foar de ôfbylding, derboppe toand."
+        "description": "In koarte sichtbere titel foar de ôfbylding, derboppe toand.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Fraach",
-        "description": "Wat learlingen mei de labels dwaan moatte."
+        "description": "Wat learlingen mei de labels dwaan moatte.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Labels en sônes",
-        "description": "Elk item is in label dat learlingen pleatse kinne. Jou in label in sônenamme om syn sône op de ôfbylding te setten; in label sûnder sônenamme is ekstra en heart nearne. Sônenûmers binne persintaazjes fan de ôfbylding."
+        "description": "Elk item is in label dat learlingen pleatse kinne. Jou in label in sônenamme om syn sône op de ôfbylding te setten; in label sûnder sônenamme is ekstra en heart nearne. Sônenûmers binne persintaazjes fan de ôfbylding.",
+        "properties": [
+          {
+            "title": "Label",
+            "description": "De tekst dy't learlingen pleatse.",
+            "property": "label"
+          },
+          {
+            "title": "Sônenamme",
+            "description": "Hoe't skermlêzers de sône fan dit label neame, lykas Boppeste stripe. Beskriuw wêr't dy is, net wat dêr heart. Lit leech foar in ekstra label.",
+            "property": "zone"
+          },
+          {
+            "title": "Lofts (%)",
+            "description": "Ofstân fan de sône ta de lofterrâne fan de ôfbylding.",
+            "property": "x"
+          },
+          {
+            "title": "Boppe (%)",
+            "description": "Ofstân fan de sône ta de boppeste râne fan de ôfbylding.",
+            "property": "y"
+          },
+          {
+            "title": "Breedte (%)",
+            "description": "Breedte fan de sône.",
+            "property": "width"
+          },
+          {
+            "title": "Hichte (%)",
+            "description": "Hichte fan de sône.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Byskrift",
-        "description": "Opsjoneel byskrift ûnder de ôfbylding."
+        "description": "Opsjoneel byskrift ûnder de ôfbylding.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pogingen",
-        "description": "Hoefolle kear in learling kontrolearje kin. 0 betsjut ûnbeheind."
+        "description": "Hoefolle kear in learling kontrolearje kin. 0 betsjut ûnbeheind.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Labels skodzje",
-        "description": "De labels by elke besite yn in oare folchoarder sjen litte."
+        "description": "De labels by elke besite yn in oare folchoarder sjen litte.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Ynklapber",
-        "description": "Dizze fraach sjen litte as in rige dy't iepen en ticht giet. As jo der ien iepenje, slute de oare ynklapbere fragen dêrneist."
+        "description": "Dizze fraach sjen litte as in rige dy't iepen en ticht giet. As jo der ien iepenje, slute de oare ynklapbere fragen dêrneist.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ynklapt begjinne",
-        "description": "As it ynklapber is, begjinne as in sletten rige dy't allinnich de fraach en de status toant."
+        "description": "As it ynklapber is, begjinne as in sletten rige dy't allinnich de fraach en de status toant.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Beoardielingsformaat",
-        "description": "OER Schema: beoardielingsformaat foar dizze toetsing (bgl. punten, letter, persintaazje, foltôging)."
+        "description": "OER Schema: beoardielingsformaat foar dizze toetsing (bgl. punten, letter, persintaazje, foltôging).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leardoel",
-        "description": "OER Schema: leardoel dat by dizze toetsing heart."
+        "description": "OER Schema: leardoel dat by dizze toetsing heart.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Namme fan de kwis",
-        "description": "Kwisnamme dy't brûkt wurdt foar xAPI-identifikaasje yn analysesystemen."
+        "description": "Kwisnamme dy't brûkt wurdt foar xAPI-identifikaasje yn analysesystemen.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus dêr't dizze toetsing foar bedoeld is."
+        "description": "OER Schema: kursus dêr't dizze toetsing foar bedoeld is.",
+        "property": "forCourse"
       }
     ]
   }

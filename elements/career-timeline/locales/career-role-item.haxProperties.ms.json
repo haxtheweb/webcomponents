@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Tajuk"
+        "title": "Tajuk",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Tarikh Mula"
+        "title": "Tarikh Mula",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Tarikh Tamat (Pilihan)"
+        "title": "Tarikh Tamat (Pilihan)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Kemahiran Berkaitan",
-        "description": "Pilih butang + untuk mula menambah kemahiran"
+        "description": "Pilih butang + untuk mula menambah kemahiran",
+        "properties": [
+          {
+            "title": "Kemahiran",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

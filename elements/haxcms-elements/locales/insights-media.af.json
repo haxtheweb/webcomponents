@@ -59,5 +59,13 @@
   "titleGeneric": "Algemeen",
   "titleOk": "Lyk reg",
   "filesList": "Die werf se lys lêers",
-  "inFilesList": "In die werf se lys lêers"
+  "inFilesList": "In die werf se lys lêers",
+  "rebuilding": "Word herbou…",
+  "rebuildDone": "Herbou. {n} bladsye het verander.",
+  "rebuildDoneOne": "Herbou. 1 bladsy het verander.",
+  "rebuildSame": "Elke bladsy se lys was reeds reg.",
+  "rebuildFailed": "Die indeks kon nie herbou word nie.",
+  "minutesNote": "{n} van {total} YouTube-video’s",
+  "minutesNotAsked": "YouTube-video’s nog nie opgesoek nie",
+  "noYoutube": "Geen YouTube-video’s om op te soek nie"
 }

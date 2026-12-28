@@ -56,5 +56,7 @@
   "siteArchived": "사이트 보관됨: {title}",
   "restoreSiteTitle": "{title}을(를) 복원할까요?",
   "restoreSiteMessage": "{title}이(가) 활성 사이트로 돌아갑니다.",
-  "restoreSiteConfirm": "사이트 복원"
+  "restoreSiteConfirm": "사이트 복원",
+  "changeAddress": "주소 변경",
+  "siteAddressChanged": "주소 변경됨: {title}"
 }

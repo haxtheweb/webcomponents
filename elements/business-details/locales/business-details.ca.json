@@ -1,0 +1,15 @@
+{
+  "hours": "Horari",
+  "visit": "Visita'ns",
+  "contact": "Contacte",
+  "openUntil": "Obert fins a les {time}",
+  "opensToday": "Tancat, obre a les {time}",
+  "opensTomorrow": "Tancat, obre demà a les {time}",
+  "opensOn": "Tancat, obre {day} a les {time}",
+  "closed": "Tancat",
+  "getDirections": "Com arribar-hi",
+  "mapOf": "Mapa de {place}",
+  "nothingYet": "Afegeix un bloc de dades del negoci a aquesta pàgina o al peu, i les dades es mostraran aquí.",
+  "readReviews": "Llegeix les nostres ressenyes",
+  "readReviewsOn": "Llegeix les nostres ressenyes a {site}"
+}

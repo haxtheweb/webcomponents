@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Recensioni dell’attività",
+    "description": "Cosa hanno detto i clienti, affiancato, con un link a tutte le tue recensioni. Segue il blocco Dati dell’attività."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Intestazione",
+        "description": "Mostrata sopra le recensioni.",
+        "property": "heading"
+      }
+    ]
+  }
+}

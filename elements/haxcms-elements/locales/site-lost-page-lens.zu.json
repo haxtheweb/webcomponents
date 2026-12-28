@@ -13,5 +13,10 @@
   "sendHelpSite": "Ivula udaba olusha endaweni yokugcina yale sayithi. Ungalubuyekeza ngaphambi kokuba luthunyelwe.",
   "sendHelpHax": "Ivula udaba olusha ku-haxtheweb/issues. Ungalubuyekeza ngaphambi kokuba luthunyelwe.",
   "already": "Sekubikiwe kakade?",
-  "picked": "Okukhethiwe: {what}"
+  "picked": "Okukhethiwe: {what}",
+  "move": "Hambisa le phaneli",
+  "moveHelp": "Hudula ukuze uhambise. Okhiye bemicibisholo nabo bayayihambisa; u-Home uyibuyisela emuva.",
+  "collapse": "Goqa le phaneli",
+  "expand": "Nweba le phaneli",
+  "lensesOff": "Amalensi avaliwe, ngakho ikhasi lisebenza njengenjwayelo. Vula amalensi ukuze ukhethe izingxenye zekhasi."
 }

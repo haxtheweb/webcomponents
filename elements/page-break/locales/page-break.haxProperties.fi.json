@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Otsikko",
-        "description": "Teemassa ja ensimmäisenä otsikkona näytettävä otsikko."
+        "description": "Teemassa ja ensimmäisenä otsikkona näytettävä otsikko.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tyyppi",
         "description": "Sivun visuaalinen kontekstinimike.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Tutki",
           "watch": "Katso",
           "write": "Kirjoita"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tunnisteet",
-        "description": "Pilkuilla eroteltu luettelo tunnisteista."
+        "description": "Pilkuilla eroteltu luettelo tunnisteista.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Linkin URL",
-        "description": "Uudelleenohjaus-URL, joka näytetään sivun sisällön sijaan."
+        "description": "Uudelleenohjaus-URL, joka näytetään sivun sisällön sijaan.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Linkin kohde",
         "description": "Avaa linkit samassa tai uudessa ikkunassa.",
         "options": {
           "_self": "Sama ikkuna",
           "_blank": "Uusi ikkuna"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Julkaistu",
-        "description": "Vierailijat näkevät vain julkaistut sivut. Julkaisun peruminen piilottaa tämän sivun ja kaikki sen alasivut vierailijoilta, myös valikoista; kirjautuneet muokkaajat näkevät sen edelleen."
+        "description": "Vierailijat näkevät vain julkaistut sivut. Julkaisun peruminen piilottaa tämän sivun ja kaikki sen alasivut vierailijoilta, myös valikoista; kirjautuneet muokkaajat näkevät sen edelleen.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Piilota valikosta",
-        "description": "Jätä tämä sivu pois valikoista ja navigoinnista. Toisin kuin julkaisun perumisessa, sivu pysyy julkisena ja aukeaa kenelle tahansa, jolla on sen URL."
+        "description": "Jätä tämä sivu pois valikoista ja navigoinnista. Toisin kuin julkaisun perumisessa, sivu pysyy julkisena ja aukeaa kenelle tahansa, jolla on sen URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Lukitse sivu",
-        "description": "Estä tämän sivun muutokset (sisältö, julkaisutila, poistaminen), kunnes lukitus avataan. Ei vaikuta siihen, kuka sivun näkee."
+        "description": "Estä tämän sivun muutokset (sisältö, julkaisutila, poistaminen), kunnes lukitus avataan. Ei vaikuta siihen, kuka sivun näkee.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Ohita automaattinen polkutunnus",
-        "description": "Estä polkutunnuksen automaattinen päivitys otsikon tai yläsivun perusteella."
+        "description": "Estä polkutunnuksen automaattinen päivitys otsikon tai yläsivun perusteella.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Polku",
-        "description": "Tämän sivun URL-polkutunnus."
+        "description": "Tämän sivun URL-polkutunnus.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Kuvaus",
-        "description": "Kuvaus, jota käytetään kokoelmissa ja hakukoneoptimoinnissa."
+        "description": "Kuvaus, jota käytetään kokoelmissa ja hakukoneoptimoinnissa.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Sivua edustava media, jota käytetään joissakin teemoissa ja näkymissä."
+        "description": "Sivua edustava media, jota käytetään joissakin teemoissa ja näkymissä.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Piilota sivun otsikko",
-        "description": "Sivun otsikko näkyy oletuksena. Piilota se, kun sivu alkaa omalla otsikollaan, kuten hero-osiolla."
-      },
-      {
-        "property": "icon",
-        "title": "Kuvake",
-        "description": "Tähän sivuun sivustolla liitetty kuvake."
-      },
-      {
-        "property": "accentColor",
-        "title": "Korostusväri",
-        "description": "Tähän sivuun sivustolla liitetty väri."
-      },
-      {
-        "property": "noderefs",
-        "title": "Liittyvä sisältö",
-        "description": "Tähän sivuun liittyvät sivut."
-      },
-      {
-        "property": "parent",
-        "title": "Yläsivu",
-        "description": "Yläsivun polku."
-      },
-      {
-        "property": "imageFraming",
         "title": "Bannerin rajaus",
-        "description": "Miten media asettuu teeman banneriin kullakin näyttökoolla teemoissa, jotka näyttävät sen bannerina."
+        "description": "Miten media asettuu teeman banneriin kullakin näyttökoolla teemoissa, jotka näyttävät sen bannerina.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Piilota sivun otsikko",
+        "description": "Sivun otsikko näkyy oletuksena. Piilota se, kun sivu alkaa omalla otsikollaan, kuten hero-osiolla.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Kuvake",
+        "description": "Tähän sivuun sivustolla liitetty kuvake.",
+        "property": "icon"
+      },
+      {
+        "title": "Korostusväri",
+        "description": "Tähän sivuun sivustolla liitetty väri.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Liittyvä sisältö",
+        "description": "Tähän sivuun liittyvät sivut.",
+        "properties": [
+          {
+            "title": "Sivu",
+            "description": "Aiheeseen liittyvä sivu.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Entiteetin tyyppi",
         "description": "Oletuksena sivu, ellei toisin määritetä.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Luokittelu",
           "taxonomyTerm": "Luokittelun termi",
           "region": "Alue"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Sivun teema",
-        "description": "Ohita teema vain tällä sivulla."
+        "description": "Ohita teema vain tällä sivulla.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Tekijä",
-        "description": "Viimeisimmän tätä sivua muokanneen henkilön käyttäjänimi."
-      },
-      {
-        "property": "description",
-        "title": "Kuvaus",
-        "description": "Kokoelmissa ja hakukoneoptimoinnissa käytettävä kuvaus."
-      },
-      {
-        "property": "icon",
-        "title": "Kuvake",
-        "description": "Tähän sivuun sivustolla liitetty kuvake."
-      },
-      {
-        "property": "accentColor",
-        "title": "Korostusväri",
-        "description": "Tähän sivuun sivustolla liitetty väri."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Piilota valikosta",
-        "description": "Piilota tämä sivu valikoista, mutta säilytä sen URL."
-      },
-      {
-        "property": "order",
-        "title": "Järjestys",
-        "description": "Järjestys suhteessa sisarsivuihin."
+        "description": "Viimeisimmän tätä sivua muokanneen henkilön käyttäjänimi.",
+        "property": "author"
       }
     ]
   }

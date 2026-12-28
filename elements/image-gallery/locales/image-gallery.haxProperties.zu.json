@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Igalari Yezithombe",
-    "description": "Igalari ethula izithombe ngesakhiwo segridi, sezitini, noma sombukiso wezithombe."
+    "description": "Igalari eveza izithombe ngezakhiwo zegridi, ze-masonry, zomugqa ogcwele, noma ze-slideshow."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Imodi yokubonisa",
         "description": "Indlela yokwethula izithombe egalari.",
         "options": {
           "grid": "Igridi",
           "masonry": "Izitini",
+          "rows": "Imigqa egcwele",
           "gallery": "Igalari"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Inkomba esebenzayo",
-        "description": "Inkomba yesithombe esisebenzayo okuzoqalwa ngaso kumodi yegalari."
+        "description": "Inkomba yesithombe esisebenzayo okuzoqalwa ngaso kumodi yegalari.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Izithombe",
-        "description": "Izithombe ezisegalari. Akuhlelwa lapha: uhlaka lwekhasi lukusebenzisa ukuze lwazi ukuthi yimaphi amabhulokhi angawiselwa ngaphakathi."
+        "description": "Izithombe ezisegalari. Akuhlelwa lapha: uhlaka lwekhasi lukusebenzisa ukuze lwazi ukuthi yimaphi amabhulokhi angawiselwa ngaphakathi.",
+        "slot": ""
       }
     ]
   }

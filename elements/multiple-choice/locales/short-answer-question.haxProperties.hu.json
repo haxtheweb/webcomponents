@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Kérdés",
-        "description": "A kérdés, amelyre a felhasználók válaszolnak."
+        "description": "A kérdés, amelyre a felhasználók válaszolnak.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Lehetséges válaszok"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "A kvíz neve",
-        "description": "A kvíz neve, amely xAPI-alapú környezetekben az elem azonosítására szolgál"
+        "title": "Lehetséges válaszok",
+        "properties": [
+          {
+            "title": "Válasz",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Összecsukható",
-        "description": "Jelenítse meg ezt a kérdést megnyíló és bezáródó sorként. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést."
-      },
-      {
-        "property": "collapsed",
-        "title": "Összecsukva induljon",
-        "description": "Összecsukható esetén zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Válaszok elrejtése az oldalon",
-        "description": "Csak gyakorláshoz. Minden választ hash-ként ment, így nem szerepel az oldal forráskódjában. A tanulók egy kis halmazból így is kitalálhatják a válaszokat, ezért soha ne használja értékelt feladathoz. A mentett válaszok pontokként jelennek meg a szerkesztőben; egy lecseréléséhez írjon be új választ."
+        "description": "Csak gyakorláshoz. Minden választ hash-ként ment, így nem szerepel az oldal forráskódjában. A tanulók egy kis halmazból így is kitalálhatják a válaszokat, ezért soha ne használja értékelt feladathoz. A mentett válaszok pontokként jelennek meg a szerkesztőben; egy lecseréléséhez írjon be új választ.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Összecsukható",
+        "description": "Jelenítse meg ezt a kérdést megnyíló és bezáródó sorként. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Összecsukva induljon",
+        "description": "Összecsukható esetén zárt sorként indul, amely csak a kérdést és az állapotát mutatja.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "A kvíz neve",
+        "description": "A kvíz neve, amely xAPI-alapú környezetekben az elem azonosítására szolgál",
+        "property": "quizName"
       }
     ]
   }

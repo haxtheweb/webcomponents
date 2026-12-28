@@ -56,5 +56,7 @@
   "siteArchived": "Sivusto arkistoitu: {title}",
   "restoreSiteTitle": "Palautetaanko {title}?",
   "restoreSiteMessage": "{title} palaa aktiivisiin sivustoihisi.",
-  "restoreSiteConfirm": "Palauta sivusto"
+  "restoreSiteConfirm": "Palauta sivusto",
+  "changeAddress": "Muuta osoite",
+  "siteAddressChanged": "Osoite muutettu: {title}"
 }

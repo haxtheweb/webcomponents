@@ -56,5 +56,7 @@
   "siteArchived": "Сайт архивирован: {title}",
   "restoreSiteTitle": "Восстановить {title}?",
   "restoreSiteMessage": "{title} вернётся в ваши активные сайты.",
-  "restoreSiteConfirm": "Восстановить сайт"
+  "restoreSiteConfirm": "Восстановить сайт",
+  "changeAddress": "Изменить адрес",
+  "siteAddressChanged": "Адрес изменён: {title}"
 }

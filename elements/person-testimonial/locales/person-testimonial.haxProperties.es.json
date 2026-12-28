@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Imagen",
-        "description": "Añade una imagen al testimonio."
+        "description": "Añade una imagen al testimonio.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Nombre completo",
-        "description": "Nombre de la persona que da el testimonio."
+        "description": "Nombre de la persona que da el testimonio.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Cargo o puesto de trabajo",
-        "description": "Cargo o puesto de trabajo de la persona."
+        "description": "Cargo o puesto de trabajo de la persona.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Cita",
-        "description": "Cita del autor del testimonio."
+        "description": "Cita del autor del testimonio.",
+        "slot": ""
+      },
+      {
+        "title": "Estrellas",
+        "description": "Estrellas que dio la persona, de 1 a 5. Déjalo vacío si no dio ninguna.",
+        "property": "rating"
+      },
+      {
+        "title": "De dónde procede",
+        "description": "El sitio o periódico del que procede la cita.",
+        "property": "source"
+      },
+      {
+        "title": "Enlace al original",
+        "description": "Dirección donde se publicó la cita por primera vez.",
+        "property": "link"
       }
     ]
   }

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "הורדת האתר נעצרה",
   "jobProgress": "{title}: התקדמות",
   "nothingShownHidden": "אין דבר שדורש את תשומת לבך ({count} מוסתרים)",
-  "onlyNews": "אין דבר שדורש את תשומת לבך. חדש ב„מה חדש”: {count}"
+  "onlyNews": "אין דבר שדורש את תשומת לבך. חדש ב„מה חדש”: {count}",
+  "stalePages": "{count} דפים לא נשמרו {days} ימים",
+  "stalePagesOne": "דף אחד לא נשמר {days} ימים",
+  "brokenLinks": "{count} קישורים חיצוניים הפסיקו לעבוד",
+  "brokenLinksOne": "קישור חיצוני אחד הפסיק לעבוד"
 }

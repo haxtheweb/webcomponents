@@ -59,8 +59,20 @@
   "showFewer": "Zobraziť menej",
   "comingSoon": "Už čoskoro",
   "thresholds": "Prahové hodnoty",
-  "thresholdsTitle": "Prahové hodnoty sú zatiaľ pevné.",
+  "thresholdsTitle": "Čo sa považuje za príliš dlhé, príliš stručné alebo príliš staré",
   "thresholdsInUse": "Stena textu má viac ako {perHeading} odsekov na nadpis; dlhá stránka má {longPage} alebo viac odsekov; riedka stránka má menej ako {thinWords} slov.",
   "thresholdsBody": "Bude ich možné upraviť pre každý web.",
-  "noWeeks": "Žiadne sekcie nie sú pomenované ako týždne."
+  "noWeeks": "Žiadne sekcie nie sú pomenované ako týždne.",
+  "needsServer": "Vyžaduje server",
+  "changeThresholds": "Zmeniť",
+  "perHeadingLabel": "Odsekov na nadpis",
+  "perHeadingHelp": "Viac než toľko je súvislá stena textu",
+  "longPageLabel": "Odsekov na dlhej stránke",
+  "longPageHelp": "Toľko alebo viac",
+  "thinLabel": "Slov na stručnej stránke",
+  "thinHelp": "Menej než toľko",
+  "oldLabel": "Po koľkých rokoch je stránka stará",
+  "oldHelp": "Používa sa v časti Aktuálnosť",
+  "veryOldLabel": "Po koľkých rokoch je stránka veľmi stará",
+  "veryOldHelp": "Najskôr ako „stará“"
 }

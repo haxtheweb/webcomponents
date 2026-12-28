@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Nirxandinên karsaziyê",
+    "description": "Gotinên xerîdaran, li kêleka hev, bi girêdanekê ji bo hemû nirxandinên te. Li pey bloka Hûrgiliyên karsaziyê diçe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sernav",
+        "description": "Li jor nirxandinan tê nîşandan.",
+        "property": "heading"
+      }
+    ]
+  }
+}

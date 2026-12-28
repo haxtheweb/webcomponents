@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Term",
-        "description": "Het woord of de zinsnede waarop lezers klikken om de definitie te zien."
+        "description": "Het woord of de zinsnede waarop lezers klikken om de definitie te zien.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definitie",
-        "description": "Definitie die wordt getoond als op de term wordt geklikt."
+        "description": "Definitie die wordt getoond als op de term wordt geklikt.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Pop-over",
-        "description": "Toon de definitie in een pop-over in plaats van inline."
+        "description": "Toon de definitie in een pop-over in plaats van inline.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Links",
-        "description": "Lijst met aanvullende links bij deze term."
+        "description": "Lijst met aanvullende links bij deze term.",
+        "properties": [
+          {
+            "title": "Linktitel",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

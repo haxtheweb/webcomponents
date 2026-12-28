@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Begreb",
-        "description": "Ordet eller udtrykket, læserne klikker på for at se definitionen."
+        "description": "Ordet eller udtrykket, læserne klikker på for at se definitionen.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definition",
-        "description": "Definition, der vises, når der klikkes på termen."
+        "description": "Definition, der vises, når der klikkes på termen.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Popover",
-        "description": "Vis definitionen i en popover i stedet for i teksten."
+        "description": "Vis definitionen i en popover i stedet for i teksten.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Links",
-        "description": "Liste over supplerende links knyttet til denne term."
+        "description": "Liste over supplerende links knyttet til denne term.",
+        "properties": [
+          {
+            "title": "Linktitel",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

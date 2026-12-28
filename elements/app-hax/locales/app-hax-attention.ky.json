@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Сайтты жүктөө токтоду",
   "jobProgress": "{title}: жүрүшү",
   "nothingShownHidden": "Көңүл бура турган эч нерсе жок ({count} жашырылган)",
-  "onlyNews": "Көңүл бура турган эч нерсе жок. Жаңылыктарда жаңы: {count}"
+  "onlyNews": "Көңүл бура турган эч нерсе жок. Жаңылыктарда жаңы: {count}",
+  "stalePages": "{count} барак {days} күндөн бери сактала элек",
+  "stalePagesOne": "1 барак {days} күндөн бери сактала элек",
+  "brokenLinks": "{count} тышкы шилтеме иштебей калды",
+  "brokenLinksOne": "1 тышкы шилтеме иштебей калды"
 }

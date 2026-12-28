@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Ressursi URL",
-        "description": "Manustatava veebilehe aadress."
+        "description": "Manustatava veebilehe aadress.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Kõrgus",
-        "description": "Manustatud lehe kõrgus."
+        "description": "Manustatud lehe kõrgus.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Laius",
-        "description": "Manustatud lehe laius."
+        "description": "Manustatud lehe laius.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Labori tarnija fail",
+        "description": "Brauseris töötava labori jaoks: tarnija fail, aadress, mis lõpeb /.well-known/lab-supplier.json. Seejärel kasuta plokis nuppu Kontrolli laboreid, et üks valida. Õppijad näevad, mida labor vajab, ja käivitavad selle ise.",
+        "property": "manifest"
+      },
+      {
+        "title": "Labor",
+        "description": "Täidetakse, kui valid plokis labori.",
+        "property": "lab"
+      },
+      {
+        "title": "Labori versioon",
+        "description": "Hoia labor ühel versioonil, näiteks 1.2.0. Praeguse versiooni kasutamiseks jäta tühjaks.",
+        "property": "version"
+      },
+      {
         "title": "Luba vormid",
-        "description": "Luba manustatud lehel vorme esitada."
+        "description": "Luba manustatud lehel vorme esitada.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Luba hüpikaknad",
-        "description": "Luba manustatud lehel avada hüpikaknaid ja uusi vahekaarte."
+        "description": "Luba manustatud lehel avada hüpikaknaid ja uusi vahekaarte.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Luba dialoogid",
-        "description": "Luba manustatud lehel kuvada hoiatus-, kinnitus- ja printimisdialooge."
+        "description": "Luba manustatud lehel kuvada hoiatus-, kinnitus- ja printimisdialooge.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Luba allalaadimised",
-        "description": "Luba manustatud lehel faile alla laadida."
+        "description": "Luba manustatud lehel faile alla laadida.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Luba selle arvuti rakendused",
-        "description": "Luba manustatud lehel küsida ligipääsu külastaja enda arvuti või võrgu rakendustele, näiteks kohalikule tehisintellektile. Brauser küsib kõigepealt külastajalt."
+        "description": "Luba manustatud lehel küsida ligipääsu külastaja enda arvuti või võrgu rakendustele, näiteks kohalikule tehisintellektile. Brauser küsib kõigepealt külastajalt.",
+        "property": "localNetwork"
       }
     ]
   }

@@ -149,5 +149,10 @@
   "yesterday": "Včeraj",
   "restoreRecordedMessage": "Različica strani obnovljena: {title}, različica iz {when}",
   "savedWithOtherPages": "Shranjeno skupaj s spremembami drugih strani",
-  "pageNotInSite": "Stran, ki je ni več na spletnem mestu"
+  "pageNotInSite": "Stran, ki je ni več na spletnem mestu",
+  "opFile": "Sprememba datoteke",
+  "addedWordsOne": "+1 beseda",
+  "removedWordsOne": "−1 beseda",
+  "addedLinesOne": "+1 vrstica",
+  "removedLinesOne": "−1 vrstica"
 }

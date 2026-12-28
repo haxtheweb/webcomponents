@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Taflu newidiadau eich cymeriad?",
   "discardCharacterMessage": "Mae gan eich cymeriad newidiadau heb eu cadw. Bydd cau nawr yn ei adael fel yr oedd.",
   "discardChanges": "Taflu newidiadau",
-  "keepEditing": "Parhau i olygu"
+  "keepEditing": "Parhau i olygu",
+  "language": "Iaith",
+  "workbenchLanguage": "Iaith y fainc waith",
+  "languageHelp": "Mae'r fainc waith yn dilyn iaith eich porwr oni bai eich bod yn dewis un yma. Mae pob safle yn cadw ei iaith ei hun, a osodir yn ei osodiadau SEO.",
+  "languageFollowing": "Yn dilyn iaith eich porwr.",
+  "useBrowserLanguage": "Defnyddio iaith fy mhorwr"
 }

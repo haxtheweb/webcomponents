@@ -36,5 +36,9 @@
   "close": "Itxi",
   "levelInfo": "Informazioa",
   "levelWarn": "Abisua",
-  "levelError": "Errorea"
+  "levelError": "Errorea",
+  "leaveTitle": "Gorde gabeko aldaketak utzita irten?",
+  "leaveText": "Pantaila honetan aldatutakoa ez da gorde.",
+  "stay": "Geratu",
+  "discardAndLeave": "Baztertu aldaketak"
 }

@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pitanje",
-        "description": "Pitanje na koje korisnici odgovaraju."
+        "description": "Pitanje na koje korisnici odgovaraju.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Izjava",
-        "description": "Izjava koja će se pretvoriti u interakciju označavanja riječi."
+        "description": "Izjava koja će se pretvoriti u interakciju označavanja riječi.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Odgovori"
+        "title": "Odgovori",
+        "properties": [
+          {
+            "title": "Točno",
+            "description": "Je li ovo točno",
+            "property": "correct"
+          },
+          {
+            "title": "Odgovor",
+            "property": "label"
+          },
+          {
+            "title": "Povratna informacija, odabrano",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Povratna informacija, nije odabrano",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Sklopivo",
-        "description": "Prikaži ovo pitanje kao redak koji se otvara i zatvara. Otvaranjem jednog zatvaraju se ostala sklopiva pitanja pokraj njega."
+        "description": "Prikaži ovo pitanje kao redak koji se otvara i zatvara. Otvaranjem jednog zatvaraju se ostala sklopiva pitanja pokraj njega.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Počni sklopljeno",
-        "description": "Kada je sklopivo, počinje kao zatvoren redak koji prikazuje samo pitanje i njegov status."
+        "description": "Kada je sklopivo, počinje kao zatvoren redak koji prikazuje samo pitanje i njegov status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format ocjenjivanja",
-        "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovna ocjena, postotak, dovršenost)."
+        "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovna ocjena, postotak, dovršenost).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ishod učenja",
-        "description": "OER Schema: ishod učenja povezan s ovom procjenom."
+        "description": "OER Schema: ishod učenja povezan s ovom procjenom.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naziv kviza",
-        "description": "Naziv kviza koji se prosljeđuje za identifikaciju ove stavke u okruženjima temeljenima na xAPI-ju"
+        "description": "Naziv kviza koji se prosljeđuje za identifikaciju ove stavke u okruženjima temeljenima na xAPI-ju",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kolegij",
-        "description": "OER Schema: kolegij kojem je ova procjena namijenjena."
+        "description": "OER Schema: kolegij kojem je ova procjena namijenjena.",
+        "property": "forCourse"
       }
     ]
   }

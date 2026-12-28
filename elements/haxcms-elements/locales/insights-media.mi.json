@@ -59,5 +59,13 @@
   "titleGeneric": "Whānui",
   "titleOk": "Kei te pai te āhua",
   "filesList": "Te rārangi kōnae o te pae",
-  "inFilesList": "I te rārangi kōnae o te pae"
+  "inFilesList": "I te rārangi kōnae o te pae",
+  "rebuilding": "E hanga anō ana…",
+  "rebuildDone": "Kua hangaia anōtia. {n} ngā whārangi i panonitia.",
+  "rebuildDoneOne": "Kua hangaia anōtia. 1 whārangi i panonitia.",
+  "rebuildSame": "Kua tika kē te rārangi o ia whārangi.",
+  "rebuildFailed": "Kāore i taea te hanga anō i te kuputohu.",
+  "minutesNote": "{n} o ngā ataata YouTube {total}",
+  "minutesNotAsked": "Kāore anō kia rapua ngā ataata YouTube",
+  "noYoutube": "Kāore he ataata YouTube hei rapu"
 }

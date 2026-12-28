@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "ຮູບພາບ",
-        "description": "ເພີ່ມຮູບພາບໃສ່ຄຳຢືນຢັນ."
+        "description": "ເພີ່ມຮູບພາບໃສ່ຄຳຢືນຢັນ.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "ຊື່ເຕັມ",
-        "description": "ຊື່ຂອງຜູ້ໃຫ້ຄຳຢືນຢັນ."
+        "description": "ຊື່ຂອງຜູ້ໃຫ້ຄຳຢືນຢັນ.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "ຕຳແໜ່ງ ຫຼື ຊື່ວຽກ",
-        "description": "ຕຳແໜ່ງ ຫຼື ຊື່ວຽກຂອງບຸກຄົນ."
+        "description": "ຕຳແໜ່ງ ຫຼື ຊື່ວຽກຂອງບຸກຄົນ.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "ຄຳອ້າງອີງ",
-        "description": "ຄຳອ້າງອີງຈາກຜູ້ໃຫ້ຄຳຢືນຢັນ."
+        "description": "ຄຳອ້າງອີງຈາກຜູ້ໃຫ້ຄຳຢືນຢັນ.",
+        "slot": ""
+      },
+      {
+        "title": "ດາວ",
+        "description": "ຈຳນວນດາວທີ່ບຸກຄົນໃຫ້, ແຕ່ 1 ຫາ 5. ປະຫວ່າງໄວ້ຖ້າບໍ່ມີ.",
+        "property": "rating"
+      },
+      {
+        "title": "ມັນມາຈາກໃສ",
+        "description": "ເວັບໄຊ ຫຼື ໜັງສືພິມທີ່ຄຳເວົ້ານັ້ນມາຈາກ.",
+        "property": "source"
+      },
+      {
+        "title": "ລິ້ງໄປຫາຕົ້ນສະບັບ",
+        "description": "ທີ່ຢູ່ຂອງຄຳເວົ້າບ່ອນທີ່ໂພສຄັ້ງທຳອິດ.",
+        "property": "link"
       }
     ]
   }

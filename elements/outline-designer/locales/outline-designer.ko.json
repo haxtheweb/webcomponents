@@ -138,5 +138,7 @@
   "undoAction": "실행 취소: {action}",
   "undone": "실행 취소함: {action}",
   "unlockedPage": "{title} 잠금 해제",
-  "withSubpages": "하위 페이지 {count}개 포함"
+  "withSubpages": "하위 페이지 {count}개 포함",
+  "pageCountOne": "1페이지",
+  "unpublished": "게시 안 됨"
 }

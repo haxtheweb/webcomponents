@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Poʻo inoa",
-        "description": "Ka poʻo inoa a i ʻole ka nīnau i hōʻike ʻia ma luna o ka nane."
+        "description": "Ka poʻo inoa a i ʻole ka nīnau i hōʻike ʻia ma luna o ka nane.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Nā hua ʻōlelo",
-        "description": "Kēlā me kēia hua ʻōlelo a me kona kuhi. Hana ʻia ka mānoanoa mai kēia papa inoa: kau mua ʻia ka hua ʻōlelo lōʻihi loa a keʻa nā mea ʻē aʻe iā ia ma nā hua palapala like."
+        "description": "Kēlā me kēia hua ʻōlelo a me kona kuhi. Hana ʻia ka mānoanoa mai kēia papa inoa: kau mua ʻia ka hua ʻōlelo lōʻihi loa a keʻa nā mea ʻē aʻe iā ia ma nā hua palapala like.",
+        "properties": [
+          {
+            "title": "Huaʻōlelo",
+            "description": "Ka pane. Haʻalele ʻia nā hakahaka a me nā kaha kiko mai ka pakuhi.",
+            "property": "label"
+          },
+          {
+            "title": "Kuhikuhi",
+            "description": "Nā mea a nā haumāna e heluhelu ai e ʻimi i ka huaʻōlelo.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Nā hoʻāʻo",
-        "description": "ʻEhia manawa e hiki ai i kekahi haumāna ke nānā. ʻO ka 0, palena ʻole."
+        "description": "ʻEhia manawa e hiki ai i kekahi haumāna ke nānā. ʻO ka 0, palena ʻole.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Waihoʻoluʻu koʻikoʻi",
-        "description": "Waihoʻoluʻu koho no ka ʻāpana poʻo, ka hua ʻōlelo e hana ʻia nei a me nā pihi hana."
+        "description": "Waihoʻoluʻu koho no ka ʻāpana poʻo, ka hua ʻōlelo e hana ʻia nei a me nā pihi hana.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Hiki ke ʻōpiʻi",
-        "description": "Hōʻike i kēia nane ma ke ʻano he lālani e wehe a pani ai. Ke wehe ʻia kekahi, pani ʻia nā nīnau ʻōpiʻi ʻē aʻe ma kona ʻaoʻao."
+        "description": "Hōʻike i kēia nane ma ke ʻano he lālani e wehe a pani ai. Ke wehe ʻia kekahi, pani ʻia nā nīnau ʻōpiʻi ʻē aʻe ma kona ʻaoʻao.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Hoʻomaka me ka ʻōpiʻi",
-        "description": "Ke hiki ke ʻōpiʻi, e hoʻomaka ma ke ʻano he lālani pani e hōʻike ana i ka poʻo inoa a me kona kūlana wale nō."
+        "description": "Ke hiki ke ʻōpiʻi, e hoʻomaka ma ke ʻano he lālani pani e hōʻike ana i ka poʻo inoa a me kona kūlana wale nō.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "ʻAno kaha helu",
-        "description": "OER Schema: ke ʻano kaha helu no kēia loiloi (e laʻa nā ʻai, hua palapala, pakeneka, pau ʻana)."
+        "description": "OER Schema: ke ʻano kaha helu no kēia loiloi (e laʻa nā ʻai, hua palapala, pakeneka, pau ʻana).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Pahuhopu aʻo",
-        "description": "OER Schema: ka pahuhopu aʻo e pili ana i kēia loiloi."
+        "description": "OER Schema: ka pahuhopu aʻo e pili ana i kēia loiloi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Inoa o ka hoʻokolohua",
-        "description": "Inoa hoʻokolohua i hoʻohana ʻia no ka hōʻike xAPI ma nā ʻōnaehana kālailai."
+        "description": "Inoa hoʻokolohua i hoʻohana ʻia no ka hōʻike xAPI ma nā ʻōnaehana kālailai.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Papa",
-        "description": "OER Schema: ka papa i manaʻo ʻia ai kēia loiloi."
+        "description": "OER Schema: ka papa i manaʻo ʻia ai kēia loiloi.",
+        "property": "forCourse"
       }
     ]
   }

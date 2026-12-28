@@ -56,5 +56,7 @@
   "siteArchived": "Goobta waa la kaydiyay: {title}",
   "restoreSiteTitle": "Soo celi {title}?",
   "restoreSiteMessage": "{title} wuxuu ku noqonayaa goobahaaga firfircoon.",
-  "restoreSiteConfirm": "Soo celi goobta"
+  "restoreSiteConfirm": "Soo celi goobta",
+  "changeAddress": "Beddel cinwaanka",
+  "siteAddressChanged": "Cinwaanka waa la beddelay: {title}"
 }

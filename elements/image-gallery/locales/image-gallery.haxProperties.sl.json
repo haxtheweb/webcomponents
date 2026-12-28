@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galerija slik",
-    "description": "Galerija, ki prikazuje slike v mreži, mozaiku ali kot diaprojekcijo."
+    "description": "Galerija, ki prikazuje slike v mreži, mozaični postavitvi, polnih vrsticah ali diaprojekciji."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Način prikaza",
         "description": "Kako prikazati slike v galeriji.",
         "options": {
           "grid": "Mreža",
           "masonry": "Mozaik",
+          "rows": "Polne vrstice",
           "gallery": "Galerija"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktivni indeks",
-        "description": "Indeks aktivne slike, s katero se začne v načinu galerije."
+        "description": "Indeks aktivne slike, s katero se začne v načinu galerije.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Slike",
-        "description": "Slike v galeriji. Tukaj se ne ureja: oris strani to uporablja, da ve, katere bloke je mogoče spustiti vanjo."
+        "description": "Slike v galeriji. Tukaj se ne ureja: oris strani to uporablja, da ve, katere bloke je mogoče spustiti vanjo.",
+        "slot": ""
       }
     ]
   }

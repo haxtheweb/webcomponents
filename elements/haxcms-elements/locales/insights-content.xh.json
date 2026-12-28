@@ -63,5 +63,10 @@
   "comingSoon": "Kuyeza kungekudala",
   "trendsTitle": "Iindlela zokuhamba",
   "trendsBody": "Amagama namaphepha ngokuhamba kwexesha, nokuba yintoni etshintshileyo ukusukela kwiskeno sokugqibela.",
-  "byTopPageHint": "Amaphepha aphezulu kulwandlalo, nayo yonke into engaphantsi kwawo"
+  "byTopPageHint": "Amaphepha aphezulu kulwandlalo, nayo yonke into engaphantsi kwawo",
+  "needsServer": "Ifuna iseva",
+  "trendsHint": "Utshintsho phakathi kweeskeni zesayithi yonke, kanye ngosuku",
+  "measurePages": "Amaphepha",
+  "measureWords": "Amagama",
+  "measureParagraphs": "Imihlathi"
 }

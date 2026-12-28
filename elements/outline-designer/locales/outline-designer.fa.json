@@ -138,5 +138,7 @@
   "undoAction": "واگرد: {action}",
   "undone": "واگردانده شد: {action}",
   "unlockedPage": "قفل {title} باز شد",
-  "withSubpages": "با {count} زیرصفحه"
+  "withSubpages": "با {count} زیرصفحه",
+  "pageCountOne": "۱ صفحه",
+  "unpublished": "منتشرنشده"
 }

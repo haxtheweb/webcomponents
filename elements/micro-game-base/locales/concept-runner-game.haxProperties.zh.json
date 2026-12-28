@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "任务标题"
+        "title": "任务标题",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "任务",
-        "description": "开始界面上的提示。"
+        "description": "开始界面上的提示。",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "概念",
-        "description": "好的接住，坏的跳过。"
+        "description": "好的接住，坏的跳过。",
+        "properties": [
+          {
+            "title": "名称",
+            "property": "label"
+          },
+          {
+            "title": "好还是坏",
+            "options": {
+              "good": "好",
+              "bad": "坏"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "为什么好或坏",
+            "description": "在角色遇到它时显示，并在回顾中再次显示。",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "跑步时长（秒）",
-        "description": "正常速度下一次跑步大约持续多久。"
+        "description": "正常速度下一次跑步大约持续多久。",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "游戏结束后",
-        "description": "可选。用你自己的内容替换结束面板上的复制提示词框，例如下一步或一个链接。"
+        "description": "可选。用你自己的内容替换结束面板上的复制提示词框，例如下一步或一个链接。",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "游戏结束后的额外按钮",
-        "description": "可选。显示在结束面板上“再玩一次”旁边的按钮或链接。"
+        "description": "可选。显示在结束面板上“再玩一次”旁边的按钮或链接。",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "角色种子",
-        "description": "任意文字。相同的种子总会生成相同的角色。这与 HAX 头像使用的种子相同。"
+        "description": "任意文字。相同的种子总会生成相同的角色。这与 HAX 头像使用的种子相同。",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "使用已登录用户的角色",
-        "description": "有人登录 HAX 时，角色会长得像他们自己的头像。其他人看到的是上面的种子。"
+        "description": "有人登录 HAX 时，角色会长得像他们自己的头像。其他人看到的是上面的种子。",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "角色帽子",
         "options": {
           "none": "无",
@@ -62,40 +80,41 @@
           "party": "派对",
           "pirate": "海盗",
           "watermelon": "西瓜"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "及格分数",
-        "description": "0 到 1 之间的数字。随完成进度事件一起发送，作为成功阈值。"
+        "description": "0 到 1 之间的数字。随完成进度事件一起发送，作为成功阈值。",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "结束标题"
+        "title": "结束标题",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "结束消息"
+        "title": "结束消息",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "提示词上方的文字"
+        "title": "提示词上方的文字",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "要复制的提示词"
+        "title": "要复制的提示词",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "游戏名称",
-        "description": "在进度事件和 OER Schema 标记中为这个游戏命名。"
+        "description": "在进度事件和 OER Schema 标记中为这个游戏命名。",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "游戏 ID",
-        "description": "可选。在进度事件中把这个游戏与页面上的其他游戏区分开。"
+        "description": "可选。在进度事件中把这个游戏与页面上的其他游戏区分开。",
+        "property": "gameId"
       }
     ]
   }

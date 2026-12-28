@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "פריט במחירון",
+    "description": "דבר אחד והמחיר שלו."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "שם",
+        "description": "איך הוא נקרא.",
+        "property": "name"
+      },
+      {
+        "title": "מחיר",
+        "description": "כפי שצריך להופיע: $14, החל מ-$30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "הערה",
+        "description": "מילים קצרות אחרי השם, כגון „צמחוני” או „חריף”.",
+        "property": "note"
+      },
+      {
+        "title": "אזל",
+        "description": "נשאר במקומו ברשימה, עם קו חוצה.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

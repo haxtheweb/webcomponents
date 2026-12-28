@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifesto de la prezentaĵo",
-        "description": "Demetu .pptx-dosieron kaj ĝi aŭtomate konvertiĝos al lumbilda prezentaĵo. La kampo estas agordita al la vojo de la rezulta deck.json."
+        "description": "Demetu .pptx-dosieron kaj ĝi aŭtomate konvertiĝos al lumbilda prezentaĵo. La kampo estas agordita al la vojo de la rezulta deck.json.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Rakontado",
-        "description": "Registru aŭ alŝutu tion, kion vi diras super ĉiu lumbildo, kun nedeviga WebVTT-subtekstdosiero. Lasu lumbildon malplena, se ĝi klarigas sin mem."
+        "description": "Registru aŭ alŝutu tion, kion vi diras super ĉiu lumbildo, kun nedeviga WebVTT-subtekstdosiero. Lasu lumbildon malplena, se ĝi klarigas sin mem.",
+        "properties": [
+          {
+            "title": "Lumbildo",
+            "property": "title"
+          },
+          {
+            "title": "Sono",
+            "description": "Registru ĝin ĉi tie aŭ alŝutu mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Subteksta dosiero (WebVTT)",
+            "description": "Nedeviga: tempigitaj subtekstoj el .vtt-dosiero.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekundoj sur lumbildoj sen rakontado",
-        "description": "Kiom longe lumbildo sen registraĵo restas montrata dum la prelego ludas. 10 se lasita malplena."
+        "description": "Kiom longe lumbildo sen registraĵo restas montrata dum la prelego ludas. 10 se lasita malplena.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Aranĝo de rakontado",
         "description": "Kie sidas la rakonta ludilo: sub la lumbildo, aŭ apud ĝi sur larĝaj ekranoj kaj en plenekrana reĝimo. Lernantoj povas ŝanĝi ĝin per Aranĝo.",
         "options": {
           "below": "Sub la lumbildo",
           "side": "Apud la lumbildo"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Identigilo de prezentaĵo",
-        "description": "Necesa nur kiam paĝo enhavas pli ol unu prezentaĵon, por ke lumbildaj ligiloj restu malsamaj"
+        "description": "Necesa nur kiam paĝo enhavas pli ol unu prezentaĵon, por ke lumbildaj ligiloj restu malsamaj",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Permesi elŝuton",
-        "description": "Montri elŝutbutonon por la originala PowerPoint-dosiero en la regiloj de la ludilo"
+        "description": "Montri elŝutbutonon por la originala PowerPoint-dosiero en la regiloj de la ludilo",
+        "property": "downloadable"
       }
     ]
   }

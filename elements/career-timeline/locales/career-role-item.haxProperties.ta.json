@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "தலைப்பு"
+        "title": "தலைப்பு",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "தொடக்கத் தேதி"
+        "title": "தொடக்கத் தேதி",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "முடிவுத் தேதி (விருப்பத்தேர்வு)"
+        "title": "முடிவுத் தேதி (விருப்பத்தேர்வு)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "தொடர்புடைய திறன்கள்",
-        "description": "திறன்களைச் சேர்க்கத் தொடங்க + பொத்தானைத் தேர்ந்தெடுக்கவும்"
+        "description": "திறன்களைச் சேர்க்கத் தொடங்க + பொத்தானைத் தேர்ந்தெடுக்கவும்",
+        "properties": [
+          {
+            "title": "திறன்",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

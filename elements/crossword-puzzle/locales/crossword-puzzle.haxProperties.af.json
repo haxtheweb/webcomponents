@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Titel",
-        "description": "Die titel of vraag wat bo die blokkiesraaisel gewys word."
+        "description": "Die titel of vraag wat bo die blokkiesraaisel gewys word.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Woorde",
-        "description": "Elke woord en sy leidraad. Die rooster word uit hierdie lys gegenereer: die langste woord word eerste geplaas en die ander kruis dit op gedeelde letters."
+        "description": "Elke woord en sy leidraad. Die rooster word uit hierdie lys gegenereer: die langste woord word eerste geplaas en die ander kruis dit op gedeelde letters.",
+        "properties": [
+          {
+            "title": "Woord",
+            "description": "Die antwoord. Spasies en leestekens word uit die rooster gelaat.",
+            "property": "label"
+          },
+          {
+            "title": "Leidraad",
+            "description": "Wat leerders lees om die woord uit te werk.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pogings",
-        "description": "Hoeveel keer 'n leerder kan kontroleer. 0 beteken onbeperk."
+        "description": "Hoeveel keer 'n leerder kan kontroleer. 0 beteken onbeperk.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Aksentkleur",
-        "description": "Opsionele kleur vir die opskrifskyfie, die aktiewe woord en die aksieknoppies."
+        "description": "Opsionele kleur vir die opskrifskyfie, die aktiewe woord en die aksieknoppies.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Invoubaar",
-        "description": "Wys hierdie blokkiesraaisel as 'n ry wat oop- en toemaak. Om een oop te maak, maak die ander invoubare vrae langsaan toe."
+        "description": "Wys hierdie blokkiesraaisel as 'n ry wat oop- en toemaak. Om een oop te maak, maak die ander invoubare vrae langsaan toe.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Begin ingevou",
-        "description": "Wanneer invoubaar, begin as 'n toe ry wat net die titel en sy status wys."
+        "description": "Wanneer invoubaar, begin as 'n toe ry wat net die titel en sy status wys.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Nasienformaat",
-        "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persent, voltooiing)."
+        "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persent, voltooiing).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leeruitkoms",
-        "description": "OER Schema: leeruitkoms wat met hierdie assessering geassosieer word."
+        "description": "OER Schema: leeruitkoms wat met hierdie assessering geassosieer word.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van die vasvra",
-        "description": "Vasvranaam wat vir xAPI-identifikasie in analitiese stelsels gebruik word."
+        "description": "Vasvranaam wat vir xAPI-identifikasie in analitiese stelsels gebruik word.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is."
+        "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is.",
+        "property": "forCourse"
       }
     ]
   }

@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Malo a Zithunzi",
-    "description": "Malo owonetsera zithunzi m'magridi, mumiyala, kapena muwonetsero wa masilaidi."
+    "description": "Galari imene imaonetsa zithunzi m'makonzedwe a gulidi, masonry, mzere wathunthu, kapena slideshow."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Njira yowonetsera",
         "description": "Momwe zithunzi ziwonetsedwere m'malo a zithunzi.",
         "options": {
           "grid": "Gridi",
           "masonry": "Miyala",
+          "rows": "Mizere yathunthu",
           "gallery": "Malo a zithunzi"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Nambala yogwira ntchito",
-        "description": "Nambala ya chithunzi choyambira m'njira ya malo a zithunzi."
+        "description": "Nambala ya chithunzi choyambira m'njira ya malo a zithunzi.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Zithunzi",
-        "description": "Zithunzi zomwe zili mu gallery. Sizisinthidwa apa: ndondomeko ya tsamba imazigwiritsa ntchito kuti idziwe mabuloko omwe angaikidwe mkati."
+        "description": "Zithunzi zomwe zili mu gallery. Sizisinthidwa apa: ndondomeko ya tsamba imazigwiritsa ntchito kuti idziwe mabuloko omwe angaikidwe mkati.",
+        "slot": ""
       }
     ]
   }

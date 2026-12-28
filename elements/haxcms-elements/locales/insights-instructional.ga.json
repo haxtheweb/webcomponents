@@ -59,8 +59,20 @@
   "showFewer": "Taispeáin níos lú",
   "comingSoon": "Ag teacht go luath",
   "thresholds": "Tairseacha",
-  "thresholdsTitle": "Tá na tairseacha socraithe faoi láthair.",
+  "thresholdsTitle": "Cad a mheastar a bheith rófhada, róthanaí nó róshean",
   "thresholdsInUse": "Tá níos mó ná {perHeading} alt in aghaidh an cheannteidil i mballa téacs; tá {longPage} alt nó níos mó i leathanach fada; tá níos lú ná {thinWords} focal i leathanach tanaí.",
   "thresholdsBody": "Beidh siad inathraithe in aghaidh an tsuímh.",
-  "noWeeks": "Níl aon chodanna ainmnithe mar sheachtainí."
+  "noWeeks": "Níl aon chodanna ainmnithe mar sheachtainí.",
+  "needsServer": "Teastaíonn freastalaí",
+  "changeThresholds": "Athraigh",
+  "perHeadingLabel": "Ailt in aghaidh an cheannteidil",
+  "perHeadingHelp": "Is balla téacs é níos mó ná seo",
+  "longPageLabel": "Ailt ar leathanach fada",
+  "longPageHelp": "An méid seo nó níos mó",
+  "thinLabel": "Focail ar leathanach tanaí",
+  "thinHelp": "Níos lú ná seo",
+  "oldLabel": "Blianta go dtí go mbíonn leathanach sean",
+  "oldHelp": "Úsáidtear in Úire",
+  "veryOldLabel": "Blianta go dtí go mbíonn leathanach an-sean",
+  "veryOldHelp": "Gan a bheith níos luaithe ná sean"
 }

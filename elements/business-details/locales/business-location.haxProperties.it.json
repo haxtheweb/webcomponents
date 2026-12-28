@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Posizione dell’attività",
+    "description": "L’indirizzo, un link per le indicazioni e una mappa. Segue il blocco Dati dell’attività."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Intestazione",
+        "description": "Mostrata sopra l’indirizzo.",
+        "property": "heading"
+      },
+      {
+        "title": "Non mostrare la mappa",
+        "description": "Mostra solo l’indirizzo e le indicazioni.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

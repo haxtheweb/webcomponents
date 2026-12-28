@@ -19,5 +19,7 @@
   "noScreen": "Esta pantalla aínda non está dispoñible.",
   "scannedKept": "Analizáronse {pages} páxinas no teu navegador {when}. Este informe non se garda; a tarxeta do teu sitio conserva a súa revisión de páxinas.",
   "scannedOneKept": "Analizouse 1 páxina no teu navegador {when}. Este informe non se garda; a tarxeta do teu sitio conserva a súa revisión de páxinas.",
-  "pageCheckTotals": "Revisión destas páxinas, que conta a tarxeta do teu sitio: {fix} para corrixir, {check} para revisar"
+  "pageCheckTotals": "Revisión destas páxinas, que conta a tarxeta do teu sitio: {fix} para corrixir, {check} para revisar",
+  "scannedSaved": "Analizáronse {pages} páxinas no teu navegador {when}. Os totais gárdanse nas análises anteriores deste sitio.",
+  "scannedOneSaved": "Analizouse 1 páxina no teu navegador {when}. Os totais gárdanse nas análises anteriores deste sitio."
 }

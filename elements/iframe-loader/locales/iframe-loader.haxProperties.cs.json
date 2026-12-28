@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL zdroje",
-        "description": "Adresa webové stránky, kterou chcete vložit."
+        "description": "Adresa webové stránky, kterou chcete vložit.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Výška",
-        "description": "Výška vložené stránky."
+        "description": "Výška vložené stránky.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Šířka",
-        "description": "Šířka vložené stránky."
+        "description": "Šířka vložené stránky.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Soubor dodavatele laboratoří",
+        "description": "Pro laboratoř v prohlížeči: soubor dodavatele, tedy adresa končící na /.well-known/lab-supplier.json. Potom v bloku použijte Zkontrolovat laboratoře a jednu vyberte. Žáci uvidí, co laboratoř potřebuje, a sami ji spustí.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laboratoř",
+        "description": "Vyplní se, když v bloku vyberete laboratoř.",
+        "property": "lab"
+      },
+      {
+        "title": "Verze laboratoře",
+        "description": "Ponechat laboratoř na jedné verzi, například 1.2.0. Ponechte prázdné pro aktuální verzi.",
+        "property": "version"
+      },
+      {
         "title": "Povolit formuláře",
-        "description": "Umožní vložené stránce odesílat formuláře."
+        "description": "Umožní vložené stránce odesílat formuláře.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Povolit vyskakovací okna",
-        "description": "Umožní vložené stránce otevírat vyskakovací okna a nové karty."
+        "description": "Umožní vložené stránce otevírat vyskakovací okna a nové karty.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Povolit dialogy",
-        "description": "Umožní vložené stránce zobrazovat dialogy upozornění, potvrzení a tisku."
+        "description": "Umožní vložené stránce zobrazovat dialogy upozornění, potvrzení a tisku.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Povolit stahování",
-        "description": "Umožní vložené stránce stahovat soubory."
+        "description": "Umožní vložené stránce stahovat soubory.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Povolit aplikace v tomto počítači",
-        "description": "Umožní vložené stránce požádat o přístup k aplikacím v počítači nebo síti návštěvníka, například k lokální AI. Prohlížeč se návštěvníka nejprve zeptá."
+        "description": "Umožní vložené stránce požádat o přístup k aplikacím v počítači nebo síti návštěvníka, například k lokální AI. Prohlížeč se návštěvníka nejprve zeptá.",
+        "property": "localNetwork"
       }
     ]
   }

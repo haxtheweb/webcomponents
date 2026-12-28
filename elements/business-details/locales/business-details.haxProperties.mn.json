@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Бизнесийн мэдээлэл",
+    "description": "Жижиг бизнесийн ажиллах цаг, хаяг, утас, захиалгын холбоос. Хөл хэсэгт нэг удаа байрлуулбал бүх хуудсанд харагдана."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Бизнесийн нэр",
+        "description": "Хаяг самбар дээрх нэр.",
+        "property": "name"
+      },
+      {
+        "title": "Бизнесийн төрөл",
+        "description": "Хайлтын системд юу болохыг нь мэдэгдэнэ.",
+        "options": {
+          "LocalBusiness": "Орон нутгийн бизнес",
+          "Restaurant": "Ресторан",
+          "CafeOrCoffeeShop": "Кафе эсвэл кофе шоп",
+          "Bakery": "Талх нарийн боовны газар",
+          "BarOrPub": "Бар эсвэл паб",
+          "Store": "Дэлгүүр",
+          "HairSalon": "Үсчин эсвэл гоо сайхны салон",
+          "AutoRepair": "Авто засвар",
+          "ExerciseGym": "Фитнес эсвэл студи",
+          "HomeAndConstructionBusiness": "Гэр ахуйн үйлчилгээ",
+          "ProfessionalService": "Мэргэжлийн үйлчилгээ"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Ажиллах цаг",
+        "description": "Эхлээд өдөр, дараа нь цаг, бичлэг хооронд цэгтэй таслал тавина: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Өдөрт хоёр удаа нээдэг бол таслал ашиглана.",
+        "property": "hours"
+      },
+      {
+        "title": "Цагийн бүс",
+        "description": "Ажиллах цагийг тооцох бүс, жишээ нь America/New_York. Одоо нээлттэй эсэхийг хэлэхэд ашиглана.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Утас",
+        "description": "Бичсэнээр нь харуулах ба дарахад залгана.",
+        "property": "phone"
+      },
+      {
+        "title": "Имэйл",
+        "description": "Хүмүүс захидал бичиж болох хаяг.",
+        "property": "email"
+      },
+      {
+        "title": "Гудамжны хаяг",
+        "description": "Байшингийн дугаар, гудамж.",
+        "property": "street"
+      },
+      {
+        "title": "Хот",
+        "description": "Хот эсвэл суурин.",
+        "property": "city"
+      },
+      {
+        "title": "Муж эсвэл аймаг",
+        "description": "Шуудан дээр бичдэгээр.",
+        "property": "region"
+      },
+      {
+        "title": "Шуудангийн индекс",
+        "description": "ZIP эсвэл шуудангийн индекс.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Захиалга эсвэл цаг авах холбоос",
+        "description": "Хүмүүс захиалга өгөх, ширээ эсвэл цаг захиалах газар.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Захиалгын товчны бичвэр",
+        "description": "Жишээ нь «Онлайнаар захиалах» эсвэл «Ширээ захиалах».",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Сэтгэгдлийн холбоос",
+        "description": "Хүмүүс таны тухай сэтгэгдэл уншиж, үлдээдэг газар, жишээ нь Google дээрх таны хуудас.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Сэтгэгдлийн сайт",
+        "description": "Тэр сайтын нэр, жишээ нь Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

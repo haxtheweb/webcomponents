@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Rubrik för uppdraget"
+        "title": "Rubrik för uppdraget",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Uppdrag",
-        "description": "Texten som visas på startskärmen. Berätta för spelaren vad resan handlar om."
+        "description": "Texten som visas på startskärmen. Berätta för spelaren vad resan handlar om.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Begrepp",
-        "description": "Varje begrepp är ett hus med ett monster."
+        "description": "Varje begrepp är ett hus med ett monster.",
+        "properties": [
+          {
+            "title": "Namn",
+            "property": "label"
+          },
+          {
+            "title": "Kort fras som visas när det har låsts upp",
+            "property": "link"
+          },
+          {
+            "title": "Vad det är",
+            "description": "Visas när huset låses upp och i repetitionslistan.",
+            "property": "text"
+          },
+          {
+            "title": "Fråga",
+            "description": "Ställs när begreppet hittar dig. Lämna tomt för att fråga vilken beskrivning som hör till det.",
+            "property": "question"
+          },
+          {
+            "title": "Svarsalternativ, ett per rad",
+            "description": "Sätt det RÄTTA svaret på första raden. Spelet blandar dem.",
+            "property": "choices"
+          },
+          {
+            "title": "Ledtråd efter ett fel svar",
+            "property": "hint"
+          },
+          {
+            "title": "Länk för att läsa mer",
+            "description": "Valfritt. Börjar med https:// eller /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Etikett i mitten",
-        "description": "Idén som alla begrepp tillsammans leder till."
+        "description": "Idén som alla begrepp tillsammans leder till.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Efter spelet",
-        "description": "Valfritt. Ersätter rutan med prompt att kopiera på slutpanelen med ditt eget innehåll, till exempel ett nästa steg eller en länk."
+        "description": "Valfritt. Ersätter rutan med prompt att kopiera på slutpanelen med ditt eget innehåll, till exempel ett nästa steg eller en länk.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Extra knappar efter spelet",
-        "description": "Valfritt. Knappar eller länkar som visas bredvid Spela igen på slutpanelen."
+        "description": "Valfritt. Knappar eller länkar som visas bredvid Spela igen på slutpanelen.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Hjärtan",
-        "description": "Felaktiga svar innan begreppet kommer undan."
+        "description": "Felaktiga svar innan begreppet kommer undan.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Figurens frö",
-        "description": "Valfri text. Samma frö ger alltid samma figur. Det är samma frö som HAX-avataren använder."
+        "description": "Valfri text. Samma frö ger alltid samma figur. Det är samma frö som HAX-avataren använder.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Använd den inloggade personens figur",
-        "description": "När någon är inloggad i HAX ser figuren ut som personens egen avatar. Alla andra ser fröet ovan."
+        "description": "När någon är inloggad i HAX ser figuren ut som personens egen avatar. Alla andra ser fröet ovan.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Figurens hatt",
         "options": {
           "none": "Ingen",
@@ -67,37 +100,38 @@
           "party": "Fest",
           "pirate": "Pirat",
           "watermelon": "Vattenmelon"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Rubrik vid slutet"
+        "title": "Rubrik vid slutet",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Slutmeddelande"
+        "title": "Slutmeddelande",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Rad ovanför prompten",
-        "description": "Lämna tomt för standardraden."
+        "description": "Lämna tomt för standardraden.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt att kopiera",
-        "description": "Visas på slutpanelen med en kopieringsknapp. Töm fältet för att dölja rutan."
+        "description": "Visas på slutpanelen med en kopieringsknapp. Töm fältet för att dölja rutan.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spelets namn",
-        "description": "Namnger spelet i förloppshändelser och OER Schema-markering."
+        "description": "Namnger spelet i förloppshändelser och OER Schema-markering.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spel-id",
-        "description": "Valfritt. Skiljer spelet från andra på sidan i förloppshändelser."
+        "description": "Valfritt. Skiljer spelet från andra på sidan i förloppshändelser.",
+        "property": "gameId"
       }
     ]
   }

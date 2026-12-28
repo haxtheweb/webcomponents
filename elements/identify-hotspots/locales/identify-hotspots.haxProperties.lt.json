@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Paveikslėlis",
-        "description": "Paveikslėlis, kuriame ieško besimokantieji."
+        "description": "Paveikslėlis, kuriame ieško besimokantieji.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatyvusis tekstas",
-        "description": "Aprašo paveikslėlį tiems, kurie jo nemato. Niekada nerodomas kaip pavadinimas."
+        "description": "Aprašo paveikslėlį tiems, kurie jo nemato. Niekada nerodomas kaip pavadinimas.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Pavadinimas",
-        "description": "Trumpas matomas pavadinimas, rodomas virš paveikslėlio."
+        "description": "Trumpas matomas pavadinimas, rodomas virš paveikslėlio.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Klausimas",
-        "description": "Ką besimokantieji turi rasti paveikslėlyje."
+        "description": "Ką besimokantieji turi rasti paveikslėlyje.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Atsakymai",
-        "description": "Kiekvienas atsakymas yra pavadintas ovalas paveikslėlyje. Padėtis ir dydis nurodomi paveikslėlio procentais, matuojant nuo viršutinio kairiojo kampo. Redaguojant kiekvienas atsakymas paveikslėlyje apvedamas."
+        "description": "Kiekvienas atsakymas yra pavadintas ovalas paveikslėlyje. Padėtis ir dydis nurodomi paveikslėlio procentais, matuojant nuo viršutinio kairiojo kampo. Redaguojant kiekvienas atsakymas paveikslėlyje apvedamas.",
+        "properties": [
+          {
+            "title": "Pavadinimas",
+            "description": "Paskelbiama, kai mokinys randa arba pasirenka šią sritį.",
+            "property": "label"
+          },
+          {
+            "title": "Iš kairės (%)",
+            "description": "Kairysis srities kraštas.",
+            "property": "x"
+          },
+          {
+            "title": "Iš viršaus (%)",
+            "description": "Viršutinis srities kraštas.",
+            "property": "y"
+          },
+          {
+            "title": "Plotis (%)",
+            "description": "Srities plotis.",
+            "property": "width"
+          },
+          {
+            "title": "Aukštis (%)",
+            "description": "Srities aukštis.",
+            "property": "height"
+          },
+          {
+            "title": "Taškas, kurį reikia rasti",
+            "description": "Įjungta: mokiniai privalo rasti šią sritį. Išjungta: įvardyta klaidinanti sritis, kuri skaičiuojama kaip klaida.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Bandymai",
-        "description": "Kiek kartų besimokantysis gali bandyti. 0 reiškia neribotai."
+        "description": "Kiek kartų besimokantysis gali bandyti. 0 reiškia neribotai.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Leidžiamos klaidos",
-        "description": "Po kiek klaidų bandymas baigiasi. 0 reiškia neribotai, o besimokantieji gauna mygtuką „Baigti“."
+        "description": "Po kiek klaidų bandymas baigiasi. 0 reiškia neribotai, o besimokantieji gauna mygtuką „Baigti“.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Suskleidžiamas",
-        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, užsidaro kiti šalia esantys suskleidžiami klausimai."
+        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, užsidaro kiti šalia esantys suskleidžiami klausimai.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pradėti suskleistą",
-        "description": "Jei suskleidžiamas, pradėti kaip uždarą eilutę, rodančią tik klausimą ir jo būseną."
+        "description": "Jei suskleidžiamas, pradėti kaip uždarą eilutę, rodančią tik klausimą ir jo būseną.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vertinimo formatas",
-        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, užbaigimas)."
+        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, užbaigimas).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mokymosi tikslas",
-        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas."
+        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testo pavadinimas",
-        "description": "Testo pavadinimas, perduodamas naudoti xAPI aplinkose šiam elementui identifikuoti"
+        "description": "Testo pavadinimas, perduodamas naudoti xAPI aplinkose šiam elementui identifikuoti",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursas",
-        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas."
+        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas.",
+        "property": "forCourse"
       }
     ]
   }

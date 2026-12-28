@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Ingoa matua o te mahi"
+        "title": "Ingoa matua o te mahi",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Mahi",
-        "description": "Te tohutohu e whakaaturia ana ki te mata tīmatanga. Whakaaturia ki te kaitākaro te take o te haerenga."
+        "description": "Te tohutohu e whakaaturia ana ki te mata tīmatanga. Whakaaturia ki te kaitākaro te take o te haerenga.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Ngā huatau",
-        "description": "He tapawhā i te mahere ia huatau."
+        "description": "He tapawhā i te mahere ia huatau.",
+        "properties": [
+          {
+            "title": "Ingoa",
+            "property": "label"
+          },
+          {
+            "title": "Ngā reta o te taira",
+            "description": "Kia 3 ngā pūāhua i te nuinga atu ki te taira. Waiho kia piako hei whakamahi i te reta tuatahi.",
+            "property": "glyph"
+          },
+          {
+            "title": "Kīanga poto ka whakaaturia ina kitea",
+            "property": "link"
+          },
+          {
+            "title": "He aha tēnei",
+            "description": "Kotahi, e rua rānei ngā rerenga ka whakaaturia ina pā atu te kiripuaki.",
+            "property": "text"
+          },
+          {
+            "title": "Hono ako atu",
+            "description": "Kōwhiringa. He wāhitau tukutuku e tīmata ana ki https:// rānei /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Tapanga pokapū",
-        "description": "Te whakaaro e tutuki ai ngā huatau katoa."
+        "description": "Te whakaaro e tutuki ai ngā huatau katoa.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Ā muri i te kēmu",
-        "description": "Kōwhiringa anake. Ka whakakapia te pouaka tārua tohutohu o te papa whakamutunga ki tāu ake ihirangi, pēnei i tētahi hīkoinga e whai ake nei, i tētahi hononga rānei."
+        "description": "Kōwhiringa anake. Ka whakakapia te pouaka tārua tohutohu o te papa whakamutunga ki tāu ake ihirangi, pēnei i tētahi hīkoinga e whai ake nei, i tētahi hononga rānei.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Ētahi atu pātene ā muri i te kēmu",
-        "description": "Kōwhiringa anake. Ngā pātene, ngā hononga rānei e whakaaturia ana i te taha o Tākaro anō i te papa whakamutunga."
+        "description": "Kōwhiringa anake. Ngā pātene, ngā hononga rānei e whakaaturia ana i te taha o Tākaro anō i te papa whakamutunga.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Kakano kiripuaki",
-        "description": "He kuputuhi tahi noa. Ka hanga tonu te kakano ōrite i te kiripuaki ōrite. Koinei te kakano ōrite e whakamahia ana e te hoahoa kanohi o HAX."
+        "description": "He kuputuhi tahi noa. Ka hanga tonu te kakano ōrite i te kiripuaki ōrite. Koinei te kakano ōrite e whakamahia ana e te hoahoa kanohi o HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Whakamahia te kiripuaki o te tangata kua takiuru",
-        "description": "Ka takiuru tētahi ki HAX, ka rite te kiripuaki ki tōna ake hoahoa kanohi. Ka kite ētahi atu i te kakano i runga ake nei."
+        "description": "Ka takiuru tētahi ki HAX, ka rite te kiripuaki ki tōna ake hoahoa kanohi. Ka kite ētahi atu i te kakano i runga ake nei.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Potae kiripuaki",
         "options": {
           "none": "Kāore",
@@ -62,37 +86,38 @@
           "party": "Pāti",
           "pirate": "Kaipahua",
           "watermelon": "Wōtamerena"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Ingoa matua whakamutunga"
+        "title": "Ingoa matua whakamutunga",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Karere whakamutunga"
+        "title": "Karere whakamutunga",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Rārangi i runga i te tohutohu",
-        "description": "Waiho kia kau mō te rārangi taunoa."
+        "description": "Waiho kia kau mō te rārangi taunoa.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Tohutohu hei tāruatanga",
-        "description": "E whakaaturia ana ki te papa whakamutunga me tētahi pātene tārua. Whakawātea kia huna ai te pouaka."
+        "description": "E whakaaturia ana ki te papa whakamutunga me tētahi pātene tārua. Whakawātea kia huna ai te pouaka.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Ingoa kēmu",
-        "description": "Ka tapaina tēnei kēmu i ngā takahanga ahunga whakamua me te tohu OER Schema."
+        "description": "Ka tapaina tēnei kēmu i ngā takahanga ahunga whakamua me te tohu OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Tohu kēmu",
-        "description": "Kōwhiringa anake. Ka wehewehe i tēnei kēmu i ētahi atu o te whārangi i ngā takahanga ahunga whakamua."
+        "description": "Kōwhiringa anake. Ka wehewehe i tēnei kēmu i ētahi atu o te whārangi i ngā takahanga ahunga whakamua.",
+        "property": "gameId"
       }
     ]
   }

@@ -59,8 +59,20 @@
   "showFewer": "Tampilkan lebih sedikit",
   "comingSoon": "Segera hadir",
   "thresholds": "Ambang batas",
-  "thresholdsTitle": "Ambang batas untuk saat ini tetap.",
+  "thresholdsTitle": "Apa yang dianggap terlalu panjang, terlalu tipis, atau terlalu lama",
   "thresholdsInUse": "Dinding teks memiliki lebih dari {perHeading} paragraf per judul; halaman panjang memiliki {longPage} paragraf atau lebih; halaman tipis memiliki kurang dari {thinWords} kata.",
   "thresholdsBody": "Ambang batas akan dapat disesuaikan per situs.",
-  "noWeeks": "Tidak ada bagian yang dinamai sebagai minggu."
+  "noWeeks": "Tidak ada bagian yang dinamai sebagai minggu.",
+  "needsServer": "Butuh server",
+  "changeThresholds": "Ubah",
+  "perHeadingLabel": "Paragraf per judul",
+  "perHeadingHelp": "Lebih dari ini berarti tembok teks",
+  "longPageLabel": "Paragraf pada halaman panjang",
+  "longPageHelp": "Sebanyak ini atau lebih",
+  "thinLabel": "Kata pada halaman tipis",
+  "thinHelp": "Kurang dari ini",
+  "oldLabel": "Tahun sampai halaman dianggap lama",
+  "oldHelp": "Dipakai di Kebaruan",
+  "veryOldLabel": "Tahun sampai halaman dianggap sangat lama",
+  "veryOldHelp": "Tidak lebih cepat dari batas lama"
 }

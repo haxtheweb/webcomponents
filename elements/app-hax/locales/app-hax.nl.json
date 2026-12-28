@@ -188,5 +188,7 @@
   "selectedOnSave": "Geselecteerd, wordt toegepast bij opslaan",
   "nothingAtAddressBefore": "Er is geen site of pagina op",
   "nothingAtAddressAfter": ". Misschien is het verkeerd getypt, of is de site gearchiveerd. Je sites staan hieronder.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Adres van een site wijzigen…",
+  "changeASiteAddressName": "Adres van een site wijzigen"
 }

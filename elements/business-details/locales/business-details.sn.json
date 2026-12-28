@@ -1,0 +1,15 @@
+{
+  "hours": "Maawa ekuvhura",
+  "visit": "Tishanyire",
+  "contact": "Taurirana nesu",
+  "openUntil": "Yakavhurwa kusvika {time}",
+  "opensToday": "Yakavharwa, inovhura na{time}",
+  "opensTomorrow": "Yakavharwa, inovhura mangwana na{time}",
+  "opensOn": "Yakavharwa, inovhura {day} na{time}",
+  "closed": "Yakavharwa",
+  "getDirections": "Wana nzira yekusvikako",
+  "mapOf": "Mepu ye{place}",
+  "nothingYet": "Wedzera bhuroko reRuzivo rwebhizinisi papeji ino kana patsoka, uye ruzivo rwaro ruchaoneka pano.",
+  "readReviews": "Verenga zvakataurwa nezvedu",
+  "readReviewsOn": "Verenga zvakataurwa nezvedu pa{site}"
+}

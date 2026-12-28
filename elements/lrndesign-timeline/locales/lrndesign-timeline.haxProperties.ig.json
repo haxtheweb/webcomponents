@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Aha usoro oge",
-        "description": "Aha maka usoro oge ahụ."
+        "description": "Aha maka usoro oge ahụ.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Nkọwa usoro oge",
-        "description": "Ederede nhọrọ na-akọwa usoro oge ahụ."
+        "description": "Ederede nhọrọ na-akọwa usoro oge ahụ.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Ihe omume usoro oge",
-        "description": "Ihe omume ndị dị n'usoro oge"
+        "description": "Ihe omume ndị dị n'usoro oge",
+        "properties": [
+          {
+            "title": "Isiokwu mmemme",
+            "description": "Isiokwu maka mmemme ahụ.",
+            "property": "heading"
+          },
+          {
+            "title": "Nkọwa mmemme",
+            "description": "Ederede isi nwere nkọwa maka mmemme ahụ.",
+            "property": "details"
+          },
+          {
+            "title": "Onyonyo mmemme",
+            "description": "Ụzọ onyonyo ahụ.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Ederede ọzọ nke onyonyo mmemme",
+            "description": "Ederede alt nke onyonyo ahụ (maka ịnweta ohere).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Agba Mkpụrụ",
-        "description": "Agba mkpụrụ nhọrọ."
+        "description": "Agba mkpụrụ nhọrọ.",
+        "property": "accentColor"
       }
     ]
   }

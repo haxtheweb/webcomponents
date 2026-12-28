@@ -138,5 +138,7 @@
   "undoAction": "Ûngedien meitsje: {action}",
   "undone": "Ûngedien makke: {action}",
   "unlockedPage": "{title} fan slot helle",
-  "withSubpages": "mei {count} subsiden"
+  "withSubpages": "mei {count} subsiden",
+  "pageCountOne": "1 side",
+  "unpublished": "Net publisearre"
 }

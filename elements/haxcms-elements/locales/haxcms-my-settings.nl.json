@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Wijzigingen aan je personage verwerpen?",
   "discardCharacterMessage": "Je personage heeft wijzigingen die niet zijn opgeslagen. Als je nu sluit, blijft het zoals het was.",
   "discardChanges": "Wijzigingen verwerpen",
-  "keepEditing": "Verder bewerken"
+  "keepEditing": "Verder bewerken",
+  "language": "Taal",
+  "workbenchLanguage": "Taal van de Werkbank",
+  "languageHelp": "De Werkbank volgt de taal van je browser, tenzij je hier een taal kiest. Elke site houdt een eigen taal, ingesteld in de SEO-instellingen.",
+  "languageFollowing": "Volgt de taal van je browser.",
+  "useBrowserLanguage": "Taal van mijn browser gebruiken"
 }

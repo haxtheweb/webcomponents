@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Swali",
-        "description": "Kile wanafunzi wanachoulizwa. Andika jina la kigeu ndani ya mabano singasinga, kama {d}, kuonyesha thamani yake."
+        "description": "Kile wanafunzi wanachoulizwa. Andika jina la kigeu ndani ya mabano singasinga, kama {d}, kuonyesha thamani yake.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Kipimo",
-        "description": "Kinaonyeshwa kama maandishi kando ya sehemu ya jibu, kwa mfano km/h."
+        "description": "Kinaonyeshwa kama maandishi kando ya sehemu ya jibu, kwa mfano km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Jibu",
-        "description": "Namba sahihi. Acha tupu fomula inapokokotoa jibu."
+        "description": "Namba sahihi. Acha tupu fomula inapokokotoa jibu.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Fomula",
-        "description": "Hukokotoa jibu kutoka kwa vigeu, kwa mfano d / (t / 60). Inaweza kutumia + - * / ^, mabano, sqrt() na abs(). Hutumika badala ya jibu ikiwekwa."
+        "description": "Hukokotoa jibu kutoka kwa vigeu, kwa mfano d / (t / 60). Inaweza kutumia + - * / ^, mabano, sqrt() na abs(). Hutumika badala ya jibu ikiwekwa.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Vigeu",
-        "description": "Namba ambazo fomula na swali hutumia. Kila moja huchukua thamani kati ya cha chini na cha juu zaidi, kwa hatua."
+        "description": "Namba ambazo fomula na swali hutumia. Kila moja huchukua thamani kati ya cha chini na cha juu zaidi, kwa hatua.",
+        "properties": [
+          {
+            "title": "Jina",
+            "description": "Herufi, tarakimu na mistari ya chini, ikianza na herufi.",
+            "property": "name"
+          },
+          {
+            "title": "Cha chini zaidi",
+            "property": "min"
+          },
+          {
+            "title": "Cha juu zaidi",
+            "property": "max"
+          },
+          {
+            "title": "Hatua",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Uvumilivu",
-        "description": "Umbali kutoka jibu kamili ambao bado unahesabiwa. 0 inamaanisha kamili, au iliyokadiriwa hadi nafasi za desimali zilizo hapa chini."
+        "description": "Umbali kutoka jibu kamili ambao bado unahesabiwa. 0 inamaanisha kamili, au iliyokadiriwa hadi nafasi za desimali zilizo hapa chini.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Aina ya uvumilivu",
         "description": "Kamili: jumlisha au toa uvumilivu. Asilimia: jumlisha au toa asilimia hiyo ya jibu kamili.",
         "options": {
           "absolute": "Kamili",
           "percent": "Asilimia"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Nafasi za desimali",
-        "description": "Wanafunzi wanaombwa kukadiria hadi nafasi hizi, na jibu linaonyeshwa likiwa limekadiriwa hivyo. Acha tupu kwa kutokadiria."
+        "description": "Wanafunzi wanaombwa kukadiria hadi nafasi hizi, na jibu linaonyeshwa likiwa limekadiriwa hivyo. Acha tupu kwa kutokadiria.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Majaribio",
-        "description": "Ni mara ngapi mwanafunzi anaweza kukagua. 0 inamaanisha bila kikomo."
+        "description": "Ni mara ngapi mwanafunzi anaweza kukagua. 0 inamaanisha bila kikomo.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Namba mpya kila jaribio",
-        "description": "Chagua thamani mpya za vigeu kila mara mwanafunzi anapojaribu tena. Jibu lake la awali halitaonyeshwa anaporudi, ila tu kama alipata sahihi."
+        "description": "Chagua thamani mpya za vigeu kila mara mwanafunzi anapojaribu tena. Jibu lake la awali halitaonyeshwa anaporudi, ila tu kama alipata sahihi.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Inayokunjika",
-        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika kando yake."
+        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika kando yake.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Anza ikiwa imekunjwa",
-        "description": "Ikiwa inakunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake tu."
+        "description": "Ikiwa inakunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake tu.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jina la jaribio",
-        "description": "Jina la jaribio linalotumika kwa utambulisho wa xAPI katika mifumo ya uchanganuzi."
+        "description": "Jina la jaribio linalotumika kwa utambulisho wa xAPI katika mifumo ya uchanganuzi.",
+        "property": "quizName"
       }
     ]
   }

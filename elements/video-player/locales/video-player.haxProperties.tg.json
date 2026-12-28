@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Манбаъ",
-        "description": "URL барои ин медиа."
+        "description": "URL барои ин медиа.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Сарлавҳа",
-        "description": "Сарлавҳае, ки дар зери видео нишон дода мешавад."
+        "description": "Сарлавҳае, ки дар зери видео нишон дода мешавад.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Тасвири постер",
-        "description": "URL-и тасвири постер."
+        "description": "URL-и тасвири постер.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Субтитрҳо",
+        "description": "URL-и файли субтитрҳо. Барои илова кардани забонҳои бештар инро тоза кунед, видеоро аз нав интихоб кунед ва ҳар файлро дар «Роҳчаҳои матнӣ» номбар кунед.",
+        "property": "track"
+      },
+      {
         "title": "Роҳчаҳои матнӣ",
-        "description": "Зернависҳо, субтитрҳо, тавсифҳо ва дигар роҳчаҳои матнӣ барои видео."
+        "description": "Зернависҳо, субтитрҳо, тавсифҳо ва дигар роҳчаҳои матнӣ барои видео.",
+        "properties": [
+          {
+            "title": "Файли роҳча",
+            "description": "URL-и файли роҳча (формати WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Нишона",
+            "description": "Нишона барои роҳча (масалан, 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Рамзи забон",
+            "description": "Рамзи дуҳарфаи забон (масалан, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Навъи роҳча",
+            "description": "Навъи роҳчаи матнӣ.",
+            "options": {
+              "subtitles": "Субтитрҳо",
+              "captions": "Зернависҳо",
+              "descriptions": "Тавсифҳо",
+              "chapters": "Бобҳо",
+              "metadata": "Метамаълумот"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Вақти оғоз",
-        "description": "Видеоро аз вақти муайян (сония) оғоз кунед."
+        "description": "Видеоро аз вақти муайян (сония) оғоз кунед.",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Вақти анҷом",
-        "description": "Видеоро дар вақти муайян (сония) анҷом диҳед; вақти оғоз лозим аст."
+        "description": "Видеоро дар вақти муайян (сония) анҷом диҳед; вақти оғоз лозим аст.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Фаъол кардани реҷаи омӯзиш",
-        "description": "Пешгардонӣ ва баргардониро ғайрифаъол мекунад."
+        "description": "Пешгардонӣ ва баргардониро ғайрифаъол мекунад.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Хориҷ кардани тугмаи кушодан дар YouTube",
-        "description": "Тугмаи кушодани видеоро дар YouTube хориҷ мекунад."
+        "description": "Тугмаи кушодани видеоро дар YouTube хориҷ мекунад.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Пайванди мубодила илова кунем?",
-        "description": "Пайванд барои мубодилаи видео пешниҳод мекунад."
+        "description": "Пайванд барои мубодилаи видео пешниҳод мекунад.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Пинҳон кардани тамғаҳои вақт",
-        "description": "Пинҳон кардани тамғаҳои вақт дар транскрипт."
+        "description": "Пинҳон кардани тамғаҳои вақт дар транскрипт.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Пинҳон кардани транскрипт",
-        "description": "Пинҳон кардани транскрипт ба таври пешфарз."
+        "description": "Пинҳон кардани транскрипт ба таври пешфарз.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Роҳчаи тавсифи аудиоӣ",
-        "description": "URL ба роҳчаи тавсифи аудиоӣ (файли MP3), ки унсурҳои визуалиро нақл мекунад."
+        "description": "URL ба роҳчаи тавсифи аудиоӣ (файли MP3), ки унсурҳои визуалиро нақл мекунад.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Ранги таъкидӣ",
-        "description": "(кӯҳна) Ранги таъкидии плейерро интихоб кунед."
+        "description": "(кӯҳна) Ранги таъкидии плейерро интихоб кунед.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Нишон медиҳад, ки CORS истифода шавад ё не.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Иҷозати пахш дар замина",
-        "description": "Ҳангоми аз даст додани фокуси ҷадвали браузер пахшро идома диҳед."
+        "description": "Ҳангоми аз даст додани фокуси ҷадвали браузер пахшро идома диҳед.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Мавзӯи торик барои транскрипт",
-        "description": "Фаъол кардани мавзӯи торик барои транскрипт."
+        "description": "Фаъол кардани мавзӯи торик барои транскрипт.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Ғайрифаъол кардани интерактивӣ",
-        "description": "Ғайрифаъол кардани реҷаи интерактивӣ, ки транскриптро клик шаванда мекунад."
+        "description": "Ғайрифаъол кардани реҷаи интерактивӣ, ки транскриптро клик шаванда мекунад.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Забон",
-        "description": "Забони медиа."
+        "description": "Забони медиа.",
+        "property": "lang"
       }
     ]
   }

@@ -21,5 +21,6 @@
   "demoSaved": "{region}이(가) 이 데모에 저장되었습니다. 아무것도 전송되지 않습니다.",
   "saveFailed": "{region}을(를) 저장하지 못했습니다: {reason}",
   "nameRequired": "모든 콘텐츠에는 이름이 필요합니다.",
-  "hiddenUnreadable": "이 페이지에 표시되지 않는 콘텐츠를 읽을 수 없어 위치를 유지하지 못했습니다"
+  "hiddenUnreadable": "이 페이지에 표시되지 않는 콘텐츠를 읽을 수 없어 위치를 유지하지 못했습니다",
+  "noConnection": "서버에 연결할 수 없습니다. 연결을 확인한 다음 다시 저장하세요."
 }

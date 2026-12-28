@@ -63,5 +63,10 @@
   "comingSoon": "Zvichauya munguva pfupi",
   "trendsTitle": "Maitiro",
   "trendsBody": "Mazwi nemapeji nekufamba kwenguva, uye zvakachinja kubva pakuongorora kwekupedzisira.",
-  "byTopPageHint": "Mapeji ari pamusoro peoutline, nezvese zviri pasi pawo"
+  "byTopPageHint": "Mapeji ari pamusoro peoutline, nezvese zviri pasi pawo",
+  "needsServer": "Inoda seva",
+  "trendsHint": "Shanduko pakati pekuongorora saiti yose, kamwe pazuva",
+  "measurePages": "Mapeji",
+  "measureWords": "Mazwi",
+  "measureParagraphs": "Ndima"
 }

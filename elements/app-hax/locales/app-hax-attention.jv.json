@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Undhuhan situs mandheg",
   "jobProgress": "{title}: kemajuan",
   "nothingShownHidden": "Ora ana sing perlu digatèkaké ({count} didhelikaké)",
-  "onlyNews": "Ora ana sing perlu digatèkaké. Anyar ing Apa sing anyar: {count}"
+  "onlyNews": "Ora ana sing perlu digatèkaké. Anyar ing Apa sing anyar: {count}",
+  "stalePages": "{count} kaca ora disimpen sajrone {days} dina",
+  "stalePagesOne": "1 kaca ora disimpen sajrone {days} dina",
+  "brokenLinks": "{count} pranala njaba ora mlaku maneh",
+  "brokenLinksOne": "1 pranala njaba ora mlaku maneh"
 }

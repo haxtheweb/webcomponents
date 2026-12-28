@@ -21,5 +21,6 @@
   "demoSaved": "{region} ushbu demoda saqlandi. Hech narsa yuborilmaydi.",
   "saveFailed": "{region} saqlanmadi: {reason}",
   "nameRequired": "Har bir kontent qismining nomi bo‘lishi kerak.",
-  "hiddenUnreadable": "bu sahifa ko‘rsatmaydigan kontentni o‘rnini saqlash uchun o‘qib bo‘lmadi"
+  "hiddenUnreadable": "bu sahifa ko‘rsatmaydigan kontentni o‘rnini saqlash uchun o‘qib bo‘lmadi",
+  "noConnection": "serverga ulanib boʻlmadi. Aloqangizni tekshiring, soʻng qayta saqlang."
 }

@@ -8,5 +8,18 @@
   "search": "Sakani",
   "toggleDarkMode": "Sinthani mawonekedwe amdima",
   "pageNavigation": "Kuyenda patsamba",
-  "lastUpdated": "Zasinthidwa komaliza"
+  "lastUpdated": "Zasinthidwa komaliza",
+  "viewFullPhoto": "Onani chithunzi chonse",
+  "moreFrom": "Zambiri kuchokera kwa {title}",
+  "filterLinks": "Sefani maulalo",
+  "noMatches": "Palibe maulalo ofanana.",
+  "slideLeft": "Silaidi yapita",
+  "slideRight": "Silaidi yotsatira",
+  "slideUp": "Kwerani mlingo umodzi",
+  "slideDown": "Tsikani mlingo umodzi",
+  "slideCount": "Silaidi {at} mwa {of}",
+  "linkedFrom": "Yalumikizidwa kuchokera ku",
+  "linksTo": "Imalumikiza ku",
+  "noLinks": "Palibe kanthu pakadali pano.",
+  "connections": "Maulumikizidwe"
 }

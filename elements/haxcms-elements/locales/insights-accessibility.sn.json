@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kuongorora mapeji akachengetwa nezvirongwa zvesaiti",
   "wcag22Caption": "Zvinodiwa zvekubudirira zveWCAG 2.2 AA",
   "fileMissing": "Faira harisipo",
-  "fileMissingReason": "Faira remufananidzo harina kuwanikwa pakero iyi. Riise muMafaira kana gadzirisa kero iri papeji."
+  "fileMissingReason": "Faira remufananidzo harina kuwanikwa pakero iyi. Riise muMafaira kana gadzirisa kero iri papeji.",
+  "captionsYoutubeNote": "mavhidhiyo ane mazwi ari pasi; tarisa anogadzirwa oga",
+  "captionsNotAsked": "haasati atsvagwa",
+  "noYoutube": "hapana mavhidhiyo eYouTube ekutsvaga"
 }

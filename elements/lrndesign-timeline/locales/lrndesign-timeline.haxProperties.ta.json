@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "காலவரிசைத் தலைப்பு",
-        "description": "காலவரிசைக்கான தலைப்பு."
+        "description": "காலவரிசைக்கான தலைப்பு.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "காலவரிசை விவரம்",
-        "description": "காலவரிசையை விவரிக்கும் விருப்ப உரை."
+        "description": "காலவரிசையை விவரிக்கும் விருப்ப உரை.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "காலவரிசை நிகழ்வுகள்",
-        "description": "காலவரிசையில் உள்ள நிகழ்வுகள்"
+        "description": "காலவரிசையில் உள்ள நிகழ்வுகள்",
+        "properties": [
+          {
+            "title": "நிகழ்வுத் தலைப்பு",
+            "description": "நிகழ்வுக்கான தலைப்பு.",
+            "property": "heading"
+          },
+          {
+            "title": "நிகழ்வு விவரங்கள்",
+            "description": "நிகழ்வின் விவரங்கள் அடங்கிய உடல் உரை.",
+            "property": "details"
+          },
+          {
+            "title": "நிகழ்வுப் படம்",
+            "description": "படத்தின் பாதை.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "நிகழ்வுப் படத்தின் மாற்று உரை",
+            "description": "படத்தின் மாற்று உரை (அணுகல்தன்மைக்காக).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "அழுத்த நிறம்",
-        "description": "விருப்ப அழுத்த நிறம்."
+        "description": "விருப்ப அழுத்த நிறம்.",
+        "property": "accentColor"
       }
     ]
   }

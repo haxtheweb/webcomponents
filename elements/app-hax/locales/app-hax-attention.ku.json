@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Daxistina malperê rawestiya",
   "jobProgress": "{title}: pêşveçûn",
   "nothingShownHidden": "Tiştek ne hewceyî bala te ye ({count} veşartî)",
-  "onlyNews": "Tiştek ne hewceyî bala te ye. Nû di Çi nû ye de: {count}"
+  "onlyNews": "Tiştek ne hewceyî bala te ye. Nû di Çi nû ye de: {count}",
+  "stalePages": "{count} rûpel {days} roj in nehatine tomarkirin",
+  "stalePagesOne": "1 rûpel {days} roj in nehatiye tomarkirin",
+  "brokenLinks": "{count} girêdanên derve êdî naxebitin",
+  "brokenLinksOne": "1 girêdana derve êdî naxebite"
 }

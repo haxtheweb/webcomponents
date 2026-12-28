@@ -152,6 +152,8 @@
   "typeForQuickActions": "Tipp '/' fir séier Aktiounen",
   "addBlockHere": "Hei e Block derbäisetzen (/)",
   "leaveEditingHint": "Beaarbechtung. Tab réckelt den Text an. Fir de Beaarbechtungsberäich ze verloossen, dréckt Escape an dann Tab.",
+  "blockAdded": "{block} derbäigesat",
+  "blocksAdded": "Derbäigesat Blocken: {count}",
   "uploadSuccessful": "Eroplueden erfollegräich!",
   "cantHandleLinkType": "Pardon, HAX weess nach net, wéi en mat där Zort Link ëmgoe soll.",
   "pickHowToPresent": "Wielt, wéi dësen {type} presentéiert gëtt",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Schabloun „{title}“ mat 1 Fichier gespäichert ({where})",
   "templateSavedInWithFiles": "Schabloun „{title}“ mat {count} Fichiere gespäichert ({where})",
   "templateSavedInWithoutFiles": "Schabloun „{title}“ gespäichert ({where}), awer net hir Fichieren: {message}",
-  "uploadTooLarge": "de Fichier huet {size} MB, an dëse Site hëlt Fichieren bis {max} MB"
+  "uploadTooLarge": "de Fichier huet {size} MB, an dëse Site hëlt Fichieren bis {max} MB",
+  "whatShouldHappenWithImages": "Wat soll mat dëse Biller geschéien?",
+  "imagesDropCancelled": "D'Biller goufen an d'Fichiere vun Ärem Site eropgelueden, mee net op d'Säit gesat.",
+  "noBlocksMatch": "Kee Block passt zu „{text}“",
+  "blocksShown": "Ugewise Blocken: {count}",
+  "openFolderTitle": "Dossier opmaachen",
+  "openFolder": "Dossier {name} opmaachen",
+  "folderEmpty": "Dësen Dossier ass eidel. Leet Fichieren uewen of, fir se hei eropzelueden.",
+  "folderFiles": "{n} Fichieren",
+  "uploadToFolder": "An den Dossier eroplueden"
 }

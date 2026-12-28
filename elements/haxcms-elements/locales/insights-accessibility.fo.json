@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kanningar av goymdu síðunum og stillingunum á heimasíðuni",
   "wcag22Caption": "WCAG 2.2 AA eydnukrøv",
   "fileMissing": "Fíla vantar",
-  "fileMissingReason": "Myndafílan varð ikki funnin á hesi adressu. Legg hana upp í Fílur ella rætta adressuna á síðuni."
+  "fileMissingReason": "Myndafílan varð ikki funnin á hesi adressu. Legg hana upp í Fílur ella rætta adressuna á síðuni.",
+  "captionsYoutubeNote": "video við undirtekstum; kanna tey sjálvvirknu",
+  "captionsNotAsked": "ikki sligin upp enn",
+  "noYoutube": "eingi YouTube-video at slá upp"
 }

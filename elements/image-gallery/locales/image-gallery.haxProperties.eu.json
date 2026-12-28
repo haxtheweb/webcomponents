@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Irudi galeria",
-    "description": "Irudiak sare, harlangaitz edo diapositiba aurkezpen diseinuetan aurkezten dituen galeria."
+    "description": "Irudiak sareta, mosaiko, errenkada oso edo diapositiba-aurkezpen diseinuetan erakusten dituen galeria."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Bistaratze modua",
         "description": "Nola aurkeztu irudiak galerian.",
         "options": {
           "grid": "Sarea",
           "masonry": "Harlangaitza",
+          "rows": "Errenkada osoak",
           "gallery": "Galeria"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Indize aktiboa",
-        "description": "Galeria moduan hasteko irudi aktiboaren indizea."
+        "description": "Galeria moduan hasteko irudi aktiboaren indizea.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Irudiak",
-        "description": "Galeriako irudiak. Hemen ez da editatzen: orriaren eskemak blokeak non jaregin daitezkeen jakiteko erabiltzen du."
+        "description": "Galeriako irudiak. Hemen ez da editatzen: orriaren eskemak blokeak non jaregin daitezkeen jakiteko erabiltzen du.",
+        "slot": ""
       }
     ]
   }

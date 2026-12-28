@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "সময়রেখার শিরোনাম",
-        "description": "টাইমলাইনের একটি শিরোনাম।"
+        "description": "টাইমলাইনের একটি শিরোনাম।",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "টাইমলাইনের বিবরণ",
-        "description": "টাইমলাইন বর্ণনাকারী ঐচ্ছিক টেক্সট।"
+        "description": "টাইমলাইন বর্ণনাকারী ঐচ্ছিক টেক্সট।",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "টাইমলাইনের ঘটনাবলি",
-        "description": "টাইমলাইনের ঘটনাগুলো"
+        "description": "টাইমলাইনের ঘটনাগুলো",
+        "properties": [
+          {
+            "title": "ঘটনার শিরোনাম",
+            "description": "ঘটনাটির শিরোনাম।",
+            "property": "heading"
+          },
+          {
+            "title": "ঘটনার বিবরণ",
+            "description": "ঘটনার বিস্তারিত সহ মূল লেখা।",
+            "property": "details"
+          },
+          {
+            "title": "ঘটনার ছবি",
+            "description": "ছবিটির পাথ।",
+            "property": "imagesrc"
+          },
+          {
+            "title": "ঘটনার ছবির Alt টেক্সট",
+            "description": "ছবির alt টেক্সট (অ্যাক্সেসিবিলিটির জন্য)।",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "অ্যাকসেন্ট রং",
-        "description": "একটি ঐচ্ছিক অ্যাকসেন্ট রং।"
+        "description": "একটি ঐচ্ছিক অ্যাকসেন্ট রং।",
+        "property": "accentColor"
       }
     ]
   }

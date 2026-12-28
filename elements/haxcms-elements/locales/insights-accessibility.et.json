@@ -107,5 +107,8 @@
   "wcagChecksHint": "Salvestatud lehtede ja saidi seadete kontrollid",
   "wcag22Caption": "WCAG 2.2 AA edukriteeriumid",
   "fileMissing": "Fail puudub",
-  "fileMissingReason": "Pildifaili sellelt aadressilt ei leitud. Laadi see üles jaotises Failid või paranda aadress lehel."
+  "fileMissingReason": "Pildifaili sellelt aadressilt ei leitud. Laadi see üles jaotises Failid või paranda aadress lehel.",
+  "captionsYoutubeNote": "subtiitritega videot; kontrolli automaatseid",
+  "captionsNotAsked": "pole veel järele vaadatud",
+  "noYoutube": "järele vaadatavaid YouTube'i videoid pole"
 }

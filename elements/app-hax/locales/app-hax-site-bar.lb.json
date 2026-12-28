@@ -56,5 +56,7 @@
   "siteArchived": "Site archivéiert: {title}",
   "restoreSiteTitle": "{title} erëmhierstellen?",
   "restoreSiteMessage": "{title} kënnt zréck bei Är aktiv Siten.",
-  "restoreSiteConfirm": "Site erëmhierstellen"
+  "restoreSiteConfirm": "Site erëmhierstellen",
+  "changeAddress": "Adress änneren",
+  "siteAddressChanged": "Adress geännert: {title}"
 }

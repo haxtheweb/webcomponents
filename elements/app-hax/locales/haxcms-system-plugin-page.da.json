@@ -36,5 +36,9 @@
   "close": "Luk",
   "levelInfo": "Info",
   "levelWarn": "Advarsel",
-  "levelError": "Fejl"
+  "levelError": "Fejl",
+  "leaveTitle": "Forlad siden med ændringer, der ikke er gemt?",
+  "leaveText": "Det, du har ændret på denne skærm, er ikke gemt.",
+  "stay": "Bliv",
+  "discardAndLeave": "Kassér ændringer"
 }

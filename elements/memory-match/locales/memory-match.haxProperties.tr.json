@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Başlık",
-        "description": "Başlıkta gösterilen yönerge, örneğin: Terimi göreviyle eşleştirin."
+        "description": "Başlıkta gösterilen yönerge, örneğin: Terimi göreviyle eşleştirin.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Çiftler",
-        "description": "Her çift birbirine ait iki karttır, genellikle bir terim ve anlamı. Bir tarafın metne, görsele veya ikisine birden ihtiyacı vardır."
+        "description": "Her çift birbirine ait iki karttır, genellikle bir terim ve anlamı. Bir tarafın metne, görsele veya ikisine birden ihtiyacı vardır.",
+        "properties": [
+          {
+            "title": "Birinci kartın metni",
+            "description": "Örneğin terim.",
+            "property": "a"
+          },
+          {
+            "title": "Birinci kartın görseli",
+            "description": "İsteğe bağlı küçük görsel.",
+            "property": "aImage"
+          },
+          {
+            "title": "Birinci kartın görsel açıklaması",
+            "description": "Görselin alternatif metni. Kartta metin yoksa gereklidir.",
+            "property": "aAlt"
+          },
+          {
+            "title": "İkinci kartın metni",
+            "description": "Örneğin anlamı.",
+            "property": "b"
+          },
+          {
+            "title": "İkinci kartın görseli",
+            "description": "İsteğe bağlı küçük görsel.",
+            "property": "bImage"
+          },
+          {
+            "title": "İkinci kartın görsel açıklaması",
+            "description": "Görselin alternatif metni. Kartta metin yoksa gereklidir.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Vurgu rengi",
-        "description": "Başlık etiketi, kart arkaları ve düğme için isteğe bağlı renk."
+        "description": "Başlık etiketi, kart arkaları ve düğme için isteğe bağlı renk.",
+        "property": "accentColor"
       }
     ]
   }

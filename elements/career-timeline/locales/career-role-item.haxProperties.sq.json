@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Titulli"
+        "title": "Titulli",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Data e fillimit"
+        "title": "Data e fillimit",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Data e mbarimit (opsionale)"
+        "title": "Data e mbarimit (opsionale)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Aftësitë e lidhura",
-        "description": "Zgjidh butonin + për të filluar shtimin e aftësive"
+        "description": "Zgjidh butonin + për të filluar shtimin e aftësive",
+        "properties": [
+          {
+            "title": "Aftësia",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

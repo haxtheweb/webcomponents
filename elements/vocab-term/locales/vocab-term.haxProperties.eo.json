@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termino",
-        "description": "La vorto aŭ frazo, kiun legantoj alklakas por vidi ĝian difinon."
+        "description": "La vorto aŭ frazo, kiun legantoj alklakas por vidi ĝian difinon.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Difino",
-        "description": "Difino montrata kiam oni klakas la terminon."
+        "description": "Difino montrata kiam oni klakas la terminon.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Ŝprucfenestreto",
-        "description": "Montri la difinon en ŝprucfenestreto anstataŭ enlinie."
+        "description": "Montri la difinon en ŝprucfenestreto anstataŭ enlinie.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Ligiloj",
-        "description": "Listo de kompletigaj ligiloj asociitaj kun ĉi tiu termino."
+        "description": "Listo de kompletigaj ligiloj asociitaj kun ĉi tiu termino.",
+        "properties": [
+          {
+            "title": "Titolo de la ligilo",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

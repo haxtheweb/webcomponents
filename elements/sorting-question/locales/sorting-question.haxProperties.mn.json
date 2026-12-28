@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Асуулт",
-        "description": "Асуултын гарчиг."
+        "description": "Асуултын гарчиг.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Байршил",
         "description": "Жагсаалт: хариултууд мөрөөр давхарлагдана. Зургийн картууд: дараагийн мөр рүү шилждэг картын эгнээ, тус бүр өөрийн зураг болон өмнө / дараа зөөх товчтой.",
         "options": {
           "": "Жагсаалт",
           "cards": "Зургийн картууд"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Хариултууд",
-        "description": "Хариултын дараалал зөв дарааллыг тодорхойлно."
+        "description": "Хариултын дараалал зөв дарааллыг тодорхойлно.",
+        "properties": [
+          {
+            "title": "Хариулт",
+            "property": "label"
+          },
+          {
+            "title": "Зураг",
+            "description": "Энэ хариулттай хамт харуулах зураг.",
+            "property": "image"
+          },
+          {
+            "title": "Зургийн alt текст",
+            "description": "Зургийн орлуулах текст.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Эвхэгдэх",
-        "description": "Энэ асуултыг нээгдэж, хаагддаг мөр хэлбэрээр харуулна. Нэгийг нь нээхэд хажууд байгаа бусад эвхэгдэх асуултууд хаагдана."
+        "description": "Энэ асуултыг нээгдэж, хаагддаг мөр хэлбэрээр харуулна. Нэгийг нь нээхэд хажууд байгаа бусад эвхэгдэх асуултууд хаагдана.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Эвхсэн байдлаар эхлэх",
-        "description": "Эвхэгдэх үед зөвхөн асуулт болон түүний төлөвийг харуулсан хаалттай мөр байдлаар эхэлнэ."
+        "description": "Эвхэгдэх үед зөвхөн асуулт болон түүний төлөвийг харуулсан хаалттай мөр байдлаар эхэлнэ.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Дүгнэх хэлбэр",
-        "description": "OER Schema: энэ үнэлгээний дүгнэх хэлбэр (жишээ нь оноо, үсэг, хувь, гүйцэтгэл)."
+        "description": "OER Schema: энэ үнэлгээний дүгнэх хэлбэр (жишээ нь оноо, үсэг, хувь, гүйцэтгэл).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Сургалтын зорилт",
-        "description": "OER Schema: энэ үнэлгээтэй холбоотой сургалтын зорилт."
+        "description": "OER Schema: энэ үнэлгээтэй холбоотой сургалтын зорилт.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Шалгалтын нэр",
-        "description": "Аналитикийн системд xAPI таних зорилгоор ашиглах шалгалтын нэр."
+        "description": "Аналитикийн системд xAPI таних зорилгоор ашиглах шалгалтын нэр.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Хичээл",
-        "description": "OER Schema: энэ үнэлгээг зориулсан хичээл."
+        "description": "OER Schema: энэ үнэлгээг зориулсан хичээл.",
+        "property": "forCourse"
       }
     ]
   }

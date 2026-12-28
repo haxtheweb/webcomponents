@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Sumber",
-        "description": "URL kanggo media iki."
+        "description": "URL kanggo media iki.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Irah-irahan",
-        "description": "Judhul sing ditampilake ing ngisor video."
+        "description": "Judhul sing ditampilake ing ngisor video.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Gambar poster",
-        "description": "URL gambar poster."
+        "description": "URL gambar poster.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Subtitle tertutup",
+        "description": "URL kanggo berkas teks terjemahan. Kanggo nambah basa liyane, kosongake iki, pilih maneh videone lan dhaptar saben berkas ing Trek teks.",
+        "property": "track"
+      },
+      {
         "title": "Trek teks",
-        "description": "Teks katutup, subjudhul, deskripsi, lan trek teks liyané kanggo video."
+        "description": "Teks katutup, subjudhul, deskripsi, lan trek teks liyané kanggo video.",
+        "properties": [
+          {
+            "title": "Berkas trek",
+            "description": "URL kanggo berkas trek (format WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Label",
+            "description": "Label kanggo trek (contoné, 'Inggris', 'Spanyol', 'Deskripsi Audio').",
+            "property": "label"
+          },
+          {
+            "title": "Kode basa",
+            "description": "Kode basa rong huruf (contoné, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Jinis trek",
+            "description": "Jinis trek teks.",
+            "options": {
+              "subtitles": "Subjudhul",
+              "captions": "Teks",
+              "descriptions": "Deskripsi",
+              "chapters": "Bab",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Wektu wiwitan",
-        "description": "Wiwiti video ing wektu tartamtu (detik)."
+        "description": "Wiwiti video ing wektu tartamtu (detik).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Wektu pungkasan",
-        "description": "Mungkasi video ing wektu tartamtu (detik), mbutuhake wektu wiwitan."
+        "description": "Mungkasi video ing wektu tartamtu (detik), mbutuhake wektu wiwitan.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Aktifake mode sinau",
-        "description": "Mateni maju cepet lan mundur."
+        "description": "Mateni maju cepet lan mundur.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Busak tombol bukak ing YouTube",
-        "description": "Mbusak tombol kanggo mbukak video ing YouTube."
+        "description": "Mbusak tombol kanggo mbukak video ing YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Lebokake link kanggo mbagekake?",
-        "description": "Nyedhiyakake link kanggo mbagekake video."
+        "description": "Nyedhiyakake link kanggo mbagekake video.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Dhelikake cap wektu",
-        "description": "Dhelikake cap wektu ing transkrip."
+        "description": "Dhelikake cap wektu ing transkrip.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Dhelikake Transkrip",
-        "description": "Dhelikake transkrip kanthi gawan."
+        "description": "Dhelikake transkrip kanthi gawan.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Trek Deskripsi Audio",
-        "description": "URL menyang trek deskripsi audio (berkas MP3) sing nyritakake unsur visual."
+        "description": "URL menyang trek deskripsi audio (berkas MP3) sing nyritakake unsur visual.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Werna aksen",
-        "description": "(ora dianjurake) Pilih warna aksen kanggo pamuter."
+        "description": "(ora dianjurake) Pilih warna aksen kanggo pamuter.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Nuduhake apa nggunakake CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Idini puter ing latar mburi",
-        "description": "Terus muter nalika tab browser ilang fokus."
+        "description": "Terus muter nalika tab browser ilang fokus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Tema peteng kanggo transkrip",
-        "description": "Aktifake tema peteng kanggo transkrip."
+        "description": "Aktifake tema peteng kanggo transkrip.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Pateni Interaktif",
-        "description": "Pateni mode interaktif sing nggawe transkrip bisa diklik."
+        "description": "Pateni mode interaktif sing nggawe transkrip bisa diklik.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Basa",
-        "description": "Basa saka media."
+        "description": "Basa saka media.",
+        "property": "lang"
       }
     ]
   }

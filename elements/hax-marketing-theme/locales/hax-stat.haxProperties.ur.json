@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "کس عدد تک گننا ہے"
+        "title": "کس عدد تک گننا ہے",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "عدد سے پہلے"
+        "title": "عدد سے پہلے",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "عدد کے بعد"
+        "title": "عدد کے بعد",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "عدد کے بجائے الفاظ"
+        "title": "ہزار کا جداکار (مثلاً کوما)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "یہ کیا گنتا ہے"
+        "title": "عدد کے بجائے الفاظ",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud پر کہانی کا پتہ (stories/ee450a19)"
+        "title": "یہ کیا گنتا ہے",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud پر کہانی کا پتہ (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

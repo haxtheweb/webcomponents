@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Lista e çmimeve",
+    "description": "Gjërat dhe sa kushtojnë, të radhitura si një menu e shtypur."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titulli",
+        "description": "Emri i kësaj pjese të listës, si Pica.",
+        "property": "heading"
+      },
+      {
+        "title": "Rreshti nën titull",
+        "description": "Diçka që vlen për gjithçka në të, si Të gjitha picat janë 14 inç.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolonat",
+        "description": "Dy kolona në ekrane të gjera.",
+        "options": {
+          "1": "Një",
+          "2": "Dy"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

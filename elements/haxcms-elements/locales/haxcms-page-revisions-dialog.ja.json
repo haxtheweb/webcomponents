@@ -149,5 +149,10 @@
   "yesterday": "昨日",
   "restoreRecordedMessage": "ページの版を復元しました: {title}、{when} の版",
   "savedWithOtherPages": "他のページの変更と一緒に保存",
-  "pageNotInSite": "サイトにもう存在しないページ"
+  "pageNotInSite": "サイトにもう存在しないページ",
+  "opFile": "ファイルの変更",
+  "addedWordsOne": "+1 語",
+  "removedWordsOne": "−1 語",
+  "addedLinesOne": "+1 行",
+  "removedLinesOne": "−1 行"
 }

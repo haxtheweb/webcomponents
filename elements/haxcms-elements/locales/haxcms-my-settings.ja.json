@@ -15,5 +15,10 @@
   "discardCharacterTitle": "キャラクターの変更を破棄しますか?",
   "discardCharacterMessage": "キャラクターに保存されていない変更があります。今閉じると元のままになります。",
   "discardChanges": "変更を破棄",
-  "keepEditing": "編集を続ける"
+  "keepEditing": "編集を続ける",
+  "language": "言語",
+  "workbenchLanguage": "ワークベンチの言語",
+  "languageHelp": "ここで選択しない限り、ワークベンチはブラウザーの言語に従います。各サイトの言語は、そのサイトの SEO 設定で指定した言語のままです。",
+  "languageFollowing": "ブラウザーの言語に従っています。",
+  "useBrowserLanguage": "ブラウザーの言語を使う"
 }

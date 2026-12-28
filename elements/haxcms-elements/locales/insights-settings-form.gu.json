@@ -1,0 +1,9 @@
+{
+  "save": "સાચવો",
+  "saving": "સાચવી રહ્યા છે…",
+  "useDefaults": "ડિફૉલ્ટ વાપરો",
+  "saved": "સાચવ્યું",
+  "saveFailed": "આ સેટિંગ્સ સાચવી શકાઈ નથી.",
+  "wholeNumber": "{label}: {min} થી {max} સુધીની પૂર્ણ સંખ્યા",
+  "daysOption": "{n} દિવસ"
+}

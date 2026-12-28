@@ -138,5 +138,7 @@
   "undoAction": "Tendua: {action}",
   "undone": "Imetenduliwa: {action}",
   "unlockedPage": "{title} umefunguliwa",
-  "withSubpages": "pamoja na kurasa ndogo {count}"
+  "withSubpages": "pamoja na kurasa ndogo {count}",
+  "pageCountOne": "Ukurasa 1",
+  "unpublished": "Haijachapishwa"
 }

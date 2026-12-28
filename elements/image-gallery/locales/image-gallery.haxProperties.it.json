@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galleria immagini",
-    "description": "Una galleria che presenta le immagini in layout a griglia, a mosaico o a presentazione."
+    "description": "Una galleria che presenta le immagini in griglia, a mosaico, a righe piene o come presentazione."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Modalità di visualizzazione",
         "description": "Come presentare le immagini nella galleria.",
         "options": {
           "grid": "Griglia",
           "masonry": "Mosaico",
+          "rows": "Righe piene",
           "gallery": "Galleria"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Indice attivo",
-        "description": "Indice dell'immagine attiva da cui partire in modalità galleria."
+        "description": "Indice dell'immagine attiva da cui partire in modalità galleria.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Immagini",
-        "description": "Le immagini nella galleria. Non si modifica qui: la struttura della pagina lo usa per sapere quali blocchi possono esservi rilasciati."
+        "description": "Le immagini nella galleria. Non si modifica qui: la struttura della pagina lo usa per sapere quali blocchi possono esservi rilasciati.",
+        "slot": ""
       }
     ]
   }

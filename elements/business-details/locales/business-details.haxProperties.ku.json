@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Hûrgiliyên karsaziyê",
+    "description": "Demjimêr, navnîşan, telefon û girêdana siparîşê ya karsaziyeke biçûk. Carekê deyne binnivîsê û li her rûpelê xuya dibe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Navê karsaziyê",
+        "description": "Navê li ser tabelayê.",
+        "property": "name"
+      },
+      {
+        "title": "Cureyê karsaziyê",
+        "description": "Ji motorên lêgerînê re dibêje ka ew çi ye.",
+        "options": {
+          "LocalBusiness": "Karsaziya herêmî",
+          "Restaurant": "Xwaringeh",
+          "CafeOrCoffeeShop": "Kafe an qehwexane",
+          "Bakery": "Nanpêjxane",
+          "BarOrPub": "Bar an meyxane",
+          "Store": "Dikan",
+          "HairSalon": "Salona porê an berber",
+          "AutoRepair": "Tamîra otomobîlan",
+          "ExerciseGym": "Salona werzîşê an stûdyo",
+          "HomeAndConstructionBusiness": "Xizmetên malê",
+          "ProfessionalService": "Xizmeta pîşeyî"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Demjimêrên vekirinê",
+        "description": "Rojan, paşê saetan binivîse, di navbera wan de xalbêhnok: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Ji bo du vekirinan di rojekê de bêhnokê bi kar bîne.",
+        "property": "hours"
+      },
+      {
+        "title": "Herêma demê",
+        "description": "Cihê ku demjimêr lê têne hesibandin, wek America/New_York. Ji bo gotina ka niha vekirî ye tê bikaranîn.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Wek ku hatiye nivîsîn tê nîşandan, û dema were pêlkirin telefon dike.",
+        "property": "phone"
+      },
+      {
+        "title": "E-name",
+        "description": "Navnîşaneke ku mirov dikarin jê re binivîsin.",
+        "property": "email"
+      },
+      {
+        "title": "Navnîşana kolanê",
+        "description": "Hejmar û kolan.",
+        "property": "street"
+      },
+      {
+        "title": "Bajar",
+        "description": "Bajarok an bajar.",
+        "property": "city"
+      },
+      {
+        "title": "Eyalet an parêzgeh",
+        "description": "Wek ku li ser nameyan tê nivîsîn.",
+        "property": "region"
+      },
+      {
+        "title": "Koda postê",
+        "description": "ZIP an koda postê.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Girêdana siparîş an rezervasyonê",
+        "description": "Cihê ku mirov siparîş didin, cih diparêzin an qeyd dikin.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Nivîsa bişkoka siparîşê",
+        "description": "Wek Serhêl siparîş bide an Maseyekê veqetîne.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Girêdana nirxandinan",
+        "description": "Cihê ku mirov nirxandinên li ser te dixwînin û dinivîsin, wek rûpela te li Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Malpera nirxandinan",
+        "description": "Navê wê malperê, wek Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

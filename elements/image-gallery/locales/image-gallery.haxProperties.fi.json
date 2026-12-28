@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Kuvagalleria",
-    "description": "Galleria, joka esittää kuvat ruudukko-, tiili- tai diaesitysasettelussa."
+    "description": "Galleria, joka esittää kuvat ruudukkona, tiiliasetteluna, täysinä riveinä tai diaesityksenä."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Näyttötila",
         "description": "Miten kuvat esitetään galleriassa.",
         "options": {
           "grid": "Ruudukko",
           "masonry": "Tiiliasettelu",
+          "rows": "Täydet rivit",
           "gallery": "Galleria"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktiivinen indeksi",
-        "description": "Aktiivisen kuvan indeksi, josta galleriatila alkaa."
+        "description": "Aktiivisen kuvan indeksi, josta galleriatila alkaa.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Kuvat",
-        "description": "Gallerian kuvat. Ei muokata täällä: sivun jäsennys käyttää tätä tietääkseen, mitä lohkoja siihen voi pudottaa."
+        "description": "Gallerian kuvat. Ei muokata täällä: sivun jäsennys käyttää tätä tietääkseen, mitä lohkoja siihen voi pudottaa.",
+        "slot": ""
       }
     ]
   }

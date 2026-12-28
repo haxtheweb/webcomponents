@@ -56,5 +56,7 @@
   "siteArchived": "Sait arhiveeritud: {title}",
   "restoreSiteTitle": "Kas taastada {title}?",
   "restoreSiteMessage": "{title} naaseb sinu aktiivsete saitide hulka.",
-  "restoreSiteConfirm": "Taasta sait"
+  "restoreSiteConfirm": "Taasta sait",
+  "changeAddress": "Muuda aadressi",
+  "siteAddressChanged": "Aadress muudetud: {title}"
 }

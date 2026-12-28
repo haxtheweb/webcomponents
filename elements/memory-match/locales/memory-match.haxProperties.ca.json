@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Títol",
-        "description": "La consigna que es mostra a la capçalera, per exemple: Relaciona el terme amb la seva funció."
+        "description": "La consigna que es mostra a la capçalera, per exemple: Relaciona el terme amb la seva funció.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Parelles",
-        "description": "Cada parella són dues cartes que van juntes, normalment un terme i el seu significat. Un costat necessita text, una imatge o tots dos."
+        "description": "Cada parella són dues cartes que van juntes, normalment un terme i el seu significat. Un costat necessita text, una imatge o tots dos.",
+        "properties": [
+          {
+            "title": "Text de la primera carta",
+            "description": "Per exemple, el terme.",
+            "property": "a"
+          },
+          {
+            "title": "Imatge de la primera carta",
+            "description": "Imatge petita opcional.",
+            "property": "aImage"
+          },
+          {
+            "title": "Descripció de la imatge de la primera carta",
+            "description": "Text alternatiu per a la imatge. Necessari quan la carta no té text.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Text de la segona carta",
+            "description": "Per exemple, el significat.",
+            "property": "b"
+          },
+          {
+            "title": "Imatge de la segona carta",
+            "description": "Imatge petita opcional.",
+            "property": "bImage"
+          },
+          {
+            "title": "Descripció de la imatge de la segona carta",
+            "description": "Text alternatiu per a la imatge. Necessari quan la carta no té text.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Color d'èmfasi",
-        "description": "Color opcional per a l'etiqueta de la capçalera, el revers de les cartes i el botó."
+        "description": "Color opcional per a l'etiqueta de la capçalera, el revers de les cartes i el botó.",
+        "property": "accentColor"
       }
     ]
   }

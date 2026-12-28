@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "İşletme saatleri",
+    "description": "Şu anda açık mı ve haftalık saatler. İşletme bilgileri bloğunu izler."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Başlık",
+        "description": "Saatlerin üstünde gösterilir.",
+        "property": "heading"
+      },
+      {
+        "title": "Yalnızca şu an açık veya kapalı",
+        "description": "Haftayı gösterme.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

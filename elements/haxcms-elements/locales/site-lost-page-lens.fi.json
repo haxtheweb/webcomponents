@@ -13,5 +13,10 @@
   "sendHelpSite": "Avaa uuden ilmoituksen tämän sivuston repositorioon. Voit tarkistaa sen ennen lähettämistä.",
   "sendHelpHax": "Avaa uuden ilmoituksen kohteeseen haxtheweb/issues. Voit tarkistaa sen ennen lähettämistä.",
   "already": "Jo ilmoitettu?",
-  "picked": "Valittu: {what}"
+  "picked": "Valittu: {what}",
+  "move": "Siirrä tätä paneelia",
+  "moveHelp": "Siirrä vetämällä. Myös nuolinäppäimet siirtävät; Home palauttaa paikalleen.",
+  "collapse": "Kutista tämä paneeli",
+  "expand": "Laajenna tämä paneeli",
+  "lensesOff": "Linssit ovat pois päältä, joten sivu toimii tavalliseen tapaan. Ota linssit käyttöön poimiaksesi sivun osia."
 }

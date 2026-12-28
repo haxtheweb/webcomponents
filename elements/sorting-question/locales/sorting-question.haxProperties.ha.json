@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Tambaya",
-        "description": "Taken tambaya."
+        "description": "Taken tambaya.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Shimfiɗa",
         "description": "Jeri: amsoshi a jere a layuka. Katunan hoto: jerin katuna da ke naɗewa, kowanne da hotonsa da maɓallan matsawa gaba / baya.",
         "options": {
           "": "Jeri",
           "cards": "Katunan hoto"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Amsoshi",
-        "description": "Tsarin amsoshi ne ke ƙayyade jerin da ya dace."
+        "description": "Tsarin amsoshi ne ke ƙayyade jerin da ya dace.",
+        "properties": [
+          {
+            "title": "Amsa",
+            "property": "label"
+          },
+          {
+            "title": "Hoto",
+            "description": "Hoton da ake nunawa tare da wannan amsar.",
+            "property": "image"
+          },
+          {
+            "title": "Madadin rubutun hoto",
+            "description": "Rubutun madadi na hoton.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Mai naɗewa",
-        "description": "Nuna wannan tambayar a matsayin layi da ke buɗewa da rufewa. Buɗe ɗaya yana rufe sauran tambayoyin masu naɗewa da ke kusa da ita."
+        "description": "Nuna wannan tambayar a matsayin layi da ke buɗewa da rufewa. Buɗe ɗaya yana rufe sauran tambayoyin masu naɗewa da ke kusa da ita.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Fara a naɗe",
-        "description": "Idan mai naɗewa ne, zai fara a matsayin layi rufaffe da ke nuna tambayar da matsayinta kawai."
+        "description": "Idan mai naɗewa ne, zai fara a matsayin layi rufaffe da ke nuna tambayar da matsayinta kawai.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Tsarin maki",
-        "description": "OER Schema: tsarin maki na wannan tantancewa (misali maki, harafi, kashi, kammalawa)."
+        "description": "OER Schema: tsarin maki na wannan tantancewa (misali maki, harafi, kashi, kammalawa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Manufar koyo",
-        "description": "OER Schema: manufar koyo da ke da alaƙa da wannan tantancewa."
+        "description": "OER Schema: manufar koyo da ke da alaƙa da wannan tantancewa.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Sunan jarrabawa",
-        "description": "Sunan jarrabawa da ake amfani da shi don gano xAPI a tsarin nazari."
+        "description": "Sunan jarrabawa da ake amfani da shi don gano xAPI a tsarin nazari.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kwas",
-        "description": "OER Schema: kwas ɗin da aka yi wannan tantancewa domin sa."
+        "description": "OER Schema: kwas ɗin da aka yi wannan tantancewa domin sa.",
+        "property": "forCourse"
       }
     ]
   }

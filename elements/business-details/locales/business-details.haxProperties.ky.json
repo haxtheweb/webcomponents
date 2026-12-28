@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Бизнес маалыматы",
+    "description": "Чакан бизнестин иш убактысы, дареги, телефону жана буйрутма шилтемеси. Аны төмөнкү колонтитулга бир жолу койсоңуз, ар бир баракта көрсөтүлөт."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Бизнестин аты",
+        "description": "Маңдайчадагы аталыш.",
+        "property": "name"
+      },
+      {
+        "title": "Бизнестин түрү",
+        "description": "Издөө системаларына анын эмне экенин билдирет.",
+        "options": {
+          "LocalBusiness": "Жергиликтүү бизнес",
+          "Restaurant": "Ресторан",
+          "CafeOrCoffeeShop": "Кафе же кофейня",
+          "Bakery": "Наабайкана",
+          "BarOrPub": "Бар же паб",
+          "Store": "Дүкөн",
+          "HairSalon": "Чач тарач же сулуулук салону",
+          "AutoRepair": "Унаа оңдоо",
+          "ExerciseGym": "Спорт залы же студия",
+          "HomeAndConstructionBusiness": "Үй кызматтары",
+          "ProfessionalService": "Кесиптик кызмат"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Иш убактысы",
+        "description": "Адегенде күндөр, анан убакыт, жазуулардын ортосуна чекиттүү үтүр коюңуз: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Күнүнө эки жолу ачылса, үтүр колдонуңуз.",
+        "property": "hours"
+      },
+      {
+        "title": "Убакыт алкагы",
+        "description": "Иш убактысы эсептелген алкак, мисалы America/New_York. Азыр ачык же жабык экенин айтуу үчүн колдонулат.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Телефон",
+        "description": "Жазылгандай көрсөтүлөт, басканда чалат.",
+        "property": "phone"
+      },
+      {
+        "title": "Электрондук почта",
+        "description": "Адамдар кат жаза турган дарек.",
+        "property": "email"
+      },
+      {
+        "title": "Көчө дареги",
+        "description": "Үйдүн номери жана көчө.",
+        "property": "street"
+      },
+      {
+        "title": "Шаар",
+        "description": "Шаар же шаарча.",
+        "property": "city"
+      },
+      {
+        "title": "Штат же провинция",
+        "description": "Катка жазылгандай.",
+        "property": "region"
+      },
+      {
+        "title": "Почта индекси",
+        "description": "ZIP же почта индекси.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Буйрутма же брондоо шилтемеси",
+        "description": "Адамдар буйрутма берген же брондогон жер.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Буйрутма баскычынын тексти",
+        "description": "Мисалы, «Онлайн буйрутма берүү» же «Стол брондоо».",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Пикирлер шилтемеси",
+        "description": "Адамдар сиз тууралуу пикир окуп, калтыра турган жер, мисалы Google'дагы барагыңыз.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Пикирлер сайты",
+        "description": "Ал сайт кандай аталат, мисалы Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

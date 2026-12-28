@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Take",
-        "description": "Umarnin da ake nunawa a kai, misali: Haɗa kalmar da aikinta."
+        "description": "Umarnin da ake nunawa a kai, misali: Haɗa kalmar da aikinta.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Biyu-biyu",
-        "description": "Kowane biyu katuna biyu ne da suka dace da juna, galibi kalma da ma'anarta. Gefe yana buƙatar rubutu, hoto, ko duka biyu."
+        "description": "Kowane biyu katuna biyu ne da suka dace da juna, galibi kalma da ma'anarta. Gefe yana buƙatar rubutu, hoto, ko duka biyu.",
+        "properties": [
+          {
+            "title": "Rubutun kati na farko",
+            "description": "Misali kalmar.",
+            "property": "a"
+          },
+          {
+            "title": "Hoton kati na farko",
+            "description": "Ƙaramin hoto na zaɓi.",
+            "property": "aImage"
+          },
+          {
+            "title": "Bayanin hoton kati na farko",
+            "description": "Madadin rubutu na hoton. Ana buƙatarsa idan katin ba shi da rubutu.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Rubutun kati na biyu",
+            "description": "Misali ma'anar.",
+            "property": "b"
+          },
+          {
+            "title": "Hoton kati na biyu",
+            "description": "Ƙaramin hoto na zaɓi.",
+            "property": "bImage"
+          },
+          {
+            "title": "Bayanin hoton kati na biyu",
+            "description": "Madadin rubutu na hoton. Ana buƙatarsa idan katin ba shi da rubutu.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Launin ƙawa",
-        "description": "Launi na zaɓi don guntun kai, bayan katuna da maɓallin."
+        "description": "Launi na zaɓi don guntun kai, bayan katuna da maɓallin.",
+        "property": "accentColor"
       }
     ]
   }

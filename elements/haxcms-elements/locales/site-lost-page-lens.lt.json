@@ -13,5 +13,10 @@
   "sendHelpSite": "Atidaro naują problemą šios svetainės saugykloje. Prieš siųsdami galėsite ją peržiūrėti.",
   "sendHelpHax": "Atidaro naują problemą haxtheweb/issues. Prieš siųsdami galėsite ją peržiūrėti.",
   "already": "Jau pranešta?",
-  "picked": "Pasirinkta: {what}"
+  "picked": "Pasirinkta: {what}",
+  "move": "Perkelti šį skydelį",
+  "moveHelp": "Vilkite, kad perkeltumėte. Jį perkelia ir rodyklių klavišai; Home grąžina atgal.",
+  "collapse": "Suskleisti šį skydelį",
+  "expand": "Išskleisti šį skydelį",
+  "lensesOff": "Lęšiai išjungti, todėl puslapis veikia kaip įprasta. Įjunkite lęšius, kad galėtumėte rinktis puslapio dalis."
 }

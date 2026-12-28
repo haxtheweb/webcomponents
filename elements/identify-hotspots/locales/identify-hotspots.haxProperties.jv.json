@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Gambar",
-        "description": "Gambar sing digoleki siswa."
+        "description": "Gambar sing digoleki siswa.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Teks alternatif",
-        "description": "Nggambarake gambar kanggo wong sing ora bisa ndeleng. Ora tau ditampilake minangka judhul."
+        "description": "Nggambarake gambar kanggo wong sing ora bisa ndeleng. Ora tau ditampilake minangka judhul.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Judhul",
-        "description": "Judhul cendhak sing katon ing ndhuwur gambar."
+        "description": "Judhul cendhak sing katon ing ndhuwur gambar.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pitakon",
-        "description": "Apa sing kudu ditemokake siswa ing gambar."
+        "description": "Apa sing kudu ditemokake siswa ing gambar.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Wangsulan",
-        "description": "Saben wangsulan yaiku oval sing duwe jeneng ing gambar. Posisi lan ukuran yaiku persen saka gambar, diukur saka pojok kiwa ndhuwur. Nalika nyunting, saben wangsulan ditandhani garis ing gambar."
+        "description": "Saben wangsulan yaiku oval sing duwe jeneng ing gambar. Posisi lan ukuran yaiku persen saka gambar, diukur saka pojok kiwa ndhuwur. Nalika nyunting, saben wangsulan ditandhani garis ing gambar.",
+        "properties": [
+          {
+            "title": "Jeneng",
+            "description": "Diumumake nalika murid nemokake utawa milih area iki.",
+            "property": "label"
+          },
+          {
+            "title": "Kiwa (%)",
+            "description": "Pinggir kiwa area.",
+            "property": "x"
+          },
+          {
+            "title": "Ndhuwur (%)",
+            "description": "Pinggir ndhuwur area.",
+            "property": "y"
+          },
+          {
+            "title": "Amba (%)",
+            "description": "Sepira ambane area.",
+            "property": "width"
+          },
+          {
+            "title": "Dhuwur (%)",
+            "description": "Sepira dhuwure area.",
+            "property": "height"
+          },
+          {
+            "title": "Hotspot sing kudu digoleki",
+            "description": "Urip: murid kudu nemokake area iki. Mati: pengecoh sing nduwe jeneng lan diitung luput.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Upaya",
-        "description": "Kaping pira siswa bisa nyoba. 0 tegese tanpa wates."
+        "description": "Kaping pira siswa bisa nyoba. 0 tegese tanpa wates.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Luput sing diidini",
-        "description": "Pira luput sing mungkasi upaya. 0 tegese tanpa wates, lan siswa entuk tombol Rampung."
+        "description": "Pira luput sing mungkasi upaya. 0 tegese tanpa wates, lan siswa entuk tombol Rampung.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Bisa dilempit",
-        "description": "Tampilake pitakon iki minangka baris sing bisa dibukak lan ditutup. Mbukak siji nutup pitakon lempitan liyane ing sandhinge."
+        "description": "Tampilake pitakon iki minangka baris sing bisa dibukak lan ditutup. Mbukak siji nutup pitakon lempitan liyane ing sandhinge.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Wiwiti kalempit",
-        "description": "Yen bisa dilempit, wiwiti minangka baris ketutup sing mung nampilake pitakon lan statuse."
+        "description": "Yen bisa dilempit, wiwiti minangka baris ketutup sing mung nampilake pitakon lan statuse.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format biji",
-        "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung)."
+        "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tujuan sinau",
-        "description": "OER Schema: tujuan sinau sing gegandhengan karo penilaian iki."
+        "description": "OER Schema: tujuan sinau sing gegandhengan karo penilaian iki.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jeneng kuis",
-        "description": "Jeneng kuis sing dikirim kanggo dienggo ing lingkungan xAPI kanggo identifikasi item iki"
+        "description": "Jeneng kuis sing dikirim kanggo dienggo ing lingkungan xAPI kanggo identifikasi item iki",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus sing dituju penilaian iki."
+        "description": "OER Schema: kursus sing dituju penilaian iki.",
+        "property": "forCourse"
       }
     ]
   }

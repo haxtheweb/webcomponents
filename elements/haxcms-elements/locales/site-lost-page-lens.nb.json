@@ -13,5 +13,10 @@
   "sendHelpSite": "Åpner en ny sak i dette nettstedets kodelager. Du kan se gjennom den før den sendes.",
   "sendHelpHax": "Åpner en ny sak i haxtheweb/issues. Du kan se gjennom den før den sendes.",
   "already": "Allerede rapportert?",
-  "picked": "Valgt: {what}"
+  "picked": "Valgt: {what}",
+  "move": "Flytt dette panelet",
+  "moveHelp": "Dra for å flytte. Piltastene flytter det også; Home setter det tilbake.",
+  "collapse": "Skjul dette panelet",
+  "expand": "Utvid dette panelet",
+  "lensesOff": "Linsene er av, så siden virker som vanlig. Slå på linsene for å velge deler av siden."
 }

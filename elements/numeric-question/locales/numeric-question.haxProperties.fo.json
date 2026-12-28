@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Spurningur",
-        "description": "Hvat lesandi verða spurd. Skriva eitt variabulnavn millum klombrur, sum {d}, fyri at vísa virðið."
+        "description": "Hvat lesandi verða spurd. Skriva eitt variabulnavn millum klombrur, sum {d}, fyri at vísa virðið.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Eind",
-        "description": "Víst sum tekstur við síðuna av svarteiginum, til dømis km/h."
+        "description": "Víst sum tekstur við síðuna av svarteiginum, til dømis km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Svar",
-        "description": "Rætta talið. Lat vera tómt, tá ið ein formul roknar svarið út."
+        "description": "Rætta talið. Lat vera tómt, tá ið ein formul roknar svarið út.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formul",
-        "description": "Roknar svarið út frá variablunum, til dømis d / (t / 60). Kann brúka + - * / ^, klombrur, sqrt() og abs(). Brúktur í staðin fyri svarið, tá ið hann er settur."
+        "description": "Roknar svarið út frá variablunum, til dømis d / (t / 60). Kann brúka + - * / ^, klombrur, sqrt() og abs(). Brúktur í staðin fyri svarið, tá ið hann er settur.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Variablar",
-        "description": "Tøl, sum formulurin og spurningurin brúka. Hvørt tekur eitt virði millum lægsta og hægsta, í stigum."
+        "description": "Tøl, sum formulurin og spurningurin brúka. Hvørt tekur eitt virði millum lægsta og hægsta, í stigum.",
+        "properties": [
+          {
+            "title": "Navn",
+            "description": "Bókstavir, tøl og undirstrikur, sum byrja við einum bókstavi.",
+            "property": "name"
+          },
+          {
+            "title": "Lægst",
+            "property": "min"
+          },
+          {
+            "title": "Hægst",
+            "property": "max"
+          },
+          {
+            "title": "Stig",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Frávik",
-        "description": "Hvussu langt frá rætta svarinum enn telur. 0 merkir neyvt, ella rundað til desimalarnar niðanfyri."
+        "description": "Hvussu langt frá rætta svarinum enn telur. 0 merkir neyvt, ella rundað til desimalarnar niðanfyri.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Fráviksslag",
         "description": "Ítøkiligt: plus ella minus frávikið. Prosent: plus ella minus tað prosentið av rætta svarinum.",
         "options": {
           "absolute": "Ítøkiligt",
           "percent": "Prosent"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Desimalar",
-        "description": "Lesandi verða biðin um at runda til so nógvar desimalar, og svarið verður víst rundað til tað. Lat vera tómt fyri onga runding."
+        "description": "Lesandi verða biðin um at runda til so nógvar desimalar, og svarið verður víst rundað til tað. Lat vera tómt fyri onga runding.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Royndir",
-        "description": "Hvussu nógvar ferðir ein lesandi kann kanna. 0 merkir óavmarkað."
+        "description": "Hvussu nógvar ferðir ein lesandi kann kanna. 0 merkir óavmarkað.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nýggj tøl við hvørja roynd",
-        "description": "Drag nýggj variabulvirði hvørja ferð ein lesandi roynir aftur. Fyrra svarið verður tá ikki víst, tá ið tey koma aftur, bert hvørt tey høvdu rætt."
+        "description": "Drag nýggj variabulvirði hvørja ferð ein lesandi roynir aftur. Fyrra svarið verður tá ikki víst, tá ið tey koma aftur, bert hvørt tey høvdu rætt.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Kann leggjast saman",
-        "description": "Vís henda spurningin sum eina røð, ið letst upp og aftur. At lata ein upp letur hinar samanleggjandi spurningarnar við síðuna av aftur."
+        "description": "Vís henda spurningin sum eina røð, ið letst upp og aftur. At lata ein upp letur hinar samanleggjandi spurningarnar við síðuna av aftur.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Byrja samanlagt",
-        "description": "Tá ið hann kann leggjast saman, byrja sum ein afturlatin røð, ið bert vísir spurningin og støðuna."
+        "description": "Tá ið hann kann leggjast saman, byrja sum ein afturlatin røð, ið bert vísir spurningin og støðuna.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navn á spurnarkappingini",
-        "description": "Navn á spurnarkapping, brúkt til xAPI-eyðmerking í greiningarkervum."
+        "description": "Navn á spurnarkapping, brúkt til xAPI-eyðmerking í greiningarkervum.",
+        "property": "quizName"
       }
     ]
   }

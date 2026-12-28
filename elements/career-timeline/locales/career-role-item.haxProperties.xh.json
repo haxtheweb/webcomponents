@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Isihloko"
+        "title": "Isihloko",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Umhla wokuQala"
+        "title": "Umhla wokuQala",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Umhla wokuGqibela (Akunyanzelekanga)"
+        "title": "Umhla wokuGqibela (Akunyanzelekanga)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Izakhono eziNxulumeneyo",
-        "description": "Khetha iqhosha elithi + ukuqala ukongeza izakhono"
+        "description": "Khetha iqhosha elithi + ukuqala ukongeza izakhono",
+        "properties": [
+          {
+            "title": "Isakhono",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

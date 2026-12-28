@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Eingabeart",
         "description": "Wie Lernende angeben, wie es für sie läuft. Beide verwenden eine Skala von 0 bis 4 (Note: F=0, D=1, C=2, B=3, A=4; Stimmung: sehr schlecht=0 bis großartig=4).",
         "options": {
           "grade": "Buchstabennote",
           "mood": "Stimmung"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Frage",
-        "description": "Frage an die Lernenden. Leer lassen, um den Standard für die Eingabeart zu verwenden."
+        "description": "Frage an die Lernenden. Leer lassen, um den Standard für die Eingabeart zu verwenden.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Impulse",
-        "description": "Rückmeldung, die für einen Bereich von Antworten angezeigt wird. Es wird der erste passende Bereich verwendet."
+        "description": "Rückmeldung, die für einen Bereich von Antworten angezeigt wird. Es wird der erste passende Bereich verwendet.",
+        "properties": [
+          {
+            "title": "Mindestwert",
+            "description": "Niedrigste Antwort (0 bis 4), für die dieser Denkanstoß gilt. Leer lassen für keine Untergrenze.",
+            "property": "minValue"
+          },
+          {
+            "title": "Höchstwert",
+            "description": "Höchste Antwort (0 bis 4), für die dieser Denkanstoß gilt. Leer lassen für keine Obergrenze.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Denkanstoß",
+            "description": "Feedback oder Vorschlag, der den Studierenden angezeigt wird.",
+            "property": "nudge"
+          },
+          {
+            "title": "Link",
+            "description": "Optionale Seite zum Wiederholen, etwa node/15 oder eine vollständige URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

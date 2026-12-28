@@ -6,5 +6,7 @@
   "exitFullScreen": "전체 화면 종료",
   "notSupported": "웹 브라우저가 PDF 파일을 표시하도록 설정되어 있지 않은 것 같습니다. 걱정하지 마세요.",
   "notSupportedLink": "여기를 클릭하여 PDF 파일을 다운로드하세요.",
-  "download": "다운로드"
+  "download": "다운로드",
+  "opensOutside": "이 PDF는 별도의 페이지에서 열립니다.",
+  "openPdf": "PDF 열기"
 }

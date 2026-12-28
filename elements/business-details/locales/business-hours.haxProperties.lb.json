@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ëffnungszäite vum Geschäft",
+    "description": "Ob elo op ass, an d'Woch. Folgt dem Block „Geschäftsdetailer“."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Iwwerschrëft",
+        "description": "Gëtt iwwer den Ëffnungszäiten ugewisen.",
+        "property": "heading"
+      },
+      {
+        "title": "Nëmmen elo op oder zou",
+        "description": "D'Woch ewechloossen.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

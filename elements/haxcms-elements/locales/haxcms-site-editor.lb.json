@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "D'Ännerungen, déi dëse Browser fir {title} gehal huet, ginn ewechgeholl. Déi gespäichert Säit bleift wéi se ass.",
   "keptEditsDiscarded": "Déi net gespäichert Ännerungen un {title} verworf",
   "pageNotSaved": "Dës Säit gouf net gespäichert: de Server konnt se net späicheren. Är Ännerunge ginn an dësem Browser gehal.",
-  "pageNotSavedReason": "Dës Säit gouf net gespäichert: {reason} Är Ännerunge ginn an dësem Browser gehal."
+  "pageNotSavedReason": "Dës Säit gouf net gespäichert: {reason} Är Ännerunge ginn an dësem Browser gehal.",
+  "createdPages": "{count} Säiten erstallt",
+  "pageMovedUp": "Säit no uewe verréckelt",
+  "pageMovedDown": "Säit no ënne verréckelt",
+  "pageMovedIn": "Säit een Niveau no banne verréckelt",
+  "pageMovedOut": "Säit een Niveau no baussen verréckelt",
+  "pageMoved": "Säit verréckelt",
+  "regionsNotShown": "{theme} weist dës Regiounen net: {regions}. Wat dran ass, bleift erhalen a gëtt an engem Thema, dat se huet, erëm ugewisen.",
+  "seeRegions": "Regioune weisen"
 }

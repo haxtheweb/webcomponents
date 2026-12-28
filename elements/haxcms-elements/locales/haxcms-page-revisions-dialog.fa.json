@@ -149,5 +149,10 @@
   "yesterday": "دیروز",
   "restoreRecordedMessage": "بازنگری صفحه بازیابی شد: {title}، نسخهٔ {when}",
   "savedWithOtherPages": "همراه با تغییرات صفحه‌های دیگر ذخیره شد",
-  "pageNotInSite": "صفحه‌ای که دیگر در سایت نیست"
+  "pageNotInSite": "صفحه‌ای که دیگر در سایت نیست",
+  "opFile": "تغییر فایل",
+  "addedWordsOne": "۱ واژه افزوده",
+  "removedWordsOne": "۱ واژه حذف",
+  "addedLinesOne": "۱ خط افزوده",
+  "removedLinesOne": "۱ خط حذف"
 }

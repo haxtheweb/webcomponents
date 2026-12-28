@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Изображение",
-        "description": "Добавить изображение к отзыву."
+        "description": "Добавить изображение к отзыву.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Полное имя",
-        "description": "Имя автора отзыва."
+        "description": "Имя автора отзыва.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Должность",
-        "description": "Должность человека."
+        "description": "Должность человека.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Цитата",
-        "description": "Цитата автора отзыва."
+        "description": "Цитата автора отзыва.",
+        "slot": ""
+      },
+      {
+        "title": "Звёзды",
+        "description": "Сколько звёзд поставил человек, от 1 до 5. Оставьте пустым, чтобы не показывать.",
+        "property": "rating"
+      },
+      {
+        "title": "Откуда взято",
+        "description": "Сайт или издание, откуда взята цитата.",
+        "property": "source"
+      },
+      {
+        "title": "Ссылка на оригинал",
+        "description": "Адрес, где цитата была впервые опубликована.",
+        "property": "link"
       }
     ]
   }

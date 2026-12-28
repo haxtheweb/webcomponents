@@ -21,5 +21,6 @@
   "demoSaved": "{region} salvatu in sta dimustrazione. Nunda ùn hè mandatu.",
   "saveFailed": "{region} ùn hè micca statu salvatu: {reason}",
   "nameRequired": "Ogni pezzu di cuntenutu hà bisognu d'un nome.",
-  "hiddenUnreadable": "u cuntenutu chì sta pagina ùn mostra micca ùn s'hè pussutu leghje per mantene u so postu"
+  "hiddenUnreadable": "u cuntenutu chì sta pagina ùn mostra micca ùn s'hè pussutu leghje per mantene u so postu",
+  "noConnection": "u servitore ùn hà micca pussutu esse ghjuntu. Verificate a vostra cunnessione, po arregistrate torna."
 }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kipengee cha orodha ya bei",
+    "description": "Kitu kimoja na gharama yake."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Jina",
+        "description": "Kinavyoitwa.",
+        "property": "name"
+      },
+      {
+        "title": "Bei",
+        "description": "Jinsi inavyopaswa kusomeka: $14, kuanzia $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Dokezo",
+        "description": "Maneno mafupi baada ya jina, kama vile bila nyama au yenye pilipili.",
+        "property": "note"
+      },
+      {
+        "title": "Imeisha",
+        "description": "Kinabaki mahali pake kwenye orodha, kikiwa kimekatwa kwa mstari.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

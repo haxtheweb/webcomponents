@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Nā loiloi ʻoihana",
+    "description": "Nā mea a nā mea kūʻai i ʻōlelo ai, ʻaoʻao ma ka ʻaoʻao, me ka loulou i kāu mau loiloi a pau. Hahai i ka poloka Nā kikoʻī ʻoihana."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Poʻo",
+        "description": "Hōʻike ʻia ma luna o nā loiloi.",
+        "property": "heading"
+      }
+    ]
+  }
+}

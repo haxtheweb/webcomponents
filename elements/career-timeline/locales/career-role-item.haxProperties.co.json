@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Titulu"
+        "title": "Titulu",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Data d'iniziu"
+        "title": "Data d'iniziu",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Data di fine (facultativa)"
+        "title": "Data di fine (facultativa)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Cumpetenze assuciate",
-        "description": "Selezziunate u buttone + per cumincià à aghjunghje cumpetenze"
+        "description": "Selezziunate u buttone + per cumincià à aghjunghje cumpetenze",
+        "properties": [
+          {
+            "title": "Cumpetenza",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

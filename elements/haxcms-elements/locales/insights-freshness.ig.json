@@ -87,5 +87,13 @@
   "remindersText": "Ihe ncheta maka ibe a na-emetụbeghị aka n'ime ụbọchị {days}.",
   "remindersTextYear": "Ihe ncheta maka ibe a na-emetụbeghị aka n'ime otu afọ.",
   "timelineDatesHint": "Site n'oge e mere ibe ọ bụla na oge ikpeazụ a gbanwere ya",
-  "noDatedChanges": "Enweghị mgbanwe nwere ụbọchị ka"
+  "noDatedChanges": "Enweghị mgbanwe nwere ụbọchị ka",
+  "needsServer": "Chọrọ sava",
+  "remindersHelp": "Mgbịrịgba dị n'oche ọrụ gị na-agwa gị mgbe echekwabeghị ibe e bipụtara ruo ogologo oge a.",
+  "remindLabel": "Chetara m banyere ibe echekwabeghị ruo",
+  "remindOff": "Ọ dịghị mgbe",
+  "remind90": "Ọnwa 3",
+  "remind180": "Ọnwa 6",
+  "remind365": "Otu afọ",
+  "remind730": "Afọ 2"
 }

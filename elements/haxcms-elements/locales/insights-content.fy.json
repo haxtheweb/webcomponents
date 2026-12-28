@@ -63,5 +63,10 @@
   "comingSoon": "Komt gau",
   "trendsTitle": "Trends",
   "trendsBody": "Wurden en siden troch de tiid, en wat der feroare is sûnt de lêste scan.",
-  "byTopPageHint": "Siden boppe-oan de opbou, mei alles dêrûnder"
+  "byTopPageHint": "Siden boppe-oan de opbou, mei alles dêrûnder",
+  "needsServer": "Hat in server nedich",
+  "trendsHint": "Feroarings tusken skans fan de hiele webstek, ien per dei",
+  "measurePages": "Siden",
+  "measureWords": "Wurden",
+  "measureParagraphs": "Alinea's"
 }

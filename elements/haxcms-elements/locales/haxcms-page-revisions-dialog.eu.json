@@ -149,5 +149,10 @@
   "yesterday": "Atzo",
   "restoreRecordedMessage": "Orriaren berrikuspena leheneratuta: {title}, data honetako bertsioa: {when}",
   "savedWithOtherPages": "Beste orri batzuen aldaketekin batera gordeta",
-  "pageNotInSite": "Jada gunean ez dagoen orri bat"
+  "pageNotInSite": "Jada gunean ez dagoen orri bat",
+  "opFile": "Fitxategi-aldaketa",
+  "addedWordsOne": "+1 hitz",
+  "removedWordsOne": "−1 hitz",
+  "addedLinesOne": "+1 lerro",
+  "removedLinesOne": "−1 lerro"
 }

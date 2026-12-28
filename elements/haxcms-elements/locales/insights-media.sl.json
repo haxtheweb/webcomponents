@@ -59,5 +59,13 @@
   "titleGeneric": "Splošen",
   "titleOk": "Videti je v redu",
   "filesList": "Seznam datotek spletnega mesta",
-  "inFilesList": "V seznamu datotek spletnega mesta"
+  "inFilesList": "V seznamu datotek spletnega mesta",
+  "rebuilding": "Ponovna izgradnja …",
+  "rebuildDone": "Ponovno zgrajeno. Spremenjene strani: {n}.",
+  "rebuildDoneOne": "Ponovno zgrajeno. Spremenjena je 1 stran.",
+  "rebuildSame": "Seznami na vseh straneh so bili že pravilni.",
+  "rebuildFailed": "Kazala ni bilo mogoče ponovno zgraditi.",
+  "minutesNote": "{n} od {total} videoposnetkov YouTube",
+  "minutesNotAsked": "Videoposnetki YouTube še niso poizvedeni",
+  "noYoutube": "Ni videoposnetkov YouTube za poizvedbo"
 }

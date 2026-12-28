@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Pareri nant’à l’impresa",
+    "description": "Ciò chì i clienti anu dettu, fiancu à fiancu, cù un ligame versu tutti i vostri pareri. Seguita u bloccu Dettagli di l’impresa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titulu",
+        "description": "Mustratu sopra à i pareri.",
+        "property": "heading"
+      }
+    ]
+  }
+}

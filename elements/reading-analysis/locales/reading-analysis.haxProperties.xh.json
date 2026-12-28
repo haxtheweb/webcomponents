@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Umbuzo",
-        "description": "Oko abafundi bacelwa ukuba bakufumane ekufundwayo."
+        "description": "Oko abafundi bacelwa ukuba bakufumane ekufundwayo.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Umsebenzi",
         "description": "Phawula ubungqina: abafundi babeka iflegi nganye ecaleni kobungqina bayo. Khetha enye: abafundi bakhetha isicatshulwa esinye esiphendula umbuzo ngokona kulungileyo.",
         "options": {
           "flag": "Phawula ubungqina",
           "one": "Khetha enye"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Abafundi bakhetha",
         "description": "Oko umfundi akwalathayo ekufundwayo. Imifanekiso inokukhethwa ngalo lonke ixesha.",
         "options": {
           "sentence": "Izivakalisi",
           "paragraph": "Iiparagrafu",
           "figure": "Imizobo kuphela"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Iiflegi",
-        "description": "Iilebheli ezibekwa ngabafundi. Sebenzisa u-Phawula iimpendulo kwimenyu yebhloko ukukhetha apho nganye ifanele khona."
+        "description": "Iilebheli ezibekwa ngabafundi. Sebenzisa u-Phawula iimpendulo kwimenyu yebhloko ukukhetha apho nganye ifanele khona.",
+        "properties": [
+          {
+            "title": "Iflegi",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Okufundwayo",
-        "description": "Okufundwayo abasebenza kuko abafundi. Nayiphi na i-HTML: izihloko, imihlathi, uluhlu kunye nemifanekiso."
+        "description": "Okufundwayo abasebenza kuko abafundi. Nayiphi na i-HTML: izihloko, imihlathi, uluhlu kunye nemifanekiso.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Imizamo",
-        "description": "Kangaphi umfundi anokujonga. U-0 uthetha ukuba akukho mda."
+        "description": "Kangaphi umfundi anokujonga. U-0 uthetha ukuba akukho mda.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Iyagobeka",
-        "description": "Bonisa lo mbuzo njengomqolo ovulekayo uvalwe. Ukuvula omnye kuvala eminye imibuzo egobekayo ekufutshane."
+        "description": "Bonisa lo mbuzo njengomqolo ovulekayo uvalwe. Ukuvula omnye kuvala eminye imibuzo egobekayo ekufutshane.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qala igoqiwe",
-        "description": "Xa igobeka, qala njengomqolo ovaliweyo obonisa umbuzo kuphela kunye nesimo sawo."
+        "description": "Xa igobeka, qala njengomqolo ovaliweyo obonisa umbuzo kuphela kunye nesimo sawo.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Ifomathi yokumakisha",
-        "description": "OER Schema: ifomathi yokumakisha yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa)."
+        "description": "OER Schema: ifomathi yokumakisha yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Injongo yokufunda",
-        "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo."
+        "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Igama lekwizi",
-        "description": "Igama lekwizi elidluliselwa kwiindawo eziqhutywa yi-xAPI ukuze kuchongwe le nto"
+        "description": "Igama lekwizi elidluliselwa kwiindawo eziqhutywa yi-xAPI ukuze kuchongwe le nto",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ikhosi",
-        "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona."
+        "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona.",
+        "property": "forCourse"
       }
     ]
   }

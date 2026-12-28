@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Chinhu churunyorwa rwemitengo",
+    "description": "Chinhu chimwe nemutengo wacho."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Zita",
+        "description": "Zvachinonzi.",
+        "property": "name"
+      },
+      {
+        "title": "Mutengo",
+        "description": "Sezvaunofanira kuverengwa: $14, kubva pa$30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Chinyorwa",
+        "description": "Mazwi mapfupi anotevera zita, sekuti hachina nyama kana chinovava.",
+        "property": "note"
+      },
+      {
+        "title": "Zvatengwa zvikapera",
+        "description": "Chinoramba chiri panzvimbo yacho murunyorwa, chakatemwa mutsara.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

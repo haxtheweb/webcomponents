@@ -21,5 +21,6 @@
   "demoSaved": "{region} enregistré dans cette démo. Rien n'est envoyé.",
   "saveFailed": "{region} n'a pas été enregistré : {reason}",
   "nameRequired": "Chaque contenu a besoin d'un nom.",
-  "hiddenUnreadable": "le contenu que cette page n'affiche pas n'a pas pu être lu pour conserver sa place"
+  "hiddenUnreadable": "le contenu que cette page n'affiche pas n'a pas pu être lu pour conserver sa place",
+  "noConnection": "le serveur est injoignable. Vérifiez votre connexion, puis enregistrez à nouveau."
 }

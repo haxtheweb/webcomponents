@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Verslo informacija",
+    "description": "Mažo verslo darbo laikas, adresas, telefonas ir užsakymo nuoroda. Įdėkite į poraštę vieną kartą, ir tai bus rodoma kiekviename puslapyje."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Įmonės pavadinimas",
+        "description": "Pavadinimas iškaboje.",
+        "property": "name"
+      },
+      {
+        "title": "Verslo rūšis",
+        "description": "Paaiškina paieškos sistemoms, kas tai yra.",
+        "options": {
+          "LocalBusiness": "Vietinis verslas",
+          "Restaurant": "Restoranas",
+          "CafeOrCoffeeShop": "Kavinė",
+          "Bakery": "Kepykla",
+          "BarOrPub": "Baras ar aludė",
+          "Store": "Parduotuvė",
+          "HairSalon": "Kirpykla ar barzdaskučių salonas",
+          "AutoRepair": "Automobilių remontas",
+          "ExerciseGym": "Sporto klubas ar studija",
+          "HomeAndConstructionBusiness": "Namų paslaugos",
+          "ProfessionalService": "Profesionalios paslaugos"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Darbo laikas",
+        "description": "Dienos, tada laikas, įrašus skiriant kabliataškiu: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Dviem darbo intervalams per dieną naudokite kablelį.",
+        "property": "hours"
+      },
+      {
+        "title": "Laiko juosta",
+        "description": "Kur skaičiuojamas darbo laikas, pvz., America/New_York. Naudojama nustatyti, ar dabar atidaryta.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefonas",
+        "description": "Rodomas taip, kaip įrašytas, o palietus skambinama.",
+        "property": "phone"
+      },
+      {
+        "title": "El. paštas",
+        "description": "Adresas, kuriuo žmonės gali rašyti.",
+        "property": "email"
+      },
+      {
+        "title": "Gatvės adresas",
+        "description": "Numeris ir gatvė.",
+        "property": "street"
+      },
+      {
+        "title": "Miestas",
+        "description": "Miestas ar miestelis.",
+        "property": "city"
+      },
+      {
+        "title": "Apskritis ar provincija",
+        "description": "Kaip rašoma pašto siuntose.",
+        "property": "region"
+      },
+      {
+        "title": "Pašto kodas",
+        "description": "ZIP arba pašto kodas.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Užsakymo ar rezervacijos nuoroda",
+        "description": "Kur žmonės užsako ar rezervuoja.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Užsakymo mygtuko tekstas",
+        "description": "Pavyzdžiui, „Užsisakyti internetu“ arba „Rezervuoti staliuką“.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Atsiliepimų nuoroda",
+        "description": "Kur žmonės skaito ir palieka atsiliepimus apie jus, pvz., jūsų puslapis Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Atsiliepimų svetainė",
+        "description": "Kaip ta svetainė vadinasi, pvz., Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

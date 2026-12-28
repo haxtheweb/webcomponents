@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kiểm tra các trang đã lưu và cài đặt trang web",
   "wcag22Caption": "Tiêu chí thành công WCAG 2.2 AA",
   "fileMissing": "Thiếu tệp",
-  "fileMissingReason": "Không tìm thấy tệp hình ảnh tại địa chỉ này. Hãy tải lên trong Tệp hoặc sửa địa chỉ trên trang."
+  "fileMissingReason": "Không tìm thấy tệp hình ảnh tại địa chỉ này. Hãy tải lên trong Tệp hoặc sửa địa chỉ trên trang.",
+  "captionsYoutubeNote": "video có phụ đề; hãy kiểm tra các phụ đề tự động",
+  "captionsNotAsked": "chưa được tra cứu",
+  "noYoutube": "không có video YouTube nào để tra cứu"
 }

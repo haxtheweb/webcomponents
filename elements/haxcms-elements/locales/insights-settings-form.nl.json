@@ -1,0 +1,9 @@
+{
+  "save": "Opslaan",
+  "saving": "Opslaan…",
+  "useDefaults": "Standaardwaarden gebruiken",
+  "saved": "Opgeslagen",
+  "saveFailed": "Deze instellingen konden niet worden opgeslagen.",
+  "wholeNumber": "{label}: een geheel getal van {min} tot {max}",
+  "daysOption": "{n} dagen"
+}

@@ -152,6 +152,8 @@
   "typeForQuickActions": "Тиз гамәлләр өчен '/' языгыз",
   "addBlockHere": "Монда блок өстәү (/)",
   "leaveEditingHint": "Төзәтү. Tab текстка уеп язу ясый. Төзәтү өлкәсеннән чыгу өчен Escape, аннары Tab басыгыз.",
+  "blockAdded": "{block} өстәлде",
+  "blocksAdded": "Өстәлгән блоклар: {count}",
   "uploadSuccessful": "Йөкләү уңышлы булды!",
   "cantHandleLinkType": "Гафу итегез, HAX мондый төрдәге сылтама белән ничек эшләргә әлегә белми.",
   "pickHowToPresent": "Бу {type} ничек күрсәтелергә тиешлеген сайлагыз",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "«{title}» шаблоны 1 файл белән сакланды ({where})",
   "templateSavedInWithFiles": "«{title}» шаблоны {count} файл белән сакланды ({where})",
   "templateSavedInWithoutFiles": "«{title}» шаблоны сакланды ({where}), ләкин файллары сакланмады: {message}",
-  "uploadTooLarge": "файл {size} МБ, ә бу сайт {max} МБ-ка кадәр файлларны кабул итә"
+  "uploadTooLarge": "файл {size} МБ, ә бу сайт {max} МБ-ка кадәр файлларны кабул итә",
+  "whatShouldHappenWithImages": "Бу рәсемнәр белән нәрсә эшләргә?",
+  "imagesDropCancelled": "Рәсемнәр сайт файлларына йөкләнде, ләкин биткә урнаштырылмады.",
+  "noBlocksMatch": "«{text}» буенча блок табылмады",
+  "blocksShown": "Күрсәтелгән блоклар: {count}",
+  "openFolderTitle": "Папканы ачу",
+  "openFolder": "{name} папкасын ачу",
+  "folderEmpty": "Бу папка буш. Монда йөкләү өчен файлларны өскә сөйрәп китерегез.",
+  "folderFiles": "{n} файл",
+  "uploadToFolder": "Папкага йөкләү"
 }

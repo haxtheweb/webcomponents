@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Umsagnir um fyrirtæki",
+    "description": "Það sem viðskiptavinir sögðu, hlið við hlið, með tengli á allar umsagnirnar. Fylgir kubbnum Upplýsingar um fyrirtæki."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Fyrirsögn",
+        "description": "Birtist fyrir ofan umsagnirnar.",
+        "property": "heading"
+      }
+    ]
+  }
+}

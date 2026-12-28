@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pregunta",
-        "description": "Què se'ls demana als alumnes. Escriu el nom d'una variable entre claus, com {d}, per mostrar-ne el valor."
+        "description": "Què se'ls demana als alumnes. Escriu el nom d'una variable entre claus, com {d}, per mostrar-ne el valor.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Unitat",
-        "description": "Es mostra com a text al costat del camp de resposta, per exemple km/h."
+        "description": "Es mostra com a text al costat del camp de resposta, per exemple km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Resposta",
-        "description": "El nombre correcte. Deixa-ho buit quan una fórmula calcula la resposta."
+        "description": "El nombre correcte. Deixa-ho buit quan una fórmula calcula la resposta.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Fórmula",
-        "description": "Calcula la resposta a partir de les variables, per exemple d / (t / 60). Pot fer servir + - * / ^, parèntesis, sqrt() i abs(). S'utilitza en lloc de la resposta si s'estableix."
+        "description": "Calcula la resposta a partir de les variables, per exemple d / (t / 60). Pot fer servir + - * / ^, parèntesis, sqrt() i abs(). S'utilitza en lloc de la resposta si s'estableix.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Variables",
-        "description": "Nombres que fan servir la fórmula i la pregunta. Cadascun pren un valor entre el mínim i el màxim, en increments."
+        "description": "Nombres que fan servir la fórmula i la pregunta. Cadascun pren un valor entre el mínim i el màxim, en increments.",
+        "properties": [
+          {
+            "title": "Nom",
+            "description": "Lletres, xifres i guions baixos, començant per una lletra.",
+            "property": "name"
+          },
+          {
+            "title": "Mínim",
+            "property": "min"
+          },
+          {
+            "title": "Màxim",
+            "property": "max"
+          },
+          {
+            "title": "Pas",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolerància",
-        "description": "Fins a quina distància de la resposta exacta encara compta. 0 vol dir exacta, o arrodonida als decimals de sota."
+        "description": "Fins a quina distància de la resposta exacta encara compta. 0 vol dir exacta, o arrodonida als decimals de sota.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Tipus de tolerància",
         "description": "Absoluta: més o menys la tolerància. Percentatge: més o menys aquest percentatge de la resposta exacta.",
         "options": {
           "absolute": "Absoluta",
           "percent": "Percentatge"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Decimals",
-        "description": "Es demana als alumnes que arrodoneixin a aquests decimals, i la resposta es mostra arrodonida així. Deixa-ho buit per no arrodonir."
+        "description": "Es demana als alumnes que arrodoneixin a aquests decimals, i la resposta es mostra arrodonida així. Deixa-ho buit per no arrodonir.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Intents",
-        "description": "Quantes vegades pot comprovar un alumne. 0 vol dir il·limitades."
+        "description": "Quantes vegades pot comprovar un alumne. 0 vol dir il·limitades.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nombres nous a cada intent",
-        "description": "Genera valors nous de les variables cada vegada que un alumne torna a provar. Llavors la resposta anterior no es mostra quan torna, només si l'ha encertat."
+        "description": "Genera valors nous de les variables cada vegada que un alumne torna a provar. Llavors la resposta anterior no es mostra quan torna, només si l'ha encertat.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Plegable",
-        "description": "Mostra aquesta pregunta com una fila que s'obre i es tanca. En obrir-ne una es tanquen les altres preguntes plegables del costat."
+        "description": "Mostra aquesta pregunta com una fila que s'obre i es tanca. En obrir-ne una es tanquen les altres preguntes plegables del costat.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Comença plegat",
-        "description": "Si és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat."
+        "description": "Si és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nom del qüestionari",
-        "description": "Nom del qüestionari utilitzat per a la identificació xAPI en sistemes d'analítica."
+        "description": "Nom del qüestionari utilitzat per a la identificació xAPI en sistemes d'analítica.",
+        "property": "quizName"
       }
     ]
   }

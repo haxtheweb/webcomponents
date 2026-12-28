@@ -188,5 +188,7 @@
   "selectedOnSave": "Dipilih, berlaku saat Anda menyimpan",
   "nothingAtAddressBefore": "Tidak ada situs atau halaman di",
   "nothingAtAddressAfter": ". Mungkin salah ketik, atau situsnya diarsipkan. Situs Anda ada di bawah.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Ubah alamat situs…",
+  "changeASiteAddressName": "Ubah alamat situs"
 }

@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pitakonan",
-        "description": "Pitakonan kanggo pangguna. Tandhani target selehan, banjur dhaptar wangsulan nganti target sabanjure."
+        "description": "Pitakonan kanggo pangguna. Tandhani target selehan, banjur dhaptar wangsulan nganti target sabanjure.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Wangsulan"
+        "title": "Wangsulan",
+        "properties": [
+          {
+            "title": "Target",
+            "property": "correct"
+          },
+          {
+            "title": "Label",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Bisa diciutake",
-        "description": "Tampilna pitakonan iki minangka baris sing bisa dibuka lan ditutup. Mbuka siji bakal nutup pitakonan liyane sing bisa diciutake ing sacedhake."
+        "description": "Tampilna pitakonan iki minangka baris sing bisa dibuka lan ditutup. Mbuka siji bakal nutup pitakonan liyane sing bisa diciutake ing sacedhake.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Wiwiti kanthi diciutake",
-        "description": "Yen bisa diciutake, diwiwiti minangka baris tertutup sing mung nuduhake pitakonan lan statuse."
+        "description": "Yen bisa diciutake, diwiwiti minangka baris tertutup sing mung nuduhake pitakonan lan statuse.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format biji",
-        "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung)."
+        "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tujuan sinau",
-        "description": "OER Schema: tujuan sinau sing ana gandhengane karo penilaian iki."
+        "description": "OER Schema: tujuan sinau sing ana gandhengane karo penilaian iki.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jeneng kuis",
-        "description": "Jeneng kuis sing digunakake kanggo identifikasi xAPI ing sistem analitik."
+        "description": "Jeneng kuis sing digunakake kanggo identifikasi xAPI ing sistem analitik.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus sing dituju penilaian iki."
+        "description": "OER Schema: kursus sing dituju penilaian iki.",
+        "property": "forCourse"
       }
     ]
   }

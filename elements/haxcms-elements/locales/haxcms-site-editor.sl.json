@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Urejanja, ki jih je ta brskalnik hranil za {title}, bodo odstranjena. Shranjena stran ostane nespremenjena.",
   "keptEditsDiscarded": "Neshranjena urejanja za {title} so zavržena",
   "pageNotSaved": "Ta stran ni bila shranjena: strežnik je ni mogel shraniti. Vaša urejanja so ohranjena v tem brskalniku.",
-  "pageNotSavedReason": "Ta stran ni bila shranjena: {reason} Vaša urejanja so ohranjena v tem brskalniku."
+  "pageNotSavedReason": "Ta stran ni bila shranjena: {reason} Vaša urejanja so ohranjena v tem brskalniku.",
+  "createdPages": "Ustvarjene strani: {count}",
+  "pageMovedUp": "Stran premaknjena navzgor",
+  "pageMovedDown": "Stran premaknjena navzdol",
+  "pageMovedIn": "Stran premaknjena raven globlje",
+  "pageMovedOut": "Stran premaknjena raven višje",
+  "pageMoved": "Stran premaknjena",
+  "regionsNotShown": "Tema {theme} ne prikazuje teh območij: {regions}. Njihova vsebina je ohranjena in se znova prikaže v temi, ki jih ima.",
+  "seeRegions": "Poglej območja"
 }

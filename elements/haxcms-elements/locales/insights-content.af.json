@@ -63,5 +63,10 @@
   "comingSoon": "Kom binnekort",
   "trendsTitle": "Neigings",
   "trendsBody": "Woorde en bladsye oor tyd, en wat sedert die laaste skandering verander het.",
-  "byTopPageHint": "Bladsye boaan die uitleg, met alles daaronder"
+  "byTopPageHint": "Bladsye boaan die uitleg, met alles daaronder",
+  "needsServer": "Benodig ’n bediener",
+  "trendsHint": "Veranderinge tussen skanderings van die hele werf, een per dag",
+  "measurePages": "Bladsye",
+  "measureWords": "Woorde",
+  "measureParagraphs": "Paragrawe"
 }

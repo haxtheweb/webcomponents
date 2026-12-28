@@ -1,0 +1,15 @@
+{
+  "hours": "Ordutegia",
+  "visit": "Bisitatu gaitzazu",
+  "contact": "Harremana",
+  "openUntil": "Irekita {time} arte",
+  "opensToday": "Itxita, ordu honetan irekiko da: {time}",
+  "opensTomorrow": "Itxita, bihar ordu honetan irekiko da: {time}",
+  "opensOn": "Itxita, irekiera: {day}, {time}",
+  "closed": "Itxita",
+  "getDirections": "Lortu jarraibideak",
+  "mapOf": "{place} mapan",
+  "nothingYet": "Gehitu Negozioaren xehetasunak bloke bat orri honetan edo orri-oinean, eta haren xehetasunak hemen agertuko dira.",
+  "readReviews": "Irakurri gure iritziak",
+  "readReviewsOn": "Irakurri gure iritziak: {site}"
+}

@@ -188,5 +188,7 @@
   "selectedOnSave": "Valt, gäller när du sparar",
   "nothingAtAddressBefore": "Det finns ingen webbplats eller sida på",
   "nothingAtAddressAfter": ". Adressen kan vara felskriven, eller så är webbplatsen arkiverad. Dina webbplatser finns nedan.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Byt adress för en webbplats…",
+  "changeASiteAddressName": "Byt adress för en webbplats"
 }

@@ -1,0 +1,15 @@
+{
+  "hours": "Aukioloajat",
+  "visit": "Käy meillä",
+  "contact": "Ota yhteyttä",
+  "openUntil": "Avoinna {time} asti",
+  "opensToday": "Suljettu, avataan klo {time}",
+  "opensTomorrow": "Suljettu, avataan huomenna klo {time}",
+  "opensOn": "Suljettu, avataan {day} klo {time}",
+  "closed": "Suljettu",
+  "getDirections": "Reittiohjeet",
+  "mapOf": "Kartta: {place}",
+  "nothingYet": "Lisää Yrityksen tiedot -lohko tälle sivulle tai alatunnisteeseen, niin tiedot näkyvät tässä.",
+  "readReviews": "Lue arvostelumme",
+  "readReviewsOn": "Lue arvostelumme palvelussa {site}"
+}

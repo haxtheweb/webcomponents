@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Faallooyinka ganacsiga",
+    "description": "Wixii ay macaamiishu yiraahdeen, is barbar yaal, oo leh xiriiriye dhammaan faallooyinkaaga. Wuxuu raacaa baloogga Faahfaahinta ganacsiga."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Cinwaan",
+        "description": "Waxaa lagu muujiyaa faallooyinka korkooda.",
+        "property": "heading"
+      }
+    ]
+  }
+}

@@ -2,6 +2,7 @@
   "keyNumbers": "Pagrindiniai skaičiai",
   "flow": "Eiga",
   "flowNote": "iš penkių dalių, per pamokas: {n}",
+  "flowNoteOne": "iš penkių dalių, 1 pamokoje",
   "cadences": "Užsibaigiančios pamokos",
   "cadencesNote": "baigiasi autentiška kadencija",
   "rests": "Pauzės",

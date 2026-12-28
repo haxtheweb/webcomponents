@@ -188,5 +188,7 @@
   "selectedOnSave": "An zaɓa, zai yi aiki idan ka ajiye",
   "nothingAtAddressBefore": "Babu shafin yanar gizo ko shafi a",
   "nothingAtAddressAfter": ". Wataƙila an rubuta ba daidai ba, ko an adana shafin. Shafukanka suna ƙasa.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Canza adireshin gidan yanar gizo…",
+  "changeASiteAddressName": "Canza adireshin gidan yanar gizo"
 }

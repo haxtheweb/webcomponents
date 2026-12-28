@@ -101,5 +101,14 @@
   "result": "Emaitza",
   "noProblems": "Egiaztatutako kanpo-esteka guztiek erantzun dute.",
   "noOutsideToCheck": "Ez dago egiaztatzeko kanpo-estekarik.",
-  "linkFindingsHint": "Orri bakoitzeko esteketatik eta gunearen orrien helbideetatik"
+  "linkFindingsHint": "Orri bakoitzeko esteketatik eta gunearen orrien helbideetatik",
+  "needsServer": "Zerbitzari bat behar du",
+  "recheckLabel": "Egiaztatu kanpo-estekak berriro",
+  "recheckHelp": "Atzeko planoan exekutatzen da gune hau edita dezakeen norbaitek irekitzen duenean. Funtzionatu eta gero huts egin duten estekak paneleko kanpaian agertzen dira.",
+  "recheckOff": "Inoiz ez",
+  "recheck7": "Astero",
+  "recheck30": "Hilero",
+  "recheck90": "3 hilean behin",
+  "lastChecked": "Azken egiaztapena: {date}",
+  "stoppedOn": "Noiz utzi zion funtzionatzeari: {date}"
 }

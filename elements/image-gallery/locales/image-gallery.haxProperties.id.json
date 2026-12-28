@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galeri Gambar",
-    "description": "Galeri yang menyajikan gambar dalam tata letak kisi, masonry, atau tayangan slide."
+    "description": "Galeri yang menampilkan gambar dalam tata letak kisi, masonry, baris penuh, atau tayangan slide."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Mode tampilan",
         "description": "Cara menyajikan gambar di galeri.",
         "options": {
           "grid": "Kisi",
           "masonry": "Masonry",
+          "rows": "Baris penuh",
           "gallery": "Galeri"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Indeks aktif",
-        "description": "Indeks gambar aktif yang menjadi awal dalam mode galeri."
+        "description": "Indeks gambar aktif yang menjadi awal dalam mode galeri.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Gambar",
-        "description": "Gambar di galeri. Tidak diedit di sini: kerangka halaman menggunakannya untuk mengetahui blok mana yang dapat dijatuhkan ke dalamnya."
+        "description": "Gambar di galeri. Tidak diedit di sini: kerangka halaman menggunakannya untuk mengetahui blok mana yang dapat dijatuhkan ke dalamnya.",
+        "slot": ""
       }
     ]
   }

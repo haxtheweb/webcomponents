@@ -87,5 +87,13 @@
   "remindersText": "{days} gündür toxunulmamış səhifələr üçün xatırlatmalar.",
   "remindersTextYear": "Bir ildir toxunulmamış səhifələr üçün xatırlatmalar.",
   "timelineDatesHint": "Hər səhifənin nə vaxt yaradıldığı və sonuncu dəfə dəyişdirildiyinə görə",
-  "noDatedChanges": "Hələ tarixli dəyişiklik yoxdur"
+  "noDatedChanges": "Hələ tarixli dəyişiklik yoxdur",
+  "needsServer": "Server tələb edir",
+  "remindersHelp": "Dərc edilmiş səhifələr bu qədər müddət saxlanılmadıqda iş masanızdakı zəng sizə xəbər verir.",
+  "remindLabel": "Bu müddətdə saxlanılmayan səhifələri xatırlat",
+  "remindOff": "Heç vaxt",
+  "remind90": "3 ay",
+  "remind180": "6 ay",
+  "remind365": "Bir il",
+  "remind730": "2 il"
 }

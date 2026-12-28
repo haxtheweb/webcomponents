@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Openingstijden van het bedrijf",
+    "description": "Of het nu open is, en de week. Volgt het blok Bedrijfsgegevens."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kop",
+        "description": "Wordt boven de openingstijden getoond.",
+        "property": "heading"
+      },
+      {
+        "title": "Alleen nu open of gesloten",
+        "description": "Laat de week weg.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

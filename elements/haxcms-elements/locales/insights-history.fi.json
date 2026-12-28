@@ -1,0 +1,11 @@
+{
+  "noScans": "Yhtään läpikäyntiä ei ole vielä tallennettu. Tallenna ensimmäinen käymällä läpi koko sivusto.",
+  "oneScan": "Ensimmäinen läpikäynti tallennettu {date}. Muutokset näkyvät, kun läpikäynti on tehty toisena päivänä.",
+  "since": "{date} jälkeen",
+  "noChange": "Ei muutosta",
+  "better": "parempi",
+  "worse": "huonompi",
+  "table": "Kaikki tallennetut läpikäynnit",
+  "tableRecent": "Viimeiset {n} tallennettua läpikäyntiä",
+  "date": "Päivämäärä"
+}

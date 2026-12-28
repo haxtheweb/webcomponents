@@ -56,5 +56,7 @@
   "siteArchived": "ਸਾਈਟ ਪੁਰਾਲੇਖ ਹੋਈ: {title}",
   "restoreSiteTitle": "ਕੀ {title} ਨੂੰ ਬਹਾਲ ਕਰਨਾ ਹੈ?",
   "restoreSiteMessage": "{title} ਤੁਹਾਡੀਆਂ ਸਰਗਰਮ ਸਾਈਟਾਂ ਵਿੱਚ ਵਾਪਸ ਆ ਜਾਵੇਗੀ।",
-  "restoreSiteConfirm": "ਸਾਈਟ ਬਹਾਲ ਕਰੋ"
+  "restoreSiteConfirm": "ਸਾਈਟ ਬਹਾਲ ਕਰੋ",
+  "changeAddress": "ਪਤਾ ਬਦਲੋ",
+  "siteAddressChanged": "ਪਤਾ ਬਦਲਿਆ ਗਿਆ: {title}"
 }

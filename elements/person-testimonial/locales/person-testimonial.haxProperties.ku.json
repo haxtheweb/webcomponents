@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Wêne",
-        "description": "Wêneyekî li şahidiyê zêde bike."
+        "description": "Wêneyekî li şahidiyê zêde bike.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Navê Tevahî",
-        "description": "Navê kesê ku şahidiyê dide."
+        "description": "Navê kesê ku şahidiyê dide.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Pozîsyon an Sernavê Karî",
-        "description": "Pozîsyon an sernavê karî yê kesê."
+        "description": "Pozîsyon an sernavê karî yê kesê.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Gotin",
-        "description": "Gotina nivîskarê şahidiyê."
+        "description": "Gotina nivîskarê şahidiyê.",
+        "slot": ""
+      },
+      {
+        "title": "Stêrk",
+        "description": "Stêrkên ku kes dane, ji 1 heta 5. Ji bo tunebûnê vala bihêle.",
+        "property": "rating"
+      },
+      {
+        "title": "Ji ku hatiye",
+        "description": "Malper an rojnameya ku jêgirtin jê ye.",
+        "property": "source"
+      },
+      {
+        "title": "Girêdana bi ya eslî",
+        "description": "Navnîşana jêgirtinê li cihê ku pêşî hat weşandin.",
+        "property": "link"
       }
     ]
   }

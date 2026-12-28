@@ -36,5 +36,9 @@
   "close": "Fermer",
   "levelInfo": "Infos",
   "levelWarn": "Avertissement",
-  "levelError": "Erreur"
+  "levelError": "Erreur",
+  "leaveTitle": "Quitter avec des modifications non enregistrées ?",
+  "leaveText": "Vos modifications sur cet écran n’ont pas été enregistrées.",
+  "stay": "Rester",
+  "discardAndLeave": "Abandonner les modifications"
 }

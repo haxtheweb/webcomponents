@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "טערמין",
-        "description": "דאָס װאָרט אָדער די פֿראַזע װאָס לייענער קליקן צו זען איר דעפֿיניציע."
+        "description": "דאָס װאָרט אָדער די פֿראַזע װאָס לייענער קליקן צו זען איר דעפֿיניציע.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "דעפֿיניציע",
-        "description": "דעפֿיניציע געוויזן ווען מע דריקט אויפֿן טערמין."
+        "description": "דעפֿיניציע געוויזן ווען מע דריקט אויפֿן טערמין.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "אויפֿשפּרינג־פֿענצטער",
-        "description": "ווײַזן די דעפֿיניציע אין אַן אויפֿשפּרינג־פֿענצטער אַנשטאָט אין טעקסט."
+        "description": "ווײַזן די דעפֿיניציע אין אַן אויפֿשפּרינג־פֿענצטער אַנשטאָט אין טעקסט.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "לינקען",
-        "description": "רשימה פֿון נאָך לינקען פֿאַרבונדן מיטן טערמין."
+        "description": "רשימה פֿון נאָך לינקען פֿאַרבונדן מיטן טערמין.",
+        "properties": [
+          {
+            "title": "טיטל פֿון לינק",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

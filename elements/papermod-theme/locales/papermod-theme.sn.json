@@ -8,5 +8,18 @@
   "search": "Tsvaga",
   "toggleDarkMode": "Chinja rima",
   "pageNavigation": "Kufamba mupeji",
-  "lastUpdated": "Yakagadziridzwa pekupedzisira"
+  "lastUpdated": "Yakagadziridzwa pekupedzisira",
+  "viewFullPhoto": "Ona pikicha yakazara",
+  "moreFrom": "Zvimwe kubva ku{title}",
+  "filterLinks": "Sefa zvinongedzo",
+  "noMatches": "Hapana zvinongedzo zvinoenderana.",
+  "slideLeft": "Slide yapfuura",
+  "slideRight": "Slide inotevera",
+  "slideUp": "Kwira danho rimwe",
+  "slideDown": "Buruka danho rimwe",
+  "slideCount": "Slide {at} pa{of}",
+  "linkedFrom": "Yakanongedzwa kubva ku",
+  "linksTo": "Inonongedza ku",
+  "noLinks": "Hapana chinhu parizvino.",
+  "connections": "Hukama"
 }

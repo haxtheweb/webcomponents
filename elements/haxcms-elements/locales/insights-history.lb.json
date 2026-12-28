@@ -1,0 +1,11 @@
+{
+  "noScans": "Nach keng Scanne gespäichert. Scannt de ganze Site, fir deen éischten ze späicheren.",
+  "oneScan": "Éischte Scan den {date} gespäichert. Ännerunge ginn no engem Scan un engem aneren Dag ugewisen.",
+  "since": "zanter {date}",
+  "noChange": "Keng Ännerung",
+  "better": "besser",
+  "worse": "méi schlecht",
+  "table": "All gespäichert Scannen",
+  "tableRecent": "Déi lescht {n} gespäichert Scannen",
+  "date": "Datum"
+}

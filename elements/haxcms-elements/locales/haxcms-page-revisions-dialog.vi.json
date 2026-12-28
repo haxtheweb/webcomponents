@@ -149,5 +149,10 @@
   "yesterday": "Hôm qua",
   "restoreRecordedMessage": "Đã khôi phục phiên bản trang: {title}, phiên bản từ {when}",
   "savedWithOtherPages": "Được lưu cùng các thay đổi ở trang khác",
-  "pageNotInSite": "Một trang không còn trong trang web"
+  "pageNotInSite": "Một trang không còn trong trang web",
+  "opFile": "Thay đổi tệp",
+  "addedWordsOne": "+1 từ",
+  "removedWordsOne": "−1 từ",
+  "addedLinesOne": "+1 dòng",
+  "removedLinesOne": "−1 dòng"
 }

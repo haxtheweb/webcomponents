@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Naslov",
-        "description": "Naslov ali vprašanje, prikazano nad križanko."
+        "description": "Naslov ali vprašanje, prikazano nad križanko.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Besede",
-        "description": "Vsaka beseda in njen opis. Mreža se ustvari iz tega seznama: najdaljša beseda je postavljena prva, druge jo križajo na skupnih črkah."
+        "description": "Vsaka beseda in njen opis. Mreža se ustvari iz tega seznama: najdaljša beseda je postavljena prva, druge jo križajo na skupnih črkah.",
+        "properties": [
+          {
+            "title": "Beseda",
+            "description": "Odgovor. Presledki in ločila so v mreži izpuščeni.",
+            "property": "label"
+          },
+          {
+            "title": "Opis gesla",
+            "description": "Kar učenci preberejo, da ugotovijo besedo.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Poskusi",
-        "description": "Kolikokrat lahko učenec preveri. 0 pomeni neomejeno."
+        "description": "Kolikokrat lahko učenec preveri. 0 pomeni neomejeno.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Poudarjalna barva",
-        "description": "Izbirna barva za značko v glavi, aktivno besedo in gumbe za dejanja."
+        "description": "Izbirna barva za značko v glavi, aktivno besedo in gumbe za dejanja.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Zložljivo",
-        "description": "Prikaži to križanko kot vrstico, ki se odpira in zapira. Odpiranje ene zapre druga zložljiva vprašanja ob njej."
+        "description": "Prikaži to križanko kot vrstico, ki se odpira in zapira. Odpiranje ene zapre druga zložljiva vprašanja ob njej.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Začni zloženo",
-        "description": "Ko je zložljivo, začni kot zaprta vrstica, ki prikazuje le naslov in stanje."
+        "description": "Ko je zložljivo, začni kot zaprta vrstica, ki prikazuje le naslov in stanje.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Oblika ocenjevanja",
-        "description": "OER Schema: oblika ocenjevanja za to preverjanje (npr. točke, ocena, odstotek, dokončanje)."
+        "description": "OER Schema: oblika ocenjevanja za to preverjanje (npr. točke, ocena, odstotek, dokončanje).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Učni cilj",
-        "description": "OER Schema: učni cilj, povezan s tem preverjanjem."
+        "description": "OER Schema: učni cilj, povezan s tem preverjanjem.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ime kviza",
-        "description": "Ime kviza za identifikacijo xAPI v analitičnih sistemih."
+        "description": "Ime kviza za identifikacijo xAPI v analitičnih sistemih.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Tečaj",
-        "description": "OER Schema: tečaj, ki mu je to preverjanje namenjeno."
+        "description": "OER Schema: tečaj, ki mu je to preverjanje namenjeno.",
+        "property": "forCourse"
       }
     ]
   }

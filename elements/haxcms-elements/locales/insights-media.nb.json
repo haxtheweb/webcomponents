@@ -59,5 +59,13 @@
   "titleGeneric": "Generell",
   "titleOk": "Ser bra ut",
   "filesList": "Nettstedets filliste",
-  "inFilesList": "I nettstedets filliste"
+  "inFilesList": "I nettstedets filliste",
+  "rebuilding": "Bygger på nytt …",
+  "rebuildDone": "Bygget på nytt. {n} sider endret.",
+  "rebuildDoneOne": "Bygget på nytt. 1 side endret.",
+  "rebuildSame": "Listen for hver side var allerede riktig.",
+  "rebuildFailed": "Indeksen kunne ikke bygges på nytt.",
+  "minutesNote": "{n} av {total} YouTube-videoer",
+  "minutesNotAsked": "YouTube-videoer som ikke er slått opp ennå",
+  "noYoutube": "Ingen YouTube-videoer å slå opp"
 }

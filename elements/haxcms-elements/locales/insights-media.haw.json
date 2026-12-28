@@ -59,5 +59,13 @@
   "titleGeneric": "Laulā",
   "titleOk": "Maikaʻi ka ʻike ʻana",
   "filesList": "Ka papa inoa waihona o ke kahua",
-  "inFilesList": "Ma ka papa inoa waihona o ke kahua"
+  "inFilesList": "Ma ka papa inoa waihona o ke kahua",
+  "rebuilding": "Ke kūkulu hou nei…",
+  "rebuildDone": "Ua kūkulu hou ʻia. Ua loli nā ʻaoʻao {n}.",
+  "rebuildDoneOne": "Ua kūkulu hou ʻia. Ua loli 1 ʻaoʻao.",
+  "rebuildSame": "Ua pololei mua ka papa inoa o kēlā me kēia ʻaoʻao.",
+  "rebuildFailed": "ʻAʻole hiki ke kūkulu hou i ka papa kuhikuhi.",
+  "minutesNote": "{n} o {total} wikiō YouTube",
+  "minutesNotAsked": "ʻAʻole i huli ʻia nā wikiō YouTube i kēia manawa",
+  "noYoutube": "ʻAʻohe wikiō YouTube e huli ai"
 }

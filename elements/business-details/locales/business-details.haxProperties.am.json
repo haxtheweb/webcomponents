@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "የንግድ ዝርዝሮች",
+    "description": "የአንድ አነስተኛ ንግድ ሰዓት፣ አድራሻ፣ ስልክ እና ማዘዣ አገናኝ። አንድ ጊዜ በግርጌው ላይ ያስቀምጡት፤ በሁሉም ገጽ ላይ ይታያል።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "የንግድ ስም",
+        "description": "በምልክት ሰሌዳው ላይ ያለው ስም።",
+        "property": "name"
+      },
+      {
+        "title": "የንግድ ዓይነት",
+        "description": "ምን እንደሆነ ለፍለጋ ሞተሮች ይነግራል።",
+        "options": {
+          "LocalBusiness": "የአካባቢ ንግድ",
+          "Restaurant": "ምግብ ቤት",
+          "CafeOrCoffeeShop": "ካፌ ወይም ቡና ቤት",
+          "Bakery": "ዳቦ ቤት",
+          "BarOrPub": "ባር ወይም መጠጥ ቤት",
+          "Store": "ሱቅ",
+          "HairSalon": "የፀጉር ሳሎን ወይም ፀጉር አስተካካይ",
+          "AutoRepair": "የመኪና ጥገና",
+          "ExerciseGym": "ጂም ወይም ስቱዲዮ",
+          "HomeAndConstructionBusiness": "የቤት አገልግሎቶች",
+          "ProfessionalService": "ሙያዊ አገልግሎት"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "የሥራ ሰዓት",
+        "description": "ቀናት፣ ከዚያም ሰዓታት፣ በግቤቶች መካከል ድርብ ሰረዝ፦ Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed። በአንድ ቀን ሁለት ጊዜ የሚከፈት ከሆነ ነጠላ ሰረዝ ይጠቀሙ።",
+        "property": "hours"
+      },
+      {
+        "title": "የሰዓት ሰቅ",
+        "description": "ሰዓቱ የሚቆጠርበት ቦታ፣ ለምሳሌ America/New_York። አሁን ክፍት መሆኑን ለመናገር ይጠቅማል።",
+        "property": "timeZone"
+      },
+      {
+        "title": "ስልክ",
+        "description": "እንደተጻፈው ይታያል፣ ሲነካም ይደውላል።",
+        "property": "phone"
+      },
+      {
+        "title": "ኢሜይል",
+        "description": "ሰዎች ሊጽፉበት የሚችሉት አድራሻ።",
+        "property": "email"
+      },
+      {
+        "title": "የመንገድ አድራሻ",
+        "description": "ቁጥርና መንገድ።",
+        "property": "street"
+      },
+      {
+        "title": "ከተማ",
+        "description": "ከተማ ወይም መንደር።",
+        "property": "city"
+      },
+      {
+        "title": "ክልል ወይም ግዛት",
+        "description": "በፖስታ ላይ እንደሚጻፈው።",
+        "property": "region"
+      },
+      {
+        "title": "የፖስታ ኮድ",
+        "description": "ZIP ወይም የፖስታ ኮድ።",
+        "property": "postalCode"
+      },
+      {
+        "title": "የማዘዣ ወይም የቦታ ማስያዣ አገናኝ",
+        "description": "ሰዎች የሚያዙበት ወይም ቦታ የሚያስይዙበት።",
+        "property": "orderLink"
+      },
+      {
+        "title": "የማዘዣ አዝራር ጽሑፍ",
+        "description": "ለምሳሌ በመስመር ላይ ይዘዙ ወይም ጠረጴዛ ያስይዙ።",
+        "property": "orderLabel"
+      },
+      {
+        "title": "የግምገማዎች አገናኝ",
+        "description": "ሰዎች ስለ እርስዎ ግምገማ የሚያነቡበትና የሚጽፉበት ቦታ፣ ለምሳሌ በGoogle ላይ ያለው ገጽዎ።",
+        "property": "reviewLink"
+      },
+      {
+        "title": "የግምገማዎች ድረ-ገጽ",
+        "description": "ያ ድረ-ገጽ የሚጠራበት ስም፣ ለምሳሌ Google።",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -63,5 +63,10 @@
   "comingSoon": "Væntanlegt",
   "trendsTitle": "Þróun",
   "trendsBody": "Orð og síður yfir tíma, og hvað hefur breyst frá síðustu skönnun.",
-  "byTopPageHint": "Síður efst í útlínunni, með öllu sem er undir þeim"
+  "byTopPageHint": "Síður efst í útlínunni, með öllu sem er undir þeim",
+  "needsServer": "Þarfnast þjóns",
+  "trendsHint": "Breytingar milli skannana á öllum vefnum, ein á dag",
+  "measurePages": "Síður",
+  "measureWords": "Orð",
+  "measureParagraphs": "Málsgreinar"
 }

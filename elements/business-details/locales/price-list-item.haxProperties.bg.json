@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Артикул в ценоразписа",
+    "description": "Едно нещо и колко струва."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Име",
+        "description": "Как се нарича.",
+        "property": "name"
+      },
+      {
+        "title": "Цена",
+        "description": "Както трябва да се чете: $14, от $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Бележка",
+        "description": "Кратки думи след името, например „вегетарианско“ или „люто“.",
+        "property": "note"
+      },
+      {
+        "title": "Изчерпано",
+        "description": "Остава в списъка, но зачеркнато.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

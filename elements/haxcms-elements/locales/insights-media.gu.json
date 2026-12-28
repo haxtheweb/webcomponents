@@ -59,5 +59,13 @@
   "titleGeneric": "સામાન્ય",
   "titleOk": "બરાબર લાગે છે",
   "filesList": "સાઇટની ફાઇલોની સૂચિ",
-  "inFilesList": "સાઇટની ફાઇલોની સૂચિમાં"
+  "inFilesList": "સાઇટની ફાઇલોની સૂચિમાં",
+  "rebuilding": "ફરી બનાવી રહ્યાં છીએ…",
+  "rebuildDone": "ફરી બનાવ્યું. {n} પાનાં બદલાયાં.",
+  "rebuildDoneOne": "ફરી બનાવ્યું. 1 પાનું બદલાયું.",
+  "rebuildSame": "દરેક પાનાની સૂચિ પહેલેથી સાચી હતી.",
+  "rebuildFailed": "ઇન્ડેક્સ ફરી બનાવી શકાયો નથી.",
+  "minutesNote": "{total} માંથી {n} YouTube વિડિયો",
+  "minutesNotAsked": "YouTube વિડિયો હજી શોધ્યા નથી",
+  "noYoutube": "શોધવા માટે કોઈ YouTube વિડિયો નથી"
 }

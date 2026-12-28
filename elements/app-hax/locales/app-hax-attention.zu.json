@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Ukulandwa kwesayithi kumile",
   "jobProgress": "{title}: inqubekela phambili",
   "nothingShownHidden": "Akukho okudinga ukunaka kwakho ({count} kufihliwe)",
-  "onlyNews": "Akukho okudinga ukunaka kwakho. Okusha kokuthi Yini entsha: {count}"
+  "onlyNews": "Akukho okudinga ukunaka kwakho. Okusha kokuthi Yini entsha: {count}",
+  "stalePages": "Amakhasi angu-{count} awalondoloziwe ezinsukwini ezingu-{days}",
+  "stalePagesOne": "Ikhasi eli-1 alilondoloziwe ezinsukwini ezingu-{days}",
+  "brokenLinks": "Izixhumanisi zangaphandle ezingu-{count} ziyekile ukusebenza",
+  "brokenLinksOne": "Isixhumanisi sangaphandle esi-1 siyekile ukusebenza"
 }

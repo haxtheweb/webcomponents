@@ -149,5 +149,10 @@
   "yesterday": "ગઈકાલે",
   "restoreRecordedMessage": "પેજ સંસ્કરણ પુનઃસ્થાપિત: {title}, {when} નું સંસ્કરણ",
   "savedWithOtherPages": "અન્ય પેજના ફેરફારો સાથે સાચવેલ",
-  "pageNotInSite": "હવે સાઇટમાં ન હોય તેવું પેજ"
+  "pageNotInSite": "હવે સાઇટમાં ન હોય તેવું પેજ",
+  "opFile": "ફાઇલ ફેરફાર",
+  "addedWordsOne": "+1 શબ્દ",
+  "removedWordsOne": "−1 શબ્દ",
+  "addedLinesOne": "+1 લીટી",
+  "removedLinesOne": "−1 લીટી"
 }

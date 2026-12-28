@@ -89,7 +89,7 @@
   "info": "Maklumat",
   "comingSoon": "Akan datang",
   "systemSettings": "Tetapan sistem",
-  "systemSettingsDescription": "Kawalan peringkat sistem untuk status masa jalan, Kit, tema, blok yang dibenarkan, integrasi, lalai media, lalai konfigurasi dan kod tersuai global.",
+  "systemSettingsDescription": "Kawalan peringkat sistem untuk status masa jalan, Kit, tema, blok yang dibenarkan, lalai media, lalai konfigurasi dan kod tersuai global.",
   "loadingSkeletonOptions": "Memuatkan pilihan Kit…",
   "dragDropSkeleton": "Seret dan lepas fail JSON Kit untuk menambahkannya ke Kit pengguna.",
   "uploadEndpointUnavailable": "Titik akhir muat naik tidak tersedia untuk backend ini.",

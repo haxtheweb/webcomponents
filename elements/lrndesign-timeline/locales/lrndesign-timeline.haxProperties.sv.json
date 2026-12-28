@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Tidslinjens titel",
-        "description": "En titel för tidslinjen."
+        "description": "En titel för tidslinjen.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Tidslinjebeskrivning",
-        "description": "Valfri text som beskriver tidslinjen."
+        "description": "Valfri text som beskriver tidslinjen.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Tidslinjehändelser",
-        "description": "Händelserna på tidslinjen"
+        "description": "Händelserna på tidslinjen",
+        "properties": [
+          {
+            "title": "Händelsens rubrik",
+            "description": "Rubriken för händelsen.",
+            "property": "heading"
+          },
+          {
+            "title": "Händelsens detaljer",
+            "description": "Brödtexten med detaljer om händelsen.",
+            "property": "details"
+          },
+          {
+            "title": "Händelsens bild",
+            "description": "Sökvägen till bilden.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alt-text för händelsens bild",
+            "description": "Bildens alt-text (för tillgänglighet).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Accentfärg",
-        "description": "En valfri accentfärg."
+        "description": "En valfri accentfärg.",
+        "property": "accentColor"
       }
     ]
   }

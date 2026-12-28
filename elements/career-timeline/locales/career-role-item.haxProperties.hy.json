@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Վերնագիր"
+        "title": "Վերնագիր",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Սկզբի ամսաթիվ"
+        "title": "Սկզբի ամսաթիվ",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Ավարտի ամսաթիվ (ընտրովի)"
+        "title": "Ավարտի ամսաթիվ (ընտրովի)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Կապված հմտություններ",
-        "description": "Սեղմեք + կոճակը՝ հմտություններ ավելացնելու համար"
+        "description": "Սեղմեք + կոճակը՝ հմտություններ ավելացնելու համար",
+        "properties": [
+          {
+            "title": "Հմտություն",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

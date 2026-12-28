@@ -152,6 +152,8 @@
   "typeForQuickActions": "Tastați „/” pentru acțiuni rapide",
   "addBlockHere": "Adăugați un bloc aici (/)",
   "leaveEditingHint": "Editare. Tab indentează textul. Pentru a ieși din zona de editare, apăsați Escape, apoi Tab.",
+  "blockAdded": "{block} adăugat",
+  "blocksAdded": "Blocuri adăugate: {count}",
   "uploadSuccessful": "Încărcare reușită!",
   "cantHandleLinkType": "Ne pare rău, HAX nu știe încă să gestioneze acest tip de link.",
   "pickHowToPresent": "Alege cum să prezinți acest {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Șablonul „{title}” a fost salvat cu 1 fișier ({where})",
   "templateSavedInWithFiles": "Șablonul „{title}” a fost salvat cu {count} fișiere ({where})",
   "templateSavedInWithoutFiles": "Șablonul „{title}” a fost salvat ({where}), dar nu și fișierele lui: {message}",
-  "uploadTooLarge": "fișierul are {size} MB, iar acest site acceptă fișiere de până la {max} MB"
+  "uploadTooLarge": "fișierul are {size} MB, iar acest site acceptă fișiere de până la {max} MB",
+  "whatShouldHappenWithImages": "Ce să se întâmple cu aceste imagini?",
+  "imagesDropCancelled": "Imaginile au fost încărcate în fișierele site-ului, dar nu au fost puse pe pagină.",
+  "noBlocksMatch": "Niciun bloc nu se potrivește cu „{text}”",
+  "blocksShown": "Blocuri afișate: {count}",
+  "openFolderTitle": "Deschide folderul",
+  "openFolder": "Deschide folderul {name}",
+  "folderEmpty": "Acest folder este gol. Trage fișiere deasupra pentru a le încărca aici.",
+  "folderFiles": "{n} fișiere",
+  "uploadToFolder": "Încarcă în folder"
 }

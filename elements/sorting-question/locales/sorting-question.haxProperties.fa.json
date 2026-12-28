@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "پرسش",
-        "description": "سرتیتر پرسش."
+        "description": "سرتیتر پرسش.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "چیدمان",
         "description": "فهرست: پاسخ‌ها در ردیف‌ها روی هم چیده می‌شوند. کارت‌های تصویر: ردیفی از کارت‌ها که به خط بعد می‌رود، هر کدام با تصویر خود و دکمه‌های جابه‌جایی به قبل / بعد.",
         "options": {
           "": "فهرست",
           "cards": "کارت‌های تصویر"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "پاسخ‌ها",
-        "description": "ترتیب پاسخ‌ها توالی درست را تعیین می‌کند."
+        "description": "ترتیب پاسخ‌ها توالی درست را تعیین می‌کند.",
+        "properties": [
+          {
+            "title": "پاسخ",
+            "property": "label"
+          },
+          {
+            "title": "تصویر",
+            "description": "تصویری که همراه این پاسخ نمایش داده می‌شود.",
+            "property": "image"
+          },
+          {
+            "title": "متن جایگزین تصویر",
+            "description": "متن جایگزین تصویر.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "قابل جمع‌شدن",
-        "description": "این پرسش را به‌صورت ردیفی نمایش بده که باز و بسته می‌شود. باز کردن یکی، پرسش‌های قابل جمع‌شدن دیگر کنارش را می‌بندد."
+        "description": "این پرسش را به‌صورت ردیفی نمایش بده که باز و بسته می‌شود. باز کردن یکی، پرسش‌های قابل جمع‌شدن دیگر کنارش را می‌بندد.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "شروع به‌صورت جمع‌شده",
-        "description": "در حالت قابل جمع‌شدن، به‌صورت ردیفی بسته شروع می‌شود که فقط پرسش و وضعیت آن را نشان می‌دهد."
+        "description": "در حالت قابل جمع‌شدن، به‌صورت ردیفی بسته شروع می‌شود که فقط پرسش و وضعیت آن را نشان می‌دهد.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "قالب نمره‌دهی",
-        "description": "OER Schema: قالب نمره‌دهی این ارزشیابی (مثلاً امتیاز، حرفی، درصدی، تکمیل)."
+        "description": "OER Schema: قالب نمره‌دهی این ارزشیابی (مثلاً امتیاز، حرفی، درصدی، تکمیل).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "هدف یادگیری",
-        "description": "OER Schema: هدف یادگیری مرتبط با این ارزشیابی."
+        "description": "OER Schema: هدف یادگیری مرتبط با این ارزشیابی.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "نام آزمونک",
-        "description": "نام آزمونک برای شناسایی xAPI در سامانه‌های تحلیلی."
+        "description": "نام آزمونک برای شناسایی xAPI در سامانه‌های تحلیلی.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "درس",
-        "description": "OER Schema: درسی که این ارزشیابی برای آن در نظر گرفته شده است."
+        "description": "OER Schema: درسی که این ارزشیابی برای آن در نظر گرفته شده است.",
+        "property": "forCourse"
       }
     ]
   }

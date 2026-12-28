@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Başlıq",
-        "description": "Öyrənənlərdən nəyi tapmaq tələb olunur, başlıqda göstərilir."
+        "description": "Öyrənənlərdən nəyi tapmaq tələb olunur, başlıqda göstərilir.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Sözlər",
-        "description": "Gizlədiləcək sözlər. Boşluqlar və durğu işarələri şəbəkədən çıxarılır. Sığmayan sözlər redaktə zamanı sadalanır və öyrənənlər üçün çıxarılır."
+        "description": "Gizlədiləcək sözlər. Boşluqlar və durğu işarələri şəbəkədən çıxarılır. Sığmayan sözlər redaktə zamanı sadalanır və öyrənənlər üçün çıxarılır.",
+        "properties": [
+          {
+            "title": "Söz",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Şəbəkə ölçüsü",
-        "description": "Hər tərəfdə hərf sayı, 4-dən 16-ya. Ən uzun sözə uyğunlaşmaq üçün boş saxlayın (12-yə qədər). 12-dən çox olduqda telefonda yana sürüşür."
+        "description": "Hər tərəfdə hərf sayı, 4-dən 16-ya. Ən uzun sözə uyğunlaşmaq üçün boş saxlayın (12-yə qədər). 12-dən çox olduqda telefonda yana sürüşür.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Diaqonal sözlər",
-        "description": "Sözləri diaqonal da gizlət. Daha çətin."
+        "description": "Sözləri diaqonal da gizlət. Daha çətin.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Tərs sözlər",
-        "description": "Tərsinə yazılmış sözləri də gizlət. Daha çətin."
+        "description": "Tərsinə yazılmış sözləri də gizlət. Daha çətin.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Vurğu rəngi",
-        "description": "Başlıq nişanı, seçilmiş ilk hərf və düymə üçün ixtiyari rəng."
+        "description": "Başlıq nişanı, seçilmiş ilk hərf və düymə üçün ixtiyari rəng.",
+        "property": "accentColor"
       }
     ]
   }

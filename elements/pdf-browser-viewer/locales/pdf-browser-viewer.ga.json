@@ -6,5 +6,7 @@
   "exitFullScreen": "Scoir den scáileán iomlán",
   "notSupported": "Is cosúil nach bhfuil do bhrabhsálaí gréasáin cumraithe chun comhaid PDF a thaispeáint. Ná bí buartha, ní gá ach",
   "notSupportedLink": "cliceáil anseo chun an comhad PDF a íoslódáil.",
-  "download": "Íoslódáil"
+  "download": "Íoslódáil",
+  "opensOutside": "Osclaíonn an PDF seo ar a leathanach féin.",
+  "openPdf": "Oscail an PDF"
 }

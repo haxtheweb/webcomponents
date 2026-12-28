@@ -1,0 +1,15 @@
+{
+  "hours": "Aravo",
+  "visit": "Eju orevisita",
+  "contact": "Eñe'ẽ orendive",
+  "openUntil": "Ojepe'a {time} peve",
+  "opensToday": "Oñembotypyre, ojepe'a {time}-pe",
+  "opensTomorrow": "Oñembotypyre, ojepe'a ko'ẽrõ {time}-pe",
+  "opensOn": "Oñembotypyre, ojepe'a {day} {time}-pe",
+  "closed": "Oñembotypyre",
+  "getDirections": "Eikuaa tape",
+  "mapOf": "{place} mapa",
+  "nothingYet": "Embojoapy peteĩ bloque Ñemuha mba'emimi ko kuatiaroguépe térã ipyreheguápe, ha imba'emimi ojehecháta ko'ápe.",
+  "readReviews": "Emoñe'ẽ ore rehe he'íva",
+  "readReviewsOn": "Emoñe'ẽ ore rehe he'íva {site}-pe"
+}

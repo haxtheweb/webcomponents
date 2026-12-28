@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "תמונה",
-        "description": "התמונה שעליה הלומדים מניחים תוויות."
+        "description": "התמונה שעליה הלומדים מניחים תוויות.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "טקסט חלופי",
-        "description": "מתאר את התמונה עבור אנשים שלא יכולים לראות אותה. אל תסגירו לאן התוויות הולכות."
+        "description": "מתאר את התמונה עבור אנשים שלא יכולים לראות אותה. אל תסגירו לאן התוויות הולכות.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "כותרת התמונה",
-        "description": "כותרת קצרה גלויה לתמונה, שמוצגת מעליה."
+        "description": "כותרת קצרה גלויה לתמונה, שמוצגת מעליה.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "שאלה",
-        "description": "מה הלומדים מתבקשים לעשות עם התוויות."
+        "description": "מה הלומדים מתבקשים לעשות עם התוויות.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "תוויות ואזורים",
-        "description": "כל פריט הוא תווית שהלומדים יכולים להניח. תנו לתווית שם אזור כדי למקם את האזור שלה על התמונה; תווית בלי שם אזור היא עודפת ולא שייכת לשום מקום. מספרי האזורים הם אחוזים מהתמונה."
+        "description": "כל פריט הוא תווית שהלומדים יכולים להניח. תנו לתווית שם אזור כדי למקם את האזור שלה על התמונה; תווית בלי שם אזור היא עודפת ולא שייכת לשום מקום. מספרי האזורים הם אחוזים מהתמונה.",
+        "properties": [
+          {
+            "title": "תווית",
+            "description": "הטקסט שהלומדים ממקמים.",
+            "property": "label"
+          },
+          {
+            "title": "שם האזור",
+            "description": "השם שקוראי מסך נותנים לאזור של התווית הזו, כגון „רצועה עליונה”. תארו איפה הוא, לא מה שייך אליו. השאירו ריק לתווית עודפת.",
+            "property": "zone"
+          },
+          {
+            "title": "שמאל (%)",
+            "description": "המרחק של האזור מהקצה השמאלי של התמונה.",
+            "property": "x"
+          },
+          {
+            "title": "למעלה (%)",
+            "description": "המרחק של האזור מהקצה העליון של התמונה.",
+            "property": "y"
+          },
+          {
+            "title": "רוחב (%)",
+            "description": "רוחב האזור.",
+            "property": "width"
+          },
+          {
+            "title": "גובה (%)",
+            "description": "גובה האזור.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "כיתוב",
-        "description": "כיתוב אופציונלי שמוצג מתחת לתמונה."
+        "description": "כיתוב אופציונלי שמוצג מתחת לתמונה.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "ניסיונות",
-        "description": "כמה פעמים לומד יכול לבדוק. 0 פירושו ללא הגבלה."
+        "description": "כמה פעמים לומד יכול לבדוק. 0 פירושו ללא הגבלה.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "ערבוב תוויות",
-        "description": "הצגת התוויות בסדר שונה בכל ביקור."
+        "description": "הצגת התוויות בסדר שונה בכל ביקור.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "מתקפל",
-        "description": "הצגת השאלה כשורה שנפתחת ונסגרת. פתיחת אחת סוגרת את השאלות המתקפלות האחרות לידה."
+        "description": "הצגת השאלה כשורה שנפתחת ונסגרת. פתיחת אחת סוגרת את השאלות המתקפלות האחרות לידה.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "להתחיל מקופל",
-        "description": "כשמתקפל, להתחיל כשורה סגורה שמציגה רק את השאלה ואת המצב שלה."
+        "description": "כשמתקפל, להתחיל כשורה סגורה שמציגה רק את השאלה ואת המצב שלה.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "שיטת ציון",
-        "description": "OER Schema: שיטת הציון של ההערכה הזו (למשל נקודות, אות, אחוז, השלמה)."
+        "description": "OER Schema: שיטת הציון של ההערכה הזו (למשל נקודות, אות, אחוז, השלמה).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "מטרת למידה",
-        "description": "OER Schema: מטרת הלמידה הקשורה להערכה הזו."
+        "description": "OER Schema: מטרת הלמידה הקשורה להערכה הזו.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "שם הבוחן",
-        "description": "שם הבוחן שמשמש לזיהוי xAPI במערכות ניתוח נתונים."
+        "description": "שם הבוחן שמשמש לזיהוי xAPI במערכות ניתוח נתונים.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "קורס",
-        "description": "OER Schema: הקורס שעבורו מיועדת ההערכה הזו."
+        "description": "OER Schema: הקורס שעבורו מיועדת ההערכה הזו.",
+        "property": "forCourse"
       }
     ]
   }

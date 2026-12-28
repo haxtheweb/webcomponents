@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Faira yetsananguro yemharidzo",
-        "description": "Kanda faira ye.pptx uye ichashandurwa yega kuita mharidzo yemasireidhi. Nzvimbo iyi inoiswa kunzira ye deck.json inobuda."
+        "description": "Kanda faira ye.pptx uye ichashandurwa yega kuita mharidzo yemasireidhi. Nzvimbo iyi inoiswa kunzira ye deck.json inobuda.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Rondedzero",
-        "description": "Rekodha kana kurodha zvaunotaura pamusoro peslide imwe neimwe, nefaira remazwi eWebVTT rekusarudza. Siya slide isina chinhu kana ichizvitsanangura."
+        "description": "Rekodha kana kurodha zvaunotaura pamusoro peslide imwe neimwe, nefaira remazwi eWebVTT rekusarudza. Siya slide isina chinhu kana ichizvitsanangura.",
+        "properties": [
+          {
+            "title": "Sireidhi",
+            "property": "title"
+          },
+          {
+            "title": "Odhiyo",
+            "description": "Irekodhe pano kana apuroda mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Faira rezvinyorwa zvepasi (WebVTT)",
+            "description": "Zvisiri zvekumanikidza: zvinyorwa zvepasi zvine nguva kubva pafaira re .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Masekonzi pamasiraidhi asina kurondedzera",
-        "description": "Kuti siraidhi isina chakarekodhwa inogara kwenguva yakareba sei kana hurukuro ichitamba. 10 kana yasiyiwa isina chinhu."
+        "description": "Kuti siraidhi isina chakarekodhwa inogara kwenguva yakareba sei kana hurukuro ichitamba. 10 kana yasiyiwa isina chinhu.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Marongero ekurondedzera",
         "description": "Panogara mutambi wekurondedzera: pazasi pesiraidhi, kana parutivi payo pamasikirini akafara uye pasikirini yakazara. Vadzidzi vanogona kuzvichinja kubva paMarongero.",
         "options": {
           "below": "Pazasi pesiraidhi",
           "side": "Parutivi pesiraidhi"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID yeboka remasiraidhi",
-        "description": "Inodiwa chete kana peji ine boka remasiraidhi rinopfuura rimwe, kuti malink emasiraidhi arambe akasiyana"
+        "description": "Inodiwa chete kana peji ine boka remasiraidhi rinopfuura rimwe, kuti malink emasiraidhi arambe akasiyana",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Bvumira kudhawunilodha",
-        "description": "Ratidza bhatani rekudhawunilodha faira yePowerPoint yepakutanga muzvidzoreso zvechiridzi"
+        "description": "Ratidza bhatani rekudhawunilodha faira yePowerPoint yepakutanga muzvidzoreso zvechiridzi",
+        "property": "downloadable"
       }
     ]
   }

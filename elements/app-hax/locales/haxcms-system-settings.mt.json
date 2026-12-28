@@ -89,7 +89,7 @@
   "info": "Informazzjoni",
   "comingSoon": "Dalwaqt",
   "systemSettings": "Issettjar tas-sistema",
-  "systemSettingsDescription": "Kontrolli fil-livell tas-sistema għall-istatus tar-runtime, Settijiet, temi, blokki permessi, integrazzjonijiet, defaults tal-midja, defaults tal-konfigurazzjoni, u kodiċi personalizzat globali.",
+  "systemSettingsDescription": "Kontrolli fil-livell tas-sistema għall-istatus tar-runtime, Settijiet, temi, blokok permessi, valuri awtomatiċi tal-midja, valuri awtomatiċi tal-konfigurazzjoni, u kodiċi personalizzat globali.",
   "loadingSkeletonOptions": "Qed jitgħabbew l-għażliet tas-Settijiet…",
   "dragDropSkeleton": "Iddreggja u itlaq fajl JSON ta' Sett biex iżżidu mas-Settijiet tal-utent.",
   "uploadEndpointUnavailable": "L-endpoint tat-tlugħ mhuwiex disponibbli għal dan il-backend.",

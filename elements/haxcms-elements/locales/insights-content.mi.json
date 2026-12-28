@@ -63,5 +63,10 @@
   "comingSoon": "Ākuanei",
   "trendsTitle": "Ngā ia",
   "trendsBody": "Ngā kupu me ngā whārangi i roto i te wā, me ngā mea kua panoni mai i te matawai whakamutunga.",
-  "byTopPageHint": "Ngā whārangi kei te tihi o te whakahuahua, me ngā mea katoa i raro"
+  "byTopPageHint": "Ngā whārangi kei te tihi o te whakahuahua, me ngā mea katoa i raro",
+  "needsServer": "E hiahia tūmau ana",
+  "trendsHint": "Ngā rerekētanga i waenga i ngā matawai pae katoa, kotahi i te rā",
+  "measurePages": "Ngā whārangi",
+  "measureWords": "Ngā kupu",
+  "measureParagraphs": "Ngā kōwae"
 }

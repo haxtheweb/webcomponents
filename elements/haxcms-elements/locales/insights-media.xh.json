@@ -59,5 +59,13 @@
   "titleGeneric": "Iqhelekile",
   "titleOk": "Kubonakala kulungile",
   "filesList": "Uluhlu lweefayile zesayithi",
-  "inFilesList": "Kuluhlu lweefayile zesayithi"
+  "inFilesList": "Kuluhlu lweefayile zesayithi",
+  "rebuilding": "Iyakha kwakhona…",
+  "rebuildDone": "Yakhiwe kwakhona. Amaphepha angu-{n} atshintshile.",
+  "rebuildDoneOne": "Yakhiwe kwakhona. Iphepha eli-1 litshintshile.",
+  "rebuildSame": "Uluhlu lwephepha ngalinye belusele lulungile.",
+  "rebuildFailed": "Isalathiso asikwazanga ukwakhiwa kwakhona.",
+  "minutesNote": "{n} kwiividiyo ze-YouTube ezingu-{total}",
+  "minutesNotAsked": "Iividiyo ze-YouTube ezingekakhangelwa",
+  "noYoutube": "Akukho vidiyo ze-YouTube zokukhangela"
 }

@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Nā kikoʻī ʻoihana",
+    "description": "Nā hola, ka helu wahi, ke kelepona a me ka loulou kauoha o kahi ʻoihana liʻiliʻi. E waiho iā ia ma ka wāwae i hoʻokahi manawa a hōʻike ʻia ma kēlā me kēia ʻaoʻao."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Inoa ʻoihana",
+        "description": "Ka inoa ma ka hōʻailona.",
+        "property": "name"
+      },
+      {
+        "title": "ʻAno ʻoihana",
+        "description": "Haʻi i nā mīkini huli i ke ʻano o ia mea.",
+        "options": {
+          "LocalBusiness": "ʻOihana kūloko",
+          "Restaurant": "Hale ʻaina",
+          "CafeOrCoffeeShop": "Hale kope",
+          "Bakery": "Hale palaoa",
+          "BarOrPub": "Pā inu",
+          "Store": "Hale kūʻai",
+          "HairSalon": "Hale ʻako lauoho",
+          "AutoRepair": "Hoʻoponopono kaʻa",
+          "ExerciseGym": "Hale hoʻoikaika kino",
+          "HomeAndConstructionBusiness": "Nā lawelawe hale",
+          "ProfessionalService": "Lawelawe ʻoihana loea"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Nā hola",
+        "description": "Nā lā, a laila nā manawa, me ke koma hapa ma waena o nā mea: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. E hoʻohana i ke koma no nā wehe ʻana ʻelua i ka lā hoʻokahi.",
+        "property": "hours"
+      },
+      {
+        "title": "Kāʻei manawa",
+        "description": "Kahi i mālama ʻia ai nā hola, e laʻa America/New_York. Hoʻohana ʻia e haʻi inā wehe ʻia i kēia manawa.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Kelepona",
+        "description": "Hōʻike ʻia e like me ke kākau ʻana, a kāhea ke kaomi ʻia.",
+        "property": "phone"
+      },
+      {
+        "title": "Leka uila",
+        "description": "He helu wahi e hiki ai i ka poʻe ke kākau.",
+        "property": "email"
+      },
+      {
+        "title": "Helu wahi alanui",
+        "description": "Helu a me ke alanui.",
+        "property": "street"
+      },
+      {
+        "title": "Kūlanakauhale",
+        "description": "Kauhale a kūlanakauhale paha.",
+        "property": "city"
+      },
+      {
+        "title": "Mokuʻāina a panalāʻau paha",
+        "description": "E like me ke kākau ʻana ma ka leka.",
+        "property": "region"
+      },
+      {
+        "title": "Helu leka",
+        "description": "ZIP a helu leka paha.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Loulou kauoha a hoʻopaʻa wahi",
+        "description": "Kahi e kauoha ai, e mālama wahi ai a e hoʻopaʻa ai ka poʻe.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Kikokikona o ke pihi kauoha",
+        "description": "E laʻa, Kauoha ma ka pūnaewele a i ʻole E hoʻopaʻa i kahi pākaukau.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Loulou loiloi",
+        "description": "Kahi e heluhelu ai a e waiho ai ka poʻe i nā loiloi nou, e like me kāu ʻaoʻao ma Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Kahua loiloi",
+        "description": "Ka inoa o kēlā kahua, e laʻa Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Vállalkozás adatai",
+    "description": "Egy kisvállalkozás nyitvatartása, címe, telefonszáma és rendelési hivatkozása. Helyezze el egyszer a láblécben, és minden oldalon megjelenik."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Vállalkozás neve",
+        "description": "A cégtáblán szereplő név.",
+        "property": "name"
+      },
+      {
+        "title": "Vállalkozás típusa",
+        "description": "A keresőmotoroknak megmondja, mi ez.",
+        "options": {
+          "LocalBusiness": "Helyi vállalkozás",
+          "Restaurant": "Étterem",
+          "CafeOrCoffeeShop": "Kávézó",
+          "Bakery": "Pékség",
+          "BarOrPub": "Bár vagy kocsma",
+          "Store": "Üzlet",
+          "HairSalon": "Fodrászat vagy borbélyüzlet",
+          "AutoRepair": "Autószerviz",
+          "ExerciseGym": "Edzőterem vagy stúdió",
+          "HomeAndConstructionBusiness": "Otthoni szolgáltatások",
+          "ProfessionalService": "Szakmai szolgáltatás"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Nyitvatartás",
+        "description": "Napok, majd időpontok, a bejegyzések között pontosvesszővel: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Napi két nyitvatartási időszakhoz használjon vesszőt.",
+        "property": "hours"
+      },
+      {
+        "title": "Időzóna",
+        "description": "Az a hely, amely szerint a nyitvatartás értendő, például America/New_York. Ebből derül ki, hogy most nyitva van-e.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "A leírt formában jelenik meg, és koppintásra tárcsáz.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mail",
+        "description": "Cím, amelyre írni lehet.",
+        "property": "email"
+      },
+      {
+        "title": "Utca, házszám",
+        "description": "Utca és házszám.",
+        "property": "street"
+      },
+      {
+        "title": "Város",
+        "description": "Város vagy település.",
+        "property": "city"
+      },
+      {
+        "title": "Állam vagy tartomány",
+        "description": "Ahogyan a postai küldeményeken szerepel.",
+        "property": "region"
+      },
+      {
+        "title": "Irányítószám",
+        "description": "ZIP- vagy irányítószám.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Rendelési vagy foglalási hivatkozás",
+        "description": "Ahol rendelni vagy foglalni lehet.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Rendelés gomb szövege",
+        "description": "Például Rendelés online vagy Asztalfoglalás.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Értékelések hivatkozása",
+        "description": "Ahol az emberek értékeléseket olvashatnak és írhatnak Önről, például a Google-oldala.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Értékelő oldal",
+        "description": "Az oldal neve, például Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -13,5 +13,10 @@
   "sendHelpSite": "Abre uma nova issue no repositório deste site. Você pode revisá-la antes do envio.",
   "sendHelpHax": "Abre uma nova issue em haxtheweb/issues. Você pode revisá-la antes do envio.",
   "already": "Já relatado?",
-  "picked": "Escolhido: {what}"
+  "picked": "Escolhido: {what}",
+  "move": "Mover este painel",
+  "moveHelp": "Arraste para mover. As setas também movem; Home o coloca de volta.",
+  "collapse": "Recolher este painel",
+  "expand": "Expandir este painel",
+  "lensesOff": "As lentes estão desligadas, então a página funciona como sempre. Ligue as lentes para escolher partes da página."
 }

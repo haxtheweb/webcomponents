@@ -8,5 +8,18 @@
   "search": "جست‌وجو",
   "toggleDarkMode": "تغییر حالت تیره",
   "pageNavigation": "ناوبری صفحه",
-  "lastUpdated": "آخرین به‌روزرسانی"
+  "lastUpdated": "آخرین به‌روزرسانی",
+  "viewFullPhoto": "دیدن عکس کامل",
+  "moreFrom": "بیشتر از {title}",
+  "filterLinks": "پالایش پیوندها",
+  "noMatches": "پیوندی مطابقت ندارد.",
+  "slideLeft": "اسلاید قبلی",
+  "slideRight": "اسلاید بعدی",
+  "slideUp": "یک سطح بالاتر",
+  "slideDown": "یک سطح پایین‌تر",
+  "slideCount": "اسلاید {at} از {of}",
+  "linkedFrom": "پیوندشده از",
+  "linksTo": "پیوند دارد به",
+  "noLinks": "هنوز چیزی نیست.",
+  "connections": "ارتباطات"
 }

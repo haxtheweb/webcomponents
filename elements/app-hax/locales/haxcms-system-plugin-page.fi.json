@@ -36,5 +36,9 @@
   "close": "Sulje",
   "levelInfo": "Tieto",
   "levelWarn": "Varoitus",
-  "levelError": "Virhe"
+  "levelError": "Virhe",
+  "leaveTitle": "Poistutaanko, vaikka muutoksia on tallentamatta?",
+  "leaveText": "Tässä näkymässä tekemiäsi muutoksia ei ole tallennettu.",
+  "stay": "Jää",
+  "discardAndLeave": "Hylkää muutokset"
 }

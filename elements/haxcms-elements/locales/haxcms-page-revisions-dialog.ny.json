@@ -149,5 +149,10 @@
   "yesterday": "Dzulo",
   "restoreRecordedMessage": "Baibulo la tsamba labwezeretsedwa: {title}, baibulo la {when}",
   "savedWithOtherPages": "Zasungidwa pamodzi ndi zosintha za masamba ena",
-  "pageNotInSite": "Tsamba limene lilibenso pa webusayiti"
+  "pageNotInSite": "Tsamba limene lilibenso pa webusayiti",
+  "opFile": "Kusintha kwa fayilo",
+  "addedWordsOne": "+1 liwu",
+  "removedWordsOne": "−1 liwu",
+  "addedLinesOne": "+1 mzere",
+  "removedLinesOne": "−1 mzere"
 }

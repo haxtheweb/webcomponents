@@ -149,5 +149,10 @@
   "yesterday": "Gister",
   "restoreRecordedMessage": "Bladsyhersiening herstel: {title}, die weergawe van {when}",
   "savedWithOtherPages": "Saam met veranderinge aan ander bladsye gestoor",
-  "pageNotInSite": "'n Bladsy wat nie meer in die werf is nie"
+  "pageNotInSite": "'n Bladsy wat nie meer in die werf is nie",
+  "opFile": "Lêerverandering",
+  "addedWordsOne": "+1 woord",
+  "removedWordsOne": "−1 woord",
+  "addedLinesOne": "+1 reël",
+  "removedLinesOne": "−1 reël"
 }

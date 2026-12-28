@@ -107,5 +107,8 @@
   "wcagChecksHint": "Pamriksan kaca sing disimpen lan setelan situs",
   "wcag22Caption": "Kritéria sukses WCAG 2.2 AA",
   "fileMissing": "Berkas ilang",
-  "fileMissingReason": "Berkas gambar ora ditemokaké ing alamat iki. Unggahen ing Berkas utawa benakna alamat ing kaca."
+  "fileMissingReason": "Berkas gambar ora ditemokaké ing alamat iki. Unggahen ing Berkas utawa benakna alamat ing kaca.",
+  "captionsYoutubeNote": "video nganggo teks terjemahan; priksa sing otomatis",
+  "captionsNotAsked": "durung digoleki",
+  "noYoutube": "ora ana video YouTube sing digoleki"
 }

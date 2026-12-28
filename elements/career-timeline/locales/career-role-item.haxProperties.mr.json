@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "शीर्षक"
+        "title": "शीर्षक",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "सुरुवातीची तारीख"
+        "title": "सुरुवातीची तारीख",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "शेवटची तारीख (पर्यायी)"
+        "title": "शेवटची तारीख (पर्यायी)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "संबंधित कौशल्ये",
-        "description": "कौशल्ये जोडणे सुरू करण्यासाठी + बटण निवडा"
+        "description": "कौशल्ये जोडणे सुरू करण्यासाठी + बटण निवडा",
+        "properties": [
+          {
+            "title": "कौशल्य",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

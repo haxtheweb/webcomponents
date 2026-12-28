@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "演示文稿清单",
-        "description": "拖入 .pptx 文件即可自动转换为幻灯片。此字段将设置为生成的 deck.json 路径。"
+        "description": "拖入 .pptx 文件即可自动转换为幻灯片。此字段将设置为生成的 deck.json 路径。",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "旁白",
-        "description": "为每张幻灯片录制或上传你的讲解，可附带 WebVTT 字幕文件。如果幻灯片本身已能说明内容，可留空。"
+        "description": "为每张幻灯片录制或上传你的讲解，可附带 WebVTT 字幕文件。如果幻灯片本身已能说明内容，可留空。",
+        "properties": [
+          {
+            "title": "幻灯片",
+            "property": "title"
+          },
+          {
+            "title": "音频",
+            "description": "在此录制或上传 mp3。",
+            "property": "audio"
+          },
+          {
+            "title": "字幕文件（WebVTT）",
+            "description": "可选：来自 .vtt 文件的定时字幕。",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "无旁白幻灯片的停留秒数",
-        "description": "播放讲座时，没有录音的幻灯片停留多长时间。留空则为 10。"
+        "description": "播放讲座时，没有录音的幻灯片停留多长时间。留空则为 10。",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "旁白布局",
         "description": "旁白播放器的位置：在幻灯片下方，或在宽屏和全屏模式下位于幻灯片旁边。学习者可以在“布局”中更改。",
         "options": {
           "below": "幻灯片下方",
           "side": "幻灯片旁边"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "幻灯片组 ID",
-        "description": "仅当一个页面包含多个幻灯片组时才需要，以便幻灯片链接保持唯一"
+        "description": "仅当一个页面包含多个幻灯片组时才需要，以便幻灯片链接保持唯一",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "允许下载",
-        "description": "在播放器控件中显示下载原始 PowerPoint 文件的按钮"
+        "description": "在播放器控件中显示下载原始 PowerPoint 文件的按钮",
+        "property": "downloadable"
       }
     ]
   }

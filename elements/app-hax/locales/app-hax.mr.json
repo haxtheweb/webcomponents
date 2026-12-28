@@ -188,5 +188,7 @@
   "selectedOnSave": "निवडलेले, जतन केल्यावर लागू होते",
   "nothingAtAddressBefore": "या पत्त्यावर कोणतीही साइट किंवा पृष्ठ नाही:",
   "nothingAtAddressAfter": ". ते चुकीचे टाइप केलेले असू शकते, किंवा साइट संग्रहित केलेली असू शकते. तुमच्या साइट्स खाली आहेत.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "साइटचा पत्ता बदला…",
+  "changeASiteAddressName": "साइटचा पत्ता बदला"
 }

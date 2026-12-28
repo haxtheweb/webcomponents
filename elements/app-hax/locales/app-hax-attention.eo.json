@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "La elŝutado de la retejo haltis",
   "jobProgress": "{title}: progreso",
   "nothingShownHidden": "Nenio bezonas vian atenton ({count} kaŝitaj)",
-  "onlyNews": "Nenio bezonas vian atenton. Nove en Novaĵoj: {count}"
+  "onlyNews": "Nenio bezonas vian atenton. Nove en Novaĵoj: {count}",
+  "stalePages": "{count} paĝoj ne konservitaj dum {days} tagoj",
+  "stalePagesOne": "1 paĝo ne konservita dum {days} tagoj",
+  "brokenLinks": "{count} eksteraj ligiloj ĉesis funkcii",
+  "brokenLinksOne": "1 ekstera ligilo ĉesis funkcii"
 }

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Il download del sito si è interrotto",
   "jobProgress": "{title}: avanzamento",
   "nothingShownHidden": "Niente richiede la tua attenzione ({count} nascosti)",
-  "onlyNews": "Niente richiede la tua attenzione. Nuovi in Novità: {count}"
+  "onlyNews": "Niente richiede la tua attenzione. Nuovi in Novità: {count}",
+  "stalePages": "{count} pagine non salvate da {days} giorni",
+  "stalePagesOne": "1 pagina non salvata da {days} giorni",
+  "brokenLinks": "{count} link esterni non funzionano più",
+  "brokenLinksOne": "1 link esterno non funziona più"
 }

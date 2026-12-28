@@ -6,5 +6,7 @@
   "exitFullScreen": "Izađi iz cijelog zaslona",
   "notSupported": "Čini se da vaš web-preglednik nije postavljen za prikaz PDF datoteka. Bez brige, samo",
   "notSupportedLink": "kliknite ovdje za preuzimanje PDF datoteke.",
-  "download": "Preuzmi"
+  "download": "Preuzmi",
+  "opensOutside": "Ovaj se PDF otvara na zasebnoj stranici.",
+  "openPdf": "Otvori PDF"
 }

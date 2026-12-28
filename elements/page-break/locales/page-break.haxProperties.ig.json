@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Aha",
-        "description": "Aha a na-egosi n'isiokwu saịtị na isiokwu mbụ."
+        "description": "Aha a na-egosi n'isiokwu saịtị na isiokwu mbụ.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Ụdị",
         "description": "Akara aha ọnọdụ peeji a na-ahụ anya.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Nyocha",
           "watch": "Lelee",
           "write": "Dee"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Mkpado",
-        "description": "Ndepụta mkpado ekewapụtara na rịkọm."
+        "description": "Ndepụta mkpado ekewapụtara na rịkọm.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL Njikọ",
-        "description": "URL nduzigharị a na-egosi kama ọdịnaya peeji."
+        "description": "URL nduzigharị a na-egosi kama ọdịnaya peeji.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Ebe Njikọ ga-emepe",
         "description": "Mepee njikọ n'otu windo ahụ ma ọ bụ windo ọhụrụ.",
         "options": {
           "_self": "Otu windo ahụ",
           "_blank": "Windo ọhụrụ"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Ebipụtara",
-        "description": "Naanị ibe ndị e bipụtara ka ndị ọbịa na-ahụ. Iwepụ mbipụta na-ezochi ibe a na ibe ọ bụla dị n'okpuru ya n'ebe ndị ọbịa nọ, tinyere na menu; ndị ndezi banyere ka na-ahụ ya."
+        "description": "Naanị ibe ndị e bipụtara ka ndị ọbịa na-ahụ. Iwepụ mbipụta na-ezochi ibe a na ibe ọ bụla dị n'okpuru ya n'ebe ndị ọbịa nọ, tinyere na menu; ndị ndezi banyere ka na-ahụ ya.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Zoo na menu",
-        "description": "Wepụ ibe a na menu na ntụgharị. N'adịghị ka iwepụ mbipụta, ibe ahụ na-anọgide n'ihu ọha ma na-emeghe maka onye ọ bụla nwere URL ya."
+        "description": "Wepụ ibe a na menu na ntụgharị. N'adịghị ka iwepụ mbipụta, ibe ahụ na-anọgide n'ihu ọha ma na-emeghe maka onye ọ bụla nwere URL ya.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Kpọchie peeji",
-        "description": "Kwụsị mgbanwe na ibe a (ọdịnaya, ọnọdụ mbipụta, nhichapụ) ruo mgbe a kpọghere ya. Ọ naghị agbanwe onye nwere ike ịhụ ya."
+        "description": "Kwụsị mgbanwe na ibe a (ọdịnaya, ọnọdụ mbipụta, nhichapụ) ruo mgbe a kpọghere ya. Ọ naghị agbanwe onye nwere ike ịhụ ya.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Nọchie slug akpaaka",
-        "description": "Kpọchie slug ahụ ka ọ ghara imelite onwe ya dabere n'aha ma ọ bụ nne."
+        "description": "Kpọchie slug ahụ ka ọ ghara imelite onwe ya dabere n'aha ma ọ bụ nne.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Ụzọ",
-        "description": "Slug URL maka peeji a."
+        "description": "Slug URL maka peeji a.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Nkọwa",
-        "description": "Nkọwa ejiri na nchịkọta na njikarịcha igwe nchọta."
+        "description": "Nkọwa ejiri na nchịkọta na njikarịcha igwe nchọta.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Mgbasa ozi",
-        "description": "Mgbasa ozi na-anọchi anya peeji ahụ, eji n'ụfọdụ isiokwu saịtị na ngosi."
+        "description": "Mgbasa ozi na-anọchi anya peeji ahụ, eji n'ụfọdụ isiokwu saịtị na ngosi.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Zoo aha peeji",
-        "description": "Aha peeji na-egosi na ndabara. Zoo ya mgbe peeji ahụ ji isiokwu nke ya malite, dị ka hero."
-      },
-      {
-        "property": "icon",
-        "title": "Akara ngosi",
-        "description": "Akara ngosi jikọtara na peeji a na saịtị ahụ."
-      },
-      {
-        "property": "accentColor",
-        "title": "Agba pụrụ iche",
-        "description": "Agba jikọtara na peeji a na saịtị ahụ."
-      },
-      {
-        "property": "noderefs",
-        "title": "Ọdịnaya metụtara ya",
-        "description": "Peeji metụtara peeji a."
-      },
-      {
-        "property": "parent",
-        "title": "Nne",
-        "description": "Ụzọ peeji nne."
-      },
-      {
-        "property": "imageFraming",
         "title": "Nhazi banner",
-        "description": "Otú mgbasa ozi si nọdụ n'ime banner nke isiokwu ahụ n'oke ihuenyo ọ bụla, n'isiokwu ndị na-egosi ya dịka banner."
+        "description": "Otú mgbasa ozi si nọdụ n'ime banner nke isiokwu ahụ n'oke ihuenyo ọ bụla, n'isiokwu ndị na-egosi ya dịka banner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Zoo aha peeji",
+        "description": "Aha peeji na-egosi na ndabara. Zoo ya mgbe peeji ahụ ji isiokwu nke ya malite, dị ka hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Akara ngosi",
+        "description": "Akara ngosi jikọtara na peeji a na saịtị ahụ.",
+        "property": "icon"
+      },
+      {
+        "title": "Agba pụrụ iche",
+        "description": "Agba jikọtara na peeji a na saịtị ahụ.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Ọdịnaya metụtara ya",
+        "description": "Peeji metụtara peeji a.",
+        "properties": [
+          {
+            "title": "Ibe",
+            "description": "Ibe metụtara ya.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Ụdị Ihe",
         "description": "Ọ bụ peeji na ndabara belụsọ ma edobere ya ọzọ.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Nhazi otu",
           "taxonomyTerm": "Okwu nhazi otu",
           "region": "Mpaghara"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Isiokwu peeji",
-        "description": "Nọchie isiokwu saịtị maka naanị peeji a."
+        "description": "Nọchie isiokwu saịtị maka naanị peeji a.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Onye dere",
-        "description": "Aha njirimara onye ikpeazụ gbanwere peeji a."
-      },
-      {
-        "property": "description",
-        "title": "Nkọwa",
-        "description": "Nkọwa eji na nchịkọta na nkwalite igwe nchọta (SEO)."
-      },
-      {
-        "property": "icon",
-        "title": "Akara ngosi",
-        "description": "Akara ngosi jikọtara na peeji a na saịtị ahụ."
-      },
-      {
-        "property": "accentColor",
-        "title": "Agba mkpụrụ",
-        "description": "Agba jikọtara na peeji a na saịtị ahụ."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Zoo na menu",
-        "description": "Zoo peeji a na menu ma debe URL ya."
-      },
-      {
-        "property": "order",
-        "title": "Usoro",
-        "description": "Usoro ya na peeji ụmụnne ya."
+        "description": "Aha njirimara onye ikpeazụ gbanwere peeji a.",
+        "property": "author"
       }
     ]
   }

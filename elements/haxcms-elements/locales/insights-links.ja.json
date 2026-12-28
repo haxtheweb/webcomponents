@@ -101,5 +101,14 @@
   "result": "結果",
   "noProblems": "チェックしたすべての外部リンクが応答しました。",
   "noOutsideToCheck": "チェックする外部リンクはありません。",
-  "linkFindingsHint": "各ページのリンクとサイトのページのアドレスから"
+  "linkFindingsHint": "各ページのリンクとサイトのページのアドレスから",
+  "needsServer": "サーバーが必要",
+  "recheckLabel": "外部リンクの再チェック",
+  "recheckHelp": "このサイトを編集できる人が開くと、バックグラウンドで実行されます。使えていたのに機能しなくなったリンクは、ダッシュボードのベルに表示されます。",
+  "recheckOff": "通知しない",
+  "recheck7": "毎週",
+  "recheck30": "毎月",
+  "recheck90": "3か月ごと",
+  "lastChecked": "最終チェック: {date}",
+  "stoppedOn": "{date} に機能しなくなりました"
 }

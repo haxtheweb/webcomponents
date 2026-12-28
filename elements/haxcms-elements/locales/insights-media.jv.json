@@ -59,5 +59,13 @@
   "titleGeneric": "Umum",
   "titleOk": "Katon apik",
   "filesList": "Daftar berkas situs",
-  "inFilesList": "Ing daftar berkas situs"
+  "inFilesList": "Ing daftar berkas situs",
+  "rebuilding": "Mbangun maneh…",
+  "rebuildDone": "Wis dibangun maneh. {n} kaca owah.",
+  "rebuildDoneOne": "Wis dibangun maneh. 1 kaca owah.",
+  "rebuildSame": "Dhaptar saben kaca wis bener.",
+  "rebuildFailed": "Indeks ora bisa dibangun maneh.",
+  "minutesNote": "{n} saka {total} video YouTube",
+  "minutesNotAsked": "Video YouTube durung digoleki",
+  "noYoutube": "Ora ana video YouTube sing digoleki"
 }

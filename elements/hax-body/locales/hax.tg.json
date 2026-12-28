@@ -152,6 +152,8 @@
   "typeForQuickActions": "Барои амалҳои зуд '/' ворид кунед",
   "addBlockHere": "Дар ин ҷо блок илова кунед (/)",
   "leaveEditingHint": "Таҳрир. Tab матнро фосила медиҳад. Барои баромадан аз минтақаи таҳрир Escape, баъд Tab-ро пахш кунед.",
+  "blockAdded": "{block} илова шуд",
+  "blocksAdded": "Блокҳои иловашуда: {count}",
   "uploadSuccessful": "Боргузорӣ бомуваффақият анҷом ёфт!",
   "cantHandleLinkType": "Бубахшед, HAX ҳанӯз намедонад бо ин навъи пайванд чӣ кор кунад.",
   "pickHowToPresent": "Интихоб кунед, ки ин {type}-ро чӣ тавр пешниҳод кардан лозим аст",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Қолиби «{title}» бо 1 файл нигоҳ дошта шуд ({where})",
   "templateSavedInWithFiles": "Қолиби «{title}» бо {count} файл нигоҳ дошта шуд ({where})",
   "templateSavedInWithoutFiles": "Қолиби «{title}» нигоҳ дошта шуд ({where}), аммо файлҳои он не: {message}",
-  "uploadTooLarge": "андозаи файл {size} МБ аст, вале ин сомона файлҳоро то {max} МБ қабул мекунад"
+  "uploadTooLarge": "андозаи файл {size} МБ аст, вале ин сомона файлҳоро то {max} МБ қабул мекунад",
+  "whatShouldHappenWithImages": "Бо ин тасвирҳо чӣ бояд кард?",
+  "imagesDropCancelled": "Тасвирҳо ба файлҳои сомона бор шуданд, аммо дар саҳифа ҷойгир нашуданд.",
+  "noBlocksMatch": "Ҳеҷ блоке ба «{text}» мувофиқ нест",
+  "blocksShown": "Блокҳои нишондодашуда: {count}",
+  "openFolderTitle": "Кушодани ҷузвдон",
+  "openFolder": "Кушодани ҷузвдони {name}",
+  "folderEmpty": "Ин ҷузвдон холӣ аст. Барои бор кардан файлҳоро ба боло кашида гузоред.",
+  "folderFiles": "{n} файл",
+  "uploadToFolder": "Бор кардан ба ҷузвдон"
 }

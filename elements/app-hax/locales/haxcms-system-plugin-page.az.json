@@ -36,5 +36,9 @@
   "close": "Bağla",
   "levelInfo": "Məlumat",
   "levelWarn": "Xəbərdarlıq",
-  "levelError": "Xəta"
+  "levelError": "Xəta",
+  "leaveTitle": "Saxlanılmamış dəyişikliklərlə çıxılsın?",
+  "leaveText": "Bu ekranda etdiyiniz dəyişikliklər yadda saxlanmayıb.",
+  "stay": "Qal",
+  "discardAndLeave": "Dəyişiklikləri ləğv et"
 }

@@ -56,5 +56,7 @@
   "siteArchived": "Malper hate arşîvkirin: {title}",
   "restoreSiteTitle": "{title} vegerîne?",
   "restoreSiteMessage": "{title} vedigere nav malperên te yên çalak.",
-  "restoreSiteConfirm": "Malperê vegerîne"
+  "restoreSiteConfirm": "Malperê vegerîne",
+  "changeAddress": "Navnîşanê biguherîne",
+  "siteAddressChanged": "Navnîşan hat guhertin: {title}"
 }

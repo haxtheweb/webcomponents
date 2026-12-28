@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Cwestiwn",
-        "description": "Cwestiwn i ddefnyddwyr ymateb iddo."
+        "description": "Cwestiwn i ddefnyddwyr ymateb iddo.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Datganiad",
-        "description": "Datganiad a fydd yn cael ei drosi'n rhyngweithiad marcio'r geiriau."
+        "description": "Datganiad a fydd yn cael ei drosi'n rhyngweithiad marcio'r geiriau.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Atebion"
+        "title": "Atebion",
+        "properties": [
+          {
+            "title": "Cywir",
+            "description": "A yw hwn yn gywir",
+            "property": "correct"
+          },
+          {
+            "title": "Ateb",
+            "property": "label"
+          },
+          {
+            "title": "Adborth, wedi'i ddewis",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Adborth, heb ei ddewis",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Plygadwy",
-        "description": "Dangos y cwestiwn hwn fel rhes sy'n agor ac yn cau. Mae agor un yn cau'r cwestiynau plygadwy eraill wrth ei ymyl."
+        "description": "Dangos y cwestiwn hwn fel rhes sy'n agor ac yn cau. Mae agor un yn cau'r cwestiynau plygadwy eraill wrth ei ymyl.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Dechrau wedi'i blygu",
-        "description": "Pan fydd yn blygadwy, dechrau fel rhes gaeedig sy'n dangos y cwestiwn a'i statws yn unig."
+        "description": "Pan fydd yn blygadwy, dechrau fel rhes gaeedig sy'n dangos y cwestiwn a'i statws yn unig.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Fformat graddio",
-        "description": "OER Schema: fformat graddio ar gyfer yr asesiad hwn (e.e. pwyntiau, llythyren, canran, cwblhau)."
+        "description": "OER Schema: fformat graddio ar gyfer yr asesiad hwn (e.e. pwyntiau, llythyren, canran, cwblhau).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Amcan dysgu",
-        "description": "OER Schema: amcan dysgu sy'n gysylltiedig â'r asesiad hwn."
+        "description": "OER Schema: amcan dysgu sy'n gysylltiedig â'r asesiad hwn.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Enw'r cwis",
-        "description": "Enw'r cwis a drosglwyddir i'w ddefnyddio mewn amgylcheddau a yrrir gan xAPI i adnabod yr eitem hon"
+        "description": "Enw'r cwis a drosglwyddir i'w ddefnyddio mewn amgylcheddau a yrrir gan xAPI i adnabod yr eitem hon",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cwrs",
-        "description": "OER Schema: y cwrs y bwriedir yr asesiad hwn ar ei gyfer."
+        "description": "OER Schema: y cwrs y bwriedir yr asesiad hwn ar ei gyfer.",
+        "property": "forCourse"
       }
     ]
   }

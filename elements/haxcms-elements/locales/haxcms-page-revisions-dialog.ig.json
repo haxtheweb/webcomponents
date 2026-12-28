@@ -149,5 +149,10 @@
   "yesterday": "Ụnyaahụ",
   "restoreRecordedMessage": "Eweghachila ngbanwe ibe: {title}, ụdị sitere na {when}",
   "savedWithOtherPages": "Echekwara ya na mgbanwe nke ibe ndị ọzọ",
-  "pageNotInSite": "Ibe na-adịkwaghị na saịtị ahụ"
+  "pageNotInSite": "Ibe na-adịkwaghị na saịtị ahụ",
+  "opFile": "Mgbanwe faịlụ",
+  "addedWordsOne": "+1 okwu",
+  "removedWordsOne": "−1 okwu",
+  "addedLinesOne": "+1 ahịrị",
+  "removedLinesOne": "−1 ahịrị"
 }

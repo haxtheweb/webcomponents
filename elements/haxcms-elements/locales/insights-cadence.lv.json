@@ -2,6 +2,7 @@
   "keyNumbers": "Galvenie skaitļi",
   "flow": "Plūsma",
   "flowNote": "no piecām daļām, nodarbībās: {n}",
+  "flowNoteOne": "no piecām daļām, 1 nodarbībā",
   "cadences": "Nodarbības, kas noslēdzas",
   "cadencesNote": "beidzas ar autentisku kadenci",
   "rests": "Pauzes",

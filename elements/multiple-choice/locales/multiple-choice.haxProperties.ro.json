@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Întrebare",
-        "description": "Întrebarea la care răspund utilizatorii."
+        "description": "Întrebarea la care răspund utilizatorii.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Ordine aleatorie",
-        "description": "Amestecă răspunsurile în mod dinamic."
+        "description": "Amestecă răspunsurile în mod dinamic.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Un singur răspuns",
-        "description": "Permite un singur răspuns."
+        "description": "Permite un singur răspuns.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Răspunsuri"
+        "title": "Răspunsuri",
+        "properties": [
+          {
+            "title": "Răspuns",
+            "property": "label"
+          },
+          {
+            "title": "Corect",
+            "description": "Dacă acest răspuns este corect.",
+            "property": "correct"
+          },
+          {
+            "title": "Imagine",
+            "description": "Imagine afișată cu acest răspuns.",
+            "property": "image"
+          },
+          {
+            "title": "Text alternativ al imaginii",
+            "description": "Text alternativ pentru imagine.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Pliabil",
-        "description": "Afișează această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea."
+        "description": "Afișează această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pornește pliat",
-        "description": "Când este pliabil, pornește ca un rând închis care arată doar întrebarea și starea ei."
+        "description": "Când este pliabil, pornește ca un rând închis care arată doar întrebarea și starea ei.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de notare",
-        "description": "OER Schema: formatul de notare pentru această evaluare (de ex. puncte, literă, procent, finalizare)."
+        "description": "OER Schema: formatul de notare pentru această evaluare (de ex. puncte, literă, procent, finalizare).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obiectiv de învățare",
-        "description": "OER Schema: obiectivul de învățare asociat acestei evaluări."
+        "description": "OER Schema: obiectivul de învățare asociat acestei evaluări.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Numele testului",
-        "description": "Numele testului folosit pentru identificarea xAPI în sistemele de analiză."
+        "description": "Numele testului folosit pentru identificarea xAPI în sistemele de analiză.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curs",
-        "description": "OER Schema: cursul căruia îi este destinată această evaluare."
+        "description": "OER Schema: cursul căruia îi este destinată această evaluare.",
+        "property": "forCourse"
       }
     ]
   }

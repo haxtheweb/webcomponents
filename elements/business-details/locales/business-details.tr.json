@@ -1,0 +1,15 @@
+{
+  "hours": "Çalışma saatleri",
+  "visit": "Bizi ziyaret edin",
+  "contact": "İletişim",
+  "openUntil": "{time} saatine kadar açık",
+  "opensToday": "Kapalı, {time} saatinde açılır",
+  "opensTomorrow": "Kapalı, yarın {time} saatinde açılır",
+  "opensOn": "Kapalı, {day} günü {time} saatinde açılır",
+  "closed": "Kapalı",
+  "getDirections": "Yol tarifi al",
+  "mapOf": "{place} haritası",
+  "nothingYet": "Bu sayfaya veya alt bilgiye bir İşletme bilgileri bloğu ekleyin; bilgileri burada görünür.",
+  "readReviews": "Yorumlarımızı okuyun",
+  "readReviewsOn": "{site} üzerindeki yorumlarımızı okuyun"
+}

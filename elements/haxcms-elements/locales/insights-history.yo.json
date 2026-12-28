@@ -1,0 +1,11 @@
+{
+  "noScans": "Kò tíì sí àyẹ̀wò tí a fi pamọ́. Ṣàyẹ̀wò gbogbo ojú-òpó láti fi àkọ́kọ́ pamọ́.",
+  "oneScan": "A fi àyẹ̀wò àkọ́kọ́ pamọ́ {date}. Àwọn àyípadà yóò hàn lẹ́yìn àyẹ̀wò ní ọjọ́ mìíràn.",
+  "since": "láti {date}",
+  "noChange": "Kò sí àyípadà",
+  "better": "dára sí i",
+  "worse": "burú sí i",
+  "table": "Gbogbo àyẹ̀wò tí a fi pamọ́",
+  "tableRecent": "Àyẹ̀wò {n} ìkẹyìn tí a fi pamọ́",
+  "date": "Ọjọ́"
+}

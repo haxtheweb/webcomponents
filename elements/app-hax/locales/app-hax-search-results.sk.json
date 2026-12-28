@@ -6,6 +6,9 @@
   "next": "Ďalší",
   "nextSites": "Ďalšie weby",
   "viewNextSites": "Zobraziť ďalšie weby v karuseli",
+  "sitesShown": "Zobrazené weby: {count}",
+  "sitesFailed": "Vaše weby sa nepodarilo načítať.",
+  "tryAgain": "Skúsiť znova",
   "noResults": "Žiadne výsledky",
   "noResultsCreateNewSite": "Žiadne výsledky, vytvorte nový web!",
   "noArchivedSites": "Žiadne archivované weby"

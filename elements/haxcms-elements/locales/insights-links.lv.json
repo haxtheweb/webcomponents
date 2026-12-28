@@ -101,5 +101,14 @@
   "result": "Rezultāts",
   "noProblems": "Katra pārbaudītā ārējā saite atbildēja.",
   "noOutsideToCheck": "Nav ārējo saišu, ko pārbaudīt.",
-  "linkFindingsHint": "No saitēm katrā lapā un vietnes lapu adresēm"
+  "linkFindingsHint": "No saitēm katrā lapā un vietnes lapu adresēm",
+  "needsServer": "Nepieciešams serveris",
+  "recheckLabel": "Vēlreiz pārbaudīt ārējās saites",
+  "recheckHelp": "Darbojas fonā, kad vietni atver kāds, kurš to var rediģēt. Saites, kas darbojās un pārstāja, parādās informācijas paneļa zvaniņā.",
+  "recheckOff": "Nekad",
+  "recheck7": "Katru nedēļu",
+  "recheck30": "Katru mēnesi",
+  "recheck90": "Ik pēc 3 mēnešiem",
+  "lastChecked": "Pēdējoreiz pārbaudīts {date}",
+  "stoppedOn": "Pārstāja darboties {date}"
 }

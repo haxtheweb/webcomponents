@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "عنوان"
+        "title": "عنوان",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "تاریخ شروع"
+        "title": "تاریخ شروع",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "تاریخ پایان (اختیاری)"
+        "title": "تاریخ پایان (اختیاری)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "مهارت‌های مرتبط",
-        "description": "برای شروع افزودن مهارت‌ها، دکمه + را انتخاب کنید"
+        "description": "برای شروع افزودن مهارت‌ها، دکمه + را انتخاب کنید",
+        "properties": [
+          {
+            "title": "مهارت",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Hêmana lîsteya bihayan",
+    "description": "Tiştek û bihayê wî."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nav",
+        "description": "Navê wî.",
+        "property": "name"
+      },
+      {
+        "title": "Biha",
+        "description": "Wek divê were xwendin: $14, ji $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Not",
+        "description": "Peyvên kurt piştî navî, wek bê goşt an tûj.",
+        "property": "note"
+      },
+      {
+        "title": "Qediya",
+        "description": "Cihê xwe di lîsteyê de diparêze, xêzkirî.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

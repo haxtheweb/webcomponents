@@ -21,5 +21,6 @@
   "demoSaved": "An ajiye {region} a wannan nunin. Ba a aika komai ba.",
   "saveFailed": "Ba a ajiye {region} ba: {reason}",
   "nameRequired": "Kowane yanki na abun ciki yana buƙatar suna.",
-  "hiddenUnreadable": "ba a iya karanta abun cikin da wannan shafi ba ya nunawa don riƙe matsayinsa ba"
+  "hiddenUnreadable": "ba a iya karanta abun cikin da wannan shafi ba ya nunawa don riƙe matsayinsa ba",
+  "noConnection": "ba a iya kaiwa sabar ba. Duba haɗin intanet ɗinka, sannan sake ajiyewa."
 }

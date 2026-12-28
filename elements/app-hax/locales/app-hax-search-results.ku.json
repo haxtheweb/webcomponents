@@ -6,6 +6,9 @@
   "next": "Pêşve",
   "nextSites": "Malperên din",
   "viewNextSites": "Malperên din di karûselê de bibîne",
+  "sitesShown": "Malperên nîşandayî: {count}",
+  "sitesFailed": "Malperên te nehatin barkirin.",
+  "tryAgain": "Dîsa biceribîne",
   "noResults": "Encam tune",
   "noResultsCreateNewSite": "Encam tune, malpereke nû biafirîne!",
   "noArchivedSites": "Malperên arşîvkirî tune ne"

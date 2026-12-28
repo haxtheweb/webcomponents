@@ -59,5 +59,13 @@
   "titleGeneric": "सामान्य",
   "titleOk": "ठीक लगता है",
   "filesList": "साइट की फ़ाइलों की सूची",
-  "inFilesList": "साइट की फ़ाइलों की सूची में"
+  "inFilesList": "साइट की फ़ाइलों की सूची में",
+  "rebuilding": "दोबारा बनाया जा रहा है…",
+  "rebuildDone": "दोबारा बनाया गया। {n} पेज बदले।",
+  "rebuildDoneOne": "दोबारा बनाया गया। 1 पेज बदला।",
+  "rebuildSame": "हर पेज की सूची पहले से सही थी।",
+  "rebuildFailed": "इंडेक्स दोबारा नहीं बनाया जा सका।",
+  "minutesNote": "{total} में से {n} YouTube वीडियो",
+  "minutesNotAsked": "YouTube वीडियो अभी देखे नहीं गए",
+  "noYoutube": "देखने के लिए कोई YouTube वीडियो नहीं"
 }

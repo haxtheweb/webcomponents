@@ -101,5 +101,14 @@
   "result": "Rezultat",
   "noProblems": "Toate legăturile externe verificate au răspuns.",
   "noOutsideToCheck": "Nicio legătură externă de verificat.",
-  "linkFindingsHint": "Din linkurile de pe fiecare pagină și adresele paginilor site-ului"
+  "linkFindingsHint": "Din linkurile de pe fiecare pagină și adresele paginilor site-ului",
+  "needsServer": "Necesită un server",
+  "recheckLabel": "Reverifică linkurile externe",
+  "recheckHelp": "Rulează în fundal când cineva care poate edita acest site îl deschide. Linkurile care funcționau și nu mai merg apar în clopoțelul de pe panoul de control.",
+  "recheckOff": "Niciodată",
+  "recheck7": "În fiecare săptămână",
+  "recheck30": "În fiecare lună",
+  "recheck90": "La fiecare 3 luni",
+  "lastChecked": "Ultima verificare pe {date}",
+  "stoppedOn": "Nu mai funcționează din {date}"
 }

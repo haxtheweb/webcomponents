@@ -107,5 +107,8 @@
   "wcagChecksHint": "Athuganir á vistuðum síðum og stillingum vefsins",
   "wcag22Caption": "WCAG 2.2 AA árangursviðmið",
   "fileMissing": "Skrá vantar",
-  "fileMissingReason": "Myndskráin fannst ekki á þessu vistfangi. Hladdu henni upp í Skrár eða lagaðu vistfangið á síðunni."
+  "fileMissingReason": "Myndskráin fannst ekki á þessu vistfangi. Hladdu henni upp í Skrár eða lagaðu vistfangið á síðunni.",
+  "captionsYoutubeNote": "myndbönd með skjátextum; athugaðu þá sjálfvirku",
+  "captionsNotAsked": "ekki flett upp enn",
+  "noYoutube": "engin YouTube-myndbönd til að fletta upp"
 }

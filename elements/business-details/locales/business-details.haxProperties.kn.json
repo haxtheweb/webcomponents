@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "ವ್ಯಾಪಾರ ವಿವರಗಳು",
+    "description": "ಸಣ್ಣ ವ್ಯಾಪಾರದ ಸಮಯ, ವಿಳಾಸ, ಫೋನ್ ಮತ್ತು ಆರ್ಡರ್ ಲಿಂಕ್. ಇದನ್ನು ಅಡಿಟಿಪ್ಪಣಿಯಲ್ಲಿ ಒಮ್ಮೆ ಇರಿಸಿದರೆ ಪ್ರತಿ ಪುಟದಲ್ಲೂ ಕಾಣಿಸುತ್ತದೆ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ವ್ಯಾಪಾರದ ಹೆಸರು",
+        "description": "ಫಲಕದ ಮೇಲಿರುವ ಹೆಸರು.",
+        "property": "name"
+      },
+      {
+        "title": "ವ್ಯಾಪಾರದ ಪ್ರಕಾರ",
+        "description": "ಅದು ಏನೆಂದು ಸರ್ಚ್ ಎಂಜಿನ್‌ಗಳಿಗೆ ತಿಳಿಸುತ್ತದೆ.",
+        "options": {
+          "LocalBusiness": "ಸ್ಥಳೀಯ ವ್ಯಾಪಾರ",
+          "Restaurant": "ರೆಸ್ಟೋರೆಂಟ್",
+          "CafeOrCoffeeShop": "ಕೆಫೆ ಅಥವಾ ಕಾಫಿ ಅಂಗಡಿ",
+          "Bakery": "ಬೇಕರಿ",
+          "BarOrPub": "ಬಾರ್ ಅಥವಾ ಪಬ್",
+          "Store": "ಅಂಗಡಿ",
+          "HairSalon": "ಹೇರ್ ಸಲೂನ್ ಅಥವಾ ಕ್ಷೌರಿಕ",
+          "AutoRepair": "ವಾಹನ ದುರಸ್ತಿ",
+          "ExerciseGym": "ಜಿಮ್ ಅಥವಾ ಸ್ಟುಡಿಯೋ",
+          "HomeAndConstructionBusiness": "ಗೃಹ ಸೇವೆಗಳು",
+          "ProfessionalService": "ವೃತ್ತಿಪರ ಸೇವೆ"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "ಸಮಯ",
+        "description": "ದಿನಗಳು, ನಂತರ ಸಮಯಗಳು, ನಮೂದುಗಳ ನಡುವೆ ಅರ್ಧವಿರಾಮ ಚಿಹ್ನೆ ಇರಲಿ: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. ಒಂದೇ ದಿನದಲ್ಲಿ ಎರಡು ಬಾರಿ ತೆರೆಯುವುದಾದರೆ ಅಲ್ಪವಿರಾಮ ಬಳಸಿ.",
+        "property": "hours"
+      },
+      {
+        "title": "ಸಮಯ ವಲಯ",
+        "description": "ಈ ಸಮಯಗಳು ಅನ್ವಯಿಸುವ ವಲಯ, ಉದಾಹರಣೆಗೆ America/New_York. ಈಗ ತೆರೆದಿದೆಯೇ ಎಂದು ಹೇಳಲು ಬಳಸಲಾಗುತ್ತದೆ.",
+        "property": "timeZone"
+      },
+      {
+        "title": "ಫೋನ್",
+        "description": "ಬರೆದಂತೆಯೇ ತೋರಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ ಕರೆ ಮಾಡುತ್ತದೆ.",
+        "property": "phone"
+      },
+      {
+        "title": "ಇಮೇಲ್",
+        "description": "ಜನರು ಬರೆಯಬಹುದಾದ ವಿಳಾಸ.",
+        "property": "email"
+      },
+      {
+        "title": "ರಸ್ತೆ ವಿಳಾಸ",
+        "description": "ಸಂಖ್ಯೆ ಮತ್ತು ರಸ್ತೆ.",
+        "property": "street"
+      },
+      {
+        "title": "ನಗರ",
+        "description": "ಪಟ್ಟಣ ಅಥವಾ ನಗರ.",
+        "property": "city"
+      },
+      {
+        "title": "ರಾಜ್ಯ ಅಥವಾ ಪ್ರಾಂತ್ಯ",
+        "description": "ಅಂಚೆಯಲ್ಲಿ ಬರೆಯುವಂತೆ.",
+        "property": "region"
+      },
+      {
+        "title": "ಅಂಚೆ ಕೋಡ್",
+        "description": "ZIP ಅಥವಾ ಅಂಚೆ ಕೋಡ್.",
+        "property": "postalCode"
+      },
+      {
+        "title": "ಆರ್ಡರ್ ಅಥವಾ ಬುಕಿಂಗ್ ಲಿಂಕ್",
+        "description": "ಜನರು ಆರ್ಡರ್, ಕಾಯ್ದಿರಿಸುವಿಕೆ ಅಥವಾ ಬುಕ್ ಮಾಡುವ ಸ್ಥಳ.",
+        "property": "orderLink"
+      },
+      {
+        "title": "ಆರ್ಡರ್ ಬಟನ್ ಪಠ್ಯ",
+        "description": "ಉದಾಹರಣೆಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ ಅಥವಾ ಟೇಬಲ್ ಬುಕ್ ಮಾಡಿ.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "ವಿಮರ್ಶೆಗಳ ಲಿಂಕ್",
+        "description": "ಜನರು ನಿಮ್ಮ ಬಗ್ಗೆ ವಿಮರ್ಶೆಗಳನ್ನು ಓದುವ ಮತ್ತು ಬರೆಯುವ ಸ್ಥಳ, ಉದಾಹರಣೆಗೆ Google ನಲ್ಲಿನ ನಿಮ್ಮ ಪುಟ.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "ವಿಮರ್ಶೆಗಳ ಸೈಟ್",
+        "description": "ಆ ಸೈಟ್‌ನ ಹೆಸರು, ಉದಾಹರಣೆಗೆ Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

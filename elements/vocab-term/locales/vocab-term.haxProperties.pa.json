@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "ਸ਼ਬਦ",
-        "description": "ਉਹ ਸ਼ਬਦ ਜਾਂ ਵਾਕੰਸ਼ ਜਿਸ ਤੇ ਪਾਠਕ ਉਸਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰਦੇ ਹਨ।"
+        "description": "ਉਹ ਸ਼ਬਦ ਜਾਂ ਵਾਕੰਸ਼ ਜਿਸ ਤੇ ਪਾਠਕ ਉਸਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰਦੇ ਹਨ।",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "ਪਰਿਭਾਸ਼ਾ",
-        "description": "ਸ਼ਬਦ 'ਤੇ ਕਲਿੱਕ ਕਰਨ 'ਤੇ ਦਿਖਾਈ ਪਰਿਭਾਸ਼ਾ।"
+        "description": "ਸ਼ਬਦ 'ਤੇ ਕਲਿੱਕ ਕਰਨ 'ਤੇ ਦਿਖਾਈ ਪਰਿਭਾਸ਼ਾ।",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "ਪੌਪਓਵਰ",
-        "description": "ਪਰਿਭਾਸ਼ਾ ਨੂੰ ਇਨਲਾਈਨ ਦੀ ਥਾਂ ਪੌਪਓਵਰ ਵਿੱਚ ਦਿਖਾਓ।"
+        "description": "ਪਰਿਭਾਸ਼ਾ ਨੂੰ ਇਨਲਾਈਨ ਦੀ ਥਾਂ ਪੌਪਓਵਰ ਵਿੱਚ ਦਿਖਾਓ।",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "ਲਿੰਕ",
-        "description": "ਇਸ ਸ਼ਬਦ ਨਾਲ ਜੁੜੇ ਪੂਰਕ ਲਿੰਕਾਂ ਦੀ ਸੂਚੀ।"
+        "description": "ਇਸ ਸ਼ਬਦ ਨਾਲ ਜੁੜੇ ਪੂਰਕ ਲਿੰਕਾਂ ਦੀ ਸੂਚੀ।",
+        "properties": [
+          {
+            "title": "ਲਿੰਕ ਦਾ ਸਿਰਲੇਖ",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

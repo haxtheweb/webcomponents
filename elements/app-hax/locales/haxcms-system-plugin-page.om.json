@@ -36,5 +36,9 @@
   "close": "Cufi",
   "levelInfo": "Odeeffannoo",
   "levelWarn": "Akeekkachiisa",
-  "levelError": "Dogoggora"
+  "levelError": "Dogoggora",
+  "leaveTitle": "Jijjiirama hin olkaa'amne wajjin ni baataa?",
+  "leaveText": "Waan iskiriinii kana irratti jijjiirte hin olkaa'amne.",
+  "stay": "Turi",
+  "discardAndLeave": "Jijjiirama haqi"
 }

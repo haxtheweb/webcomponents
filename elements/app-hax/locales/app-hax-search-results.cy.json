@@ -6,6 +6,9 @@
   "next": "Nesaf",
   "nextSites": "Gwefannau nesaf",
   "viewNextSites": "Gweld y gwefannau nesaf yn y carwsél",
+  "sitesShown": "Safleoedd a ddangosir: {count}",
+  "sitesFailed": "Doedd dim modd llwytho eich safleoedd.",
+  "tryAgain": "Rhowch gynnig arall",
   "noResults": "Dim canlyniadau",
   "noResultsCreateNewSite": "Dim canlyniadau, Crëwch wefan newydd!",
   "noArchivedSites": "Dim gwefannau wedi'u harchifo"

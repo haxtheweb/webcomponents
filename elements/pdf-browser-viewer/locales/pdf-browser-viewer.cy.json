@@ -6,5 +6,7 @@
   "exitFullScreen": "Gadael sgrin lawn",
   "notSupported": "Mae'n ymddangos nad yw eich porwr gwe wedi'i ffurfweddu i ddangos ffeiliau PDF. Dim problem, dim ond",
   "notSupportedLink": "cliciwch yma i lawrlwytho'r ffeil PDF.",
-  "download": "Lawrlwytho"
+  "download": "Lawrlwytho",
+  "opensOutside": "Mae'r PDF hwn yn agor ar ei dudalen ei hun.",
+  "openPdf": "Agor y PDF"
 }

@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Umbuzo",
-        "description": "Isihloko sombuzo."
+        "description": "Isihloko sombuzo.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Isakhiwo",
         "description": "Uhlu: izimpendulo zibekwe ngemigqa ngaphansi kwenye. Amakhadi ezithombe: umugqa wamakhadi odlulela emugqeni olandelayo, ngalinye linesithombe salo nezinkinobho zokuhambisa ngaphambili / ngemuva.",
         "options": {
           "": "Uhlu",
           "cards": "Amakhadi ezithombe"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Izimpendulo",
-        "description": "Ukulandelana kwezimpendulo kuchaza ukulandelana okulungile."
+        "description": "Ukulandelana kwezimpendulo kuchaza ukulandelana okulungile.",
+        "properties": [
+          {
+            "title": "Impendulo",
+            "property": "label"
+          },
+          {
+            "title": "Isithombe",
+            "description": "Isithombe esiboniswa nale mpendulo.",
+            "property": "image"
+          },
+          {
+            "title": "Umbhalo Ongenye Indlela Wesithombe",
+            "description": "Umbhalo ongenye wesithombe.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Iyagoqeka",
-        "description": "Bonisa lombuzo njengomugqa ovulekayo futhi uvaleke. Ukuvula owodwa kuvala eminye imibuzo egoqekayo eduze kwawo."
+        "description": "Bonisa lombuzo njengomugqa ovulekayo futhi uvaleke. Ukuvula owodwa kuvala eminye imibuzo egoqekayo eduze kwawo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qala igoqiwe",
-        "description": "Uma igoqeka, qala njengomugqa ovaliwe obonisa umbuzo nesimo sawo kuphela."
+        "description": "Uma igoqeka, qala njengomugqa ovaliwe obonisa umbuzo nesimo sawo kuphela.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Ifomethi yokumaka",
-        "description": "OER Schema: ifomethi yokumaka yalokhu kuhlola (isb. amaphuzu, uhlamvu, iphesenti, ukuphothula)."
+        "description": "OER Schema: ifomethi yokumaka yalokhu kuhlola (isb. amaphuzu, uhlamvu, iphesenti, ukuphothula).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Inhloso yokufunda",
-        "description": "OER Schema: inhloso yokufunda ehlobene nalokhu kuhlola."
+        "description": "OER Schema: inhloso yokufunda ehlobene nalokhu kuhlola.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Igama lemibuzo",
-        "description": "Igama lemibuzo elisetshenziselwa ukuhlonza kwe-xAPI ezinhlelweni zokuhlaziya."
+        "description": "Igama lemibuzo elisetshenziselwa ukuhlonza kwe-xAPI ezinhlelweni zokuhlaziya.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Isifundo",
-        "description": "OER Schema: isifundo lokhu kuhlola okuhloselwe sona."
+        "description": "OER Schema: isifundo lokhu kuhlola okuhloselwe sona.",
+        "property": "forCourse"
       }
     ]
   }

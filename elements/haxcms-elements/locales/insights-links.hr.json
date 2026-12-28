@@ -101,5 +101,14 @@
   "result": "Rezultat",
   "noProblems": "Svaka provjerena vanjska poveznica je odgovorila.",
   "noOutsideToCheck": "Nema vanjskih poveznica za provjeru.",
-  "linkFindingsHint": "Prema poveznicama na svakoj stranici i adresama stranica web-mjesta"
+  "linkFindingsHint": "Prema poveznicama na svakoj stranici i adresama stranica web-mjesta",
+  "needsServer": "Potreban je poslužitelj",
+  "recheckLabel": "Ponovno provjeravaj vanjske poveznice",
+  "recheckHelp": "Izvodi se u pozadini kada ga otvori netko tko može uređivati ovo web-mjesto. Poveznice koje su radile pa prestale prikazuju se pod zvoncem na nadzornoj ploči.",
+  "recheckOff": "Nikada",
+  "recheck7": "Svaki tjedan",
+  "recheck30": "Svaki mjesec",
+  "recheck90": "Svaka 3 mjeseca",
+  "lastChecked": "Posljednja provjera {date}",
+  "stoppedOn": "Prestala raditi {date}"
 }

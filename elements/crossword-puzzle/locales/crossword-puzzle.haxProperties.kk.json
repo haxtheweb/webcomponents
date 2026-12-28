@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Тақырып",
-        "description": "Сөзжұмбақтың үстінде көрсетілетін тақырып немесе сұрақ."
+        "description": "Сөзжұмбақтың үстінде көрсетілетін тақырып немесе сұрақ.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Сөздер",
-        "description": "Әр сөз және оның анықтамасы. Тор осы тізімнен жасалады: ең ұзын сөз бірінші орналастырылады, ал басқалары оны ортақ әріптерде қиып өтеді."
+        "description": "Әр сөз және оның анықтамасы. Тор осы тізімнен жасалады: ең ұзын сөз бірінші орналастырылады, ал басқалары оны ортақ әріптерде қиып өтеді.",
+        "properties": [
+          {
+            "title": "Сөз",
+            "description": "Жауап. Бос орындар мен тыныс белгілері торға кірмейді.",
+            "property": "label"
+          },
+          {
+            "title": "Кеңес",
+            "description": "Білім алушылар сөзді табу үшін оқитын мәтін.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Әрекеттер",
-        "description": "Оқушы неше рет тексере алады. 0 — шектеусіз."
+        "description": "Оқушы неше рет тексере алады. 0 — шектеусіз.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Акцент түсі",
-        "description": "Тақырыпша белгісі, белсенді сөз және әрекет батырмалары үшін қосымша түс."
+        "description": "Тақырыпша белгісі, белсенді сөз және әрекет батырмалары үшін қосымша түс.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Жиналмалы",
-        "description": "Бұл сөзжұмбақты ашылып-жабылатын жол ретінде көрсету. Біреуін ашу жанындағы басқа жиналмалы сұрақтарды жабады."
+        "description": "Бұл сөзжұмбақты ашылып-жабылатын жол ретінде көрсету. Біреуін ашу жанындағы басқа жиналмалы сұрақтарды жабады.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Жиналған күйде бастау",
-        "description": "Жиналмалы болса, тек тақырып пен оның күйін көрсететін жабық жол ретінде бастау."
+        "description": "Жиналмалы болса, тек тақырып пен оның күйін көрсететін жабық жол ретінде бастау.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Бағалау пішімі",
-        "description": "OER Schema: осы бағалаудың бағалау пішімі (мысалы, ұпай, әріп, пайыз, аяқтау)."
+        "description": "OER Schema: осы бағалаудың бағалау пішімі (мысалы, ұпай, әріп, пайыз, аяқтау).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Оқу мақсаты",
-        "description": "OER Schema: осы бағалауға байланысты оқу мақсаты."
+        "description": "OER Schema: осы бағалауға байланысты оқу мақсаты.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Тест атауы",
-        "description": "Аналитика жүйелерінде xAPI сәйкестендіруі үшін қолданылатын тест атауы."
+        "description": "Аналитика жүйелерінде xAPI сәйкестендіруі үшін қолданылатын тест атауы.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: осы бағалау арналған курс."
+        "description": "OER Schema: осы бағалау арналған курс.",
+        "property": "forCourse"
       }
     ]
   }

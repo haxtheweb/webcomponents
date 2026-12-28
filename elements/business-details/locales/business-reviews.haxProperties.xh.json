@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Izimvo zeshishini",
+    "description": "Oko bathe abathengi, ecaleni necala, nekhonkco kuzo zonke izimvo zakho. Ilandela ibhloko yeenkcukacha zeshishini."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isihloko",
+        "description": "Siboniswa ngaphezu kwezimvo.",
+        "property": "heading"
+      }
+    ]
+  }
+}

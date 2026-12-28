@@ -21,5 +21,6 @@
   "demoSaved": "A ti fi {region} pamọ́ nínú àfihàn yìí. Kò sí ohun tí a fi ránṣẹ́.",
   "saveFailed": "A kò fi {region} pamọ́: {reason}",
   "nameRequired": "Gbogbo àkóónú nílò orúkọ.",
-  "hiddenUnreadable": "a kò lè ka àkóónú tí ojú-ìwé yìí kò fihàn láti pa ipò rẹ̀ mọ́"
+  "hiddenUnreadable": "a kò lè ka àkóónú tí ojú-ìwé yìí kò fihàn láti pa ipò rẹ̀ mọ́",
+  "noConnection": "kò ṣeé ṣe láti kàn sí olùpèsè. Ṣàyẹ̀wò ìsopọ̀ rẹ, lẹ́yìn náà tún fi pamọ́."
 }

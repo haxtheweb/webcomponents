@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Prezentasiýa manifesti",
-        "description": ".pptx faýlyny taşlaň, ol awtomatik usulda slaýdlar toplumyna öwrüler. Meýdança emele gelen deck.json ýoly ýazylýar."
+        "description": ".pptx faýlyny taşlaň, ol awtomatik usulda slaýdlar toplumyna öwrüler. Meýdança emele gelen deck.json ýoly ýazylýar.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Sesli düşündiriş",
-        "description": "Her slaýdyň üstünden aýdýanlaryňyzy ýazga alyň ýa-da ýükläň, goşmaça WebVTT subtitr faýly bilen. Slaýd özi düşnükli bolsa, ony boş goýuň."
+        "description": "Her slaýdyň üstünden aýdýanlaryňyzy ýazga alyň ýa-da ýükläň, goşmaça WebVTT subtitr faýly bilen. Slaýd özi düşnükli bolsa, ony boş goýuň.",
+        "properties": [
+          {
+            "title": "Slaýd",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "Şu ýerde ýazga alyň ýa-da mp3 ýükläň.",
+            "property": "audio"
+          },
+          {
+            "title": "Subtitr faýly (WebVTT)",
+            "description": "Hökmany däl: .vtt faýlyndan wagtlaýyn subtitrler.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Düşündirişsiz slaýdlardaky sekuntlar",
-        "description": "Leksiýa oýnalanda hiç zat ýazga alynmadyk slaýd näçe wagt görkezilýär. Boş goýlanda 10."
+        "description": "Leksiýa oýnalanda hiç zat ýazga alynmadyk slaýd näçe wagt görkezilýär. Boş goýlanda 10.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Düşündiriş ýerleşişi",
         "description": "Düşündiriş pleýeriniň ýeri: slaýdyň aşagynda ýa-da giň ekranlarda we doly ekranda onuň gapdalynda. Öwrenijiler muny Ýerleşişden üýtgedip bilerler.",
         "options": {
           "below": "Slaýdyň aşagynda",
           "side": "Slaýdyň gapdalynda"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Toplumyň ID-si",
-        "description": "Diňe bir sahypada birden köp slaýd toplumy bolanda gerek, şeýlelikde slaýd baglanyşyklary tapawutly galar"
+        "description": "Diňe bir sahypada birden köp slaýd toplumy bolanda gerek, şeýlelikde slaýd baglanyşyklary tapawutly galar",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Ýüklemäge rugsat ber",
-        "description": "Pleýer dolandyryşlarynda asyl PowerPoint faýlyny ýüklemek düwmesini görkez"
+        "description": "Pleýer dolandyryşlarynda asyl PowerPoint faýlyny ýüklemek düwmesini görkez",
+        "property": "downloadable"
       }
     ]
   }

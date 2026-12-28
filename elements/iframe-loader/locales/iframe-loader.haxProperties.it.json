@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL della risorsa",
-        "description": "Indirizzo della pagina web da incorporare."
+        "description": "Indirizzo della pagina web da incorporare.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Altezza",
-        "description": "Altezza della pagina incorporata."
+        "description": "Altezza della pagina incorporata.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Larghezza",
-        "description": "Larghezza della pagina incorporata."
+        "description": "Larghezza della pagina incorporata.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "File del fornitore di lab",
+        "description": "Per un lab nel browser: il file del fornitore, un indirizzo che termina con /.well-known/lab-supplier.json. Poi usa Controlla i lab nel blocco per sceglierne uno. Gli studenti vedono cosa richiede il lab e lo avviano da soli.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Si compila quando scegli un lab nel blocco.",
+        "property": "lab"
+      },
+      {
+        "title": "Versione del lab",
+        "description": "Mantieni il lab a una versione precisa, ad esempio 1.2.0. Lascia vuoto per la versione attuale.",
+        "property": "version"
+      },
+      {
         "title": "Consenti moduli",
-        "description": "Consenti alla pagina incorporata di inviare moduli."
+        "description": "Consenti alla pagina incorporata di inviare moduli.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Consenti pop-up",
-        "description": "Consenti alla pagina incorporata di aprire pop-up e nuove schede."
+        "description": "Consenti alla pagina incorporata di aprire pop-up e nuove schede.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Consenti finestre di dialogo",
-        "description": "Consenti alla pagina incorporata di mostrare finestre di avviso, conferma e stampa."
+        "description": "Consenti alla pagina incorporata di mostrare finestre di avviso, conferma e stampa.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Consenti download",
-        "description": "Consenti alla pagina incorporata di scaricare file."
+        "description": "Consenti alla pagina incorporata di scaricare file.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Consenti app su questo computer",
-        "description": "Consenti alla pagina incorporata di chiedere l'accesso alle app sul computer o sulla rete del visitatore, come un'IA locale. Il browser chiede prima al visitatore."
+        "description": "Consenti alla pagina incorporata di chiedere l'accesso alle app sul computer o sulla rete del visitatore, come un'IA locale. Il browser chiede prima al visitatore.",
+        "property": "localNetwork"
       }
     ]
   }

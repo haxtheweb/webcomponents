@@ -19,5 +19,7 @@
   "noScreen": "Dydy'r sgrin hon ddim ar gael eto.",
   "scannedKept": "Sganiwyd {pages} tudalen yn eich porwr {when}. Ni chedwir yr adroddiad hwn; mae cerdyn eich gwefan yn cadw ei wiriad tudalennau.",
   "scannedOneKept": "Sganiwyd 1 dudalen yn eich porwr {when}. Ni chedwir yr adroddiad hwn; mae cerdyn eich gwefan yn cadw ei wiriad tudalennau.",
-  "pageCheckTotals": "Gwiriad tudalennau o'r tudalennau hyn, y mae cerdyn eich gwefan yn eu cyfrif: {fix} i'w trwsio, {check} i'w hadolygu"
+  "pageCheckTotals": "Gwiriad tudalennau o'r tudalennau hyn, y mae cerdyn eich gwefan yn eu cyfrif: {fix} i'w trwsio, {check} i'w hadolygu",
+  "scannedSaved": "Sganiwyd {pages} tudalen yn eich porwr {when}. Cedwir y cyfansymiau i sganiau blaenorol y safle hwn.",
+  "scannedOneSaved": "Sganiwyd 1 dudalen yn eich porwr {when}. Cedwir y cyfansymiau i sganiau blaenorol y safle hwn."
 }

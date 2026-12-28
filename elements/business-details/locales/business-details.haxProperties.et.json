@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Ettevõtte andmed",
+    "description": "Väikeettevõtte lahtiolekuajad, aadress, telefon ja tellimislink. Paiguta see korra jalusesse ja seda näidatakse igal lehel."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ettevõtte nimi",
+        "description": "Nimi sildil.",
+        "property": "name"
+      },
+      {
+        "title": "Ettevõtte liik",
+        "description": "Ütleb otsingumootoritele, millega on tegu.",
+        "options": {
+          "LocalBusiness": "Kohalik ettevõte",
+          "Restaurant": "Restoran",
+          "CafeOrCoffeeShop": "Kohvik",
+          "Bakery": "Pagariäri",
+          "BarOrPub": "Baar või pubi",
+          "Store": "Kauplus",
+          "HairSalon": "Juuksur või habemeajaja",
+          "AutoRepair": "Autoremont",
+          "ExerciseGym": "Jõusaal või stuudio",
+          "HomeAndConstructionBusiness": "Kodu- ja ehitusteenused",
+          "ProfessionalService": "Professionaalne teenus"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Lahtiolekuajad",
+        "description": "Päevad, siis kellaajad, kirjete vahel semikoolon: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Kui päevas avatakse kaks korda, kasuta koma.",
+        "property": "hours"
+      },
+      {
+        "title": "Ajavöönd",
+        "description": "Ajavöönd, mille järgi lahtiolekuajad kehtivad, näiteks America/New_York. Kasutatakse, et öelda, kas praegu on avatud.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Kuvatakse kirjutatud kujul ja puudutamisel helistatakse.",
+        "property": "phone"
+      },
+      {
+        "title": "E-post",
+        "description": "Aadress, kuhu saab kirjutada.",
+        "property": "email"
+      },
+      {
+        "title": "Tänavaaadress",
+        "description": "Tänav ja majanumber.",
+        "property": "street"
+      },
+      {
+        "title": "Linn",
+        "description": "Asula või linn.",
+        "property": "city"
+      },
+      {
+        "title": "Osariik või maakond",
+        "description": "Nii, nagu kirjale kirjutatakse.",
+        "property": "region"
+      },
+      {
+        "title": "Sihtnumber",
+        "description": "Postiindeks.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Tellimise või broneerimise link",
+        "description": "Kus saab tellida või broneerida.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Tellimisnupu tekst",
+        "description": "Näiteks Telli veebist või Broneeri laud.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Arvustuste link",
+        "description": "Kus inimesed loevad ja jätavad sinu kohta arvustusi, näiteks sinu leht Google'is.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Arvustuste sait",
+        "description": "Selle saidi nimi, näiteks Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -63,5 +63,10 @@
   "comingSoon": "Prestu dispunibule",
   "trendsTitle": "Tendenze",
   "trendsBody": "Parolle è pagine cù u tempu, è ciò chì hè cambiatu dapoi l'ultima analisi.",
-  "byTopPageHint": "Pagine in cima di u schema, cù tuttu ciò chì hè sottu"
+  "byTopPageHint": "Pagine in cima di u schema, cù tuttu ciò chì hè sottu",
+  "needsServer": "Richiede un servitore",
+  "trendsHint": "Cambiamenti trà l’analisi di u situ sanu, una per ghjornu",
+  "measurePages": "Pagine",
+  "measureWords": "Parolle",
+  "measureParagraphs": "Paragrafi"
 }

@@ -8,5 +8,18 @@
   "search": "Ara",
   "toggleDarkMode": "Karanlık modu aç/kapat",
   "pageNavigation": "Sayfa gezinmesi",
-  "lastUpdated": "Son güncelleme"
+  "lastUpdated": "Son güncelleme",
+  "viewFullPhoto": "Fotoğrafı tam boy gör",
+  "moreFrom": "{title} içinden daha fazlası",
+  "filterLinks": "Bağlantıları filtrele",
+  "noMatches": "Eşleşen bağlantı yok.",
+  "slideLeft": "Önceki slayt",
+  "slideRight": "Sonraki slayt",
+  "slideUp": "Bir düzey yukarı",
+  "slideDown": "Bir düzey aşağı",
+  "slideCount": "Slayt {at} / {of}",
+  "linkedFrom": "Buraya bağlantı verenler",
+  "linksTo": "Bağlantı verdikleri",
+  "noLinks": "Henüz bir şey yok.",
+  "connections": "Bağlantılar"
 }

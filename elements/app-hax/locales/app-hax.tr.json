@@ -188,5 +188,7 @@
   "selectedOnSave": "Seçili, kaydettiğinizde uygulanır",
   "nothingAtAddressBefore": "Şu adreste site veya sayfa yok:",
   "nothingAtAddressAfter": ". Yanlış yazılmış olabilir ya da site arşivlenmiş olabilir. Siteleriniz aşağıda.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Sitenin adresini değiştir…",
+  "changeASiteAddressName": "Sitenin adresini değiştir"
 }

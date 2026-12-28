@@ -1,0 +1,9 @@
+{
+  "save": "保存",
+  "saving": "保存中…",
+  "useDefaults": "既定値を使う",
+  "saved": "保存済み",
+  "saveFailed": "この設定を保存できませんでした。",
+  "wholeNumber": "{label}: {min} から {max} までの整数",
+  "daysOption": "{n} 日"
+}

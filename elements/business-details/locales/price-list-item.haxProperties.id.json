@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Item daftar harga",
+    "description": "Satu barang dan harganya."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nama",
+        "description": "Nama barangnya.",
+        "property": "name"
+      },
+      {
+        "title": "Harga",
+        "description": "Sebagaimana harus terbaca: $14, mulai $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Catatan",
+        "description": "Kata singkat setelah nama, seperti vegetarian atau pedas.",
+        "property": "note"
+      },
+      {
+        "title": "Habis terjual",
+        "description": "Tetap ada di daftar, dengan coretan.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

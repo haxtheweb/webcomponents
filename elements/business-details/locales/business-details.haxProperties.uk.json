@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Відомості про компанію",
+    "description": "Години роботи, адреса, телефон і посилання для замовлення малого бізнесу. Розмістіть один раз у нижньому колонтитулі, і блок буде на кожній сторінці."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Назва компанії",
+        "description": "Назва на вивісці.",
+        "property": "name"
+      },
+      {
+        "title": "Вид діяльності",
+        "description": "Повідомляє пошуковим системам, що це за заклад.",
+        "options": {
+          "LocalBusiness": "Місцевий бізнес",
+          "Restaurant": "Ресторан",
+          "CafeOrCoffeeShop": "Кафе або кав’ярня",
+          "Bakery": "Пекарня",
+          "BarOrPub": "Бар або паб",
+          "Store": "Крамниця",
+          "HairSalon": "Перукарня або барбершоп",
+          "AutoRepair": "Автосервіс",
+          "ExerciseGym": "Спортзал або студія",
+          "HomeAndConstructionBusiness": "Побутові послуги",
+          "ProfessionalService": "Професійні послуги"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Години роботи",
+        "description": "Спочатку дні, потім години, записи розділяйте крапкою з комою: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Якщо за день два періоди роботи, розділіть їх комою.",
+        "property": "hours"
+      },
+      {
+        "title": "Часовий пояс",
+        "description": "Пояс, за яким вказано години роботи, наприклад America/New_York. Потрібен, щоб показувати, чи зараз відчинено.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Телефон",
+        "description": "Показується як написано; дотик набирає номер.",
+        "property": "phone"
+      },
+      {
+        "title": "Ел. пошта",
+        "description": "Адреса, на яку можна написати.",
+        "property": "email"
+      },
+      {
+        "title": "Вулиця та будинок",
+        "description": "Вулиця та номер будинку.",
+        "property": "street"
+      },
+      {
+        "title": "Місто",
+        "description": "Місто або селище.",
+        "property": "city"
+      },
+      {
+        "title": "Область або штат",
+        "description": "Як пишеться в поштовій адресі.",
+        "property": "region"
+      },
+      {
+        "title": "Поштовий індекс",
+        "description": "Поштовий індекс (ZIP).",
+        "property": "postalCode"
+      },
+      {
+        "title": "Посилання для замовлення або бронювання",
+        "description": "Де люди замовляють, резервують або бронюють.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Текст кнопки замовлення",
+        "description": "Наприклад, «Замовити онлайн» або «Забронювати столик».",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Посилання на відгуки",
+        "description": "Де люди читають і залишають відгуки про вас, наприклад ваша сторінка в Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Сайт із відгуками",
+        "description": "Як називається цей сайт, наприклад Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

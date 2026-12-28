@@ -8,5 +8,18 @@
   "search": "Barbaadi",
   "toggleDarkMode": "Haala dukkanaa bani/cufi",
   "pageNavigation": "Socho'ina fuulaa",
-  "lastUpdated": "Yeroo dhumaa haaromfame"
+  "lastUpdated": "Yeroo dhumaa haaromfame",
+  "viewFullPhoto": "Suuraa guutuu ilaali",
+  "moreFrom": "{title} irraa dabalata",
+  "filterLinks": "Geessituuwwan calali",
+  "noMatches": "Geessituun walsimu hin jiru.",
+  "slideLeft": "Islaayidii duraa",
+  "slideRight": "Islaayidii itti aanu",
+  "slideUp": "Sadarkaa tokko ol",
+  "slideDown": "Sadarkaa tokko gadi",
+  "slideCount": "Islaayidii {at} kan {of} keessaa",
+  "linkedFrom": "Kan irraa walqabate",
+  "linksTo": "Gara kanatti walqabata",
+  "noLinks": "Ammatti homtuu hin jiru.",
+  "connections": "Walitti hidhamiinsa"
 }

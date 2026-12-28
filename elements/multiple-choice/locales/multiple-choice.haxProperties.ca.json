@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pregunta",
-        "description": "Pregunta a la qual han de respondre els usuaris."
+        "description": "Pregunta a la qual han de respondre els usuaris.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Ordre aleatori",
-        "description": "Ordena les respostes aleatòriament de manera dinàmica."
+        "description": "Ordena les respostes aleatòriament de manera dinàmica.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Resposta única",
-        "description": "Permet només una resposta."
+        "description": "Permet només una resposta.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Respostes"
+        "title": "Respostes",
+        "properties": [
+          {
+            "title": "Resposta",
+            "property": "label"
+          },
+          {
+            "title": "Correcte",
+            "description": "Si aquesta resposta és correcta.",
+            "property": "correct"
+          },
+          {
+            "title": "Imatge",
+            "description": "Imatge que es mostra amb aquesta resposta.",
+            "property": "image"
+          },
+          {
+            "title": "Text alternatiu de la imatge",
+            "description": "Text alternatiu per a la imatge.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Plegable",
-        "description": "Mostra aquesta pregunta com una fila que s'obre i es tanca. En obrir-ne una, es tanquen les altres preguntes plegables que tingui al costat."
+        "description": "Mostra aquesta pregunta com una fila que s'obre i es tanca. En obrir-ne una, es tanquen les altres preguntes plegables que tingui al costat.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Comença plegat",
-        "description": "Quan és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat."
+        "description": "Quan és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de qualificació",
-        "description": "OER Schema: format de qualificació d'aquesta avaluació (p. ex. punts, lletra, percentatge, compleció)."
+        "description": "OER Schema: format de qualificació d'aquesta avaluació (p. ex. punts, lletra, percentatge, compleció).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objectiu d'aprenentatge",
-        "description": "OER Schema: objectiu d'aprenentatge associat a aquesta avaluació."
+        "description": "OER Schema: objectiu d'aprenentatge associat a aquesta avaluació.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nom del qüestionari",
-        "description": "Nom del qüestionari utilitzat per a la identificació xAPI en sistemes d'analítica."
+        "description": "Nom del qüestionari utilitzat per a la identificació xAPI en sistemes d'analítica.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curs",
-        "description": "OER Schema: curs al qual s'adreça aquesta avaluació."
+        "description": "OER Schema: curs al qual s'adreça aquesta avaluació.",
+        "property": "forCourse"
       }
     ]
   }

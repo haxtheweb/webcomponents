@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Poʻo Inoa",
-        "description": "Poʻo inoa i hōʻike ʻia ma ke kumuhana a me ke poʻo mua."
+        "description": "Poʻo inoa i hōʻike ʻia ma ke kumuhana a me ke poʻo mua.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "ʻAno",
         "description": "Lepili pōʻaiapili ʻaoʻao ʻike ʻia.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Noiʻi",
           "watch": "Nānā",
           "write": "Kākau"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Nā Lepili",
-        "description": "Papa lepili i hoʻokaʻawale ʻia me ke koma."
+        "description": "Papa lepili i hoʻokaʻawale ʻia me ke koma.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL Loulou",
-        "description": "URL hoʻohuli i hōʻike ʻia ma kahi o ka ʻikepili o ka ʻaoʻao."
+        "description": "URL hoʻohuli i hōʻike ʻia ma kahi o ka ʻikepili o ka ʻaoʻao.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Pahuhopu Loulou",
         "description": "E wehe i nā loulou ma ka puka aniani like a i ʻole ka puka aniani hou.",
         "options": {
           "_self": "Puka aniani like",
           "_blank": "Puka aniani hou"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Paʻi ʻia",
-        "description": "ʻIke wale nā mea kipa i nā ʻaoʻao i hoʻolaha ʻia. Inā hoʻopau ʻia ka hoʻolaha, hūnā ʻia kēia ʻaoʻao a me nā ʻaoʻao a pau ma lalo ona mai nā mea kipa, me nā papa kuhikuhi pū; hiki nō i nā mea hoʻoponopono i ʻeʻe ke ʻike."
+        "description": "ʻIke wale nā mea kipa i nā ʻaoʻao i hoʻolaha ʻia. Inā hoʻopau ʻia ka hoʻolaha, hūnā ʻia kēia ʻaoʻao a me nā ʻaoʻao a pau ma lalo ona mai nā mea kipa, me nā papa kuhikuhi pū; hiki nō i nā mea hoʻoponopono i ʻeʻe ke ʻike.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Hūnā ma ka papa koho",
-        "description": "Waiho i kēia ʻaoʻao ma waho o nā papa koho a me ka hoʻokele. ʻAʻole like me ka hoʻopau ʻana i ka paʻi, noho ākea ka ʻaoʻao a wehe ʻia no ka mea nona kona URL."
+        "description": "Waiho i kēia ʻaoʻao ma waho o nā papa koho a me ka hoʻokele. ʻAʻole like me ka hoʻopau ʻana i ka paʻi, noho ākea ka ʻaoʻao a wehe ʻia no ka mea nona kona URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Laka i ka ʻaoʻao",
-        "description": "Kāohi i nā loli i kēia ʻaoʻao (ka ʻike, ke kūlana hoʻolaha, ka holoi ʻana) a hiki i ka wehe ʻia ʻana o ka laka. ʻAʻole ia e hoʻololi i ka poʻe hiki ke ʻike."
+        "description": "Kāohi i nā loli i kēia ʻaoʻao (ka ʻike, ke kūlana hoʻolaha, ka holoi ʻana) a hiki i ka wehe ʻia ʻana o ka laka. ʻAʻole ia e hoʻololi i ka poʻe hiki ke ʻike.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Pani i ka slug ʻakomi",
-        "description": "E laka i ka slug mai nā hōʻano hou ʻakomi ma muli o ka poʻo inoa a i ʻole ka makua."
+        "description": "E laka i ka slug mai nā hōʻano hou ʻakomi ma muli o ka poʻo inoa a i ʻole ka makua.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Ala",
-        "description": "Slug URL no kēia ʻaoʻao."
+        "description": "Slug URL no kēia ʻaoʻao.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Wehewehe",
-        "description": "Wehewehena i hoʻohana ʻia i nā hōʻiliʻili a me ka hoʻomaikaʻi ʻana no nā mīkini huli."
+        "description": "Wehewehena i hoʻohana ʻia i nā hōʻiliʻili a me ka hoʻomaikaʻi ʻana no nā mīkini huli.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Pāpaho",
-        "description": "Media e hōʻike ana i ka ʻaoʻao, i hoʻohana ʻia ma kekahi mau kumuhana a me nā nānaina."
+        "description": "Media e hōʻike ana i ka ʻaoʻao, i hoʻohana ʻia ma kekahi mau kumuhana a me nā nānaina.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Hūnā i ke poʻo inoa o ka ʻaoʻao",
-        "description": "Hōʻike ʻia ke poʻo inoa o ka ʻaoʻao ma ke ʻano maʻamau. E hūnā inā hoʻomaka ka ʻaoʻao me kona poʻo inoa ponoʻī, e like me kahi hae nui."
-      },
-      {
-        "property": "icon",
-        "title": "Kiʻi ʻike",
-        "description": "Kiʻi ʻike pili i kēia ʻaoʻao ma ka pūnaewele."
-      },
-      {
-        "property": "accentColor",
-        "title": "Waihoʻoluʻu koʻikoʻi",
-        "description": "Waihoʻoluʻu pili i kēia ʻaoʻao ma ka pūnaewele."
-      },
-      {
-        "property": "noderefs",
-        "title": "Maʻiʻo pili",
-        "description": "Nā ʻaoʻao pili i kēia ʻaoʻao."
-      },
-      {
-        "property": "parent",
-        "title": "Makua",
-        "description": "Ala o ka ʻaoʻao makua."
-      },
-      {
-        "property": "imageFraming",
         "title": "Hoʻonoho lepa",
-        "description": "Pehea e noho ai ka media i ka lepa o ke kumuhana ma kēlā me kēia nui pakuhi, i nā kumuhana e hōʻike ana iā ia ma ke ʻano he lepa."
+        "description": "Pehea e noho ai ka media i ka lepa o ke kumuhana ma kēlā me kēia nui pakuhi, i nā kumuhana e hōʻike ana iā ia ma ke ʻano he lepa.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Hūnā i ke poʻo inoa o ka ʻaoʻao",
+        "description": "Hōʻike ʻia ke poʻo inoa o ka ʻaoʻao ma ke ʻano maʻamau. E hūnā inā hoʻomaka ka ʻaoʻao me kona poʻo inoa ponoʻī, e like me kahi hae nui.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Kiʻi ʻike",
+        "description": "Kiʻi ʻike pili i kēia ʻaoʻao ma ka pūnaewele.",
+        "property": "icon"
+      },
+      {
+        "title": "Waihoʻoluʻu koʻikoʻi",
+        "description": "Waihoʻoluʻu pili i kēia ʻaoʻao ma ka pūnaewele.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Maʻiʻo pili",
+        "description": "Nā ʻaoʻao pili i kēia ʻaoʻao.",
+        "properties": [
+          {
+            "title": "ʻAoʻao",
+            "description": "ʻAoʻao pili.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "ʻAno Mea",
         "description": "He ʻaoʻao ma ka paʻamau ke ʻole ia e hoʻonoho ʻia ma kekahi ʻano ʻē.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Papa hoʻokaʻawale",
           "taxonomyTerm": "Huaʻōlelo hoʻokaʻawale",
           "region": "Māhele"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Kumuhana ʻaoʻao",
-        "description": "E pani i ke kumuhana no kēia ʻaoʻao wale nō."
+        "description": "E pani i ke kumuhana no kēia ʻaoʻao wale nō.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Mea kākau",
-        "description": "Inoa mea hoʻohana o ke kanaka hope loa i hoʻololi i kēia ʻaoʻao."
-      },
-      {
-        "property": "description",
-        "title": "Wehewehe",
-        "description": "Wehewehe i hoʻohana ʻia ma nā hōʻiliʻili a me ka hoʻomaikaʻi ʻenekini huli (SEO)."
-      },
-      {
-        "property": "icon",
-        "title": "Hōʻailona",
-        "description": "Hōʻailona e pili ana i kēia ʻaoʻao ma ka pūnaewele."
-      },
-      {
-        "property": "accentColor",
-        "title": "Waihoʻoluʻu kiko",
-        "description": "Waihoʻoluʻu e pili ana i kēia ʻaoʻao ma ka pūnaewele."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Hūnā ma ka papa koho",
-        "description": "E hūnā i kēia ʻaoʻao mai nā papa koho me ka mālama ʻana i kona URL."
-      },
-      {
-        "property": "order",
-        "title": "Kaʻina",
-        "description": "Kaʻina e pili ana i nā ʻaoʻao hoahānau."
+        "description": "Inoa mea hoʻohana o ke kanaka hope loa i hoʻololi i kēia ʻaoʻao.",
+        "property": "author"
       }
     ]
   }

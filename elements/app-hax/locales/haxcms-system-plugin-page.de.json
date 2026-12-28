@@ -36,5 +36,9 @@
   "close": "Schließen",
   "levelInfo": "Info",
   "levelWarn": "Warnung",
-  "levelError": "Fehler"
+  "levelError": "Fehler",
+  "leaveTitle": "Mit ungespeicherten Änderungen verlassen?",
+  "leaveText": "Was du auf diesem Bildschirm geändert hast, wurde nicht gespeichert.",
+  "stay": "Bleiben",
+  "discardAndLeave": "Änderungen verwerfen"
 }

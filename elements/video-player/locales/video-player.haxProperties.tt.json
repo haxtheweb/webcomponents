@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Чыганак",
-        "description": "Бу медиа өчен URL."
+        "description": "Бу медиа өчен URL.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Исем",
-        "description": "Видео астында күрсәтелә торган исем."
+        "description": "Видео астында күрсәтелә торган исем.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Постер рәсеме",
-        "description": "Постер рәсеменең URL'ы."
+        "description": "Постер рәсеменең URL'ы.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Ябык субтитрлар",
+        "description": "Субтитрлар файлының URL'ы. Тагын телләр өстәү өчен моны чистартып, видеоны кабат сайлагыз һәм «Текст юллары» бүлегендә һәр файлны күрсәтегез.",
+        "property": "track"
+      },
+      {
         "title": "Текст юллары",
-        "description": "Видео өчен яшерен субтитрлар, субтитрлар, тасвирламалар һәм башка текст юллары."
+        "description": "Видео өчен яшерен субтитрлар, субтитрлар, тасвирламалар һәм башка текст юллары.",
+        "properties": [
+          {
+            "title": "Юл файлы",
+            "description": "Юл файлының URL'ы (WebVTT форматы).",
+            "property": "src"
+          },
+          {
+            "title": "Билге",
+            "description": "Юл билгесе (мәсәлән, 'Инглиз', 'Испан', 'Аудиотасвирлама').",
+            "property": "label"
+          },
+          {
+            "title": "Тел коды",
+            "description": "Ике хәрефле тел коды (мәсәлән, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Юл төре",
+            "description": "Текст юлының төре.",
+            "options": {
+              "subtitles": "Субтитрлар",
+              "captions": "Субтитрлар",
+              "descriptions": "Тасвирламалар",
+              "chapters": "Бүлекләр",
+              "metadata": "Метамәгълүматлар"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Башлану вакыты",
-        "description": "Видеоны билгеле бер вакыттан башлау (секундларда)."
+        "description": "Видеоны билгеле бер вакыттан башлау (секундларда).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Тәмамлану вакыты",
-        "description": "Видеоны билгеле бер вакытта тәмамлау (секундларда), башлану вакыты таләп ителә."
+        "description": "Видеоны билгеле бер вакытта тәмамлау (секундларда), башлану вакыты таләп ителә.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Уку режимын кабызу",
-        "description": "Алга һәм артка тиз әйләндерүне сүндерә."
+        "description": "Алга һәм артка тиз әйләндерүне сүндерә.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube'та ачу төймәсен бетерү",
-        "description": "Видеоны YouTube'та ачу төймәсен бетерә."
+        "description": "Видеоны YouTube'та ачу төймәсен бетерә.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Бүлешү сылтамасы кертергәме?",
-        "description": "Видео белән бүлешү өчен сылтама бирә."
+        "description": "Видео белән бүлешү өчен сылтама бирә.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Вакыт билгеләрен яшерү",
-        "description": "Транскрипттагы вакыт билгеләрен яшерү."
+        "description": "Транскрипттагы вакыт билгеләрен яшерү.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Транскриптны яшерү",
-        "description": "Килешү буенча транскриптны яшерү."
+        "description": "Килешү буенча транскриптны яшерү.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Аудиотасвирлама юлы",
-        "description": "Визуаль элементларны сөйләп бирүче аудиотасвирлама юлының (MP3 файлы) URL'ы."
+        "description": "Визуаль элементларны сөйләп бирүче аудиотасвирлама юлының (MP3 файлы) URL'ы.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Ассызык төсе",
-        "description": "(искергән) Плеер өчен акцент төсен сайлагыз."
+        "description": "(искергән) Плеер өчен акцент төсен сайлагыз.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS кулланырга кирәклеген күрсәтә.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Фонда уйнатуга рөхсәт итү",
-        "description": "Браузер кыстыргычы фокусны югалтканда да уйнатуны дәвам итү."
+        "description": "Браузер кыстыргычы фокусны югалтканда да уйнатуны дәвам итү.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Транскрипт өчен караңгы тема",
-        "description": "Транскрипт өчен караңгы теманы кабызу."
+        "description": "Транскрипт өчен караңгы теманы кабызу.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Интерактивлыкны сүндерү",
-        "description": "Транскриптны басып була торган итә торган интерактив режимны сүндерү."
+        "description": "Транскриптны басып була торган итә торган интерактив режимны сүндерү.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Тел",
-        "description": "Медиа теле."
+        "description": "Медиа теле.",
+        "property": "lang"
       }
     ]
   }

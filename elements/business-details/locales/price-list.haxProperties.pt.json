@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Lista de preços",
+    "description": "Coisas e quanto custam, como em um cardápio impresso."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Título",
+        "description": "O nome desta parte da lista, como Pizzas.",
+        "property": "heading"
+      },
+      {
+        "title": "Linha abaixo do título",
+        "description": "Algo que vale para tudo o que há nela, como Todas as pizzas têm 14 polegadas.",
+        "property": "intro"
+      },
+      {
+        "title": "Colunas",
+        "description": "Duas colunas em telas largas.",
+        "options": {
+          "1": "Uma",
+          "2": "Duas"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

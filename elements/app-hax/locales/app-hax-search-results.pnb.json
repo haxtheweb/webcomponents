@@ -6,6 +6,9 @@
   "next": "اگلا",
   "nextSites": "اگلیاں سائٹاں",
   "viewNextSites": "کیروسل وچ اگلیاں سائٹاں ویکھو",
+  "sitesShown": "وکھائیاں گئیاں سائٹاں: {count}",
+  "sitesFailed": "تہاڈیاں سائٹاں لوڈ نہیں ہو سکیاں۔",
+  "tryAgain": "فیر کوشش کرو",
   "noResults": "کوئی نتیجہ نئیں",
   "noResultsCreateNewSite": "کوئی نتیجہ نئیں، نویں سائٹ بݨاؤ!",
   "noArchivedSites": "کوئی محفوظ شدہ سائٹ نہیں"

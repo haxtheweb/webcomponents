@@ -36,5 +36,9 @@
   "close": "Tutup",
   "levelInfo": "Info",
   "levelWarn": "Pènget",
-  "levelError": "Kesalahan"
+  "levelError": "Kesalahan",
+  "leaveTitle": "Metu kanthi owahan sing durung disimpen?",
+  "leaveText": "Owahan sampeyan ing layar iki durung disimpen.",
+  "stay": "Tetep",
+  "discardAndLeave": "Buwang owahan"
 }

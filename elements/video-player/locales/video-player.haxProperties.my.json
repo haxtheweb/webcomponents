@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "ရင်းမြစ်",
-        "description": "ဤမီဒီယာအတွက် URL။"
+        "description": "ဤမီဒီယာအတွက် URL။",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "ခေါင်းစဉ်",
-        "description": "ဗီဒီယို အောက်တွင် ပြသော ခေါင်းစဉ်။"
+        "description": "ဗီဒီယို အောက်တွင် ပြသော ခေါင်းစဉ်။",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "ပိုစတာ ပုံ",
-        "description": "ပိုစတာ ပုံ URL။"
+        "description": "ပိုစတာ ပုံ URL။",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "စာတန်းထိုး",
+        "description": "စာတန်းထိုးဖိုင်၏ URL။ ဘာသာစကား ထပ်ထည့်ရန် ဤအရာကို ရှင်းပြီး ဗီဒီယိုကို ပြန်ရွေးကာ ဖိုင်အားလုံးကို စာသားတရက်များ တွင် ထည့်ပါ။",
+        "property": "track"
+      },
+      {
         "title": "စာသား တရက်များ",
-        "description": "ဗီဒီယိုအတွက် စာတန်းများ၊ စာတန်းထိုးများ၊ ဖော်ပြချက်များနှင့် အခြား စာသား တရက်များ။"
+        "description": "ဗီဒီယိုအတွက် စာတန်းများ၊ စာတန်းထိုးများ၊ ဖော်ပြချက်များနှင့် အခြား စာသား တရက်များ။",
+        "properties": [
+          {
+            "title": "တရက် ဖိုင်",
+            "description": "တရက် ဖိုင်အတွက် URL (WebVTT ပုံစံ)။",
+            "property": "src"
+          },
+          {
+            "title": "အညွှန်း",
+            "description": "တရက်အတွက် အညွှန်း (ဥပမာ 'English', 'Spanish', 'Audio Description')။",
+            "property": "label"
+          },
+          {
+            "title": "ဘာသာစကား ကုဒ်",
+            "description": "စာလုံးနှစ်လုံး ဘာသာစကား ကုဒ် (ဥပမာ 'en', 'es', 'fr')။",
+            "property": "srclang"
+          },
+          {
+            "title": "တရက် အမျိုးအစား",
+            "description": "စာသား တရက်၏ အမျိုးအစား။",
+            "options": {
+              "subtitles": "စာတန်းထိုးများ",
+              "captions": "စာတန်းများ",
+              "descriptions": "ဖော်ပြချက်များ",
+              "chapters": "အခန်းများ",
+              "metadata": "မက်တာဒေတာ"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "စတင်ချိန်",
-        "description": "ဗီဒီယိုကို သီးခြား အချိန် (စက္ကန့်) တွင် စတင်ရန်။"
+        "description": "ဗီဒီယိုကို သီးခြား အချိန် (စက္ကန့်) တွင် စတင်ရန်။",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "ပြီးဆုံးချိန်",
-        "description": "ဗီဒီယိုကို သီးခြား အချိန် (စက္ကန့်) တွင် ရပ်ရန်၊ စတင်ချိန် လိုအပ်သည်။"
+        "description": "ဗီဒီယိုကို သီးခြား အချိန် (စက္ကန့်) တွင် ရပ်ရန်၊ စတင်ချိန် လိုအပ်သည်။",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "သင်ယူမှုမုဒ် ဖွင့်ရန်",
-        "description": "ရှေ့သို့ အမြန်ရစ်ခြင်းနှင့် နောက်သို့ ပြန်ရစ်ခြင်းကို ပိတ်သည်။"
+        "description": "ရှေ့သို့ အမြန်ရစ်ခြင်းနှင့် နောက်သို့ ပြန်ရစ်ခြင်းကို ပိတ်သည်။",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube တွင် ဖွင့်ရန် ခလုတ်ကို ဖယ်ရှားရန်",
-        "description": "ဗီဒီယိုကို YouTube တွင် ဖွင့်ရန် ခလုတ်ကို ဖယ်ရှားသည်။"
+        "description": "ဗီဒီယိုကို YouTube တွင် ဖွင့်ရန် ခလုတ်ကို ဖယ်ရှားသည်။",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "မျှဝေရန် လင့်ခ် ထည့်မလား?",
-        "description": "ဗီဒီယို မျှဝေရန် လင့်ခ်ကို ပေးသည်။"
+        "description": "ဗီဒီယို မျှဝေရန် လင့်ခ်ကို ပေးသည်။",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "အချိန်တံဆိပ်များ ဝှက်ရန်",
-        "description": "စာသားမှတ်တမ်းရှိ အချိန်တံဆိပ်များကို ဝှက်ရန်။"
+        "description": "စာသားမှတ်တမ်းရှိ အချိန်တံဆိပ်များကို ဝှက်ရန်။",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "စာသားမှတ်တမ်း ဝှက်ရန်",
-        "description": "စာသားမှတ်တမ်းကို မူလအားဖြင့် ဝှက်ရန်။"
+        "description": "စာသားမှတ်တမ်းကို မူလအားဖြင့် ဝှက်ရန်။",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "အသံဖြင့် ဖော်ပြချက် တရက်",
-        "description": "မြင်ကွင်းဆိုင်ရာ အစိတ်အပိုင်းများကို ပြောပြပေးသည့် အသံဖြင့် ဖော်ပြချက် တရက် (MP3 ဖိုင်) သို့ URL။"
+        "description": "မြင်ကွင်းဆိုင်ရာ အစိတ်အပိုင်းများကို ပြောပြပေးသည့် အသံဖြင့် ဖော်ပြချက် တရက် (MP3 ဖိုင်) သို့ URL။",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "အထူးပြု အရောင်",
-        "description": "(ရပ်ဆိုင်းထားသည်) ဖွင့်စက်အတွက် accent အရောင်ကို ရွေးပါ။"
+        "description": "(ရပ်ဆိုင်းထားသည်) ဖွင့်စက်အတွက် accent အရောင်ကို ရွေးပါ။",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS သုံးမသုံး ညွှန်ပြသည်။",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "နောက်ခံ ဖွင့်ခြင်း ခွင့်ပြုရန်",
-        "description": "ဘရောက်ဆာ တက်ဘ် focus ပျောက်သောအခါ ဆက်ဖွင့်ရန်။"
+        "description": "ဘရောက်ဆာ တက်ဘ် focus ပျောက်သောအခါ ဆက်ဖွင့်ရန်။",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "စာသားမှတ်တမ်းအတွက် အမှောင် အပြင်အဆင်",
-        "description": "စာသားမှတ်တမ်းအတွက် အမှောင် အပြင်အဆင် ဖွင့်ရန်။"
+        "description": "စာသားမှတ်တမ်းအတွက် အမှောင် အပြင်အဆင် ဖွင့်ရန်။",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "အပြန်အလှန် ပိတ်ရန်",
-        "description": "စာသားမှတ်တမ်းကို နှိပ်နိုင်စေသော အပြန်အလှန်မုဒ်ကို ပိတ်ရန်။"
+        "description": "စာသားမှတ်တမ်းကို နှိပ်နိုင်စေသော အပြန်အလှန်မုဒ်ကို ပိတ်ရန်။",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "ဘာသာစကား",
-        "description": "မီဒီယာ၏ ဘာသာစကား။"
+        "description": "မီဒီယာ၏ ဘာသာစကား။",
+        "property": "lang"
       }
     ]
   }

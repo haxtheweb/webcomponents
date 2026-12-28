@@ -6,6 +6,9 @@
   "next": "Xiga",
   "nextSites": "Goobaha xiga",
   "viewNextSites": "Eeg goobaha xiga ee wareegga",
+  "sitesShown": "Goobaha la muujiyay: {count}",
+  "sitesFailed": "Goobahaaga lama soo rari karin.",
+  "tryAgain": "Isku day mar kale",
   "noResults": "Natiijooyin ma jiraan",
   "noResultsCreateNewSite": "Natiijooyin ma jiraan, Abuur goob cusub!",
   "noArchivedSites": "Ma jiraan goobo kaydsan"

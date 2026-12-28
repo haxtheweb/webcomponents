@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "የጊዜ መስመር ርዕስ",
-        "description": "ለጊዜ መስመሩ ርዕስ።"
+        "description": "ለጊዜ መስመሩ ርዕስ።",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "የጊዜ መስመር መግለጫ",
-        "description": "የጊዜ መስመሩን የሚገልጽ አማራጭ ጽሑፍ።"
+        "description": "የጊዜ መስመሩን የሚገልጽ አማራጭ ጽሑፍ።",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "የጊዜ መስመር ክስተቶች",
-        "description": "በጊዜ መስመሩ ውስጥ ያሉ ክስተቶች"
+        "description": "በጊዜ መስመሩ ውስጥ ያሉ ክስተቶች",
+        "properties": [
+          {
+            "title": "የክስተት ርዕስ",
+            "description": "የክስተቱ ርዕስ።",
+            "property": "heading"
+          },
+          {
+            "title": "የክስተት ዝርዝሮች",
+            "description": "የክስተቱን ዝርዝሮች የያዘው ዋና ጽሑፍ።",
+            "property": "details"
+          },
+          {
+            "title": "የክስተት ምስል",
+            "description": "የምስሉ ዱካ።",
+            "property": "imagesrc"
+          },
+          {
+            "title": "የክስተት ምስል alt ጽሑፍ",
+            "description": "የምስሉ alt ጽሑፍ (ለተደራሽነት)።",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "የአጽንዖት ቀለም",
-        "description": "አማራጭ የአጽንዖት ቀለም።"
+        "description": "አማራጭ የአጽንዖት ቀለም።",
+        "property": "accentColor"
       }
     ]
   }

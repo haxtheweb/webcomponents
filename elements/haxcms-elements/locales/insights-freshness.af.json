@@ -87,5 +87,13 @@
   "remindersText": "Herinneringe vir bladsye wat in {days} dae nie aangeraak is nie.",
   "remindersTextYear": "Herinneringe vir bladsye wat in 'n jaar nie aangeraak is nie.",
   "timelineDatesHint": "Van wanneer elke bladsy gemaak en laas verander is",
-  "noDatedChanges": "Nog geen gedateerde veranderinge nie"
+  "noDatedChanges": "Nog geen gedateerde veranderinge nie",
+  "needsServer": "Benodig ’n bediener",
+  "remindersHelp": "Die klokkie op jou werkbank sê vir jou wanneer gepubliseerde bladsye so lank nie gestoor is nie.",
+  "remindLabel": "Herinner my aan bladsye wat nie gestoor is nie vir",
+  "remindOff": "Nooit",
+  "remind90": "3 maande",
+  "remind180": "6 maande",
+  "remind365": "’n Jaar",
+  "remind730": "2 jaar"
 }

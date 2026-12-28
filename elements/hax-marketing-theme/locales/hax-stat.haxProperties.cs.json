@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Číslo, do kterého napočítat"
+        "title": "Číslo, do kterého napočítat",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Před číslem"
+        "title": "Před číslem",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Za číslem"
+        "title": "Za číslem",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Slova místo čísla"
+        "title": "Oddělovač tisíců (například čárka)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Co počítá"
+        "title": "Slova místo čísla",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adresa příběhu na hax.cloud (stories/ee450a19)"
+        "title": "Co počítá",
+        "property": "label"
+      },
+      {
+        "title": "Adresa příběhu na hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

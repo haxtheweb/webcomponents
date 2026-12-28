@@ -89,7 +89,7 @@
   "info": "Info",
   "comingSoon": "Kommer snart",
   "systemSettings": "Systeminställningar",
-  "systemSettingsDescription": "Kontroller på systemnivå för körstatus, kit, teman, tillåtna block, integrationer, standardvärden för media, standardkonfiguration och global anpassad kod.",
+  "systemSettingsDescription": "Kontroller på systemnivå för körstatus, kit, teman, tillåtna block, standardvärden för media, standardkonfiguration och global egen kod.",
   "loadingSkeletonOptions": "Läser in kitalternativ…",
   "dragDropSkeleton": "Dra och släpp en JSON-fil för ett kit för att lägga till den bland användarnas kit.",
   "uploadEndpointUnavailable": "Uppladdningsslutpunkten är inte tillgänglig för denna backend.",

@@ -37,6 +37,7 @@
   "schema": "Ugovori sheme",
   "rel": "Odnosi",
   "dragHint": "Prevucite za pomicanje · uštipnite ili Ctrl + skrolujte za zumiranje",
+  "tileKeys": "Strelicama se krećete s pločice na pločicu",
   "prerelease": "Predizdanje",
   "planned": "Planirano",
   "gap": "Praznina",

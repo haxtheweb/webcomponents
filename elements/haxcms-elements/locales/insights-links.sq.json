@@ -101,5 +101,14 @@
   "result": "Rezultati",
   "noProblems": "Çdo lidhje e jashtme e kontrolluar u përgjigj.",
   "noOutsideToCheck": "Nuk ka lidhje të jashtme për t'u kontrolluar.",
-  "linkFindingsHint": "Nga lidhjet në çdo faqe dhe adresat e faqeve të sajtit"
+  "linkFindingsHint": "Nga lidhjet në çdo faqe dhe adresat e faqeve të sajtit",
+  "needsServer": "Kërkon një server",
+  "recheckLabel": "Rikontrollo lidhjet e jashtme",
+  "recheckHelp": "Ekzekutohet në sfond kur e hap dikush që mund ta redaktojë këtë sajt. Lidhjet që punonin dhe nuk punojnë më shfaqen te zilja në panel.",
+  "recheckOff": "Kurrë",
+  "recheck7": "Çdo javë",
+  "recheck30": "Çdo muaj",
+  "recheck90": "Çdo 3 muaj",
+  "lastChecked": "Kontrolluar së fundi më {date}",
+  "stoppedOn": "Nuk punon që më {date}"
 }

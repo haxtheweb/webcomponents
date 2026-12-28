@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Prent",
-        "description": "Voeg 'n prent by die getuigskrif."
+        "description": "Voeg 'n prent by die getuigskrif.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Volle naam",
-        "description": "Naam van die persoon wat die getuigskrif gee."
+        "description": "Naam van die persoon wat die getuigskrif gee.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Posisie of postitel",
-        "description": "Posisie of postitel van die persoon."
+        "description": "Posisie of postitel van die persoon.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Aanhaling",
-        "description": "Aanhaling van die getuigskrif se outeur."
+        "description": "Aanhaling van die getuigskrif se outeur.",
+        "slot": ""
+      },
+      {
+        "title": "Sterre",
+        "description": "Sterre wat die persoon gegee het, van 1 tot 5. Laat leeg vir geen.",
+        "property": "rating"
+      },
+      {
+        "title": "Waar dit vandaan kom",
+        "description": "Die werf of koerant waaruit die aanhaling kom.",
+        "property": "source"
+      },
+      {
+        "title": "Skakel na die oorspronklike",
+        "description": "Adres van die aanhaling waar dit eerste geplaas is.",
+        "property": "link"
       }
     ]
   }

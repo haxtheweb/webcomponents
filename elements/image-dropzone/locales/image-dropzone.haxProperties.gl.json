@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imaxe",
-        "description": "A imaxe sobre a que o alumnado coloca as etiquetas."
+        "description": "A imaxe sobre a que o alumnado coloca as etiquetas.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Texto alternativo",
-        "description": "Describe a imaxe para as persoas que non a poden ver. Non reveles onde van as etiquetas."
+        "description": "Describe a imaxe para as persoas que non a poden ver. Non reveles onde van as etiquetas.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Título da imaxe",
-        "description": "Un título curto visible para a imaxe, mostrado enriba dela."
+        "description": "Un título curto visible para a imaxe, mostrado enriba dela.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pregunta",
-        "description": "O que se lle pide ao alumnado que faga coas etiquetas."
+        "description": "O que se lle pide ao alumnado que faga coas etiquetas.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etiquetas e zonas",
-        "description": "Cada elemento é unha etiqueta que o alumnado pode colocar. Dálle a unha etiqueta un nome de zona para poñer a súa zona na imaxe; unha etiqueta sen nome de zona é unha extra que non vai en ningures. Os números das zonas son porcentaxes da imaxe."
+        "description": "Cada elemento é unha etiqueta que o alumnado pode colocar. Dálle a unha etiqueta un nome de zona para poñer a súa zona na imaxe; unha etiqueta sen nome de zona é unha extra que non vai en ningures. Os números das zonas son porcentaxes da imaxe.",
+        "properties": [
+          {
+            "title": "Etiqueta",
+            "description": "O texto que coloca o alumnado.",
+            "property": "label"
+          },
+          {
+            "title": "Nome da zona",
+            "description": "Como chaman os lectores de pantalla á zona desta etiqueta, por exemplo Banda superior. Describe onde está, non o que vai alí. Déixao baleiro para unha etiqueta adicional.",
+            "property": "zone"
+          },
+          {
+            "title": "Esquerda (%)",
+            "description": "Distancia da zona desde o bordo esquerdo da imaxe.",
+            "property": "x"
+          },
+          {
+            "title": "Arriba (%)",
+            "description": "Distancia da zona desde o bordo superior da imaxe.",
+            "property": "y"
+          },
+          {
+            "title": "Largura (%)",
+            "description": "Largura da zona.",
+            "property": "width"
+          },
+          {
+            "title": "Altura (%)",
+            "description": "Altura da zona.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Lenda",
-        "description": "Lenda opcional mostrada baixo a imaxe."
+        "description": "Lenda opcional mostrada baixo a imaxe.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Intentos",
-        "description": "Cantas veces pode comprobar unha persoa. 0 significa ilimitado."
+        "description": "Cantas veces pode comprobar unha persoa. 0 significa ilimitado.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Mesturar as etiquetas",
-        "description": "Mostrar as etiquetas nunha orde diferente en cada visita."
+        "description": "Mostrar as etiquetas nunha orde diferente en cada visita.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Contraíble",
-        "description": "Mostrar esta pregunta como unha fila que se abre e se pecha. Abrir unha pecha as outras preguntas contraíbles do seu carón."
+        "description": "Mostrar esta pregunta como unha fila que se abre e se pecha. Abrir unha pecha as outras preguntas contraíbles do seu carón.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Comezar contraído",
-        "description": "Cando é contraíble, comeza como unha fila pechada que só mostra a pregunta e o seu estado."
+        "description": "Cando é contraíble, comeza como unha fila pechada que só mostra a pregunta e o seu estado.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato de cualificación",
-        "description": "OER Schema: formato de cualificación desta avaliación (p. ex. puntos, letra, porcentaxe, completado)."
+        "description": "OER Schema: formato de cualificación desta avaliación (p. ex. puntos, letra, porcentaxe, completado).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obxectivo de aprendizaxe",
-        "description": "OER Schema: obxectivo de aprendizaxe asociado a esta avaliación."
+        "description": "OER Schema: obxectivo de aprendizaxe asociado a esta avaliación.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome do cuestionario",
-        "description": "Nome do cuestionario usado para a identificación xAPI en sistemas de analítica."
+        "description": "Nome do cuestionario usado para a identificación xAPI en sistemas de analítica.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curso",
-        "description": "OER Schema: curso ao que se destina esta avaliación."
+        "description": "OER Schema: curso ao que se destina esta avaliación.",
+        "property": "forCourse"
       }
     ]
   }

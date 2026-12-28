@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Maykamachus yupakunan"
+        "title": "Maykamachus yupakunan",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Yupaypa ñawpaqnin"
+        "title": "Yupaypa ñawpaqnin",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Yupaypa qhipan"
+        "title": "Yupaypa qhipan",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Yupay rantinpi simikuna"
+        "title": "Waranqa t'aqaq (kayhina coma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Imatam yupan"
+        "title": "Yupay rantinpi simikuna",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud-pi willakuypa direccionnin (stories/ee450a19)"
+        "title": "Imatam yupan",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud-pi willakuypa direccionnin (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

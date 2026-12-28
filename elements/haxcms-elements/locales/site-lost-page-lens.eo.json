@@ -13,5 +13,10 @@
   "sendHelpSite": "Malfermas novan raporton (issue) en la deponejo de ĉi tiu retejo. Vi povas kontroli ĝin antaŭ ol ĝi estas sendita.",
   "sendHelpHax": "Malfermas novan raporton (issue) en haxtheweb/issues. Vi povas kontroli ĝin antaŭ ol ĝi estas sendita.",
   "already": "Ĉu jam raportita?",
-  "picked": "Elektita: {what}"
+  "picked": "Elektita: {what}",
+  "move": "Movi ĉi tiun panelon",
+  "moveHelp": "Trenu por movi. Ankaŭ sagoklavoj movas ĝin; la klavo Home remetas ĝin.",
+  "collapse": "Faldi ĉi tiun panelon",
+  "expand": "Malfaldi ĉi tiun panelon",
+  "lensesOff": "La lensoj estas malŝaltitaj, do la paĝo funkcias kiel kutime. Ŝaltu la lensojn por elekti partojn de la paĝo."
 }

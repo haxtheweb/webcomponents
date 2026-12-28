@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Údaje o firme",
+    "description": "Otváracie hodiny, adresa, telefón a odkaz na objednávky malej firmy. Umiestnite ich raz do päty a zobrazia sa na každej stránke."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Názov firmy",
+        "description": "Názov na vývesnom štíte.",
+        "property": "name"
+      },
+      {
+        "title": "Typ podniku",
+        "description": "Vyhľadávačom hovorí, o čo ide.",
+        "options": {
+          "LocalBusiness": "Miestna firma",
+          "Restaurant": "Reštaurácia",
+          "CafeOrCoffeeShop": "Kaviareň",
+          "Bakery": "Pekáreň",
+          "BarOrPub": "Bar alebo krčma",
+          "Store": "Obchod",
+          "HairSalon": "Kaderníctvo alebo holičstvo",
+          "AutoRepair": "Autoservis",
+          "ExerciseGym": "Posilňovňa alebo štúdio",
+          "HomeAndConstructionBusiness": "Služby pre domácnosť",
+          "ProfessionalService": "Odborné služby"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Otváracie hodiny",
+        "description": "Dni a potom časy, medzi položkami bodkočiarka: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Dva otváracie časy v jednom dni oddeľte čiarkou.",
+        "property": "hours"
+      },
+      {
+        "title": "Časové pásmo",
+        "description": "Pásmo, v ktorom sú hodiny uvedené, napríklad America/New_York. Slúži na určenie, či je práve otvorené.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefón",
+        "description": "Zobrazí sa tak, ako je napísané, a po ťuknutí vytočí číslo.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mail",
+        "description": "Adresa, na ktorú môžu ľudia písať.",
+        "property": "email"
+      },
+      {
+        "title": "Ulica",
+        "description": "Ulica a číslo.",
+        "property": "street"
+      },
+      {
+        "title": "Mesto",
+        "description": "Mesto alebo obec.",
+        "property": "city"
+      },
+      {
+        "title": "Kraj, štát alebo provincia",
+        "description": "Tak, ako sa píše na pošte.",
+        "property": "region"
+      },
+      {
+        "title": "PSČ",
+        "description": "PSČ alebo poštové smerovacie číslo (ZIP).",
+        "property": "postalCode"
+      },
+      {
+        "title": "Odkaz na objednávky alebo rezervácie",
+        "description": "Kde ľudia objednávajú alebo rezervujú.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Text tlačidla objednávky",
+        "description": "Napríklad Objednať online alebo Rezervovať stôl.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Odkaz na recenzie",
+        "description": "Kde ľudia čítajú a píšu recenzie o vás, napríklad vaša stránka na Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Web s recenziami",
+        "description": "Ako sa ten web volá, napríklad Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

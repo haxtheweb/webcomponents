@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Pildigalerii",
-    "description": "Galerii, mis esitab pilte ruudustiku, müürilaotuse või slaidiesitluse paigutuses."
+    "description": "Galerii, mis esitab pilte ruudustikus, müüritisena, täisridadena või slaidiesitlusena."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Kuvarežiim",
         "description": "Kuidas pilte galeriis esitada.",
         "options": {
           "grid": "Ruudustik",
           "masonry": "Müürilaotus",
+          "rows": "Täisread",
           "gallery": "Galerii"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktiivne indeks",
-        "description": "Galeriirežiimis esimesena kuvatava aktiivse pildi indeks."
+        "description": "Galeriirežiimis esimesena kuvatava aktiivse pildi indeks.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Pildid",
-        "description": "Galerii pildid. Siin ei muudeta: lehe ülevaade kasutab seda, et teada, milliseid plokke saab sisse lohistada."
+        "description": "Galerii pildid. Siin ei muudeta: lehe ülevaade kasutab seda, et teada, milliseid plokke saab sisse lohistada.",
+        "slot": ""
       }
     ]
   }

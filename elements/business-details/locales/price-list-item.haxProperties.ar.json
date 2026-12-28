@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "عنصر في قائمة الأسعار",
+    "description": "شيء واحد وسعره."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "الاسم",
+        "description": "اسمه.",
+        "property": "name"
+      },
+      {
+        "title": "السعر",
+        "description": "كما ينبغي أن يُقرأ: ‎$14، من ‎$30، ‎$4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "ملاحظة",
+        "description": "كلمات قصيرة بعد الاسم، مثل «نباتي» أو «حار».",
+        "property": "note"
+      },
+      {
+        "title": "نفدت الكمية",
+        "description": "يحتفظ بمكانه في القائمة، مشطوبًا.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

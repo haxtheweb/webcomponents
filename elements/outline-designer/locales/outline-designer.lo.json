@@ -138,5 +138,7 @@
   "undoAction": "ຍົກເລີກການກະທຳ: {action}",
   "undone": "ຍົກເລີກແລ້ວ: {action}",
   "unlockedPage": "ປົດລັອກ {title} ແລ້ວ",
-  "withSubpages": "ພ້ອມ {count} ໜ້າຍ່ອຍ"
+  "withSubpages": "ພ້ອມ {count} ໜ້າຍ່ອຍ",
+  "pageCountOne": "1 ໜ້າ",
+  "unpublished": "ບໍ່ໄດ້ເຜີຍແຜ່"
 }

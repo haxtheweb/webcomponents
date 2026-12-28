@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Faahfaahinta ganacsiga",
+    "description": "Saacadaha, cinwaanka, telefoonka iyo xiriiriyaha dalabka ee ganacsi yar. Hal mar geli cagta, bog kasta ayuuna ka muuqan doonaa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Magaca ganacsiga",
+        "description": "Magaca ku qoran boorka.",
+        "property": "name"
+      },
+      {
+        "title": "Nooca ganacsiga",
+        "description": "Wuxuu u sheegaa matoorrada raadinta waxa uu yahay.",
+        "options": {
+          "LocalBusiness": "Ganacsi maxalli ah",
+          "Restaurant": "Makhaayad",
+          "CafeOrCoffeeShop": "Maqaaxi ama dukaan qaxwo",
+          "Bakery": "Furinka rootiga",
+          "BarOrPub": "Baar",
+          "Store": "Dukaan",
+          "HairSalon": "Saloon timo ama rayiis-jare",
+          "AutoRepair": "Hagaajinta baabuurta",
+          "ExerciseGym": "Jiim ama istuudiyo",
+          "HomeAndConstructionBusiness": "Adeegyada guriga",
+          "ProfessionalService": "Adeeg xirfadeed"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Saacadaha shaqada",
+        "description": "Maalmaha, kadib saacadaha, oo calaamadda (;) u dhexaysa gelinnada: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Isticmaal hakad (,) haddii maalintii laba jeer la furo.",
+        "property": "hours"
+      },
+      {
+        "title": "Aagga wakhtiga",
+        "description": "Meesha saacadaha lagu xisaabiyo, sida America/New_York. Waxaa loo isticmaalaa in la sheego in hadda furan yahay.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefoon",
+        "description": "Sida loo qoray ayaa loo muujiyaa, marka la taabtona wuu wacaa.",
+        "property": "phone"
+      },
+      {
+        "title": "Iimayl",
+        "description": "Cinwaan ay dadku wax u soo qori karaan.",
+        "property": "email"
+      },
+      {
+        "title": "Cinwaanka waddada",
+        "description": "Lambarka iyo waddada.",
+        "property": "street"
+      },
+      {
+        "title": "Magaalada",
+        "description": "Tuulada ama magaalada.",
+        "property": "city"
+      },
+      {
+        "title": "Gobolka ama degaanka",
+        "description": "Sida boostada loogu qoro.",
+        "property": "region"
+      },
+      {
+        "title": "Koodhka boostada",
+        "description": "ZIP ama koodhka boostada.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Xiriiriyaha dalabka ama ballanta",
+        "description": "Meesha ay dadku wax ka dalbadaan ama ballan ka qabsadaan.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Qoraalka badhanka dalabka",
+        "description": "Sida Online ku dalbo ama Miis qabso.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Xiriiriyaha faallooyinka",
+        "description": "Meesha ay dadku ka akhriyaan kagana tagaan faallooyin adiga kugu saabsan, sida boggaaga Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Goobta faallooyinka",
+        "description": "Magaca goobtaas, sida Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

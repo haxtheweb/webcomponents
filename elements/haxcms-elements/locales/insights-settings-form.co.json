@@ -1,0 +1,9 @@
+{
+  "save": "Salvà",
+  "saving": "Arregistramentu…",
+  "useDefaults": "Aduprà i valori predefiniti",
+  "saved": "Arregistratu",
+  "saveFailed": "Ste preferenze ùn anu micca pussutu esse arregistrate.",
+  "wholeNumber": "{label}: un numeru sanu da {min} à {max}",
+  "daysOption": "{n} ghjorni"
+}

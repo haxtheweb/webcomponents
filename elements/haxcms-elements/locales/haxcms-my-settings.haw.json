@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Kiola i nā loli o kou kanaka?",
   "discardCharacterMessage": "He mau loli ʻaʻole i mālama ʻia ko kou kanaka. Inā pani ʻoe i kēia manawa, noho ʻo ia e like me ma mua.",
   "discardChanges": "Kiola i nā loli",
-  "keepEditing": "Hoʻomau i ka hoʻoponopono"
+  "keepEditing": "Hoʻomau i ka hoʻoponopono",
+  "language": "ʻŌlelo",
+  "workbenchLanguage": "ʻŌlelo o ka papa hana",
+  "languageHelp": "Hahai ka papa hana i ka ʻōlelo o kāu polokalamu kele pūnaewele, ke ʻole ʻoe e koho i kekahi ma ʻaneʻi. Mālama kēlā me kēia kahua i kāna ʻōlelo iho, i hoʻonohonoho ʻia ma kāna mau hoʻonohonoho SEO.",
+  "languageFollowing": "Ke hahai nei i ka ʻōlelo o kāu polokalamu kele pūnaewele.",
+  "useBrowserLanguage": "E hoʻohana i ka ʻōlelo o kaʻu polokalamu kele pūnaewele"
 }

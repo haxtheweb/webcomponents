@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Aalisin ang mga edit na itinago ng browser na ito para sa {title}. Mananatili sa dati ang naka-save na pahina.",
   "keptEditsDiscarded": "Itinapon ang mga hindi naka-save na edit sa {title}",
   "pageNotSaved": "Hindi na-save ang pahinang ito: hindi ito ma-save ng server. Nakatago sa browser na ito ang iyong mga edit.",
-  "pageNotSavedReason": "Hindi na-save ang pahinang ito: {reason} Nakatago sa browser na ito ang iyong mga edit."
+  "pageNotSavedReason": "Hindi na-save ang pahinang ito: {reason} Nakatago sa browser na ito ang iyong mga edit.",
+  "createdPages": "{count} pahina ang nagawa",
+  "pageMovedUp": "Inilipat pataas ang pahina",
+  "pageMovedDown": "Inilipat pababa ang pahina",
+  "pageMovedIn": "Inilipat papasok nang isang antas ang pahina",
+  "pageMovedOut": "Inilipat palabas nang isang antas ang pahina",
+  "pageMoved": "Inilipat ang pahina",
+  "regionsNotShown": "Hindi ipinapakita ng {theme} ang mga rehiyong ito: {regions}. Itinatago ang laman ng mga ito, at lalabas muli sa temang mayroon nito.",
+  "seeRegions": "Tingnan ang mga rehiyon"
 }

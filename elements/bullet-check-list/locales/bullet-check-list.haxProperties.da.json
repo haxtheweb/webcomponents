@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Listens navn. Læses højt som etiket for gruppen af afkrydsningsfelter."
+        "description": "Listens navn. Læses højt som etiket for gruppen af afkrydsningsfelter.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Punkter",
-        "description": "Hvert punkt er et afkrydsningsfelt. Afkrydsede eller deaktiverede punkter kan ikke ændres af læserne."
+        "description": "Hvert punkt er et afkrydsningsfelt. Afkrydsede eller deaktiverede punkter kan ikke ændres af læserne.",
+        "properties": [
+          {
+            "title": "Etiket",
+            "property": "label"
+          },
+          {
+            "title": "Allerede markeret",
+            "description": "Vises som udført og låst.",
+            "property": "checked"
+          },
+          {
+            "title": "Deaktiveret",
+            "description": "Vises, men læsere kan ikke ændre det.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Nummereret",
-        "description": "Vis en nummereret liste i stedet for en punktopstilling."
+        "description": "Vis en nummereret liste i stedet for en punktopstilling.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Ændrer farverne, så de matcher stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Bekræftelse",
           "warning": "Advarsel",
           "stop": "Stop"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Lager-id",
-        "description": "Unikt id, der bruges til at huske læserens fremskridt på enheden. Genereres automatisk; ændr det kun for at dele fremskridt mellem lister eller for at starte forfra."
+        "description": "Unikt id, der bruges til at huske læserens fremskridt på enheden. Genereres automatisk; ændr det kun for at dele fremskridt mellem lister eller for at starte forfra.",
+        "property": "storageId"
       }
     ]
   }

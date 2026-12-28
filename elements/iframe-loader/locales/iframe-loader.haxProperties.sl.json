@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL vira",
-        "description": "Naslov spletne strani, ki jo želite vdelati."
+        "description": "Naslov spletne strani, ki jo želite vdelati.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Višina",
-        "description": "Višina vdelane strani."
+        "description": "Višina vdelane strani.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Širina",
-        "description": "Širina vdelane strani."
+        "description": "Širina vdelane strani.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Datoteka dobavitelja laboratorijev",
+        "description": "Za laboratorij v brskalniku: datoteka dobavitelja, naslov, ki se konča z /.well-known/lab-supplier.json. Nato v bloku uporabite Preveri laboratorije in enega izberite. Učenci vidijo, kaj laboratorij potrebuje, in ga zaženejo sami.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laboratorij",
+        "description": "Izpolni se, ko v bloku izberete laboratorij.",
+        "property": "lab"
+      },
+      {
+        "title": "Različica laboratorija",
+        "description": "Ohrani laboratorij pri eni različici, na primer 1.2.0. Pustite prazno za trenutno različico.",
+        "property": "version"
+      },
+      {
         "title": "Dovoli obrazce",
-        "description": "Dovoli vdelani strani pošiljanje obrazcev."
+        "description": "Dovoli vdelani strani pošiljanje obrazcev.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Dovoli pojavna okna",
-        "description": "Dovoli vdelani strani odpiranje pojavnih oken in novih zavihkov."
+        "description": "Dovoli vdelani strani odpiranje pojavnih oken in novih zavihkov.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Dovoli pogovorna okna",
-        "description": "Dovoli vdelani strani prikaz pogovornih oken za opozorilo, potrditev in tiskanje."
+        "description": "Dovoli vdelani strani prikaz pogovornih oken za opozorilo, potrditev in tiskanje.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Dovoli prenose",
-        "description": "Dovoli vdelani strani prenašanje datotek."
+        "description": "Dovoli vdelani strani prenašanje datotek.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Dovoli aplikacije v tem računalniku",
-        "description": "Dovoli vdelani strani, da zaprosi za dostop do aplikacij v obiskovalčevem računalniku ali omrežju, kot je lokalna umetna inteligenca. Brskalnik najprej vpraša obiskovalca."
+        "description": "Dovoli vdelani strani, da zaprosi za dostop do aplikacij v obiskovalčevem računalniku ali omrežju, kot je lokalna umetna inteligenca. Brskalnik najprej vpraša obiskovalca.",
+        "property": "localNetwork"
       }
     ]
   }

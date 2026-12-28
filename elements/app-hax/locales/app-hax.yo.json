@@ -188,5 +188,7 @@
   "selectedOnSave": "A ti yàn án, yóò ṣiṣẹ́ nígbà tí o bá fi pamọ́",
   "nothingAtAddressBefore": "Kò sí ojú-òpó tàbí ojú-ìwé kankan ní",
   "nothingAtAddressAfter": ". Ó lè jẹ́ pé a tẹ̀ ẹ́ ní àṣìṣe, tàbí a ti fi ojú-òpó náà pamọ́ sí àkójọ. Àwọn ojú-òpó rẹ wà nísàlẹ̀.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Yí àdírẹ́sì ojú-òpó kan padà…",
+  "changeASiteAddressName": "Yí àdírẹ́sì ojú-òpó kan padà"
 }

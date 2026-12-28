@@ -188,5 +188,7 @@
   "selectedOnSave": "Kukhethiwe, kuzosebenza uma ulondoloza",
   "nothingAtAddressBefore": "Alikho isayithi noma ikhasi ku-",
   "nothingAtAddressAfter": ". Kungenzeka kuthayiphwe kabi, noma isayithi ligciniwe. Amasayithi akho angezansi.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Shintsha ikheli lesayithi…",
+  "changeASiteAddressName": "Shintsha ikheli lesayithi"
 }

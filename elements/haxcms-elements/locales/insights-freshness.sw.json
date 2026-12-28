@@ -87,5 +87,13 @@
   "remindersText": "Vikumbusho kwa kurasa ambazo hazijaguswa kwa siku {days}.",
   "remindersTextYear": "Vikumbusho kwa kurasa ambazo hazijaguswa kwa mwaka mmoja.",
   "timelineDatesHint": "Kutoka kila ukurasa ulipotengenezwa na kubadilishwa mara ya mwisho",
-  "noDatedChanges": "Bado hakuna mabadiliko yenye tarehe"
+  "noDatedChanges": "Bado hakuna mabadiliko yenye tarehe",
+  "needsServer": "Inahitaji seva",
+  "remindersHelp": "Kengele kwenye benchi lako la kazi inakuambia wakati kurasa zilizochapishwa hazijahifadhiwa kwa muda huu.",
+  "remindLabel": "Nikumbushe kuhusu kurasa ambazo hazijahifadhiwa kwa",
+  "remindOff": "Kamwe",
+  "remind90": "Miezi 3",
+  "remind180": "Miezi 6",
+  "remind365": "Mwaka mmoja",
+  "remind730": "Miaka 2"
 }

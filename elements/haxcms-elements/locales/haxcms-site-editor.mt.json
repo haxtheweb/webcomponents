@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "L-editjar li żamm dan il-browser għal {title} se jitneħħa. Il-paġna ssejvjata tibqa' kif inhi.",
   "keptEditsDiscarded": "Ġie mormi l-editjar mhux issejvjat ta' {title}",
   "pageNotSaved": "Din il-paġna ma ġietx issejvjata: is-server ma setax jissejvjaha. L-editjar tiegħek jinżamm f'dan il-browser.",
-  "pageNotSavedReason": "Din il-paġna ma ġietx issejvjata: {reason} L-editjar tiegħek jinżamm f'dan il-browser."
+  "pageNotSavedReason": "Din il-paġna ma ġietx issejvjata: {reason} L-editjar tiegħek jinżamm f'dan il-browser.",
+  "createdPages": "{count} paġni maħluqa",
+  "pageMovedUp": "Il-paġna tmexxiet ’il fuq",
+  "pageMovedDown": "Il-paġna tmexxiet ’l isfel",
+  "pageMovedIn": "Il-paġna tmexxiet livell ’il ġewwa",
+  "pageMovedOut": "Il-paġna tmexxiet livell ’il barra",
+  "pageMoved": "Il-paġna tmexxiet",
+  "regionsNotShown": "{theme} ma turix dawn ir-reġjuni: {regions}. Li hemm fihom jinżamm, u jerġa’ jidher f’tema li jkollha dawn ir-reġjuni.",
+  "seeRegions": "Ara r-reġjuni"
 }

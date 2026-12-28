@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Klausimas",
-        "description": "Klausimas, į kurį turi atsakyti naudotojai."
+        "description": "Klausimas, į kurį turi atsakyti naudotojai.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Atsitiktinė tvarka",
-        "description": "Dinamiškai maišyti atsakymus."
+        "description": "Dinamiškai maišyti atsakymus.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Vienas atsakymas",
-        "description": "Leisti tik vieną atsakymą."
+        "description": "Leisti tik vieną atsakymą.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Atsakymai"
+        "title": "Atsakymai",
+        "properties": [
+          {
+            "title": "Atsakymas",
+            "property": "label"
+          },
+          {
+            "title": "Teisinga",
+            "description": "Ar šis atsakymas teisingas.",
+            "property": "correct"
+          },
+          {
+            "title": "Vaizdas",
+            "description": "Vaizdas, rodomas su šiuo atsakymu.",
+            "property": "image"
+          },
+          {
+            "title": "Vaizdo alternatyvusis tekstas",
+            "description": "Alternatyvusis vaizdo tekstas.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Sutraukiama",
-        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, greta esantys kiti sutraukiami klausimai užsidaro."
+        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, greta esantys kiti sutraukiami klausimai užsidaro.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pradėti sutrauktą",
-        "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną."
+        "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vertinimo formatas",
-        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, atlikimas)."
+        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, atlikimas).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mokymosi tikslas",
-        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas."
+        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testo pavadinimas",
-        "description": "Testo pavadinimas, naudojamas xAPI identifikavimui analitikos sistemose."
+        "description": "Testo pavadinimas, naudojamas xAPI identifikavimui analitikos sistemose.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursas",
-        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas."
+        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas.",
+        "property": "forCourse"
       }
     ]
   }

@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ocene podjetja",
+    "description": "Kaj so povedale stranke, drugo ob drugem, s povezavo do vseh vaših ocen. Sledi bloku Podatki o podjetju."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naslov",
+        "description": "Prikazan nad ocenami.",
+        "property": "heading"
+      }
+    ]
+  }
+}

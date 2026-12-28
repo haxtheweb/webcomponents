@@ -152,6 +152,8 @@
   "typeForQuickActions": "Kirjoita ”/” pikatoimintoja varten",
   "addBlockHere": "Lisää lohko tähän (/)",
   "leaveEditingHint": "Muokataan. Tab sisentää tekstiä. Poistu muokkausalueelta painamalla Esc ja sitten Tab.",
+  "blockAdded": "{block} lisätty",
+  "blocksAdded": "Lisättyjä lohkoja: {count}",
   "uploadSuccessful": "Lataus onnistui!",
   "cantHandleLinkType": "Valitettavasti HAX ei vielä osaa käsitellä tämäntyyppistä linkkiä.",
   "pickHowToPresent": "Valitse, miten tämä {type} esitetään",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Malli ”{title}” tallennettu, 1 tiedosto ({where})",
   "templateSavedInWithFiles": "Malli ”{title}” tallennettu, {count} tiedostoa ({where})",
   "templateSavedInWithoutFiles": "Malli ”{title}” tallennettu ({where}), mutta ei sen tiedostoja: {message}",
-  "uploadTooLarge": "tiedosto on {size} Mt, ja tämä sivusto hyväksyy enintään {max} Mt:n tiedostoja"
+  "uploadTooLarge": "tiedosto on {size} Mt, ja tämä sivusto hyväksyy enintään {max} Mt:n tiedostoja",
+  "whatShouldHappenWithImages": "Mitä näille kuville tehdään?",
+  "imagesDropCancelled": "Kuvat ladattiin sivuston tiedostoihin, mutta niitä ei sijoitettu sivulle.",
+  "noBlocksMatch": "Mikään lohko ei vastaa hakua ”{text}”",
+  "blocksShown": "Näytettäviä lohkoja: {count}",
+  "openFolderTitle": "Avaa kansio",
+  "openFolder": "Avaa kansio {name}",
+  "folderEmpty": "Tämä kansio on tyhjä. Lataa tiedostoja tänne pudottamalla ne yläpuolelle.",
+  "folderFiles": "{n} tiedostoa",
+  "uploadToFolder": "Lataa kansioon"
 }

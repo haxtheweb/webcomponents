@@ -188,5 +188,7 @@
   "selectedOnSave": "തിരഞ്ഞെടുത്തു, സംരക്ഷിക്കുമ്പോൾ ബാധകമാകും",
   "nothingAtAddressBefore": "ഇവിടെ സൈറ്റോ പേജോ ഇല്ല:",
   "nothingAtAddressAfter": ". തെറ്റായി ടൈപ്പ് ചെയ്തതാകാം, അല്ലെങ്കിൽ സൈറ്റ് ആർക്കൈവ് ചെയ്തതാകാം. നിങ്ങളുടെ സൈറ്റുകൾ താഴെയുണ്ട്.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "ഒരു സൈറ്റിന്റെ വിലാസം മാറ്റുക…",
+  "changeASiteAddressName": "ഒരു സൈറ്റിന്റെ വിലാസം മാറ്റുക"
 }

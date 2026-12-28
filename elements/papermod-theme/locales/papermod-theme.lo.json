@@ -8,5 +8,18 @@
   "search": "ຊອກຫາ",
   "toggleDarkMode": "ສະຫຼັບໂໝດມືດ",
   "pageNavigation": "ການນຳທາງໜ້າ",
-  "lastUpdated": "ອັບເດດຫຼ້າສຸດ"
+  "lastUpdated": "ອັບເດດຫຼ້າສຸດ",
+  "viewFullPhoto": "ເບິ່ງຮູບເຕັມ",
+  "moreFrom": "ເພີ່ມເຕີມຈາກ {title}",
+  "filterLinks": "ກັ່ນຕອງລິ້ງ",
+  "noMatches": "ບໍ່ມີລິ້ງທີ່ກົງກັນ.",
+  "slideLeft": "ສະໄລກ່ອນໜ້າ",
+  "slideRight": "ສະໄລຕໍ່ໄປ",
+  "slideUp": "ຂຶ້ນໜຶ່ງລະດັບ",
+  "slideDown": "ລົງໜຶ່ງລະດັບ",
+  "slideCount": "ສະໄລ {at} ຈາກ {of}",
+  "linkedFrom": "ເຊື່ອມໂຍງມາຈາກ",
+  "linksTo": "ເຊື່ອມໂຍງໄປຫາ",
+  "noLinks": "ຍັງບໍ່ມີຫຍັງ.",
+  "connections": "ການເຊື່ອມຕໍ່"
 }

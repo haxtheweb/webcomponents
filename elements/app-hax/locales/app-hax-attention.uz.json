@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Saytni yuklab olish toʻxtadi",
   "jobProgress": "{title}: jarayon",
   "nothingShownHidden": "Hech narsa eʼtiboringizni talab qilmaydi ({count} ta yashirilgan)",
-  "onlyNews": "Hech narsa eʼtiboringizni talab qilmaydi. Yangiliklarda yangi: {count}"
+  "onlyNews": "Hech narsa eʼtiboringizni talab qilmaydi. Yangiliklarda yangi: {count}",
+  "stalePages": "{count} ta sahifa {days} kundan beri saqlanmagan",
+  "stalePagesOne": "1 ta sahifa {days} kundan beri saqlanmagan",
+  "brokenLinks": "{count} ta tashqi havola ishlamay qoldi",
+  "brokenLinksOne": "1 ta tashqi havola ishlamay qoldi"
 }

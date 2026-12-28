@@ -59,8 +59,20 @@
   "showFewer": "Whakaaturia te iti ake",
   "comingSoon": "Ākuanei",
   "thresholds": "Ngā paepae",
-  "thresholdsTitle": "Kua pūmau ngā paepae mō tēnei wā.",
+  "thresholdsTitle": "Ngā mea e kīia ana he roa rawa, he angiangi rawa, he tawhito rawa rānei",
   "thresholdsInUse": "Neke atu i ngā kōwae {perHeading} mō ia upoko i tētahi pakitara kuputuhi; {longPage}, neke atu rānei ngā kōwae i tētahi whārangi roa; i raro i te {thinWords} kupu i tētahi whārangi angiangi.",
   "thresholdsBody": "Ka taea te whakarite mō ia pae ā muri ake.",
-  "noWeeks": "Kāore he wāhanga kua whakaingoatia hei wiki."
+  "noWeeks": "Kāore he wāhanga kua whakaingoatia hei wiki.",
+  "needsServer": "E hiahia tūmau ana",
+  "changeThresholds": "Huri",
+  "perHeadingLabel": "Kōwae mō ia upoko",
+  "perHeadingHelp": "Ki te nui ake i tēnei, he pakitara kuputuhi",
+  "longPageLabel": "Kōwae i tētahi whārangi roa",
+  "longPageHelp": "Tēnei te maha, neke atu rānei",
+  "thinLabel": "Kupu i tētahi whārangi angiangi",
+  "thinHelp": "Iti iho i tēnei",
+  "oldLabel": "Ngā tau e tawhito ai te whārangi",
+  "oldHelp": "Ka whakamahia i Te hou",
+  "veryOldLabel": "Ngā tau e tino tawhito ai te whārangi",
+  "veryOldHelp": "Kaua e moata ake i te tawhito"
 }

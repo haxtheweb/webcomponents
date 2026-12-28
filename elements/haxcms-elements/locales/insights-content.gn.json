@@ -63,5 +63,10 @@
   "comingSoon": "Og̃uahẽta pya'e",
   "trendsTitle": "Jeguata",
   "trendsBody": "Ñe'ẽ ha kuatiarogue ára pukukue rupi, ha mba'épa oñemoambue jehechajey paha guive.",
-  "byTopPageHint": "Kuatiarogue ñemohenda yvategotyo, opa mba'e oĩva iguype ndive"
+  "byTopPageHint": "Kuatiarogue ñemohenda yvategotyo, opa mba'e oĩva iguype ndive",
+  "needsServer": "Oikotevẽ peteĩ servidor",
+  "trendsHint": "Ñemoambue tenda tuichakue jehechapa mbytépe, peteĩ peteĩ árape",
+  "measurePages": "Kuatiarogue",
+  "measureWords": "Ñe'ẽkuéra",
+  "measureParagraphs": "Párrafo"
 }

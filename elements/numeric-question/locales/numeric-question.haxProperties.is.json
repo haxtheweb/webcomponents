@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Spurning",
-        "description": "Hvað nemendur eru spurðir. Skrifaðu heiti breytu innan slaufusviga, eins og {d}, til að sýna gildi hennar."
+        "description": "Hvað nemendur eru spurðir. Skrifaðu heiti breytu innan slaufusviga, eins og {d}, til að sýna gildi hennar.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Eining",
-        "description": "Sýnt sem texti við hlið svarreitsins, til dæmis km/klst."
+        "description": "Sýnt sem texti við hlið svarreitsins, til dæmis km/klst.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Svar",
-        "description": "Rétta talan. Skildu eftir autt þegar formúla reiknar svarið."
+        "description": "Rétta talan. Skildu eftir autt þegar formúla reiknar svarið.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formúla",
-        "description": "Reiknar svarið út frá breytunum, til dæmis d / (t / 60). Getur notað + - * / ^, sviga, sqrt() og abs(). Notuð í stað svarsins þegar hún er stillt."
+        "description": "Reiknar svarið út frá breytunum, til dæmis d / (t / 60). Getur notað + - * / ^, sviga, sqrt() og abs(). Notuð í stað svarsins þegar hún er stillt.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Breytur",
-        "description": "Tölur sem formúlan og spurningin nota. Hver fær gildi á milli lægsta og hæsta gildis síns, í skrefum."
+        "description": "Tölur sem formúlan og spurningin nota. Hver fær gildi á milli lægsta og hæsta gildis síns, í skrefum.",
+        "properties": [
+          {
+            "title": "Nafn",
+            "description": "Bókstafir, tölustafir og undirstrik, byrjar á bókstaf.",
+            "property": "name"
+          },
+          {
+            "title": "Lægst",
+            "property": "min"
+          },
+          {
+            "title": "Hæst",
+            "property": "max"
+          },
+          {
+            "title": "Skref",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Vikmörk",
-        "description": "Hversu langt frá nákvæma svarinu telst enn rétt. 0 þýðir nákvæmt, eða námundað að aukastöfunum hér að neðan."
+        "description": "Hversu langt frá nákvæma svarinu telst enn rétt. 0 þýðir nákvæmt, eða námundað að aukastöfunum hér að neðan.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Tegund vikmarka",
         "description": "Algild: plús eða mínus vikmörkin. Prósenta: plús eða mínus þá prósentu af nákvæma svarinu.",
         "options": {
           "absolute": "Algild",
           "percent": "Prósenta"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Aukastafir",
-        "description": "Nemendur eru beðnir um að námunda að þessum fjölda aukastafa, og svarið er sýnt námundað að honum. Skildu eftir autt fyrir enga námundun."
+        "description": "Nemendur eru beðnir um að námunda að þessum fjölda aukastafa, og svarið er sýnt námundað að honum. Skildu eftir autt fyrir enga námundun.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Tilraunir",
-        "description": "Hversu oft nemandi getur athugað. 0 þýðir ótakmarkað."
+        "description": "Hversu oft nemandi getur athugað. 0 þýðir ótakmarkað.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nýjar tölur í hverri tilraun",
-        "description": "Draga ný gildi breyta í hvert sinn sem nemandi reynir aftur. Fyrra svar hans er þá ekki sýnt þegar hann kemur aftur, aðeins hvort það var rétt."
+        "description": "Draga ný gildi breyta í hvert sinn sem nemandi reynir aftur. Fyrra svar hans er þá ekki sýnt þegar hann kemur aftur, aðeins hvort það var rétt.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Fellanlegt",
-        "description": "Sýna þessa spurningu sem röð sem opnast og lokast. Að opna eina lokar hinum fellanlegu spurningunum við hliðina."
+        "description": "Sýna þessa spurningu sem röð sem opnast og lokast. Að opna eina lokar hinum fellanlegu spurningunum við hliðina.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Byrja samanfellt",
-        "description": "Þegar fellanlegt, byrja sem lokuð röð sem sýnir aðeins spurninguna og stöðu hennar."
+        "description": "Þegar fellanlegt, byrja sem lokuð röð sem sýnir aðeins spurninguna og stöðu hennar.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Heiti prófsins",
-        "description": "Heiti prófs notað til xAPI-auðkenningar í greiningarkerfum."
+        "description": "Heiti prófs notað til xAPI-auðkenningar í greiningarkerfum.",
+        "property": "quizName"
       }
     ]
   }

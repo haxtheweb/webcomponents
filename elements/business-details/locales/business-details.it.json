@@ -1,0 +1,15 @@
+{
+  "hours": "Orari",
+  "visit": "Vieni a trovarci",
+  "contact": "Contatti",
+  "openUntil": "Aperto fino alle {time}",
+  "opensToday": "Chiuso, apre alle {time}",
+  "opensTomorrow": "Chiuso, apre domani alle {time}",
+  "opensOn": "Chiuso, apre {day} alle {time}",
+  "closed": "Chiuso",
+  "getDirections": "Indicazioni stradali",
+  "mapOf": "Mappa di {place}",
+  "nothingYet": "Aggiungi un blocco Dati dell’attività a questa pagina o al piè di pagina, e i dati compariranno qui.",
+  "readReviews": "Leggi le nostre recensioni",
+  "readReviewsOn": "Leggi le nostre recensioni su {site}"
+}

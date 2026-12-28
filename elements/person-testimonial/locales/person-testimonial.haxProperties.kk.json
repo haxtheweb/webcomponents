@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Сурет",
-        "description": "Пікірге сурет қосу."
+        "description": "Пікірге сурет қосу.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Толық аты-жөні",
-        "description": "Пікір беріп отырған адамның аты."
+        "description": "Пікір беріп отырған адамның аты.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Лауазымы немесе қызметі",
-        "description": "Адамның лауазымы немесе қызметі."
+        "description": "Адамның лауазымы немесе қызметі.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Дәйексөз",
-        "description": "Пікір авторының дәйексөзі."
+        "description": "Пікір авторының дәйексөзі.",
+        "slot": ""
+      },
+      {
+        "title": "Жұлдыздар",
+        "description": "Адам берген жұлдыздар, 1-ден 5-ке дейін. Жұлдыз болмаса, бос қалдырыңыз.",
+        "property": "rating"
+      },
+      {
+        "title": "Қайдан алынды",
+        "description": "Дәйексөз алынған сайт немесе басылым.",
+        "property": "source"
+      },
+      {
+        "title": "Түпнұсқаға сілтеме",
+        "description": "Дәйексөз алғаш жарияланған мекенжай.",
+        "property": "link"
       }
     ]
   }

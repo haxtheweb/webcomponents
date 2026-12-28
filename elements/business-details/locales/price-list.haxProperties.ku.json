@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Lîsteya bihayan",
+    "description": "Tişt û bihayên wan, wek menuyeke çapkirî rêzkirî."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sernav",
+        "description": "Navê vê beşa lîsteyê, wek Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Rêza bin sernavê",
+        "description": "Tiştekî ku ji bo hemûyan rast e, wek Hemû pizza 14 înç in.",
+        "property": "intro"
+      },
+      {
+        "title": "Stûn",
+        "description": "Du stûn li dîmenderên fireh.",
+        "options": {
+          "1": "Yek",
+          "2": "Du"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

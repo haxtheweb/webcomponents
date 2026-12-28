@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifes set slide",
-        "description": "Selehna berkas .pptx lan otomatis diowahi dadi set slide. Kolom iki disetel menyang path deck.json asilé."
+        "description": "Selehna berkas .pptx lan otomatis diowahi dadi set slide. Kolom iki disetel menyang path deck.json asilé.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narasi",
-        "description": "Rekam utawa unggah apa sing sampeyan omongake ing saben slide, karo berkas teks WebVTT opsional. Kosongna slide yen wis cetha dhewe."
+        "description": "Rekam utawa unggah apa sing sampeyan omongake ing saben slide, karo berkas teks WebVTT opsional. Kosongna slide yen wis cetha dhewe.",
+        "properties": [
+          {
+            "title": "Slide",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "Rekam ing kéné utawa unggah mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Berkas teks terjemahan (WebVTT)",
+            "description": "Pilihan: teks terjemahan kanthi wektu saka berkas .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Detik ing slide tanpa narasi",
-        "description": "Suwene slide tanpa rekaman tetep katon nalika kuliah diputer. 10 yen kosong."
+        "description": "Suwene slide tanpa rekaman tetep katon nalika kuliah diputer. 10 yen kosong.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Tata letak narasi",
         "description": "Panggonan pamuter narasi: ing ngisor slide, utawa ing sandhinge ing layar amba lan layar kebak. Siswa bisa ngganti saka Tata letak.",
         "options": {
           "below": "Ing ngisor slide",
           "side": "Ing sandhinge slide"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID dek",
-        "description": "Mung dibutuhake yen siji kaca isi luwih saka siji dek, supaya pranala slide tetep beda"
+        "description": "Mung dibutuhake yen siji kaca isi luwih saka siji dek, supaya pranala slide tetep beda",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Idinaké undhuhan",
-        "description": "Tampilaké tombol undhuh kanggo berkas PowerPoint asli ing kontrol pamuter"
+        "description": "Tampilaké tombol undhuh kanggo berkas PowerPoint asli ing kontrol pamuter",
+        "property": "downloadable"
       }
     ]
   }

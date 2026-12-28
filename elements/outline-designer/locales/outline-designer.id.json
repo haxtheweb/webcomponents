@@ -138,5 +138,7 @@
   "undoAction": "Urungkan: {action}",
   "undone": "Diurungkan: {action}",
   "unlockedPage": "Kunci {title} dibuka",
-  "withSubpages": "dengan {count} subhalaman"
+  "withSubpages": "dengan {count} subhalaman",
+  "pageCountOne": "1 halaman",
+  "unpublished": "Tidak dipublikasikan"
 }

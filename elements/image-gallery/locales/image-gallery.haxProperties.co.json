@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galleria d'imagine",
-    "description": "Una galleria chì prisenta l'imagine in griglia, in muraglia o in diaporama."
+    "description": "Una galleria chì presenta l’imagine in griglia, in musaicu, in file piene o in presentazione."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Modu d'affissera",
         "description": "Cumu prisentà l'imagine in a galleria.",
         "options": {
           "grid": "Griglia",
           "masonry": "Muraglia",
+          "rows": "File piene",
           "gallery": "Galleria"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Indice attivu",
-        "description": "Indice di l'imagine attiva di partenza in modu galleria."
+        "description": "Indice di l'imagine attiva di partenza in modu galleria.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Imagine",
-        "description": "L'imagine di a galeria. Ùn si mudificanu micca quì: a struttura di a pagina l'adopra per sapè quali blocchi ponu esse lasciati cascà."
+        "description": "L'imagine di a galeria. Ùn si mudificanu micca quì: a struttura di a pagina l'adopra per sapè quali blocchi ponu esse lasciati cascà.",
+        "slot": ""
       }
     ]
   }

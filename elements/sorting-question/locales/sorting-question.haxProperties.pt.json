@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pergunta",
-        "description": "Cabeçalho da pergunta."
+        "description": "Cabeçalho da pergunta.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Layout",
         "description": "Lista: respostas empilhadas em linhas. Cartões de imagem: uma fileira de cartões que quebra linha, cada um com sua imagem e botões para mover antes / depois.",
         "options": {
           "": "Lista",
           "cards": "Cartões de imagem"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Respostas",
-        "description": "A ordem das respostas define a sequência correta."
+        "description": "A ordem das respostas define a sequência correta.",
+        "properties": [
+          {
+            "title": "Resposta",
+            "property": "label"
+          },
+          {
+            "title": "Imagem",
+            "description": "Imagem exibida com esta resposta.",
+            "property": "image"
+          },
+          {
+            "title": "Texto alternativo da imagem",
+            "description": "Texto alternativo da imagem.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Recolhível",
-        "description": "Mostre esta pergunta como uma linha que abre e fecha. Abrir uma fecha as outras perguntas recolhíveis ao lado."
+        "description": "Mostre esta pergunta como uma linha que abre e fecha. Abrir uma fecha as outras perguntas recolhíveis ao lado.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Começar recolhido",
-        "description": "Quando recolhível, começar como uma linha fechada que mostra apenas a pergunta e o seu estado."
+        "description": "Quando recolhível, começar como uma linha fechada que mostra apenas a pergunta e o seu estado.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato de avaliação",
-        "description": "OER Schema: formato de avaliação desta atividade (ex.: pontos, letra, porcentagem, conclusão)."
+        "description": "OER Schema: formato de avaliação desta atividade (ex.: pontos, letra, porcentagem, conclusão).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objetivo de aprendizagem",
-        "description": "OER Schema: objetivo de aprendizagem associado a esta avaliação."
+        "description": "OER Schema: objetivo de aprendizagem associado a esta avaliação.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome do questionário",
-        "description": "Nome do questionário usado para identificação xAPI em sistemas de análise."
+        "description": "Nome do questionário usado para identificação xAPI em sistemas de análise.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curso",
-        "description": "OER Schema: curso ao qual esta avaliação se destina."
+        "description": "OER Schema: curso ao qual esta avaliação se destina.",
+        "property": "forCourse"
       }
     ]
   }

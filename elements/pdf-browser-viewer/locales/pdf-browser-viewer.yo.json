@@ -6,5 +6,7 @@
   "exitFullScreen": "Jáde kúrò ní ojú-ìwé kíkún",
   "notSupported": "Ó dàbí pé a kò ṣètò aṣàwákiri Wẹ́ẹ̀bù rẹ láti fi àwọn fáìlì PDF hàn. Kò burú, kàn",
   "notSupportedLink": "tẹ̀ ibí láti gba fáìlì PDF náà.",
-  "download": "Gbà sílẹ̀"
+  "download": "Gbà sílẹ̀",
+  "opensOutside": "PDF yìí ń ṣí lórí ojú-ìwé tirẹ̀.",
+  "openPdf": "Ṣí PDF náà"
 }

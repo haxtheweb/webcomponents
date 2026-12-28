@@ -19,5 +19,7 @@
   "noScreen": "Stu screnu ùn hè ancu dispunibule.",
   "scannedKept": "{pages} pagine analizate in u vostru navigatore {when}. Stu raportu ùn hè micca cunservatu; a carta di u vostru situ mantene a so verificazione di pagine.",
   "scannedOneKept": "1 pagina analizata in u vostru navigatore {when}. Stu raportu ùn hè micca cunservatu; a carta di u vostru situ mantene a so verificazione di pagine.",
-  "pageCheckTotals": "Verificazione di ste pagine, cuntate da a carta di u vostru situ: {fix} da currighje, {check} da rivede"
+  "pageCheckTotals": "Verificazione di ste pagine, cuntate da a carta di u vostru situ: {fix} da currighje, {check} da rivede",
+  "scannedSaved": "{pages} pagine analizate in u vostru navigatore {when}. I totali sò arregistrati in l’analisi passate di stu situ.",
+  "scannedOneSaved": "1 pagina analizata in u vostru navigatore {when}. I totali sò arregistrati in l’analisi passate di stu situ."
 }

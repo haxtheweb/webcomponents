@@ -152,6 +152,8 @@
   "typeForQuickActions": "Andika '/' kwa vitendo vya haraka",
   "addBlockHere": "Ongeza kizuizi hapa (/)",
   "leaveEditingHint": "Inahariri. Tab huingiza maandishi ndani. Kutoka kwenye eneo la kuhariri, bonyeza Escape, kisha Tab.",
+  "blockAdded": "{block} imeongezwa",
+  "blocksAdded": "Vizuizi vilivyoongezwa: {count}",
   "uploadSuccessful": "Upakiaji umefanikiwa!",
   "cantHandleLinkType": "Samahani, HAX bado haijui jinsi ya kushughulikia aina hiyo ya kiungo.",
   "pickHowToPresent": "Chagua jinsi ya kuwasilisha {type} hii",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Kiolezo \"{title}\" kimehifadhiwa na faili 1 ({where})",
   "templateSavedInWithFiles": "Kiolezo \"{title}\" kimehifadhiwa na faili {count} ({where})",
   "templateSavedInWithoutFiles": "Kiolezo \"{title}\" kimehifadhiwa ({where}), lakini si faili zake: {message}",
-  "uploadTooLarge": "faili ni {size} MB, na tovuti hii inapokea faili hadi {max} MB"
+  "uploadTooLarge": "faili ni {size} MB, na tovuti hii inapokea faili hadi {max} MB",
+  "whatShouldHappenWithImages": "Picha hizi zifanyiwe nini?",
+  "imagesDropCancelled": "Picha zilipakiwa kwenye faili za tovuti yako lakini hazikuwekwa kwenye ukurasa.",
+  "noBlocksMatch": "Hakuna vizuizi vinavyolingana na \"{text}\"",
+  "blocksShown": "Vizuizi vinavyoonyeshwa: {count}",
+  "openFolderTitle": "Fungua folda",
+  "openFolder": "Fungua folda {name}",
+  "folderEmpty": "Folda hii ni tupu. Dondosha faili hapo juu ili kuzipakia hapa.",
+  "folderFiles": "Faili {n}",
+  "uploadToFolder": "Pakia kwenye folda"
 }

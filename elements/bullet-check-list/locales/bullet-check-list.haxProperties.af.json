@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Naam van die lys. Hardop gelees as die etiket van die groep merkblokkies."
+        "description": "Naam van die lys. Hardop gelees as die etiket van die groep merkblokkies.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Items",
-        "description": "Elke item is 'n merkblokkie. Gemerkte of gedeaktiveerde items kan nie deur lesers verander word nie."
+        "description": "Elke item is 'n merkblokkie. Gemerkte of gedeaktiveerde items kan nie deur lesers verander word nie.",
+        "properties": [
+          {
+            "title": "Etiket",
+            "property": "label"
+          },
+          {
+            "title": "Reeds gemerk",
+            "description": "Word as klaar en gesluit gewys.",
+            "property": "checked"
+          },
+          {
+            "title": "Gedeaktiveer",
+            "description": "Word gewys, maar lesers kan dit nie verander nie.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Genommer",
-        "description": "Wys 'n genommerde lys in plaas van 'n kolpuntlys."
+        "description": "Wys 'n genommerde lys in plaas van 'n kolpuntlys.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Verander die kleure om by stop-note te pas.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Bevestiging",
           "warning": "Waarskuwing",
           "stop": "Stop"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Bergings-ID",
-        "description": "Unieke ID wat gebruik word om lesers se vordering op hul toestel te onthou. Outomaties gegenereer; verander dit net om vordering tussen lyste te deel of om vars te begin."
+        "description": "Unieke ID wat gebruik word om lesers se vordering op hul toestel te onthou. Outomaties gegenereer; verander dit net om vordering tussen lyste te deel of om vars te begin.",
+        "property": "storageId"
       }
     ]
   }

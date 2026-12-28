@@ -149,5 +149,10 @@
   "yesterday": "Јуче",
   "restoreRecordedMessage": "Ревизија странице враћена: {title}, верзија од {when}",
   "savedWithOtherPages": "Сачувано заједно са изменама других страница",
-  "pageNotInSite": "Страница које више нема на сајту"
+  "pageNotInSite": "Страница које више нема на сајту",
+  "opFile": "Измена датотеке",
+  "addedWordsOne": "+1 реч",
+  "removedWordsOne": "−1 реч",
+  "addedLinesOne": "+1 ред",
+  "removedLinesOne": "−1 ред"
 }

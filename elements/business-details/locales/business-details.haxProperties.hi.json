@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "कारोबार का विवरण",
+    "description": "किसी छोटे कारोबार का समय, पता, फ़ोन और ऑर्डर लिंक। इसे एक बार फ़ुटर में रखें और यह हर पेज पर दिखेगा।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "कारोबार का नाम",
+        "description": "बोर्ड पर लिखा नाम।",
+        "property": "name"
+      },
+      {
+        "title": "कारोबार का प्रकार",
+        "description": "सर्च इंजन को बताता है कि यह क्या है।",
+        "options": {
+          "LocalBusiness": "स्थानीय कारोबार",
+          "Restaurant": "रेस्तराँ",
+          "CafeOrCoffeeShop": "कैफ़े या कॉफ़ी शॉप",
+          "Bakery": "बेकरी",
+          "BarOrPub": "बार या पब",
+          "Store": "दुकान",
+          "HairSalon": "हेयर सैलून या नाई",
+          "AutoRepair": "वाहन मरम्मत",
+          "ExerciseGym": "जिम या स्टूडियो",
+          "HomeAndConstructionBusiness": "घरेलू सेवाएँ",
+          "ProfessionalService": "पेशेवर सेवा"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "खुलने का समय",
+        "description": "पहले दिन, फिर समय, और प्रविष्टियों के बीच अर्धविराम: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed। एक दिन में दो बार खुलने के लिए अल्पविराम लगाएँ।",
+        "property": "hours"
+      },
+      {
+        "title": "समय क्षेत्र",
+        "description": "जिस समय क्षेत्र के अनुसार समय लिखा है, जैसे America/New_York। इससे पता चलता है कि अभी खुला है या नहीं।",
+        "property": "timeZone"
+      },
+      {
+        "title": "फ़ोन",
+        "description": "जैसा लिखा है वैसा दिखता है, और टैप करने पर कॉल लगाता है।",
+        "property": "phone"
+      },
+      {
+        "title": "ईमेल",
+        "description": "वह पता जिस पर लोग लिख सकें।",
+        "property": "email"
+      },
+      {
+        "title": "गली का पता",
+        "description": "मकान नंबर और गली।",
+        "property": "street"
+      },
+      {
+        "title": "शहर",
+        "description": "कस्बा या शहर।",
+        "property": "city"
+      },
+      {
+        "title": "राज्य या प्रांत",
+        "description": "जैसा डाक पर लिखा जाता है।",
+        "property": "region"
+      },
+      {
+        "title": "पिन कोड",
+        "description": "ZIP या पिन कोड।",
+        "property": "postalCode"
+      },
+      {
+        "title": "ऑर्डर या बुकिंग लिंक",
+        "description": "जहाँ लोग ऑर्डर, आरक्षण या बुकिंग करते हैं।",
+        "property": "orderLink"
+      },
+      {
+        "title": "ऑर्डर बटन का टेक्स्ट",
+        "description": "जैसे \"ऑनलाइन ऑर्डर करें\" या \"टेबल बुक करें\"।",
+        "property": "orderLabel"
+      },
+      {
+        "title": "समीक्षाओं का लिंक",
+        "description": "जहाँ लोग आपकी समीक्षाएँ पढ़ते और लिखते हैं, जैसे Google पर आपका पेज।",
+        "property": "reviewLink"
+      },
+      {
+        "title": "समीक्षा साइट",
+        "description": "उस साइट का नाम, जैसे Google।",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Mutu",
-        "description": "Funso lowonetsedwa pamutu, mwachitsanzo: Fananitsani liwu ndi ntchito yake."
+        "description": "Funso lowonetsedwa pamutu, mwachitsanzo: Fananitsani liwu ndi ntchito yake.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Awiriawiri",
-        "description": "Awiriawiri aliwonse ndi makadi awiri ogwirizana, nthawi zambiri liwu ndi tanthauzo lake. Mbali iliyonse ikufunika zolemba, chithunzi, kapena zonse ziwiri."
+        "description": "Awiriawiri aliwonse ndi makadi awiri ogwirizana, nthawi zambiri liwu ndi tanthauzo lake. Mbali iliyonse ikufunika zolemba, chithunzi, kapena zonse ziwiri.",
+        "properties": [
+          {
+            "title": "Mawu a khadi loyamba",
+            "description": "Mwachitsanzo liwulo.",
+            "property": "a"
+          },
+          {
+            "title": "Chithunzi cha khadi loyamba",
+            "description": "Chithunzi chaching'ono, mwakufuna.",
+            "property": "aImage"
+          },
+          {
+            "title": "Kufotokozera chithunzi cha khadi loyamba",
+            "description": "Mawu ena ofotokoza chithunzi. Akufunika ngati khadi lilibe mawu.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Mawu a khadi lachiwiri",
+            "description": "Mwachitsanzo tanthauzo lake.",
+            "property": "b"
+          },
+          {
+            "title": "Chithunzi cha khadi lachiwiri",
+            "description": "Chithunzi chaching'ono, mwakufuna.",
+            "property": "bImage"
+          },
+          {
+            "title": "Kufotokozera chithunzi cha khadi lachiwiri",
+            "description": "Mawu ena ofotokoza chithunzi. Akufunika ngati khadi lilibe mawu.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Mtundu wowonetsa",
-        "description": "Mtundu wosankha wa chizindikiro cha pamutu, kumbuyo kwa makadi ndi batani."
+        "description": "Mtundu wosankha wa chizindikiro cha pamutu, kumbuyo kwa makadi ndi batani.",
+        "property": "accentColor"
       }
     ]
   }

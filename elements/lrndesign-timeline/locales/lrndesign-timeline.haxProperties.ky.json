@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Убакыт тилкесинин аталышы",
-        "description": "Убакыт тасмасынын аталышы."
+        "description": "Убакыт тасмасынын аталышы.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Убакыт тасмасынын сыпаттамасы",
-        "description": "Убакыт тасмасын сыпаттаган кошумча текст."
+        "description": "Убакыт тасмасын сыпаттаган кошумча текст.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Убакыт тасмасынын окуялары",
-        "description": "Убакыт тасмасындагы окуялар"
+        "description": "Убакыт тасмасындагы окуялар",
+        "properties": [
+          {
+            "title": "Окуянын аталышы",
+            "description": "Окуянын аталышы.",
+            "property": "heading"
+          },
+          {
+            "title": "Окуянын чоо-жайы",
+            "description": "Окуя тууралуу маалымат камтылган негизги текст.",
+            "property": "details"
+          },
+          {
+            "title": "Окуянын сүрөтү",
+            "description": "Сүрөттүн жолу.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Окуя сүрөтүнүн alt тексти",
+            "description": "Сүрөттүн alt тексти (жеткиликтүүлүк үчүн).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Акцент түсү",
-        "description": "Кошумча акцент түсү."
+        "description": "Кошумча акцент түсү.",
+        "property": "accentColor"
       }
     ]
   }

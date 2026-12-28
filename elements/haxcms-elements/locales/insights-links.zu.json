@@ -101,5 +101,14 @@
   "result": "Umphumela",
   "noProblems": "Sonke isixhumanisi sangaphandle esihloliwe siphendulile.",
   "noOutsideToCheck": "Azikho izixhumanisi zangaphandle okufanele zihlolwe.",
-  "linkFindingsHint": "Kusukela ezixhumanisini ezikhasini ngalinye namakheli amakhasi esayithi"
+  "linkFindingsHint": "Kusukela ezixhumanisini ezikhasini ngalinye namakheli amakhasi esayithi",
+  "needsServer": "Idinga iseva",
+  "recheckLabel": "Hlola izixhumanisi zangaphandle futhi",
+  "recheckHelp": "Isebenza ngemuva lapho umuntu ongahlela leli sayithi elivula. Izixhumanisi ebezisebenza zase ziyeka zivela ensimbini kudeshibhodi.",
+  "recheckOff": "Nanini",
+  "recheck7": "Njalo ngeviki",
+  "recheck30": "Njalo ngenyanga",
+  "recheck90": "Njalo ngezinyanga ezi-3",
+  "lastChecked": "Kugcine ukuhlolwa {date}",
+  "stoppedOn": "Siyeke ukusebenza {date}"
 }

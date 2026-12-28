@@ -1,0 +1,15 @@
+{
+  "hours": "Iepeningstiden",
+  "visit": "Besyk",
+  "contact": "Kontakt",
+  "openUntil": "Iepen oant {time}",
+  "opensToday": "Ticht, giet om {time} iepen",
+  "opensTomorrow": "Ticht, giet moarn om {time} iepen",
+  "opensOn": "Ticht, giet {day} om {time} iepen",
+  "closed": "Ticht",
+  "getDirections": "Rûtebeskriuwing",
+  "mapOf": "Kaart fan {place}",
+  "nothingYet": "Foegje in blok Bedriuwsgegevens ta oan dizze side of oan de foettekst, dan ferskine de gegevens hjir.",
+  "readReviews": "Lês ús resinsjes",
+  "readReviewsOn": "Lês ús resinsjes op {site}"
+}

@@ -1,0 +1,15 @@
+{
+  "hours": "Upplatingartíðir",
+  "visit": "Vitja okkum",
+  "contact": "Samband",
+  "openUntil": "Opið til {time}",
+  "opensToday": "Stongt, letur upp kl. {time}",
+  "opensTomorrow": "Stongt, letur upp í morgin kl. {time}",
+  "opensOn": "Stongt, letur upp {day} kl. {time}",
+  "closed": "Stongt",
+  "getDirections": "Fá vegvísing",
+  "mapOf": "Kort av {place}",
+  "nothingYet": "Legg ein blokk við fyritøkuupplýsingum á hesa síðu ella í fótin, so síggjast upplýsingarnar her.",
+  "readReviews": "Les ummælini um okkum",
+  "readReviewsOn": "Les ummælini um okkum á {site}"
+}

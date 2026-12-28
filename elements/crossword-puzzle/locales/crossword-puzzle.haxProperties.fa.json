@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "عنوان",
-        "description": "عنوان یا پرسشی که بالای جدول نمایش داده می‌شود."
+        "description": "عنوان یا پرسشی که بالای جدول نمایش داده می‌شود.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "کلمات",
-        "description": "هر کلمه و سرنخش. شبکه از این فهرست ساخته می‌شود: بلندترین کلمه اول قرار می‌گیرد و بقیه در حروف مشترک با آن تلاقی می‌کنند."
+        "description": "هر کلمه و سرنخش. شبکه از این فهرست ساخته می‌شود: بلندترین کلمه اول قرار می‌گیرد و بقیه در حروف مشترک با آن تلاقی می‌کنند.",
+        "properties": [
+          {
+            "title": "واژه",
+            "description": "پاسخ. فاصله‌ها و نشانه‌های سجاوندی در جدول نمی‌آیند.",
+            "property": "label"
+          },
+          {
+            "title": "سرنخ",
+            "description": "آنچه فراگیران برای یافتن واژه می‌خوانند.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "تلاش‌ها",
-        "description": "یادگیرنده چند بار می‌تواند بررسی کند. ۰ یعنی نامحدود."
+        "description": "یادگیرنده چند بار می‌تواند بررسی کند. ۰ یعنی نامحدود.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "رنگ تأکیدی",
-        "description": "رنگ اختیاری برای برچسب سرصفحه، کلمهٔ فعال و دکمه‌های کنش."
+        "description": "رنگ اختیاری برای برچسب سرصفحه، کلمهٔ فعال و دکمه‌های کنش.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "جمع‌شدنی",
-        "description": "این جدول را به‌صورت ردیفی که باز و بسته می‌شود نمایش بده. باز کردن یکی، پرسش‌های جمع‌شدنی کناری را می‌بندد."
+        "description": "این جدول را به‌صورت ردیفی که باز و بسته می‌شود نمایش بده. باز کردن یکی، پرسش‌های جمع‌شدنی کناری را می‌بندد.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "شروع به‌صورت جمع‌شده",
-        "description": "وقتی جمع‌شدنی است، به‌صورت ردیف بسته‌ای شروع شود که فقط عنوان و وضعیتش را نشان می‌دهد."
+        "description": "وقتی جمع‌شدنی است، به‌صورت ردیف بسته‌ای شروع شود که فقط عنوان و وضعیتش را نشان می‌دهد.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "قالب نمره‌دهی",
-        "description": "OER Schema: قالب نمره‌دهی این ارزیابی (مثلاً امتیاز، حرف، درصد، تکمیل)."
+        "description": "OER Schema: قالب نمره‌دهی این ارزیابی (مثلاً امتیاز، حرف، درصد، تکمیل).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "هدف یادگیری",
-        "description": "OER Schema: هدف یادگیری مرتبط با این ارزیابی."
+        "description": "OER Schema: هدف یادگیری مرتبط با این ارزیابی.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "نام آزمونک",
-        "description": "نام آزمونک که برای شناسایی xAPI در سیستم‌های تحلیلی استفاده می‌شود."
+        "description": "نام آزمونک که برای شناسایی xAPI در سیستم‌های تحلیلی استفاده می‌شود.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "دوره",
-        "description": "OER Schema: دوره‌ای که این ارزیابی برای آن است."
+        "description": "OER Schema: دوره‌ای که این ارزیابی برای آن است.",
+        "property": "forCourse"
       }
     ]
   }

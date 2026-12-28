@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Поим",
-        "description": "Зборот или фразата на кои читателите кликнуваат за да ја видат дефиницијата."
+        "description": "Зборот или фразата на кои читателите кликнуваат за да ја видат дефиницијата.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Дефиниција",
-        "description": "Дефиниција прикажана кога ќе се кликне поимот."
+        "description": "Дефиниција прикажана кога ќе се кликне поимот.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Скокачки прозорец",
-        "description": "Прикажи ја дефиницијата во скокачки прозорец наместо во текстот."
+        "description": "Прикажи ја дефиницијата во скокачки прозорец наместо во текстот.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Врски",
-        "description": "Список на дополнителни врски поврзани со овој поим."
+        "description": "Список на дополнителни врски поврзани со овој поим.",
+        "properties": [
+          {
+            "title": "Наслов на врската",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

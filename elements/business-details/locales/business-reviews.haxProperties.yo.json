@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Àgbéyẹ̀wò ìṣòwò",
+    "description": "Ohun tí àwọn oníbàárà sọ, lẹ́gbẹ̀ẹ́ ara wọn, pẹ̀lú ìjápọ̀ sí gbogbo àgbéyẹ̀wò rẹ. Ó tẹ̀lé búlọ́ọ̀kù Àlàyé ìṣòwò."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Àkọlé",
+        "description": "A fi hàn lókè àwọn àgbéyẹ̀wò.",
+        "property": "heading"
+      }
+    ]
+  }
+}

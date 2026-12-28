@@ -6,5 +6,7 @@
   "exitFullScreen": "Tulukani pa sikirini yonse",
   "notSupported": "Zikuoneka kuti msakatuli wanu sunakonzedwe kuti uonetse mafayilo a PDF. Palibe vuto, ingodinani",
   "notSupportedLink": "apa kuti mutsitse fayilo ya PDF.",
-  "download": "Tsitsani"
+  "download": "Tsitsani",
+  "opensOutside": "PDF iyi imatsegulidwa pa tsamba lake lokha.",
+  "openPdf": "Tsegulani PDF"
 }

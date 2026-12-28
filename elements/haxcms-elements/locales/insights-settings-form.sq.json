@@ -1,0 +1,9 @@
+{
+  "save": "Ruaj",
+  "saving": "Po ruhet…",
+  "useDefaults": "Përdor parazgjedhjet",
+  "saved": "U ruajt",
+  "saveFailed": "Këto cilësime nuk mund të ruheshin.",
+  "wholeNumber": "{label}: një numër i plotë nga {min} deri në {max}",
+  "daysOption": "{n} ditë"
+}

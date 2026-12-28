@@ -107,5 +107,8 @@
   "wcagChecksHint": "Verificări ale paginilor salvate și ale setărilor site-ului",
   "wcag22Caption": "Criterii de succes WCAG 2.2 AA",
   "fileMissing": "Fișier lipsă",
-  "fileMissingReason": "Fișierul imaginii nu a fost găsit la această adresă. Încărcați-l în Fișiere sau corectați adresa din pagină."
+  "fileMissingReason": "Fișierul imaginii nu a fost găsit la această adresă. Încărcați-l în Fișiere sau corectați adresa din pagină.",
+  "captionsYoutubeNote": "videoclipuri cu subtitrări; verifică-le pe cele automate",
+  "captionsNotAsked": "încă necăutate",
+  "noYoutube": "niciun videoclip YouTube de căutat"
 }

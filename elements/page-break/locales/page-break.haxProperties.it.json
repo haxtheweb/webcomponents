@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titolo",
-        "description": "Titolo mostrato nel tema e come prima intestazione."
+        "description": "Titolo mostrato nel tema e come prima intestazione.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tipo",
         "description": "Etichetta visiva del contesto della pagina.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Ricerca",
           "watch": "Guarda",
           "write": "Scrivi"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tag",
-        "description": "Elenco di tag separati da virgole."
+        "description": "Elenco di tag separati da virgole.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL del link",
-        "description": "URL di reindirizzamento mostrato al posto del contenuto della pagina."
+        "description": "URL di reindirizzamento mostrato al posto del contenuto della pagina.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Destinazione del link",
         "description": "Apri i link nella stessa finestra o in una nuova finestra.",
         "options": {
           "_self": "Stessa finestra",
           "_blank": "Nuova finestra"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Pubblicata",
-        "description": "I visitatori vedono solo le pagine pubblicate. Annullando la pubblicazione, questa pagina e tutte quelle sotto di essa vengono nascoste ai visitatori, anche nei menu; gli editor che hanno effettuato l'accesso la vedono ancora."
+        "description": "I visitatori vedono solo le pagine pubblicate. Annullando la pubblicazione, questa pagina e tutte quelle sotto di essa vengono nascoste ai visitatori, anche nei menu; gli editor che hanno effettuato l'accesso la vedono ancora.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Nascondi nel menu",
-        "description": "Escludi questa pagina dai menu e dalla navigazione. A differenza dell'annullamento della pubblicazione, la pagina resta pubblica e si apre per chiunque abbia il suo URL."
+        "description": "Escludi questa pagina dai menu e dalla navigazione. A differenza dell'annullamento della pubblicazione, la pagina resta pubblica e si apre per chiunque abbia il suo URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Blocca pagina",
-        "description": "Impedisce modifiche a questa pagina (contenuto, stato di pubblicazione, eliminazione) finché non viene sbloccata. Non cambia chi può vederla."
+        "description": "Impedisce modifiche a questa pagina (contenuto, stato di pubblicazione, eliminazione) finché non viene sbloccata. Non cambia chi può vederla.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Ignora slug automatico",
-        "description": "Impedisci gli aggiornamenti automatici dello slug in base al titolo o alla pagina padre."
+        "description": "Impedisci gli aggiornamenti automatici dello slug in base al titolo o alla pagina padre.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Percorso",
-        "description": "Slug URL di questa pagina."
+        "description": "Slug URL di questa pagina.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Descrizione",
-        "description": "Descrizione usata nelle raccolte e per l'ottimizzazione per i motori di ricerca."
+        "description": "Descrizione usata nelle raccolte e per l'ottimizzazione per i motori di ricerca.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Contenuto multimediale che rappresenta la pagina, usato in alcuni temi e viste."
+        "description": "Contenuto multimediale che rappresenta la pagina, usato in alcuni temi e viste.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Nascondi titolo della pagina",
-        "description": "Il titolo della pagina viene mostrato per impostazione predefinita. Nascondilo quando la pagina inizia con un proprio titolo, come un hero."
-      },
-      {
-        "property": "icon",
-        "title": "Icona",
-        "description": "Icona associata a questa pagina nel sito."
-      },
-      {
-        "property": "accentColor",
-        "title": "Colore di accento",
-        "description": "Colore associato a questa pagina nel sito."
-      },
-      {
-        "property": "noderefs",
-        "title": "Contenuti correlati",
-        "description": "Pagine correlate a questa pagina."
-      },
-      {
-        "property": "parent",
-        "title": "Padre",
-        "description": "Percorso della pagina padre."
-      },
-      {
-        "property": "imageFraming",
         "title": "Inquadratura del banner",
-        "description": "Come il media si posiziona nel banner del tema a ogni dimensione dello schermo, nei temi che lo mostrano come banner."
+        "description": "Come il media si posiziona nel banner del tema a ogni dimensione dello schermo, nei temi che lo mostrano come banner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Nascondi titolo della pagina",
+        "description": "Il titolo della pagina viene mostrato per impostazione predefinita. Nascondilo quando la pagina inizia con un proprio titolo, come un hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Icona",
+        "description": "Icona associata a questa pagina nel sito.",
+        "property": "icon"
+      },
+      {
+        "title": "Colore di accento",
+        "description": "Colore associato a questa pagina nel sito.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Contenuti correlati",
+        "description": "Pagine correlate a questa pagina.",
+        "properties": [
+          {
+            "title": "Pagina",
+            "description": "Pagina correlata.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Tipo di entità",
         "description": "Il valore predefinito è pagina, salvo diversa impostazione.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Tassonomia",
           "taxonomyTerm": "Termine della tassonomia",
           "region": "Regione"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Tema della pagina",
-        "description": "Sostituisci il tema solo per questa pagina."
+        "description": "Sostituisci il tema solo per questa pagina.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autore",
-        "description": "Nome utente dell'ultima persona che ha modificato questa pagina."
-      },
-      {
-        "property": "description",
-        "title": "Descrizione",
-        "description": "Descrizione usata nelle raccolte e per l'ottimizzazione per i motori di ricerca."
-      },
-      {
-        "property": "icon",
-        "title": "Icona",
-        "description": "Icona associata a questa pagina nel sito."
-      },
-      {
-        "property": "accentColor",
-        "title": "Colore di accento",
-        "description": "Colore associato a questa pagina nel sito."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Nascondi nel menu",
-        "description": "Nascondi questa pagina dai menu mantenendone l'URL."
-      },
-      {
-        "property": "order",
-        "title": "Ordine",
-        "description": "Ordine rispetto alle pagine sorelle."
+        "description": "Nome utente dell'ultima persona che ha modificato questa pagina.",
+        "property": "author"
       }
     ]
   }

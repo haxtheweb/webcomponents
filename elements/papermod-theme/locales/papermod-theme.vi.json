@@ -8,5 +8,18 @@
   "search": "Tìm kiếm",
   "toggleDarkMode": "Bật/tắt chế độ tối",
   "pageNavigation": "Điều hướng trang",
-  "lastUpdated": "Cập nhật lần cuối"
+  "lastUpdated": "Cập nhật lần cuối",
+  "viewFullPhoto": "Xem ảnh đầy đủ",
+  "moreFrom": "Thêm từ {title}",
+  "filterLinks": "Lọc liên kết",
+  "noMatches": "Không có liên kết nào khớp.",
+  "slideLeft": "Trang chiếu trước",
+  "slideRight": "Trang chiếu tiếp theo",
+  "slideUp": "Lên một cấp",
+  "slideDown": "Xuống một cấp",
+  "slideCount": "Trang chiếu {at} trên {of}",
+  "linkedFrom": "Được liên kết từ",
+  "linksTo": "Liên kết đến",
+  "noLinks": "Chưa có gì.",
+  "connections": "Kết nối"
 }

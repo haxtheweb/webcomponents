@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontrôles fan de bewarre siden en side-ynstellingen",
   "wcag22Caption": "WCAG 2.2 AA-súkseskritearia",
   "fileMissing": "Bestân ûntbrekt",
-  "fileMissingReason": "It ôfbyldingsbestân is net fûn op dit adres. Laad it op yn Bestannen of ferbetterje it adres op de side."
+  "fileMissingReason": "It ôfbyldingsbestân is net fûn op dit adres. Laad it op yn Bestannen of ferbetterje it adres op de side.",
+  "captionsYoutubeNote": "fideo's mei ûndertiteling; kontrolearje de automatyske",
+  "captionsNotAsked": "noch net opsocht",
+  "noYoutube": "gjin YouTube-fideo's om op te sykjen"
 }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Hinnaston rivi",
+    "description": "Yksi tuote ja sen hinta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nimi",
+        "description": "Tuotteen nimi.",
+        "property": "name"
+      },
+      {
+        "title": "Hinta",
+        "description": "Kuten sen pitää näkyä: $14, alkaen $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Huomautus",
+        "description": "Lyhyesti nimen perään, esim. kasvisruoka tai tulinen.",
+        "property": "note"
+      },
+      {
+        "title": "Loppuunmyyty",
+        "description": "Säilyttää paikkansa luettelossa yliviivattuna.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

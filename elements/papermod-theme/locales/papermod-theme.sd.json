@@ -8,5 +8,18 @@
   "search": "ڳوليو",
   "toggleDarkMode": "ڊارڪ موڊ مٽايو",
   "pageNavigation": "صفحي جي نيويگيشن",
-  "lastUpdated": "آخري اپڊيٽ"
+  "lastUpdated": "آخري اپڊيٽ",
+  "viewFullPhoto": "پوري تصوير ڏسو",
+  "moreFrom": "{title} مان وڌيڪ",
+  "filterLinks": "لنڪس فلٽر ڪريو",
+  "noMatches": "ڪو لنڪ نٿو ملي.",
+  "slideLeft": "پوئين سلائيڊ",
+  "slideRight": "ايندڙ سلائيڊ",
+  "slideUp": "هڪ سطح مٿي",
+  "slideDown": "هڪ سطح هيٺ",
+  "slideCount": "سلائيڊ {at} / {of}",
+  "linkedFrom": "هتان لنڪ ٿيل",
+  "linksTo": "ڏانهن لنڪ ڪري ٿو",
+  "noLinks": "اڃا ڪجهه ناهي.",
+  "connections": "ڳنڍڻا"
 }

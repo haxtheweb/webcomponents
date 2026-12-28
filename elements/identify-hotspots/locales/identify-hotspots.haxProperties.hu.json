@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Kép",
-        "description": "A kép, amelyet a tanulók átkutatnak."
+        "description": "A kép, amelyet a tanulók átkutatnak.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Helyettesítő szöveg",
-        "description": "Leírja a képet azok számára, akik nem látják. Soha nem jelenik meg címként."
+        "description": "Leírja a képet azok számára, akik nem látják. Soha nem jelenik meg címként.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Cím",
-        "description": "Rövid, látható cím a kép fölött."
+        "description": "Rövid, látható cím a kép fölött.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Kérdés",
-        "description": "Mit kell a tanulóknak megtalálniuk a képen."
+        "description": "Mit kell a tanulóknak megtalálniuk a képen.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Válaszok",
-        "description": "Minden válasz egy elnevezett ovális a képen. A pozíció és a méret a kép százalékában értendő, a bal felső sarkától mérve. Szerkesztés közben minden válasz körvonalazva látszik a képen."
+        "description": "Minden válasz egy elnevezett ovális a képen. A pozíció és a méret a kép százalékában értendő, a bal felső sarkától mérve. Szerkesztés közben minden válasz körvonalazva látszik a képen.",
+        "properties": [
+          {
+            "title": "Név",
+            "description": "Akkor hangzik el, amikor egy tanuló megtalálja vagy kijelöli ezt a területet.",
+            "property": "label"
+          },
+          {
+            "title": "Bal (%)",
+            "description": "A terület bal széle.",
+            "property": "x"
+          },
+          {
+            "title": "Felül (%)",
+            "description": "A terület felső széle.",
+            "property": "y"
+          },
+          {
+            "title": "Szélesség (%)",
+            "description": "A terület szélessége.",
+            "property": "width"
+          },
+          {
+            "title": "Magasság (%)",
+            "description": "A terület magassága.",
+            "property": "height"
+          },
+          {
+            "title": "Megkeresendő pont",
+            "description": "Bekapcsolva: a tanulóknak meg kell találniuk ezt a területet. Kikapcsolva: megnevezett csali, amely hibának számít.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Próbálkozások",
-        "description": "Hányszor próbálkozhat a tanuló. A 0 korlátlant jelent."
+        "description": "Hányszor próbálkozhat a tanuló. A 0 korlátlant jelent.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Megengedett hibák",
-        "description": "Hány hiba után ér véget egy próbálkozás. A 0 korlátlant jelent, és a tanulók Befejezés gombot kapnak."
+        "description": "Hány hiba után ér véget egy próbálkozás. A 0 korlátlant jelent, és a tanulók Befejezés gombot kapnak.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Összecsukható",
-        "description": "A kérdés nyitható-csukható sorként jelenik meg. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést."
+        "description": "A kérdés nyitható-csukható sorként jelenik meg. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Összecsukva induljon",
-        "description": "Összecsukható módban zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
+        "description": "Összecsukható módban zárt sorként indul, amely csak a kérdést és az állapotát mutatja.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Értékelési forma",
-        "description": "OER Schema: az értékelés formája (pl. pontok, osztályzat, százalék, teljesítés)."
+        "description": "OER Schema: az értékelés formája (pl. pontok, osztályzat, százalék, teljesítés).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tanulási cél",
-        "description": "OER Schema: az értékeléshez tartozó tanulási cél."
+        "description": "OER Schema: az értékeléshez tartozó tanulási cél.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "A kvíz neve",
-        "description": "Az xAPI-alapú környezetekben az elem azonosítására átadott kvíznév"
+        "description": "Az xAPI-alapú környezetekben az elem azonosítására átadott kvíznév",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurzus",
-        "description": "OER Schema: a kurzus, amelyhez ez az értékelés készült."
+        "description": "OER Schema: a kurzus, amelyhez ez az értékelés készült.",
+        "property": "forCourse"
       }
     ]
   }

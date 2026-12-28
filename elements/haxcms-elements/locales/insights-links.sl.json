@@ -101,5 +101,14 @@
   "result": "Rezultat",
   "noProblems": "Vsaka preverjena zunanja povezava se je odzvala.",
   "noOutsideToCheck": "Ni zunanjih povezav za preverjanje.",
-  "linkFindingsHint": "Iz povezav na vsaki strani in naslovov strani spletnega mesta"
+  "linkFindingsHint": "Iz povezav na vsaki strani in naslovov strani spletnega mesta",
+  "needsServer": "Potrebuje strežnik",
+  "recheckLabel": "Znova preveri zunanje povezave",
+  "recheckHelp": "Teče v ozadju, ko spletišče odpre nekdo, ki ga lahko ureja. Povezave, ki so prenehale delovati, se prikažejo pod zvoncem na nadzorni plošči.",
+  "recheckOff": "Nikoli",
+  "recheck7": "Vsak teden",
+  "recheck30": "Vsak mesec",
+  "recheck90": "Vsake 3 mesece",
+  "lastChecked": "Nazadnje preverjeno {date}",
+  "stoppedOn": "Prenehala delovati {date}"
 }

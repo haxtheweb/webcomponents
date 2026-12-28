@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Vraag waarop gebruikers moet antwoord."
+        "description": "Vraag waarop gebruikers moet antwoord.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Stelling",
-        "description": "Stelling wat omgeskakel sal word in die merk-die-woorde-interaksie."
+        "description": "Stelling wat omgeskakel sal word in die merk-die-woorde-interaksie.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Antwoorde"
+        "title": "Antwoorde",
+        "properties": [
+          {
+            "title": "Korrek",
+            "description": "Is dit korrek",
+            "property": "correct"
+          },
+          {
+            "title": "Antwoord",
+            "property": "label"
+          },
+          {
+            "title": "Terugvoer, gekies",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Terugvoer, nie gekies nie",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Opvoubaar",
-        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. As een oopgemaak word, word die ander opvoubare vrae daarnaas toegemaak."
+        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. As een oopgemaak word, word die ander opvoubare vrae daarnaas toegemaak.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Begin ingevou",
-        "description": "Wanneer opvouubaar, begin as 'n toe ry wat net die vraag en sy status wys."
+        "description": "Wanneer opvouubaar, begin as 'n toe ry wat net die vraag en sy status wys.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Nasienformaat",
-        "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persentasie, voltooiing)."
+        "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persentasie, voltooiing).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leeruitkoms",
-        "description": "OER Schema: leeruitkoms wat met hierdie assessering verband hou."
+        "description": "OER Schema: leeruitkoms wat met hierdie assessering verband hou.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van die vasvra",
-        "description": "Vasvranaam wat deurgegee word vir gebruik in xAPI-gedrewe omgewings om hierdie item te identifiseer"
+        "description": "Vasvranaam wat deurgegee word vir gebruik in xAPI-gedrewe omgewings om hierdie item te identifiseer",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is."
+        "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is.",
+        "property": "forCourse"
       }
     ]
   }

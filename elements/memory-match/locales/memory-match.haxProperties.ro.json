@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titlu",
-        "description": "Cerința afișată în antet, de exemplu: Asociați termenul cu rolul său."
+        "description": "Cerința afișată în antet, de exemplu: Asociați termenul cu rolul său.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Perechi",
-        "description": "Fiecare pereche este formată din două cărți care se potrivesc, de obicei un termen și sensul său. O parte are nevoie de text, de o imagine sau de ambele."
+        "description": "Fiecare pereche este formată din două cărți care se potrivesc, de obicei un termen și sensul său. O parte are nevoie de text, de o imagine sau de ambele.",
+        "properties": [
+          {
+            "title": "Textul primului cartonaș",
+            "description": "De exemplu, termenul.",
+            "property": "a"
+          },
+          {
+            "title": "Imaginea primului cartonaș",
+            "description": "Imagine mică opțională.",
+            "property": "aImage"
+          },
+          {
+            "title": "Descrierea imaginii primului cartonaș",
+            "description": "Text alternativ pentru imagine. Necesar când cartonașul nu are text.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Textul celui de-al doilea cartonaș",
+            "description": "De exemplu, semnificația.",
+            "property": "b"
+          },
+          {
+            "title": "Imaginea celui de-al doilea cartonaș",
+            "description": "Imagine mică opțională.",
+            "property": "bImage"
+          },
+          {
+            "title": "Descrierea imaginii celui de-al doilea cartonaș",
+            "description": "Text alternativ pentru imagine. Necesar când cartonașul nu are text.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Culoare de accent",
-        "description": "Culoare opțională pentru eticheta din antet, spatele cărților și buton."
+        "description": "Culoare opțională pentru eticheta din antet, spatele cărților și buton.",
+        "property": "accentColor"
       }
     ]
   }

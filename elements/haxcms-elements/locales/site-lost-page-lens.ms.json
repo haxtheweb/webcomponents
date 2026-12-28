@@ -13,5 +13,10 @@
   "sendHelpSite": "Membuka isu baharu pada repositori laman ini. Anda boleh menyemaknya sebelum dihantar.",
   "sendHelpHax": "Membuka isu baharu dalam haxtheweb/issues. Anda boleh menyemaknya sebelum dihantar.",
   "already": "Sudah dilaporkan?",
-  "picked": "Dipilih: {what}"
+  "picked": "Dipilih: {what}",
+  "move": "Alih panel ini",
+  "moveHelp": "Seret untuk mengalih. Kekunci anak panah juga mengalihnya; Home mengembalikannya.",
+  "collapse": "Runtuhkan panel ini",
+  "expand": "Kembangkan panel ini",
+  "lensesOff": "Kanta dimatikan, jadi halaman berfungsi seperti biasa. Hidupkan kanta untuk memilih bahagian halaman."
 }

@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Syötteen tyyppi",
         "description": "Miten opiskelija kertoo, miten hänellä menee. Molemmissa käytetään asteikkoa 0–4 (arvosana: F=0, D=1, C=2, B=3, A=4; mieliala: erittäin huono=0 – erinomainen=4).",
         "options": {
           "grade": "Kirjainarvosana",
           "mood": "Mieliala"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Kysymys",
-        "description": "Opiskelijalle esitettävä kysymys. Jätä tyhjäksi, jos haluat käyttää syötteen tyypin oletusta."
+        "description": "Opiskelijalle esitettävä kysymys. Jätä tyhjäksi, jos haluat käyttää syötteen tyypin oletusta.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Vinkit",
-        "description": "Palaute, joka näytetään vastausvälille. Käytetään ensimmäistä täsmäävää väliä."
+        "description": "Palaute, joka näytetään vastausvälille. Käytetään ensimmäistä täsmäävää väliä.",
+        "properties": [
+          {
+            "title": "Vähimmäisarvo",
+            "description": "Pienin vastaus (0–4), jota tämä tönäisy koskee. Jätä tyhjäksi, jos alarajaa ei ole.",
+            "property": "minValue"
+          },
+          {
+            "title": "Enimmäisarvo",
+            "description": "Suurin vastaus (0–4), jota tämä tönäisy koskee. Jätä tyhjäksi, jos ylärajaa ei ole.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Vihje",
+            "description": "Opiskelijalle näytettävä palaute tai ehdotus.",
+            "property": "nudge"
+          },
+          {
+            "title": "Linkki",
+            "description": "Valinnainen kerrattava sivu, esim. node/15 tai koko URL-osoite.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }
