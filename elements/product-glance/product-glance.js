@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 
 export class ProductGlance extends SimpleColors {
@@ -147,6 +148,7 @@ export class ProductGlance extends SimpleColors {
           }
         }
       `,
+      dddFramePadding(".wrapper"),
     ];
   }
 

@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, nothing } from "lit";
+import { DDDHostPaddingStyles } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import {
   DDDBlockStyles,
@@ -239,6 +240,7 @@ class A11yMediaPlayer extends SchemaBehaviors(
     return [
       super.styles,
       DDDBlockStyles,
+      DDDHostPaddingStyles,
       DDDAccentStyles,
       css`
         :host {

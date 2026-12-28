@@ -4,6 +4,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css, nothing } from "lit";
+import { dddTypeSettings } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import {
   readPreference,
@@ -1589,6 +1590,13 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
           margin: var(--ddd-spacing-1) 0 0;
         }
       `,
+      // the slides keep the size they were drawn at; what is read as text
+      // (the Read view and the speaker notes) follows the Type settings
+      dddTypeSettings({
+        main: ".read, .read p, .read li",
+        detail: ".notes",
+        wrap: ".ddd-block",
+      }),
     ];
   }
 

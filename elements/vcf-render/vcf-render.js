@@ -4,6 +4,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, nothing } from "lit";
+import { dddTypeSettings } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { IntersectionObserverMixin } from "@haxtheweb/intersection-element/lib/IntersectionObserverMixin.js";
@@ -252,6 +253,11 @@ export class VcfRender extends I18NMixin(IntersectionObserverMixin(DDD)) {
           border-collapse: collapse;
         }
       `,
+      dddTypeSettings({
+        main: ".meta .name",
+        detail: ".meta .position, .ddd-block-footer",
+        wrap: ".ddd-block, .rows, .row, .meta",
+      }),
     ];
   }
 

@@ -4,6 +4,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
@@ -134,6 +135,7 @@ class AiUsageLicense extends SchemaBehaviors(I18NMixin(DDDSuper(LitElement))) {
           font-size: var(--ddd-font-size-4xs);
         }
       `,
+      dddFramePadding(".license-body"),
     ];
   }
 

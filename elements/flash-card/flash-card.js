@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css } from "lit";
+import { DDDHostPaddingStyles } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { DDDBlockStyles } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 import { DDDStatusTokens } from "@haxtheweb/d-d-d/lib/DDDStatusTokens.js";
@@ -95,6 +96,7 @@ export class FlashCard extends I18NMixin(SchemaBehaviors(DDD)) {
     return [
       super.styles,
       DDDBlockStyles,
+      DDDHostPaddingStyles,
       DDDStatusTokens,
       css`
         /* the host is the block frame (same treatment as the shared

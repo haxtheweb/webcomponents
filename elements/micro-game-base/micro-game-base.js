@@ -4,6 +4,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css } from "lit";
+import { DDDHostPaddingStyles } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { IntersectionObserverMixin } from "@haxtheweb/intersection-element/lib/IntersectionObserverMixin.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
@@ -882,6 +883,7 @@ export class MicroGameBase extends I18NMixin(
     return [
       super.styles,
       DDDBlockStyles,
+      DDDHostPaddingStyles,
       gameChromeStyles,
       css`
         :host {

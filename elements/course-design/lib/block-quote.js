@@ -6,6 +6,7 @@ import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { css, html } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import {
   DDDBlockStyles,
@@ -271,9 +272,6 @@ export class BlockQuote extends I18NMixin(DDD) {
         :host([no-border]) #wrap {
           border-inline-start: none;
         }
-        :host([data-padding]) #wrap {
-          padding: inherit;
-        }
         :host([data-margin="center"]) {
           margin-left: auto;
           margin-right: auto;
@@ -343,6 +341,7 @@ export class BlockQuote extends I18NMixin(DDD) {
           }
         }
       `,
+      dddFramePadding("#wrap"),
     ];
   }
 }

@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, nothing } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { HAXCMSI18NMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSI18NMixin.js";
@@ -194,6 +195,7 @@ export class SiteRandomContent extends HAXCMSI18NMixin(DDD) {
           display: none;
         }
       `,
+      dddFramePadding(".random-content-container"),
     ];
   }
 

@@ -14,6 +14,7 @@
  * already extracted .h5p folder.
  */
 import { LitElement, html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/es-global-bridge/es-global-bridge.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
@@ -46,6 +47,7 @@ class H5PElement extends I18NMixin(LitElement) {
           display: block;
         }
       `,
+      dddFramePadding(".h5p-el-frame"),
     ];
   }
 

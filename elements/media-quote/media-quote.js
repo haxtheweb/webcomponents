@@ -4,6 +4,10 @@
  */
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { html, css, nothing } from "lit";
+import {
+  dddFramePadding,
+  dddTypeSettings,
+} from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 
 /**
@@ -243,6 +247,12 @@ class MediaQuote extends I18NMixin(DDD) {
           }
         }
       `,
+      dddFramePadding("figure"),
+      dddTypeSettings({
+        main: ".content",
+        detail: ".citation, figcaption, summary",
+        wrap: ".media-quote-container",
+      }),
     ];
   }
 

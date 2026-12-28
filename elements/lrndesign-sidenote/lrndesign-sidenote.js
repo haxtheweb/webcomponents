@@ -4,6 +4,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import "@haxtheweb/simple-icon/simple-icon.js";
@@ -175,6 +176,7 @@ export class LrndesignSidenote extends DDD {
           margin-bottom: 0;
         }
       `,
+      dddFramePadding("#container"),
     ];
   }
 

@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/simple-icon.js";
@@ -187,6 +188,7 @@ class LessonHighlight extends I18NMixin(SimpleColors) {
           overflow-wrap: anywhere;
         }
       `,
+      dddFramePadding(".wrapper"),
     ];
   }
 

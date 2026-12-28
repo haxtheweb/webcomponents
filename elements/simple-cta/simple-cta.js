@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, nothing } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { remoteLinkBehavior } from "@haxtheweb/utils/lib/remoteLinkBehavior.js";
 import { activeStateBehavior } from "@haxtheweb/utils/lib/activeStateBehavior.js";
 import { DDD, DDDPulseEffectSuper } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -318,6 +319,7 @@ class SimpleCta extends DDDVocabulary(
           --ddd-theme-accent: black;
         }
       `,
+      dddFramePadding(".btn"),
     ];
   }
 

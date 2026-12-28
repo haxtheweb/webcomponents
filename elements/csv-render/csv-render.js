@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css } from "lit";
+import { DDDHostPaddingStyles } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { DDDBlockStyles } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
@@ -147,6 +148,7 @@ class CsvRender extends I18NMixin(IntersectionObserverMixin(DDD)) {
         }
       `,
       DDDBlockStyles,
+      DDDHostPaddingStyles,
     ];
   }
   /**

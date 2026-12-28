@@ -88,6 +88,7 @@ export function licenseBadgeText(code) {
 }
 
 import { LitElement, html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -200,6 +201,7 @@ class LicenseElement extends I18NMixin(SchemaBehaviors(DDDSuper(LitElement))) {
           font-weight: var(--ddd-font-weight-bold);
         }
       `,
+      dddFramePadding(".license-body"),
     ];
   }
   render() {
