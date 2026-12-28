@@ -1000,7 +1000,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       this.__loaded &&
       this.__listLanguage !== pluginLanguage()
     ) {
-      this.load();
+      this.load(true);
     }
     if (changed.has("_review") && this._review) {
       // the review is a modal dialog while it is open

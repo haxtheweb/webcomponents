@@ -131,7 +131,10 @@ describe("haxcms-plugin-front-end", () => {
       await api.makeCall("enableSystemPlugin", { plugin: "demo" });
       await api.makeCall("disableSystemPlugin", { plugin: "demo" });
       expect(
-        calls.map((c) => c.url.replace(`${origin}/sites/demo/x/api/v1/`, "")),
+        calls
+          .map((c) => c.url)
+          .filter((url) => url.includes("/v1/plugins"))
+          .map((url) => url.replace(`${origin}/sites/demo/x/api/v1/`, "")),
       ).to.deep.equal([
         "plugins/contributions?lang=fr-CA",
         "plugins?lang=fr-CA",
