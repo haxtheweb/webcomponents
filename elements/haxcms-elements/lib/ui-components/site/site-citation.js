@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, nothing } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { autorun } from "mobx";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
@@ -207,6 +208,7 @@ export class SiteCitation extends HAXCMSI18NMixin(DDD) {
           font-size: var(--ddd-font-size-4xs);
         }
       `,
+      dddFramePadding(".wrap"),
     ];
   }
 

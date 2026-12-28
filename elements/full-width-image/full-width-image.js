@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -159,6 +160,7 @@ class FullWidthImage extends I18NMixin(LitElement) {
           }
         }
       `,
+      dddFramePadding("#image"),
     ];
   }
 

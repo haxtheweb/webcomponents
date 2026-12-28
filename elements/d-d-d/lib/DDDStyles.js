@@ -1795,30 +1795,35 @@ const DDDDataAttributesEnd = css`
     [data-accent][data-padding="xs"],
     [data-padding="xs"] {
       padding: var(--ddd-spacing-2);
+      --ddd-frame-padding: var(--ddd-spacing-2);
       --ddd-instructional-pad-start: var(--ddd-spacing-2);
     }
     [data-design-treatment="bg"][data-padding="s"],
     [data-accent][data-padding="s"],
     [data-padding="s"] {
       padding: var(--ddd-spacing-4);
+      --ddd-frame-padding: var(--ddd-spacing-4);
       --ddd-instructional-pad-start: var(--ddd-spacing-4);
     }
     [data-design-treatment="bg"][data-padding="m"],
     [data-accent][data-padding="m"],
     [data-padding="m"] {
       padding: var(--ddd-spacing-8);
+      --ddd-frame-padding: var(--ddd-spacing-8);
       --ddd-instructional-pad-start: var(--ddd-spacing-8);
     }
     [data-design-treatment="bg"][data-padding="l"],
     [data-accent][data-padding="l"],
     [data-padding="l"] {
       padding: var(--ddd-spacing-12);
+      --ddd-frame-padding: var(--ddd-spacing-12);
       --ddd-instructional-pad-start: var(--ddd-spacing-12);
     }
     [data-design-treatment="bg"][data-padding="xl"],
     [data-accent][data-padding="xl"],
     [data-padding="xl"] {
       padding: var(--ddd-spacing-16);
+      --ddd-frame-padding: var(--ddd-spacing-16);
       --ddd-instructional-pad-start: var(--ddd-spacing-16);
     }
     /* margin spacing */
@@ -2368,6 +2373,15 @@ const DDDResetEnd = css`
   ul li,
   ol li {
     font-size: var(--ddd-theme-body-font-size);
+  }
+  /* items, and lists inside them, set the body size themselves; a size
+     picked for the list has to reach them */
+  :is(ul, ol)[data-font-size] :is(li, ul, ol):not([data-font-size]) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  :is(ul, ol)[data-font-family] :is(ul, ol):not([data-font-family]) {
+    font-family: inherit;
   }
   ul li::marker,
   ol li::marker {

@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 
 /**
  * The single link row ebook-button and worksheet-download both render: a
@@ -187,4 +188,6 @@ export const CourseDesignLinkRowStyles = css`
       transition: none;
     }
   }
+  /* the Padding setting goes inside the row */
+  ${dddFramePadding(".link-row")}
 `;

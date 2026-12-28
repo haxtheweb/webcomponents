@@ -4,6 +4,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
+import { DDDHostPaddingStyles } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -77,6 +78,7 @@ export class BibliographyItem extends SchemaBehaviors(
     return [
       super.styles,
       DDDBlockStyles,
+      DDDHostPaddingStyles,
       css`
         :host {
           display: block;

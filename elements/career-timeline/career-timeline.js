@@ -4,6 +4,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
@@ -68,7 +69,13 @@ export class CareerTimeline extends SchemaBehaviors(
           /* the frame takes the palette accent (data-palette) */
           border-color: var(--ddd-palette-accent, currentColor);
         }
+        /* the jobs set the body font themselves; a font picked for the
+           timeline reaches them */
+        :host([data-font-family]) ::slotted(*) {
+          font-family: inherit;
+        }
       `,
+      dddFramePadding(".wrapper"),
     ];
   }
 

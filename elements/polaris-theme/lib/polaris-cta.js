@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDDReducedMotion } from "@haxtheweb/d-d-d/lib/DDDReducedMotion.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
@@ -147,6 +148,7 @@ export class PolarisCta extends LitElement {
         }
       `,
       DDDReducedMotion,
+      dddFramePadding("a"),
     ];
   }
 

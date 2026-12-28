@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
@@ -410,6 +411,7 @@ export class HaxConsentGate extends DDDSuper(I18NMixin(LitElement)) {
           }
         }
       `,
+      dddFramePadding(".panel"),
     ];
   }
   render() {

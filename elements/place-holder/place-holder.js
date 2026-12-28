@@ -5,6 +5,7 @@
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { html, css } from "lit";
+import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import "@haxtheweb/simple-icon/simple-icon.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 /**
@@ -145,6 +146,7 @@ class PlaceHolder extends I18NMixin(DDD) {
           }
         }
       `,
+      dddFramePadding(".wrapper"),
     ];
   }
   /**

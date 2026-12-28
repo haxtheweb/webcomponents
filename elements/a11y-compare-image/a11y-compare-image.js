@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css, nothing } from "lit";
+import { DDDHostPaddingStyles } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDDAnimations } from "@haxtheweb/d-d-d/lib/DDDStyles.js";
 import { DDDBlockStyles } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 
@@ -24,6 +25,7 @@ class a11yCompareImage extends LitElement {
     return [
       DDDAnimations,
       DDDBlockStyles,
+      DDDHostPaddingStyles,
       css`
         :host {
           display: block;

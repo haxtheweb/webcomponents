@@ -68,6 +68,7 @@
  *   celebrateDDDCompletion(this.shadowRoot.querySelector(".ddd-block-chip"));
  */
 import { html, css, nothing } from "lit";
+import { dddFramePadding } from "./DDDFrame.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 
@@ -427,6 +428,8 @@ export const DDDBlockStyles = css`
     );
     font-size: var(--ddd-font-size-4xs);
   }
+  /* the Padding setting goes inside the frame, Margin stays outside it */
+  ${dddFramePadding(".ddd-block")}
   @media (prefers-reduced-motion: reduce) {
     .ddd-block,
     .ddd-block * {

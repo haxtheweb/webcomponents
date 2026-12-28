@@ -54,6 +54,11 @@ class MeritBadge extends I18NMixin(SchemaBehaviors(LitElement)) {
           display: flow-root;
           width: fit-content;
         }
+        /* the badge has a fixed width, so padding adds to it instead of
+           squeezing the round image */
+        :host([data-padding]) .container.ddd-block {
+          box-sizing: content-box;
+        }
 
         .container {
           display: flex;

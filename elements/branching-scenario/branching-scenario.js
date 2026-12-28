@@ -258,6 +258,24 @@ export class BranchingScenario extends DDDSuper(I18NMixin(LitElement)) {
             )
           );
         }
+        /* Colors setting, the same as on a question block: Primary colours
+           the chip and the action button, Accent the header */
+        :host([data-primary]) .ddd-block {
+          --ddd-component-branching-scenario-accent: var(--ddd-theme-primary);
+          --ddd-component-branching-scenario-accent-ink: var(
+            --ddd-theme-on-primary,
+            var(--ddd-theme-default-white)
+          );
+          --ddd-block-chip-background: var(--ddd-theme-primary);
+          --ddd-block-chip-color: var(
+            --ddd-theme-on-primary,
+            var(--ddd-theme-default-white)
+          );
+        }
+        :host([data-accent]) .ddd-block-header {
+          color-scheme: light;
+          background-color: var(--ddd-theme-accent);
+        }
         :host([hidden]),
         [hidden] {
           display: none !important;

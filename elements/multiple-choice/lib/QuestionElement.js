@@ -1802,6 +1802,7 @@ export class QuestionElement extends SchemaBehaviors(
           font-weight: var(--ddd-font-weight-medium);
         }
         .shell-feedback-panel h4 {
+          color: var(--ddd-status-default-ink);
           margin: var(--ddd-spacing-2) 0 var(--ddd-spacing-1);
           font-size: var(--ddd-font-size-4xs);
         }
@@ -1900,6 +1901,25 @@ export class QuestionElement extends SchemaBehaviors(
         }
         .shell simple-toolbar-button::part(label) {
           font-size: var(--ddd-font-size-4xs);
+        }
+        /* Colors setting: Primary colours the chip and the action buttons,
+           Accent the header. Answer, result and focus colours keep their
+           meaning, so neither setting touches them. */
+        :host([data-primary]) .shell .ddd-block-chip,
+        :host([data-primary]) .shell simple-toolbar-button:not([disabled]) {
+          background-color: var(--ddd-theme-primary);
+          color: var(--ddd-theme-on-primary, var(--ddd-theme-default-white));
+        }
+        :host([data-primary])
+          .shell
+          simple-fields-field:not([type="textfield"])::part(option-inner) {
+          color: var(--ddd-status-answered-signal);
+        }
+        /* an accent is a light surface in light and dark mode alike, so what
+           sits on it takes its light mode colours */
+        :host([data-accent]) .shell .ddd-block-header {
+          color-scheme: light;
+          background-color: var(--ddd-theme-accent);
         }
         /* ---------- collapsible stack (opt in via collapsible) ---------- */
         .shell-panel[hidden],
@@ -2014,6 +2034,12 @@ export class QuestionElement extends SchemaBehaviors(
           text-decoration: underline;
         }
         /** edit mode, hax, etc */
+        /* no block frame here, so padding stays on the host */
+        @media (min-width: 600px) {
+          :host([edit][data-padding]) {
+            padding: var(--ddd-frame-padding) !important;
+          }
+        }
         :host([edit]) .edit-wrapper {
           border: 2px dashed #999999;
           box-sizing: border-box;
