@@ -307,7 +307,11 @@ class I18NManager extends LitElement {
       if (
         this.lang &&
         this.__ready &&
-        ((detail.locales && detail.locales.includes(this.lang)) ||
+        ((detail.locales &&
+          (detail.locales.includes(this.lang) ||
+            detail.locales.includes(
+              this.resolveLanguage(this.lang).split("-")[0],
+            ))) ||
           (!detail.locales &&
             this.lang !== "en" &&
             !this.lang.startsWith("en-")))
@@ -397,16 +401,18 @@ class I18NManager extends LitElement {
   /**
    * Check if a namespace supports a specific language
    * Returns false if manifest is not loaded and language needs manifest
+   *
+   * The manifest only knows this build's own elements. One from somewhere else
+   * (a plugin's front end, a site's custom/ code) isn't in it, so the
+   * `locales` it registered with say what it has files for.
    */
-  hasTranslation(namespace, language) {
+  hasTranslation(namespace, language, locales) {
     if (!this.manifestLoaded || !this.translationManifest) {
       // If manifest isn't loaded but we need it, return false to let component locales handle it
       return false;
     }
-    return (
-      this.translationManifest[namespace] &&
-      this.translationManifest[namespace].includes(language)
-    );
+    const known = this.translationManifest[namespace] || locales;
+    return known && known.includes(language);
   }
   /**
    * The code whose translation files a language reads. A code that shares
@@ -493,8 +499,8 @@ class I18NManager extends LitElement {
       const el = nsMatch[0];
 
       // Check manifest first to avoid unnecessary requests
-      const supportsExact = this.hasTranslation(ns, lang);
-      const supportsBase = this.hasTranslation(ns, langPieces[0]);
+      const supportsExact = this.hasTranslation(ns, lang, el.locales);
+      const supportsBase = this.hasTranslation(ns, langPieces[0], el.locales);
 
       // Fallback to component locales if manifest not loaded or doesn't contain info
       const componentSupportsExact = el.locales && el.locales.includes(lang);

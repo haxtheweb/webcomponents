@@ -678,6 +678,21 @@ describe("i18n-manager test", () => {
       expect(ctx.t.hello).to.equal("translated");
     });
 
+    it("translates an element with its own locales added in a regional language", async () => {
+      element.lang = "es-MX";
+      element.__ready = true;
+      await nextTick();
+      const context = { t: { hello: "Hello" } };
+      element.registerLocalization({
+        context,
+        namespace: "plugin-el",
+        localesPath: "/plugin/locales",
+        locales: ["es"],
+      });
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(context.t.hello).to.equal("translated");
+    });
+
     it("does NOT trigger updateLanguage for manifest-based elements when lang is en", async () => {
       element.__ready = true;
       element.lang = "en";
@@ -966,6 +981,25 @@ describe("i18n-manager test", () => {
       expect(element.fetchTargets["/locales/comp-el.en.json"]).to.deep.equal({
         hello: "translated",
       });
+    });
+
+    it("uses an element's own locales when the manifest doesn't know it", async () => {
+      // a plugin's or a site's own element: not in this build's manifest
+      element.elements.push({
+        namespace: "plugin-el",
+        localesPath: "/plugin/locales",
+        locales: ["es"],
+        context: {},
+      });
+      expect(
+        await element.loadNamespaceFile("plugin-el", "es-MX"),
+      ).to.deep.equal({ hello: "translated" });
+      expect(element.fetchTargets).to.have.key(
+        "/plugin/locales/plugin-el.es.json",
+      );
+      expect(await element.loadNamespaceFile("plugin-el", "de")).to.deep.equal(
+        {},
+      );
     });
 
     it("caches fetch results in fetchTargets (second call reuses cache)", async () => {
