@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { I18NManager, I18NManagerStore } from "../i18n-manager.js";
 
 // ---------------------------------------------------------------------------
@@ -689,7 +689,7 @@ describe("i18n-manager test", () => {
         localesPath: "/plugin/locales",
         locales: ["es"],
       });
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      await waitUntil(() => context.t.hello === "translated");
       expect(context.t.hello).to.equal("translated");
     });
 
