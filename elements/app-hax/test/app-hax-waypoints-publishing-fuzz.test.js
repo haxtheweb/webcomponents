@@ -7,6 +7,8 @@
 import { expect } from "@open-wc/testing";
 import fc from "fast-check";
 import {
+  isDateTime,
+  isWaypointName,
   jobReport,
   publishingOf,
   publishingUpdate,
@@ -177,7 +179,10 @@ describe("Waypoints: publishing settings (property tests)", () => {
             return;
           }
           expect(r.job).to.match(/^[A-Za-z0-9_-]{1,128}$/);
-          expect(r.updated.length).to.be.at.most(64);
+          expect(isDateTime(r.updated)).to.equal(true);
+          if (isDateTime(job.finished)) {
+            expect(r.updated).to.equal(job.finished);
+          }
           if (r.address !== null) {
             expect(kind).to.equal("broadcast");
             expect(safeAddress(r.address)).to.equal(r.address);
@@ -185,6 +190,64 @@ describe("Waypoints: publishing settings (property tests)", () => {
           if (r.status !== null) {
             expect(WAYPOINT_SITE_STATUS).to.include(r.status);
           }
+        },
+      ),
+      RUNS,
+    );
+  });
+
+  it("reports a job's finish time only when it is a date-time", () => {
+    const digits = (n) =>
+      fc
+        .integer({ min: 0, max: 10 ** n - 1 })
+        .map((v) => String(v).padStart(n, "0"));
+    const stamp = fc
+      .tuple(
+        digits(4),
+        digits(2),
+        digits(2),
+        digits(2),
+        digits(2),
+        digits(2),
+        fc.constantFrom("Z", "z", "+00:00", "-05:30", "+24:00", "", "+05:60"),
+        fc.constantFrom("T", "t", " "),
+      )
+      .map(
+        ([y, mo, d, h, mi, s, z, t]) =>
+          `${y}-${mo}-${d}${t}${h}:${mi}:${s}${z}`,
+      );
+    fc.assert(
+      fc.property(fc.oneof(stamp, fc.string({ maxLength: 40 })), (finished) => {
+        const r = jobReport("beam", { id: "j1", state: "done", finished });
+        expect(isDateTime(r.updated)).to.equal(true);
+        expect(r.updated === finished).to.equal(isDateTime(finished));
+        if (isDateTime(finished)) {
+          expect(Number.isNaN(Date.parse(finished))).to.equal(false);
+        }
+      }),
+      RUNS,
+    );
+  });
+
+  it("names a Waypoint only with waypoint-schema's patterns", () => {
+    const supplier = /^[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?$/;
+    const id = /^[a-z0-9][a-z0-9-]{0,62}$/;
+    fc.assert(
+      fc.property(
+        fc.string({ maxLength: 80 }),
+        fc.string({
+          unit: fc.constantFrom("a", "Z", "0", ".", "-", "_", "#"),
+          maxLength: 20,
+        }),
+        (a, b) => {
+          [a, b, `${a}#${b}`, `${b}#${a}`, `${b}#${b}`].forEach((n) => {
+            const parts = n.split("#");
+            const want =
+              parts.length === 2 &&
+              supplier.test(parts[0]) &&
+              id.test(parts[1]);
+            expect(isWaypointName(n)).to.equal(want);
+          });
         },
       ),
       RUNS,
