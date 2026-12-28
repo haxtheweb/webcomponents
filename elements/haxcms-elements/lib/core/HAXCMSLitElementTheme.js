@@ -526,6 +526,18 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
         h-a-x {
           overflow-wrap: break-word;
         }
+        /* break-word leaves the word's full length in the minimum size, so a
+           flex or grid column holding a long path or command still grew past
+           the phone. Code wraps anywhere; in a table it keeps its column's
+           width, and the table scrolls */
+        haxcms-site-builder :is(code, kbd, samp),
+        h-a-x :is(code, kbd, samp) {
+          overflow-wrap: anywhere;
+        }
+        haxcms-site-builder table :is(code, kbd, samp),
+        h-a-x table :is(code, kbd, samp) {
+          overflow-wrap: break-word;
+        }
         /* A page drawing that is unreadable where it lands (hard-coded dark
            ink with no background of its own, on a dark page) is marked by
            haxcms-site-builder after measuring its contrast, and gets a

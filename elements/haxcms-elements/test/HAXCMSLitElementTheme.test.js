@@ -477,6 +477,67 @@ describe("HAXCMSLitElementTheme heading copy link", () => {
       heading.getBoundingClientRect().right,
     );
   });
+
+  it("never widens the page while the button is hidden", async () => {
+    // the text fills the line, so a button after it would hang outside
+    const el = await page(
+      html`<div style="width:max-content;overflow:auto;">
+        <h2 id="h2-full" style="margin:0;">Fills its line</h2>
+      </div>`,
+    );
+    const heading = el.querySelector("h2");
+    const box = heading.parentElement;
+    expect(box.scrollWidth).to.equal(box.clientWidth);
+    button(heading).focus();
+    expect(box.scrollWidth).to.equal(box.clientWidth);
+    button(heading).blur();
+    expect(box.scrollWidth).to.equal(box.clientWidth);
+  });
+
+  it("puts the button after the text when shown, and back when hidden", async () => {
+    const el = await page(html`<h2 id="h2-short">Short</h2>`);
+    const link = button(el.querySelector("h2"));
+    expect(link.classList.contains("before")).to.equal(true);
+    expect(getComputedStyle(link).pointerEvents).to.equal("none");
+    link.focus();
+    expect(link.classList.contains("before")).to.equal(false);
+    link.blur();
+    expect(link.classList.contains("before")).to.equal(true);
+  });
+});
+
+// WCAG 1.4.10: break-word alone let a long path in a flex or grid column widen
+// the page on a phone
+describe("HAXCMSLitElementTheme long code on a phone", () => {
+  const PATH = "https://raw.githubusercontent.com/haxtheweb/art/main/file";
+  const inBuilder = async (content) => {
+    await fixture(html`<test-haxcms-lit-theme></test-haxcms-lit-theme>`);
+    // a stand-in for the site builder: only its name matters to the styles
+    const site = document.createElement("haxcms-site-builder");
+    site.style.cssText = "display:block;width:280px;";
+    site.innerHTML = content;
+    return site;
+  };
+
+  it("wraps inside a grid column", async () => {
+    const site = await inBuilder(
+      `<div style="display:grid"><p>Use <code>${PATH}</code></p></div>`,
+    );
+    document.body.append(site);
+    expect(site.scrollWidth).to.be.at.most(280);
+    site.remove();
+  });
+
+  it("keeps its column's width in a table", async () => {
+    const site = await inBuilder(
+      `<table><tr><td><code>${PATH}</code></td></tr></table>`,
+    );
+    document.body.append(site);
+    expect(getComputedStyle(site.querySelector("code")).overflowWrap).to.equal(
+      "break-word",
+    );
+    site.remove();
+  });
 });
 
 // haxtheweb/issues#3559 S6: the transition takes every click until it ends

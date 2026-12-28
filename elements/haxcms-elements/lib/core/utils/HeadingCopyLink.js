@@ -17,6 +17,8 @@
  *   this again when headings are added, never in the editor, and pasting a
  *   copied heading takes the role off (normalizeClipboardHTML).
  * - Nothing moves when the button shows: it takes no space in the line.
+ * - A hidden button never widens the page (WCAG 1.4.10): at rest it sits back
+ *   over the end of the line, where it takes no clicks meant for the text.
  */
 const BUTTON_AROUND =
   'a, button, summary, label, [role="button"], [role="tab"]';
@@ -47,10 +49,11 @@ const STYLES = `
     );
     cursor: pointer;
     opacity: 0;
+    pointer-events: none;
   }
   button.before { margin-inline-start: -24px; }
   svg { display: block; width: 100%; height: 100%; fill: currentColor; }
-  :host(:hover) button, button:focus-visible { opacity: 1; }
+  :host(:hover) button, button:focus-visible { opacity: 1; pointer-events: auto; }
   button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
   @media print { button { display: none; } }
 `;
@@ -100,6 +103,16 @@ function keepInside(heading, button) {
   }
 }
 
+// hidden again: back over the line, unless it is still focused or hovered
+function rest(heading, button) {
+  if (
+    heading.shadowRoot.activeElement !== button &&
+    !heading.matches(":hover")
+  ) {
+    button.classList.add("before");
+  }
+}
+
 /**
  * Put the button on a heading, or refresh the one it has
  * @param {HTMLElement} heading h1 to h6 in the page's content
@@ -127,6 +140,7 @@ export function addHeadingCopyLink(heading, label, copy) {
     text.append(doc.createElement("slot"));
     button = doc.createElement("button");
     button.type = "button";
+    button.className = "before";
     const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
@@ -141,7 +155,9 @@ export function addHeadingCopyLink(heading, label, copy) {
     root.append(text, end);
     heading.setAttribute("role", "none");
     heading.addEventListener("pointerenter", () => keepInside(heading, button));
+    heading.addEventListener("pointerleave", () => rest(heading, button));
     button.addEventListener("focus", () => keepInside(heading, button));
+    button.addEventListener("blur", () => rest(heading, button));
     heading.__copyLinkButton = button;
   }
   button.setAttribute(
