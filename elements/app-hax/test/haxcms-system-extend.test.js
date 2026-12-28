@@ -105,6 +105,26 @@ describe("haxcms-system-extend: plugins", () => {
     expect(switches[0].getAttribute("aria-label")).to.equal("Turn off Outline");
   });
 
+  it("asks again when the workbench changes language: names come from the server", async () => {
+    const { el, calls } = await make();
+    const root = globalThis.document.documentElement;
+    const before = root.getAttribute("lang");
+    const asked = () => calls.filter(([key]) => key === "listSystemPlugins");
+    const first = asked().length;
+    el.t = { ...el.t };
+    await el.updateComplete;
+    expect(asked().length).to.equal(first);
+    root.setAttribute("lang", "fr");
+    el.t = { ...el.t };
+    await el.updateComplete;
+    expect(asked().length).to.equal(first + 1);
+    if (before === null) {
+      root.removeAttribute("lang");
+    } else {
+      root.setAttribute("lang", before);
+    }
+  });
+
   it("opens on the plugin another screen asked for, once", async () => {
     const calls = fakeApi();
     const { makeCall } = globalThis.AppHaxAPI.instance;

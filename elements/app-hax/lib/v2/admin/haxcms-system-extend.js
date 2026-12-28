@@ -51,6 +51,7 @@ import {
   HaxUiDialogTitlebarStyles,
   dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import { pluginLanguage } from "@haxtheweb/haxcms-elements/lib/core/utils/haxcms-plugin-language.js";
 import { haxcmsPluginTier } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSPluginTiers.js";
 import { haxcmsPluginScreen } from "./haxcms-system-plugin-page.js";
 
@@ -765,6 +766,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
   async _load() {
     this.loading = true;
     this.loadError = "";
+    this.__listLanguage = pluginLanguage();
     const result = await this._call("listSystemPlugins");
     this.loading = false;
     if (!result.ok) {
@@ -991,6 +993,14 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     }
     if (changed.has("view") && this.view === "plugins") {
       this.load();
+    }
+    // plugins' names and descriptions come from the server in one language
+    if (
+      changed.has("t") &&
+      this.__loaded &&
+      this.__listLanguage !== pluginLanguage()
+    ) {
+      this.load(true);
     }
     if (changed.has("_review") && this._review) {
       // the review is a modal dialog while it is open

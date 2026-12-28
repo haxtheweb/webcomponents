@@ -20,6 +20,7 @@
  * same rule the editor applies to app store autoloader imports.
  */
 import { siteApiFetch, SITE_API_STATE_KEY } from "./site-api-auth-fetch.js";
+import { pluginLanguageQuery } from "./haxcms-plugin-language.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "./haxcms-site-api-registry.js";
 
 /** On the window once a plugin was turned on or off for this site. */
@@ -195,7 +196,9 @@ export async function loadPluginFrontEnd(merlin) {
   const out = { options: 0, admin: 0 };
   let data;
   try {
-    data = await callSitePluginRoute("contributions");
+    data = await callSitePluginRoute("contributions", {
+      query: pluginLanguageQuery(),
+    });
   } catch {
     return out;
   }

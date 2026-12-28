@@ -23,6 +23,7 @@
  */
 import { siteApiFetch, SITE_API_STATE_KEY } from "./site-api-auth-fetch.js";
 import { PLUGINS_CHANGED } from "./haxcms-plugin-front-end.js";
+import { pluginLanguageQuery } from "./haxcms-plugin-language.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "./haxcms-site-api-registry.js";
 import { store } from "../haxcms-site-store.js";
 
@@ -134,11 +135,13 @@ export class HAXCMSSitePluginsAPI {
       return demoSitePlugins().makeCall(key, data);
     }
     const id = data && typeof data.plugin === "string" ? data.plugin : "";
+    // every one of these answers with what plugins say about themselves
+    const query = pluginLanguageQuery();
     if (key === "listSystemPlugins") {
-      return this._send("", "GET");
+      return this._send("", "GET", { query });
     }
     if (key === "getSystemPluginContributions") {
-      return this._send("contributions", "GET");
+      return this._send("contributions", "GET", { query });
     }
     if (!PLUGIN_KEYS.includes(key)) {
       return {};
@@ -153,15 +156,20 @@ export class HAXCMSSitePluginsAPI {
         if (data.options && typeof data.options === "object") {
           body.options = data.options;
         }
-        return this._changed(this._send(`${id}/enable`, "POST", { body }));
+        return this._changed(
+          this._send(`${id}/enable`, "POST", { body, query }),
+        );
       }
       case "disableSystemPlugin":
-        return this._changed(this._send(`${id}/disable`, "POST", { body: {} }));
+        return this._changed(
+          this._send(`${id}/disable`, "POST", { body: {}, query }),
+        );
       case "getSystemPluginSettings":
-        return this._send(`${id}/settings`, "GET");
+        return this._send(`${id}/settings`, "GET", { query });
       case "saveSystemPluginSettings":
         return this._send(`${id}/settings`, "POST", {
           body: { values: data.values || {} },
+          query,
         });
       default:
         return {};

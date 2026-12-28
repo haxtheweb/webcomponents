@@ -8,6 +8,7 @@ import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 const LIB_TAG = "i18n-lib-schema-probe";
 const INLINE_TAG = "i18n-inline-schema-probe";
 const OTHER_PATH_TAG = "i18n-other-path-probe";
+const PLUGIN_TAG = "i18n-plugin-block-probe";
 const BASE = "https://cdn.example.com/elements/probe-pkg";
 
 if (!globalThis.customElements.get(LIB_TAG)) {
@@ -41,6 +42,17 @@ if (!globalThis.customElements.get(OTHER_PATH_TAG)) {
   );
 }
 
+if (!globalThis.customElements.get(PLUGIN_TAG)) {
+  globalThis.customElements.define(
+    PLUGIN_TAG,
+    class extends HTMLElement {
+      static get haxPropertiesLocales() {
+        return { localesPath: `${BASE}/dist/locales`, locales: ["fr", "ja"] };
+      }
+    },
+  );
+}
+
 function registered(tag) {
   return I18NManagerStore.elements.filter(
     (el) => el.namespace === `${tag}.haxProperties`,
@@ -54,7 +66,7 @@ function forget(tag) {
 
 describe("hax-store _registerHaxPropertiesLocales", () => {
   afterEach(() => {
-    [LIB_TAG, INLINE_TAG, OTHER_PATH_TAG].forEach(forget);
+    [LIB_TAG, INLINE_TAG, OTHER_PATH_TAG, PLUGIN_TAG].forEach(forget);
   });
 
   it("registers the namespace with the package locales folder", () => {
@@ -62,6 +74,13 @@ describe("hax-store _registerHaxPropertiesLocales", () => {
     const found = registered(LIB_TAG);
     expect(found.length).to.equal(1);
     expect(found[0].localesPath).to.equal(`${BASE}/locales`);
+  });
+
+  it("takes a block's word for where its labels are and which languages it has", () => {
+    HAXStore._registerHaxPropertiesLocales(PLUGIN_TAG);
+    const [found] = registered(PLUGIN_TAG);
+    expect(found.localesPath).to.equal(`${BASE}/dist/locales`);
+    expect(found.locales).to.deep.equal(["fr", "ja"]);
   });
 
   it("does not register twice", () => {
