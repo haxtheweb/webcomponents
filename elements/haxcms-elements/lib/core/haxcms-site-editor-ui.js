@@ -83,7 +83,7 @@ import { styleMap } from "lit/directives/style-map.js";
 import "@haxtheweb/simple-modal/simple-modal.js";
 import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import "./haxcms-darkmode-toggle.js";
-import { SiteView } from "../ui-components/magic/site-view.js";
+import { siteViewHaxProperties } from "../ui-components/magic/site-view-hax-properties.js";
 import { haxcmsApiMessage } from "./utils/HAXCMSApiMessages.js";
 import { urlHostMatches } from "./utils/urlHost.js";
 import { trimSlashes } from "@haxtheweb/utils/lib/safe-html.js";
@@ -4388,12 +4388,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             ).href;
       });
     });
-    setTimeout(() => {
-      // prettier-ignore
-      import(
-        "@haxtheweb/haxcms-elements/lib/core/haxcms-outline-editor-dialog.js"
-      );
-    }, 0);
   }
   displayConsoleWarning() {
     setTimeout(() => {
@@ -5944,7 +5938,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         cancelable: true,
         detail: {
           tag: "site-view",
-          properties: SiteView.haxProperties,
+          properties: siteViewHaxProperties(),
         },
       });
       this.dispatchEvent(evt);

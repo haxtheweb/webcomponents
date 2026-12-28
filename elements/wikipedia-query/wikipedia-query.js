@@ -9,7 +9,7 @@ import {
   renderDDDBlockHeader,
 } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 import { IntersectionObserverMixin } from "@haxtheweb/intersection-element/lib/IntersectionObserverMixin.js";
-import { sanitizeHTMLString } from "@haxtheweb/utils/utils.js";
+import { sanitizeHTMLString } from "@haxtheweb/utils/lib/sanitize.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";

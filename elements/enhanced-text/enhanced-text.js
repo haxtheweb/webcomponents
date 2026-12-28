@@ -3,7 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
-import { sanitizeHTMLString } from "@haxtheweb/utils/utils.js";
+import { sanitizeHTMLString } from "@haxtheweb/utils/lib/sanitize.js";
 /**
  * `enhanced-text`
  * `take text and process it with various enhancements`

@@ -278,6 +278,28 @@ describe("haxcms-site-builder boot", () => {
     expect(toast.text).to.equal("queued hello");
   });
 
+  it("when idle, the toast loads for someone signed in and not for a visitor", async () => {
+    const controller = new AbortController();
+    let idle = null;
+    const builder = {
+      isLoggedIn: false,
+      windowControllers: controller,
+      _afterFirstContent: (fn) => {
+        idle = fn;
+      },
+    };
+    const shown = globalThis.HAXCMSToast.instance;
+    globalThis.HAXCMSToast.instance = null;
+    Builder().prototype._installLazyToast.call(builder);
+    globalThis.HAXCMSToast.instance = shown;
+    expect(idle()).to.equal(null);
+    builder.isLoggedIn = true;
+    const loading = idle();
+    expect(loading).to.be.instanceOf(Promise);
+    await loading;
+    controller.abort();
+  });
+
   it("content waits for the theme to be defined and rendered", async () => {
     const proto = Builder().prototype;
     const tag = "late-theme-" + Date.now();

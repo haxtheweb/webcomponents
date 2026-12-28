@@ -80,8 +80,9 @@ function inside(root, file) {
 
 /**
  * Work out the whole build without writing anything.
- * Returns { files: Map<abs, { rel, kind, text? }>, warnings: string[] }.
- * `text` is set for files whose output differs from their source.
+ * Returns { files: Map<abs, { rel, kind, text?, source? }>, warnings: string[] }.
+ * `text` is set for files whose output differs from their source, `source`
+ * for files whose content comes from another file (config.replace).
  */
 export async function plan({ root, config, resolver }) {
   await ready;
@@ -148,11 +149,22 @@ export async function plan({ root, config, resolver }) {
     return edits;
   };
 
+  // shipped under one name with another file's content (config.replace)
+  const replaced = new Map();
+  for (const [to, from] of Object.entries(config.replace || {})) {
+    const source = path.resolve(root, from);
+    if (!resolver.isFile(source)) {
+      throw new Error(`replace: file not found: ${from}`);
+    }
+    replaced.set(path.resolve(root, to), source);
+  }
+
   for (let q = 0; q < queue.length; q += 1) {
     const abs = queue[q];
     const info = files.get(abs);
+    if (replaced.has(abs)) info.source = replaced.get(abs);
     if (info.kind === "copy") continue;
-    const text = fs.readFileSync(abs, "utf8");
+    const text = fs.readFileSync(info.source || abs, "utf8");
     if (info.kind === "js" || info.kind === "mjs") {
       const edits = visitModule(text, abs, 0, info.kind === "js");
       if (edits && edits.length) info.text = splice(text, edits);
@@ -239,7 +251,7 @@ export async function build({ root, config, out, concurrency = 64 }) {
         await fsp.writeFile(dest, f.text);
         written += 1;
       } else {
-        await fsp.copyFile(abs, dest);
+        await fsp.copyFile(f.source || abs, dest);
         copied += 1;
       }
     });

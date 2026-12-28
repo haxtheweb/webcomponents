@@ -5,7 +5,7 @@
 import { css, LitElement } from "lit";
 import { HAXStore } from "./hax-store.js";
 import { autorun, toJS } from "mobx";
-import { localStorageGet } from "@haxtheweb/utils/utils.js";
+import { localStorageGet } from "@haxtheweb/utils/lib/storage.js";
 import { replaceThroughGt } from "@haxtheweb/utils/lib/safe-html.js";
 
 /**

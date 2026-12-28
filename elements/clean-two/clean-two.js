@@ -22,7 +22,6 @@ import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-modal.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-content.js";
-import "@haxtheweb/haxcms-elements/lib/ui-components/progress/my-learning-button.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import {
   DDDReadingSurface,

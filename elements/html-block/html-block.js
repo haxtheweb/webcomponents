@@ -2,7 +2,7 @@
  * Copyright 2019 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { sanitizeHTMLString } from "@haxtheweb/utils/utils.js";
+import { sanitizeHTMLString } from "@haxtheweb/utils/lib/sanitize.js";
 /**
  * `html-block`
  * @element html-block

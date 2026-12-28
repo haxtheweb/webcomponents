@@ -3,7 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { markdownToHTML } from "@haxtheweb/utils/lib/markdown.js";
-import { sanitizeHTMLString } from "@haxtheweb/utils/utils.js";
+import { sanitizeHTMLString } from "@haxtheweb/utils/lib/sanitize.js";
 import { replaceLazyRun } from "@haxtheweb/utils/lib/safe-html.js";
 
 export class WCMarkdown extends HTMLElement {

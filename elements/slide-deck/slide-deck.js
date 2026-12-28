@@ -19,7 +19,7 @@ import {
 } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 import { DDDReadingListStyles } from "@haxtheweb/d-d-d/lib/DDDStyles.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
-import { sanitizeHTMLString } from "@haxtheweb/utils/utils.js";
+import { sanitizeHTMLString } from "@haxtheweb/utils/lib/sanitize.js";
 import {
   activityId,
   buildStatement,

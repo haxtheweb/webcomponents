@@ -3,7 +3,10 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement } from "lit";
-import { localStorageSet, localStorageGet } from "@haxtheweb/utils/utils.js";
+import {
+  localStorageSet,
+  localStorageGet,
+} from "@haxtheweb/utils/lib/storage.js";
 import { UABroker } from "@haxtheweb/user-action/lib/UserActionBroker.js";
 import { deviceActor } from "@haxtheweb/user-action/lib/xapi.js";
 

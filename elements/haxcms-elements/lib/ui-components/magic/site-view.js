@@ -5,10 +5,8 @@
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { html, css, render } from "lit";
-import {
-  renderPreview,
-  RENDERER_OPTIONS,
-} from "../../core/utils/haxcms-views-render-utility.js";
+import { renderPreview } from "../../core/utils/haxcms-views-render-utility.js";
+import { siteViewHaxProperties } from "./site-view-hax-properties.js";
 import {
   extractViewsRecords,
   resolveSiteApiBasePath,
@@ -390,85 +388,7 @@ export class SiteView extends I18NMixin(DDD) {
   }
 
   static get haxProperties() {
-    return {
-      canScale: false,
-      canEditSource: false,
-      gizmo: {
-        title: "Site View",
-        description:
-          "A dynamic block that queries and displays site data based on criteria",
-        icon: "hax:admin-views",
-        color: "grey",
-        tags: ["Site", "views", "data", "display", "filter", "view"],
-        handles: [],
-        meta: {
-          author: "HAXTheWeb core team",
-          owner: "The Pennsylvania State University",
-        },
-      },
-      settings: {
-        configure: [
-          {
-            property: "src",
-            title: "View URL",
-            description:
-              "Query parameters for the view data feed. You can obtain this from the Views dashboard.",
-            inputMethod: "textfield",
-            required: true,
-          },
-          {
-            property: "renderer",
-            title: "Display mode",
-            description: "How the view results should be rendered",
-            inputMethod: "select",
-            options: RENDERER_OPTIONS.reduce((acc, opt) => {
-              acc[opt.value] = opt.text;
-              return acc;
-            }, {}),
-          },
-          {
-            property: "entity",
-            title: "Entity type",
-            description: "Entity type used for parsing the response",
-            inputMethod: "select",
-            options: {
-              "": "Default (items)",
-              item: "Item",
-              page: "Page",
-              file: "File",
-              tag: "Tag",
-              block: "Block",
-              view: "View",
-              theme: "Theme",
-              region: "Region",
-              customElement: "Custom Element",
-            },
-          },
-        ],
-        developer: [
-          {
-            property: "breakSiteView",
-            title: "Break site view",
-            description:
-              "Convert to static content for direct editing; stops auto-updating from source.",
-            inputMethod: "boolean",
-          },
-        ],
-      },
-      saveOptions: {
-        unsetAttributes: ["edit-mode", "loading", "error", "results"],
-      },
-      demoSchema: [
-        {
-          tag: "site-view",
-          properties: {
-            src: "?display=list&displayOf=title&parent=__ACTIVE__",
-            renderer: "collection",
-          },
-          content: "",
-        },
-      ],
-    };
+    return siteViewHaxProperties();
   }
 }
 

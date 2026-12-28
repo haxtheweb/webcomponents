@@ -24,7 +24,6 @@ import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { autorun, toJS } from "mobx";
 
 import "./lib/training-button.js";
-import "@haxtheweb/haxcms-elements/lib/ui-components/progress/my-learning-button.js";
 import { HAXCMSLearnerProgressMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSLearnerProgressMixin.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 

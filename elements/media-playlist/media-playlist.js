@@ -7,7 +7,7 @@ import { LitElement, html, css } from "lit";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
-import { copyToClipboard } from "@haxtheweb/utils/utils.js";
+import { copyToClipboard } from "@haxtheweb/utils/lib/clipboard.js";
 import "@haxtheweb/video-player/video-player.js";
 import "@haxtheweb/audio-player/audio-player.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";

@@ -18,10 +18,8 @@ import { css } from "lit";
 import { toJS } from "mobx";
 import { set } from "idb-keyval";
 import { gSheetInterface } from "@haxtheweb/utils/lib/gSheetsInterface.js";
-import {
-  normalizeEventPath,
-  isElementInViewport,
-} from "@haxtheweb/utils/utils.js";
+import { normalizeEventPath } from "@haxtheweb/utils/lib/events.js";
+import { isElementInViewport } from "@haxtheweb/utils/lib/selection.js";
 import { XLSXFileSystemBrokerSingleton } from "@haxtheweb/file-system-broker/lib/xlsx-file-system-broker.js";
 import { DDDBlockStyles } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 import { DDDTableStyles } from "@haxtheweb/d-d-d/lib/DDDTable.js";

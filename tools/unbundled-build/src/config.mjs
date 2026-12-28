@@ -8,6 +8,9 @@
  *                      HTML page whose scripts and stylesheets are followed)
  *   extraDependencies  globs, relative to the root, added to the output;
  *                      a leading ! removes matches
+ *   replace            { "path": "other path" }: ship the first file with the
+ *                      second one's content (a package's production file
+ *                      under the name its importers use)
  *   outDir             where the build is written (default build/es6)
  *   target             esbuild targets for `minify`
  *   minify.exclude     paths under the minified folder left as they are
@@ -20,6 +23,7 @@ export const CONFIG_FILE = "unbundled-build.config.json";
 export const DEFAULTS = {
   entrypoints: [],
   extraDependencies: [],
+  replace: {},
   outDir: "build/es6",
   target: ["chrome126", "edge126", "firefox128", "safari17.5"],
   minify: { exclude: [] },
@@ -56,6 +60,7 @@ export function normalizeConfig(raw) {
         : raw.extraDependencies,
       "extraDependencies",
     ),
+    replace: {},
     outDir: raw.outDir === undefined ? DEFAULTS.outDir : raw.outDir,
     target: stringArray(
       raw.target === undefined ? DEFAULTS.target : raw.target,
@@ -71,6 +76,17 @@ export function normalizeConfig(raw) {
     config.outDir.split(/[/\\]/).includes("..")
   ) {
     fail("outDir must be a folder inside the project");
+  }
+  if (raw.replace !== undefined) {
+    if (
+      !raw.replace ||
+      typeof raw.replace !== "object" ||
+      Array.isArray(raw.replace) ||
+      Object.values(raw.replace).some((v) => typeof v !== "string" || !v)
+    ) {
+      fail("replace must be an object of paths");
+    }
+    config.replace = { ...raw.replace };
   }
   if (raw.minify !== undefined) {
     if (

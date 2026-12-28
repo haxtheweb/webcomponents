@@ -1089,8 +1089,10 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
   }
   /**
    * The toast (and the RPG character it draws) is not needed for first
-   * paint. Load it the first time anything asks for a toast, or when the
-   * browser is idle, then hand it whatever was asked for in the meantime.
+   * paint. Load it the first time anything asks for a toast, then hand it
+   * whatever was asked for in the meantime. Someone signed in sees one on
+   * most saves, so for them it also loads once the browser is idle; most
+   * visitors never see one and never download it.
    */
   _installLazyToast() {
     if (globalThis.HAXCMSToast && globalThis.HAXCMSToast.instance) {
@@ -1139,7 +1141,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         signal: this.windowControllers.signal,
       }),
     );
-    this._afterFirstContent(load, 8000);
+    this._afterFirstContent(() => (this.isLoggedIn ? load() : null), 8000);
   }
   /**
    * A published (or 11ty) site with no connection settings never gets an

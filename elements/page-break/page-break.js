@@ -433,16 +433,26 @@ export class PageBreak extends IntersectionObserverMixin(
       clearTimeout(this.__outlineActionsTimer);
       this.__outlineActionsTimer = setTimeout(
         () => {
-          const needed = !store.pageOperationsElement;
-          if (needed && !this.__pageOperationsLoaded) {
-            this.__pageOperationsLoaded = true;
-            import("@haxtheweb/haxcms-elements/lib/core/micros/haxcms-page-operations.js");
-          }
-          this._outlineActionsHere = needed;
+          this._outlineActionsHere = !store.pageOperationsElement;
+          this._loadOutlineActions();
         },
         inMenu ? 0 : 500,
       );
     });
+  }
+  /**
+   * Only someone signed in is shown the page actions, so only they download
+   * them; a visitor never does.
+   */
+  _loadOutlineActions() {
+    if (
+      this.isLoggedIn &&
+      this._outlineActionsHere &&
+      !this.__pageOperationsLoaded
+    ) {
+      this.__pageOperationsLoaded = true;
+      import("@haxtheweb/haxcms-elements/lib/core/micros/haxcms-page-operations.js");
+    }
   }
   connectedCallback() {
     super.connectedCallback();
@@ -706,6 +716,9 @@ export class PageBreak extends IntersectionObserverMixin(
       // edit mode on (haxeditModeChanged or set directly) loads the band
       if (propName === "_haxState" && this._haxState && !this._bandLoaded) {
         this._ensureBand();
+      }
+      if (propName === "isLoggedIn") {
+        this._loadOutlineActions();
       }
       // Load editing UI when user logs in
       if (

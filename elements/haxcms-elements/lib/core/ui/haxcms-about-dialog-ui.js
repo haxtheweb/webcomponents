@@ -15,7 +15,7 @@ import "@haxtheweb/hax-body/lib/hax-store.js";
 import {
   KeyboardShortcutManagerInstance,
   KeyboardShortcutManager,
-} from "@haxtheweb/utils/utils.js";
+} from "@haxtheweb/utils/lib/keyboardShortcuts.js";
 import { _pageRouteVariantUrl } from "../utils/ExportPageProgram.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";

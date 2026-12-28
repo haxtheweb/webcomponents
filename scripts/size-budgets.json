@@ -2266,24 +2266,24 @@
       "gzip": 7300
     },
     "elements/simple-colors-shared-styles/simple-colors-shared-styles.js": {
-      "raw": 47200,
-      "gzip": 7800
+      "raw": 17000,
+      "gzip": 5200
     },
     "elements/simple-colors/lib/demo/simple-colors-swatch-info.js": {
-      "raw": 79500,
-      "gzip": 10200
+      "raw": 16900,
+      "gzip": 5200
     },
     "elements/simple-colors/lib/demo/simple-colors-swatches.js": {
-      "raw": 76800,
-      "gzip": 9800
+      "raw": 14600,
+      "gzip": 4900
     },
     "elements/simple-colors/lib/simple-colors-picker.js": {
-      "raw": 83200,
-      "gzip": 11200
+      "raw": 20200,
+      "gzip": 6300
     },
     "elements/simple-colors/simple-colors.js": {
-      "raw": 70400,
-      "gzip": 7900
+      "raw": 8700,
+      "gzip": 3000
     },
     "elements/simple-cta/simple-cta.js": {
       "raw": 18500,

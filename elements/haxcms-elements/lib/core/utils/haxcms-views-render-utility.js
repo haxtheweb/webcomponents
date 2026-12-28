@@ -6,11 +6,13 @@ import { html, css } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import {
   sanitizeHTMLString,
-  sanitizeEmbeddableURL,
   isEventHandlerAttribute,
   isURLAttribute,
+} from "@haxtheweb/utils/lib/sanitize.js";
+import {
+  sanitizeEmbeddableURL,
   sanitizeURLValue,
-} from "@haxtheweb/utils/utils.js";
+} from "@haxtheweb/utils/lib/url.js";
 import { urlHostMatches } from "./urlHost.js";
 
 /**
@@ -1334,22 +1336,6 @@ export const renderPreview = (records, renderer, options = {}) => {
       return renderCollectionPreview(records, options);
   }
 };
-
-export const RENDERER_OPTIONS = [
-  { value: "collection", text: "Collection" },
-  { value: "table", text: "Table" },
-  { value: "grid", text: "Grid" },
-  { value: "carousel", text: "Carousel" },
-  { value: "image-gallery", text: "Image Gallery" },
-  { value: "media-playlist", text: "Media Playlist" },
-  { value: "list", text: "List" },
-  { value: "content", text: "Content" },
-  { value: "accordion", text: "Accordion" },
-  { value: "tabs", text: "Tabs" },
-  { value: "timeline", text: "Timeline" },
-  { value: "chart", text: "Chart" },
-  { value: "tree", text: "Tree" },
-];
 
 export const viewsRendererStyles = css`
   .table-scroll {
