@@ -6,7 +6,6 @@ import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { html, css, render } from "lit";
 import { renderPreview } from "../../core/utils/haxcms-views-render-utility.js";
-import { siteViewHaxProperties } from "./site-view-hax-properties.js";
 import {
   extractViewsRecords,
   resolveSiteApiBasePath,
@@ -388,7 +387,7 @@ export class SiteView extends I18NMixin(DDD) {
   }
 
   static get haxProperties() {
-    return siteViewHaxProperties();
+    return new URL("./site-view.haxProperties.json", import.meta.url).href;
   }
 }
 

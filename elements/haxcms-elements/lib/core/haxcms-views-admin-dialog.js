@@ -12,8 +12,10 @@ import {
   extractViewsRecords,
   loadHAXCMSViewsSpec,
 } from "./utils/haxcms-views-spec-utility.js";
-import { renderPreview } from "./utils/haxcms-views-render-utility.js";
-import { RENDERER_OPTIONS } from "../ui-components/magic/site-view-hax-properties.js";
+import {
+  renderPreview,
+  RENDERER_OPTIONS,
+} from "./utils/haxcms-views-render-utility.js";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "./utils/haxcms-site-api-registry.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";

@@ -83,7 +83,6 @@ import { styleMap } from "lit/directives/style-map.js";
 import "@haxtheweb/simple-modal/simple-modal.js";
 import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import "./haxcms-darkmode-toggle.js";
-import { siteViewHaxProperties } from "../ui-components/magic/site-view-hax-properties.js";
 import { haxcmsApiMessage } from "./utils/HAXCMSApiMessages.js";
 import { urlHostMatches } from "./utils/urlHost.js";
 import { trimSlashes } from "@haxtheweb/utils/lib/safe-html.js";
@@ -5932,16 +5931,26 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       path: "CMS/admin/views",
     });
     if (store.platformAllows("views")) {
-      const evt = new CustomEvent("hax-register-properties", {
-        bubbles: true,
-        composed: true,
-        cancelable: true,
-        detail: {
-          tag: "site-view",
-          properties: siteViewHaxProperties(),
-        },
-      });
-      this.dispatchEvent(evt);
+      // list the block from its settings alone: importing site-view for them
+      // would load every element it can draw results with
+      fetch(
+        new URL(
+          "../ui-components/magic/site-view.haxProperties.json",
+          import.meta.url,
+        ),
+      )
+        .then((response) => response.json())
+        .then((properties) => {
+          this.dispatchEvent(
+            new CustomEvent("hax-register-properties", {
+              bubbles: true,
+              composed: true,
+              cancelable: true,
+              detail: { tag: "site-view", properties },
+            }),
+          );
+        })
+        .catch((error) => console.warn(error));
     }
     if (store.platformAllows("siteManifest")) {
       SuperDaemonInstance.defineOption({
