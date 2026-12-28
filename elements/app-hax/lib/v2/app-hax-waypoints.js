@@ -62,9 +62,11 @@ const SET_BY = ["install", "kit"];
 const SUPPLIER_NAME = /^[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?$/;
 const WAYPOINT_ID = /^[a-z0-9][a-z0-9-]{0,62}$/;
 // RFC 3339 date-time (JSON Schema format "date-time"), the form a job's
-// times take; ranges are checked in isDateTime
+// times take; ranges are checked in isDateTime. The same rule as the
+// publishing record in haxcms-nodejs and haxcms-php (haxcms-nodejs#532),
+// so a time this keeps never makes the site API refuse the save.
 const DATE_TIME =
-  /^(\d{4})-(\d{2})-(\d{2})[Tt](\d{2}):(\d{2}):(\d{2})(\.\d{1,9})?([Zz]|([+-])(\d{2}):(\d{2}))$/;
+  /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,9})?(?:Z|[+-](\d{2}):(\d{2}))$/;
 
 /**
  * Whether a value is an RFC 3339 date-time with real values: a month of
@@ -82,17 +84,19 @@ export function isDateTime(value) {
     return false;
   }
   const [year, month, day, hour, minute, second] = m.slice(1, 7).map(Number);
-  const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
-  if (month < 1 || month > 12 || day < 1 || day > days) {
-    return false;
-  }
-  if (hour > 23 || minute > 59 || second > 59) {
-    return false;
-  }
-  if (m[9] && (Number(m[10]) > 23 || Number(m[11]) > 59)) {
-    return false;
-  }
-  return !Number.isNaN(Date.parse(value));
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return (
+    month >= 1 &&
+    month <= 12 &&
+    day >= 1 &&
+    day <= days[month - 1] &&
+    hour <= 23 &&
+    minute <= 59 &&
+    second <= 59 &&
+    Number(m[7] || 0) <= 23 &&
+    Number(m[8] || 0) <= 59
+  );
 }
 
 function text(value, max) {

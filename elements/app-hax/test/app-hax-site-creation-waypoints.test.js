@@ -824,7 +824,6 @@ describe("Waypoints: names and times as waypoint-schema writes them", () => {
   it("takes only an RFC 3339 date-time with real values", () => {
     [
       "2026-12-19T15:00:00Z",
-      "2026-12-19t15:00:00z",
       "2026-12-19T15:00:00.123456Z",
       "2026-12-19T15:00:00-05:00",
       "2028-02-29T00:00:00+14:00",
@@ -834,6 +833,7 @@ describe("Waypoints: names and times as waypoint-schema writes them", () => {
       "2026-12-19",
       "Dec 19, 2026",
       "2026-12-19 15:00:00Z",
+      "2026-12-19t15:00:00z", // the site API takes only T and Z
       "2026-12-19T15:00:00",
       "2026-13-01T00:00:00Z",
       "2026-00-01T00:00:00Z",
