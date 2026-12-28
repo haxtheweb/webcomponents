@@ -36,5 +36,9 @@
   "close": "Fermi",
   "levelInfo": "Informo",
   "levelWarn": "Averto",
-  "levelError": "Eraro"
+  "levelError": "Eraro",
+  "leaveTitle": "Ĉu foriri kun nekonservitaj ŝanĝoj?",
+  "leaveText": "Tio, kion vi ŝanĝis sur ĉi tiu ekrano, ne estis konservita.",
+  "stay": "Resti",
+  "discardAndLeave": "Forĵeti ŝanĝojn"
 }

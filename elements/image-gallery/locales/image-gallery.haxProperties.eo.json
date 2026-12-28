@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Bildgalerio",
-    "description": "Galerio, kiu prezentas bildojn en krada, masonaĵa aŭ lumbilda aranĝo."
+    "description": "Galerio, kiu prezentas bildojn en kradaj, mozaikaj, plenvicaj aŭ bildserie aranĝoj."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Montra reĝimo",
         "description": "Kiel prezenti la bildojn en la galerio.",
         "options": {
           "grid": "Krado",
           "masonry": "Masonaĵo",
+          "rows": "Plenaj vicoj",
           "gallery": "Galerio"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktiva indekso",
-        "description": "Indekso de la aktiva bildo, ĉe kiu komenci en galeria reĝimo."
+        "description": "Indekso de la aktiva bildo, ĉe kiu komenci en galeria reĝimo.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Bildoj",
-        "description": "La bildoj en la galerio. Ne redaktataj ĉi tie: la konturo de la paĝo uzas ilin por scii kiujn blokojn oni povas faligi enen."
+        "description": "La bildoj en la galerio. Ne redaktataj ĉi tie: la konturo de la paĝo uzas ilin por scii kiujn blokojn oni povas faligi enen.",
+        "slot": ""
       }
     ]
   }

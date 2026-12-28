@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "प्रश्न",
-        "description": "प्रयोगकर्ताहरूले जवाफ दिने प्रश्न।"
+        "description": "प्रयोगकर्ताहरूले जवाफ दिने प्रश्न।",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "अनियमित क्रम",
-        "description": "उत्तरहरूलाई गतिशील रूपमा अनियमित क्रममा राख्नुहोस्।"
+        "description": "उत्तरहरूलाई गतिशील रूपमा अनियमित क्रममा राख्नुहोस्।",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "एकल उत्तर",
-        "description": "एउटा मात्र उत्तर दिन दिनुहोस्।"
+        "description": "एउटा मात्र उत्तर दिन दिनुहोस्।",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "उत्तरहरू"
+        "title": "उत्तरहरू",
+        "properties": [
+          {
+            "title": "उत्तर",
+            "property": "label"
+          },
+          {
+            "title": "सही",
+            "description": "यो उत्तर सही हो कि होइन।",
+            "property": "correct"
+          },
+          {
+            "title": "तस्बिर",
+            "description": "यो उत्तरसँग देखाइने तस्बिर।",
+            "property": "image"
+          },
+          {
+            "title": "तस्बिरको वैकल्पिक पाठ",
+            "description": "तस्बिरको वैकल्पिक पाठ।",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "खुम्चिन मिल्ने",
-        "description": "यो प्रश्नलाई खुल्ने र बन्द हुने पङ्क्तिको रूपमा देखाउनुहोस्। एउटा खोल्दा यसको छेउका अन्य खुम्चिन मिल्ने प्रश्नहरू बन्द हुन्छन्।"
+        "description": "यो प्रश्नलाई खुल्ने र बन्द हुने पङ्क्तिको रूपमा देखाउनुहोस्। एउटा खोल्दा यसको छेउका अन्य खुम्चिन मिल्ने प्रश्नहरू बन्द हुन्छन्।",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "खुम्चिएको अवस्थामा सुरु गर्नुहोस्",
-        "description": "खुम्चिन मिल्ने हुँदा, प्रश्न र यसको स्थिति मात्र देखाउने बन्द पङ्क्तिको रूपमा सुरु गर्नुहोस्।"
+        "description": "खुम्चिन मिल्ने हुँदा, प्रश्न र यसको स्थिति मात्र देखाउने बन्द पङ्क्तिको रूपमा सुरु गर्नुहोस्।",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "ग्रेडिङ ढाँचा",
-        "description": "OER Schema: यस मूल्याङ्कनको ग्रेडिङ ढाँचा (जस्तै अङ्क, अक्षर, प्रतिशत, पूर्णता)।"
+        "description": "OER Schema: यस मूल्याङ्कनको ग्रेडिङ ढाँचा (जस्तै अङ्क, अक्षर, प्रतिशत, पूर्णता)।",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "सिकाइ उद्देश्य",
-        "description": "OER Schema: यस मूल्याङ्कनसँग सम्बन्धित सिकाइ उद्देश्य।"
+        "description": "OER Schema: यस मूल्याङ्कनसँग सम्बन्धित सिकाइ उद्देश्य।",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "क्विजको नाम",
-        "description": "विश्लेषण प्रणालीहरूमा xAPI पहिचानका लागि प्रयोग हुने क्विजको नाम।"
+        "description": "विश्लेषण प्रणालीहरूमा xAPI पहिचानका लागि प्रयोग हुने क्विजको नाम।",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "पाठ्यक्रम",
-        "description": "OER Schema: यो मूल्याङ्कन लक्षित पाठ्यक्रम।"
+        "description": "OER Schema: यो मूल्याङ्कन लक्षित पाठ्यक्रम।",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Rinkinio manifestas",
-        "description": "Nutempkite .pptx failą ir jis automatiškai konvertuojamas į skaidrių rinkinį. Laukui priskiriamas gauto deck.json failo kelias."
+        "description": "Nutempkite .pptx failą ir jis automatiškai konvertuojamas į skaidrių rinkinį. Laukui priskiriamas gauto deck.json failo kelias.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Įgarsinimas",
-        "description": "Įrašykite arba įkelkite, ką sakote per kiekvieną skaidrę, su pasirenkamu WebVTT subtitrų failu. Palikite skaidrę tuščią, jei ji savaime aiški."
+        "description": "Įrašykite arba įkelkite, ką sakote per kiekvieną skaidrę, su pasirenkamu WebVTT subtitrų failu. Palikite skaidrę tuščią, jei ji savaime aiški.",
+        "properties": [
+          {
+            "title": "Skaidrė",
+            "property": "title"
+          },
+          {
+            "title": "Garso įrašas",
+            "description": "Įrašykite čia arba įkelkite mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Subtitrų failas (WebVTT)",
+            "description": "Neprivaloma: sinchronizuoti subtitrai iš .vtt failo.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekundės skaidrėse be įgarsinimo",
-        "description": "Kiek laiko skaidrė be įrašo rodoma grojant paskaitai. 10, jei paliekama tuščia."
+        "description": "Kiek laiko skaidrė be įrašo rodoma grojant paskaitai. 10, jei paliekama tuščia.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Įgarsinimo išdėstymas",
         "description": "Kur yra įgarsinimo grotuvas: po skaidre arba šalia jos plačiuose ekranuose ir viso ekrano režimu. Besimokantieji gali tai pakeisti per „Išdėstymas“.",
         "options": {
           "below": "Po skaidre",
           "side": "Šalia skaidrės"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Skaidrių rinkinio ID",
-        "description": "Reikia tik tada, kai puslapyje yra daugiau nei vienas skaidrių rinkinys, kad skaidrių nuorodos išliktų skirtingos"
+        "description": "Reikia tik tada, kai puslapyje yra daugiau nei vienas skaidrių rinkinys, kad skaidrių nuorodos išliktų skirtingos",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Leisti atsisiųsti",
-        "description": "Rodyti originalaus PowerPoint failo atsisiuntimo mygtuką grotuvo valdikliuose"
+        "description": "Rodyti originalaus PowerPoint failo atsisiuntimo mygtuką grotuvo valdikliuose",
+        "property": "downloadable"
       }
     ]
   }

@@ -101,5 +101,14 @@
   "result": "Tembiapokue",
   "noProblems": "Opaite joaju okaguáva ojehechajeýva ombohovái.",
   "noOutsideToCheck": "Ndaipóri joaju okaguáva ojehechajey hag̃ua.",
-  "linkFindingsHint": "Peteĩteĩ kuatiarogue joajúgui ha ñanduti renda kuatiarogue tendágui"
+  "linkFindingsHint": "Peteĩteĩ kuatiarogue joajúgui ha ñanduti renda kuatiarogue tendágui",
+  "needsServer": "Oikotevẽ peteĩ servidor",
+  "recheckLabel": "Ehechajey jey joaju okapegua",
+  "recheckHelp": "Omba'apo kupépe peteĩ tapicha ikatúva ombosako'i ko tenda oipe'a jave. Joaju omba'apova'ekue ha opáva ojehechauka tablero campanilla-pe.",
+  "recheckOff": "Araka'eve",
+  "recheck7": "Arapokõindy ha arapokõindy",
+  "recheck30": "Jasy ha jasy",
+  "recheck90": "Káda 3 jasy",
+  "lastChecked": "Jehechajey pahague {date}",
+  "stoppedOn": "Opyta omba'apógui {date}"
 }

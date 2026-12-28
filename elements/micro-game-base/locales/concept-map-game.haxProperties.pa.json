@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "ਮਿਸ਼ਨ ਦਾ ਸਿਰਲੇਖ"
+        "title": "ਮਿਸ਼ਨ ਦਾ ਸਿਰਲੇਖ",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "ਮਿਸ਼ਨ",
-        "description": "ਸ਼ੁਰੂਆਤੀ ਸਕਰੀਨ ਉੱਤੇ ਦਿਖਾਇਆ ਜਾਣ ਵਾਲਾ ਪ੍ਰੌਂਪਟ। ਖਿਡਾਰੀ ਨੂੰ ਦੱਸੋ ਕਿ ਇਹ ਸਫ਼ਰ ਕਿਸ ਲਈ ਹੈ।"
+        "description": "ਸ਼ੁਰੂਆਤੀ ਸਕਰੀਨ ਉੱਤੇ ਦਿਖਾਇਆ ਜਾਣ ਵਾਲਾ ਪ੍ਰੌਂਪਟ। ਖਿਡਾਰੀ ਨੂੰ ਦੱਸੋ ਕਿ ਇਹ ਸਫ਼ਰ ਕਿਸ ਲਈ ਹੈ।",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "ਸੰਕਲਪ",
-        "description": "ਹਰ ਸੰਕਲਪ ਨਕਸ਼ੇ ਉੱਤੇ ਇੱਕ ਟਾਈਲ ਹੈ।"
+        "description": "ਹਰ ਸੰਕਲਪ ਨਕਸ਼ੇ ਉੱਤੇ ਇੱਕ ਟਾਈਲ ਹੈ।",
+        "properties": [
+          {
+            "title": "ਨਾਮ",
+            "property": "label"
+          },
+          {
+            "title": "ਟਾਈਲ ਦੇ ਅੱਖਰ",
+            "description": "ਟਾਈਲ 'ਤੇ ਵੱਧ ਤੋਂ ਵੱਧ 3 ਅੱਖਰ। ਪਹਿਲਾ ਅੱਖਰ ਵਰਤਣ ਲਈ ਖਾਲੀ ਛੱਡੋ।",
+            "property": "glyph"
+          },
+          {
+            "title": "ਲੱਭ ਲੈਣ ਤੋਂ ਬਾਅਦ ਦਿਖਾਇਆ ਜਾਣ ਵਾਲਾ ਛੋਟਾ ਵਾਕੰਸ਼",
+            "property": "link"
+          },
+          {
+            "title": "ਇਹ ਕੀ ਹੈ",
+            "description": "ਪਾਤਰ ਦੇ ਇਸਨੂੰ ਛੂਹਣ 'ਤੇ ਦਿਖਾਏ ਜਾਣ ਵਾਲੇ ਇੱਕ ਜਾਂ ਦੋ ਵਾਕ।",
+            "property": "text"
+          },
+          {
+            "title": "ਹੋਰ ਜਾਣੋ ਲਿੰਕ",
+            "description": "ਵਿਕਲਪਿਕ। https:// ਜਾਂ / ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਵੈੱਬ ਪਤਾ",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "ਵਿਚਕਾਰਲਾ ਲੇਬਲ",
-        "description": "ਉਹ ਵਿਚਾਰ ਜੋ ਸਾਰੇ ਸੰਕਲਪ ਮਿਲ ਕੇ ਬਣਾਉਂਦੇ ਹਨ।"
+        "description": "ਉਹ ਵਿਚਾਰ ਜੋ ਸਾਰੇ ਸੰਕਲਪ ਮਿਲ ਕੇ ਬਣਾਉਂਦੇ ਹਨ।",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "ਖੇਡ ਤੋਂ ਬਾਅਦ",
-        "description": "ਚੋਣਵਾਂ। ਸਮਾਪਤੀ ਪੈਨਲ ਵਿੱਚ ਪ੍ਰੌਂਪਟ ਕਾਪੀ ਕਰਨ ਵਾਲੇ ਡੱਬੇ ਦੀ ਥਾਂ ਤੁਹਾਡੀ ਆਪਣੀ ਸਮੱਗਰੀ ਰੱਖਦਾ ਹੈ, ਜਿਵੇਂ ਅਗਲਾ ਕਦਮ ਜਾਂ ਲਿੰਕ।"
+        "description": "ਚੋਣਵਾਂ। ਸਮਾਪਤੀ ਪੈਨਲ ਵਿੱਚ ਪ੍ਰੌਂਪਟ ਕਾਪੀ ਕਰਨ ਵਾਲੇ ਡੱਬੇ ਦੀ ਥਾਂ ਤੁਹਾਡੀ ਆਪਣੀ ਸਮੱਗਰੀ ਰੱਖਦਾ ਹੈ, ਜਿਵੇਂ ਅਗਲਾ ਕਦਮ ਜਾਂ ਲਿੰਕ।",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "ਖੇਡ ਤੋਂ ਬਾਅਦ ਵਾਧੂ ਬਟਨ",
-        "description": "ਚੋਣਵਾਂ। ਸਮਾਪਤੀ ਪੈਨਲ ਵਿੱਚ ਦੁਬਾਰਾ ਖੇਡੋ ਦੇ ਕੋਲ ਦਿਖਾਏ ਜਾਣ ਵਾਲੇ ਬਟਨ ਜਾਂ ਲਿੰਕ।"
+        "description": "ਚੋਣਵਾਂ। ਸਮਾਪਤੀ ਪੈਨਲ ਵਿੱਚ ਦੁਬਾਰਾ ਖੇਡੋ ਦੇ ਕੋਲ ਦਿਖਾਏ ਜਾਣ ਵਾਲੇ ਬਟਨ ਜਾਂ ਲਿੰਕ।",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "ਪਾਤਰ ਸੀਡ",
-        "description": "ਕੋਈ ਵੀ ਟੈਕਸਟ। ਇੱਕੋ ਸੀਡ ਹਮੇਸ਼ਾ ਇੱਕੋ ਪਾਤਰ ਬਣਾਉਂਦਾ ਹੈ। ਇਹ ਉਹੀ ਸੀਡ ਹੈ ਜੋ HAX ਅਵਤਾਰ ਵਰਤਦਾ ਹੈ।"
+        "description": "ਕੋਈ ਵੀ ਟੈਕਸਟ। ਇੱਕੋ ਸੀਡ ਹਮੇਸ਼ਾ ਇੱਕੋ ਪਾਤਰ ਬਣਾਉਂਦਾ ਹੈ। ਇਹ ਉਹੀ ਸੀਡ ਹੈ ਜੋ HAX ਅਵਤਾਰ ਵਰਤਦਾ ਹੈ।",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "ਸਾਈਨ ਇਨ ਕੀਤੇ ਵਿਅਕਤੀ ਦਾ ਪਾਤਰ ਵਰਤੋ",
-        "description": "ਜਦੋਂ ਕੋਈ HAX ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਪਾਤਰ ਉਸ ਦੇ ਆਪਣੇ ਅਵਤਾਰ ਵਰਗਾ ਦਿਸਦਾ ਹੈ। ਬਾਕੀ ਸਾਰੇ ਉੱਪਰਲਾ ਸੀਡ ਦੇਖਦੇ ਹਨ।"
+        "description": "ਜਦੋਂ ਕੋਈ HAX ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਪਾਤਰ ਉਸ ਦੇ ਆਪਣੇ ਅਵਤਾਰ ਵਰਗਾ ਦਿਸਦਾ ਹੈ। ਬਾਕੀ ਸਾਰੇ ਉੱਪਰਲਾ ਸੀਡ ਦੇਖਦੇ ਹਨ।",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "ਪਾਤਰ ਦੀ ਟੋਪੀ",
         "options": {
           "none": "ਕੋਈ ਨਹੀਂ",
@@ -62,37 +86,38 @@
           "party": "ਪਾਰਟੀ",
           "pirate": "ਸਮੁੰਦਰੀ ਡਾਕੂ",
           "watermelon": "ਤਰਬੂਜ਼"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "ਸਮਾਪਤੀ ਦਾ ਸਿਰਲੇਖ"
+        "title": "ਸਮਾਪਤੀ ਦਾ ਸਿਰਲੇਖ",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "ਸਮਾਪਤੀ ਸੁਨੇਹਾ"
+        "title": "ਸਮਾਪਤੀ ਸੁਨੇਹਾ",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "ਪ੍ਰੌਂਪਟ ਤੋਂ ਉੱਪਰਲੀ ਸਤਰ",
-        "description": "ਮੂਲ ਸਤਰ ਲਈ ਖਾਲੀ ਛੱਡੋ।"
+        "description": "ਮੂਲ ਸਤਰ ਲਈ ਖਾਲੀ ਛੱਡੋ।",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "ਕਾਪੀ ਕਰਨ ਵਾਲਾ ਪ੍ਰੌਂਪਟ",
-        "description": "ਸਮਾਪਤੀ ਪੈਨਲ ਵਿੱਚ ਕਾਪੀ ਬਟਨ ਨਾਲ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ। ਡੱਬੇ ਨੂੰ ਲੁਕਾਉਣ ਲਈ ਇਸ ਨੂੰ ਖਾਲੀ ਕਰੋ।"
+        "description": "ਸਮਾਪਤੀ ਪੈਨਲ ਵਿੱਚ ਕਾਪੀ ਬਟਨ ਨਾਲ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ। ਡੱਬੇ ਨੂੰ ਲੁਕਾਉਣ ਲਈ ਇਸ ਨੂੰ ਖਾਲੀ ਕਰੋ।",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "ਖੇਡ ਦਾ ਨਾਮ",
-        "description": "ਤਰੱਕੀ ਦੀਆਂ ਘਟਨਾਵਾਂ ਅਤੇ OER Schema ਮਾਰਕਅੱਪ ਵਿੱਚ ਇਸ ਖੇਡ ਨੂੰ ਨਾਮ ਦਿੰਦਾ ਹੈ।"
+        "description": "ਤਰੱਕੀ ਦੀਆਂ ਘਟਨਾਵਾਂ ਅਤੇ OER Schema ਮਾਰਕਅੱਪ ਵਿੱਚ ਇਸ ਖੇਡ ਨੂੰ ਨਾਮ ਦਿੰਦਾ ਹੈ।",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ਖੇਡ ਆਈਡੀ",
-        "description": "ਚੋਣਵਾਂ। ਤਰੱਕੀ ਦੀਆਂ ਘਟਨਾਵਾਂ ਵਿੱਚ ਇਸ ਖੇਡ ਨੂੰ ਪੰਨੇ ਦੀਆਂ ਹੋਰ ਖੇਡਾਂ ਤੋਂ ਵੱਖ ਕਰਦਾ ਹੈ।"
+        "description": "ਚੋਣਵਾਂ। ਤਰੱਕੀ ਦੀਆਂ ਘਟਨਾਵਾਂ ਵਿੱਚ ਇਸ ਖੇਡ ਨੂੰ ਪੰਨੇ ਦੀਆਂ ਹੋਰ ਖੇਡਾਂ ਤੋਂ ਵੱਖ ਕਰਦਾ ਹੈ।",
+        "property": "gameId"
       }
     ]
   }

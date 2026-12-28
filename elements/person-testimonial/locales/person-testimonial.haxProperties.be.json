@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Выява",
-        "description": "Дадаць выяву да водгуку."
+        "description": "Дадаць выяву да водгуку.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Поўнае імя",
-        "description": "Імя чалавека, які дае водгук."
+        "description": "Імя чалавека, які дае водгук.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Пасада",
-        "description": "Пасада чалавека."
+        "description": "Пасада чалавека.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Цытата",
-        "description": "Цытата аўтара водгуку."
+        "description": "Цытата аўтара водгуку.",
+        "slot": ""
+      },
+      {
+        "title": "Зоркі",
+        "description": "Колькі зорак паставіў чалавек, ад 1 да 5. Пакіньце пустым, каб не паказваць.",
+        "property": "rating"
+      },
+      {
+        "title": "Адкуль гэта",
+        "description": "Сайт або выданне, адкуль узята цытата.",
+        "property": "source"
+      },
+      {
+        "title": "Спасылка на арыгінал",
+        "description": "Адрас, дзе цытата была ўпершыню апублікавана.",
+        "property": "link"
       }
     ]
   }

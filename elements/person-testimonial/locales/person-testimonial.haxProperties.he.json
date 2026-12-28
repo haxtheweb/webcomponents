@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "תמונה",
-        "description": "הוספת תמונה להמלצה."
+        "description": "הוספת תמונה להמלצה.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "שם מלא",
-        "description": "שם האדם הנותן את ההמלצה."
+        "description": "שם האדם הנותן את ההמלצה.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "תפקיד או תואר משרה",
-        "description": "התפקיד או תואר המשרה של האדם."
+        "description": "התפקיד או תואר המשרה של האדם.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "ציטוט",
-        "description": "ציטוט מכותב ההמלצה."
+        "description": "ציטוט מכותב ההמלצה.",
+        "slot": ""
+      },
+      {
+        "title": "כוכבים",
+        "description": "הכוכבים שהאדם נתן, מ-1 עד 5. השאירו ריק כדי לא להציג.",
+        "property": "rating"
+      },
+      {
+        "title": "מאיפה זה הגיע",
+        "description": "האתר או העיתון שממנו לקוח הציטוט.",
+        "property": "source"
+      },
+      {
+        "title": "קישור למקור",
+        "description": "הכתובת של הציטוט במקום שבו פורסם לראשונה.",
+        "property": "link"
       }
     ]
   }

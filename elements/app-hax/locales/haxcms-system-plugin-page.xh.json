@@ -36,5 +36,9 @@
   "close": "Vala",
   "levelInfo": "Ulwazi",
   "levelWarn": "Isilumkiso",
-  "levelError": "Impazamo"
+  "levelError": "Impazamo",
+  "leaveTitle": "Uyahamba notshintsho olungagcinwanga?",
+  "leaveText": "Oko ukutshintshileyo kule sikrini akugcinwanga.",
+  "stay": "Hlala",
+  "discardAndLeave": "Lahla iinguqu"
 }

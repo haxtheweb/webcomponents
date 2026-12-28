@@ -56,8 +56,19 @@
   "folderFlagged": "Arowhai",
   "folderFlaggedLabel": "ngā whārangi kāore i roto i tētahi kōpaki whai ingoa",
   "noFolders": "Kāore anō he whārangi hei whakarōpū.",
-  "laterTitle": "Ā muri ake, me tētahi kaiwhakarato kitenga ā-tūmau",
-  "laterHistory": "Ngā hua kua tiakina me te hītori",
-  "laterSchedule": "Ngā matawai anō kua whakaritea",
-  "laterCli": "Taua pūrongo anō mai i te raina tono"
+  "laterTitle": "Ā muri ake",
+  "laterHistory": "Ngā matawai o mua",
+  "laterSchedule": "Te matawai anō i a ia anō",
+  "laterCli": "Taua pūrongo anō mai i te raina tono",
+  "needsServer": "E hiahia tūmau ana",
+  "pastScans": "Ngā matawai o mua",
+  "pastScansHint": "Ngā tapeke o ia matawai pae katoa, kotahi i te rā",
+  "measureScore": "Hauora pae",
+  "measureFix": "Arowhai whārangi: hei whakatika",
+  "rescanLabel": "Matawai anō",
+  "rescanHelp": "Ka rere i muri ina huakina e tētahi tēnei pae hei whakatika, ā, kua pēnei rawa te tawhito o te matawai whakamutunga.",
+  "rescanOff": "Ina pātai ahau anake",
+  "rescanDay": "Whai muri i te kotahi rā",
+  "rescanWeek": "Whai muri i te kotahi wiki",
+  "rescanMonth": "Whai muri i ngā rā 30"
 }

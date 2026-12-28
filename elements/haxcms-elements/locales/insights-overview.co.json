@@ -56,8 +56,19 @@
   "folderFlagged": "Verificà",
   "folderFlaggedLabel": "pagine micca in un cartulare numinatu",
   "noFolders": "Ancu nisuna pagina à aggruppà.",
-  "laterTitle": "Più tardi, cù un fornitore d'analisi da u latu di u servitore",
-  "laterHistory": "Risultati arregistrati è storia",
-  "laterSchedule": "Analisi pianificate",
-  "laterCli": "U listessu raportu da a linea di cumandu"
+  "laterTitle": "Più tardi",
+  "laterHistory": "Analisi passate",
+  "laterSchedule": "Analizà torna da per sè",
+  "laterCli": "U listessu raportu da a linea di cumandu",
+  "needsServer": "Richiede un servitore",
+  "pastScans": "Analisi passate",
+  "pastScansHint": "I totali di ogni analisi di u situ sanu, una per ghjornu",
+  "measureScore": "Salute di u situ",
+  "measureFix": "Verificazione di e pagine: da accuncià",
+  "rescanLabel": "Analizà torna",
+  "rescanHelp": "Gira in sfondulu quandu qualchissia apre stu situ per mudificallu è l’ultima analisi hè cusì vechja.",
+  "rescanOff": "Solu quandu u dumandu",
+  "rescanDay": "Dopu un ghjornu",
+  "rescanWeek": "Dopu una settimana",
+  "rescanMonth": "Dopu 30 ghjorni"
 }

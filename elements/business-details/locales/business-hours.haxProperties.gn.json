@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ñemuha aravo",
+    "description": "Ojepe'ápa ko'ág̃a, ha arapokõindy. Osegui bloque Ñemuha mba'emimi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Moakãha",
+        "description": "Ojehechauka aravo ári.",
+        "property": "heading"
+      },
+      {
+        "title": "Ojepe'a térã oñemboty ko'ág̃a añoite",
+        "description": "Eheja arapokõindy okápe.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

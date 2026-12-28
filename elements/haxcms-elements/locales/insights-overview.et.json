@@ -56,8 +56,19 @@
   "folderFlagged": "Kontrolli",
   "folderFlaggedLabel": "lehed, mis pole nimega kaustas",
   "noFolders": "Pole veel lehti, mida rühmitada.",
-  "laterTitle": "Hiljem, serveripoolse ülevaadete pakkujaga",
-  "laterHistory": "Salvestatud tulemused ja ajalugu",
-  "laterSchedule": "Ajastatud korduvskannimised",
-  "laterCli": "Sama aruanne käsurealt"
+  "laterTitle": "Hiljem",
+  "laterHistory": "Varasemad skannimised",
+  "laterSchedule": "Ise uuesti skannimine",
+  "laterCli": "Sama aruanne käsurealt",
+  "needsServer": "Vajab serverit",
+  "pastScans": "Varasemad skannimised",
+  "pastScansHint": "Iga kogu saidi skannimise koondarvud, üks päevas",
+  "measureScore": "Saidi tervis",
+  "measureFix": "Lehtede kontroll: parandada",
+  "rescanLabel": "Skanni uuesti",
+  "rescanHelp": "Käivitub taustal, kui keegi avab saidi muutmiseks ja viimane skannimine on nii vana.",
+  "rescanOff": "Ainult siis, kui palun",
+  "rescanDay": "Päeva pärast",
+  "rescanWeek": "Nädala pärast",
+  "rescanMonth": "30 päeva pärast"
 }

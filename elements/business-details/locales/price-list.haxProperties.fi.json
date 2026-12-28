@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Hinnasto",
+    "description": "Tuotteet ja hinnat, aseteltuna kuin painettu ruokalista."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Otsikko",
+        "description": "Tämän luettelon osan nimi, esim. Pizzat.",
+        "property": "heading"
+      },
+      {
+        "title": "Rivi otsikon alla",
+        "description": "Jotakin, mikä koskee kaikkea luettelossa, esim. Kaikki pizzat ovat 14 tuuman kokoisia.",
+        "property": "intro"
+      },
+      {
+        "title": "Sarakkeet",
+        "description": "Kaksi saraketta leveillä näytöillä.",
+        "options": {
+          "1": "Yksi",
+          "2": "Kaksi"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

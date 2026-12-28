@@ -8,5 +8,18 @@
   "search": "శోధించు",
   "toggleDarkMode": "డార్క్ మోడ్‌ను టోగుల్ చేయి",
   "pageNavigation": "పేజీ నావిగేషన్",
-  "lastUpdated": "చివరిగా నవీకరించబడింది"
+  "lastUpdated": "చివరిగా నవీకరించబడింది",
+  "viewFullPhoto": "పూర్తి ఫోటో చూడండి",
+  "moreFrom": "{title} నుండి మరిన్ని",
+  "filterLinks": "లింక్‌లను ఫిల్టర్ చేయండి",
+  "noMatches": "సరిపోయే లింక్‌లు లేవు.",
+  "slideLeft": "మునుపటి స్లయిడ్",
+  "slideRight": "తదుపరి స్లయిడ్",
+  "slideUp": "ఒక స్థాయి పైకి",
+  "slideDown": "ఒక స్థాయి కిందికి",
+  "slideCount": "స్లయిడ్ {at} / {of}",
+  "linkedFrom": "ఇక్కడి నుండి లింక్ చేయబడింది",
+  "linksTo": "వీటికి లింక్ చేస్తుంది",
+  "noLinks": "ఇంకా ఏమీ లేదు.",
+  "connections": "అనుసంధానాలు"
 }

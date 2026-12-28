@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Տերմին",
-        "description": "Բառը կամ արտահայտությունը, որի վրա ընթերցողները սեղմում են՝ դրա սահմանումը տեսնելու համար։"
+        "description": "Բառը կամ արտահայտությունը, որի վրա ընթերցողները սեղմում են՝ դրա սահմանումը տեսնելու համար։",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Սահմանում",
-        "description": "Տերմինի վրա սեղմելիս ցուցադրվող սահմանումը։"
+        "description": "Տերմինի վրա սեղմելիս ցուցադրվող սահմանումը։",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Թռուցիկ",
-        "description": "Ցուցադրել սահմանումը թռուցիկում՝ տեքստի մեջ ցուցադրելու փոխարեն։"
+        "description": "Ցուցադրել սահմանումը թռուցիկում՝ տեքստի մեջ ցուցադրելու փոխարեն։",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Հղումներ",
-        "description": "Այս տերմինի հետ կապված լրացուցիչ հղումների ցանկ։"
+        "description": "Այս տերմինի հետ կապված լրացուցիչ հղումների ցանկ։",
+        "properties": [
+          {
+            "title": "Հղման վերնագիր",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

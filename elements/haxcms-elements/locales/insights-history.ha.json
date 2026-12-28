@@ -1,0 +1,11 @@
+{
+  "noScans": "Babu binciken da aka ajiye tukuna. Bincika gidan yanar gizon gaba ɗaya don ajiye na farko.",
+  "oneScan": "An ajiye binciken farko {date}. Canje-canje suna bayyana bayan bincike a wata rana.",
+  "since": "tun {date}",
+  "noChange": "Babu canji",
+  "better": "ya fi kyau",
+  "worse": "ya fi muni",
+  "table": "Kowane binciken da aka ajiye",
+  "tableRecent": "Bincike {n} na ƙarshe da aka ajiye",
+  "date": "Kwanan wata"
+}

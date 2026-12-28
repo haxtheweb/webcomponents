@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Frage",
-        "description": "Frage, auf die Benutzer antworten sollen."
+        "description": "Frage, auf die Benutzer antworten sollen.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Zufällige Reihenfolge",
-        "description": "Antworten dynamisch mischen."
+        "description": "Antworten dynamisch mischen.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Einzelne Antwort",
-        "description": "Nur eine Antwort zulassen."
+        "description": "Nur eine Antwort zulassen.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Antworten"
+        "title": "Antworten",
+        "properties": [
+          {
+            "title": "Antwort",
+            "property": "label"
+          },
+          {
+            "title": "Richtig",
+            "description": "Ob diese Antwort richtig ist.",
+            "property": "correct"
+          },
+          {
+            "title": "Bild",
+            "description": "Bild, das mit dieser Antwort angezeigt wird.",
+            "property": "image"
+          },
+          {
+            "title": "Alt-Text des Bildes",
+            "description": "Alternativtext für das Bild.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Einklappbar",
-        "description": "Zeigt diese Frage als Zeile an, die sich öffnen und schließen lässt. Das Öffnen einer Frage schließt die anderen einklappbaren Fragen daneben."
+        "description": "Zeigt diese Frage als Zeile an, die sich öffnen und schließen lässt. Das Öffnen einer Frage schließt die anderen einklappbaren Fragen daneben.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Eingeklappt starten",
-        "description": "Wenn einklappbar, wird zunächst eine geschlossene Zeile angezeigt, die nur die Frage und ihren Status enthält."
+        "description": "Wenn einklappbar, wird zunächst eine geschlossene Zeile angezeigt, die nur die Frage und ihren Status enthält.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bewertungsformat",
-        "description": "OER Schema: Bewertungsformat für diese Prüfung (z. B. Punkte, Buchstabe, Prozent, Abschluss)."
+        "description": "OER Schema: Bewertungsformat für diese Prüfung (z. B. Punkte, Buchstabe, Prozent, Abschluss).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lernziel",
-        "description": "OER Schema: Mit dieser Prüfung verknüpftes Lernziel."
+        "description": "OER Schema: Mit dieser Prüfung verknüpftes Lernziel.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Name des Quiz",
-        "description": "Quizname zur xAPI-Identifizierung in Analysesystemen."
+        "description": "Quizname zur xAPI-Identifizierung in Analysesystemen.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: Kurs, für den diese Prüfung vorgesehen ist."
+        "description": "OER Schema: Kurs, für den diese Prüfung vorgesehen ist.",
+        "property": "forCourse"
       }
     ]
   }

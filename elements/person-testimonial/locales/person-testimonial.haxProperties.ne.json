@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "तस्बिर",
-        "description": "प्रशंसापत्रमा तस्बिर थप्नुहोस्।"
+        "description": "प्रशंसापत्रमा तस्बिर थप्नुहोस्।",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "पूरा नाम",
-        "description": "प्रशंसापत्र दिने व्यक्तिको नाम।"
+        "description": "प्रशंसापत्र दिने व्यक्तिको नाम।",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "पद वा कामको पदनाम",
-        "description": "व्यक्तिको पद वा कामको पदनाम।"
+        "description": "व्यक्तिको पद वा कामको पदनाम।",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "उद्धरण",
-        "description": "प्रशंसापत्रका लेखकको उद्धरण।"
+        "description": "प्रशंसापत्रका लेखकको उद्धरण।",
+        "slot": ""
+      },
+      {
+        "title": "तारा",
+        "description": "व्यक्तिले दिएका तारा, १ देखि ५ सम्म। नभए खाली छोड्नुहोस्।",
+        "property": "rating"
+      },
+      {
+        "title": "यो कहाँबाट आयो",
+        "description": "उद्धरण लिइएको साइट वा पत्रिका।",
+        "property": "source"
+      },
+      {
+        "title": "मूल स्रोतको लिङ्क",
+        "description": "उद्धरण पहिलो पटक पोस्ट गरिएको ठेगाना।",
+        "property": "link"
       }
     ]
   }

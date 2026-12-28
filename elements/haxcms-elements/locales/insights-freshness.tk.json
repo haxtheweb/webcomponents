@@ -87,5 +87,13 @@
   "remindersText": "{days} günüň dowamynda degilmedik sahypalar üçin ýatlatmalar.",
   "remindersTextYear": "Bir ýylyň dowamynda degilmedik sahypalar üçin ýatlatmalar.",
   "timelineDatesHint": "Her sahypanyň haçan döredilendigi we soňky gezek üýtgedilendigi boýunça",
-  "noDatedChanges": "Senesi bolan üýtgeşme entek ýok"
+  "noDatedChanges": "Senesi bolan üýtgeşme entek ýok",
+  "needsServer": "Serwer talap edýär",
+  "remindersHelp": "Çap edilen sahypalar şunça wagtlap ýatda saklanmasa, iş stoluňyzdaky jaň size habar berýär.",
+  "remindLabel": "Şunça wagtlap saklanmadyk sahypalary ýatlat",
+  "remindOff": "Hiç haçan",
+  "remind90": "3 aý",
+  "remind180": "6 aý",
+  "remind365": "Bir ýyl",
+  "remind730": "2 ýyl"
 }

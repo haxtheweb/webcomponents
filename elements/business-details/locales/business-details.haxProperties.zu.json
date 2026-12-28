@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Imininingwane yebhizinisi",
+    "description": "Amahora, ikheli, ifoni nesixhumanisi soku-oda sebhizinisi elincane. Yibeke onyaweni lwekhasi kanye futhi ivela kuwo wonke amakhasi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Igama lebhizinisi",
+        "description": "Igama elisesibonakalisweni.",
+        "property": "name"
+      },
+      {
+        "title": "Uhlobo lwebhizinisi",
+        "description": "Itshela izinjini zokusesha ukuthi yini.",
+        "options": {
+          "LocalBusiness": "Ibhizinisi lasendaweni",
+          "Restaurant": "Indawo yokudlela",
+          "CafeOrCoffeeShop": "Ikhefi noma isitolo sekhofi",
+          "Bakery": "Ibhikawozi",
+          "BarOrPub": "Ibha noma ithaveni",
+          "Store": "Isitolo",
+          "HairSalon": "Isaluni noma umgundi wezinwele",
+          "AutoRepair": "Ukulungiswa kwezimoto",
+          "ExerciseGym": "Ijimu noma istudiyo",
+          "HomeAndConstructionBusiness": "Amasevisi asekhaya",
+          "ProfessionalService": "Isevisi yobungcweti"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Amahora okuvula",
+        "description": "Izinsuku, bese kuba izikhathi, nge-semicolon phakathi kokufakiwe: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Sebenzisa ukhefana uma kuvulwa kabili ngosuku.",
+        "property": "hours"
+      },
+      {
+        "title": "Umkhawulo wesikhathi",
+        "description": "Lapho amahora agcinwa khona, njenge-America/New_York. Isetshenziselwa ukusho ukuthi kuvuliwe yini manje.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Ifoni",
+        "description": "Iboniswa njengoba ibhaliwe, futhi iyashaya uma ithintwa.",
+        "property": "phone"
+      },
+      {
+        "title": "I-imeyili",
+        "description": "Ikheli abantu abangabhalela kulo.",
+        "property": "email"
+      },
+      {
+        "title": "Ikheli lomgwaqo",
+        "description": "Inombolo nomgwaqo.",
+        "property": "street"
+      },
+      {
+        "title": "Idolobha",
+        "description": "Idolobhana noma idolobha.",
+        "property": "city"
+      },
+      {
+        "title": "Isifundazwe",
+        "description": "Njengoba libhalwa emeyilini.",
+        "property": "region"
+      },
+      {
+        "title": "Ikhodi yeposi",
+        "description": "I-ZIP noma ikhodi yeposi.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Isixhumanisi soku-oda noma sokubhukha",
+        "description": "Lapho abantu be-oda, begodla noma bebhukha khona.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Umbhalo wenkinobho yoku-oda",
+        "description": "Njengokuthi Oda ku-inthanethi noma Bhukha itafula.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Isixhumanisi sokubuyekeza",
+        "description": "Lapho abantu befunda futhi beshiye khona ukubuyekeza ngawe, njengekhasi lakho ku-Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Isayithi lokubuyekeza",
+        "description": "Libizwa ngani lelo sayithi, njenge-Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

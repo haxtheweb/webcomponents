@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Fråga",
-        "description": "Fråga som användarna ska svara på."
+        "description": "Fråga som användarna ska svara på.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Påstående",
-        "description": "Påstående som omvandlas till interaktionen markera orden."
+        "description": "Påstående som omvandlas till interaktionen markera orden.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Svar"
+        "title": "Svar",
+        "properties": [
+          {
+            "title": "Rätt",
+            "description": "Är detta rätt",
+            "property": "correct"
+          },
+          {
+            "title": "Svar",
+            "property": "label"
+          },
+          {
+            "title": "Feedback, markerad",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Feedback, inte markerad",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Hopfällbar",
-        "description": "Visa den här frågan som en rad som öppnas och stängs. När du öppnar en stängs de andra hopfällbara frågorna bredvid."
+        "description": "Visa den här frågan som en rad som öppnas och stängs. När du öppnar en stängs de andra hopfällbara frågorna bredvid.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Börja hopfälld",
-        "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status."
+        "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bedömningsformat",
-        "description": "OER Schema: bedömningsformat för den här bedömningen (t.ex. poäng, betyg, procent, slutförande)."
+        "description": "OER Schema: bedömningsformat för den här bedömningen (t.ex. poäng, betyg, procent, slutförande).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lärandemål",
-        "description": "OER Schema: lärandemål som hör till den här bedömningen."
+        "description": "OER Schema: lärandemål som hör till den här bedömningen.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Quizets namn",
-        "description": "Quiznamn som skickas med för att identifiera objektet i xAPI-drivna miljöer"
+        "description": "Quiznamn som skickas med för att identifiera objektet i xAPI-drivna miljöer",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs som den här bedömningen är avsedd för."
+        "description": "OER Schema: kurs som den här bedömningen är avsedd för.",
+        "property": "forCourse"
       }
     ]
   }

@@ -1,0 +1,15 @@
+{
+  "hours": "Öffnungszeiten",
+  "visit": "Besuch uns",
+  "contact": "Kontakt",
+  "openUntil": "Geöffnet bis {time}",
+  "opensToday": "Geschlossen, öffnet um {time}",
+  "opensTomorrow": "Geschlossen, öffnet morgen um {time}",
+  "opensOn": "Geschlossen, öffnet {day} um {time}",
+  "closed": "Geschlossen",
+  "getDirections": "Route anzeigen",
+  "mapOf": "Karte von {place}",
+  "nothingYet": "Füge dieser Seite oder der Fußzeile einen Block „Geschäftsdaten“ hinzu, dann erscheinen die Angaben hier.",
+  "readReviews": "Lies unsere Bewertungen",
+  "readReviewsOn": "Lies unsere Bewertungen auf {site}"
+}

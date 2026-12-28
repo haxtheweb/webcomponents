@@ -2,6 +2,7 @@
   "keyNumbers": "Chiffres clés",
   "flow": "Déroulé",
   "flowNote": "des cinq parties, sur {n} leçons",
+  "flowNoteOne": "des cinq parties, sur 1 leçon",
   "cadences": "Leçons qui concluent",
   "cadencesNote": "se terminent sur une cadence parfaite",
   "rests": "Silences",

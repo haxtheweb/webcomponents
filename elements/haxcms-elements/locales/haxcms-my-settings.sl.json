@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Zavržem spremembe lika?",
   "discardCharacterMessage": "Vaš lik ima neshranjene spremembe. Če zaprete zdaj, ostane, kot je bil.",
   "discardChanges": "Zavrzi spremembe",
-  "keepEditing": "Nadaljuj z urejanjem"
+  "keepEditing": "Nadaljuj z urejanjem",
+  "language": "Jezik",
+  "workbenchLanguage": "Jezik delovne mize",
+  "languageHelp": "Delovna miza uporablja jezik vašega brskalnika, razen če tukaj izberete drugega. Vsako spletišče ohrani svoj jezik, nastavljen v njegovih nastavitvah SEO.",
+  "languageFollowing": "Po jeziku vašega brskalnika.",
+  "useBrowserLanguage": "Uporabi jezik mojega brskalnika"
 }

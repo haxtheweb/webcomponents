@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Izenburua"
+        "title": "Izenburua",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Hasiera-data"
+        "title": "Hasiera-data",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Amaiera-data (aukerakoa)"
+        "title": "Amaiera-data (aukerakoa)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Lotutako trebetasunak",
-        "description": "Hautatu + botoia trebetasunak gehitzen hasteko"
+        "description": "Hautatu + botoia trebetasunak gehitzen hasteko",
+        "properties": [
+          {
+            "title": "Trebetasuna",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

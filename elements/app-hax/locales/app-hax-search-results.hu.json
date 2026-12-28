@@ -6,6 +6,9 @@
   "next": "Következő",
   "nextSites": "Következő webhelyek",
   "viewNextSites": "Következő webhelyek megtekintése a körhintában",
+  "sitesShown": "Megjelenített webhelyek: {count}",
+  "sitesFailed": "Nem sikerült betölteni a webhelyeit.",
+  "tryAgain": "Próbálja újra",
   "noResults": "Nincs találat",
   "noResultsCreateNewSite": "Nincs találat, hozz létre új webhelyet!",
   "noArchivedSites": "Nincsenek archivált webhelyek"

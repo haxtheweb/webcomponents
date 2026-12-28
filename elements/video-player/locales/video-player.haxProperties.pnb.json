@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "ذریعہ",
-        "description": "ایس میڈیا دا URL۔"
+        "description": "ایس میڈیا دا URL۔",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "سرناواں",
-        "description": "ویڈیو تھلے وکھایا سرناواں۔"
+        "description": "ویڈیو تھلے وکھایا سرناواں۔",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "پوسٹر تصویر",
-        "description": "پوسٹر تصویر دا URL۔"
+        "description": "پوسٹر تصویر دا URL۔",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "بند کیپشن",
+        "description": "کیپشن فائل دا URL۔ ہور بولیاں پان لئی، ایہنوں صاف کرو، ویڈیو فیر چنو تے ٹیکسٹ ٹریکس وچ ہر فائل لکھو۔",
+        "property": "track"
+      },
+      {
         "title": "ٹیکسٹ ٹریک",
-        "description": "ویڈیو لئی کیپشن، سب ٹائٹل، تفصیلاں تے ہور ٹیکسٹ ٹریک۔"
+        "description": "ویڈیو لئی کیپشن، سب ٹائٹل، تفصیلاں تے ہور ٹیکسٹ ٹریک۔",
+        "properties": [
+          {
+            "title": "ٹریک فائل",
+            "description": "ٹریک فائل دا URL (WebVTT فارمیٹ)۔",
+            "property": "src"
+          },
+          {
+            "title": "لیبل",
+            "description": "ٹریک دا لیبل (جیویں 'انگریزی'، 'ہسپانوی'، 'آڈیو تفصیل')۔",
+            "property": "label"
+          },
+          {
+            "title": "بولی دا کوڈ",
+            "description": "دو حرفی بولی کوڈ (جیویں 'en'، 'es'، 'fr')۔",
+            "property": "srclang"
+          },
+          {
+            "title": "ٹریک دی قسم",
+            "description": "ٹیکسٹ ٹریک دی قسم۔",
+            "options": {
+              "subtitles": "سب ٹائٹل",
+              "captions": "کیپشن",
+              "descriptions": "تفصیلاں",
+              "chapters": "باب",
+              "metadata": "میٹا ڈیٹا"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "شروع ویلا",
-        "description": "ویڈیو کسے خاص ویلے توں شروع کرو (سیکنڈ)۔"
+        "description": "ویڈیو کسے خاص ویلے توں شروع کرو (سیکنڈ)۔",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "انت ویلا",
-        "description": "ویڈیو کسے خاص ویلے تے مُکاؤ (سیکنڈ)، شروع ویلا لازمی اے۔"
+        "description": "ویڈیو کسے خاص ویلے تے مُکاؤ (سیکنڈ)، شروع ویلا لازمی اے۔",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "سکھن والا موڈ چالو کرو",
-        "description": "اگے تے پچھے چلاؤݨا بند کردا اے۔"
+        "description": "اگے تے پچھے چلاؤݨا بند کردا اے۔",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube تے کھولو بٹن ہٹاؤ",
-        "description": "ویڈیو YouTube تے کھولن والا بٹن ہٹاؤندا اے۔"
+        "description": "ویڈیو YouTube تے کھولن والا بٹن ہٹاؤندا اے۔",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "شیئر لنک شامل کرنا اے؟",
-        "description": "ویڈیو شیئر کرن لئی لنک دیندا اے۔"
+        "description": "ویڈیو شیئر کرن لئی لنک دیندا اے۔",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "ویلے دے نشان لُکاؤ",
-        "description": "ٹرانسکرپٹ اُتے ویلے دے نشان لُکاؤ۔"
+        "description": "ٹرانسکرپٹ اُتے ویلے دے نشان لُکاؤ۔",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "ٹرانسکرپٹ لُکاؤ",
-        "description": "ڈیفالٹ طور تے ٹرانسکرپٹ لُکاؤ۔"
+        "description": "ڈیفالٹ طور تے ٹرانسکرپٹ لُکاؤ۔",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "آڈیو تفصیل ٹریک",
-        "description": "آڈیو تفصیل ٹریک (MP3 فائل) دا URL جیہڑا بصری حصیاں دا بیان کردا اے۔"
+        "description": "آڈیو تفصیل ٹریک (MP3 فائل) دا URL جیہڑا بصری حصیاں دا بیان کردا اے۔",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "نمایاں رنگ",
-        "description": "(پرانا) پلیئر لئی ایکسنٹ رنگ چݨو۔"
+        "description": "(پرانا) پلیئر لئی ایکسنٹ رنگ چݨو۔",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "دسدا اے کہ CORS ورتݨا اے یا نئیں۔",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "پچھوکڑ وچ چلاؤن دی اجازت دیو",
-        "description": "براؤزر ٹیب توں فوکس ہٹن تے وی چلدا رہوے۔"
+        "description": "براؤزر ٹیب توں فوکس ہٹن تے وی چلدا رہوے۔",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "ٹرانسکرپٹ لئی ڈارک تھیم",
-        "description": "ٹرانسکرپٹ لئی ڈارک تھیم چالو کرو۔"
+        "description": "ٹرانسکرپٹ لئی ڈارک تھیم چالو کرو۔",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "انٹرایکٹو بند کرو",
-        "description": "ٹرانسکرپٹ نوں کلک جوگا بݨاؤن والا انٹرایکٹو موڈ بند کرو۔"
+        "description": "ٹرانسکرپٹ نوں کلک جوگا بݨاؤن والا انٹرایکٹو موڈ بند کرو۔",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "بولی",
-        "description": "میڈیا دی بولی۔"
+        "description": "میڈیا دی بولی۔",
+        "property": "lang"
       }
     ]
   }

@@ -138,5 +138,7 @@
   "undoAction": "අහෝසි කරන්න: {action}",
   "undone": "අහෝසි කළා: {action}",
   "unlockedPage": "{title} අගුළු හැරියා",
-  "withSubpages": "උප පිටු {count} සමඟ"
+  "withSubpages": "උප පිටු {count} සමඟ",
+  "pageCountOne": "පිටු 1",
+  "unpublished": "ප්‍රකාශ නොකළ"
 }

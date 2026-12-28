@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Avaliações do negócio",
+    "description": "O que os clientes disseram, lado a lado, com um link para todas as suas avaliações. Segue o bloco de dados do negócio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Título",
+        "description": "Aparece acima das avaliações.",
+        "property": "heading"
+      }
+    ]
+  }
+}

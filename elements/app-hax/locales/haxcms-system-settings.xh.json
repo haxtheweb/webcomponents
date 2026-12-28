@@ -89,7 +89,7 @@
   "info": "Ulwazi",
   "comingSoon": "Iyeza kungekudala",
   "systemSettings": "Iisetingi zenkqubo",
-  "systemSettingsDescription": "Ulawulo lwenqanaba lenkqubo lwemeko yokusebenza, iikhithi, imixholo, iibhloko ezivumelekileyo, udibaniso, okumiselweyo kwemidiya, okumiselweyo kolungiselelo, kunye nekhowudi eyenzelwe wena yenkqubo yonke.",
+  "systemSettingsDescription": "Izilawuli zenqanaba lenkqubo zemeko yokusebenza, iiKhithi, imixholo, iibhloko ezivumelekileyo, izinto ezimiselweyo zemidiya, ezimiselweyo zolungiselelo, nekhowudi yesiko yehlabathi.",
   "loadingSkeletonOptions": "Kulayishwa ukhetho lwekhithi…",
   "dragDropSkeleton": "Rhuqa uze uwise ifayile ye-JSON yekhithi ukuyongeza kwiikhithi zomsebenzisi.",
   "uploadEndpointUnavailable": "Indawo yokulayisha ayifumaneki kule backend.",

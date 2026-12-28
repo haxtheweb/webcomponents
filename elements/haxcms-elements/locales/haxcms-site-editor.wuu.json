@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "搿只浏览器为 {title} 留牢个编辑会删脱。保存好个页面保持原样。",
   "keptEditsDiscarded": "{title} 呒没保存个编辑放弃了",
   "pageNotSaved": "搿只页面呒没保存：服务器保存勿牢。侬个编辑留辣搿只浏览器里。",
-  "pageNotSavedReason": "搿只页面呒没保存：{reason} 侬个编辑留辣搿只浏览器里。"
+  "pageNotSavedReason": "搿只页面呒没保存：{reason} 侬个编辑留辣搿只浏览器里。",
+  "createdPages": "建好了 {count} 只页面",
+  "pageMovedUp": "页面往上移了",
+  "pageMovedDown": "页面往下移了",
+  "pageMovedIn": "页面往里向移了一层",
+  "pageMovedOut": "页面往外头移了一层",
+  "pageMoved": "页面移好了",
+  "regionsNotShown": "{theme} 勿显示搿眼区域：{regions}。里向个内容会保留，换到有搿眼区域个主题就再显示出来。",
+  "seeRegions": "看看区域"
 }

@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Reviews tan-negozju",
+    "description": "Dak li qalu l-klijenti, maġenb xulxin, b’link għar-reviews kollha tiegħek. Isegwi l-blokk Dettalji tan-negozju."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Intestatura",
+        "description": "Jidher fuq ir-reviews.",
+        "property": "heading"
+      }
+    ]
+  }
+}

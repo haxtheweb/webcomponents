@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "영업시간",
+    "description": "지금 영업 중인지와 요일별 영업시간을 표시합니다. '업체 정보' 블록을 따릅니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "제목",
+        "description": "영업시간 위에 표시됩니다.",
+        "property": "heading"
+      },
+      {
+        "title": "현재 영업 여부만 표시",
+        "description": "요일별 시간은 표시하지 않습니다.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

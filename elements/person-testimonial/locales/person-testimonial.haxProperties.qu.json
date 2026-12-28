@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Rikch'a",
-        "description": "Willakuyman rikch'ata yapay."
+        "description": "Willakuyman rikch'ata yapay.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Hunt'asqa suti",
-        "description": "Willakuqpa sutin."
+        "description": "Willakuqpa sutin.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Kargu utaq llamk'ay",
-        "description": "Runapa kargun utaq llamk'aynin."
+        "description": "Runapa kargun utaq llamk'aynin.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Rimasqa",
-        "description": "Willakuqpa rimasqan."
+        "description": "Willakuqpa rimasqan.",
+        "slot": ""
+      },
+      {
+        "title": "Ch'askakuna",
+        "description": "Runa qusqan ch'askakuna, 1-manta 5-kama. Mana kaptinqa ch'usaqta saqiy.",
+        "property": "rating"
+      },
+      {
+        "title": "Maymanta hamurqan",
+        "description": "Rimay hamusqan kiti utaq periódico.",
+        "property": "source"
+      },
+      {
+        "title": "Qallariy kaqman t'inki",
+        "description": "Rimay ñawpaqta rikuchisqa tiyana.",
+        "property": "link"
       }
     ]
   }

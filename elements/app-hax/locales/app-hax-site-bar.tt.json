@@ -56,5 +56,7 @@
   "siteArchived": "Сайт архивланды: {title}",
   "restoreSiteTitle": "{title} торгызылсынмы?",
   "restoreSiteMessage": "{title} актив сайтларыгызга кайта.",
-  "restoreSiteConfirm": "Сайтны торгызу"
+  "restoreSiteConfirm": "Сайтны торгызу",
+  "changeAddress": "Адресны үзгәртү",
+  "siteAddressChanged": "Адрес үзгәртелде: {title}"
 }

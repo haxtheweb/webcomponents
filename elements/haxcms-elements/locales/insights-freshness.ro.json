@@ -87,5 +87,13 @@
   "remindersText": "Mementouri pentru paginile neatinse de {days} zile.",
   "remindersTextYear": "Mementouri pentru paginile neatinse de un an.",
   "timelineDatesHint": "Din momentul creării și ultimei modificări a fiecărei pagini",
-  "noDatedChanges": "Încă nu există modificări datate"
+  "noDatedChanges": "Încă nu există modificări datate",
+  "needsServer": "Necesită un server",
+  "remindersHelp": "Clopoțelul de pe bancul de lucru te anunță când pagini publicate nu au fost salvate de atâta timp.",
+  "remindLabel": "Amintește-mi de paginile nesalvate de",
+  "remindOff": "Niciodată",
+  "remind90": "3 luni",
+  "remind180": "6 luni",
+  "remind365": "Un an",
+  "remind730": "2 ani"
 }

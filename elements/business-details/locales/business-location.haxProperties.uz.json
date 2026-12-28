@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Biznes joylashuvi",
+    "description": "Manzil, yoʻl koʻrsatkichi havolasi va xarita. Biznes tafsilotlari blokiga ergashadi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sarlavha",
+        "description": "Manzil ustida koʻrsatiladi.",
+        "property": "heading"
+      },
+      {
+        "title": "Xaritani koʻrsatmaslik",
+        "description": "Faqat manzil va yoʻl koʻrsatkichini koʻrsatish.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

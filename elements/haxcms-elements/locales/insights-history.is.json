@@ -1,0 +1,11 @@
+{
+  "noScans": "Engar skannanir vistaðar enn. Skannaðu allan vefinn til að vista þá fyrstu.",
+  "oneScan": "Fyrsta skönnun vistuð {date}. Breytingar birtast eftir skönnun annan dag.",
+  "since": "síðan {date}",
+  "noChange": "Engin breyting",
+  "better": "betra",
+  "worse": "verra",
+  "table": "Allar vistaðar skannanir",
+  "tableRecent": "Síðustu {n} vistuðu skannanir",
+  "date": "Dagsetning"
+}

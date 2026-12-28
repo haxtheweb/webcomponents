@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Mahali pa biashara",
+    "description": "Anwani, kiungo cha maelekezo na ramani. Hufuata kizuizi cha Maelezo ya biashara."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kichwa",
+        "description": "Huonyeshwa juu ya anwani.",
+        "property": "heading"
+      },
+      {
+        "title": "Usionyeshe ramani",
+        "description": "Onyesha anwani na maelekezo pekee.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

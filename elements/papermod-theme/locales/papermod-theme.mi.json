@@ -8,5 +8,18 @@
   "search": "Rapu",
   "toggleDarkMode": "Takahuri aratau pōuri",
   "pageNavigation": "Whakatere whārangi",
-  "lastUpdated": "Whakahou whakamutunga"
+  "lastUpdated": "Whakahou whakamutunga",
+  "viewFullPhoto": "Tirohia te whakaahua katoa",
+  "moreFrom": "He atu anō nō {title}",
+  "filterLinks": "Tātari hononga",
+  "noMatches": "Kāore he hononga e ōrite ana.",
+  "slideLeft": "Kiriata o mua",
+  "slideRight": "Kiriata e whai ake nei",
+  "slideUp": "Ake kotahi taumata",
+  "slideDown": "Iho kotahi taumata",
+  "slideCount": "Kiriata {at} o {of}",
+  "linkedFrom": "I honoa mai i",
+  "linksTo": "E hono ana ki",
+  "noLinks": "Kāore anō he mea.",
+  "connections": "Ngā hononga"
 }

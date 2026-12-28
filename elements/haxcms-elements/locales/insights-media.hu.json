@@ -59,5 +59,13 @@
   "titleGeneric": "Általános",
   "titleOk": "Rendben lévőnek tűnik",
   "filesList": "A webhely fájllistája",
-  "inFilesList": "A webhely fájllistájában"
+  "inFilesList": "A webhely fájllistájában",
+  "rebuilding": "Újraépítés…",
+  "rebuildDone": "Újraépítve. {n} oldal változott.",
+  "rebuildDoneOne": "Újraépítve. 1 oldal változott.",
+  "rebuildSame": "Minden oldal listája már helyes volt.",
+  "rebuildFailed": "Az indexet nem sikerült újraépíteni.",
+  "minutesNote": "{n}/{total} YouTube-videó",
+  "minutesNotAsked": "A YouTube-videók még nincsenek lekérdezve",
+  "noYoutube": "Nincs lekérdezendő YouTube-videó"
 }

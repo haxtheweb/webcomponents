@@ -56,8 +56,19 @@
   "folderFlagged": "Egiaztatu",
   "folderFlaggedLabel": "izendatutako karpeta batean ez dauden orriak",
   "noFolders": "Oraindik ez dago taldekatzeko orririk.",
-  "laterTitle": "Geroago, zerbitzari-aldeko insights hornitzaile batekin",
-  "laterHistory": "Gordetako emaitzak eta historia",
-  "laterSchedule": "Programatutako eskaneatze berriak",
-  "laterCli": "Txosten bera komando-lerrotik"
+  "laterTitle": "Geroago",
+  "laterHistory": "Aurreko eskaneatzeak",
+  "laterSchedule": "Berez berriro eskaneatzea",
+  "laterCli": "Txosten bera komando-lerrotik",
+  "needsServer": "Zerbitzari bat behar du",
+  "pastScans": "Aurreko eskaneatzeak",
+  "pastScansHint": "Gune osoko eskaneatze bakoitzaren guztizkoak, egunean bat",
+  "measureScore": "Gunearen osasuna",
+  "measureFix": "Orri-egiaztapena: konpontzeko",
+  "rescanLabel": "Eskaneatu berriro",
+  "rescanHelp": "Atzeko planoan exekutatzen da norbaitek gune hau editatzeko irekitzen duenean eta azken eskaneatzea hain zaharra denean.",
+  "rescanOff": "Eskatzen dudanean bakarrik",
+  "rescanDay": "Egun baten ondoren",
+  "rescanWeek": "Aste baten ondoren",
+  "rescanMonth": "30 egunen ondoren"
 }

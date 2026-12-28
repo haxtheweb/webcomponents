@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Bayanan kasuwanci",
+    "description": "Lokutan aiki, adireshi, waya da hanyar yin oda ta ƙaramin kasuwanci. Sanya shi a ƙafa sau ɗaya kuma zai bayyana a kowane shafi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sunan kasuwanci",
+        "description": "Sunan da ke kan allo.",
+        "property": "name"
+      },
+      {
+        "title": "Irin kasuwanci",
+        "description": "Yana gaya wa injunan bincike ko mene ne shi.",
+        "options": {
+          "LocalBusiness": "Kasuwancin unguwa",
+          "Restaurant": "Gidan abinci",
+          "CafeOrCoffeeShop": "Gidan shayi ko kofi",
+          "Bakery": "Gidan burodi",
+          "BarOrPub": "Mashaya",
+          "Store": "Kanti",
+          "HairSalon": "Salon gyaran gashi ko wanzami",
+          "AutoRepair": "Gyaran motoci",
+          "ExerciseGym": "Cibiyar motsa jiki",
+          "HomeAndConstructionBusiness": "Ayyukan gida",
+          "ProfessionalService": "Aikin ƙwararru"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Lokutan aiki",
+        "description": "Ranaku, sannan lokuta, da alamar (;) tsakanin kowane shigarwa: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Yi amfani da waƙafi don buɗewa sau biyu a rana ɗaya.",
+        "property": "hours"
+      },
+      {
+        "title": "Yankin lokaci",
+        "description": "Wurin da ake bin lokutan, kamar America/New_York. Ana amfani da shi wajen faɗin ko a buɗe yake yanzu.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Waya",
+        "description": "Ana nuna shi yadda aka rubuta, kuma yana kira idan an taɓa.",
+        "property": "phone"
+      },
+      {
+        "title": "Imel",
+        "description": "Adireshin da mutane za su iya rubuta wa.",
+        "property": "email"
+      },
+      {
+        "title": "Adireshin titi",
+        "description": "Lamba da titi.",
+        "property": "street"
+      },
+      {
+        "title": "Birni",
+        "description": "Gari ko birni.",
+        "property": "city"
+      },
+      {
+        "title": "Jiha ko lardi",
+        "description": "Yadda ake rubuta shi a wasiƙa.",
+        "property": "region"
+      },
+      {
+        "title": "Lambar gidan waya",
+        "description": "ZIP ko lambar gidan waya.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Hanyar haɗi ta oda ko ajiye wuri",
+        "description": "Inda mutane suke yin oda ko ajiye wuri.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Rubutun maɓallin oda",
+        "description": "Kamar Yi oda ta yanar gizo ko Ajiye teburi.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Hanyar haɗi ta ra'ayoyi",
+        "description": "Inda mutane suke karantawa da barin ra'ayoyi game da kai, kamar shafinka a Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Shafin ra'ayoyi",
+        "description": "Sunan wannan shafin, kamar Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

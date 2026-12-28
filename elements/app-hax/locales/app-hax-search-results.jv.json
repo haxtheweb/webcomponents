@@ -6,6 +6,9 @@
   "next": "Sabanjure",
   "nextSites": "Situs sabanjure",
   "viewNextSites": "Deleng situs sabanjure ing korsel",
+  "sitesShown": "Situs sing ditampilake: {count}",
+  "sitesFailed": "Situs sampeyan ora bisa dimuat.",
+  "tryAgain": "Jajal maneh",
   "noResults": "Ora ana asil",
   "noResultsCreateNewSite": "Ora ana asil, Gawe situs anyar!",
   "noArchivedSites": "Ora ana situs sing diarsipaké"

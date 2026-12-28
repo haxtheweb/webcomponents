@@ -8,5 +8,18 @@
   "search": "ស្វែងរក",
   "toggleDarkMode": "បិទ/បើករបៀបងងឹត",
   "pageNavigation": "ការរុករកទំព័រ",
-  "lastUpdated": "បានធ្វើបច្ចុប្បន្នភាពចុងក្រោយ"
+  "lastUpdated": "បានធ្វើបច្ចុប្បន្នភាពចុងក្រោយ",
+  "viewFullPhoto": "មើលរូបថតពេញ",
+  "moreFrom": "ច្រើនទៀតពី {title}",
+  "filterLinks": "ត្រងតំណ",
+  "noMatches": "គ្មានតំណត្រូវគ្នាទេ។",
+  "slideLeft": "ស្លាយមុន",
+  "slideRight": "ស្លាយបន្ទាប់",
+  "slideUp": "ឡើងមួយកម្រិត",
+  "slideDown": "ចុះមួយកម្រិត",
+  "slideCount": "ស្លាយ {at} នៃ {of}",
+  "linkedFrom": "ភ្ជាប់មកពី",
+  "linksTo": "ភ្ជាប់ទៅ",
+  "noLinks": "មិនទាន់មានអ្វីទេ។",
+  "connections": "ការតភ្ជាប់"
 }

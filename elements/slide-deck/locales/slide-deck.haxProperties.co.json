@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifestu di a presentazione",
-        "description": "Depone un schedariu .pptx è serà cunvertitu autumaticamente in presentazione di diapusitive. U campu hè definitu à u chjassu di u deck.json risultante."
+        "description": "Depone un schedariu .pptx è serà cunvertitu autumaticamente in presentazione di diapusitive. U campu hè definitu à u chjassu di u deck.json risultante.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narrazione",
-        "description": "Arregistrate o caricate ciò chì dite nant'à ogni diapusitiva, cù un schedariu di sottutituli WebVTT facultativu. Lasciate una diapusitiva viota s'ella si spiega da per ella."
+        "description": "Arregistrate o caricate ciò chì dite nant'à ogni diapusitiva, cù un schedariu di sottutituli WebVTT facultativu. Lasciate una diapusitiva viota s'ella si spiega da per ella.",
+        "properties": [
+          {
+            "title": "Diapusitiva",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "Arregistratelu quì o mandate un mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Schedariu di sottutituli (WebVTT)",
+            "description": "Facultativu: sottutituli sincrunizati da un schedariu .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Seconde nant'à e diapusitive senza narrazione",
-        "description": "Quantu tempu una diapusitiva senza nunda arregistratu ferma affissata quandu a lezzione si leghje. 10 s'ellu hè lasciatu viotu."
+        "description": "Quantu tempu una diapusitiva senza nunda arregistratu ferma affissata quandu a lezzione si leghje. 10 s'ellu hè lasciatu viotu.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Dispusizione di a narrazione",
         "description": "Induve si trova u lettore di narrazione: sottu à a diapusitiva, o accantu nant'à i schermi larghi è in screnu sanu. I studienti u ponu cambià da Dispusizione.",
         "options": {
           "below": "Sottu à a diapusitiva",
           "side": "Accantu à a diapusitiva"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Id di a presentazione",
-        "description": "Ci vole solu quandu una pagina cuntene più d'una presentazione, per chì i ligami di e diapusitive fermanu distinti"
+        "description": "Ci vole solu quandu una pagina cuntene più d'una presentazione, per chì i ligami di e diapusitive fermanu distinti",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Permette u scaricamentu",
-        "description": "Affissà un buttone di scaricamentu per u schedariu PowerPoint uriginale in i cumandi di u lettore"
+        "description": "Affissà un buttone di scaricamentu per u schedariu PowerPoint uriginale in i cumandi di u lettore",
+        "property": "downloadable"
       }
     ]
   }

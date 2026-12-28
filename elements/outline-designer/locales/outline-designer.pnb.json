@@ -138,5 +138,7 @@
   "undoAction": "واپس کرو: {action}",
   "undone": "واپس کیتا: {action}",
   "unlockedPage": "{title} دا تالا کھولیا",
-  "withSubpages": "{count} ذیلی صفحیاں سمیت"
+  "withSubpages": "{count} ذیلی صفحیاں سمیت",
+  "pageCountOne": "1 صفحہ",
+  "unpublished": "اَن شائع"
 }

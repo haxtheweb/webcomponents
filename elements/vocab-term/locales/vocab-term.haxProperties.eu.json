@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Terminoa",
-        "description": "Irakurleek definizioa ikusteko klik egiten duten hitza edo esaldia."
+        "description": "Irakurleek definizioa ikusteko klik egiten duten hitza edo esaldia.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definizioa",
-        "description": "Terminoan klik egitean erakusten den definizioa."
+        "description": "Terminoan klik egitean erakusten den definizioa.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Leiho gainerakorra",
-        "description": "Bistaratu definizioa leiho gainerakor batean, lerroan beharrean."
+        "description": "Bistaratu definizioa leiho gainerakor batean, lerroan beharrean.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Estekak",
-        "description": "Termino honi lotutako esteka osagarrien zerrenda."
+        "description": "Termino honi lotutako esteka osagarrien zerrenda.",
+        "properties": [
+          {
+            "title": "Estekaren izenburua",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Titolo"
+        "title": "Titolo",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Data di inizio"
+        "title": "Data di inizio",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Data di fine (facoltativa)"
+        "title": "Data di fine (facoltativa)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Competenze associate",
-        "description": "Seleziona il pulsante + per iniziare ad aggiungere competenze"
+        "description": "Seleziona il pulsante + per iniziare ad aggiungere competenze",
+        "properties": [
+          {
+            "title": "Abilità",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

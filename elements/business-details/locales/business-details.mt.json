@@ -1,0 +1,15 @@
+{
+  "hours": "Ħinijiet tal-ftuħ",
+  "visit": "Żurna",
+  "contact": "Kuntatt",
+  "openUntil": "Miftuħ sa {time}",
+  "opensToday": "Magħluq, jiftaħ fil-{time}",
+  "opensTomorrow": "Magħluq, jiftaħ għada fil-{time}",
+  "opensOn": "Magħluq, jiftaħ {day} fil-{time}",
+  "closed": "Magħluq",
+  "getDirections": "Ikseb direzzjonijiet",
+  "mapOf": "Mappa ta’ {place}",
+  "nothingYet": "Żid blokk Dettalji tan-negozju f’din il-paġna jew fil-footer, u d-dettalji tiegħu jidhru hawn.",
+  "readReviews": "Aqra r-reviews tagħna",
+  "readReviewsOn": "Aqra r-reviews tagħna fuq {site}"
+}

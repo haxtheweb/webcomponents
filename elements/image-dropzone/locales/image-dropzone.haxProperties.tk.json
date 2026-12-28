@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Surat",
-        "description": "Öwrenijileriň bellik goýýan suraty."
+        "description": "Öwrenijileriň bellik goýýan suraty.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatiw tekst",
-        "description": "Suraty görüp bilmeýänler üçin ony beýan edýär. Bellikleriň nirä gidýändigini aýtmaň."
+        "description": "Suraty görüp bilmeýänler üçin ony beýan edýär. Bellikleriň nirä gidýändigini aýtmaň.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Suratyň ady",
-        "description": "Surat üçin gysga görünýän at, onuň üstünde görkezilýär."
+        "description": "Surat üçin gysga görünýän at, onuň üstünde görkezilýär.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Sorag",
-        "description": "Öwrenijilerden bellikler bilen näme etmek soralýar."
+        "description": "Öwrenijilerden bellikler bilen näme etmek soralýar.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Bellikler we zolaklar",
-        "description": "Her element öwrenijileriň goýup biljek belligi. Zolagyny suratda ýerleşdirmek üçin bellige zolak adyny beriň; zolak ady bolmadyk bellik hiç ýere degişli däl artykmaç bellikdir. Zolak sanlary suratyň göterimleri."
+        "description": "Her element öwrenijileriň goýup biljek belligi. Zolagyny suratda ýerleşdirmek üçin bellige zolak adyny beriň; zolak ady bolmadyk bellik hiç ýere degişli däl artykmaç bellikdir. Zolak sanlary suratyň göterimleri.",
+        "properties": [
+          {
+            "title": "Bellik",
+            "description": "Öwrenýänleriň ýerleşdirýän teksti.",
+            "property": "label"
+          },
+          {
+            "title": "Zolagyň ady",
+            "description": "Ekran okaýjylaryň bu belligiň zolagyna berýän ady, meselem Ýokarky zolak. Ol ýere näme goýulýandygyny däl-de, nirededigini düşündiriň. Artykmaç bellik üçin boş goýuň.",
+            "property": "zone"
+          },
+          {
+            "title": "Çepden (%)",
+            "description": "Zolagyň suratyň çep gyrasyndan uzaklygy.",
+            "property": "x"
+          },
+          {
+            "title": "Ýokardan (%)",
+            "description": "Zolagyň suratyň ýokarky gyrasyndan uzaklygy.",
+            "property": "y"
+          },
+          {
+            "title": "Ini (%)",
+            "description": "Zolagyň ini.",
+            "property": "width"
+          },
+          {
+            "title": "Beýikligi (%)",
+            "description": "Zolagyň beýikligi.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Ýazgy",
-        "description": "Suratyň aşagynda görkezilýän goşmaça ýazgy."
+        "description": "Suratyň aşagynda görkezilýän goşmaça ýazgy.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Synanyşyklar",
-        "description": "Öwreniji näçe gezek barlap biler. 0 çäksiz diýmegi aňladýar."
+        "description": "Öwreniji näçe gezek barlap biler. 0 çäksiz diýmegi aňladýar.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Bellikleri garyşdyr",
-        "description": "Bellikleri her girişde başga tertipde görkez."
+        "description": "Bellikleri her girişde başga tertipde görkez.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Ýygnalýan",
-        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkez. Birini açmak onuň ýanyndaky beýleki ýygnalýan soraglary ýapýar."
+        "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkez. Birini açmak onuň ýanyndaky beýleki ýygnalýan soraglary ýapýar.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ýygnalan görnüşde başla",
-        "description": "Ýygnalýan bolanda, diňe soragy we ýagdaýy görkezilýän ýapyk setir hökmünde başla."
+        "description": "Ýygnalýan bolanda, diňe soragy we ýagdaýy görkezilýän ýapyk setir hökmünde başla.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bahalandyryş formaty",
-        "description": "OER Schema: bu baha bermek üçin bahalandyryş formaty (meselem ballar, harp, göterim, tamamlama)."
+        "description": "OER Schema: bu baha bermek üçin bahalandyryş formaty (meselem ballar, harp, göterim, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Okuw maksady",
-        "description": "OER Schema: bu baha bermek bilen baglanyşykly okuw maksady."
+        "description": "OER Schema: bu baha bermek bilen baglanyşykly okuw maksady.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testiň ady",
-        "description": "Analitika ulgamlarynda xAPI kesgitlemesi üçin ulanylýan testiň ady."
+        "description": "Analitika ulgamlarynda xAPI kesgitlemesi üçin ulanylýan testiň ady.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: bu baha bermegiň niýetlenen kursy."
+        "description": "OER Schema: bu baha bermegiň niýetlenen kursy.",
+        "property": "forCourse"
       }
     ]
   }

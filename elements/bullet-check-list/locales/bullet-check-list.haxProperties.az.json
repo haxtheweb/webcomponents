@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Başlıq",
-        "description": "Siyahının adı. Qeyd qutuları qrupunun etiketi kimi səsli oxunur."
+        "description": "Siyahının adı. Qeyd qutuları qrupunun etiketi kimi səsli oxunur.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Elementlər",
-        "description": "Hər element bir qeyd qutusudur. İşarələnmiş və ya deaktiv elementləri oxucular dəyişə bilməz."
+        "description": "Hər element bir qeyd qutusudur. İşarələnmiş və ya deaktiv elementləri oxucular dəyişə bilməz.",
+        "properties": [
+          {
+            "title": "Etiket",
+            "property": "label"
+          },
+          {
+            "title": "Əvvəlcədən işarələnib",
+            "description": "Yerinə yetirilmiş kimi göstərilir və kilidlənir.",
+            "property": "checked"
+          },
+          {
+            "title": "Deaktiv",
+            "description": "Göstərilir, amma oxucular dəyişə bilmir.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Nömrəli",
-        "description": "Markerli siyahı əvəzinə nömrəli siyahı göstər."
+        "description": "Markerli siyahı əvəzinə nömrəli siyahı göstər.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Rəngləri stop-note-a uyğunlaşdırır.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Təsdiq",
           "warning": "Xəbərdarlıq",
           "stop": "Dayan"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Yaddaş id-si",
-        "description": "Oxucunun irəliləyişini cihazında yadda saxlamaq üçün istifadə olunan unikal id. Avtomatik yaradılır; yalnız siyahılar arasında irəliləyişi paylaşmaq və ya yenidən başlamaq üçün dəyişin."
+        "description": "Oxucunun irəliləyişini cihazında yadda saxlamaq üçün istifadə olunan unikal id. Avtomatik yaradılır; yalnız siyahılar arasında irəliləyişi paylaşmaq və ya yenidən başlamaq üçün dəyişin.",
+        "property": "storageId"
       }
     ]
   }

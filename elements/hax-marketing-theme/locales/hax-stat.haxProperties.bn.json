@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "যে সংখ্যা পর্যন্ত গুনবে"
+        "title": "যে সংখ্যা পর্যন্ত গুনবে",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "সংখ্যার আগে"
+        "title": "সংখ্যার আগে",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "সংখ্যার পরে"
+        "title": "সংখ্যার পরে",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "সংখ্যার বদলে শব্দ"
+        "title": "হাজারের বিভাজক (যেমন কমা)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "এটি কী গোনে"
+        "title": "সংখ্যার বদলে শব্দ",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud-এ গল্পের ঠিকানা (stories/ee450a19)"
+        "title": "এটি কী গোনে",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud-এ গল্পের ঠিকানা (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

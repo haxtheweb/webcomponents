@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Yrityksen aukioloajat",
+    "description": "Onko nyt avoinna, sekä viikon ajat. Perustuu Yrityksen tiedot -lohkoon."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Otsikko",
+        "description": "Näytetään aukioloaikojen yläpuolella.",
+        "property": "heading"
+      },
+      {
+        "title": "Vain avoinna tai suljettu nyt",
+        "description": "Jätä viikko pois.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

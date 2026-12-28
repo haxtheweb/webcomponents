@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Biznes tafsilotlari",
+    "description": "Kichik biznesning ish vaqti, manzili, telefoni va buyurtma havolasi. Uni pastki qismga bir marta joylang, u har bir sahifada koʻrinadi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Biznes nomi",
+        "description": "Peshlavhadagi nom.",
+        "property": "name"
+      },
+      {
+        "title": "Biznes turi",
+        "description": "Qidiruv tizimlariga bu nima ekanini bildiradi.",
+        "options": {
+          "LocalBusiness": "Mahalliy biznes",
+          "Restaurant": "Restoran",
+          "CafeOrCoffeeShop": "Kafe yoki qahvaxona",
+          "Bakery": "Nonvoyxona",
+          "BarOrPub": "Bar yoki pab",
+          "Store": "Doʻkon",
+          "HairSalon": "Goʻzallik saloni yoki sartaroshxona",
+          "AutoRepair": "Avtomobil taʼmirlash",
+          "ExerciseGym": "Sport zali yoki studiya",
+          "HomeAndConstructionBusiness": "Uy xizmatlari",
+          "ProfessionalService": "Professional xizmat"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Ish vaqti",
+        "description": "Avval kunlar, keyin vaqtlar, yozuvlar orasiga nuqtali vergul: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Bir kunda ikki marta ochilish uchun vergul ishlating.",
+        "property": "hours"
+      },
+      {
+        "title": "Vaqt mintaqasi",
+        "description": "Ish vaqti qaysi joyga tegishli, masalan America/New_York. Hozir ochiqligini aytish uchun ishlatiladi.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Yozilganidek koʻrsatiladi va bosilganda qoʻngʻiroq qiladi.",
+        "property": "phone"
+      },
+      {
+        "title": "Elektron pochta",
+        "description": "Odamlar yozishi mumkin boʻlgan manzil.",
+        "property": "email"
+      },
+      {
+        "title": "Koʻcha manzili",
+        "description": "Uy raqami va koʻcha.",
+        "property": "street"
+      },
+      {
+        "title": "Shahar",
+        "description": "Shaharcha yoki shahar.",
+        "property": "city"
+      },
+      {
+        "title": "Shtat yoki viloyat",
+        "description": "Pochtada yozilgani kabi.",
+        "property": "region"
+      },
+      {
+        "title": "Pochta indeksi",
+        "description": "ZIP yoki pochta indeksi.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Buyurtma yoki band qilish havolasi",
+        "description": "Odamlar buyurtma beradigan yoki joy band qiladigan manzil.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Buyurtma tugmasi matni",
+        "description": "Masalan, Onlayn buyurtma berish yoki Stol band qilish.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Sharhlar havolasi",
+        "description": "Odamlar siz haqingizda sharh oʻqiydigan va qoldiradigan joy, masalan Google sahifangiz.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Sharhlar sayti",
+        "description": "Oʻsha saytning nomi, masalan Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

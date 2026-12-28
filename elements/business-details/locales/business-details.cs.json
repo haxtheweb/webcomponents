@@ -1,0 +1,15 @@
+{
+  "hours": "Otevírací doba",
+  "visit": "Navštivte nás",
+  "contact": "Kontakt",
+  "openUntil": "Otevřeno do {time}",
+  "opensToday": "Zavřeno, otevíráme v {time}",
+  "opensTomorrow": "Zavřeno, otevíráme zítra v {time}",
+  "opensOn": "Zavřeno, otevíráme: {day} v {time}",
+  "closed": "Zavřeno",
+  "getDirections": "Získat trasu",
+  "mapOf": "Mapa: {place}",
+  "nothingYet": "Přidejte na tuto stránku nebo do zápatí blok Údaje o firmě a zobrazí se zde.",
+  "readReviews": "Přečtěte si naše recenze",
+  "readReviewsOn": "Přečtěte si naše recenze na {site}"
+}

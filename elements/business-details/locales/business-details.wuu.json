@@ -1,0 +1,15 @@
+{
+  "hours": "营业时间",
+  "visit": "到店里来",
+  "contact": "联系阿拉",
+  "openUntil": "开到 {time}",
+  "opensToday": "打烊了，{time} 开门",
+  "opensTomorrow": "打烊了，明朝 {time} 开门",
+  "opensOn": "打烊了，{day} {time} 开门",
+  "closed": "打烊了",
+  "getDirections": "查路线",
+  "mapOf": "{place} 个地图",
+  "nothingYet": "拨搿只页面或者页脚加一个“商家信息”区块，伊个内容就会显示辣搿搭。",
+  "readReviews": "看看阿拉个评价",
+  "readReviewsOn": "辣 {site} 浪看阿拉个评价"
+}

@@ -13,5 +13,10 @@
   "sendHelpSite": "Otevře nový problém v repozitáři tohoto webu. Před odesláním ho můžete zkontrolovat.",
   "sendHelpHax": "Otevře nový problém v haxtheweb/issues. Před odesláním ho můžete zkontrolovat.",
   "already": "Už nahlášeno?",
-  "picked": "Vybráno: {what}"
+  "picked": "Vybráno: {what}",
+  "move": "Přesunout tento panel",
+  "moveHelp": "Přetažením přesunete. Posouvat lze i šipkami; klávesa Home ho vrátí zpět.",
+  "collapse": "Sbalit tento panel",
+  "expand": "Rozbalit tento panel",
+  "lensesOff": "Čočky jsou vypnuté, takže stránka funguje jako obvykle. Zapněte čočky a vybírejte části stránky."
 }

@@ -19,5 +19,7 @@
   "noScreen": "Denne skjermen er ikke tilgjengelig ennå.",
   "scannedKept": "Skannet {pages} sider i nettleseren din {when}. Denne rapporten lagres ikke; nettstedskortet ditt beholder sidekontrollen.",
   "scannedOneKept": "Skannet 1 side i nettleseren din {when}. Denne rapporten lagres ikke; nettstedskortet ditt beholder sidekontrollen.",
-  "pageCheckTotals": "Sidekontroll av disse sidene, som nettstedskortet ditt teller: {fix} å rette, {check} å gjennomgå"
+  "pageCheckTotals": "Sidekontroll av disse sidene, som nettstedskortet ditt teller: {fix} å rette, {check} å gjennomgå",
+  "scannedSaved": "Skannet {pages} sider i nettleseren din {when}. Totaltallene lagres blant tidligere skanninger for nettstedet.",
+  "scannedOneSaved": "Skannet 1 side i nettleseren din {when}. Totaltallene lagres blant tidligere skanninger for nettstedet."
 }

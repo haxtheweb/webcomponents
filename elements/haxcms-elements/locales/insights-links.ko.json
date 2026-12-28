@@ -101,5 +101,14 @@
   "result": "결과",
   "noProblems": "확인한 모든 외부 링크가 응답했습니다.",
   "noOutsideToCheck": "확인할 외부 링크가 없습니다.",
-  "linkFindingsHint": "각 페이지의 링크와 사이트 페이지 주소 기준"
+  "linkFindingsHint": "각 페이지의 링크와 사이트 페이지 주소 기준",
+  "needsServer": "서버 필요",
+  "recheckLabel": "외부 링크 다시 확인",
+  "recheckHelp": "이 사이트를 편집할 수 있는 사용자가 열면 백그라운드에서 실행됩니다. 작동하다가 끊긴 링크는 대시보드의 종 아이콘에 표시됩니다.",
+  "recheckOff": "알림 안 함",
+  "recheck7": "매주",
+  "recheck30": "매월",
+  "recheck90": "3개월마다",
+  "lastChecked": "마지막 확인 {date}",
+  "stoppedOn": "{date}에 작동 중단"
 }

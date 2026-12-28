@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Naslov"
+        "title": "Naslov",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Datum početka"
+        "title": "Datum početka",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Datum završetka (opcionalno)"
+        "title": "Datum završetka (opcionalno)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Povezane vještine",
-        "description": "Odaberite dugme + da počnete dodavati vještine"
+        "description": "Odaberite dugme + da počnete dodavati vještine",
+        "properties": [
+          {
+            "title": "Vještina",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -138,5 +138,7 @@
   "undoAction": "Desfacer: {action}",
   "undone": "Desfíxose: {action}",
   "unlockedPage": "{title} desbloqueada",
-  "withSubpages": "con {count} subpáxinas"
+  "withSubpages": "con {count} subpáxinas",
+  "pageCountOne": "1 páxina",
+  "unpublished": "Sen publicar"
 }

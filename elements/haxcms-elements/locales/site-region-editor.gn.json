@@ -21,5 +21,6 @@
   "demoSaved": "{region} oñeñongatu ko techaukápe. Ndojemondói mba'eve.",
   "saveFailed": "{region} noñeñongatúi: {reason}",
   "nameRequired": "Opaite tete oikotevẽ téra.",
-  "hiddenUnreadable": "ndaikatúi oñemoñe'ẽ tete ko kuatiarogue ohechaukaʼỹva oñeñongatu hag̃ua hendague"
+  "hiddenUnreadable": "ndaikatúi oñemoñe'ẽ tete ko kuatiarogue ohechaukaʼỹva oñeñongatu hag̃ua hendague",
+  "noConnection": "ndaikatúi ojeguahẽ servidor-pe. Ehechajey ne ñembojoaju, upéi eñongatu jey."
 }

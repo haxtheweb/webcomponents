@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Recenzije firme",
+    "description": "Šta su kupci rekli, jedno pored drugog, s linkom na sve vaše recenzije. Prati blok Podaci o firmi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naslov",
+        "description": "Prikazuje se iznad recenzija.",
+        "property": "heading"
+      }
+    ]
+  }
+}

@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Título de la misión"
+        "title": "Título de la misión",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Misión",
-        "description": "El mensaje que se muestra en la pantalla de inicio. Cuéntale al jugador para qué es el viaje."
+        "description": "El mensaje que se muestra en la pantalla de inicio. Cuéntale al jugador para qué es el viaje.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Conceptos",
-        "description": "Cada concepto es una casa con un monstruo."
+        "description": "Cada concepto es una casa con un monstruo.",
+        "properties": [
+          {
+            "title": "Nombre",
+            "property": "label"
+          },
+          {
+            "title": "Frase corta que se muestra al desbloquearlo",
+            "property": "link"
+          },
+          {
+            "title": "Qué es",
+            "description": "Se muestra cuando se desbloquea la casa y en la lista de repaso.",
+            "property": "text"
+          },
+          {
+            "title": "Pregunta",
+            "description": "Se hace cuando el concepto te encuentra. Déjala vacía para preguntar qué descripción le corresponde.",
+            "property": "question"
+          },
+          {
+            "title": "Opciones, una por línea",
+            "description": "Pon la respuesta CORRECTA en la primera línea. El juego las mezcla.",
+            "property": "choices"
+          },
+          {
+            "title": "Pista tras una respuesta incorrecta",
+            "property": "hint"
+          },
+          {
+            "title": "Enlace para saber más",
+            "description": "Opcional. Empieza por https:// o /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Etiqueta central",
-        "description": "La idea que resume todos los conceptos."
+        "description": "La idea que resume todos los conceptos.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Después del juego",
-        "description": "Opcional. Sustituye el cuadro de copiar indicación del panel final por tu propio contenido, como un siguiente paso o un enlace."
+        "description": "Opcional. Sustituye el cuadro de copiar indicación del panel final por tu propio contenido, como un siguiente paso o un enlace.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Botones adicionales después del juego",
-        "description": "Opcional. Botones o enlaces que se muestran junto a Jugar de nuevo en el panel final."
+        "description": "Opcional. Botones o enlaces que se muestran junto a Jugar de nuevo en el panel final.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Corazones",
-        "description": "Respuestas incorrectas antes de que el concepto se escape."
+        "description": "Respuestas incorrectas antes de que el concepto se escape.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Semilla del personaje",
-        "description": "Cualquier texto. La misma semilla siempre crea el mismo personaje. Es la misma semilla que usa el avatar de HAX."
+        "description": "Cualquier texto. La misma semilla siempre crea el mismo personaje. Es la misma semilla que usa el avatar de HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Usar el personaje de la persona con sesión iniciada",
-        "description": "Cuando alguien inicia sesión en HAX, el personaje se parece a su propio avatar. Los demás ven la semilla de arriba."
+        "description": "Cuando alguien inicia sesión en HAX, el personaje se parece a su propio avatar. Los demás ven la semilla de arriba.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Sombrero del personaje",
         "options": {
           "none": "Ninguno",
@@ -67,37 +100,38 @@
           "party": "Fiesta",
           "pirate": "Pirata",
           "watermelon": "Sandía"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Título del final"
+        "title": "Título del final",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Mensaje del final"
+        "title": "Mensaje del final",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Línea sobre la indicación",
-        "description": "Déjalo vacío para usar la línea predeterminada."
+        "description": "Déjalo vacío para usar la línea predeterminada.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Indicación para copiar",
-        "description": "Se muestra en el panel final con un botón de copiar. Bórrala para ocultar el cuadro."
+        "description": "Se muestra en el panel final con un botón de copiar. Bórrala para ocultar el cuadro.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nombre del juego",
-        "description": "Da nombre a este juego en los eventos de progreso y en el marcado de OER Schema."
+        "description": "Da nombre a este juego en los eventos de progreso y en el marcado de OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID del juego",
-        "description": "Opcional. Distingue este juego de otros de la página en los eventos de progreso."
+        "description": "Opcional. Distingue este juego de otros de la página en los eventos de progreso.",
+        "property": "gameId"
       }
     ]
   }

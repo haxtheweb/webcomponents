@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Term",
-        "description": "It wurd of de sin dêr't lêzers op klikke om de definysje te sjen."
+        "description": "It wurd of de sin dêr't lêzers op klikke om de definysje te sjen.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definysje",
-        "description": "Definysje dy't toand wurdt as der op de term klikt wurdt."
+        "description": "Definysje dy't toand wurdt as der op de term klikt wurdt.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Pop-over",
-        "description": "Toan de definysje yn in pop-over yn stee fan ynline."
+        "description": "Toan de definysje yn in pop-over yn stee fan ynline.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Keppelings",
-        "description": "List fan oanfoljende keppelings by dizze term."
+        "description": "List fan oanfoljende keppelings by dizze term.",
+        "properties": [
+          {
+            "title": "Titel fan de keppeling",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

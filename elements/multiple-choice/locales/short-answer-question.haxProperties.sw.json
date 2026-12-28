@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Swali",
-        "description": "Swali ambalo watumiaji watajibu."
+        "description": "Swali ambalo watumiaji watajibu.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Majibu Yanayowezekana"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Jina la jaribio",
-        "description": "Jina la jaribio linalopitishwa kwa matumizi katika mazingira yanayoendeshwa na xAPI ili kutambulisha kipengee hiki"
+        "title": "Majibu Yanayowezekana",
+        "properties": [
+          {
+            "title": "Jibu",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Inayokunjika",
-        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika yaliyo kando yake."
-      },
-      {
-        "property": "collapsed",
-        "title": "Anza ikiwa imekunjwa",
-        "description": "Inapokunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Ficha majibu kwenye ukurasa",
-        "description": "Kwa mazoezi tu. Huhifadhi kila jibu kama hashi ili lisiwe kwenye chanzo cha ukurasa. Wanafunzi bado wanaweza kubahatisha majibu kutoka kwenye seti ndogo, kwa hivyo usitumie hii kamwe kwa kazi inayotathminiwa. Majibu yaliyohifadhiwa huonekana kama nukta kwenye kihariri; andika jibu jipya ili kubadilisha moja."
+        "description": "Kwa mazoezi tu. Huhifadhi kila jibu kama hashi ili lisiwe kwenye chanzo cha ukurasa. Wanafunzi bado wanaweza kubahatisha majibu kutoka kwenye seti ndogo, kwa hivyo usitumie hii kamwe kwa kazi inayotathminiwa. Majibu yaliyohifadhiwa huonekana kama nukta kwenye kihariri; andika jibu jipya ili kubadilisha moja.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Inayokunjika",
+        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika yaliyo kando yake.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Anza ikiwa imekunjwa",
+        "description": "Inapokunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Jina la jaribio",
+        "description": "Jina la jaribio linalopitishwa kwa matumizi katika mazingira yanayoendeshwa na xAPI ili kutambulisha kipengee hiki",
+        "property": "quizName"
       }
     ]
   }

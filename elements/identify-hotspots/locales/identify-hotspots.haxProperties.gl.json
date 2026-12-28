@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imaxe",
-        "description": "A imaxe na que busca o alumnado."
+        "description": "A imaxe na que busca o alumnado.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Texto alternativo",
-        "description": "Describe a imaxe para as persoas que non a poden ver. Nunca se mostra como título."
+        "description": "Describe a imaxe para as persoas que non a poden ver. Nunca se mostra como título.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Título",
-        "description": "Un título curto visible mostrado enriba da imaxe."
+        "description": "Un título curto visible mostrado enriba da imaxe.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pregunta",
-        "description": "O que se lle pide ao alumnado que atope na imaxe."
+        "description": "O que se lle pide ao alumnado que atope na imaxe.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Respostas",
-        "description": "Cada resposta é un óvalo con nome sobre a imaxe. A posición e o tamaño son porcentaxes da imaxe, medidas desde a esquina superior esquerda. Mentres editas, cada resposta aparece contornada na imaxe."
+        "description": "Cada resposta é un óvalo con nome sobre a imaxe. A posición e o tamaño son porcentaxes da imaxe, medidas desde a esquina superior esquerda. Mentres editas, cada resposta aparece contornada na imaxe.",
+        "properties": [
+          {
+            "title": "Nome",
+            "description": "Anúnciase cando un estudante atopa ou selecciona esta área.",
+            "property": "label"
+          },
+          {
+            "title": "Esquerda (%)",
+            "description": "Bordo esquerdo da área.",
+            "property": "x"
+          },
+          {
+            "title": "Arriba (%)",
+            "description": "Bordo superior da área.",
+            "property": "y"
+          },
+          {
+            "title": "Largura (%)",
+            "description": "O ancha que é a área.",
+            "property": "width"
+          },
+          {
+            "title": "Altura (%)",
+            "description": "O alta que é a área.",
+            "property": "height"
+          },
+          {
+            "title": "Punto clave que hai que atopar",
+            "description": "Activado: o alumnado debe atopar esta área. Desactivado: un señuelo con nome que conta como fallo.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Intentos",
-        "description": "Cantas veces pode tentalo unha persoa. 0 significa ilimitado."
+        "description": "Cantas veces pode tentalo unha persoa. 0 significa ilimitado.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Fallos permitidos",
-        "description": "Cantos fallos rematan un intento. 0 significa ilimitado, e o alumnado obtén un botón Rematar."
+        "description": "Cantos fallos rematan un intento. 0 significa ilimitado, e o alumnado obtén un botón Rematar.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Contraíble",
-        "description": "Mostrar esta pregunta como unha fila que se abre e se pecha. Abrir unha pecha as outras preguntas contraíbles do seu carón."
+        "description": "Mostrar esta pregunta como unha fila que se abre e se pecha. Abrir unha pecha as outras preguntas contraíbles do seu carón.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Comezar contraído",
-        "description": "Cando é contraíble, comeza como unha fila pechada que só mostra a pregunta e o seu estado."
+        "description": "Cando é contraíble, comeza como unha fila pechada que só mostra a pregunta e o seu estado.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato de cualificación",
-        "description": "OER Schema: formato de cualificación desta avaliación (p. ex. puntos, letra, porcentaxe, completado)."
+        "description": "OER Schema: formato de cualificación desta avaliación (p. ex. puntos, letra, porcentaxe, completado).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obxectivo de aprendizaxe",
-        "description": "OER Schema: obxectivo de aprendizaxe asociado a esta avaliación."
+        "description": "OER Schema: obxectivo de aprendizaxe asociado a esta avaliación.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome do cuestionario",
-        "description": "Nome do cuestionario usado en contornos baseados en xAPI para identificar este elemento"
+        "description": "Nome do cuestionario usado en contornos baseados en xAPI para identificar este elemento",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curso",
-        "description": "OER Schema: curso ao que se destina esta avaliación."
+        "description": "OER Schema: curso ao que se destina esta avaliación.",
+        "property": "forCourse"
       }
     ]
   }

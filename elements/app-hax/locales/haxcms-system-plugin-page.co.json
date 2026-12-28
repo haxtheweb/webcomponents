@@ -36,5 +36,9 @@
   "close": "Chjode",
   "levelInfo": "Infurmazione",
   "levelWarn": "Avertimentu",
-  "levelError": "Sbagliu"
+  "levelError": "Sbagliu",
+  "leaveTitle": "Lascià cù cambiamenti micca arregistrati?",
+  "leaveText": "Ciò ch’è vo avete cambiatu in stu screnu ùn hè micca statu arregistratu.",
+  "stay": "Stà",
+  "discardAndLeave": "Abbandunà i cambiamenti"
 }

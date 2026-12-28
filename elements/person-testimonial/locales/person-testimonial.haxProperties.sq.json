@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Imazhi",
-        "description": "Shto një imazh te dëshmia."
+        "description": "Shto një imazh te dëshmia.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Emri i plotë",
-        "description": "Emri i personit që jep dëshminë."
+        "description": "Emri i personit që jep dëshminë.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Pozicioni ose titulli i punës",
-        "description": "Pozicioni ose titulli i punës së personit."
+        "description": "Pozicioni ose titulli i punës së personit.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citati",
-        "description": "Citat nga autori i dëshmisë."
+        "description": "Citat nga autori i dëshmisë.",
+        "slot": ""
+      },
+      {
+        "title": "Yjet",
+        "description": "Yjet që dha personi, nga 1 deri në 5. Lëreni bosh për asnjë.",
+        "property": "rating"
+      },
+      {
+        "title": "Nga ka ardhur",
+        "description": "Sajti ose gazeta nga e cila është marrë citati.",
+        "property": "source"
+      },
+      {
+        "title": "Lidhja te origjinali",
+        "description": "Adresa e citatit ku u postua për herë të parë.",
+        "property": "link"
       }
     ]
   }

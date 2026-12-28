@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "คำ",
-        "description": "คำหรือวลีที่ผู้อ่านคลิกเพื่อดูความหมาย"
+        "description": "คำหรือวลีที่ผู้อ่านคลิกเพื่อดูความหมาย",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "คำจำกัดความ",
-        "description": "คำจำกัดความที่แสดงเมื่อคลิกคำ"
+        "description": "คำจำกัดความที่แสดงเมื่อคลิกคำ",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "ป๊อปโอเวอร์",
-        "description": "แสดงคำจำกัดความในป๊อปโอเวอร์แทนการแสดงแบบอินไลน์"
+        "description": "แสดงคำจำกัดความในป๊อปโอเวอร์แทนการแสดงแบบอินไลน์",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "ลิงก์",
-        "description": "รายการลิงก์เสริมที่เชื่อมโยงกับคำนี้"
+        "description": "รายการลิงก์เสริมที่เชื่อมโยงกับคำนี้",
+        "properties": [
+          {
+            "title": "ชื่อลิงก์",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Igama",
-        "description": "Igama okanye ibinzana abafundi abalicofayo ukubona inkcazelo yalo."
+        "description": "Igama okanye ibinzana abafundi abalicofayo ukubona inkcazelo yalo.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Inkcazo",
-        "description": "Inkcazo eboniswa xa igama licofwa."
+        "description": "Inkcazo eboniswa xa igama licofwa.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Ibhokisi ephumayo",
-        "description": "Bonisa inkcazo kwibhokisi ephumayo endaweni yaphakathi kombhalo."
+        "description": "Bonisa inkcazo kwibhokisi ephumayo endaweni yaphakathi kombhalo.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Amakhonkco",
-        "description": "Uluhlu lwamakhonkco ongezelelweyo anxulunyaniswe neli gama."
+        "description": "Uluhlu lwamakhonkco ongezelelweyo anxulunyaniswe neli gama.",
+        "properties": [
+          {
+            "title": "Isihloko sekhonkco",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

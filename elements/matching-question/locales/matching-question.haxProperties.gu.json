@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "પ્રશ્ન",
-        "description": "વપરાશકર્તાઓ માટે પ્રશ્ન. ડ્રૉપ લક્ષ્યો ચિહ્નિત કરો, પછી આગલા લક્ષ્ય સુધી જવાબોની સૂચિ બનાવો."
+        "description": "વપરાશકર્તાઓ માટે પ્રશ્ન. ડ્રૉપ લક્ષ્યો ચિહ્નિત કરો, પછી આગલા લક્ષ્ય સુધી જવાબોની સૂચિ બનાવો.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "જવાબો"
+        "title": "જવાબો",
+        "properties": [
+          {
+            "title": "લક્ષ્ય",
+            "property": "correct"
+          },
+          {
+            "title": "લેબલ",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "સંકેલી શકાય તેવું",
-        "description": "આ પ્રશ્નને ખૂલતી અને બંધ થતી હરોળ તરીકે બતાવો. એક ખોલવાથી બાજુના અન્ય સંકેલી શકાય તેવા પ્રશ્નો બંધ થાય છે."
+        "description": "આ પ્રશ્નને ખૂલતી અને બંધ થતી હરોળ તરીકે બતાવો. એક ખોલવાથી બાજુના અન્ય સંકેલી શકાય તેવા પ્રશ્નો બંધ થાય છે.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "સંકેલેલું શરૂ કરો",
-        "description": "સંકેલી શકાય તેવું હોય ત્યારે, ફક્ત પ્રશ્ન અને તેની સ્થિતિ બતાવતી બંધ હરોળ તરીકે શરૂ થાય છે."
+        "description": "સંકેલી શકાય તેવું હોય ત્યારે, ફક્ત પ્રશ્ન અને તેની સ્થિતિ બતાવતી બંધ હરોળ તરીકે શરૂ થાય છે.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "ગ્રેડિંગ ફૉર્મેટ",
-        "description": "OER Schema: આ મૂલ્યાંકન માટે ગ્રેડિંગ ફૉર્મેટ (દા.ત. પોઇન્ટ, અક્ષર, ટકા, પૂર્ણતા)."
+        "description": "OER Schema: આ મૂલ્યાંકન માટે ગ્રેડિંગ ફૉર્મેટ (દા.ત. પોઇન્ટ, અક્ષર, ટકા, પૂર્ણતા).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "શીખવાનો ઉદ્દેશ",
-        "description": "OER Schema: આ મૂલ્યાંકન સાથે સંકળાયેલ શીખવાનો ઉદ્દેશ."
+        "description": "OER Schema: આ મૂલ્યાંકન સાથે સંકળાયેલ શીખવાનો ઉદ્દેશ.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ક્વિઝનું નામ",
-        "description": "વિશ્લેષણ સિસ્ટમમાં xAPI ઓળખ માટે વપરાતું ક્વિઝનું નામ."
+        "description": "વિશ્લેષણ સિસ્ટમમાં xAPI ઓળખ માટે વપરાતું ક્વિઝનું નામ.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "અભ્યાસક્રમ",
-        "description": "OER Schema: આ મૂલ્યાંકન જે અભ્યાસક્રમ માટે છે."
+        "description": "OER Schema: આ મૂલ્યાંકન જે અભ્યાસક્રમ માટે છે.",
+        "property": "forCourse"
       }
     ]
   }

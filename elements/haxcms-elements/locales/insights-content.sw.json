@@ -63,5 +63,10 @@
   "comingSoon": "Inakuja hivi karibuni",
   "trendsTitle": "Mienendo",
   "trendsBody": "Maneno na kurasa kwa muda, na kilichobadilika tangu uchanganuzi wa mwisho.",
-  "byTopPageHint": "Kurasa zilizo juu ya muhtasari, pamoja na kila kitu chini yake"
+  "byTopPageHint": "Kurasa zilizo juu ya muhtasari, pamoja na kila kitu chini yake",
+  "needsServer": "Inahitaji seva",
+  "trendsHint": "Mabadiliko kati ya changanuzi za tovuti nzima, moja kwa siku",
+  "measurePages": "Kurasa",
+  "measureWords": "Maneno",
+  "measureParagraphs": "Aya"
 }

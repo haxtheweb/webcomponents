@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Item dhaptar rega",
+    "description": "Siji barang lan regane."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Jeneng",
+        "description": "Jenenge barang.",
+        "property": "name"
+      },
+      {
+        "title": "Rega",
+        "description": "Ditulis kaya sing kudu diwaca: $14, wiwit $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Cathetan",
+        "description": "Tembung cekak sawise jeneng, kayata vegetarian utawa pedhes.",
+        "property": "note"
+      },
+      {
+        "title": "Wis entek",
+        "description": "Tetep ana ing dhaptar, nganggo coretan.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Başlıq",
-        "description": "Krossvordun üstündə göstərilən başlıq və ya sual."
+        "description": "Krossvordun üstündə göstərilən başlıq və ya sual.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Sözlər",
-        "description": "Hər söz və onun ipucu. Şəbəkə bu siyahıdan yaradılır: ən uzun söz əvvəl yerləşdirilir, digərləri onu ortaq hərflərdə kəsir."
+        "description": "Hər söz və onun ipucu. Şəbəkə bu siyahıdan yaradılır: ən uzun söz əvvəl yerləşdirilir, digərləri onu ortaq hərflərdə kəsir.",
+        "properties": [
+          {
+            "title": "Söz",
+            "description": "Cavab. Boşluqlar və durğu işarələri torda yazılmır.",
+            "property": "label"
+          },
+          {
+            "title": "İpucu",
+            "description": "Öyrənənlərin sözü tapmaq üçün oxuduğu mətn.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Cəhdlər",
-        "description": "Öyrənənin neçə dəfə yoxlaya biləcəyi. 0 limitsiz deməkdir."
+        "description": "Öyrənənin neçə dəfə yoxlaya biləcəyi. 0 limitsiz deməkdir.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Vurğu rəngi",
-        "description": "Başlıq nişanı, aktiv söz və əməliyyat düymələri üçün ixtiyari rəng."
+        "description": "Başlıq nişanı, aktiv söz və əməliyyat düymələri üçün ixtiyari rəng.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Yığıla bilən",
-        "description": "Bu krossvordu açılıb-bağlanan sətir kimi göstər. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır."
+        "description": "Bu krossvordu açılıb-bağlanan sətir kimi göstər. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Yığılmış başla",
-        "description": "Yığıla bilən olduqda yalnız başlığı və statusunu göstərən bağlı sətir kimi başla."
+        "description": "Yığıla bilən olduqda yalnız başlığı və statusunu göstərən bağlı sətir kimi başla.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Qiymətləndirmə formatı",
-        "description": "OER Schema: bu qiymətləndirmə üçün qiymətləndirmə formatı (məsələn, xal, hərf, faiz, tamamlama)."
+        "description": "OER Schema: bu qiymətləndirmə üçün qiymətləndirmə formatı (məsələn, xal, hərf, faiz, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Təlim məqsədi",
-        "description": "OER Schema: bu qiymətləndirmə ilə əlaqəli təlim məqsədi."
+        "description": "OER Schema: bu qiymətləndirmə ilə əlaqəli təlim məqsədi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testin adı",
-        "description": "Analitika sistemlərində xAPI identifikasiyası üçün istifadə olunan test adı."
+        "description": "Analitika sistemlərində xAPI identifikasiyası üçün istifadə olunan test adı.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: bu qiymətləndirmənin nəzərdə tutulduğu kurs."
+        "description": "OER Schema: bu qiymətləndirmənin nəzərdə tutulduğu kurs.",
+        "property": "forCourse"
       }
     ]
   }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ettevõtte lahtiolekuajad",
+    "description": "Kas praegu on avatud, ja nädala ajad. Lähtub plokist Ettevõtte andmed."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pealkiri",
+        "description": "Kuvatakse lahtiolekuaegade kohal.",
+        "property": "heading"
+      },
+      {
+        "title": "Ainult kas praegu avatud või suletud",
+        "description": "Jäta nädal välja.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

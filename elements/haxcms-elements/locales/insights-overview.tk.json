@@ -56,8 +56,19 @@
   "folderFlagged": "Barla",
   "folderFlaggedLabel": "atly bukjada däl sahypalar",
   "noFolders": "Entek toparlamaga sahypa ýok.",
-  "laterTitle": "Soňra, serwer tarapyndaky analitika üpjün edijisi bilen",
-  "laterHistory": "Ýatda saklanan netijeler we taryh",
-  "laterSchedule": "Meýilleşdirilen gaýtadan skanirlemeler",
-  "laterCli": "Buýruk setirinden şol bir hasabat"
+  "laterTitle": "Soňrak",
+  "laterHistory": "Geçen skanirlemeler",
+  "laterSchedule": "Öz-özünden täzeden skanirlemek",
+  "laterCli": "Buýruk setirinden şol bir hasabat",
+  "needsServer": "Serwer talap edýär",
+  "pastScans": "Geçen skanirlemeler",
+  "pastScansHint": "Her tutuş saýt skanirlemesiniň jemleri, günde bir",
+  "measureScore": "Saýtyň ýagdaýy",
+  "measureFix": "Sahypa barlagy: düzetmeli",
+  "rescanLabel": "Täzeden skanirle",
+  "rescanHelp": "Biri bu saýty redaktirlemek üçin açanda we soňky skanirleme şunça köne bolsa, fonda işleýär.",
+  "rescanOff": "Diňe men soranymda",
+  "rescanDay": "Bir günden soň",
+  "rescanWeek": "Bir hepdeden soň",
+  "rescanMonth": "30 günden soň"
 }

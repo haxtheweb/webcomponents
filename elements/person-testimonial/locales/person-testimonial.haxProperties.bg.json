@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Изображение",
-        "description": "Добавяне на изображение към препоръката."
+        "description": "Добавяне на изображение към препоръката.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Пълно име",
-        "description": "Име на човека, който дава препоръката."
+        "description": "Име на човека, който дава препоръката.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Позиция или длъжност",
-        "description": "Позиция или длъжност на човека."
+        "description": "Позиция или длъжност на човека.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Цитат",
-        "description": "Цитат от автора на препоръката."
+        "description": "Цитат от автора на препоръката.",
+        "slot": ""
+      },
+      {
+        "title": "Звезди",
+        "description": "Звездите, дадени от човека, от 1 до 5. Оставете празно, ако няма.",
+        "property": "rating"
+      },
+      {
+        "title": "Откъде е",
+        "description": "Сайтът или изданието, от което е цитатът.",
+        "property": "source"
+      },
+      {
+        "title": "Връзка към оригинала",
+        "description": "Адресът на цитата там, където е публикуван за първи път.",
+        "property": "link"
       }
     ]
   }

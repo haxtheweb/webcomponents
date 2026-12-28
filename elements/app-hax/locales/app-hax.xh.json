@@ -188,5 +188,7 @@
   "selectedOnSave": "Ikhethiwe, isebenza xa ugcina",
   "nothingAtAddressBefore": "Akukho sayithi okanye phepha ku",
   "nothingAtAddressAfter": ". Isenokuba ichwethezwe kakubi, okanye isayithi isenokuba igcinwe kwi-akhayivu. Iisayithi zakho zingezantsi.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Tshintsha idilesi yesayithi…",
+  "changeASiteAddressName": "Tshintsha idilesi yesayithi"
 }

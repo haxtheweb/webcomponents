@@ -8,5 +8,18 @@
   "search": "Chwilio",
   "toggleDarkMode": "Toglo modd tywyll",
   "pageNavigation": "Llywio'r dudalen",
-  "lastUpdated": "Diweddarwyd ddiwethaf"
+  "lastUpdated": "Diweddarwyd ddiwethaf",
+  "viewFullPhoto": "Gweld y llun llawn",
+  "moreFrom": "Mwy o {title}",
+  "filterLinks": "Hidlo dolenni",
+  "noMatches": "Does dim dolenni'n cyfateb.",
+  "slideLeft": "Sleid flaenorol",
+  "slideRight": "Sleid nesaf",
+  "slideUp": "I fyny lefel",
+  "slideDown": "I lawr lefel",
+  "slideCount": "Sleid {at} o {of}",
+  "linkedFrom": "Cysylltir o",
+  "linksTo": "Yn cysylltu â",
+  "noLinks": "Dim byd eto.",
+  "connections": "Cysylltiadau"
 }

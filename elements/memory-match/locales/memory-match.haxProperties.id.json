@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Judul",
-        "description": "Perintah yang ditampilkan di judul, misalnya: Cocokkan istilah dengan fungsinya."
+        "description": "Perintah yang ditampilkan di judul, misalnya: Cocokkan istilah dengan fungsinya.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pasangan",
-        "description": "Setiap pasangan adalah dua kartu yang saling berkaitan, biasanya istilah dan maknanya. Satu sisi memerlukan teks, gambar, atau keduanya."
+        "description": "Setiap pasangan adalah dua kartu yang saling berkaitan, biasanya istilah dan maknanya. Satu sisi memerlukan teks, gambar, atau keduanya.",
+        "properties": [
+          {
+            "title": "Teks kartu pertama",
+            "description": "Misalnya istilahnya.",
+            "property": "a"
+          },
+          {
+            "title": "Gambar kartu pertama",
+            "description": "Gambar kecil opsional.",
+            "property": "aImage"
+          },
+          {
+            "title": "Deskripsi gambar kartu pertama",
+            "description": "Teks alternatif untuk gambar. Diperlukan jika kartu tidak memiliki teks.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Teks kartu kedua",
+            "description": "Misalnya artinya.",
+            "property": "b"
+          },
+          {
+            "title": "Gambar kartu kedua",
+            "description": "Gambar kecil opsional.",
+            "property": "bImage"
+          },
+          {
+            "title": "Deskripsi gambar kartu kedua",
+            "description": "Teks alternatif untuk gambar. Diperlukan jika kartu tidak memiliki teks.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Warna aksen",
-        "description": "Warna opsional untuk label judul, bagian belakang kartu, dan tombol."
+        "description": "Warna opsional untuk label judul, bagian belakang kartu, dan tombol.",
+        "property": "accentColor"
       }
     ]
   }

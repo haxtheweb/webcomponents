@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tittel",
-        "description": "Navnet på listen. Leses opp som etiketten for gruppen med avkrysningsbokser."
+        "description": "Navnet på listen. Leses opp som etiketten for gruppen med avkrysningsbokser.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Punkter",
-        "description": "Hvert punkt er en avkrysningsboks. Avkryssede eller deaktiverte punkter kan ikke endres av lesere."
+        "description": "Hvert punkt er en avkrysningsboks. Avkryssede eller deaktiverte punkter kan ikke endres av lesere.",
+        "properties": [
+          {
+            "title": "Etikett",
+            "property": "label"
+          },
+          {
+            "title": "Allerede huket av",
+            "description": "Vises som fullført og låst.",
+            "property": "checked"
+          },
+          {
+            "title": "Deaktivert",
+            "description": "Vises, men lesere kan ikke endre den.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Nummerert",
-        "description": "Vis en nummerert liste i stedet for en punktliste."
+        "description": "Vis en nummerert liste i stedet for en punktliste.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Endrer fargene slik at de passer med stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Bekreftelse",
           "warning": "Advarsel",
           "stop": "Stopp"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Lagrings-ID",
-        "description": "Unik ID som brukes til å huske leserens fremdrift på enheten. Genereres automatisk; endre den bare for å dele fremdrift mellom lister eller for å starte på nytt."
+        "description": "Unik ID som brukes til å huske leserens fremdrift på enheten. Genereres automatisk; endre den bare for å dele fremdrift mellom lister eller for å starte på nytt.",
+        "property": "storageId"
       }
     ]
   }

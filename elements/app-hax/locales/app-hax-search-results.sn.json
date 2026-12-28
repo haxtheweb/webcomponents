@@ -6,6 +6,9 @@
   "next": "Zvinotevera",
   "nextSites": "Masaiti anotevera",
   "viewNextSites": "Ona masaiti anotevera mucarousel",
+  "sitesShown": "Masaiti aratidzwa: {count}",
+  "sitesFailed": "Masaiti ako haana kukwanisa kutakurwa.",
+  "tryAgain": "Edza zvakare",
   "noResults": "Hapana mhinduro",
   "noResultsCreateNewSite": "Hapana mhinduro, Gadzira saiti itsva!",
   "noArchivedSites": "Hapana masaiti akachengetwa munhoroondo"

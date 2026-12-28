@@ -89,7 +89,7 @@
   "info": "Informação",
   "comingSoon": "Em breve",
   "systemSettings": "Configurações do sistema",
-  "systemSettingsDescription": "Controles do sistema para status de execução, kits, temas, blocos permitidos, integrações, padrões de mídia, padrões de configuração e código personalizado global.",
+  "systemSettingsDescription": "Controles do sistema para status de execução, Kits, temas, blocos permitidos, padrões de mídia, padrões de configuração e código personalizado global.",
   "loadingSkeletonOptions": "Carregando opções de kits…",
   "dragDropSkeleton": "Arraste e solte um arquivo JSON de kit para adicioná-lo aos kits do usuário.",
   "uploadEndpointUnavailable": "Endpoint de envio indisponível para este backend.",

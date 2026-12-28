@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Բիզնեսի տվյալներ",
+    "description": "Փոքր բիզնեսի աշխատանքային ժամերը, հասցեն, հեռախոսը և պատվերի հղումը։ Տեղադրեք այն էջատակում մեկ անգամ, և այն կերևա բոլոր էջերում։"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Բիզնեսի անվանումը",
+        "description": "Ցուցանակի վրայի անունը։",
+        "property": "name"
+      },
+      {
+        "title": "Բիզնեսի տեսակը",
+        "description": "Որոնման համակարգերին հուշում է, թե ինչ է սա։",
+        "options": {
+          "LocalBusiness": "Տեղական բիզնես",
+          "Restaurant": "Ռեստորան",
+          "CafeOrCoffeeShop": "Սրճարան",
+          "Bakery": "Հացաբուլկեղենի խանութ",
+          "BarOrPub": "Բար կամ փաբ",
+          "Store": "Խանութ",
+          "HairSalon": "Վարսավիրանոց",
+          "AutoRepair": "Ավտոսպասարկում",
+          "ExerciseGym": "Մարզասրահ կամ ստուդիա",
+          "HomeAndConstructionBusiness": "Տնային ծառայություններ",
+          "ProfessionalService": "Մասնագիտական ծառայություն"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Աշխատանքային ժամեր",
+        "description": "Օրերը, հետո ժամերը, գրառումների միջև՝ կետ-ստորակետ. Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed։ Օրվա ընթացքում երկու բացման դեպքում օգտագործեք ստորակետ։",
+        "property": "hours"
+      },
+      {
+        "title": "Ժամային գոտի",
+        "description": "Գոտին, որով նշված են ժամերը, օրինակ՝ America/New_York։ Օգտագործվում է ասելու, թե արդյոք հիմա բաց է։",
+        "property": "timeZone"
+      },
+      {
+        "title": "Հեռախոս",
+        "description": "Ցուցադրվում է ինչպես գրված է, և հպելիս զանգահարում է։",
+        "property": "phone"
+      },
+      {
+        "title": "Էլ. փոստ",
+        "description": "Հասցե, որին մարդիկ կարող են գրել։",
+        "property": "email"
+      },
+      {
+        "title": "Փողոցի հասցե",
+        "description": "Համարը և փողոցը։",
+        "property": "street"
+      },
+      {
+        "title": "Քաղաք",
+        "description": "Քաղաք կամ բնակավայր։",
+        "property": "city"
+      },
+      {
+        "title": "Մարզ կամ նահանգ",
+        "description": "Ինչպես գրվում է փոստում։",
+        "property": "region"
+      },
+      {
+        "title": "Փոստային ինդեքս",
+        "description": "ZIP կամ փոստային ինդեքս։",
+        "property": "postalCode"
+      },
+      {
+        "title": "Պատվերի կամ ամրագրման հղում",
+        "description": "Որտեղ մարդիկ պատվիրում կամ ամրագրում են։",
+        "property": "orderLink"
+      },
+      {
+        "title": "Պատվերի կոճակի տեքստը",
+        "description": "Օրինակ՝ «Պատվիրել առցանց» կամ «Ամրագրել սեղան»։",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Կարծիքների հղում",
+        "description": "Որտեղ մարդիկ կարդում և թողնում են կարծիքներ ձեր մասին, օրինակ՝ ձեր էջը Google-ում։",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Կարծիքների կայք",
+        "description": "Ինչպես է կոչվում այդ կայքը, օրինակ՝ Google։",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

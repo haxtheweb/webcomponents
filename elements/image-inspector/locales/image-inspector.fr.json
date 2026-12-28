@@ -4,5 +4,6 @@
   "rotateRight": "Pivoter à droite",
   "mirrorImage": "Image miroir",
   "openInNewWindow": "Ouvrir dans une nouvelle fenêtre",
-  "imageTools": "Outils d'image"
+  "imageTools": "Outils d'image",
+  "imageViewer": "Image : les flèches déplacent, plus et moins zooment"
 }

@@ -138,5 +138,7 @@
   "undoAction": "เลิกทำ: {action}",
   "undone": "เลิกทำแล้ว: {action}",
   "unlockedPage": "ปลดล็อก {title} แล้ว",
-  "withSubpages": "พร้อมหน้าย่อย {count} หน้า"
+  "withSubpages": "พร้อมหน้าย่อย {count} หน้า",
+  "pageCountOne": "1 หน้า",
+  "unpublished": "ไม่ได้เผยแพร่"
 }

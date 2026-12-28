@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Zenbatu beharreko zenbakia"
+        "title": "Zenbatu beharreko zenbakia",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Zenbakiaren aurretik"
+        "title": "Zenbakiaren aurretik",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Zenbakiaren ondoren"
+        "title": "Zenbakiaren ondoren",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Hitzak zenbaki baten ordez"
+        "title": "Milakoen bereizlea (adibidez, koma bat)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Zer zenbatzen duen"
+        "title": "Hitzak zenbaki baten ordez",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Istorioaren helbidea hax.cloud-en (stories/ee450a19)"
+        "title": "Zer zenbatzen duen",
+        "property": "label"
+      },
+      {
+        "title": "Istorioaren helbidea hax.cloud-en (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL של המשאב",
-        "description": "הכתובת של דף האינטרנט להטמעה."
+        "description": "הכתובת של דף האינטרנט להטמעה.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "גובה",
-        "description": "גובה הדף המוטמע."
+        "description": "גובה הדף המוטמע.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "רוחב",
-        "description": "רוחב הדף המוטמע."
+        "description": "רוחב הדף המוטמע.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "קובץ ספק המעבדות",
+        "description": "למעבדה בדפדפן: קובץ הספק, כתובת שמסתיימת ב-/.well-known/lab-supplier.json. אחר כך השתמשו ב„בדיקת המעבדות” בבלוק כדי לבחור אחת. הלומדים רואים מה המעבדה צריכה ומפעילים אותה בעצמם.",
+        "property": "manifest"
+      },
+      {
+        "title": "מעבדה",
+        "description": "מתמלא כשבוחרים מעבדה בבלוק.",
+        "property": "lab"
+      },
+      {
+        "title": "גרסת המעבדה",
+        "description": "השאירו את המעבדה בגרסה אחת, כגון 1.2.0. השאירו ריק כדי להשתמש בגרסה הנוכחית.",
+        "property": "version"
+      },
+      {
         "title": "התרת טפסים",
-        "description": "מאפשר לדף המוטמע לשלוח טפסים."
+        "description": "מאפשר לדף המוטמע לשלוח טפסים.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "התרת חלונות קופצים",
-        "description": "מאפשר לדף המוטמע לפתוח חלונות קופצים וכרטיסיות חדשות."
+        "description": "מאפשר לדף המוטמע לפתוח חלונות קופצים וכרטיסיות חדשות.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "התרת תיבות דו־שיח",
-        "description": "מאפשר לדף המוטמע להציג תיבות התראה, אישור והדפסה."
+        "description": "מאפשר לדף המוטמע להציג תיבות התראה, אישור והדפסה.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "התרת הורדות",
-        "description": "מאפשר לדף המוטמע להוריד קבצים."
+        "description": "מאפשר לדף המוטמע להוריד קבצים.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "התרת יישומים במחשב הזה",
-        "description": "מאפשר לדף המוטמע לבקש גישה ליישומים במחשב או ברשת של המבקר עצמו, כמו AI מקומי. הדפדפן שואל את המבקר קודם."
+        "description": "מאפשר לדף המוטמע לבקש גישה ליישומים במחשב או ברשת של המבקר עצמו, כמו AI מקומי. הדפדפן שואל את המבקר קודם.",
+        "property": "localNetwork"
       }
     ]
   }

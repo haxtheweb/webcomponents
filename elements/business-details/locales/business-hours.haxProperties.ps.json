@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "کاري ساعتونه",
+    "description": "اوس خلاص دی که نه، او د اونۍ مهالوېش. د سوداګرۍ جزئیاتو له بلاک څخه اخلي."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "سرلیک",
+        "description": "د ساعتونو پورته ښودل کېږي.",
+        "property": "heading"
+      },
+      {
+        "title": "یوازې اوس خلاص یا تړلی",
+        "description": "اونۍ پرېږدئ.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

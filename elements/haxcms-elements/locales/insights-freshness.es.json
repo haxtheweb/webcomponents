@@ -87,5 +87,13 @@
   "remindersText": "Recordatorios para páginas sin tocar en {days} días.",
   "remindersTextYear": "Recordatorios para páginas sin tocar en un año.",
   "timelineDatesHint": "Según cuándo se creó y se modificó por última vez cada página",
-  "noDatedChanges": "Aún no hay cambios con fecha"
+  "noDatedChanges": "Aún no hay cambios con fecha",
+  "needsServer": "Requiere un servidor",
+  "remindersHelp": "La campana de tu banco de trabajo te avisa cuando hay páginas publicadas que llevan este tiempo sin guardarse.",
+  "remindLabel": "Recordarme las páginas sin guardar desde hace",
+  "remindOff": "Nunca",
+  "remind90": "3 meses",
+  "remind180": "6 meses",
+  "remind365": "Un año",
+  "remind730": "2 años"
 }

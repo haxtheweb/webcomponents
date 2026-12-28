@@ -56,5 +56,7 @@
   "siteArchived": "سائٹ آرکائیو ہو گئی: {title}",
   "restoreSiteTitle": "{title} بحال کرو؟",
   "restoreSiteMessage": "{title} تہاڈیاں چالو سائٹاں وچ واپس جاندی اے۔",
-  "restoreSiteConfirm": "سائٹ بحال کرو"
+  "restoreSiteConfirm": "سائٹ بحال کرو",
+  "changeAddress": "پتہ بدلو",
+  "siteAddressChanged": "پتہ بدل گیا: {title}"
 }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Geschäftszeiten",
+    "description": "Ob gerade geöffnet ist, und die Woche. Folgt dem Block „Geschäftsdaten“."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Überschrift",
+        "description": "Wird über den Öffnungszeiten angezeigt.",
+        "property": "heading"
+      },
+      {
+        "title": "Nur „jetzt geöffnet“ oder „geschlossen“",
+        "description": "Die Woche weglassen.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

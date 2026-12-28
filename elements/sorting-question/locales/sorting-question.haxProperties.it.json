@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Domanda",
-        "description": "Intestazione della domanda."
+        "description": "Intestazione della domanda.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Layout",
         "description": "Elenco: risposte impilate in righe. Schede immagine: una fila di schede che va a capo, ciascuna con la propria immagine e i pulsanti sposta prima / dopo.",
         "options": {
           "": "Elenco",
           "cards": "Schede immagine"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Risposte",
-        "description": "L'ordine delle risposte definisce la sequenza corretta."
+        "description": "L'ordine delle risposte definisce la sequenza corretta.",
+        "properties": [
+          {
+            "title": "Risposta",
+            "property": "label"
+          },
+          {
+            "title": "Immagine",
+            "description": "Immagine mostrata con questa risposta.",
+            "property": "image"
+          },
+          {
+            "title": "Testo alternativo dell’immagine",
+            "description": "Testo alternativo per l’immagine.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Comprimibile",
-        "description": "Mostra questa domanda come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto."
+        "description": "Mostra questa domanda come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Inizia compresso",
-        "description": "Se comprimibile, parte come una riga chiusa che mostra solo la domanda e il suo stato."
+        "description": "Se comprimibile, parte come una riga chiusa che mostra solo la domanda e il suo stato.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato di valutazione",
-        "description": "OER Schema: formato di valutazione per questa verifica (es. punti, lettera, percentuale, completamento)."
+        "description": "OER Schema: formato di valutazione per questa verifica (es. punti, lettera, percentuale, completamento).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obiettivo di apprendimento",
-        "description": "OER Schema: obiettivo di apprendimento associato a questa verifica."
+        "description": "OER Schema: obiettivo di apprendimento associato a questa verifica.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome del quiz",
-        "description": "Nome del quiz usato per l'identificazione xAPI nei sistemi di analisi."
+        "description": "Nome del quiz usato per l'identificazione xAPI nei sistemi di analisi.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Corso",
-        "description": "OER Schema: corso a cui è destinata questa verifica."
+        "description": "OER Schema: corso a cui è destinata questa verifica.",
+        "property": "forCourse"
       }
     ]
   }

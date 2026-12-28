@@ -8,5 +8,18 @@
   "search": "Keresés",
   "toggleDarkMode": "Sötét mód be/ki",
   "pageNavigation": "Oldalnavigáció",
-  "lastUpdated": "Utoljára frissítve"
+  "lastUpdated": "Utoljára frissítve",
+  "viewFullPhoto": "Teljes fotó megtekintése",
+  "moreFrom": "Több innen: {title}",
+  "filterLinks": "Hivatkozások szűrése",
+  "noMatches": "Nincs egyező hivatkozás.",
+  "slideLeft": "Előző dia",
+  "slideRight": "Következő dia",
+  "slideUp": "Egy szinttel feljebb",
+  "slideDown": "Egy szinttel lejjebb",
+  "slideCount": "{at}. dia, összesen {of}",
+  "linkedFrom": "Ide hivatkozik",
+  "linksTo": "Innen hivatkozott",
+  "noLinks": "Még semmi.",
+  "connections": "Kapcsolatok"
 }

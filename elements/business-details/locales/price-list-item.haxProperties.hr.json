@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Stavka cjenika",
+    "description": "Jedna stvar i koliko stoji."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ime",
+        "description": "Kako se zove.",
+        "property": "name"
+      },
+      {
+        "title": "Cijena",
+        "description": "Kako treba pisati: $14, od $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Bilješka",
+        "description": "Kratke riječi iza naziva, npr. vegetarijansko ili ljuto.",
+        "property": "note"
+      },
+      {
+        "title": "Rasprodano",
+        "description": "Zadržava svoje mjesto na popisu, precrtano.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

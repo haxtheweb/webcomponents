@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Lista tal-prezzijiet",
+    "description": "Affarijiet u kemm jiswew, imqassma bħal menù stampat."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Intestatura",
+        "description": "L-isem ta’ din il-parti tal-lista, bħal Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Linja taħt l-intestatura",
+        "description": "Xi ħaġa vera għal kollox fiha, bħal Il-pizzez kollha huma ta’ 14-il pulzier.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolonni",
+        "description": "Żewġ kolonni fuq skrins wesgħin.",
+        "options": {
+          "1": "Waħda",
+          "2": "Tnejn"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

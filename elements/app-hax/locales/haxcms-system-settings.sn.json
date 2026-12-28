@@ -89,7 +89,7 @@
   "info": "Ruzivo",
   "comingSoon": "Ichauya munguva pfupi",
   "systemSettings": "Marongerwo esisitimu",
-  "systemSettingsDescription": "Zvidzoreso zvesisitimu zvemamiriro ekushanda, Makiti, madingindira, mabhuroko anobvumirwa, kubatanidza, zvakagara zviripo zvemidhiya, zvakagara zviripo zvemarongerwo, uye kodhi yako yesisitimu yese.",
+  "systemSettingsDescription": "Zvidzoreso zvepasisitimu zvemamiriro ekushanda, Makiti, madingindira, mabhuroko anobvumidzwa, zvigadziriso zvemidhiya, zvigadziriso zvekutanga, uye kodhi yakajairika yepasi rese.",
   "loadingSkeletonOptions": "Kurodha sarudzo dzeKiti…",
   "dragDropSkeleton": "Dhonza woisa faira reJSON reKiti kuti uriwedzere kuMakiti evashandisi.",
   "uploadEndpointUnavailable": "Endpoint yekuisa haiwanikwi pabackend iyi.",

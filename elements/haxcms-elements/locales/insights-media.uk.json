@@ -59,5 +59,13 @@
   "titleGeneric": "Загальна",
   "titleOk": "Виглядає добре",
   "filesList": "Список файлів сайту",
-  "inFilesList": "У списку файлів сайту"
+  "inFilesList": "У списку файлів сайту",
+  "rebuilding": "Перебудова…",
+  "rebuildDone": "Перебудовано. Змінено сторінок: {n}.",
+  "rebuildDoneOne": "Перебудовано. Змінено 1 сторінку.",
+  "rebuildSame": "Списки на всіх сторінках уже були правильними.",
+  "rebuildFailed": "Не вдалося перебудувати покажчик.",
+  "minutesNote": "Відео на YouTube: {n} з {total}",
+  "minutesNotAsked": "Відео YouTube ще не перевірено",
+  "noYoutube": "Немає відео YouTube для перевірки"
 }

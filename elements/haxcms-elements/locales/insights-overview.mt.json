@@ -56,8 +56,19 @@
   "folderFlagged": "Iċċekkja",
   "folderFlaggedLabel": "paġni mhux f'folder bl-isem",
   "noFolders": "Għad m'hemm l-ebda paġna x'tinġabar fi gruppi.",
-  "laterTitle": "Aktar tard, b'fornitur tal-għarfien fuq in-naħa tas-server",
-  "laterHistory": "Riżultati ssejvjati u storja",
-  "laterSchedule": "Skennjar mill-ġdid skedat",
-  "laterCli": "L-istess rapport mil-linja tal-kmand"
+  "laterTitle": "Aktar tard",
+  "laterHistory": "Skans preċedenti",
+  "laterSchedule": "Skennjar mill-ġdid waħdu",
+  "laterCli": "L-istess rapport mil-linja tal-kmand",
+  "needsServer": "Jeħtieġ server",
+  "pastScans": "Skans preċedenti",
+  "pastScansHint": "It-totali ta’ kull skan tas-sit kollu, wieħed kuljum",
+  "measureScore": "Saħħa tas-sit",
+  "measureFix": "Iċċekkjar tal-paġni: x’tirranġa",
+  "rescanLabel": "Erġa’ skennja",
+  "rescanHelp": "Jaħdem fl-isfond meta xi ħadd jiftaħ dan is-sit biex jeditjah u l-aħħar skan ikun qadim daqshekk.",
+  "rescanOff": "Meta nitlob biss",
+  "rescanDay": "Wara jum",
+  "rescanWeek": "Wara ġimgħa",
+  "rescanMonth": "Wara 30 jum"
 }

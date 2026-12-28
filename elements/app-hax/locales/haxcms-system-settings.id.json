@@ -89,7 +89,7 @@
   "info": "Info",
   "comingSoon": "Segera hadir",
   "systemSettings": "Pengaturan sistem",
-  "systemSettingsDescription": "Kontrol tingkat sistem untuk status runtime, Kit, tema, blok yang diizinkan, integrasi, bawaan media, bawaan konfigurasi, dan kode kustom global.",
+  "systemSettingsDescription": "Kontrol tingkat sistem untuk status runtime, Kit, tema, blok yang diizinkan, default media, default konfigurasi, dan kode khusus global.",
   "loadingSkeletonOptions": "Memuat opsi Kit…",
   "dragDropSkeleton": "Seret dan lepas file JSON Kit untuk menambahkannya ke Kit pengguna.",
   "uploadEndpointUnavailable": "Endpoint unggah tidak tersedia untuk backend ini.",

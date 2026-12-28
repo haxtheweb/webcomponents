@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Niðurhal vefsins stöðvaðist",
   "jobProgress": "{title}: framvinda",
   "nothingShownHidden": "Ekkert þarfnast athygli þinnar ({count} falið)",
-  "onlyNews": "Ekkert þarfnast athygli þinnar. Nýtt í Hvað er nýtt: {count}"
+  "onlyNews": "Ekkert þarfnast athygli þinnar. Nýtt í Hvað er nýtt: {count}",
+  "stalePages": "{count} síður ekki vistaðar í {days} daga",
+  "stalePagesOne": "1 síða ekki vistuð í {days} daga",
+  "brokenLinks": "{count} ytri tenglar hættu að virka",
+  "brokenLinksOne": "1 ytri tengill hætti að virka"
 }

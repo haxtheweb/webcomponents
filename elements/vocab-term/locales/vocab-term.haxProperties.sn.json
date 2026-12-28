@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Izwi",
-        "description": "Izwi kana mutsara unodzvanywa nevaverengi kuti vaone tsananguro yaro."
+        "description": "Izwi kana mutsara unodzvanywa nevaverengi kuti vaone tsananguro yaro.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Tsanangudzo",
-        "description": "Tsanangudzo inoratidzwa kana izwi radzvanywa."
+        "description": "Tsanangudzo inoratidzwa kana izwi radzvanywa.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Popover",
-        "description": "Ratidza tsanangudzo mupopover pachinzvimbo chekuiisa mukati."
+        "description": "Ratidza tsanangudzo mupopover pachinzvimbo chekuiisa mukati.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Zvinongedzo",
-        "description": "Rondedzero yezvinongedzo zvekuwedzera zvakabatanidzwa neizwi iri."
+        "description": "Rondedzero yezvinongedzo zvekuwedzera zvakabatanidzwa neizwi iri.",
+        "properties": [
+          {
+            "title": "Musoro wechinongedzo",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

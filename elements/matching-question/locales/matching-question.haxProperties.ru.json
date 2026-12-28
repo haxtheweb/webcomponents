@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Вопрос",
-        "description": "Вопрос для пользователей. Отметьте цели для перетаскивания, затем перечислите ответы до следующей цели."
+        "description": "Вопрос для пользователей. Отметьте цели для перетаскивания, затем перечислите ответы до следующей цели.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Ответы"
+        "title": "Ответы",
+        "properties": [
+          {
+            "title": "Цель",
+            "property": "correct"
+          },
+          {
+            "title": "Метка",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Сворачиваемый",
-        "description": "Показывать этот вопрос в виде строки, которая раскрывается и сворачивается. При раскрытии одного соседние сворачиваемые вопросы закрываются."
+        "description": "Показывать этот вопрос в виде строки, которая раскрывается и сворачивается. При раскрытии одного соседние сворачиваемые вопросы закрываются.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Начинать свернутым",
-        "description": "Если вопрос сворачиваемый, начинать с закрытой строки, где видны только вопрос и его статус."
+        "description": "Если вопрос сворачиваемый, начинать с закрытой строки, где видны только вопрос и его статус.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Формат оценивания",
-        "description": "OER Schema: формат оценивания для этого задания (например, баллы, буква, процент, выполнение)."
+        "description": "OER Schema: формат оценивания для этого задания (например, баллы, буква, процент, выполнение).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Учебная цель",
-        "description": "OER Schema: учебная цель, связанная с этим заданием."
+        "description": "OER Schema: учебная цель, связанная с этим заданием.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Название теста",
-        "description": "Название теста для идентификации xAPI в системах аналитики."
+        "description": "Название теста для идентификации xAPI в системах аналитики.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: курс, для которого предназначено это задание."
+        "description": "OER Schema: курс, для которого предназначено это задание.",
+        "property": "forCourse"
       }
     ]
   }

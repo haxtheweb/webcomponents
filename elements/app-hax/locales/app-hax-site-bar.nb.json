@@ -56,5 +56,7 @@
   "siteArchived": "Nettsted arkivert: {title}",
   "restoreSiteTitle": "Gjenopprette {title}?",
   "restoreSiteMessage": "{title} flyttes tilbake til de aktive nettstedene dine.",
-  "restoreSiteConfirm": "Gjenopprett nettsted"
+  "restoreSiteConfirm": "Gjenopprett nettsted",
+  "changeAddress": "Endre adresse",
+  "siteAddressChanged": "Adressen er endret: {title}"
 }

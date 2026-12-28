@@ -1,0 +1,15 @@
+{
+  "hours": "Lahtiolekuajad",
+  "visit": "Külasta meid",
+  "contact": "Kontakt",
+  "openUntil": "Avatud kuni {time}",
+  "opensToday": "Suletud, avatakse kell {time}",
+  "opensTomorrow": "Suletud, avatakse homme kell {time}",
+  "opensOn": "Suletud, avatakse {day} kell {time}",
+  "closed": "Suletud",
+  "getDirections": "Juhised kohalejõudmiseks",
+  "mapOf": "Kaart: {place}",
+  "nothingYet": "Lisa sellele lehele või jalusesse plokk Ettevõtte andmed ja selle andmed kuvatakse siin.",
+  "readReviews": "Loe meie arvustusi",
+  "readReviewsOn": "Loe meie arvustusi saidil {site}"
+}

@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Fyritøkuupplýsingar",
+    "description": "Upplatingartíðir, adressa, telefon og bíleggingarleinki hjá eini lítlari fyritøku. Set tað í fótin eina ferð, so sæst tað á hvørji síðu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Navn á fyritøkuni",
+        "description": "Navnið á skeltinum.",
+        "property": "name"
+      },
+      {
+        "title": "Slag av fyritøku",
+        "description": "Sigur leitimaskinum, hvat tað er.",
+        "options": {
+          "LocalBusiness": "Lokal fyritøka",
+          "Restaurant": "Matstova",
+          "CafeOrCoffeeShop": "Kafé ella kaffistova",
+          "Bakery": "Bakarí",
+          "BarOrPub": "Barr ella pubb",
+          "Store": "Handil",
+          "HairSalon": "Frisørstova ella barberur",
+          "AutoRepair": "Bilverkstað",
+          "ExerciseGym": "Venjingarmiðstøð ella studio",
+          "HomeAndConstructionBusiness": "Tænastur til heimið",
+          "ProfessionalService": "Yrkisligar tænastur"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Upplatingartíðir",
+        "description": "Dagar, síðan tíðir, við semikolon millum postarnar: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Nýt komma, um latið verður upp tvær ferðir sama dag.",
+        "property": "hours"
+      },
+      {
+        "title": "Tíðarøki",
+        "description": "Staðið, sum tíðirnar galda fyri, t.d. America/New_York. Verður brúkt at siga, um opið er nú.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Víst sum skrivað, og ringir, tá trýst verður.",
+        "property": "phone"
+      },
+      {
+        "title": "Teldupostur",
+        "description": "Ein adressa, fólk kunnu skriva til.",
+        "property": "email"
+      },
+      {
+        "title": "Gøtuadressa",
+        "description": "Gøta og húsanummar.",
+        "property": "street"
+      },
+      {
+        "title": "Býur",
+        "description": "Bygd ella býur.",
+        "property": "city"
+      },
+      {
+        "title": "Statur ella landslutur",
+        "description": "Sum tað verður skrivað á brøv.",
+        "property": "region"
+      },
+      {
+        "title": "Postnummar",
+        "description": "Postnummar.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Leinki til bílegging ella tíðarbestilling",
+        "description": "Har fólk bíleggja ella bóka.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Tekstur á bíleggingarknøttinum",
+        "description": "Til dømis Bílegg á netinum ella Bóka borð.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Leinki til ummæli",
+        "description": "Har fólk lesa og skriva ummæli um teg, t.d. tín síða á Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Ummælisíða",
+        "description": "Hvat tann síðan eitur, t.d. Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

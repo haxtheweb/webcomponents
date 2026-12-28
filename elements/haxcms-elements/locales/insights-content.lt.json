@@ -63,5 +63,10 @@
   "comingSoon": "Netrukus",
   "trendsTitle": "Tendencijos",
   "trendsBody": "Žodžiai ir puslapiai laikui bėgant bei kas pasikeitė nuo paskutinio nuskaitymo.",
-  "byTopPageHint": "Aukščiausio struktūros lygio puslapiai su viskuo, kas po jais"
+  "byTopPageHint": "Aukščiausio struktūros lygio puslapiai su viskuo, kas po jais",
+  "needsServer": "Reikia serverio",
+  "trendsHint": "Pokyčiai tarp visos svetainės skenavimų, po vieną per dieną",
+  "measurePages": "Puslapiai",
+  "measureWords": "Žodžiai",
+  "measureParagraphs": "Pastraipos"
 }

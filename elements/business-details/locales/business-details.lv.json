@@ -1,0 +1,15 @@
+{
+  "hours": "Darba laiks",
+  "visit": "Apmeklējiet mūs",
+  "contact": "Sazinieties",
+  "openUntil": "Atvērts līdz {time}",
+  "opensToday": "Slēgts, atvērsies plkst. {time}",
+  "opensTomorrow": "Slēgts, atvērsies rīt plkst. {time}",
+  "opensOn": "Slēgts, atvērsies: {day}, plkst. {time}",
+  "closed": "Slēgts",
+  "getDirections": "Saņemt maršrutu",
+  "mapOf": "Karte: {place}",
+  "nothingYet": "Pievienojiet bloku „Uzņēmuma informācija” šai lapai vai kājenei, un tā dati parādīsies šeit.",
+  "readReviews": "Lasiet atsauksmes par mums",
+  "readReviewsOn": "Lasiet atsauksmes par mums: {site}"
+}

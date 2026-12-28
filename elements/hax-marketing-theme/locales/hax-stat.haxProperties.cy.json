@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Rhif i gyfrif i fyny ato"
+        "title": "Rhif i gyfrif i fyny ato",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Cyn y rhif"
+        "title": "Cyn y rhif",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Ar ôl y rhif"
+        "title": "Ar ôl y rhif",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Geiriau yn lle rhif"
+        "title": "Gwahanydd miloedd (er enghraifft coma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Beth mae'n ei gyfrif"
+        "title": "Geiriau yn lle rhif",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Cyfeiriad y stori ar hax.cloud (stories/ee450a19)"
+        "title": "Beth mae'n ei gyfrif",
+        "property": "label"
+      },
+      {
+        "title": "Cyfeiriad y stori ar hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

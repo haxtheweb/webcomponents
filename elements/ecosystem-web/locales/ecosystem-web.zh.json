@@ -37,6 +37,7 @@
   "schema": "Schema 契约",
   "rel": "关系",
   "dragHint": "拖动以平移 · 双指捏合或 Ctrl + 滚轮缩放",
+  "tileKeys": "用方向键在方块之间移动",
   "prerelease": "预发布",
   "planned": "已计划",
   "gap": "缺口",

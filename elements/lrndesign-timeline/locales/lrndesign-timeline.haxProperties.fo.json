@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Heiti á tíðarlinju",
-        "description": "Eitt heiti til tíðarlinjuna."
+        "description": "Eitt heiti til tíðarlinjuna.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Lýsing av tíðarlinju",
-        "description": "Valfrír tekstur, ið lýsir tíðarlinjuna."
+        "description": "Valfrír tekstur, ið lýsir tíðarlinjuna.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Hendingar á tíðarlinju",
-        "description": "Hendingarnar á tíðarlinjuni"
+        "description": "Hendingarnar á tíðarlinjuni",
+        "properties": [
+          {
+            "title": "Yvirskrift á tiltaki",
+            "description": "Yvirskriftin á tiltakinum.",
+            "property": "heading"
+          },
+          {
+            "title": "Smálutir um tiltakið",
+            "description": "Meginteksturin við smálutum um tiltakið.",
+            "property": "details"
+          },
+          {
+            "title": "Mynd av tiltaki",
+            "description": "Slóðin til myndina.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alt-tekstur til myndina av tiltakinum",
+            "description": "Alt-teksturin til myndina (fyri atkomu).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Dámlitur",
-        "description": "Ein valfríur dámlitur."
+        "description": "Ein valfríur dámlitur.",
+        "property": "accentColor"
       }
     ]
   }

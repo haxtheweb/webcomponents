@@ -6,5 +6,7 @@
   "exitFullScreen": "Ukončiť režim celej obrazovky",
   "notSupported": "Zdá sa, že váš webový prehliadač nie je nakonfigurovaný na zobrazovanie súborov PDF. Žiadny problém, stačí",
   "notSupportedLink": "kliknúť sem a stiahnuť súbor PDF.",
-  "download": "Stiahnuť"
+  "download": "Stiahnuť",
+  "opensOutside": "Tento PDF sa otvára na samostatnej stránke.",
+  "openPdf": "Otvoriť PDF"
 }

@@ -87,5 +87,13 @@
   "remindersText": "Recordatoris per a pàgines que no s'han tocat en {days} dies.",
   "remindersTextYear": "Recordatoris per a pàgines que no s'han tocat en un any.",
   "timelineDatesHint": "A partir de quan es va crear i modificar per última vegada cada pàgina",
-  "noDatedChanges": "Encara no hi ha canvis amb data"
+  "noDatedChanges": "Encara no hi ha canvis amb data",
+  "needsServer": "Cal un servidor",
+  "remindersHelp": "La campana del teu banc de treball t'avisa quan hi ha pàgines publicades que fa tant de temps que no es desen.",
+  "remindLabel": "Recorda'm les pàgines sense desar des de fa",
+  "remindOff": "Mai",
+  "remind90": "3 mesos",
+  "remind180": "6 mesos",
+  "remind365": "Un any",
+  "remind730": "2 anys"
 }

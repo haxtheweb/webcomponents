@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "クエストの見出し"
+        "title": "クエストの見出し",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "クエスト",
-        "description": "スタート画面のプロンプト。"
+        "description": "スタート画面のプロンプト。",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "コンセプト",
-        "description": "良いものは取り、悪いものは飛び越えます。"
+        "description": "良いものは取り、悪いものは飛び越えます。",
+        "properties": [
+          {
+            "title": "名前",
+            "property": "label"
+          },
+          {
+            "title": "良いか悪いか",
+            "options": {
+              "good": "良い",
+              "bad": "悪い"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "良い・悪い理由",
+            "description": "キャラクターが出会ったときと、まとめで表示されます。",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "走る長さ(秒)",
-        "description": "通常の速さで走りが続くおよその時間。"
+        "description": "通常の速さで走りが続くおよその時間。",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "ゲームのあと",
-        "description": "任意です。終了パネルのプロンプトコピー欄を、次のステップやリンクなど独自のコンテンツに置き換えます。"
+        "description": "任意です。終了パネルのプロンプトコピー欄を、次のステップやリンクなど独自のコンテンツに置き換えます。",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "ゲームのあとの追加ボタン",
-        "description": "任意です。終了パネルの「もう一度遊ぶ」の横に表示するボタンやリンク。"
+        "description": "任意です。終了パネルの「もう一度遊ぶ」の横に表示するボタンやリンク。",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "キャラクターのシード",
-        "description": "任意のテキスト。同じシードからは必ず同じキャラクターが作られます。HAX アバターと同じシードです。"
+        "description": "任意のテキスト。同じシードからは必ず同じキャラクターが作られます。HAX アバターと同じシードです。",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "サインイン中のユーザーのキャラクターを使う",
-        "description": "HAX にサインインしている人には、その人自身のアバターに似たキャラクターが表示されます。それ以外の人には上のシードのキャラクターが表示されます。"
+        "description": "HAX にサインインしている人には、その人自身のアバターに似たキャラクターが表示されます。それ以外の人には上のシードのキャラクターが表示されます。",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "キャラクターの帽子",
         "options": {
           "none": "なし",
@@ -62,40 +80,41 @@
           "party": "パーティー",
           "pirate": "海賊",
           "watermelon": "スイカ"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "合格スコア",
-        "description": "0から1の数値。成功のしきい値として、完了の進捗イベントとともに送信されます。"
+        "description": "0から1の数値。成功のしきい値として、完了の進捗イベントとともに送信されます。",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "終了時の見出し"
+        "title": "終了時の見出し",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "終了時のメッセージ"
+        "title": "終了時のメッセージ",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "プロンプトの上の行"
+        "title": "プロンプトの上の行",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "コピー用プロンプト"
+        "title": "コピー用プロンプト",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "ゲーム名",
-        "description": "進捗イベントと OER Schema マークアップでこのゲームの名前になります。"
+        "description": "進捗イベントと OER Schema マークアップでこのゲームの名前になります。",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ゲーム ID",
-        "description": "任意です。進捗イベントで、ページ上の他のゲームとこのゲームを区別します。"
+        "description": "任意です。進捗イベントで、ページ上の他のゲームとこのゲームを区別します。",
+        "property": "gameId"
       }
     ]
   }

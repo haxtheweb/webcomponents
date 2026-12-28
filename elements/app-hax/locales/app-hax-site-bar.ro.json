@@ -56,5 +56,7 @@
   "siteArchived": "Site arhivat: {title}",
   "restoreSiteTitle": "Restaurați {title}?",
   "restoreSiteMessage": "{title} revine în site-urile active.",
-  "restoreSiteConfirm": "Restaurați site-ul"
+  "restoreSiteConfirm": "Restaurați site-ul",
+  "changeAddress": "Schimbă adresa",
+  "siteAddressChanged": "Adresă schimbată: {title}"
 }

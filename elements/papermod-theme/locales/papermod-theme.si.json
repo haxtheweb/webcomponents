@@ -8,5 +8,18 @@
   "search": "සොයන්න",
   "toggleDarkMode": "අඳුරු ප්‍රකාරය ටොගල් කරන්න",
   "pageNavigation": "පිටු සංචාලනය",
-  "lastUpdated": "අවසන් වරට යාවත්කාලීන කළේ"
+  "lastUpdated": "අවසන් වරට යාවත්කාලීන කළේ",
+  "viewFullPhoto": "සම්පූර්ණ ඡායාරූපය බලන්න",
+  "moreFrom": "{title} වෙතින් තවත්",
+  "filterLinks": "සබැඳි පෙරන්න",
+  "noMatches": "ගැලපෙන සබැඳි නැත.",
+  "slideLeft": "පෙර ස්ලයිඩය",
+  "slideRight": "ඊළඟ ස්ලයිඩය",
+  "slideUp": "මට්ටමක් ඉහළට",
+  "slideDown": "මට්ටමක් පහළට",
+  "slideCount": "ස්ලයිඩ {of}න් {at}",
+  "linkedFrom": "මෙයින් සබැඳි කර ඇත",
+  "linksTo": "මේවාට සබැඳේ",
+  "noLinks": "තවම කිසිවක් නැත.",
+  "connections": "සම්බන්ධතා"
 }

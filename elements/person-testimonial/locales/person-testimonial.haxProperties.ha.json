@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Hoto",
-        "description": "Ƙara hoto ga shaidar."
+        "description": "Ƙara hoto ga shaidar.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Cikakken Suna",
-        "description": "Sunan mutumin da ke ba da shaidar."
+        "description": "Sunan mutumin da ke ba da shaidar.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Matsayi ko Taken Aiki",
-        "description": "Matsayi ko taken aikin mutumin."
+        "description": "Matsayi ko taken aikin mutumin.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Zance",
-        "description": "Zance daga mai ba da shaidar."
+        "description": "Zance daga mai ba da shaidar.",
+        "slot": ""
+      },
+      {
+        "title": "Taurari",
+        "description": "Taurarin da mutumin ya bayar, daga 1 zuwa 5. Bar shi fanko idan babu.",
+        "property": "rating"
+      },
+      {
+        "title": "Inda ya fito",
+        "description": "Gidan yanar gizo ko jaridar da aka samo ambaton daga gare ta.",
+        "property": "source"
+      },
+      {
+        "title": "Hanyar haɗi zuwa na asali",
+        "description": "Adireshin ambaton a inda aka fara wallafa shi.",
+        "property": "link"
       }
     ]
   }

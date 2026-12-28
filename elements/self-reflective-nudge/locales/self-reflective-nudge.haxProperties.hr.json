@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Vrsta unosa",
         "description": "Kako student prijavljuje kako mu ide. Oba koriste ljestvicu od 0 do 4 (ocjena: F=0, D=1, C=2, B=3, A=4; raspoloženje: vrlo loše=0 do odlično=4).",
         "options": {
           "grade": "Slovna ocjena",
           "mood": "Raspoloženje"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Pitanje",
-        "description": "Pitanje za studenta. Ostavite prazno za zadanu vrijednost za vrstu unosa."
+        "description": "Pitanje za studenta. Ostavite prazno za zadanu vrijednost za vrstu unosa.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Poticaji",
-        "description": "Povratna informacija prikazana za raspon odgovora. Koristi se prvi odgovarajući raspon."
+        "description": "Povratna informacija prikazana za raspon odgovora. Koristi se prvi odgovarajući raspon.",
+        "properties": [
+          {
+            "title": "Najmanja vrijednost",
+            "description": "Najniži odgovor (od 0 do 4) na koji se ovaj poticaj odnosi. Ostavite prazno ako nema donje granice.",
+            "property": "minValue"
+          },
+          {
+            "title": "Najveća vrijednost",
+            "description": "Najviši odgovor (od 0 do 4) na koji se ovaj poticaj odnosi. Ostavite prazno ako nema gornje granice.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Poticaj",
+            "description": "Povratna informacija ili prijedlog koji se prikazuje polazniku.",
+            "property": "nudge"
+          },
+          {
+            "title": "Poveznica",
+            "description": "Neobavezna stranica za ponavljanje, npr. node/15 ili puni URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

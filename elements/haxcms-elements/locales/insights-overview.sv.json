@@ -56,8 +56,19 @@
   "folderFlagged": "Kontrollera",
   "folderFlaggedLabel": "sidor som inte ligger i en namngiven mapp",
   "noFolders": "Inga sidor att gruppera än.",
-  "laterTitle": "Senare, med en insiktsleverantör på serversidan",
-  "laterHistory": "Sparade resultat och historik",
-  "laterSchedule": "Schemalagda omskanningar",
-  "laterCli": "Samma rapport från kommandoraden"
+  "laterTitle": "Senare",
+  "laterHistory": "Tidigare skanningar",
+  "laterSchedule": "Automatisk ny skanning",
+  "laterCli": "Samma rapport från kommandoraden",
+  "needsServer": "Kräver en server",
+  "pastScans": "Tidigare skanningar",
+  "pastScansHint": "Totalsummorna för varje skanning av hela webbplatsen, en per dag",
+  "measureScore": "Webbplatsens hälsa",
+  "measureFix": "Sidkontroll: att åtgärda",
+  "rescanLabel": "Skanna igen",
+  "rescanHelp": "Körs i bakgrunden när någon öppnar webbplatsen för att redigera den och den senaste skanningen är så här gammal.",
+  "rescanOff": "Bara när jag ber om det",
+  "rescanDay": "Efter en dag",
+  "rescanWeek": "Efter en vecka",
+  "rescanMonth": "Efter 30 dagar"
 }

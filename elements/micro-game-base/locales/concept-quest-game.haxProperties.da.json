@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Overskrift for quest"
+        "title": "Overskrift for quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Mission",
-        "description": "Prompten, der vises på startskærmen. Fortæl spilleren, hvad rejsen går ud på."
+        "description": "Prompten, der vises på startskærmen. Fortæl spilleren, hvad rejsen går ud på.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Begreber",
-        "description": "Hvert begreb er et hus med et monster."
+        "description": "Hvert begreb er et hus med et monster.",
+        "properties": [
+          {
+            "title": "Navn",
+            "property": "label"
+          },
+          {
+            "title": "Kort sætning, der vises, når det er låst op",
+            "property": "link"
+          },
+          {
+            "title": "Hvad det er",
+            "description": "Vises, når huset låses op, og i repetitionslisten.",
+            "property": "text"
+          },
+          {
+            "title": "Spørgsmål",
+            "description": "Stilles, når begrebet finder dig. Lad feltet stå tomt for at spørge, hvilken beskrivelse der hører til det.",
+            "property": "question"
+          },
+          {
+            "title": "Svarmuligheder, én pr. linje",
+            "description": "Sæt det RIGTIGE svar på første linje. Spillet blander dem.",
+            "property": "choices"
+          },
+          {
+            "title": "Tip efter et forkert svar",
+            "property": "hint"
+          },
+          {
+            "title": "Link til at lære mere",
+            "description": "Valgfrit. Begynder med https:// eller /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Midterlabel",
-        "description": "Den idé, som alle begreberne tilsammen udgør."
+        "description": "Den idé, som alle begreberne tilsammen udgør.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Efter spillet",
-        "description": "Valgfrit. Erstatter kopiér-en-prompt-boksen på afslutningspanelet med dit eget indhold, f.eks. et næste skridt eller et link."
+        "description": "Valgfrit. Erstatter kopiér-en-prompt-boksen på afslutningspanelet med dit eget indhold, f.eks. et næste skridt eller et link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Ekstra knapper efter spillet",
-        "description": "Valgfrit. Knapper eller links, der vises ved siden af Spil igen på afslutningspanelet."
+        "description": "Valgfrit. Knapper eller links, der vises ved siden af Spil igen på afslutningspanelet.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Hjerter",
-        "description": "Forkerte svar, før begrebet slipper væk."
+        "description": "Forkerte svar, før begrebet slipper væk.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Figurens seed",
-        "description": "Vilkårlig tekst. Samme seed giver altid samme figur. Det er den samme seed, som HAX-avataren bruger."
+        "description": "Vilkårlig tekst. Samme seed giver altid samme figur. Det er den samme seed, som HAX-avataren bruger.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Brug den loggede brugers figur",
-        "description": "Når nogen er logget ind på HAX, ligner figuren deres egen avatar. Alle andre ser seed'en ovenfor."
+        "description": "Når nogen er logget ind på HAX, ligner figuren deres egen avatar. Alle andre ser seed'en ovenfor.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Figurens hat",
         "options": {
           "none": "Ingen",
@@ -67,37 +100,38 @@
           "party": "Fest",
           "pirate": "Pirat",
           "watermelon": "Vandmelon"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Overskrift ved afslutning"
+        "title": "Overskrift ved afslutning",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Besked ved afslutning"
+        "title": "Besked ved afslutning",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Linje over prompten",
-        "description": "Lad feltet stå tomt for at bruge standardlinjen."
+        "description": "Lad feltet stå tomt for at bruge standardlinjen.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt til kopiering",
-        "description": "Vises på afslutningspanelet med en kopiér-knap. Ryd feltet for at skjule boksen."
+        "description": "Vises på afslutningspanelet med en kopiér-knap. Ryd feltet for at skjule boksen.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spillets navn",
-        "description": "Navngiver dette spil i fremskridtshændelser og OER Schema-markup."
+        "description": "Navngiver dette spil i fremskridtshændelser og OER Schema-markup.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spil-id",
-        "description": "Valgfrit. Adskiller dette spil fra andre på siden i fremskridtshændelser."
+        "description": "Valgfrit. Adskiller dette spil fra andre på siden i fremskridtshændelser.",
+        "property": "gameId"
       }
     ]
   }

@@ -149,5 +149,10 @@
   "yesterday": "ನಿನ್ನೆ",
   "restoreRecordedMessage": "ಪುಟದ ಪರಿಷ್ಕರಣೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ: {title}, {when} ರ ಆವೃತ್ತಿ",
   "savedWithOtherPages": "ಇತರ ಪುಟಗಳ ಬದಲಾವಣೆಗಳೊಂದಿಗೆ ಒಟ್ಟಿಗೆ ಉಳಿಸಲಾಗಿದೆ",
-  "pageNotInSite": "ಇನ್ನು ಸೈಟ್‌ನಲ್ಲಿ ಇಲ್ಲದ ಪುಟ"
+  "pageNotInSite": "ಇನ್ನು ಸೈಟ್‌ನಲ್ಲಿ ಇಲ್ಲದ ಪುಟ",
+  "opFile": "ಫೈಲ್ ಬದಲಾವಣೆ",
+  "addedWordsOne": "+1 ಪದ",
+  "removedWordsOne": "−1 ಪದ",
+  "addedLinesOne": "+1 ಸಾಲು",
+  "removedLinesOne": "−1 ಸಾಲು"
 }

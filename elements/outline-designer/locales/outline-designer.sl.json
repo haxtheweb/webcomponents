@@ -138,5 +138,7 @@
   "undoAction": "Razveljavi: {action}",
   "undone": "Razveljavljeno: {action}",
   "unlockedPage": "Odklenjeno: {title}",
-  "withSubpages": "s podstranmi ({count})"
+  "withSubpages": "s podstranmi ({count})",
+  "pageCountOne": "1 stran",
+  "unpublished": "Neobjavljeno"
 }

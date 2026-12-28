@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Biznes rəyləri",
+    "description": "Müştərilərin dedikləri yan-yana, bütün rəylərinizə keçidlə. Biznes təfərrüatları blokunu izləyir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Başlıq",
+        "description": "Rəylərin üstündə göstərilir.",
+        "property": "heading"
+      }
+    ]
+  }
+}

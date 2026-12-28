@@ -152,6 +152,8 @@
   "typeForQuickActions": "ለፈጣን እርምጃዎች '/' ይጻፉ",
   "addBlockHere": "እዚህ ብሎክ አክል (/)",
   "leaveEditingHint": "በአርትዖት ላይ። Tab ጽሑፍን ያስገባል። ከአርትዖት ቦታው ለመውጣት Escape ከዚያ Tab ይጫኑ።",
+  "blockAdded": "{block} ታክሏል",
+  "blocksAdded": "የታከሉ ብሎኮች፦ {count}",
   "uploadSuccessful": "መስቀል ተሳክቷል!",
   "cantHandleLinkType": "ይቅርታ፣ HAX ያንን ዓይነት አገናኝ እንዴት እንደሚያስተናግድ ገና አያውቅም።",
   "pickHowToPresent": "ይህን {type} እንዴት እንደሚያቀርቡ ይምረጡ",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "አብነት \"{title}\" ከ1 ፋይል ጋር ተቀምጧል ({where})",
   "templateSavedInWithFiles": "አብነት \"{title}\" ከ{count} ፋይሎች ጋር ተቀምጧል ({where})",
   "templateSavedInWithoutFiles": "አብነት \"{title}\" ተቀምጧል ({where})፣ ፋይሎቹ ግን አልተቀመጡም፦ {message}",
-  "uploadTooLarge": "ፋይሉ {size} MB ነው፣ ይህ ድረ ገጽ ደግሞ እስከ {max} MB ድረስ ፋይሎችን ይቀበላል"
+  "uploadTooLarge": "ፋይሉ {size} MB ነው፣ ይህ ድረ ገጽ ደግሞ እስከ {max} MB ድረስ ፋይሎችን ይቀበላል",
+  "whatShouldHappenWithImages": "በእነዚህ ምስሎች ምን ይደረግ?",
+  "imagesDropCancelled": "ምስሎቹ ወደ ድረ-ገጽዎ ፋይሎች ተሰቅለዋል፣ ግን በገጹ ላይ አልተቀመጡም።",
+  "noBlocksMatch": "ከ\"{text}\" ጋር የሚዛመድ ብሎክ የለም",
+  "blocksShown": "የሚታዩ ብሎኮች፦ {count}",
+  "openFolderTitle": "አቃፊ ክፈት",
+  "openFolder": "አቃፊ {name}ን ክፈት",
+  "folderEmpty": "ይህ አቃፊ ባዶ ነው። እዚህ ለመስቀል ፋይሎችን ከላይ ይጣሉ።",
+  "folderFiles": "{n} ፋይሎች",
+  "uploadToFolder": "ወደ አቃፊ ስቀል"
 }

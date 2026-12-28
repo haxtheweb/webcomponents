@@ -21,5 +21,6 @@
   "demoSaved": "Zapisano {region} w tym demo. Nic nie jest wysyłane.",
   "saveFailed": "Nie zapisano: {region}. Powód: {reason}",
   "nameRequired": "Każdy element treści musi mieć nazwę.",
-  "hiddenUnreadable": "nie udało się odczytać treści, której ta strona nie wyświetla, aby zachować jej miejsce"
+  "hiddenUnreadable": "nie udało się odczytać treści, której ta strona nie wyświetla, aby zachować jej miejsce",
+  "noConnection": "nie udało się połączyć z serwerem. Sprawdź połączenie i zapisz ponownie."
 }

@@ -59,5 +59,13 @@
   "titleGeneric": "Allgemein",
   "titleOk": "Sieht gut aus",
   "filesList": "Die Dateiliste der Website",
-  "inFilesList": "In der Dateiliste der Website"
+  "inFilesList": "In der Dateiliste der Website",
+  "rebuilding": "Wird neu aufgebaut…",
+  "rebuildDone": "Neu aufgebaut. {n} Seiten geändert.",
+  "rebuildDoneOne": "Neu aufgebaut. 1 Seite geändert.",
+  "rebuildSame": "Die Liste jeder Seite war bereits richtig.",
+  "rebuildFailed": "Der Index konnte nicht neu aufgebaut werden.",
+  "minutesNote": "{n} von {total} YouTube-Videos",
+  "minutesNotAsked": "YouTube-Videos noch nicht abgerufen",
+  "noYoutube": "Keine YouTube-Videos zum Abrufen"
 }

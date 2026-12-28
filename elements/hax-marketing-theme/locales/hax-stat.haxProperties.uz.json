@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Qaysi songacha sanash"
+        "title": "Qaysi songacha sanash",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Sondan oldin"
+        "title": "Sondan oldin",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Sondan keyin"
+        "title": "Sondan keyin",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Son o‘rniga so‘zlar"
+        "title": "Minglik ajratgich (masalan, vergul)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Nimani sanaydi"
+        "title": "Son o‘rniga so‘zlar",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud’dagi hikoya manzili (stories/ee450a19)"
+        "title": "Nimani sanaydi",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud’dagi hikoya manzili (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

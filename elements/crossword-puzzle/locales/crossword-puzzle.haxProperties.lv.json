@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Virsraksts",
-        "description": "Virsraksts vai jautājums, kas tiek rādīts virs krustvārdu mīklas."
+        "description": "Virsraksts vai jautājums, kas tiek rādīts virs krustvārdu mīklas.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Vārdi",
-        "description": "Katrs vārds un tā norāde. Režģis tiek ģenerēts no šī saraksta: garākais vārds tiek novietots pirmais, un pārējie to krusto pa kopīgiem burtiem."
+        "description": "Katrs vārds un tā norāde. Režģis tiek ģenerēts no šī saraksta: garākais vārds tiek novietots pirmais, un pārējie to krusto pa kopīgiem burtiem.",
+        "properties": [
+          {
+            "title": "Vārds",
+            "description": "Atbilde. Atstarpes un pieturzīmes režģī netiek iekļautas.",
+            "property": "label"
+          },
+          {
+            "title": "Mājiens",
+            "description": "Ko izglītojamie lasa, lai atminētu vārdu.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Mēģinājumi",
-        "description": "Cik reižu izglītojamais var pārbaudīt. 0 nozīmē neierobežoti."
+        "description": "Cik reižu izglītojamais var pārbaudīt. 0 nozīmē neierobežoti.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Akcenta krāsa",
-        "description": "Neobligāta krāsa galvenes etiķetei, aktīvajam vārdam un darbību pogām."
+        "description": "Neobligāta krāsa galvenes etiķetei, aktīvajam vārdam un darbību pogām.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Sakļaujams",
-        "description": "Rādīt šo krustvārdu mīklu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi."
+        "description": "Rādīt šo krustvārdu mīklu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Sākt sakļautu",
-        "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai virsrakstu un statusu."
+        "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai virsrakstu un statusu.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vērtēšanas formāts",
-        "description": "OER Schema: šī vērtējuma vērtēšanas formāts (piemēram, punkti, atzīme ar burtu, procenti, izpilde)."
+        "description": "OER Schema: šī vērtējuma vērtēšanas formāts (piemēram, punkti, atzīme ar burtu, procenti, izpilde).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mācību mērķis",
-        "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis."
+        "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testa nosaukums",
-        "description": "Testa nosaukums, ko izmanto xAPI identifikācijai analītikas sistēmās."
+        "description": "Testa nosaukums, ko izmanto xAPI identifikācijai analītikas sistēmās.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurss",
-        "description": "OER Schema: kurss, kuram šis vērtējums paredzēts."
+        "description": "OER Schema: kurss, kuram šis vērtējums paredzēts.",
+        "property": "forCourse"
       }
     ]
   }

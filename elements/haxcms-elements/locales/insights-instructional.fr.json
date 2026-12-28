@@ -59,8 +59,20 @@
   "showFewer": "Afficher moins",
   "comingSoon": "Bientôt disponible",
   "thresholds": "Seuils",
-  "thresholdsTitle": "Les seuils sont fixes pour l'instant.",
+  "thresholdsTitle": "Ce qui est considéré comme trop long, trop court ou trop ancien",
   "thresholdsInUse": "Un mur de texte a plus de {perHeading} paragraphes par intertitre ; une page longue a {longPage} paragraphes ou plus ; une page mince a moins de {thinWords} mots.",
   "thresholdsBody": "Ils seront réglables pour chaque site.",
-  "noWeeks": "Aucune section n’est nommée comme une semaine."
+  "noWeeks": "Aucune section n’est nommée comme une semaine.",
+  "needsServer": "Nécessite un serveur",
+  "changeThresholds": "Modifier",
+  "perHeadingLabel": "Paragraphes par titre",
+  "perHeadingHelp": "Au-delà, c’est un mur de texte",
+  "longPageLabel": "Paragraphes sur une page longue",
+  "longPageHelp": "Ce nombre ou plus",
+  "thinLabel": "Mots sur une page peu fournie",
+  "thinHelp": "Moins que ce nombre",
+  "oldLabel": "Années avant qu’une page soit ancienne",
+  "oldHelp": "Utilisé dans Fraîcheur",
+  "veryOldLabel": "Années avant qu’une page soit très ancienne",
+  "veryOldHelp": "Pas avant « ancienne »"
 }

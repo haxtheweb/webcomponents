@@ -87,5 +87,13 @@
   "remindersText": "Peringatan untuk halaman yang tidak disentuh dalam {days} hari.",
   "remindersTextYear": "Peringatan untuk halaman yang tidak disentuh dalam setahun.",
   "timelineDatesHint": "Daripada masa setiap halaman dibuat dan terakhir diubah",
-  "noDatedChanges": "Belum ada perubahan bertarikh"
+  "noDatedChanges": "Belum ada perubahan bertarikh",
+  "needsServer": "Memerlukan pelayan",
+  "remindersHelp": "Loceng pada meja kerja anda memberitahu apabila halaman yang diterbitkan tidak disimpan selama ini.",
+  "remindLabel": "Ingatkan saya tentang halaman yang tidak disimpan selama",
+  "remindOff": "Tidak pernah",
+  "remind90": "3 bulan",
+  "remind180": "6 bulan",
+  "remind365": "Setahun",
+  "remind730": "2 tahun"
 }

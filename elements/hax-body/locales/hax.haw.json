@@ -152,6 +152,8 @@
   "typeForQuickActions": "E kikokiko i '/' no nā hana wikiwiki",
   "addBlockHere": "Hoʻohui i poloka ma ʻaneʻi (/)",
   "leaveEditingHint": "Ke hoʻoponopono nei. Hoʻokomo ʻo Tab i ke kikokikona. E haʻalele i ka wahi hoʻoponopono, e kaomi i Escape, a laila Tab.",
+  "blockAdded": "Ua hoʻohui ʻia ʻo {block}",
+  "blocksAdded": "Nā poloka i hoʻohui ʻia: {count}",
   "uploadSuccessful": "Ua kūleʻa ka hoʻouka!",
   "cantHandleLinkType": "E kala mai, ʻaʻole ʻike ʻo HAX pehea e hana ai me ia ʻano loulou i kēia manawa.",
   "pickHowToPresent": "Koho pehea e hōʻike ai i kēia {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Ua mālama ʻia ke anakuhi \"{title}\" me 1 faila ({where})",
   "templateSavedInWithFiles": "Ua mālama ʻia ke anakuhi \"{title}\" me {count} faila ({where})",
   "templateSavedInWithoutFiles": "Ua mālama ʻia ke anakuhi \"{title}\" ({where}), akā ʻaʻole kāna mau faila: {message}",
-  "uploadTooLarge": "he {size} MB ka waihona, a ʻae kēia kahua i nā waihona a hiki i {max} MB"
+  "uploadTooLarge": "he {size} MB ka waihona, a ʻae kēia kahua i nā waihona a hiki i {max} MB",
+  "whatShouldHappenWithImages": "He aha ka mea e hana ai me kēia mau kiʻi?",
+  "imagesDropCancelled": "Ua hoʻouka ʻia nā kiʻi i nā faila o kou kahua akā ʻaʻole i waiho ʻia ma ka ʻaoʻao.",
+  "noBlocksMatch": "ʻAʻohe poloka kūlike me \"{text}\"",
+  "blocksShown": "Nā poloka i hōʻike ʻia: {count}",
+  "openFolderTitle": "Wehe i ka waihona",
+  "openFolder": "Wehe i ka waihona {name}",
+  "folderEmpty": "Hakahaka kēia waihona. E hoʻokuʻu i nā faila ma luna e hoʻouka iā lākou ma ʻaneʻi.",
+  "folderFiles": "{n} faila",
+  "uploadToFolder": "Hoʻouka i ka waihona"
 }

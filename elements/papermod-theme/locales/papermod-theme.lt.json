@@ -8,5 +8,18 @@
   "search": "Paieška",
   "toggleDarkMode": "Perjungti tamsųjį režimą",
   "pageNavigation": "Puslapių naršymas",
-  "lastUpdated": "Paskutinį kartą atnaujinta"
+  "lastUpdated": "Paskutinį kartą atnaujinta",
+  "viewFullPhoto": "Žiūrėti visą nuotrauką",
+  "moreFrom": "Daugiau iš {title}",
+  "filterLinks": "Filtruoti nuorodas",
+  "noMatches": "Atitinkančių nuorodų nėra.",
+  "slideLeft": "Ankstesnė skaidrė",
+  "slideRight": "Kita skaidrė",
+  "slideUp": "Lygiu aukščiau",
+  "slideDown": "Lygiu žemiau",
+  "slideCount": "Skaidrė {at} iš {of}",
+  "linkedFrom": "Nuorodos iš",
+  "linksTo": "Nuorodos į",
+  "noLinks": "Kol kas nieko.",
+  "connections": "Ryšiai"
 }

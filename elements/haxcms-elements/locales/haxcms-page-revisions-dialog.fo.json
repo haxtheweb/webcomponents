@@ -149,5 +149,10 @@
   "yesterday": "Í gjár",
   "restoreRecordedMessage": "Síðuútgáva endurstovnað: {title}, útgávan frá {when}",
   "savedWithOtherPages": "Goymt saman við broytingum á øðrum síðum",
-  "pageNotInSite": "Ein síða, sum ikki longur er á heimasíðuni"
+  "pageNotInSite": "Ein síða, sum ikki longur er á heimasíðuni",
+  "opFile": "Fílubroyting",
+  "addedWordsOne": "+1 orð",
+  "removedWordsOne": "−1 orð",
+  "addedLinesOne": "+1 regla",
+  "removedLinesOne": "−1 regla"
 }

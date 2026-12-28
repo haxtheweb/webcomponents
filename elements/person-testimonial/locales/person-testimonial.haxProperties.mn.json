@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Зураг",
-        "description": "Сэтгэгдэлд зураг нэмэх."
+        "description": "Сэтгэгдэлд зураг нэмэх.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Овог нэр",
-        "description": "Сэтгэгдэл өгч буй хүний нэр."
+        "description": "Сэтгэгдэл өгч буй хүний нэр.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Албан тушаал эсвэл ажлын байр",
-        "description": "Хүний албан тушаал эсвэл ажлын байр."
+        "description": "Хүний албан тушаал эсвэл ажлын байр.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Ишлэл",
-        "description": "Сэтгэгдлийн зохиогчийн ишлэл."
+        "description": "Сэтгэгдлийн зохиогчийн ишлэл.",
+        "slot": ""
+      },
+      {
+        "title": "Од",
+        "description": "Тухайн хүний өгсөн од, 1-ээс 5 хүртэл. Од байхгүй бол хоосон орхино уу.",
+        "property": "rating"
+      },
+      {
+        "title": "Хаанаас авсан",
+        "description": "Эшлэлийг авсан сайт эсвэл хэвлэл.",
+        "property": "source"
+      },
+      {
+        "title": "Эх хувийн холбоос",
+        "description": "Эшлэлийг анх нийтэлсэн хаяг.",
+        "property": "link"
       }
     ]
   }

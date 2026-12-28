@@ -1,0 +1,9 @@
+{
+  "save": "ਸੰਭਾਲੋ",
+  "saving": "ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
+  "useDefaults": "ਡਿਫ਼ਾਲਟ ਵਰਤੋ",
+  "saved": "ਸੰਭਾਲਿਆ",
+  "saveFailed": "ਇਹ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ।",
+  "wholeNumber": "{label}: {min} ਤੋਂ {max} ਤੱਕ ਪੂਰਨ ਅੰਕ",
+  "daysOption": "{n} ਦਿਨ"
+}

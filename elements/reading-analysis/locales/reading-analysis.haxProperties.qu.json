@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Tapukuy",
-        "description": "Yachaqkuna ñawinchaypi ima tarinankupaq."
+        "description": "Yachaqkuna ñawinchaypi ima tarinankupaq.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Ruway",
         "description": "Rikuchiqta unanchay: yachaqkunaqa sapa unanchata rikuchiqnin waqtanman churanku. Hukta akllay: yachaqkunaqa tapuyta aswan allinta kutichiq huk t'aqallata akllanku.",
         "options": {
           "flag": "Pruebakunata unanchay",
           "one": "Hukta akllay"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Yachaqkuna akllanku",
         "description": "Yachaq ñawinchaypi ima rikuchisqan. Siq'ikunataqa sapa kuti akllanallam.",
         "options": {
           "sentence": "Rimaykuna",
           "paragraph": "Parrafokuna",
           "figure": "Siq'ikunallapuni"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Unanchakuna",
-        "description": "Yachaqkuna churanku sutichakuna. Bloque menúpi Kutichiykunata unanchay llamk'achiy, sapakama maypi kananta akllanaykipaq."
+        "description": "Yachaqkuna churanku sutichakuna. Bloque menúpi Kutichiykunata unanchay llamk'achiy, sapakama maypi kananta akllanaykipaq.",
+        "properties": [
+          {
+            "title": "Flag",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Ñawinchay",
-        "description": "Yachaqkuna llamk'anku ñawinchay. Ima HTML pas: umanchakuna, parrafokuna, sutisqakuna, siq'ikunapas."
+        "description": "Yachaqkuna llamk'anku ñawinchay. Ima HTML pas: umanchakuna, parrafokuna, sutisqakuna, siq'ikunapas.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Ruwaykachaykuna",
-        "description": "Hayk'a kutitataq yachaq qhawayta atin. 0 mana tukukuqta niyta munan."
+        "description": "Hayk'a kutitataq yachaq qhawayta atin. 0 mana tukukuqta niyta munan.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Pukukuy atiq",
-        "description": "Kay tapukuyta kicharikuq wichq'akuq siq'i hina rikuchiy. Huknta kicharispaqa, ladonpi huk pukukuy atiq tapukuykunaqa wichq'akunku."
+        "description": "Kay tapukuyta kicharikuq wichq'akuq siq'i hina rikuchiy. Huknta kicharispaqa, ladonpi huk pukukuy atiq tapukuykunaqa wichq'akunku.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pukusqa qallariy",
-        "description": "Pukukuy atiq kaptinqa, tapukuyllata hinaspa kay-kayninta rikuchiq wichq'asqa siq'i hina qallariy."
+        "description": "Pukukuy atiq kaptinqa, tapukuyllata hinaspa kay-kayninta rikuchiq wichq'asqa siq'i hina qallariy.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Chaninchay laya",
-        "description": "OER Schema: kay chaninchaypa chaninchay layan (kayhina chimpukuna, letra, porcentaje, tukusqa)."
+        "description": "OER Schema: kay chaninchaypa chaninchay layan (kayhina chimpukuna, letra, porcentaje, tukusqa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Yachana munay",
-        "description": "OER Schema: kay chaninchaywan t'inkisqa yachana munay."
+        "description": "OER Schema: kay chaninchaywan t'inkisqa yachana munay.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tapukuykunapa sutin",
-        "description": "xAPI pachakunapi kay itemta riqsichinapaq apachisqa tapukuy suti"
+        "description": "xAPI pachakunapi kay itemta riqsichinapaq apachisqa tapukuy suti",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursu",
-        "description": "OER Schema: kay chaninchay mayqin kursupaq kasqan."
+        "description": "OER Schema: kay chaninchay mayqin kursupaq kasqan.",
+        "property": "forCourse"
       }
     ]
   }

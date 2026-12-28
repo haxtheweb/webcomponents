@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Suntingan sing disimpen browser iki kanggo {title} bakal dibusak. Kaca sing wis disimpen tetep kaya saiki.",
   "keptEditsDiscarded": "Suntingan sing durung disimpen ing {title} dibuang",
   "pageNotSaved": "Kaca iki ora disimpen: server ora bisa nyimpen. Suntingan sampéyan disimpen ing browser iki.",
-  "pageNotSavedReason": "Kaca iki ora disimpen: {reason} Suntingan sampéyan disimpen ing browser iki."
+  "pageNotSavedReason": "Kaca iki ora disimpen: {reason} Suntingan sampéyan disimpen ing browser iki.",
+  "createdPages": "{count} kaca digawe",
+  "pageMovedUp": "Kaca dipindhah munggah",
+  "pageMovedDown": "Kaca dipindhah mudhun",
+  "pageMovedIn": "Kaca dipindhah mlebu sak tingkat",
+  "pageMovedOut": "Kaca dipindhah metu sak tingkat",
+  "pageMoved": "Kaca dipindhah",
+  "regionsNotShown": "{theme} ora nampilake wilayah iki: {regions}. Isine tetep disimpen, lan katon maneh ing tema sing duwe wilayah kuwi.",
+  "seeRegions": "Deleng wilayah"
 }

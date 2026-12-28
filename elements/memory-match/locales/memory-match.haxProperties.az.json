@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Başlıq",
-        "description": "Başlıqda göstərilən tapşırıq, məsələn: Termini onun funksiyası ilə uyğunlaşdırın."
+        "description": "Başlıqda göstərilən tapşırıq, məsələn: Termini onun funksiyası ilə uyğunlaşdırın.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Cütlər",
-        "description": "Hər cüt bir-birinə aid olan iki kartdır, adətən termin və onun mənası. Tərəfdə mətn, şəkil və ya hər ikisi olmalıdır."
+        "description": "Hər cüt bir-birinə aid olan iki kartdır, adətən termin və onun mənası. Tərəfdə mətn, şəkil və ya hər ikisi olmalıdır.",
+        "properties": [
+          {
+            "title": "Birinci kartın mətni",
+            "description": "Məsələn, termin.",
+            "property": "a"
+          },
+          {
+            "title": "Birinci kartın şəkli",
+            "description": "İstəyə bağlı kiçik şəkil.",
+            "property": "aImage"
+          },
+          {
+            "title": "Birinci kartın şəkil təsviri",
+            "description": "Şəkil üçün alternativ mətn. Kartda mətn olmadıqda lazımdır.",
+            "property": "aAlt"
+          },
+          {
+            "title": "İkinci kartın mətni",
+            "description": "Məsələn, mənası.",
+            "property": "b"
+          },
+          {
+            "title": "İkinci kartın şəkli",
+            "description": "İstəyə bağlı kiçik şəkil.",
+            "property": "bImage"
+          },
+          {
+            "title": "İkinci kartın şəkil təsviri",
+            "description": "Şəkil üçün alternativ mətn. Kartda mətn olmadıqda lazımdır.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Vurğu rəngi",
-        "description": "Başlıq nişanı, kartların arxası və düymə üçün ixtiyari rəng."
+        "description": "Başlıq nişanı, kartların arxası və düymə üçün ixtiyari rəng.",
+        "property": "accentColor"
       }
     ]
   }

@@ -36,5 +36,9 @@
   "close": "Zoumaachen",
   "levelInfo": "Info",
   "levelWarn": "Warnung",
-  "levelError": "Feeler"
+  "levelError": "Feeler",
+  "leaveTitle": "Mat net gespäichertem Ännerunge fortgoen?",
+  "leaveText": "Wat Dir op dësem Ecran geännert hutt, gouf net gespäichert.",
+  "stay": "Bleiwen",
+  "discardAndLeave": "Ännerunge verwerfen"
 }

@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "问题",
-        "description": "问题标题。"
+        "description": "问题标题。",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "布局",
         "description": "列表：答案按行堆叠。图片卡片：一排可换行的卡片，每张都有自己的图片以及前移 / 后移按钮。",
         "options": {
           "": "列表",
           "cards": "图片卡片"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "答案",
-        "description": "答案顺序即为正确的排列顺序。"
+        "description": "答案顺序即为正确的排列顺序。",
+        "properties": [
+          {
+            "title": "答案",
+            "property": "label"
+          },
+          {
+            "title": "图像",
+            "description": "随此答案显示的图片。",
+            "property": "image"
+          },
+          {
+            "title": "图片替代文本",
+            "description": "图像的替代文本。",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "可折叠",
-        "description": "将此问题显示为可展开和收起的一行。展开其中一个时,旁边其他可折叠的问题会收起。"
+        "description": "将此问题显示为可展开和收起的一行。展开其中一个时,旁边其他可折叠的问题会收起。",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "默认折叠",
-        "description": "可折叠时,默认显示为仅包含问题及其状态的收起行。"
+        "description": "可折叠时,默认显示为仅包含问题及其状态的收起行。",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "评分格式",
-        "description": "OER Schema：此测评的评分格式（例如分数、等级、百分比、完成度）。"
+        "description": "OER Schema：此测评的评分格式（例如分数、等级、百分比、完成度）。",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "学习目标",
-        "description": "OER Schema：与此测评关联的学习目标。"
+        "description": "OER Schema：与此测评关联的学习目标。",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "测验名称",
-        "description": "用于在分析系统中进行 xAPI 识别的测验名称。"
+        "description": "用于在分析系统中进行 xAPI 识别的测验名称。",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "课程",
-        "description": "OER Schema：此测评所面向的课程。"
+        "description": "OER Schema：此测评所面向的课程。",
+        "property": "forCourse"
       }
     ]
   }

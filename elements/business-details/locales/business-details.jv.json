@@ -1,0 +1,15 @@
+{
+  "hours": "Jam buka",
+  "visit": "Mampir",
+  "contact": "Kontak",
+  "openUntil": "Buka nganti {time}",
+  "opensToday": "Tutup, buka jam {time}",
+  "opensTomorrow": "Tutup, buka sesuk jam {time}",
+  "opensOn": "Tutup, buka {day} jam {time}",
+  "closed": "Tutup",
+  "getDirections": "Golek arah dalan",
+  "mapOf": "Peta {place}",
+  "nothingYet": "Tambahake blok Rincian usaha menyang kaca iki utawa menyang footer, banjur rinciane katon ing kene.",
+  "readReviews": "Waca ulasan babagan kita",
+  "readReviewsOn": "Waca ulasan babagan kita ing {site}"
+}

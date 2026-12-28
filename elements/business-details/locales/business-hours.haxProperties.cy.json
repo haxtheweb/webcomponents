@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Oriau busnes",
+    "description": "A yw ar agor nawr, a'r wythnos. Mae'n dilyn y bloc Manylion busnes."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pennawd",
+        "description": "Dangosir uwchben yr oriau.",
+        "property": "heading"
+      },
+      {
+        "title": "Ar agor neu ar gau nawr yn unig",
+        "description": "Peidio â chynnwys yr wythnos.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

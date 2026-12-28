@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Élément de tarif",
+    "description": "Un article et son prix."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nom",
+        "description": "Son nom.",
+        "property": "name"
+      },
+      {
+        "title": "Prix",
+        "description": "Tel qu’il doit se lire : $14, à partir de $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Note",
+        "description": "Quelques mots après le nom, par exemple végétarien ou épicé.",
+        "property": "note"
+      },
+      {
+        "title": "Épuisé",
+        "description": "Reste dans la liste, barré.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

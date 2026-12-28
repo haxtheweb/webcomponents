@@ -56,5 +56,7 @@
   "siteArchived": "Isayithi igcinwe kwi-akhayivu: {title}",
   "restoreSiteTitle": "Buyisela {title}?",
   "restoreSiteMessage": "{title} ibuyela kwiisayithi zakho ezisebenzayo.",
-  "restoreSiteConfirm": "Buyisela isayithi"
+  "restoreSiteConfirm": "Buyisela isayithi",
+  "changeAddress": "Tshintsha idilesi",
+  "siteAddressChanged": "Idilesi itshintshiwe: {title}"
 }

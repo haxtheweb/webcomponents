@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Адад барои ҳисоб то он"
+        "title": "Адад барои ҳисоб то он",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Пеш аз адад"
+        "title": "Пеш аз адад",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Пас аз адад"
+        "title": "Пас аз адад",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Калимаҳо ба ҷои адад"
+        "title": "Ҷудокунандаи ҳазорҳо (масалан, вергул)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Чиро ҳисоб мекунад"
+        "title": "Калимаҳо ба ҷои адад",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Суроғаи ҳикоя дар hax.cloud (stories/ee450a19)"
+        "title": "Чиро ҳисоб мекунад",
+        "property": "label"
+      },
+      {
+        "title": "Суроғаи ҳикоя дар hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

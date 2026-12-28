@@ -188,5 +188,7 @@
   "selectedOnSave": "Seleccionado, aplícase ao gardar",
   "nothingAtAddressBefore": "Non hai ningún sitio nin páxina en",
   "nothingAtAddressAfter": ". Pode estar mal escrito, ou o sitio pode estar arquivado. Os teus sitios están debaixo.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Cambiar o enderezo dun sitio…",
+  "changeASiteAddressName": "Cambiar o enderezo dun sitio"
 }

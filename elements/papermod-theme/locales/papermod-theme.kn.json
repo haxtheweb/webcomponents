@@ -8,5 +8,18 @@
   "search": "ಹುಡುಕಿ",
   "toggleDarkMode": "ಡಾರ್ಕ್ ಮೋಡ್ ಟಾಗಲ್ ಮಾಡಿ",
   "pageNavigation": "ಪುಟ ನ್ಯಾವಿಗೇಶನ್",
-  "lastUpdated": "ಕೊನೆಯದಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ"
+  "lastUpdated": "ಕೊನೆಯದಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ",
+  "viewFullPhoto": "ಪೂರ್ಣ ಫೋಟೋ ನೋಡಿ",
+  "moreFrom": "{title} ನಿಂದ ಇನ್ನಷ್ಟು",
+  "filterLinks": "ಲಿಂಕ್‌ಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ",
+  "noMatches": "ಯಾವುದೇ ಲಿಂಕ್‌ಗಳು ಹೊಂದುವುದಿಲ್ಲ.",
+  "slideLeft": "ಹಿಂದಿನ ಸ್ಲೈಡ್",
+  "slideRight": "ಮುಂದಿನ ಸ್ಲೈಡ್",
+  "slideUp": "ಒಂದು ಹಂತ ಮೇಲೆ",
+  "slideDown": "ಒಂದು ಹಂತ ಕೆಳಗೆ",
+  "slideCount": "{of} ರಲ್ಲಿ ಸ್ಲೈಡ್ {at}",
+  "linkedFrom": "ಇಲ್ಲಿಗೆ ಲಿಂಕ್ ಮಾಡಿರುವವು",
+  "linksTo": "ಇಲ್ಲಿಂದ ಲಿಂಕ್‌ಗಳು",
+  "noLinks": "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.",
+  "connections": "ಸಂಪರ್ಕಗಳು"
 }

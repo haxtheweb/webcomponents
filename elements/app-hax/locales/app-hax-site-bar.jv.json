@@ -56,5 +56,7 @@
   "siteArchived": "Situs diarsipaké: {title}",
   "restoreSiteTitle": "Balèkaké {title}?",
   "restoreSiteMessage": "{title} bali menyang situs aktif sampéyan.",
-  "restoreSiteConfirm": "Balèkaké situs"
+  "restoreSiteConfirm": "Balèkaké situs",
+  "changeAddress": "Ganti alamat",
+  "siteAddressChanged": "Alamat wis diganti: {title}"
 }

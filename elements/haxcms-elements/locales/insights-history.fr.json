@@ -1,0 +1,11 @@
+{
+  "noScans": "Aucune analyse enregistrée. Analysez le site entier pour enregistrer la première.",
+  "oneScan": "Première analyse enregistrée le {date}. Les changements apparaissent après une analyse un autre jour.",
+  "since": "depuis le {date}",
+  "noChange": "Aucun changement",
+  "better": "mieux",
+  "worse": "moins bien",
+  "table": "Toutes les analyses enregistrées",
+  "tableRecent": "Les {n} dernières analyses enregistrées",
+  "date": "Date"
+}

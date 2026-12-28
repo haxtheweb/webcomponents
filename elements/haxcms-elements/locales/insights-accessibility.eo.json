@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontroloj de la konservitaj paĝoj kaj retejaj agordoj",
   "wcag22Caption": "WCAG 2.2 AA sukceskriterioj",
   "fileMissing": "Dosiero mankas",
-  "fileMissingReason": "La bilddosiero ne troviĝis ĉe ĉi tiu adreso. Alŝutu ĝin en Dosieroj aŭ korektu la adreson en la paĝo."
+  "fileMissingReason": "La bilddosiero ne troviĝis ĉe ĉi tiu adreso. Alŝutu ĝin en Dosieroj aŭ korektu la adreson en la paĝo.",
+  "captionsYoutubeNote": "videoj kun subtekstoj; kontrolu la aŭtomatajn",
+  "captionsNotAsked": "ankoraŭ ne serĉitaj",
+  "noYoutube": "neniuj YouTube-videoj serĉendaj"
 }

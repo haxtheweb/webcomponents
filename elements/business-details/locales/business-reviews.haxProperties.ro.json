@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Recenziile afacerii",
+    "description": "Ce au spus clienții, alăturat, cu un link către toate recenziile tale. Urmează blocul Detalii despre afacere."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titlu",
+        "description": "Afișat deasupra recenziilor.",
+        "property": "heading"
+      }
+    ]
+  }
+}

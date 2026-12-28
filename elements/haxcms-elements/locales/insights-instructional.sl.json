@@ -59,8 +59,20 @@
   "showFewer": "Pokaži manj",
   "comingSoon": "Kmalu na voljo",
   "thresholds": "Pragovi",
-  "thresholdsTitle": "Pragovi so zaenkrat fiksni.",
+  "thresholdsTitle": "Kaj velja za predolgo, preskromno ali prestaro",
   "thresholdsInUse": "Zid besedila ima več kot {perHeading} odstavkov na naslov; dolga stran ima {longPage} ali več odstavkov; skopa stran ima manj kot {thinWords} besed.",
   "thresholdsBody": "Nastavljivi bodo za vsako spletišče posebej.",
-  "noWeeks": "Noben razdelek ni poimenovan kot teden."
+  "noWeeks": "Noben razdelek ni poimenovan kot teden.",
+  "needsServer": "Potrebuje strežnik",
+  "changeThresholds": "Spremeni",
+  "perHeadingLabel": "Odstavkov na naslov",
+  "perHeadingHelp": "Več od tega je zid besedila",
+  "longPageLabel": "Odstavkov na dolgi strani",
+  "longPageHelp": "Toliko ali več",
+  "thinLabel": "Besed na skromni strani",
+  "thinHelp": "Manj od tega",
+  "oldLabel": "Po koliko letih je stran stara",
+  "oldHelp": "Uporablja se v razdelku Ažurnost",
+  "veryOldLabel": "Po koliko letih je stran zelo stara",
+  "veryOldHelp": "Ne prej kot »stara«"
 }

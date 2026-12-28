@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontrole zapisanych stron i ustawień witryny",
   "wcag22Caption": "Kryteria sukcesu WCAG 2.2 AA",
   "fileMissing": "Brak pliku",
-  "fileMissingReason": "Nie znaleziono pliku obrazu pod tym adresem. Prześlij go w Plikach lub popraw adres na stronie."
+  "fileMissingReason": "Nie znaleziono pliku obrazu pod tym adresem. Prześlij go w Plikach lub popraw adres na stronie.",
+  "captionsYoutubeNote": "filmów z napisami; sprawdź automatyczne",
+  "captionsNotAsked": "jeszcze niesprawdzonych",
+  "noYoutube": "brak filmów z YouTube do sprawdzenia"
 }

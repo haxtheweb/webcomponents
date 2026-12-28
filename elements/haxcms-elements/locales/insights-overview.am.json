@@ -56,8 +56,19 @@
   "folderFlagged": "ፈትሽ",
   "folderFlaggedLabel": "በተሰየመ አቃፊ ውስጥ ያልሆኑ ገጾች",
   "noFolders": "ገና የሚቧደኑ ገጾች የሉም።",
-  "laterTitle": "በኋላ፣ በአገልጋይ በኩል ባለ የግንዛቤ አቅራቢ",
-  "laterHistory": "የተቀመጡ ውጤቶችና ታሪክ",
-  "laterSchedule": "የታቀዱ ዳግም ቅኝቶች",
-  "laterCli": "ተመሳሳይ ሪፖርት ከትዕዛዝ መስመር"
+  "laterTitle": "በኋላ",
+  "laterHistory": "ያለፉ ቅኝቶች",
+  "laterSchedule": "በራሱ እንደገና መቃኘት",
+  "laterCli": "ተመሳሳይ ሪፖርት ከትዕዛዝ መስመር",
+  "needsServer": "አገልጋይ ያስፈልገዋል",
+  "pastScans": "ያለፉ ቅኝቶች",
+  "pastScansHint": "የእያንዳንዱ የመላው ድረ-ገጽ ቅኝት ድምሮች፣ በቀን አንድ",
+  "measureScore": "የድረ-ገጽ ጤና",
+  "measureFix": "የገጽ ፍተሻ፦ የሚስተካከሉ",
+  "rescanLabel": "እንደገና ቃኝ",
+  "rescanHelp": "አንድ ሰው ይህን ድረ-ገጽ ለማርትዕ ሲከፍተውና የመጨረሻው ቅኝት ይህን ያህል የቆየ ሲሆን በጀርባ ይሠራል።",
+  "rescanOff": "ስጠይቅ ብቻ",
+  "rescanDay": "ከአንድ ቀን በኋላ",
+  "rescanWeek": "ከአንድ ሳምንት በኋላ",
+  "rescanMonth": "ከ30 ቀናት በኋላ"
 }

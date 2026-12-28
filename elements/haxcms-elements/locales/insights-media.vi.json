@@ -59,5 +59,13 @@
   "titleGeneric": "Chung chung",
   "titleOk": "Có vẻ ổn",
   "filesList": "Danh sách tệp của trang web",
-  "inFilesList": "Trong danh sách tệp của trang web"
+  "inFilesList": "Trong danh sách tệp của trang web",
+  "rebuilding": "Đang dựng lại…",
+  "rebuildDone": "Đã dựng lại. {n} trang thay đổi.",
+  "rebuildDoneOne": "Đã dựng lại. 1 trang thay đổi.",
+  "rebuildSame": "Danh sách của mọi trang đã đúng sẵn.",
+  "rebuildFailed": "Không dựng lại được chỉ mục.",
+  "minutesNote": "{n} trên {total} video YouTube",
+  "minutesNotAsked": "Video YouTube chưa được tra cứu",
+  "noYoutube": "Không có video YouTube nào để tra cứu"
 }

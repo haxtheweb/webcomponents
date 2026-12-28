@@ -188,5 +188,7 @@
   "selectedOnSave": "Изабрана, примењује се када сачувате",
   "nothingAtAddressBefore": "Нема сајта ни странице на адреси",
   "nothingAtAddressAfter": ". Можда је погрешно откуцана или је сајт архивиран. Ваши сајтови су испод.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Промени адресу сајта…",
+  "changeASiteAddressName": "Промена адресе сајта"
 }

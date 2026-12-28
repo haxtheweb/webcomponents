@@ -56,8 +56,19 @@
   "folderFlagged": "確認",
   "folderFlaggedLabel": "名前付きフォルダーにないページ",
   "noFolders": "グループ化するページはまだありません。",
-  "laterTitle": "今後、サーバー側のインサイトプロバイダーで対応予定",
-  "laterHistory": "保存された結果と履歴",
-  "laterSchedule": "定期的な再スキャン",
-  "laterCli": "コマンドラインからの同じレポート"
+  "laterTitle": "今後",
+  "laterHistory": "過去のスキャン",
+  "laterSchedule": "自動での再スキャン",
+  "laterCli": "コマンドラインからの同じレポート",
+  "needsServer": "サーバーが必要",
+  "pastScans": "過去のスキャン",
+  "pastScansHint": "サイト全体の各スキャンの合計（1日1件）",
+  "measureScore": "サイトの健全性",
+  "measureFix": "ページチェック: 要修正",
+  "rescanLabel": "再スキャン",
+  "rescanHelp": "編集のためにこのサイトを開き、前回のスキャンがこの期間より前の場合に、バックグラウンドで実行されます。",
+  "rescanOff": "指示したときのみ",
+  "rescanDay": "1日後",
+  "rescanWeek": "1週間後",
+  "rescanMonth": "30日後"
 }

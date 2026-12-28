@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Tiêu đề dòng thời gian",
-        "description": "Tiêu đề cho dòng thời gian."
+        "description": "Tiêu đề cho dòng thời gian.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Mô tả dòng thời gian",
-        "description": "Văn bản tùy chọn mô tả dòng thời gian."
+        "description": "Văn bản tùy chọn mô tả dòng thời gian.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Các sự kiện trên dòng thời gian",
-        "description": "Các sự kiện trên dòng thời gian"
+        "description": "Các sự kiện trên dòng thời gian",
+        "properties": [
+          {
+            "title": "Tiêu đề sự kiện",
+            "description": "Tiêu đề của sự kiện.",
+            "property": "heading"
+          },
+          {
+            "title": "Chi tiết sự kiện",
+            "description": "Nội dung chính với chi tiết về sự kiện.",
+            "property": "details"
+          },
+          {
+            "title": "Hình ảnh sự kiện",
+            "description": "Đường dẫn của hình ảnh.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Văn bản alt của hình ảnh sự kiện",
+            "description": "Văn bản thay thế của hình ảnh (cho trợ năng).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Màu nhấn",
-        "description": "Màu nhấn tùy chọn."
+        "description": "Màu nhấn tùy chọn.",
+        "property": "accentColor"
       }
     ]
   }

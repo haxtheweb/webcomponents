@@ -138,5 +138,7 @@
   "undoAction": "Erġa' lura: {action}",
   "undone": "Reġa' lura: {action}",
   "unlockedPage": "{title} infetħet",
-  "withSubpages": "b'{count} subpaġni"
+  "withSubpages": "b'{count} subpaġni",
+  "pageCountOne": "Paġna 1",
+  "unpublished": "Mhux ippubblikata"
 }

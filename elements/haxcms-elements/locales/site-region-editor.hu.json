@@ -21,5 +21,6 @@
   "demoSaved": "{region} mentve ebben a bemutatóban. Semmi sem lesz elküldve.",
   "saveFailed": "{region} nem lett mentve: {reason}",
   "nameRequired": "Minden tartalomnak kell egy név.",
-  "hiddenUnreadable": "az oldalon nem megjelenő tartalmat nem sikerült beolvasni a helye megőrzéséhez"
+  "hiddenUnreadable": "az oldalon nem megjelenő tartalmat nem sikerült beolvasni a helye megőrzéséhez",
+  "noConnection": "a szervert nem sikerült elérni. Ellenőrizze a kapcsolatot, majd mentse újra."
 }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "価格表の項目",
+    "description": "品物1つとその価格。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "名前",
+        "description": "品物の名前。",
+        "property": "name"
+      },
+      {
+        "title": "価格",
+        "description": "表示したいとおりに入力: $14、$30から、$4 / $6。",
+        "property": "price"
+      },
+      {
+        "title": "注記",
+        "description": "名前の後に付ける短い言葉（例: ベジタリアン、辛口）。",
+        "property": "note"
+      },
+      {
+        "title": "売り切れ",
+        "description": "一覧に残したまま、取り消し線で表示します。",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

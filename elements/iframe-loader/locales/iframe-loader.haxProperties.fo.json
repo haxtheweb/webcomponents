@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Tilfeingis-URL",
-        "description": "Adressan á vevsíðuni, sum skal skjótast inn."
+        "description": "Adressan á vevsíðuni, sum skal skjótast inn.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Hædd",
-        "description": "Hæddin á innskotnu síðuni."
+        "description": "Hæddin á innskotnu síðuni.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Breidd",
-        "description": "Breiddin á innskotnu síðuni."
+        "description": "Breiddin á innskotnu síðuni.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fíla hjá verkstovuveitara",
+        "description": "Til eina verkstovu í kaganum: fílan hjá veitaranum, ein adressa, ið endar við /.well-known/lab-supplier.json. Nýt síðan Kanna verkstovurnar í blokkinum fyri at velja eina. Næmingar síggja, hvat verkstovan hevur brúk fyri, og byrja hana sjálvir.",
+        "property": "manifest"
+      },
+      {
+        "title": "Verkstova",
+        "description": "Verður útfylt, tá tú velur eina verkstovu í blokkinum.",
+        "property": "lab"
+      },
+      {
+        "title": "Útgáva av verkstovuni",
+        "description": "Halt verkstovuna á eini útgávu, t.d. 1.2.0. Lat standa tómt fyri verandi útgávu.",
+        "property": "version"
+      },
+      {
         "title": "Loyv formum",
-        "description": "Lat innfeldu síðuna senda formar."
+        "description": "Lat innfeldu síðuna senda formar.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Loyv sprettigluggum",
-        "description": "Lat innfeldu síðuna opna sprettigluggar og nýggjar spjaldur."
+        "description": "Lat innfeldu síðuna opna sprettigluggar og nýggjar spjaldur.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Loyv samrøðuboksum",
-        "description": "Lat innfeldu síðuna vísa ávaringar-, váttanar- og prentboksir."
+        "description": "Lat innfeldu síðuna vísa ávaringar-, váttanar- og prentboksir.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Loyv niðurtøkum",
-        "description": "Lat innfeldu síðuna taka fílur niður."
+        "description": "Lat innfeldu síðuna taka fílur niður.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Loyv forritum á hesi telduni",
-        "description": "Lat innfeldu síðuna biðja um atgongd til forrit á telduni ella netverkinum hjá vitjandanum, so sum eina lokala KV. Kagin spyr vitjandan fyrst."
+        "description": "Lat innfeldu síðuna biðja um atgongd til forrit á telduni ella netverkinum hjá vitjandanum, so sum eina lokala KV. Kagin spyr vitjandan fyrst.",
+        "property": "localNetwork"
       }
     ]
   }

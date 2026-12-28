@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "পরিভাষা",
-        "description": "যে শব্দ বা বাক্যাংশে ক্লিক করে পাঠকরা এর সংজ্ঞা দেখেন।"
+        "description": "যে শব্দ বা বাক্যাংশে ক্লিক করে পাঠকরা এর সংজ্ঞা দেখেন।",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "সংজ্ঞা",
-        "description": "পরিভাষায় ক্লিক করলে দেখানো সংজ্ঞা।"
+        "description": "পরিভাষায় ক্লিক করলে দেখানো সংজ্ঞা।",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "পপওভার",
-        "description": "সংজ্ঞাটি ইনলাইনের পরিবর্তে পপওভারে দেখান।"
+        "description": "সংজ্ঞাটি ইনলাইনের পরিবর্তে পপওভারে দেখান।",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "লিংক",
-        "description": "এই পরিভাষার সাথে সংশ্লিষ্ট সম্পূরক লিংকের তালিকা।"
+        "description": "এই পরিভাষার সাথে সংশ্লিষ্ট সম্পূরক লিংকের তালিকা।",
+        "properties": [
+          {
+            "title": "লিংকের শিরোনাম",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

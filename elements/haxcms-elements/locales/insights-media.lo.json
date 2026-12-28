@@ -59,5 +59,13 @@
   "titleGeneric": "ທົ່ວໄປເກີນໄປ",
   "titleOk": "ເບິ່ງຄືວ່າຖືກຕ້ອງ",
   "filesList": "ລາຍການໄຟລ໌ຂອງເວັບໄຊ",
-  "inFilesList": "ໃນລາຍການໄຟລ໌ຂອງເວັບໄຊ"
+  "inFilesList": "ໃນລາຍການໄຟລ໌ຂອງເວັບໄຊ",
+  "rebuilding": "ກຳລັງສ້າງໃໝ່…",
+  "rebuildDone": "ສ້າງໃໝ່ແລ້ວ. ປ່ຽນ {n} ໜ້າ.",
+  "rebuildDoneOne": "ສ້າງໃໝ່ແລ້ວ. ປ່ຽນ 1 ໜ້າ.",
+  "rebuildSame": "ລາຍການຂອງທຸກໜ້າຖືກຕ້ອງຢູ່ແລ້ວ.",
+  "rebuildFailed": "ບໍ່ສາມາດສ້າງດັດຊະນີໃໝ່ໄດ້.",
+  "minutesNote": "ວິດີໂອ YouTube {n} ຈາກ {total}",
+  "minutesNotAsked": "ຍັງບໍ່ໄດ້ຄົ້ນຂໍ້ມູນວິດີໂອ YouTube",
+  "noYoutube": "ບໍ່ມີວິດີໂອ YouTube ໃຫ້ຄົ້ນຂໍ້ມູນ"
 }

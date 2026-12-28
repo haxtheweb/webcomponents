@@ -149,5 +149,10 @@
   "yesterday": "Eilen",
   "restoreRecordedMessage": "Sivun versio palautettu: {title}, versio ajalta {when}",
   "savedWithOtherPages": "Tallennettu yhdessä muiden sivujen muutosten kanssa",
-  "pageNotInSite": "Sivu, joka ei enää ole sivustolla"
+  "pageNotInSite": "Sivu, joka ei enää ole sivustolla",
+  "opFile": "Tiedostomuutos",
+  "addedWordsOne": "+1 sana",
+  "removedWordsOne": "−1 sana",
+  "addedLinesOne": "+1 rivi",
+  "removedLinesOne": "−1 rivi"
 }

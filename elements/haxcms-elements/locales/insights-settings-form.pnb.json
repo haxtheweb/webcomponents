@@ -1,0 +1,9 @@
+{
+  "save": "محفوظ کرو",
+  "saving": "محفوظ ہو رہیا اے…",
+  "useDefaults": "ڈیفالٹ ورتو",
+  "saved": "محفوظ ہو گیا",
+  "saveFailed": "ایہہ سیٹنگاں محفوظ نہیں ہو سکیاں۔",
+  "wholeNumber": "{label}: {min} توں {max} تیکر پورا عدد",
+  "daysOption": "{n} دن"
+}

@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pitanje",
-        "description": "Pitanje na koje korisnici odgovaraju."
+        "description": "Pitanje na koje korisnici odgovaraju.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Mogući odgovori"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Naziv kviza",
-        "description": "Naziv kviza koji se prosljeđuje za identifikaciju ove stavke u okruženjima temeljenima na xAPI-ju"
+        "title": "Mogući odgovori",
+        "properties": [
+          {
+            "title": "Odgovor",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Sklopivo",
-        "description": "Prikaži ovo pitanje kao redak koji se otvara i zatvara. Otvaranjem jednog zatvaraju se ostala sklopiva pitanja pokraj njega."
-      },
-      {
-        "property": "collapsed",
-        "title": "Počni sklopljeno",
-        "description": "Kada je sklopivo, počinje kao zatvoren redak koji prikazuje samo pitanje i njegov status."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Sakrij odgovore na stranici",
-        "description": "Samo za vježbu. Sprema svaki odgovor kao hash kako ne bi bio u izvornom kodu stranice. Polaznici i dalje mogu pogoditi odgovore iz malog skupa, zato ovo nikada ne koristite za ocjenjivani rad. Spremljeni odgovori prikazuju se kao točke u uređivaču; upišite novi odgovor kako biste ga zamijenili."
+        "description": "Samo za vježbu. Sprema svaki odgovor kao hash kako ne bi bio u izvornom kodu stranice. Polaznici i dalje mogu pogoditi odgovore iz malog skupa, zato ovo nikada ne koristite za ocjenjivani rad. Spremljeni odgovori prikazuju se kao točke u uređivaču; upišite novi odgovor kako biste ga zamijenili.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Sklopivo",
+        "description": "Prikaži ovo pitanje kao redak koji se otvara i zatvara. Otvaranjem jednog zatvaraju se ostala sklopiva pitanja pokraj njega.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Počni sklopljeno",
+        "description": "Kada je sklopivo, počinje kao zatvoren redak koji prikazuje samo pitanje i njegov status.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Naziv kviza",
+        "description": "Naziv kviza koji se prosljeđuje za identifikaciju ove stavke u okruženjima temeljenima na xAPI-ju",
+        "property": "quizName"
       }
     ]
   }

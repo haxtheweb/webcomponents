@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Aha",
-        "description": "Ntụziaka e gosiri n'isi, dịka: Jikọọ okwu ahụ na ọrụ ya."
+        "description": "Ntụziaka e gosiri n'isi, dịka: Jikọọ okwu ahụ na ọrụ ya.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Ụzọ",
-        "description": "Ụzọ ọ bụla bụ kaadị abụọ dabara ọnụ, ọ na-abụkarị okwu na ihe ọ pụtara. Akụkụ chọrọ ederede, onyonyo, ma ọ bụ ha abụọ."
+        "description": "Ụzọ ọ bụla bụ kaadị abụọ dabara ọnụ, ọ na-abụkarị okwu na ihe ọ pụtara. Akụkụ chọrọ ederede, onyonyo, ma ọ bụ ha abụọ.",
+        "properties": [
+          {
+            "title": "Ederede kaadị mbụ",
+            "description": "Dịka okwu ahụ.",
+            "property": "a"
+          },
+          {
+            "title": "Onyonyo kaadị mbụ",
+            "description": "Obere onyonyo nhọrọ.",
+            "property": "aImage"
+          },
+          {
+            "title": "Nkọwa onyonyo kaadị mbụ",
+            "description": "Ederede ọzọ maka onyonyo ahụ. Ọ dị mkpa mgbe kaadị enweghị ederede.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Ederede kaadị nke abụọ",
+            "description": "Dịka ihe ọ pụtara.",
+            "property": "b"
+          },
+          {
+            "title": "Onyonyo kaadị nke abụọ",
+            "description": "Obere onyonyo nhọrọ.",
+            "property": "bImage"
+          },
+          {
+            "title": "Nkọwa onyonyo kaadị nke abụọ",
+            "description": "Ederede ọzọ maka onyonyo ahụ. Ọ dị mkpa mgbe kaadị enweghị ederede.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Agba ntụpọ",
-        "description": "Agba nhọrọ maka akara isi, azụ kaadị na bọtịnụ."
+        "description": "Agba nhọrọ maka akara isi, azụ kaadị na bọtịnụ.",
+        "property": "accentColor"
       }
     ]
   }

@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Uluhlu lwamaxabiso",
+    "description": "Izinto namaxabiso azo, zilungiswe njengemenyu eprintiweyo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isihloko",
+        "description": "Igama leli candelo loluhlu, njengePizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Umgca ongaphantsi kwesihloko",
+        "description": "Into eyinyaniso ngako konke okukulo, njengokuthi Zonke iipizza zi-intshi ezili-14.",
+        "property": "intro"
+      },
+      {
+        "title": "Iikholamu",
+        "description": "Iikholamu ezimbini kwizikrini ezibanzi.",
+        "options": {
+          "1": "Inye",
+          "2": "Zimbini"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

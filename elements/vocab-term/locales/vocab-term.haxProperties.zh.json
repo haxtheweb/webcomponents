@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "术语",
-        "description": "读者点击以查看其定义的单词或短语。"
+        "description": "读者点击以查看其定义的单词或短语。",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "定义",
-        "description": "点击术语时显示的定义。"
+        "description": "点击术语时显示的定义。",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "弹出框",
-        "description": "在弹出框中显示定义，而非内联显示。"
+        "description": "在弹出框中显示定义，而非内联显示。",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "链接",
-        "description": "与此术语关联的补充链接列表。"
+        "description": "与此术语关联的补充链接列表。",
+        "properties": [
+          {
+            "title": "链接标题",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Kassér ændringerne af din figur?",
   "discardCharacterMessage": "Din figur har ændringer, der ikke er gemt. Lukker du nu, forbliver den, som den var.",
   "discardChanges": "Kassér ændringer",
-  "keepEditing": "Fortsæt redigering"
+  "keepEditing": "Fortsæt redigering",
+  "language": "Sprog",
+  "workbenchLanguage": "Arbejdsbordets sprog",
+  "languageHelp": "Arbejdsbordet følger din browsers sprog, medmindre du vælger et her. Hvert websted beholder sit eget sprog, som angives i dets SEO-indstillinger.",
+  "languageFollowing": "Følger din browsers sprog.",
+  "useBrowserLanguage": "Brug min browsers sprog"
 }

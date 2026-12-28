@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "מניפסט המצגת",
-        "description": "גררו קובץ .pptx והוא יומר אוטומטית למצגת שקופיות. השדה יוגדר לנתיב deck.json שנוצר."
+        "description": "גררו קובץ .pptx והוא יומר אוטומטית למצגת שקופיות. השדה יוגדר לנתיב deck.json שנוצר.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "קריינות",
-        "description": "הקליטו או העלו את מה שאתם אומרים על כל שקופית, עם קובץ כתוביות WebVTT אופציונלי. השאירו שקופית ריקה אם היא מסבירה את עצמה."
+        "description": "הקליטו או העלו את מה שאתם אומרים על כל שקופית, עם קובץ כתוביות WebVTT אופציונלי. השאירו שקופית ריקה אם היא מסבירה את עצמה.",
+        "properties": [
+          {
+            "title": "שקופית",
+            "property": "title"
+          },
+          {
+            "title": "שמע",
+            "description": "הקליטו כאן או העלו קובץ mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "קובץ כתוביות (WebVTT)",
+            "description": "אופציונלי: כתוביות מתוזמנות מקובץ .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "שניות בשקופיות ללא קריינות",
-        "description": "כמה זמן שקופית בלי הקלטה נשארת מוצגת בזמן שההרצאה מתנגנת. 10 אם השדה ריק."
+        "description": "כמה זמן שקופית בלי הקלטה נשארת מוצגת בזמן שההרצאה מתנגנת. 10 אם השדה ריק.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "פריסת הקריינות",
         "description": "היכן נמצא נגן הקריינות: מתחת לשקופית, או לצידה במסכים רחבים ובמסך מלא. הלומדים יכולים לשנות זאת דרך פריסה.",
         "options": {
           "below": "מתחת לשקופית",
           "side": "לצד השקופית"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "מזהה מצגת",
-        "description": "נדרש רק כשדף מכיל יותר ממצגת אחת, כדי שקישורי השקופיות יישארו נפרדים"
+        "description": "נדרש רק כשדף מכיל יותר ממצגת אחת, כדי שקישורי השקופיות יישארו נפרדים",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "אפשור הורדה",
-        "description": "הצגת כפתור הורדה עבור קובץ ה-PowerPoint המקורי בפקדי הנגן"
+        "description": "הצגת כפתור הורדה עבור קובץ ה-PowerPoint המקורי בפקדי הנגן",
+        "property": "downloadable"
       }
     ]
   }

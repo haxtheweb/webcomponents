@@ -59,5 +59,13 @@
   "titleGeneric": "አጠቃላይ",
   "titleOk": "ደህና ይመስላል",
   "filesList": "የድረ ገጹ የፋይሎች ዝርዝር",
-  "inFilesList": "በድረ ገጹ የፋይሎች ዝርዝር ውስጥ"
+  "inFilesList": "በድረ ገጹ የፋይሎች ዝርዝር ውስጥ",
+  "rebuilding": "እንደገና በመገንባት ላይ…",
+  "rebuildDone": "እንደገና ተገንብቷል። {n} ገጾች ተቀይረዋል።",
+  "rebuildDoneOne": "እንደገና ተገንብቷል። 1 ገጽ ተቀይሯል።",
+  "rebuildSame": "የእያንዳንዱ ገጽ ዝርዝር አስቀድሞ ትክክል ነበር።",
+  "rebuildFailed": "ማውጫው እንደገና ሊገነባ አልቻለም።",
+  "minutesNote": "ከ{total} የYouTube ቪዲዮዎች {n}",
+  "minutesNotAsked": "የYouTube ቪዲዮዎች ገና አልተፈለጉም",
+  "noYoutube": "የሚፈለጉ የYouTube ቪዲዮዎች የሉም"
 }

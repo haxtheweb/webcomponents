@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "商家位置",
+    "description": "地址、路线链接和地图。内容取自“商家信息”块。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "标题",
+        "description": "显示在地址上方。",
+        "property": "heading"
+      },
+      {
+        "title": "不显示地图",
+        "description": "仅显示地址和路线。",
+        "property": "noMap"
+      }
+    ]
+  }
+}

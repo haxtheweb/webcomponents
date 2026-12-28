@@ -59,8 +59,20 @@
   "showFewer": "گھٹ وکھاؤ",
   "comingSoon": "چھیتی آ رہیا اے",
   "thresholds": "حداں",
-  "thresholdsTitle": "حالے لئی حداں مقرر نیں۔",
+  "thresholdsTitle": "کیہ بہت لمبا، بہت ہلکا یا بہت پرانا گنیا جاوے",
   "thresholdsInUse": "متن دی کندھ وچ ہر سرخی تھلے {perHeading} توں ودھ پیرے ہوندے نیں؛ لمے صفحے وچ {longPage} یا ودھ پیرے ہوندے نیں؛ پتلے صفحے وچ {thinWords} لفظاں توں گھٹ ہوندے نیں۔",
   "thresholdsBody": "ایہ ہر سائٹ لئی بدلیاں جا سکن گیاں۔",
-  "noWeeks": "کسے حصے دا ناں ہفتیاں وانگ نہیں رکھیا گیا۔"
+  "noWeeks": "کسے حصے دا ناں ہفتیاں وانگ نہیں رکھیا گیا۔",
+  "needsServer": "سرور چاہیدا اے",
+  "changeThresholds": "بدلو",
+  "perHeadingLabel": "ہر سرخی ہیٹھ پیرے",
+  "perHeadingHelp": "ایہدے توں ودھ لکھت دی کندھ اے",
+  "longPageLabel": "لمبے صفحے تے پیرے",
+  "longPageHelp": "اینے یا ودھ",
+  "thinLabel": "ہلکے صفحے تے لفظ",
+  "thinHelp": "ایہدے توں گھٹ",
+  "oldLabel": "صفحہ پرانا ہون تیکر ورھے",
+  "oldHelp": "تازگی وچ ورتیا جاندا اے",
+  "veryOldLabel": "صفحہ بہت پرانا ہون تیکر ورھے",
+  "veryOldHelp": "پرانے توں پہلاں نہیں"
 }

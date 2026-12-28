@@ -59,8 +59,20 @@
   "showFewer": "Vis færre",
   "comingSoon": "Kommer snart",
   "thresholds": "Terskler",
-  "thresholdsTitle": "Tersklene er faste foreløpig.",
+  "thresholdsTitle": "Hva som regnes som for langt, for tynt eller for gammelt",
   "thresholdsInUse": "En tekstvegg har mer enn {perHeading} avsnitt per overskrift; en lang side har {longPage} eller flere avsnitt; en tynn side har under {thinWords} ord.",
   "thresholdsBody": "De blir justerbare per nettsted.",
-  "noWeeks": "Ingen seksjoner er navngitt som uker."
+  "noWeeks": "Ingen seksjoner er navngitt som uker.",
+  "needsServer": "Krever en server",
+  "changeThresholds": "Endre",
+  "perHeadingLabel": "Avsnitt per overskrift",
+  "perHeadingHelp": "Flere enn dette er en tekstvegg",
+  "longPageLabel": "Avsnitt på en lang side",
+  "longPageHelp": "Så mange eller flere",
+  "thinLabel": "Ord på en tynn side",
+  "thinHelp": "Færre enn dette",
+  "oldLabel": "År før en side er gammel",
+  "oldHelp": "Brukes i Aktualitet",
+  "veryOldLabel": "År før en side er svært gammel",
+  "veryOldHelp": "Ikke tidligere enn gammel"
 }

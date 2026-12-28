@@ -21,5 +21,6 @@
   "demoSaved": "{region} shranjeno v tej predstavitvi. Nič se ne pošlje.",
   "saveFailed": "{region} ni bilo shranjeno: {reason}",
   "nameRequired": "Vsak del vsebine potrebuje ime.",
-  "hiddenUnreadable": "vsebine, ki je ta stran ne prikazuje, ni bilo mogoče prebrati, da bi ohranila svoje mesto"
+  "hiddenUnreadable": "vsebine, ki je ta stran ne prikazuje, ni bilo mogoče prebrati, da bi ohranila svoje mesto",
+  "noConnection": "strežnika ni bilo mogoče doseči. Preverite povezavo in znova shranite."
 }

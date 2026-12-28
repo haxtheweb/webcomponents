@@ -6,6 +6,9 @@
   "next": "Qatiq",
   "nextSites": "Qatiq tiyanakuna",
   "viewNextSites": "Muyuypi qatiq tiyanakunata qhaway",
+  "sitesShown": "Rikuchisqa kitikuna: {count}",
+  "sitesFailed": "Kitiykikunaqa mana cargayta atikurqanchu.",
+  "tryAgain": "Hukmanta kallpachakuy",
   "noResults": "Mana tarisqakuna",
   "noResultsCreateNewSite": "Mana tarisqakuna, Musuq tiyanata ruray!",
   "noArchivedSites": "Manam waqaychasqa kitikuna kanchu"

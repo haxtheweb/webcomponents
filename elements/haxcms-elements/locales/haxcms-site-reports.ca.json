@@ -19,5 +19,7 @@
   "noScreen": "Aquesta pantalla encara no està disponible.",
   "scannedKept": "S'han analitzat {pages} pàgines al vostre navegador {when}. Aquest informe no es guarda; la targeta del lloc conserva la seva comprovació de pàgines.",
   "scannedOneKept": "S'ha analitzat 1 pàgina al vostre navegador {when}. Aquest informe no es guarda; la targeta del lloc conserva la seva comprovació de pàgines.",
-  "pageCheckTotals": "Comprovació d'aquestes pàgines, que compta la targeta del lloc: {fix} per corregir, {check} per revisar"
+  "pageCheckTotals": "Comprovació d'aquestes pàgines, que compta la targeta del lloc: {fix} per corregir, {check} per revisar",
+  "scannedSaved": "S'han analitzat {pages} pàgines al teu navegador {when}. Els totals es desen a les anàlisis anteriors d'aquest lloc.",
+  "scannedOneSaved": "S'ha analitzat 1 pàgina al teu navegador {when}. Els totals es desen a les anàlisis anteriors d'aquest lloc."
 }

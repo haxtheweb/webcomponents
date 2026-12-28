@@ -13,5 +13,10 @@
   "sendHelpSite": "Deschide o problemă nouă în depozitul acestui site. O poți verifica înainte de a fi trimisă.",
   "sendHelpHax": "Deschide o problemă nouă în haxtheweb/issues. O poți verifica înainte de a fi trimisă.",
   "already": "Deja raportat?",
-  "picked": "Ales: {what}"
+  "picked": "Ales: {what}",
+  "move": "Mută acest panou",
+  "moveHelp": "Trage pentru a muta. Îl mută și tastele săgeată; Home îl pune la loc.",
+  "collapse": "Restrânge acest panou",
+  "expand": "Extinde acest panou",
+  "lensesOff": "Lentilele sunt dezactivate, deci pagina funcționează ca de obicei. Activează lentilele pentru a alege părți din pagină."
 }

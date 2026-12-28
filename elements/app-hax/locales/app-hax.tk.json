@@ -188,5 +188,7 @@
   "selectedOnSave": "Saýlandy, ýatda saklanyňyzda ulanylýar",
   "nothingAtAddressBefore": "Bu salgyda saýt ýa-da sahypa ýok:",
   "nothingAtAddressAfter": ". Ol ýalňyş ýazylan bolup biler ýa-da saýt arhiwlenen bolup biler. Siziň saýtlaryňyz aşakda.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Saýtyň salgysyny üýtget…",
+  "changeASiteAddressName": "Saýtyň salgysyny üýtget"
 }

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Gambar",
-        "description": "Tambahake gambar marang testimoni."
+        "description": "Tambahake gambar marang testimoni.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Jeneng Lengkap",
-        "description": "Jeneng wong sing menehi testimoni."
+        "description": "Jeneng wong sing menehi testimoni.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Jabatan utawa Pagawean",
-        "description": "Jabatan utawa pagawean wong kasebut."
+        "description": "Jabatan utawa pagawean wong kasebut.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Kutipan",
-        "description": "Kutipan saka panganggit testimoni."
+        "description": "Kutipan saka panganggit testimoni.",
+        "slot": ""
+      },
+      {
+        "title": "Lintang",
+        "description": "Lintang sing diwenehake wong kuwi, saka 1 nganti 5. Kosongake yen ora ana.",
+        "property": "rating"
+      },
+      {
+        "title": "Asale saka ngendi",
+        "description": "Situs utawa koran sumbere kutipan.",
+        "property": "source"
+      },
+      {
+        "title": "Pranala menyang asline",
+        "description": "Alamat kutipan ing papan sepisanan dipasang.",
+        "property": "link"
       }
     ]
   }

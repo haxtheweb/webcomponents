@@ -56,5 +56,7 @@
   "siteArchived": "Sit arkivjat: {title}",
   "restoreSiteTitle": "Tirrestawra {title}?",
   "restoreSiteMessage": "{title} jerġa' lura fis-siti attivi tiegħek.",
-  "restoreSiteConfirm": "Irrestawra s-sit"
+  "restoreSiteConfirm": "Irrestawra s-sit",
+  "changeAddress": "Ibdel l-indirizz",
+  "siteAddressChanged": "Indirizz mibdul: {title}"
 }

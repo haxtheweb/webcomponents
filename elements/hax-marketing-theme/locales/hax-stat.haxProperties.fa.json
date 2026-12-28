@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "عددی که تا آن شمرده شود"
+        "title": "عددی که تا آن شمرده شود",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "پیش از عدد"
+        "title": "پیش از عدد",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "پس از عدد"
+        "title": "پس از عدد",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "واژه‌ها به‌جای عدد"
+        "title": "جداکنندهٔ هزارگان (برای نمونه ویرگول)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "چه چیزی را می‌شمارد"
+        "title": "واژه‌ها به‌جای عدد",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "نشانی داستان در hax.cloud (stories/ee450a19)"
+        "title": "چه چیزی را می‌شمارد",
+        "property": "label"
+      },
+      {
+        "title": "نشانی داستان در hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

@@ -37,6 +37,7 @@
   "schema": "模式约定",
   "rel": "关系",
   "dragHint": "拖动来平移 · 捏合或者 Ctrl + 滚轮来缩放",
+  "tileKeys": "用方向键辣方块之间走",
   "prerelease": "预发布",
   "planned": "计划当中",
   "gap": "缺口",

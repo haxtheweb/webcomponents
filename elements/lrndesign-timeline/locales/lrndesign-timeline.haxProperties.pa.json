@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "ਸਮਾਂ-ਰੇਖਾ ਦਾ ਸਿਰਲੇਖ",
-        "description": "ਟਾਈਮਲਾਈਨ ਲਈ ਸਿਰਲੇਖ।"
+        "description": "ਟਾਈਮਲਾਈਨ ਲਈ ਸਿਰਲੇਖ।",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "ਟਾਈਮਲਾਈਨ ਵਰਣਨ",
-        "description": "ਟਾਈਮਲਾਈਨ ਦਾ ਵਰਣਨ ਕਰਨ ਵਾਲਾ ਵਿਕਲਪਿਕ ਟੈਕਸਟ।"
+        "description": "ਟਾਈਮਲਾਈਨ ਦਾ ਵਰਣਨ ਕਰਨ ਵਾਲਾ ਵਿਕਲਪਿਕ ਟੈਕਸਟ।",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "ਟਾਈਮਲਾਈਨ ਘਟਨਾਵਾਂ",
-        "description": "ਟਾਈਮਲਾਈਨ ਵਿਚਲੀਆਂ ਘਟਨਾਵਾਂ"
+        "description": "ਟਾਈਮਲਾਈਨ ਵਿਚਲੀਆਂ ਘਟਨਾਵਾਂ",
+        "properties": [
+          {
+            "title": "ਘਟਨਾ ਦਾ ਸਿਰਲੇਖ",
+            "description": "ਘਟਨਾ ਲਈ ਸਿਰਲੇਖ।",
+            "property": "heading"
+          },
+          {
+            "title": "ਘਟਨਾ ਦੇ ਵੇਰਵੇ",
+            "description": "ਘਟਨਾ ਦੇ ਵੇਰਵਿਆਂ ਵਾਲੀ ਮੁੱਖ ਲਿਖਤ।",
+            "property": "details"
+          },
+          {
+            "title": "ਘਟਨਾ ਦੀ ਤਸਵੀਰ",
+            "description": "ਤਸਵੀਰ ਦਾ ਪਾਥ।",
+            "property": "imagesrc"
+          },
+          {
+            "title": "ਘਟਨਾ ਦੀ ਤਸਵੀਰ ਦਾ Alt ਟੈਕਸਟ",
+            "description": "ਤਸਵੀਰ ਦਾ alt ਟੈਕਸਟ (ਪਹੁੰਚਯੋਗਤਾ ਲਈ)।",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "ਐਕਸੈਂਟ ਰੰਗ",
-        "description": "ਇੱਕ ਵਿਕਲਪਿਕ ਐਕਸੈਂਟ ਰੰਗ।"
+        "description": "ਇੱਕ ਵਿਕਲਪਿਕ ਐਕਸੈਂਟ ਰੰਗ।",
+        "property": "accentColor"
       }
     ]
   }

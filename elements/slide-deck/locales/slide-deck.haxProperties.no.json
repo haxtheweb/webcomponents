@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Presentasjonsmanifest",
-        "description": "Slipp en .pptx-fil her, så konverteres den automatisk til en lysbildeserie. Feltet settes til banen for den resulterende deck.json."
+        "description": "Slipp en .pptx-fil her, så konverteres den automatisk til en lysbildeserie. Feltet settes til banen for den resulterende deck.json.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Fortellerstemme",
-        "description": "Spill inn eller last opp det du sier over hvert lysbilde, med en valgfri WebVTT-tekstingsfil. La et lysbilde stå tomt hvis det forklarer seg selv."
+        "description": "Spill inn eller last opp det du sier over hvert lysbilde, med en valgfri WebVTT-tekstingsfil. La et lysbilde stå tomt hvis det forklarer seg selv.",
+        "properties": [
+          {
+            "title": "Lysbilde",
+            "property": "title"
+          },
+          {
+            "title": "Lyd",
+            "description": "Spill inn her eller last opp en mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Tekstingsfil (WebVTT)",
+            "description": "Valgfritt: tidsbestemt teksting fra en .vtt-fil.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekunder på lysbilder uten fortelling",
-        "description": "Hvor lenge et lysbilde uten opptak vises når forelesningen spilles av. 10 når feltet er tomt."
+        "description": "Hvor lenge et lysbilde uten opptak vises når forelesningen spilles av. 10 når feltet er tomt.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Oppsett for fortelling",
         "description": "Hvor fortellerspilleren står: under lysbildet, eller ved siden av det på brede skjermer og i fullskjerm. Elever kan endre det under Oppsett.",
         "options": {
           "below": "Under lysbildet",
           "side": "Ved siden av lysbildet"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Presentasjons-ID",
-        "description": "Trengs bare når en side har mer enn én presentasjon, slik at lysbildelenkene holdes atskilt"
+        "description": "Trengs bare når en side har mer enn én presentasjon, slik at lysbildelenkene holdes atskilt",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Tillat nedlasting",
-        "description": "Vis en nedlastingsknapp for den opprinnelige PowerPoint-filen i spillerkontrollene"
+        "description": "Vis en nedlastingsknapp for den opprinnelige PowerPoint-filen i spillerkontrollene",
+        "property": "downloadable"
       }
     ]
   }

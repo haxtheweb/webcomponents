@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "リソースURL",
-        "description": "埋め込むウェブページのアドレス。"
+        "description": "埋め込むウェブページのアドレス。",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "高さ",
-        "description": "埋め込むページの高さ。"
+        "description": "埋め込むページの高さ。",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "幅",
-        "description": "埋め込むページの幅。"
+        "description": "埋め込むページの幅。",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Lab サプライヤーファイル",
+        "description": "ブラウザー Lab 用: サプライヤーのファイル（/.well-known/lab-supplier.json で終わるアドレス）。次にブロック内の「Lab を確認」で1つ選びます。学習者は Lab に必要なものを確認して自分で開始します。",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "ブロックで Lab を選ぶと入力されます。",
+        "property": "lab"
+      },
+      {
+        "title": "Lab のバージョン",
+        "description": "Lab を1つのバージョンに固定します（例: 1.2.0）。空欄にすると現在のバージョンになります。",
+        "property": "version"
+      },
+      {
         "title": "フォームを許可",
-        "description": "埋め込みページにフォームの送信を許可します。"
+        "description": "埋め込みページにフォームの送信を許可します。",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "ポップアップを許可",
-        "description": "埋め込みページにポップアップと新しいタブを開くことを許可します。"
+        "description": "埋め込みページにポップアップと新しいタブを開くことを許可します。",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "ダイアログを許可",
-        "description": "埋め込みページに警告、確認、印刷のダイアログ表示を許可します。"
+        "description": "埋め込みページに警告、確認、印刷のダイアログ表示を許可します。",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "ダウンロードを許可",
-        "description": "埋め込みページにファイルのダウンロードを許可します。"
+        "description": "埋め込みページにファイルのダウンロードを許可します。",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "このコンピューターのアプリを許可",
-        "description": "埋め込みページが、訪問者自身のコンピューターやネットワーク上のアプリ（ローカル AI など）へのアクセスを要求できるようにします。ブラウザーが先に訪問者に確認します。"
+        "description": "埋め込みページが、訪問者自身のコンピューターやネットワーク上のアプリ（ローカル AI など）へのアクセスを要求できるようにします。ブラウザーが先に訪問者に確認します。",
+        "property": "localNetwork"
       }
     ]
   }

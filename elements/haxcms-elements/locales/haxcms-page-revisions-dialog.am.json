@@ -149,5 +149,10 @@
   "yesterday": "ትናንት",
   "restoreRecordedMessage": "የገጽ ክለሳ ተመልሷል፦ {title}፣ ከ{when} የነበረው ስሪት",
   "savedWithOtherPages": "በሌሎች ገጾች ላይ ካሉ ለውጦች ጋር አብሮ ተቀምጧል",
-  "pageNotInSite": "ከእንግዲህ በድረ ገጹ ውስጥ የሌለ ገጽ"
+  "pageNotInSite": "ከእንግዲህ በድረ ገጹ ውስጥ የሌለ ገጽ",
+  "opFile": "የፋይል ለውጥ",
+  "addedWordsOne": "+1 ቃል",
+  "removedWordsOne": "−1 ቃል",
+  "addedLinesOne": "+1 መስመር",
+  "removedLinesOne": "−1 መስመር"
 }

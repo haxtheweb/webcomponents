@@ -59,8 +59,20 @@
   "showFewer": "Minder tonen",
   "comingSoon": "Binnenkort",
   "thresholds": "Drempels",
-  "thresholdsTitle": "Drempels liggen voorlopig vast.",
+  "thresholdsTitle": "Wat telt als te lang, te dun of te oud",
   "thresholdsInUse": "Een tekstmuur heeft meer dan {perHeading} alinea's per kop; een lange pagina heeft {longPage} of meer alinea's; een dunne pagina heeft minder dan {thinWords} woorden.",
   "thresholdsBody": "Ze worden per site instelbaar.",
-  "noWeeks": "Geen secties hebben een weeknaam."
+  "noWeeks": "Geen secties hebben een weeknaam.",
+  "needsServer": "Heeft een server nodig",
+  "changeThresholds": "Wijzigen",
+  "perHeadingLabel": "Alinea's per kop",
+  "perHeadingHelp": "Meer dan dit is een muur van tekst",
+  "longPageLabel": "Alinea's op een lange pagina",
+  "longPageHelp": "Zoveel of meer",
+  "thinLabel": "Woorden op een dunne pagina",
+  "thinHelp": "Minder dan dit",
+  "oldLabel": "Jaren voordat een pagina oud is",
+  "oldHelp": "Gebruikt in Actualiteit",
+  "veryOldLabel": "Jaren voordat een pagina heel oud is",
+  "veryOldHelp": "Niet eerder dan oud"
 }

@@ -56,8 +56,19 @@
   "folderFlagged": "Kanna",
   "folderFlaggedLabel": "síður, sum ikki eru í einari navngivnari mappu",
   "noFolders": "Ongar síður at bólka enn.",
-  "laterTitle": "Seinni, við einum ambætarabundnum innlitsveitara",
-  "laterHistory": "Goymd úrslit og søga",
-  "laterSchedule": "Tíðarsettar endurskanningar",
-  "laterCli": "Sama frágreiðing frá stýrislinjuni"
+  "laterTitle": "Seinni",
+  "laterHistory": "Fyrru skanningar",
+  "laterSchedule": "Skannar aftur av sær sjálvum",
+  "laterCli": "Sama frágreiðing frá stýrislinjuni",
+  "needsServer": "Hevur brúk fyri einum ambætara",
+  "pastScans": "Fyrru skanningar",
+  "pastScansHint": "Samanteljingarnar frá hvørji skanning av allari heimasíðuni, ein um dagin",
+  "measureScore": "Heilsa heimasíðunnar",
+  "measureFix": "Síðukanning: at rætta",
+  "rescanLabel": "Skanna aftur",
+  "rescanHelp": "Koyrir í bakgrundini, tá onkur letur heimasíðuna upp fyri at broyta hana, og seinasta skanningin er so gomul.",
+  "rescanOff": "Bert tá eg biði um tað",
+  "rescanDay": "Eftir ein dag",
+  "rescanWeek": "Eftir eina viku",
+  "rescanMonth": "Eftir 30 dagar"
 }

@@ -8,5 +8,18 @@
   "search": "Hľadať",
   "toggleDarkMode": "Prepnúť tmavý režim",
   "pageNavigation": "Navigácia po stránkach",
-  "lastUpdated": "Naposledy aktualizované"
+  "lastUpdated": "Naposledy aktualizované",
+  "viewFullPhoto": "Zobraziť celú fotografiu",
+  "moreFrom": "Ďalšie z: {title}",
+  "filterLinks": "Filtrovať odkazy",
+  "noMatches": "Žiadne odkazy nezodpovedajú.",
+  "slideLeft": "Predchádzajúca snímka",
+  "slideRight": "Ďalšia snímka",
+  "slideUp": "O úroveň vyššie",
+  "slideDown": "O úroveň nižšie",
+  "slideCount": "Snímka {at} z {of}",
+  "linkedFrom": "Odkazované z",
+  "linksTo": "Odkazuje na",
+  "noLinks": "Zatiaľ nič.",
+  "connections": "Prepojenia"
 }

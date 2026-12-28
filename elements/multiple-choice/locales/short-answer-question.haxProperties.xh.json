@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Umbuzo",
-        "description": "Umbuzo abasebenzisi abaza kuwuphendula."
+        "description": "Umbuzo abasebenzisi abaza kuwuphendula.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Iimpendulo eziNokwenzeka"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Igama lekwizi",
-        "description": "Igama lekwizi elidluliselwa kwiindawo eziqhutywa yi-xAPI ukuze kuchongwe le nto"
+        "title": "Iimpendulo eziNokwenzeka",
+        "properties": [
+          {
+            "title": "Impendulo",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Iyagobeka",
-        "description": "Bonisa lo mbuzo njengomqolo ovulekayo uvalwe. Ukuvula omnye kuvala eminye imibuzo egobekayo ekufutshane."
-      },
-      {
-        "property": "collapsed",
-        "title": "Qala igoqiwe",
-        "description": "Xa igobeka, qala njengomqolo ovaliweyo obonisa umbuzo kuphela kunye nesimo sawo."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Fihla iimpendulo kwiphepha",
-        "description": "Kukuziqhelanisa kuphela. Igcina impendulo nganye njenge-hash ukuze ingabikho kumthombo wephepha. Abafundi basenokuqikelela iimpendulo kwiseti encinci, ngoko ungaze uyisebenzisele umsebenzi onikwa amanqaku. Iimpendulo ezigciniweyo ziboniswa njengamachaphaza kumhleli; chwetheza impendulo entsha ukuze uthathe indawo yenye."
+        "description": "Kukuziqhelanisa kuphela. Igcina impendulo nganye njenge-hash ukuze ingabikho kumthombo wephepha. Abafundi basenokuqikelela iimpendulo kwiseti encinci, ngoko ungaze uyisebenzisele umsebenzi onikwa amanqaku. Iimpendulo ezigciniweyo ziboniswa njengamachaphaza kumhleli; chwetheza impendulo entsha ukuze uthathe indawo yenye.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Iyagobeka",
+        "description": "Bonisa lo mbuzo njengomqolo ovulekayo uvalwe. Ukuvula omnye kuvala eminye imibuzo egobekayo ekufutshane.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Qala igoqiwe",
+        "description": "Xa igobeka, qala njengomqolo ovaliweyo obonisa umbuzo kuphela kunye nesimo sawo.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Igama lekwizi",
+        "description": "Igama lekwizi elidluliselwa kwiindawo eziqhutywa yi-xAPI ukuze kuchongwe le nto",
+        "property": "quizName"
       }
     ]
   }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Ohun kan nínú àtòjọ owó",
+    "description": "Nǹkan kan àti iye owó rẹ̀."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Orúkọ",
+        "description": "Ohun tí a ń pè é.",
+        "property": "name"
+      },
+      {
+        "title": "Iye owó",
+        "description": "Bí ó ṣe yẹ kí a kà á: $14, láti $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Àkọsílẹ̀",
+        "description": "Ọ̀rọ̀ kúkurú lẹ́yìn orúkọ, bíi aláìlẹ́ran tàbí aláta.",
+        "property": "note"
+      },
+      {
+        "title": "Ó ti tà tán",
+        "description": "Ó dúró sí ipò rẹ̀ nínú àtòjọ, tí a fa ìlà lé.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

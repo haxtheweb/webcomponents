@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Umfanekiso",
-        "description": "Umfanekiso abafundi abawukhangelayo."
+        "description": "Umfanekiso abafundi abawukhangelayo.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Isicatshulwa esingenye indlela",
-        "description": "Ichaza umfanekiso kubantu abangakwaziyo ukuwubona. Ayizange iboniswe njengesihloko."
+        "description": "Ichaza umfanekiso kubantu abangakwaziyo ukuwubona. Ayizange iboniswe njengesihloko.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Isihloko",
-        "description": "Isihloko esifutshane esibonakalayo esiboniswa ngaphezulu komfanekiso."
+        "description": "Isihloko esifutshane esibonakalayo esiboniswa ngaphezulu komfanekiso.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Umbuzo",
-        "description": "Oko abafundi bacelwa ukuba bakufumane kumfanekiso."
+        "description": "Oko abafundi bacelwa ukuba bakufumane kumfanekiso.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Iimpendulo",
-        "description": "Impendulo nganye yi-oval enegama kumfanekiso. Indawo nobungakanani ziipesenti zomfanekiso, zilinganiswa ukusuka kwikona yawo ephezulu ekhohlo. Ngelixa kuhlelwa, yonke impendulo ichazwa kumfanekiso."
+        "description": "Impendulo nganye yi-oval enegama kumfanekiso. Indawo nobungakanani ziipesenti zomfanekiso, zilinganiswa ukusuka kwikona yawo ephezulu ekhohlo. Ngelixa kuhlelwa, yonke impendulo ichazwa kumfanekiso.",
+        "properties": [
+          {
+            "title": "Igama",
+            "description": "Iyaziswa xa umfundi efumana okanye ekhetha le ndawo.",
+            "property": "label"
+          },
+          {
+            "title": "Ekhohlo (%)",
+            "description": "Umphetho wasekhohlo wendawo.",
+            "property": "x"
+          },
+          {
+            "title": "Phezulu (%)",
+            "description": "Umphetho ophezulu wendawo.",
+            "property": "y"
+          },
+          {
+            "title": "Ububanzi (%)",
+            "description": "Ububanzi bendawo.",
+            "property": "width"
+          },
+          {
+            "title": "Ukuphakama (%)",
+            "description": "Ukuphakama kwendawo.",
+            "property": "height"
+          },
+          {
+            "title": "Indawo ebalulekileyo emayifunyanwe",
+            "description": "Ivuliwe: abafundi kufuneka bayifumane le ndawo. Ivaliwe: indawo yokulahlekisa enegama ebalwa njengempazamo.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Iinzame",
-        "description": "Kangaphi umfundi anokuzama. 0 kuthetha akunamda."
+        "description": "Kangaphi umfundi anokuzama. 0 kuthetha akunamda.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Ukuphosa okuvumelekileyo",
-        "description": "Kungakanani ukuphosa okuphelisa inzame. 0 kuthetha akunamda, kwaye abafundi bafumana iqhosha lokugqiba."
+        "description": "Kungakanani ukuphosa okuphelisa inzame. 0 kuthetha akunamda, kwaye abafundi bafumana iqhosha lokugqiba.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Iyasongeka",
-        "description": "Bonisa lo mbuzo njengomqolo ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ecaleni kwawo."
+        "description": "Bonisa lo mbuzo njengomqolo ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ecaleni kwawo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qala usongiwe",
-        "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa umbuzo nesimo sawo kuphela."
+        "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa umbuzo nesimo sawo kuphela.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Ifomathi yokumaka",
-        "description": "OER Schema: ifomathi yokumaka yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa)."
+        "description": "OER Schema: ifomathi yokumaka yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Injongo yokufunda",
-        "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo."
+        "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Igama lovavanyo",
-        "description": "Igama lovavanyo eligqithiselwayo ukuze lisetyenziswe kwiindawo eziqhutywa yi-xAPI ukuchonga le nto"
+        "description": "Igama lovavanyo eligqithiselwayo ukuze lisetyenziswe kwiindawo eziqhutywa yi-xAPI ukuchonga le nto",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ikhosi",
-        "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona."
+        "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona.",
+        "property": "forCourse"
       }
     ]
   }

@@ -152,6 +152,8 @@
   "typeForQuickActions": "Rubuta '/' don ayyuka masu sauri",
   "addBlockHere": "Ƙara tubali a nan (/)",
   "leaveEditingHint": "Ana gyarawa. Tab yana tura rubutu ciki. Don barin wurin gyarawa, danna Escape, sannan Tab.",
+  "blockAdded": "An ƙara {block}",
+  "blocksAdded": "Tubalan da aka ƙara: {count}",
   "uploadSuccessful": "Ɗorawa ta yi nasara!",
   "cantHandleLinkType": "Yi haƙuri, HAX bai san yadda zai sarrafa irin wannan hanyar haɗi ba tukuna.",
   "pickHowToPresent": "Zaɓi yadda za a gabatar da wannan {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "An ajiye samfuri \"{title}\" tare da fayil 1 ({where})",
   "templateSavedInWithFiles": "An ajiye samfuri \"{title}\" tare da fayiloli {count} ({where})",
   "templateSavedInWithoutFiles": "An ajiye samfuri \"{title}\" ({where}), amma ba a ajiye fayilolinsa ba: {message}",
-  "uploadTooLarge": "fayil ɗin {size} MB ne, kuma wannan shafi yana karɓar fayiloli har zuwa {max} MB"
+  "uploadTooLarge": "fayil ɗin {size} MB ne, kuma wannan shafi yana karɓar fayiloli har zuwa {max} MB",
+  "whatShouldHappenWithImages": "Me za a yi da waɗannan hotuna?",
+  "imagesDropCancelled": "An ɗora hotunan zuwa fayilolin gidan yanar gizonka amma ba a sanya su a shafin ba.",
+  "noBlocksMatch": "Babu tubalan da suka dace da \"{text}\"",
+  "blocksShown": "Tubalan da aka nuna: {count}",
+  "openFolderTitle": "Buɗe babban fayil",
+  "openFolder": "Buɗe babban fayil {name}",
+  "folderEmpty": "Wannan babban fayil ɗin fanko ne. Ajiye fayiloli a sama don ɗora su a nan.",
+  "folderFiles": "Fayiloli {n}",
+  "uploadToFolder": "Ɗora zuwa babban fayil"
 }

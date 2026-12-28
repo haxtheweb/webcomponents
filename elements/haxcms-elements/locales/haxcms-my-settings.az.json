@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Personajınızdakı dəyişikliklər ləğv edilsin?",
   "discardCharacterMessage": "Personajınızda yadda saxlanmamış dəyişikliklər var. İndi bağlamaq onu əvvəlki kimi saxlayır.",
   "discardChanges": "Dəyişiklikləri ləğv et",
-  "keepEditing": "Redaktəyə davam et"
+  "keepEditing": "Redaktəyə davam et",
+  "language": "Dil",
+  "workbenchLanguage": "İş masasının dili",
+  "languageHelp": "Burada dil seçməsəniz, iş masası brauzerinizin dilini izləyir. Hər sayt SEO parametrlərində təyin edilmiş öz dilini saxlayır.",
+  "languageFollowing": "Brauzerinizin dili izlənilir.",
+  "useBrowserLanguage": "Brauzerimin dilindən istifadə et"
 }

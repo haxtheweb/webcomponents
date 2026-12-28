@@ -149,5 +149,10 @@
   "yesterday": "Dünən",
   "restoreRecordedMessage": "Səhifə versiyası bərpa edildi: {title}, {when} tarixli versiya",
   "savedWithOtherPages": "Digər səhifələrdəki dəyişikliklərlə birlikdə yadda saxlanıldı",
-  "pageNotInSite": "Artıq saytda olmayan səhifə"
+  "pageNotInSite": "Artıq saytda olmayan səhifə",
+  "opFile": "Fayl dəyişikliyi",
+  "addedWordsOne": "+1 söz",
+  "removedWordsOne": "−1 söz",
+  "addedLinesOne": "+1 sətir",
+  "removedLinesOne": "−1 sətir"
 }

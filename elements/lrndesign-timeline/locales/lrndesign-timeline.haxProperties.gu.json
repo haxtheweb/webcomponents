@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "સમયરેખાનું શીર્ષક",
-        "description": "ટાઇમલાઇન માટે શીર્ષક."
+        "description": "ટાઇમલાઇન માટે શીર્ષક.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "ટાઇમલાઇન વર્ણન",
-        "description": "ટાઇમલાઇનનું વર્ણન કરતું વૈકલ્પિક ટેક્સ્ટ."
+        "description": "ટાઇમલાઇનનું વર્ણન કરતું વૈકલ્પિક ટેક્સ્ટ.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "ટાઇમલાઇન ઘટનાઓ",
-        "description": "ટાઇમલાઇનમાંની ઘટનાઓ"
+        "description": "ટાઇમલાઇનમાંની ઘટનાઓ",
+        "properties": [
+          {
+            "title": "ઘટનાનું મથાળું",
+            "description": "ઘટના માટેનું મથાળું.",
+            "property": "heading"
+          },
+          {
+            "title": "ઘટનાની વિગતો",
+            "description": "ઘટનાની વિગતો સાથેનું મુખ્ય લખાણ.",
+            "property": "details"
+          },
+          {
+            "title": "ઘટનાની છબી",
+            "description": "છબીનો પાથ.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "ઘટનાની છબીનું Alt ટેક્સ્ટ",
+            "description": "છબીનું alt ટેક્સ્ટ (સુલભતા માટે).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "ઍક્સેન્ટ રંગ",
-        "description": "વૈકલ્પિક ઍક્સેન્ટ રંગ."
+        "description": "વૈકલ્પિક ઍક્સેન્ટ રંગ.",
+        "property": "accentColor"
       }
     ]
   }

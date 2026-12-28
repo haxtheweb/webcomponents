@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Заглавие"
+        "title": "Заглавие",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Начална дата"
+        "title": "Начална дата",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Крайна дата (незадължително)"
+        "title": "Крайна дата (незадължително)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Свързани умения",
-        "description": "Изберете бутона +, за да започнете да добавяте умения"
+        "description": "Изберете бутона +, за да започнете да добавяте умения",
+        "properties": [
+          {
+            "title": "Умение",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

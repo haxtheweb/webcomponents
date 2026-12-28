@@ -101,5 +101,14 @@
   "result": "Hopena",
   "noProblems": "Ua pane kēlā me kēia loulou o waho i nānā ʻia.",
   "noOutsideToCheck": "ʻAʻohe loulou o waho e nānā ai.",
-  "linkFindingsHint": "Mai nā loulou ma kēlā me kēia ʻaoʻao a me nā helu wahi o nā ʻaoʻao o ke kahua"
+  "linkFindingsHint": "Mai nā loulou ma kēlā me kēia ʻaoʻao a me nā helu wahi o nā ʻaoʻao o ke kahua",
+  "needsServer": "Pono i kikowaena",
+  "recheckLabel": "E nānā hou i nā loulou o waho",
+  "recheckHelp": "Holo ma hope ke wehe kekahi mea hiki ke hoʻoponopono i kēia kahua iā ia. Hōʻike ʻia nā loulou i hana a pau i ka bele ma ka papa kuhikuhi.",
+  "recheckOff": "ʻAʻole loa",
+  "recheck7": "Kēlā me kēia pule",
+  "recheck30": "Kēlā me kēia mahina",
+  "recheck90": "Kēlā me kēia 3 mahina",
+  "lastChecked": "Nānā hope ʻia i {date}",
+  "stoppedOn": "Pau ka hana ʻana i {date}"
 }

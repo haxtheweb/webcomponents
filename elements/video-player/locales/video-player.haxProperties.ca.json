@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Origen",
-        "description": "URL d'aquest contingut multimèdia."
+        "description": "URL d'aquest contingut multimèdia.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Títol",
-        "description": "Títol que es mostra sota el vídeo."
+        "description": "Títol que es mostra sota el vídeo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Imatge de pòster",
-        "description": "URL de la imatge de pòster."
+        "description": "URL de la imatge de pòster.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Subtítols",
+        "description": "L'URL del fitxer de subtítols. Per afegir més idiomes, buida aquest camp, torna a seleccionar el vídeo i inclou tots els fitxers a Pistes de text.",
+        "property": "track"
+      },
+      {
         "title": "Pistes de text",
-        "description": "Subtítols tancats, subtítols, descripcions i altres pistes de text del vídeo."
+        "description": "Subtítols tancats, subtítols, descripcions i altres pistes de text del vídeo.",
+        "properties": [
+          {
+            "title": "Fitxer de la pista",
+            "description": "URL del fitxer de la pista (format WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Etiqueta",
+            "description": "Etiqueta de la pista (p. ex., 'Anglès', 'Castellà', 'Audiodescripció').",
+            "property": "label"
+          },
+          {
+            "title": "Codi d'idioma",
+            "description": "Codi d'idioma de dues lletres (p. ex., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Tipus de pista",
+            "description": "El tipus de pista de text.",
+            "options": {
+              "subtitles": "Subtítols",
+              "captions": "Subtítols tancats",
+              "descriptions": "Descripcions",
+              "chapters": "Capítols",
+              "metadata": "Metadades"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Temps d'inici",
-        "description": "Comença el vídeo en un moment concret (segons)."
+        "description": "Comença el vídeo en un moment concret (segons).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Temps de finalització",
-        "description": "Acaba el vídeo en un moment concret (segons); requereix un temps d'inici."
+        "description": "Acaba el vídeo en un moment concret (segons); requereix un temps d'inici.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Activa el mode d'aprenentatge",
-        "description": "Desactiva l'avançament i el retrocés ràpids."
+        "description": "Desactiva l'avançament i el retrocés ràpids.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Treu el botó d'obrir a YouTube",
-        "description": "Treu el botó per obrir el vídeo a YouTube."
+        "description": "Treu el botó per obrir el vídeo a YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Vols incloure un enllaç per compartir?",
-        "description": "Proporciona un enllaç per compartir el vídeo."
+        "description": "Proporciona un enllaç per compartir el vídeo.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Amaga les marques de temps",
-        "description": "Amaga les marques de temps de la transcripció."
+        "description": "Amaga les marques de temps de la transcripció.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Amaga la transcripció",
-        "description": "Amaga la transcripció per defecte."
+        "description": "Amaga la transcripció per defecte.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Pista d'audiodescripció",
-        "description": "URL d'una pista d'audiodescripció (fitxer MP3) que narra els elements visuals."
+        "description": "URL d'una pista d'audiodescripció (fitxer MP3) que narra els elements visuals.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Color d'accent",
-        "description": "(obsolet) Selecciona el color d'accent del reproductor."
+        "description": "(obsolet) Selecciona el color d'accent del reproductor.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Indica si s'ha d'utilitzar CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Permet la reproducció en segon pla",
-        "description": "Continua reproduint quan la pestanya del navegador perd el focus."
+        "description": "Continua reproduint quan la pestanya del navegador perd el focus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Tema fosc per a la transcripció",
-        "description": "Activa el tema fosc per a la transcripció."
+        "description": "Activa el tema fosc per a la transcripció.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Desactiva la interactivitat",
-        "description": "Desactiva el mode interactiu que fa que la transcripció sigui clicable."
+        "description": "Desactiva el mode interactiu que fa que la transcripció sigui clicable.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Idioma",
-        "description": "Idioma del contingut multimèdia."
+        "description": "Idioma del contingut multimèdia.",
+        "property": "lang"
       }
     ]
   }

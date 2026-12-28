@@ -36,5 +36,9 @@
   "close": "Pechar",
   "levelInfo": "Información",
   "levelWarn": "Aviso",
-  "levelError": "Erro"
+  "levelError": "Erro",
+  "leaveTitle": "Saír con cambios sen gardar?",
+  "leaveText": "O que cambiaches nesta pantalla non se gardou.",
+  "stay": "Quedar",
+  "discardAndLeave": "Descartar os cambios"
 }

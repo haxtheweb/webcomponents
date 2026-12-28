@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Eitem rhestr brisiau",
+    "description": "Un peth a'i gost."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Enw",
+        "description": "Beth yw ei enw.",
+        "property": "name"
+      },
+      {
+        "title": "Pris",
+        "description": "Fel y dylai ddarllen: $14, o $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Nodyn",
+        "description": "Geiriau byr ar ôl yr enw, fel llysieuol neu sbeislyd.",
+        "property": "note"
+      },
+      {
+        "title": "Wedi gwerthu allan",
+        "description": "Yn cadw ei le ar y rhestr, wedi'i groesi allan.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

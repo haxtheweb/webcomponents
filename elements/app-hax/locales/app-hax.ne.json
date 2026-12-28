@@ -188,5 +188,7 @@
   "selectedOnSave": "छानिएको, सुरक्षित गर्दा लागू हुन्छ",
   "nothingAtAddressBefore": "यस ठेगानामा कुनै साइट वा पृष्ठ छैन:",
   "nothingAtAddressAfter": "। यो गलत टाइप भएको हुन सक्छ, वा साइट अभिलेखित भएको हुन सक्छ। तपाईंका साइटहरू तल छन्।",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "साइटको ठेगाना बदल्नुहोस्…",
+  "changeASiteAddressName": "साइटको ठेगाना बदल्नुहोस्"
 }

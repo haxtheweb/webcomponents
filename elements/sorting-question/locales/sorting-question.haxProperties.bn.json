@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "প্রশ্ন",
-        "description": "প্রশ্নের শিরোনাম।"
+        "description": "প্রশ্নের শিরোনাম।",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "লেআউট",
         "description": "তালিকা: উত্তরগুলো সারিতে সাজানো। ছবির কার্ড: মোড়ানো কার্ডের একটি সারি, প্রতিটিতে নিজস্ব ছবি এবং আগে / পরে সরানোর বোতাম।",
         "options": {
           "": "তালিকা",
           "cards": "ছবির কার্ড"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "উত্তর",
-        "description": "উত্তরের ক্রম সঠিক অনুক্রম নির্ধারণ করে।"
+        "description": "উত্তরের ক্রম সঠিক অনুক্রম নির্ধারণ করে।",
+        "properties": [
+          {
+            "title": "উত্তর",
+            "property": "label"
+          },
+          {
+            "title": "ছবি",
+            "description": "এই উত্তরের সঙ্গে দেখানো ছবি।",
+            "property": "image"
+          },
+          {
+            "title": "ছবির Alt টেক্সট",
+            "description": "ছবির বিকল্প টেক্সট।",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ভাঁজযোগ্য",
-        "description": "এই প্রশ্নটি এমন একটি সারি হিসেবে দেখান যা খোলা ও বন্ধ করা যায়। একটি খুললে পাশের অন্য ভাঁজযোগ্য প্রশ্নগুলো বন্ধ হয়ে যায়।"
+        "description": "এই প্রশ্নটি এমন একটি সারি হিসেবে দেখান যা খোলা ও বন্ধ করা যায়। একটি খুললে পাশের অন্য ভাঁজযোগ্য প্রশ্নগুলো বন্ধ হয়ে যায়।",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ভাঁজ করা অবস্থায় শুরু করুন",
-        "description": "ভাঁজযোগ্য হলে, শুধু প্রশ্ন ও তার অবস্থা দেখানো একটি বন্ধ সারি হিসেবে শুরু হবে।"
+        "description": "ভাঁজযোগ্য হলে, শুধু প্রশ্ন ও তার অবস্থা দেখানো একটি বন্ধ সারি হিসেবে শুরু হবে।",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "মূল্যায়ন পদ্ধতি",
-        "description": "OER Schema: এই মূল্যায়নের গ্রেডিং পদ্ধতি (যেমন পয়েন্ট, লেটার, শতাংশ, সম্পন্নতা)।"
+        "description": "OER Schema: এই মূল্যায়নের গ্রেডিং পদ্ধতি (যেমন পয়েন্ট, লেটার, শতাংশ, সম্পন্নতা)।",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "শিখনফল",
-        "description": "OER Schema: এই মূল্যায়নের সাথে সম্পর্কিত শিখনফল।"
+        "description": "OER Schema: এই মূল্যায়নের সাথে সম্পর্কিত শিখনফল।",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "কুইজের নাম",
-        "description": "অ্যানালিটিক্স সিস্টেমে xAPI শনাক্তকরণের জন্য ব্যবহৃত কুইজের নাম।"
+        "description": "অ্যানালিটিক্স সিস্টেমে xAPI শনাক্তকরণের জন্য ব্যবহৃত কুইজের নাম।",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "কোর্স",
-        "description": "OER Schema: যে কোর্সের জন্য এই মূল্যায়ন উদ্দিষ্ট।"
+        "description": "OER Schema: যে কোর্সের জন্য এই মূল্যায়ন উদ্দিষ্ট।",
+        "property": "forCourse"
       }
     ]
   }

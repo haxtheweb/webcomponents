@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Ставка од ценовник",
+    "description": "Едно нешто и колку чини."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Име",
+        "description": "Како се вика.",
+        "property": "name"
+      },
+      {
+        "title": "Цена",
+        "description": "Како што треба да се чита: $14, од $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Белешка",
+        "description": "Кратки зборови по името, на пример вегетаријанско или луто.",
+        "property": "note"
+      },
+      {
+        "title": "Распродадено",
+        "description": "Го задржува местото на списокот, прецртано.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

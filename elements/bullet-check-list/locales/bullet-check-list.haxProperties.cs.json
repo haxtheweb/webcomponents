@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Název",
-        "description": "Název seznamu. Předčítá se jako popisek skupiny zaškrtávacích políček."
+        "description": "Název seznamu. Předčítá se jako popisek skupiny zaškrtávacích políček.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Položky",
-        "description": "Každá položka je zaškrtávací políčko. Zaškrtnuté nebo zakázané položky čtenáři nemohou změnit."
+        "description": "Každá položka je zaškrtávací políčko. Zaškrtnuté nebo zakázané položky čtenáři nemohou změnit.",
+        "properties": [
+          {
+            "title": "Popisek",
+            "property": "label"
+          },
+          {
+            "title": "Už zaškrtnuto",
+            "description": "Zobrazeno jako hotové a uzamčené.",
+            "property": "checked"
+          },
+          {
+            "title": "Zakázáno",
+            "description": "Zobrazeno, ale čtenáři to nemohou změnit.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Číslovaný",
-        "description": "Zobrazit číslovaný seznam místo odrážkového."
+        "description": "Zobrazit číslovaný seznam místo odrážkového.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Stav",
         "description": "Změní barvy, aby odpovídaly stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Potvrzení",
           "warning": "Varování",
           "stop": "Zastavit"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID úložiště",
-        "description": "Jedinečné ID, kterým se pamatuje postup čtenáře na jeho zařízení. Generuje se automaticky; měňte ho jen pro sdílení postupu mezi seznamy nebo pro nový začátek."
+        "description": "Jedinečné ID, kterým se pamatuje postup čtenáře na jeho zařízení. Generuje se automaticky; měňte ho jen pro sdílení postupu mezi seznamy nebo pro nový začátek.",
+        "property": "storageId"
       }
     ]
   }

@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Breytingunum sem þessi vafri geymdi fyrir {title} verður eytt. Vistaða síðan helst óbreytt.",
   "keptEditsDiscarded": "Óvistuðum breytingum á {title} hent",
   "pageNotSaved": "Þessi síða var ekki vistuð: þjónninn gat ekki vistað hana. Breytingarnar þínar eru geymdar í þessum vafra.",
-  "pageNotSavedReason": "Þessi síða var ekki vistuð: {reason} Breytingarnar þínar eru geymdar í þessum vafra."
+  "pageNotSavedReason": "Þessi síða var ekki vistuð: {reason} Breytingarnar þínar eru geymdar í þessum vafra.",
+  "createdPages": "{count} síður búnar til",
+  "pageMovedUp": "Síða færð upp",
+  "pageMovedDown": "Síða færð niður",
+  "pageMovedIn": "Síða færð inn um eitt þrep",
+  "pageMovedOut": "Síða færð út um eitt þrep",
+  "pageMoved": "Síða færð",
+  "regionsNotShown": "{theme} sýnir ekki þessi svæði: {regions}. Efnið í þeim er geymt og birtist aftur í þema sem hefur þau.",
+  "seeRegions": "Sjá svæði"
 }

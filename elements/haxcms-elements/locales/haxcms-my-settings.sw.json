@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Tupa mabadiliko ya mhusika wako?",
   "discardCharacterMessage": "Mhusika wako ana mabadiliko ambayo hayajahifadhiwa. Ukifunga sasa atabaki kama alivyokuwa.",
   "discardChanges": "Tupa mabadiliko",
-  "keepEditing": "Endelea kuhariri"
+  "keepEditing": "Endelea kuhariri",
+  "language": "Lugha",
+  "workbenchLanguage": "Lugha ya benchi la kazi",
+  "languageHelp": "Benchi la kazi linafuata lugha ya kivinjari chako isipokuwa uchague nyingine hapa. Kila tovuti ina lugha yake, inayowekwa katika mipangilio yake ya SEO.",
+  "languageFollowing": "Inafuata lugha ya kivinjari chako.",
+  "useBrowserLanguage": "Tumia lugha ya kivinjari changu"
 }

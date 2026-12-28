@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Teitl"
+        "title": "Teitl",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Dyddiad Dechrau"
+        "title": "Dyddiad Dechrau",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Dyddiad Gorffen (Dewisol)"
+        "title": "Dyddiad Gorffen (Dewisol)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Sgiliau Cysylltiedig",
-        "description": "Dewiswch y botwm + i ddechrau ychwanegu sgiliau"
+        "description": "Dewiswch y botwm + i ddechrau ychwanegu sgiliau",
+        "properties": [
+          {
+            "title": "Sgil",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

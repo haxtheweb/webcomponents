@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "타임라인 제목",
-        "description": "타임라인의 제목."
+        "description": "타임라인의 제목.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "타임라인 설명",
-        "description": "타임라인을 설명하는 선택적 텍스트."
+        "description": "타임라인을 설명하는 선택적 텍스트.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "타임라인 이벤트",
-        "description": "타임라인의 이벤트"
+        "description": "타임라인의 이벤트",
+        "properties": [
+          {
+            "title": "사건 제목",
+            "description": "사건의 제목입니다.",
+            "property": "heading"
+          },
+          {
+            "title": "사건 세부 정보",
+            "description": "사건의 세부 내용을 담은 본문입니다.",
+            "property": "details"
+          },
+          {
+            "title": "사건 이미지",
+            "description": "이미지의 경로입니다.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "사건 이미지 alt 텍스트",
+            "description": "이미지의 alt 텍스트입니다(접근성용).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "강조 색상",
-        "description": "선택적 강조 색상입니다."
+        "description": "선택적 강조 색상입니다.",
+        "property": "accentColor"
       }
     ]
   }

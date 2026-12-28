@@ -1,0 +1,15 @@
+{
+  "hours": "שעות פתיחה",
+  "visit": "בואו לבקר",
+  "contact": "צרו קשר",
+  "openUntil": "פתוח עד {time}",
+  "opensToday": "סגור, נפתח ב-{time}",
+  "opensTomorrow": "סגור, נפתח מחר ב-{time}",
+  "opensOn": "סגור, נפתח ביום {day} ב-{time}",
+  "closed": "סגור",
+  "getDirections": "הוראות הגעה",
+  "mapOf": "מפה של {place}",
+  "nothingYet": "הוסיפו בלוק „פרטי העסק” לדף הזה או לכותרת התחתונה, והפרטים יוצגו כאן.",
+  "readReviews": "קראו את הביקורות עלינו",
+  "readReviewsOn": "קראו את הביקורות עלינו ב-{site}"
+}

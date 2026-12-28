@@ -138,5 +138,7 @@
   "undoAction": "Angra: {action}",
   "undone": "Angraði: {action}",
   "unlockedPage": "Læsti {title} upp",
-  "withSubpages": "við {count} undirsíðum"
+  "withSubpages": "við {count} undirsíðum",
+  "pageCountOne": "1 síða",
+  "unpublished": "Ikki útgivið"
 }

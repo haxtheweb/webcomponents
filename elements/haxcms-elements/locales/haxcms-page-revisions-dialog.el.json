@@ -149,5 +149,10 @@
   "yesterday": "Χθες",
   "restoreRecordedMessage": "Η αναθεώρηση σελίδας επαναφέρθηκε: {title}, η έκδοση από {when}",
   "savedWithOtherPages": "Αποθηκεύτηκε μαζί με αλλαγές σε άλλες σελίδες",
-  "pageNotInSite": "Μια σελίδα που δεν υπάρχει πλέον στον ιστότοπο"
+  "pageNotInSite": "Μια σελίδα που δεν υπάρχει πλέον στον ιστότοπο",
+  "opFile": "Αλλαγή αρχείου",
+  "addedWordsOne": "+1 λέξη",
+  "removedWordsOne": "−1 λέξη",
+  "addedLinesOne": "+1 γραμμή",
+  "removedLinesOne": "−1 γραμμή"
 }

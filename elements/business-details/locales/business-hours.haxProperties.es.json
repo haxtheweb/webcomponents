@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Horario comercial",
+    "description": "Si está abierto ahora y la semana. Sigue el bloque de datos del negocio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Encabezado",
+        "description": "Se muestra encima del horario.",
+        "property": "heading"
+      },
+      {
+        "title": "Solo abierto o cerrado ahora",
+        "description": "No mostrar la semana.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

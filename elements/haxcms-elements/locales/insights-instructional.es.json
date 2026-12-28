@@ -59,8 +59,20 @@
   "showFewer": "Mostrar menos",
   "comingSoon": "Próximamente",
   "thresholds": "Umbrales",
-  "thresholdsTitle": "Por ahora los umbrales son fijos.",
+  "thresholdsTitle": "Qué se considera demasiado largo, demasiado escaso o demasiado antiguo",
   "thresholdsInUse": "Un muro de texto tiene más de {perHeading} párrafos por encabezado; una página larga tiene {longPage} o más párrafos; una página escasa tiene menos de {thinWords} palabras.",
   "thresholdsBody": "Se podrán ajustar por sitio.",
-  "noWeeks": "No hay secciones nombradas como semanas."
+  "noWeeks": "No hay secciones nombradas como semanas.",
+  "needsServer": "Requiere un servidor",
+  "changeThresholds": "Cambiar",
+  "perHeadingLabel": "Párrafos por encabezado",
+  "perHeadingHelp": "Más que esto es un muro de texto",
+  "longPageLabel": "Párrafos en una página larga",
+  "longPageHelp": "Esta cantidad o más",
+  "thinLabel": "Palabras en una página escasa",
+  "thinHelp": "Menos que esto",
+  "oldLabel": "Años para que una página sea antigua",
+  "oldHelp": "Se usa en Actualidad",
+  "veryOldLabel": "Años para que una página sea muy antigua",
+  "veryOldHelp": "No antes que antigua"
 }

@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Суроо",
-        "description": "Колдонуучулар жооп бере турган суроо."
+        "description": "Колдонуучулар жооп бере турган суроо.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Аралаштыруу",
-        "description": "Жоопторду динамикалык түрдө аралаштыруу."
+        "description": "Жоопторду динамикалык түрдө аралаштыруу.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Бир жооп",
-        "description": "Бир гана жоопко уруксат берүү."
+        "description": "Бир гана жоопко уруксат берүү.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Жооптор"
+        "title": "Жооптор",
+        "properties": [
+          {
+            "title": "Жооп",
+            "property": "label"
+          },
+          {
+            "title": "Туура",
+            "description": "Бул жооп туурабы.",
+            "property": "correct"
+          },
+          {
+            "title": "Сүрөт",
+            "description": "Ушул жооп менен бирге көрсөтүлгөн сүрөт.",
+            "property": "image"
+          },
+          {
+            "title": "Сүрөттүн alt тексти",
+            "description": "Сүрөттүн альтернативдүү тексти.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Жыйыла турган",
-        "description": "Бул суроону ачылып-жабылуучу сап катары көрсөтүңүз. Бирин ачканда жанындагы башка жыйыла турган суроолор жабылат."
+        "description": "Бул суроону ачылып-жабылуучу сап катары көрсөтүңүз. Бирин ачканда жанындагы башка жыйыла турган суроолор жабылат.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Жыйылган абалда баштоо",
-        "description": "Жыйыла турган болгондо, суроону жана анын абалын гана көрсөткөн жабык сап катары башталат."
+        "description": "Жыйыла турган болгондо, суроону жана анын абалын гана көрсөткөн жабык сап катары башталат.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Баалоо форматы",
-        "description": "OER Schema: бул баалоонун баалоо форматы (мисалы, упайлар, тамга, пайыз, аткаруу)."
+        "description": "OER Schema: бул баалоонун баалоо форматы (мисалы, упайлар, тамга, пайыз, аткаруу).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Окуу максаты",
-        "description": "OER Schema: бул баалоого байланыштуу окуу максаты."
+        "description": "OER Schema: бул баалоого байланыштуу окуу максаты.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Тесттин аталышы",
-        "description": "Аналитика системаларында xAPI идентификациясы үчүн колдонулган тест аталышы."
+        "description": "Аналитика системаларында xAPI идентификациясы үчүн колдонулган тест аталышы.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: бул баалоо арналган курс."
+        "description": "OER Schema: бул баалоо арналган курс.",
+        "property": "forCourse"
       }
     ]
   }

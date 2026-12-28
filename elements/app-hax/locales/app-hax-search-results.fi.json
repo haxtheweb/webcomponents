@@ -6,6 +6,9 @@
   "next": "Seuraava",
   "nextSites": "Seuraavat sivustot",
   "viewNextSites": "Näytä seuraavat sivustot karusellissa",
+  "sitesShown": "Näytettäviä sivustoja: {count}",
+  "sitesFailed": "Sivustojasi ei voitu ladata.",
+  "tryAgain": "Yritä uudelleen",
   "noResults": "Ei tuloksia",
   "noResultsCreateNewSite": "Ei tuloksia – luo uusi sivusto!",
   "noArchivedSites": "Ei arkistoituja sivustoja"

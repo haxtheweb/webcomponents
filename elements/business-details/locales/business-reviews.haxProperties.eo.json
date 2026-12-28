@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Recenzoj pri la entrepreno",
+    "description": "Kion klientoj diris, flank-al-flanke, kun ligilo al ĉiuj viaj recenzoj. Sekvas la blokon Entreprenaj detaloj."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titolo",
+        "description": "Montrata super la recenzoj.",
+        "property": "heading"
+      }
+    ]
+  }
+}

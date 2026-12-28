@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Terme",
-        "description": "La paraula o frase on els lectors fan clic per veure'n la definició."
+        "description": "La paraula o frase on els lectors fan clic per veure'n la definició.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definició",
-        "description": "Definició que es mostra en fer clic al terme."
+        "description": "Definició que es mostra en fer clic al terme.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Finestra emergent",
-        "description": "Mostra la definició en una finestra emergent en lloc d'integrada al text."
+        "description": "Mostra la definició en una finestra emergent en lloc d'integrada al text.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Enllaços",
-        "description": "Llista d'enllaços complementaris associats a aquest terme."
+        "description": "Llista d'enllaços complementaris associats a aquest terme.",
+        "properties": [
+          {
+            "title": "Títol de l'enllaç",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

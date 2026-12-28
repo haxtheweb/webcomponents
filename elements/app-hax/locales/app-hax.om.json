@@ -188,5 +188,7 @@
   "selectedOnSave": "Filatame, yeroo olkaa'attu hojiirra oola",
   "nothingAtAddressBefore": "Marsariitiin ykn fuulli hin jiru:",
   "nothingAtAddressAfter": ". Dogoggoraan barreeffamee ta'uu danda'a, ykn marsariitiin kuufamee ta'uu danda'a. Marsariitiiwwan kee armaan gaditti argamu.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Teessoo marsariitii jijjiiri…",
+  "changeASiteAddressName": "Teessoo marsariitii jijjiiri"
 }

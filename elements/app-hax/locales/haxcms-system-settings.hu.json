@@ -89,7 +89,7 @@
   "info": "Információ",
   "comingSoon": "Hamarosan",
   "systemSettings": "Rendszerbeállítások",
-  "systemSettingsDescription": "Rendszerszintű vezérlők a futtatási állapothoz, készletekhez, témákhoz, engedélyezett blokkokhoz, integrációkhoz, média- és konfigurációs alapértelmezésekhez, valamint a globális egyéni kódhoz.",
+  "systemSettingsDescription": "Rendszerszintű vezérlők a futási állapothoz, készletekhez, témákhoz, engedélyezett blokkokhoz, médiabeállításokhoz, konfigurációs alapértékekhez és globális egyéni kódhoz.",
   "loadingSkeletonOptions": "Készletbeállítások betöltése…",
   "dragDropSkeleton": "Húzz ide egy készlet JSON-fájlt, hogy hozzáadd a felhasználói készletekhez.",
   "uploadEndpointUnavailable": "A feltöltési végpont nem érhető el ennél a háttérrendszernél.",

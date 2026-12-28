@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Sarguzasht sarlavhasi"
+        "title": "Sarguzasht sarlavhasi",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Sarguzasht",
-        "description": "Boshlang'ich ekrandagi prompt."
+        "description": "Boshlang'ich ekrandagi prompt.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Tushunchalar",
-        "description": "Yaxshilari olinadi, yomonlari ustidan sakraladi."
+        "description": "Yaxshilari olinadi, yomonlari ustidan sakraladi.",
+        "properties": [
+          {
+            "title": "Ism",
+            "property": "label"
+          },
+          {
+            "title": "Yaxshi yoki yomon",
+            "options": {
+              "good": "Yaxshi",
+              "bad": "Yomon"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Nega yaxshi yoki yomon",
+            "description": "Personaj unga duch kelganda va yakuniy sharhda yana koʻrsatiladi.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Yugurish davomiyligi soniyalarda",
-        "description": "Oddiy tezlikda yugurish taxminan qancha davom etadi."
+        "description": "Oddiy tezlikda yugurish taxminan qancha davom etadi.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "O'yindan keyin",
-        "description": "Ixtiyoriy. Yakuniy panelda nusxalash uchun prompt oynasini o'z kontentingiz bilan almashtiradi, masalan keyingi qadam yoki havola."
+        "description": "Ixtiyoriy. Yakuniy panelda nusxalash uchun prompt oynasini o'z kontentingiz bilan almashtiradi, masalan keyingi qadam yoki havola.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "O'yindan keyingi qo'shimcha tugmalar",
-        "description": "Ixtiyoriy. Yakuniy panelda Yana o'ynash yonida ko'rsatiladigan tugmalar yoki havolalar."
+        "description": "Ixtiyoriy. Yakuniy panelda Yana o'ynash yonida ko'rsatiladigan tugmalar yoki havolalar.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Qahramon urug'i",
-        "description": "Istalgan matn. Bir xil urug' har doim bir xil qahramon yaratadi. Bu HAX avatari ishlatadigan urug'ning o'zi."
+        "description": "Istalgan matn. Bir xil urug' har doim bir xil qahramon yaratadi. Bu HAX avatari ishlatadigan urug'ning o'zi.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Tizimga kirgan shaxsning qahramonidan foydalanish",
-        "description": "Kimdir HAX tizimiga kirganida qahramon uning o'z avatariga o'xshaydi. Boshqalar yuqoridagi urug'ni ko'radi."
+        "description": "Kimdir HAX tizimiga kirganida qahramon uning o'z avatariga o'xshaydi. Boshqalar yuqoridagi urug'ni ko'radi.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Qahramon shlyapasi",
         "options": {
           "none": "Yo'q",
@@ -62,40 +80,41 @@
           "party": "Bayram",
           "pirate": "Qaroqchi",
           "watermelon": "Tarvuz"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "O'tish bali",
-        "description": "0 dan 1 gacha son. Yakunlangan jarayon hodisasi bilan muvaffaqiyat chegarasi sifatida yuboriladi."
+        "description": "0 dan 1 gacha son. Yakunlangan jarayon hodisasi bilan muvaffaqiyat chegarasi sifatida yuboriladi.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Yakun sarlavhasi"
+        "title": "Yakun sarlavhasi",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Yakuniy xabar"
+        "title": "Yakuniy xabar",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Prompt ustidagi qator"
+        "title": "Prompt ustidagi qator",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Nusxalash uchun prompt"
+        "title": "Nusxalash uchun prompt",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "O'yin nomi",
-        "description": "Bu o'yinni jarayon hodisalarida va OER Schema belgilashida nomlaydi."
+        "description": "Bu o'yinni jarayon hodisalarida va OER Schema belgilashida nomlaydi.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "O'yin ID si",
-        "description": "Ixtiyoriy. Jarayon hodisalarida bu o'yinni sahifadagi boshqalardan ajratadi."
+        "description": "Ixtiyoriy. Jarayon hodisalarida bu o'yinni sahifadagi boshqalardan ajratadi.",
+        "property": "gameId"
       }
     ]
   }

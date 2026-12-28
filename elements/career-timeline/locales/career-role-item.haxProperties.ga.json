@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Teideal"
+        "title": "Teideal",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Dáta Tosaigh"
+        "title": "Dáta Tosaigh",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Dáta Deiridh (Roghnach)"
+        "title": "Dáta Deiridh (Roghnach)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Scileanna Gaolmhara",
-        "description": "Roghnaigh an cnaipe + chun tosú ag cur scileanna leis"
+        "description": "Roghnaigh an cnaipe + chun tosú ag cur scileanna leis",
+        "properties": [
+          {
+            "title": "Scil",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

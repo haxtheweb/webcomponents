@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Titolo della missione"
+        "title": "Titolo della missione",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Missione",
-        "description": "Il messaggio nella schermata iniziale."
+        "description": "Il messaggio nella schermata iniziale.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Concetti",
-        "description": "I buoni si afferrano, i cattivi si saltano."
+        "description": "I buoni si afferrano, i cattivi si saltano.",
+        "properties": [
+          {
+            "title": "Nome",
+            "property": "label"
+          },
+          {
+            "title": "Buono o cattivo",
+            "options": {
+              "good": "Buono",
+              "bad": "Cattivo"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Perché è buono o cattivo",
+            "description": "Mostrato quando il personaggio lo incontra e di nuovo nel riepilogo.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Durata della corsa in secondi",
-        "description": "Più o meno quanto dura la corsa a velocità normale."
+        "description": "Più o meno quanto dura la corsa a velocità normale.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Dopo il gioco",
-        "description": "Facoltativo. Sostituisce il riquadro per copiare il prompt nel pannello finale con un tuo contenuto, come un passo successivo o un link."
+        "description": "Facoltativo. Sostituisce il riquadro per copiare il prompt nel pannello finale con un tuo contenuto, come un passo successivo o un link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Pulsanti extra dopo il gioco",
-        "description": "Facoltativo. Pulsanti o link mostrati accanto a Gioca ancora nel pannello finale."
+        "description": "Facoltativo. Pulsanti o link mostrati accanto a Gioca ancora nel pannello finale.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Seme del personaggio",
-        "description": "Un testo qualsiasi. Lo stesso seme crea sempre lo stesso personaggio. È lo stesso seme usato dall'avatar di HAX."
+        "description": "Un testo qualsiasi. Lo stesso seme crea sempre lo stesso personaggio. È lo stesso seme usato dall'avatar di HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Usa il personaggio della persona connessa",
-        "description": "Quando qualcuno ha effettuato l'accesso a HAX, il personaggio assomiglia al suo avatar. Tutti gli altri vedono il seme qui sopra."
+        "description": "Quando qualcuno ha effettuato l'accesso a HAX, il personaggio assomiglia al suo avatar. Tutti gli altri vedono il seme qui sopra.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Cappello del personaggio",
         "options": {
           "none": "Nessuno",
@@ -62,40 +80,41 @@
           "party": "Festa",
           "pirate": "Pirata",
           "watermelon": "Anguria"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Punteggio per superare",
-        "description": "Un numero da 0 a 1. Inviato con l'evento di avanzamento completato come soglia di successo."
+        "description": "Un numero da 0 a 1. Inviato con l'evento di avanzamento completato come soglia di successo.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Titolo finale"
+        "title": "Titolo finale",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Messaggio finale"
+        "title": "Messaggio finale",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Riga sopra il prompt"
+        "title": "Riga sopra il prompt",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Prompt da copiare"
+        "title": "Prompt da copiare",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nome del gioco",
-        "description": "Dà un nome a questo gioco negli eventi di avanzamento e nel markup OER Schema."
+        "description": "Dà un nome a questo gioco negli eventi di avanzamento e nel markup OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID del gioco",
-        "description": "Facoltativo. Distingue questo gioco dagli altri nella pagina negli eventi di avanzamento."
+        "description": "Facoltativo. Distingue questo gioco dagli altri nella pagina negli eventi di avanzamento.",
+        "property": "gameId"
       }
     ]
   }

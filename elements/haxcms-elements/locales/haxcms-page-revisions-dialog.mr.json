@@ -149,5 +149,10 @@
   "yesterday": "काल",
   "restoreRecordedMessage": "पृष्ठ आवृत्ती पुनर्संचयित केली: {title}, {when} ची आवृत्ती",
   "savedWithOtherPages": "इतर पृष्ठांवरील बदलांसोबत जतन केले",
-  "pageNotInSite": "आता साइटवर नसलेले पृष्ठ"
+  "pageNotInSite": "आता साइटवर नसलेले पृष्ठ",
+  "opFile": "फाइलमधील बदल",
+  "addedWordsOne": "+1 शब्द",
+  "removedWordsOne": "−1 शब्द",
+  "addedLinesOne": "+1 ओळ",
+  "removedLinesOne": "−1 ओळ"
 }

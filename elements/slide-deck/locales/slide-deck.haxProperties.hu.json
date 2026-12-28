@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Diasor-jegyzék",
-        "description": "Húzzon ide egy .pptx fájlt, és az automatikusan diasorrá alakul. A mező a létrejött deck.json elérési útjára áll be."
+        "description": "Húzzon ide egy .pptx fájlt, és az automatikusan diasorrá alakul. A mező a létrejött deck.json elérési útjára áll be.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narráció",
-        "description": "Rögzítse vagy töltse fel, amit az egyes diák alatt mond, opcionális WebVTT feliratfájllal. Hagyja üresen azt a diát, amely önmagáért beszél."
+        "description": "Rögzítse vagy töltse fel, amit az egyes diák alatt mond, opcionális WebVTT feliratfájllal. Hagyja üresen azt a diát, amely önmagáért beszél.",
+        "properties": [
+          {
+            "title": "Dia",
+            "property": "title"
+          },
+          {
+            "title": "Hang",
+            "description": "Rögzítse itt, vagy töltsön fel egy mp3-at.",
+            "property": "audio"
+          },
+          {
+            "title": "Feliratfájl (WebVTT)",
+            "description": "Nem kötelező: időzített feliratok egy .vtt fájlból.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Másodpercek narráció nélküli diákon",
-        "description": "Meddig marad látható egy felvétel nélküli dia az előadás lejátszása közben. Üresen 10."
+        "description": "Meddig marad látható egy felvétel nélküli dia az előadás lejátszása közben. Üresen 10.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Narráció elrendezése",
         "description": "Hol található a narrációs lejátszó: a dia alatt, vagy széles képernyőn és teljes képernyős módban mellette. A tanulók az Elrendezés menüben módosíthatják.",
         "options": {
           "below": "A dia alatt",
           "side": "A dia mellett"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Diasor azonosítója",
-        "description": "Csak akkor szükséges, ha egy oldalon több diasor is van, hogy a diahivatkozások egyediek maradjanak"
+        "description": "Csak akkor szükséges, ha egy oldalon több diasor is van, hogy a diahivatkozások egyediek maradjanak",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Letöltés engedélyezése",
-        "description": "Letöltés gomb megjelenítése az eredeti PowerPoint-fájlhoz a lejátszó vezérlőiben"
+        "description": "Letöltés gomb megjelenítése az eredeti PowerPoint-fájlhoz a lejátszó vezérlőiben",
+        "property": "downloadable"
       }
     ]
   }

@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Ñehechauka marandurenda",
-        "description": "Emoinge peteĩ .pptx marandurenda ha ojekonverti ijeheguiete ta'anga ñehechauka ramo. Ko kora oñemohenda deck.json oseva'ekue rapére."
+        "description": "Emoinge peteĩ .pptx marandurenda ha ojekonverti ijeheguiete ta'anga ñehechauka ramo. Ko kora oñemohenda deck.json oseva'ekue rapére.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Ñemombe'u",
-        "description": "Egraba térã ehupi pe ere peteĩteĩ diapositiva ári, peteĩ subtítulo marandurenda WebVTT ojeporavokuaáva ndive. Eheja peteĩ diapositiva nandi ijehegui oñemyesakãrõ."
+        "description": "Egraba térã ehupi pe ere peteĩteĩ diapositiva ári, peteĩ subtítulo marandurenda WebVTT ojeporavokuaáva ndive. Eheja peteĩ diapositiva nandi ijehegui oñemyesakãrõ.",
+        "properties": [
+          {
+            "title": "Ta'anga",
+            "property": "title"
+          },
+          {
+            "title": "Mba'epu",
+            "description": "Embohasa ko'ápe térã ehupi peteĩ mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Subtítulo marandurenda (WebVTT)",
+            "description": "Ndaha'éi tekotevẽ: subtítulo aravo reheve peteĩ .vtt marandurendágui.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Aravo'ive diapositiva ñemombe'u'ỹvape",
-        "description": "Mboy aravo'ivépa opyta peteĩ diapositiva ndojegrabáiva mba'eve ojehendu aja mbo'epy. 10 nandi ojehejáramo."
+        "description": "Mboy aravo'ivépa opyta peteĩ diapositiva ndojegrabáiva mba'eve ojehendu aja mbo'epy. 10 nandi ojehejáramo.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Ñemombe'u ñemohenda",
         "description": "Moõpa oĩ ñemombe'u reproductor: diapositiva guýpe, térã ijykére pantalla ipe'ahápe ha pantalla tuichakuépe. Temimbo'ekuéra ikatu omoambue Ñemohendágui.",
         "options": {
           "below": "Diapositiva guýpe",
           "side": "Diapositiva ykére"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Presentación ID",
-        "description": "Tekotevẽnte peteĩ kuatiarogue oguerekóramo hetave presentación, umi diapositiva joajuha opyta hag̃ua ojuehegua'ỹ"
+        "description": "Tekotevẽnte peteĩ kuatiarogue oguerekóramo hetave presentación, umi diapositiva joajuha opyta hag̃ua ojuehegua'ỹ",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Emoneĩ ñemboguejy",
-        "description": "Ehechauka votõ emboguejy hag̃ua PowerPoint marandurenda ypykue mboputaha ñemboguatahápe"
+        "description": "Ehechauka votõ emboguejy hag̃ua PowerPoint marandurenda ypykue mboputaha ñemboguatahápe",
+        "property": "downloadable"
       }
     ]
   }

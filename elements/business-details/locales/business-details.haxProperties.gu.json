@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "વ્યવસાયની વિગતો",
+    "description": "નાના વ્યવસાયનો સમય, સરનામું, ફોન અને ઑર્ડર લિંક. તેને એક વાર ફૂટરમાં મૂકો એટલે દરેક પાના પર દેખાશે."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "વ્યવસાયનું નામ",
+        "description": "પાટિયા પરનું નામ.",
+        "property": "name"
+      },
+      {
+        "title": "વ્યવસાયનો પ્રકાર",
+        "description": "સર્ચ એન્જિનને જણાવે છે કે તે શું છે.",
+        "options": {
+          "LocalBusiness": "સ્થાનિક વ્યવસાય",
+          "Restaurant": "રેસ્ટોરન્ટ",
+          "CafeOrCoffeeShop": "કાફે કે કૉફી શૉપ",
+          "Bakery": "બેકરી",
+          "BarOrPub": "બાર કે પબ",
+          "Store": "દુકાન",
+          "HairSalon": "હેર સલૂન કે વાળંદ",
+          "AutoRepair": "વાહન સમારકામ",
+          "ExerciseGym": "જિમ કે સ્ટુડિયો",
+          "HomeAndConstructionBusiness": "ઘરેલુ સેવાઓ",
+          "ProfessionalService": "વ્યાવસાયિક સેવા"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "સમય",
+        "description": "પહેલાં દિવસો, પછી સમય, દરેક નોંધ વચ્ચે અર્ધવિરામ: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. એક દિવસમાં બે વાર ખૂલતું હોય તો અલ્પવિરામ વાપરો.",
+        "property": "hours"
+      },
+      {
+        "title": "સમય ઝોન",
+        "description": "સમય કયા વિસ્તારનો છે, જેમ કે America/New_York. હમણાં ખુલ્લું છે કે નહીં તે કહેવા વપરાય છે.",
+        "property": "timeZone"
+      },
+      {
+        "title": "ફોન",
+        "description": "લખ્યા પ્રમાણે બતાવાય છે, અને ટૅપ કરવાથી કૉલ લાગે છે.",
+        "property": "phone"
+      },
+      {
+        "title": "ઇમેઇલ",
+        "description": "એવું સરનામું જ્યાં લોકો લખી શકે.",
+        "property": "email"
+      },
+      {
+        "title": "શેરીનું સરનામું",
+        "description": "નંબર અને શેરી.",
+        "property": "street"
+      },
+      {
+        "title": "શહેર",
+        "description": "ગામ કે શહેર.",
+        "property": "city"
+      },
+      {
+        "title": "રાજ્ય કે પ્રાંત",
+        "description": "ટપાલમાં લખાય છે તે પ્રમાણે.",
+        "property": "region"
+      },
+      {
+        "title": "પોસ્ટલ કોડ",
+        "description": "ZIP કે પોસ્ટલ કોડ.",
+        "property": "postalCode"
+      },
+      {
+        "title": "ઑર્ડર કે બુકિંગ લિંક",
+        "description": "જ્યાં લોકો ઑર્ડર, રિઝર્વ કે બુક કરે છે.",
+        "property": "orderLink"
+      },
+      {
+        "title": "ઑર્ડર બટનનું લખાણ",
+        "description": "જેમ કે ઑનલાઇન ઑર્ડર કરો અથવા ટેબલ બુક કરો.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "રિવ્યૂ લિંક",
+        "description": "જ્યાં લોકો તમારા રિવ્યૂ વાંચે અને લખે છે, જેમ કે Google પરનું તમારું પાનું.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "રિવ્યૂ સાઇટ",
+        "description": "તે સાઇટનું નામ, જેમ કે Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

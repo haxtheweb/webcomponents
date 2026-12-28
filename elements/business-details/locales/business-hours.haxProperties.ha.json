@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Lokutan kasuwanci",
+    "description": "Ko a buɗe yake yanzu, da jadawalin mako. Yana bin tubalin Bayanan kasuwanci."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kanun labari",
+        "description": "Ana nuna shi a saman lokutan.",
+        "property": "heading"
+      },
+      {
+        "title": "A buɗe ko a rufe yanzu kaɗai",
+        "description": "Kar a saka jadawalin mako.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

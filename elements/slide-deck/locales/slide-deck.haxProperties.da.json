@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Diasshow-manifest",
-        "description": "Slip en .pptx-fil, så konverteres den automatisk til et diasshow. Feltet sættes til stien til den resulterende deck.json."
+        "description": "Slip en .pptx-fil, så konverteres den automatisk til et diasshow. Feltet sættes til stien til den resulterende deck.json.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Speak",
-        "description": "Optag eller upload det, du siger over hvert dias, med en valgfri WebVTT-undertekstfil. Lad et dias stå tomt, hvis det forklarer sig selv."
+        "description": "Optag eller upload det, du siger over hvert dias, med en valgfri WebVTT-undertekstfil. Lad et dias stå tomt, hvis det forklarer sig selv.",
+        "properties": [
+          {
+            "title": "Dias",
+            "property": "title"
+          },
+          {
+            "title": "Lyd",
+            "description": "Optag det her, eller upload en mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Undertekstfil (WebVTT)",
+            "description": "Valgfrit: tidsbestemte undertekster fra en .vtt-fil.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Sekunder på dias uden fortælling",
-        "description": "Hvor længe et dias uden optagelse vises, når forelæsningen afspilles. 10, hvis feltet er tomt."
+        "description": "Hvor længe et dias uden optagelse vises, når forelæsningen afspilles. 10, hvis feltet er tomt.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Layout for fortælling",
         "description": "Hvor fortælleafspilleren sidder: under diaset eller ved siden af det på brede skærme og i fuld skærm. Deltagere kan ændre det under Layout.",
         "options": {
           "below": "Under diaset",
           "side": "Ved siden af diaset"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Dæk-id",
-        "description": "Kun nødvendigt, når en side indeholder mere end ét dæk, så dias-links forbliver forskellige"
+        "description": "Kun nødvendigt, når en side indeholder mere end ét dæk, så dias-links forbliver forskellige",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Tillad download",
-        "description": "Vis en downloadknap til den oprindelige PowerPoint-fil i afspillerens kontroller"
+        "description": "Vis en downloadknap til den oprindelige PowerPoint-fil i afspillerens kontroller",
+        "property": "downloadable"
       }
     ]
   }

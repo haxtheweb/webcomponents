@@ -56,8 +56,19 @@
   "folderFlagged": "Yang'anani",
   "folderFlaggedLabel": "masamba osakhala mu foda yokhala ndi dzina",
   "noFolders": "Palibe masamba oti muwagawe m'magulu panobe.",
-  "laterTitle": "Pambuyo pake, ndi wopereka zidziwitso wa mbali ya seva",
-  "laterHistory": "Zotsatira zosungidwa ndi mbiri",
-  "laterSchedule": "Kuyang'ananso kokonzedwa",
-  "laterCli": "Lipoti lomwelo kuchokera pa mzere wa malamulo"
+  "laterTitle": "Pambuyo pake",
+  "laterHistory": "Kuunika kwakale",
+  "laterSchedule": "Kuunikanso pakokha",
+  "laterCli": "Lipoti lomwelo kuchokera pa mzere wa malamulo",
+  "needsServer": "Ikufunika seva",
+  "pastScans": "Kuunika kwakale",
+  "pastScansHint": "Zophatikiza za kuunika kulikonse kwa webusayiti yonse, kamodzi pa tsiku",
+  "measureScore": "Thanzi la webusayiti",
+  "measureFix": "Kuunika tsamba: zofunika kukonza",
+  "rescanLabel": "Unikaninso",
+  "rescanHelp": "Imagwira ntchito kumbuyo munthu akatsegula webusayiti iyi kuti ayisinthe ndipo kuunika komaliza kwakhala kwakale chonchi.",
+  "rescanOff": "Pokhapokha ndikapempha",
+  "rescanDay": "Pambuyo pa tsiku",
+  "rescanWeek": "Pambuyo pa sabata",
+  "rescanMonth": "Pambuyo pa masiku 30"
 }

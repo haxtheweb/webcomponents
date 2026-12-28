@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "အချိန်လိုင်း ခေါင်းစဉ်",
-        "description": "အချိန်ဇယားအတွက် ခေါင်းစဉ်။"
+        "description": "အချိန်ဇယားအတွက် ခေါင်းစဉ်။",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "အချိန်ဇယား ဖော်ပြချက်",
-        "description": "အချိန်ဇယားကို ဖော်ပြသော ရွေးချယ်နိုင်သည့် စာသား။"
+        "description": "အချိန်ဇယားကို ဖော်ပြသော ရွေးချယ်နိုင်သည့် စာသား။",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "အချိန်ဇယား ဖြစ်ရပ်များ",
-        "description": "အချိန်ဇယားရှိ ဖြစ်ရပ်များ"
+        "description": "အချိန်ဇယားရှိ ဖြစ်ရပ်များ",
+        "properties": [
+          {
+            "title": "ဖြစ်ရပ် ခေါင်းစီး",
+            "description": "ဖြစ်ရပ်၏ ခေါင်းစီး။",
+            "property": "heading"
+          },
+          {
+            "title": "ဖြစ်ရပ် အသေးစိတ်",
+            "description": "ဖြစ်ရပ်၏ အသေးစိတ်ပါသော စာကိုယ်။",
+            "property": "details"
+          },
+          {
+            "title": "ဖြစ်ရပ် ပုံ",
+            "description": "ပုံ၏ လမ်းကြောင်း။",
+            "property": "imagesrc"
+          },
+          {
+            "title": "ဖြစ်ရပ်ပုံ၏ Alt စာသား",
+            "description": "ပုံ၏ Alt စာသား (အသုံးပြုနိုင်မှုအတွက်)။",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "အထူးပြု အရောင်",
-        "description": "ရွေးချယ်နိုင်သော အထူးပြု အရောင်။"
+        "description": "ရွေးချယ်နိုင်သော အထူးပြု အရောင်။",
+        "property": "accentColor"
       }
     ]
   }

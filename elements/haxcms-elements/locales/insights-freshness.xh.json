@@ -87,5 +87,13 @@
   "remindersText": "Izikhumbuzo zamaphepha angachukunyiswanga kwiintsuku ezingu-{days}.",
   "remindersTextYear": "Izikhumbuzo zamaphepha angachukunyiswanga kunyaka.",
   "timelineDatesHint": "Ukusuka xa iphepha ngalinye lenziwa nalapho latshintshwa okokugqibela",
-  "noDatedChanges": "Akukabikho tshintsho lunomhla"
+  "noDatedChanges": "Akukabikho tshintsho lunomhla",
+  "needsServer": "Ifuna iseva",
+  "remindersHelp": "Intsimbi ekwibhentshi yakho yokusebenza iyakuxelela xa amaphepha apapashiweyo engagcinwanga ixesha elide kangaka.",
+  "remindLabel": "Ndikhumbuze ngamaphepha angagcinwanga",
+  "remindOff": "Soze",
+  "remind90": "Iinyanga ezi-3",
+  "remind180": "Iinyanga ezi-6",
+  "remind365": "Unyaka",
+  "remind730": "Iminyaka emi-2"
 }

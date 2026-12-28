@@ -21,5 +21,6 @@
   "demoSaved": "{region} salvo nesta demonstração. Nada é enviado.",
   "saveFailed": "{region} não foi salvo: {reason}",
   "nameRequired": "Todo conteúdo precisa de um nome.",
-  "hiddenUnreadable": "o conteúdo que esta página não mostra não pôde ser lido para manter sua posição"
+  "hiddenUnreadable": "o conteúdo que esta página não mostra não pôde ser lido para manter sua posição",
+  "noConnection": "não foi possível acessar o servidor. Verifique sua conexão e salve novamente."
 }

@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "העריכות שדפדפן זה שמר עבור {title} יוסרו. הדף השמור נשאר כפי שהוא.",
   "keptEditsDiscarded": "העריכות שלא נשמרו ב-{title} בוטלו",
   "pageNotSaved": "דף זה לא נשמר: השרת לא הצליח לשמור אותו. העריכות שלך נשמרות בדפדפן זה.",
-  "pageNotSavedReason": "דף זה לא נשמר: {reason} העריכות שלך נשמרות בדפדפן זה."
+  "pageNotSavedReason": "דף זה לא נשמר: {reason} העריכות שלך נשמרות בדפדפן זה.",
+  "createdPages": "{count} דפים נוצרו",
+  "pageMovedUp": "הדף הוזז למעלה",
+  "pageMovedDown": "הדף הוזז למטה",
+  "pageMovedIn": "הדף הוזז רמה אחת פנימה",
+  "pageMovedOut": "הדף הוזז רמה אחת החוצה",
+  "pageMoved": "הדף הוזז",
+  "regionsNotShown": "{theme} לא מציגה את האזורים האלה: {regions}. מה שבהם נשמר, ויוצג שוב בערכת נושא שיש בה אותם.",
+  "seeRegions": "הצגת האזורים"
 }

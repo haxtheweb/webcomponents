@@ -89,7 +89,7 @@
   "info": "Informazioa",
   "comingSoon": "Laster",
   "systemSettings": "Sistemaren ezarpenak",
-  "systemSettingsDescription": "Sistema-mailako kontrolak: exekuzio-egoera, kitak, gaiak, baimendutako blokeak, integrazioak, multimedia-lehenespenak, konfigurazio-lehenespenak eta kode pertsonalizatu globala.",
+  "systemSettingsDescription": "Sistema-mailako kontrolak: exekuzio-egoera, Kitak, gaiak, baimendutako blokeak, multimediaren lehenetsiak, konfigurazio lehenetsiak eta kode pertsonalizatu globala.",
   "loadingSkeletonOptions": "Kit-aukerak kargatzen…",
   "dragDropSkeleton": "Arrastatu eta jaregin kit baten JSON fitxategia erabiltzailearen kitetara gehitzeko.",
   "uploadEndpointUnavailable": "Igoera-amaiera-puntua ez dago erabilgarri backend honetan.",

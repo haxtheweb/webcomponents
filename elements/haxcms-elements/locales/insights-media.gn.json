@@ -59,5 +59,13 @@
   "titleGeneric": "Jepiguáva",
   "titleOk": "Oĩ porã",
   "filesList": "Ñanduti renda marandurenda lista",
-  "inFilesList": "Ñanduti renda marandurenda listápe"
+  "inFilesList": "Ñanduti renda marandurenda listápe",
+  "rebuilding": "Oñemopu'ã jey…",
+  "rebuildDone": "Oñemopu'ã jeýma. {n} kuatiarogue iñambue.",
+  "rebuildDoneOne": "Oñemopu'ã jeýma. 1 kuatiarogue iñambue.",
+  "rebuildSame": "Opaite kuatiarogue rysýi oĩ porãmahína.",
+  "rebuildFailed": "Ndaikatúi oñemopu'ã jey índice.",
+  "minutesNote": "{n} YouTube ta'ãngamýi {total}-gui",
+  "minutesNotAsked": "YouTube ta'ãngamýi ndojehekái gueteri",
+  "noYoutube": "Ndaipóri YouTube ta'ãngamýi ojeheka hag̃ua"
 }

@@ -8,5 +8,18 @@
   "search": "Tafuta",
   "toggleDarkMode": "Washa/zima hali ya giza",
   "pageNavigation": "Urambazaji wa ukurasa",
-  "lastUpdated": "Ilisasishwa mwisho"
+  "lastUpdated": "Ilisasishwa mwisho",
+  "viewFullPhoto": "Tazama picha nzima",
+  "moreFrom": "Zaidi kutoka {title}",
+  "filterLinks": "Chuja viungo",
+  "noMatches": "Hakuna viungo vinavyolingana.",
+  "slideLeft": "Slaidi iliyotangulia",
+  "slideRight": "Slaidi inayofuata",
+  "slideUp": "Panda kiwango kimoja",
+  "slideDown": "Shuka kiwango kimoja",
+  "slideCount": "Slaidi {at} kati ya {of}",
+  "linkedFrom": "Imeunganishwa kutoka",
+  "linksTo": "Inaunganisha kwenda",
+  "noLinks": "Bado hakuna kitu.",
+  "connections": "Miunganisho"
 }

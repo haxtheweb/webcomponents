@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Biznes sharhlari",
+    "description": "Mijozlar aytganlari yonma-yon, barcha sharhlaringizga havola bilan. Biznes tafsilotlari blokiga ergashadi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sarlavha",
+        "description": "Sharhlar ustida koʻrsatiladi.",
+        "property": "heading"
+      }
+    ]
+  }
+}

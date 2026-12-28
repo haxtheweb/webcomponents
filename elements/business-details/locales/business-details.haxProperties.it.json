@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Dati dell’attività",
+    "description": "Orari, indirizzo, telefono e link per gli ordini di una piccola attività. Inseriscilo una volta nel piè di pagina e comparirà in tutte le pagine."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nome dell’attività",
+        "description": "Il nome sull’insegna.",
+        "property": "name"
+      },
+      {
+        "title": "Tipo di attività",
+        "description": "Dice ai motori di ricerca di cosa si tratta.",
+        "options": {
+          "LocalBusiness": "Attività locale",
+          "Restaurant": "Ristorante",
+          "CafeOrCoffeeShop": "Caffè o caffetteria",
+          "Bakery": "Panetteria",
+          "BarOrPub": "Bar o pub",
+          "Store": "Negozio",
+          "HairSalon": "Parrucchiere o barbiere",
+          "AutoRepair": "Autofficina",
+          "ExerciseGym": "Palestra o studio",
+          "HomeAndConstructionBusiness": "Servizi per la casa",
+          "ProfessionalService": "Servizio professionale"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Orari",
+        "description": "Giorni, poi orari, con un punto e virgola tra le voci: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Usa una virgola per due aperture nello stesso giorno.",
+        "property": "hours"
+      },
+      {
+        "title": "Fuso orario",
+        "description": "Il fuso a cui si riferiscono gli orari, ad esempio America/New_York. Serve a indicare se ora è aperto.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefono",
+        "description": "Mostrato com’è scritto, e chiama quando viene toccato.",
+        "property": "phone"
+      },
+      {
+        "title": "Email",
+        "description": "Un indirizzo a cui si può scrivere.",
+        "property": "email"
+      },
+      {
+        "title": "Indirizzo",
+        "description": "Via e numero civico.",
+        "property": "street"
+      },
+      {
+        "title": "Città",
+        "description": "Città o comune.",
+        "property": "city"
+      },
+      {
+        "title": "Stato o provincia",
+        "description": "Come si scrive sulla posta.",
+        "property": "region"
+      },
+      {
+        "title": "Codice postale",
+        "description": "CAP o codice postale.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Link per ordini o prenotazioni",
+        "description": "Dove si ordina o si prenota.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Testo del pulsante per ordinare",
+        "description": "Ad esempio Ordina online o Prenota un tavolo.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link alle recensioni",
+        "description": "Dove si leggono e si lasciano recensioni su di te, come la tua pagina su Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Sito delle recensioni",
+        "description": "Come si chiama quel sito, ad esempio Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

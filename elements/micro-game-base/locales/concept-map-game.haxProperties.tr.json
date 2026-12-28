@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Görev başlığı"
+        "title": "Görev başlığı",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Görev",
-        "description": "Başlangıç ekranında gösterilen istem. Oyuncuya yolculuğun ne için olduğunu söyle."
+        "description": "Başlangıç ekranında gösterilen istem. Oyuncuya yolculuğun ne için olduğunu söyle.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Kavramlar",
-        "description": "Her kavram haritada bir karedir."
+        "description": "Her kavram haritada bir karedir.",
+        "properties": [
+          {
+            "title": "Ad",
+            "property": "label"
+          },
+          {
+            "title": "Karo harfleri",
+            "description": "Karoda en fazla 3 karakter. İlk harfin kullanılması için boş bırakın.",
+            "property": "glyph"
+          },
+          {
+            "title": "Bulunduktan sonra gösterilen kısa ifade",
+            "property": "link"
+          },
+          {
+            "title": "Ne olduğu",
+            "description": "Karakter ona dokunduğunda gösterilen bir veya iki cümle.",
+            "property": "text"
+          },
+          {
+            "title": "Daha fazla bilgi bağlantısı",
+            "description": "İsteğe bağlı. https:// veya / ile başlayan bir web adresi",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Orta etiket",
-        "description": "Tüm kavramların birleşerek oluşturduğu fikir."
+        "description": "Tüm kavramların birleşerek oluşturduğu fikir.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Oyundan sonra",
-        "description": "İsteğe bağlı. Bitiş panelindeki istem kopyalama kutusunun yerine kendi içeriğini koyar, örneğin sonraki adım veya bir bağlantı."
+        "description": "İsteğe bağlı. Bitiş panelindeki istem kopyalama kutusunun yerine kendi içeriğini koyar, örneğin sonraki adım veya bir bağlantı.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Oyundan sonra ek düğmeler",
-        "description": "İsteğe bağlı. Bitiş panelinde Tekrar oyna düğmesinin yanında gösterilen düğmeler veya bağlantılar."
+        "description": "İsteğe bağlı. Bitiş panelinde Tekrar oyna düğmesinin yanında gösterilen düğmeler veya bağlantılar.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Karakter tohumu",
-        "description": "Herhangi bir metin. Aynı tohum her zaman aynı karakteri oluşturur. Bu, HAX avatarının kullandığı tohumla aynıdır."
+        "description": "Herhangi bir metin. Aynı tohum her zaman aynı karakteri oluşturur. Bu, HAX avatarının kullandığı tohumla aynıdır.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Oturum açan kişinin karakterini kullan",
-        "description": "Biri HAX'e giriş yaptığında karakter kendi avatarına benzer. Diğer herkes yukarıdaki tohumu görür."
+        "description": "Biri HAX'e giriş yaptığında karakter kendi avatarına benzer. Diğer herkes yukarıdaki tohumu görür.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Karakter şapkası",
         "options": {
           "none": "Yok",
@@ -62,37 +86,38 @@
           "party": "Parti",
           "pirate": "Korsan",
           "watermelon": "Karpuz"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Bitiş başlığı"
+        "title": "Bitiş başlığı",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Bitiş mesajı"
+        "title": "Bitiş mesajı",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "İstemin üstündeki satır",
-        "description": "Varsayılan satır için boş bırak."
+        "description": "Varsayılan satır için boş bırak.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Kopyalanacak istem",
-        "description": "Bitiş panelinde bir kopyala düğmesiyle gösterilir. Kutuyu gizlemek için temizle."
+        "description": "Bitiş panelinde bir kopyala düğmesiyle gösterilir. Kutuyu gizlemek için temizle.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Oyun adı",
-        "description": "Bu oyuna ilerleme olaylarında ve OER Schema işaretlemesinde ad verir."
+        "description": "Bu oyuna ilerleme olaylarında ve OER Schema işaretlemesinde ad verir.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Oyun kimliği",
-        "description": "İsteğe bağlı. İlerleme olaylarında bu oyunu sayfadaki diğerlerinden ayırır."
+        "description": "İsteğe bağlı. İlerleme olaylarında bu oyunu sayfadaki diğerlerinden ayırır.",
+        "property": "gameId"
       }
     ]
   }

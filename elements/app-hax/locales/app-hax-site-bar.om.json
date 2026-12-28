@@ -56,5 +56,7 @@
   "siteArchived": "Marsariitiin kuufame: {title}",
   "restoreSiteTitle": "{title} deebisuu?",
   "restoreSiteMessage": "{title} gara marsariitiiwwan kee hojii irra jiranitti deebi'a.",
-  "restoreSiteConfirm": "Marsariitii deebisi"
+  "restoreSiteConfirm": "Marsariitii deebisi",
+  "changeAddress": "Teessoo jijjiiri",
+  "siteAddressChanged": "Teessoon jijjiirameera: {title}"
 }

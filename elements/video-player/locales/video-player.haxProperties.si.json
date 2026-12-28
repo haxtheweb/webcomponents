@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "මූලාශ්‍රය",
-        "description": "මෙම මාධ්‍ය සඳහා URL."
+        "description": "මෙම මාධ්‍ය සඳහා URL.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "මාතෘකාව",
-        "description": "වීඩියෝවට පහළින් පෙන්වන මාතෘකාව."
+        "description": "වීඩියෝවට පහළින් පෙන්වන මාතෘකාව.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "පෝස්ටර් රූපය",
-        "description": "පෝස්ටර් රූප URL."
+        "description": "පෝස්ටර් රූප URL.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "සංවෘත සිරස්තල",
+        "description": "උපසිරැසි ගොනුව සඳහා URL. තවත් භාෂා එක් කිරීමට, මෙය හිස් කර, වීඩියෝව නැවත තෝරා, සෑම ගොනුවක්ම පෙළ පථ තුළ ලැයිස්තුගත කරන්න.",
+        "property": "track"
+      },
+      {
         "title": "පෙළ පථ",
-        "description": "වීඩියෝව සඳහා සංවෘත සිරස්තල, උපසිරැසි, විස්තර සහ වෙනත් පෙළ පථ."
+        "description": "වීඩියෝව සඳහා සංවෘත සිරස්තල, උපසිරැසි, විස්තර සහ වෙනත් පෙළ පථ.",
+        "properties": [
+          {
+            "title": "පථ ගොනුව",
+            "description": "පථ ගොනුව සඳහා URL (WebVTT ආකෘතිය).",
+            "property": "src"
+          },
+          {
+            "title": "ලේබලය",
+            "description": "පථය සඳහා ලේබලය (උදා: 'ඉංග්‍රීසි', 'ස්පාඤ්ඤ', 'ශ්‍රව්‍ය විස්තරය').",
+            "property": "label"
+          },
+          {
+            "title": "භාෂා කේතය",
+            "description": "අකුරු දෙකක භාෂා කේතය (උදා: 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "පථ වර්ගය",
+            "description": "පෙළ පථයේ වර්ගය.",
+            "options": {
+              "subtitles": "උපසිරැසි",
+              "captions": "සිරස්තල",
+              "descriptions": "විස්තර",
+              "chapters": "පරිච්ඡේද",
+              "metadata": "පාරදත්ත"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "ආරම්භක වේලාව",
-        "description": "නිශ්චිත වේලාවකින් වීඩියෝව ආරම්භ කරන්න (තත්පර)."
+        "description": "නිශ්චිත වේලාවකින් වීඩියෝව ආරම්භ කරන්න (තත්පර).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "අවසන් වේලාව",
-        "description": "නිශ්චිත වේලාවකින් වීඩියෝව අවසන් කරන්න (තත්පර), ආරම්භක වේලාවක් අවශ්‍යයි."
+        "description": "නිශ්චිත වේලාවකින් වීඩියෝව අවසන් කරන්න (තත්පර), ආරම්භක වේලාවක් අවශ්‍යයි.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "ඉගෙනුම් ප්‍රකාරය සක්‍රිය කරන්න",
-        "description": "ඉදිරියට වේගයෙන් යාම සහ ආපසු පෙරළීම අක්‍රිය කරයි."
+        "description": "ඉදිරියට වේගයෙන් යාම සහ ආපසු පෙරළීම අක්‍රිය කරයි.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube හි විවෘත කිරීමේ බොත්තම ඉවත් කරන්න",
-        "description": "වීඩියෝව YouTube හි විවෘත කිරීමේ බොත්තම ඉවත් කරයි."
+        "description": "වීඩියෝව YouTube හි විවෘත කිරීමේ බොත්තම ඉවත් කරයි.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "බෙදාගැනීමේ සබැඳියක් ඇතුළත් කරන්නද?",
-        "description": "වීඩියෝව බෙදා ගැනීමට සබැඳියක් සපයයි."
+        "description": "වීඩියෝව බෙදා ගැනීමට සබැඳියක් සපයයි.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "කාල මුද්‍රා සඟවන්න",
-        "description": "පිටපතේ කාල මුද්‍රා සඟවන්න."
+        "description": "පිටපතේ කාල මුද්‍රා සඟවන්න.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "පිටපත සඟවන්න",
-        "description": "පෙරනිමියෙන් පිටපත සඟවන්න."
+        "description": "පෙරනිමියෙන් පිටපත සඟවන්න.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "ශ්‍රව්‍ය විස්තර පථය",
-        "description": "දෘශ්‍ය අංග පිළිබඳ විවරණයක් සපයන ශ්‍රව්‍ය විස්තර පථයක (MP3 ගොනුව) URL."
+        "description": "දෘශ්‍ය අංග පිළිබඳ විවරණයක් සපයන ශ්‍රව්‍ය විස්තර පථයක (MP3 ගොනුව) URL.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "උච්චාරණ වර්ණය",
-        "description": "(අත්හැර දැමූ) වාදකය සඳහා උච්චාරණ වර්ණය තෝරන්න."
+        "description": "(අත්හැර දැමූ) වාදකය සඳහා උච්චාරණ වර්ණය තෝරන්න.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS භාවිත කළ යුතුද යන්න දක්වයි.",
         "options": {
+          "": "",
           "anonymous": "නිර්නාමික",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "පසුබිම් වාදනයට ඉඩ දෙන්න",
-        "description": "බ්‍රවුසර ටැබය නාභිගතය අහිමි වූ විට දිගටම වාදනය කරන්න."
+        "description": "බ්‍රවුසර ටැබය නාභිගතය අහිමි වූ විට දිගටම වාදනය කරන්න.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "පිටපත සඳහා අඳුරු තේමාව",
-        "description": "පිටපත සඳහා අඳුරු තේමාව සක්‍රිය කරන්න."
+        "description": "පිටපත සඳහා අඳුරු තේමාව සක්‍රිය කරන්න.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "අන්තර්ක්‍රියාකාරී අක්‍රිය කරන්න",
-        "description": "පිටපත ක්ලික් කළ හැකි කරන අන්තර්ක්‍රියාකාරී ප්‍රකාරය අක්‍රිය කරන්න."
+        "description": "පිටපත ක්ලික් කළ හැකි කරන අන්තර්ක්‍රියාකාරී ප්‍රකාරය අක්‍රිය කරන්න.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "භාෂාව",
-        "description": "මාධ්‍යයේ භාෂාව."
+        "description": "මාධ්‍යයේ භාෂාව.",
+        "property": "lang"
       }
     ]
   }

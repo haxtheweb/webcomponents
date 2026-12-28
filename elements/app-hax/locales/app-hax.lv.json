@@ -188,5 +188,7 @@
   "selectedOnSave": "Atlasīts, stāsies spēkā pēc saglabāšanas",
   "nothingAtAddressBefore": "Nav vietnes vai lapas adresē",
   "nothingAtAddressAfter": ". Iespējams, tā ir ierakstīta kļūdaini vai vietne ir arhivēta. Jūsu vietnes ir zemāk.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Mainīt vietnes adresi…",
+  "changeASiteAddressName": "Mainīt vietnes adresi"
 }

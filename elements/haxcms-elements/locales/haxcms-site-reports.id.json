@@ -19,5 +19,7 @@
   "noScreen": "Layar ini belum tersedia.",
   "scannedKept": "Memindai {pages} halaman di browser Anda {when}. Laporan ini tidak disimpan; kartu situs Anda menyimpan pemeriksaan halamannya.",
   "scannedOneKept": "Memindai 1 halaman di browser Anda {when}. Laporan ini tidak disimpan; kartu situs Anda menyimpan pemeriksaan halamannya.",
-  "pageCheckTotals": "Pemeriksaan halaman dari halaman-halaman ini, yang dihitung kartu situs Anda: {fix} untuk diperbaiki, {check} untuk ditinjau"
+  "pageCheckTotals": "Pemeriksaan halaman dari halaman-halaman ini, yang dihitung kartu situs Anda: {fix} untuk diperbaiki, {check} untuk ditinjau",
+  "scannedSaved": "{pages} halaman dipindai di peramban Anda {when}. Totalnya disimpan ke pemindaian terdahulu situs ini.",
+  "scannedOneSaved": "1 halaman dipindai di peramban Anda {when}. Totalnya disimpan ke pemindaian terdahulu situs ini."
 }

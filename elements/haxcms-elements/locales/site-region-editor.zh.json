@@ -21,5 +21,6 @@
   "demoSaved": "{region}已在此演示中保存。不会发送任何内容。",
   "saveFailed": "{region}未保存：{reason}",
   "nameRequired": "每项内容都需要一个名称。",
-  "hiddenUnreadable": "无法读取此页面未显示的内容，因此无法保留其位置"
+  "hiddenUnreadable": "无法读取此页面未显示的内容，因此无法保留其位置",
+  "noConnection": "无法连接到服务器。请检查网络连接，然后重新保存。"
 }

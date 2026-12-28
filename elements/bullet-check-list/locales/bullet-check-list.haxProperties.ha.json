@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Take",
-        "description": "Sunan jerin. Ana karanta shi da babbar murya a matsayin lakabin rukunin akwatunan dubawa."
+        "description": "Sunan jerin. Ana karanta shi da babbar murya a matsayin lakabin rukunin akwatunan dubawa.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Abubuwa",
-        "description": "Kowane abu akwatin dubawa ne. Masu karatu ba za su iya canza abubuwan da aka duba ko aka kashe ba."
+        "description": "Kowane abu akwatin dubawa ne. Masu karatu ba za su iya canza abubuwan da aka duba ko aka kashe ba.",
+        "properties": [
+          {
+            "title": "Lakabi",
+            "property": "label"
+          },
+          {
+            "title": "An riga an yi alama",
+            "description": "Ana nuna shi a matsayin an gama kuma an kulle.",
+            "property": "checked"
+          },
+          {
+            "title": "An kashe",
+            "description": "Ana nuna shi amma masu karatu ba za su iya canza shi ba.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Mai lamba",
-        "description": "Nuna jeri mai lamba maimakon mai ɗigo."
+        "description": "Nuna jeri mai lamba maimakon mai ɗigo.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Matsayi",
         "description": "Yana canza launuka don su dace da stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Tabbatarwa",
           "warning": "Gargaɗi",
           "stop": "Tsaya"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Id na ajiya",
-        "description": "Id na musamman da ake amfani da shi don tuna ci gaban mai karatu a na'urarsa. Ana samar da shi kai tsaye; canza shi kawai don raba ci gaba tsakanin jeri ko don sake farawa."
+        "description": "Id na musamman da ake amfani da shi don tuna ci gaban mai karatu a na'urarsa. Ana samar da shi kai tsaye; canza shi kawai don raba ci gaba tsakanin jeri ko don sake farawa.",
+        "property": "storageId"
       }
     ]
   }

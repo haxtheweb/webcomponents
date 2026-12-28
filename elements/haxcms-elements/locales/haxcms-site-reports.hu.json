@@ -19,5 +19,7 @@
   "noScreen": "Ez a képernyő még nem érhető el.",
   "scannedKept": "{pages} oldal vizsgálva a böngészőjében {when}. Ez a jelentés nem marad meg; a webhelykártyája megőrzi az oldalellenőrzést.",
   "scannedOneKept": "1 oldal vizsgálva a böngészőjében {when}. Ez a jelentés nem marad meg; a webhelykártyája megőrzi az oldalellenőrzést.",
-  "pageCheckTotals": "Ezen oldalak ellenőrzése, amelyet a webhelykártyája számol: {fix} javítandó, {check} átnézendő"
+  "pageCheckTotals": "Ezen oldalak ellenőrzése, amelyet a webhelykártyája számol: {fix} javítandó, {check} átnézendő",
+  "scannedSaved": "{pages} oldal beolvasva a böngészőjében: {when}. Az összesítések a webhely korábbi vizsgálatai közé kerülnek.",
+  "scannedOneSaved": "1 oldal beolvasva a böngészőjében: {when}. Az összesítések a webhely korábbi vizsgálatai közé kerülnek."
 }

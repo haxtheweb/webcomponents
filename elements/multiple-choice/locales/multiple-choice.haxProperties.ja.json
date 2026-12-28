@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "問題",
-        "description": "ユーザーが回答する問題。"
+        "description": "ユーザーが回答する問題。",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "ランダム化",
-        "description": "答えを動的にシャッフルします。"
+        "description": "答えを動的にシャッフルします。",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "単一回答",
-        "description": "回答を1つだけ許可します。"
+        "description": "回答を1つだけ許可します。",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "答え"
+        "title": "答え",
+        "properties": [
+          {
+            "title": "答え",
+            "property": "label"
+          },
+          {
+            "title": "正解",
+            "description": "この答えが正しいかどうか。",
+            "property": "correct"
+          },
+          {
+            "title": "画像",
+            "description": "この答えと一緒に表示する画像。",
+            "property": "image"
+          },
+          {
+            "title": "画像の代替テキスト",
+            "description": "画像の代替テキスト。",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "折りたたみ可能",
-        "description": "この質問を開閉できる行として表示します。1つを開くと、隣り合う他の折りたたみ可能な質問は閉じます。"
+        "description": "この質問を開閉できる行として表示します。1つを開くと、隣り合う他の折りたたみ可能な質問は閉じます。",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "折りたたんだ状態で開始",
-        "description": "折りたたみ可能な場合、質問とその状態だけを表示する閉じた行として開始します。"
+        "description": "折りたたみ可能な場合、質問とその状態だけを表示する閉じた行として開始します。",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "採点形式",
-        "description": "OER Schema: この評価の採点形式（例: 点数、レター評価、パーセント、完了）。"
+        "description": "OER Schema: この評価の採点形式（例: 点数、レター評価、パーセント、完了）。",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "学習目標",
-        "description": "OER Schema: この評価に関連付けられた学習目標。"
+        "description": "OER Schema: この評価に関連付けられた学習目標。",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "クイズ名",
-        "description": "分析システムでxAPIの識別に使うクイズ名。"
+        "description": "分析システムでxAPIの識別に使うクイズ名。",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "コース",
-        "description": "OER Schema: この評価の対象となるコース。"
+        "description": "OER Schema: この評価の対象となるコース。",
+        "property": "forCourse"
       }
     ]
   }

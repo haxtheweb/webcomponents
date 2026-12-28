@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Imej",
-        "description": "Tambah imej pada testimoni."
+        "description": "Tambah imej pada testimoni.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Nama Penuh",
-        "description": "Nama individu yang memberikan testimoni."
+        "description": "Nama individu yang memberikan testimoni.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Jawatan atau Gelaran Kerja",
-        "description": "Jawatan atau gelaran kerja individu."
+        "description": "Jawatan atau gelaran kerja individu.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Petikan",
-        "description": "Petikan daripada pemberi testimoni."
+        "description": "Petikan daripada pemberi testimoni.",
+        "slot": ""
+      },
+      {
+        "title": "Bintang",
+        "description": "Bintang yang diberikan orang itu, daripada 1 hingga 5. Biarkan kosong jika tiada.",
+        "property": "rating"
+      },
+      {
+        "title": "Dari mana ia datang",
+        "description": "Laman atau akhbar sumber petikan itu.",
+        "property": "source"
+      },
+      {
+        "title": "Pautan ke sumber asal",
+        "description": "Alamat petikan di tempat ia mula-mula disiarkan.",
+        "property": "link"
       }
     ]
   }

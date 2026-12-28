@@ -21,5 +21,6 @@
   "demoSaved": "Ua mālama ʻia ʻo {region} ma kēia hōʻike. ʻAʻohe mea i hoʻouna ʻia.",
   "saveFailed": "ʻAʻole i mālama ʻia ʻo {region}: {reason}",
   "nameRequired": "Pono kēlā me kēia ʻāpana maʻiʻo i kahi inoa.",
-  "hiddenUnreadable": "ʻaʻole hiki ke heluhelu i ka maʻiʻo i hōʻike ʻole ʻia e kēia ʻaoʻao no ka mālama ʻana i kona wahi"
+  "hiddenUnreadable": "ʻaʻole hiki ke heluhelu i ka maʻiʻo i hōʻike ʻole ʻia e kēia ʻaoʻao no ka mālama ʻana i kona wahi",
+  "noConnection": "ʻaʻole hiki ke launa me ke kikowaena. E nānā i kāu pilina, a laila mālama hou."
 }

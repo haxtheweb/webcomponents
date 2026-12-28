@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Naslov",
-        "description": "Naziv liste. Čita se naglas kao oznaka grupe polja za potvrdu."
+        "description": "Naziv liste. Čita se naglas kao oznaka grupe polja za potvrdu.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Stavke",
-        "description": "Svaka stavka je polje za potvrdu. Čitaoci ne mogu mijenjati označene ili onemogućene stavke."
+        "description": "Svaka stavka je polje za potvrdu. Čitaoci ne mogu mijenjati označene ili onemogućene stavke.",
+        "properties": [
+          {
+            "title": "Oznaka",
+            "property": "label"
+          },
+          {
+            "title": "Već označeno",
+            "description": "Prikazano kao urađeno i zaključano.",
+            "property": "checked"
+          },
+          {
+            "title": "Onemogućeno",
+            "description": "Prikazano, ali čitaoci ga ne mogu mijenjati.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numerisano",
-        "description": "Prikaži numerisanu listu umjesto liste s oznakama."
+        "description": "Prikaži numerisanu listu umjesto liste s oznakama.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Mijenja boje da odgovaraju stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Potvrda",
           "warning": "Upozorenje",
           "stop": "Zaustavi"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Id pohrane",
-        "description": "Jedinstveni id koji se koristi za pamćenje napretka čitaoca na njegovom uređaju. Generiše se automatski; mijenjajte ga samo da dijelite napredak između lista ili da počnete ispočetka."
+        "description": "Jedinstveni id koji se koristi za pamćenje napretka čitaoca na njegovom uređaju. Generiše se automatski; mijenjajte ga samo da dijelite napredak između lista ili da počnete ispočetka.",
+        "property": "storageId"
       }
     ]
   }

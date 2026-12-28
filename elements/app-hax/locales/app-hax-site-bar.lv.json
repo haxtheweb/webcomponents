@@ -56,5 +56,7 @@
   "siteArchived": "Vietne arhivēta: {title}",
   "restoreSiteTitle": "Atjaunot {title}?",
   "restoreSiteMessage": "{title} atgriežas jūsu aktīvajās vietnēs.",
-  "restoreSiteConfirm": "Atjaunot vietni"
+  "restoreSiteConfirm": "Atjaunot vietni",
+  "changeAddress": "Mainīt adresi",
+  "siteAddressChanged": "Adrese nomainīta: {title}"
 }

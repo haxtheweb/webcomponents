@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "مہم دا عنوان"
+        "title": "مہم دا عنوان",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "مہم",
-        "description": "شروع والی سکرین تے وکھن والا پرامپٹ۔ کھلاڑی نوں دسو کہ اس سفر دا مقصد کی اے۔"
+        "description": "شروع والی سکرین تے وکھن والا پرامپٹ۔ کھلاڑی نوں دسو کہ اس سفر دا مقصد کی اے۔",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "تصورات",
-        "description": "ہر تصور اک راکشس والا گھر اے۔"
+        "description": "ہر تصور اک راکشس والا گھر اے۔",
+        "properties": [
+          {
+            "title": "ناں",
+            "property": "label"
+          },
+          {
+            "title": "تالا کھلن مگروں وکھایا جان والا نکا جملہ",
+            "property": "link"
+          },
+          {
+            "title": "ایہہ کیہ اے",
+            "description": "جدوں گھر دا تالا کھلے تے دہرائی والی لسٹ وچ وکھایا جاندا اے۔",
+            "property": "text"
+          },
+          {
+            "title": "سوال",
+            "description": "جدوں تصور تہانوں لبھ لوے تے پچھیا جاندا اے۔ ایہہ پچھن لئی خالی چھڈو کہ کیہڑی تفصیل ایہدے نال جڑدی اے۔",
+            "property": "question"
+          },
+          {
+            "title": "چوناں، ہر لائن وچ اک",
+            "description": "ٹھیک جواب پہلی لائن وچ لکھو۔ کھیڈ ایہناں نوں رلا دیندی اے۔",
+            "property": "choices"
+          },
+          {
+            "title": "غلط جواب مگروں اشارہ",
+            "property": "hint"
+          },
+          {
+            "title": "ہور جانن لئی لنک",
+            "description": "اختیاری۔ https:// یا / توں شروع ہوندا اے",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "وچکارلا لیبل",
-        "description": "اوہ خیال جس تے سارے تصورات مکدے نیں۔"
+        "description": "اوہ خیال جس تے سارے تصورات مکدے نیں۔",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "گیم توں بعد",
-        "description": "اختیاری۔ اختتامی پینل وچ پرامپٹ کاپی کرن والے ڈبے دی تھاں تہاڈا اپنا مواد وکھاندا اے، جویں اگلا قدم یا لنک۔"
+        "description": "اختیاری۔ اختتامی پینل وچ پرامپٹ کاپی کرن والے ڈبے دی تھاں تہاڈا اپنا مواد وکھاندا اے، جویں اگلا قدم یا لنک۔",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "گیم توں بعد وادھو بٹن",
-        "description": "اختیاری۔ اختتامی پینل وچ دوبارہ کھیڈو دے نال وکھن والے بٹن یا لنک۔"
+        "description": "اختیاری۔ اختتامی پینل وچ دوبارہ کھیڈو دے نال وکھن والے بٹن یا لنک۔",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "دل",
-        "description": "تصور دے نسن توں پہلاں غلط جواب۔"
+        "description": "تصور دے نسن توں پہلاں غلط جواب۔",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "کردار دا بیج",
-        "description": "کوئی وی متن۔ اوہی بیج ہمیشہ اوہی کردار بناندا اے۔ ایہہ اوہی بیج اے جیہڑا HAX اوتار ورتدا اے۔"
+        "description": "کوئی وی متن۔ اوہی بیج ہمیشہ اوہی کردار بناندا اے۔ ایہہ اوہی بیج اے جیہڑا HAX اوتار ورتدا اے۔",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "سائن اِن کیتے بندے دا کردار ورتو",
-        "description": "جدوں کوئی HAX وچ سائن اِن ہووے تاں کردار اوہدے اپنے اوتار ورگا لگدا اے۔ باقی سب نوں اتلا بیج وکھدا اے۔"
+        "description": "جدوں کوئی HAX وچ سائن اِن ہووے تاں کردار اوہدے اپنے اوتار ورگا لگدا اے۔ باقی سب نوں اتلا بیج وکھدا اے۔",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "کردار دی ٹوپی",
         "options": {
           "none": "کوئی نئیں",
@@ -67,37 +100,38 @@
           "party": "پارٹی",
           "pirate": "بحری ڈاکو",
           "watermelon": "تربوز"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "اختتام دا عنوان"
+        "title": "اختتام دا عنوان",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "اختتامی پیغام"
+        "title": "اختتامی پیغام",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "پرامپٹ توں اتے لائن",
-        "description": "ڈیفالٹ لائن لئی خالی چھڈ دیو۔"
+        "description": "ڈیفالٹ لائن لئی خالی چھڈ دیو۔",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "کاپی کرن والا پرامپٹ",
-        "description": "کاپی بٹن نال اختتامی پینل وچ وکھدا اے۔ ڈبہ لکان لئی ایہنوں خالی کر دیو۔"
+        "description": "کاپی بٹن نال اختتامی پینل وچ وکھدا اے۔ ڈبہ لکان لئی ایہنوں خالی کر دیو۔",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "گیم دا ناں",
-        "description": "پیش رفت دے ایونٹس تے OER Schema مارک اپ وچ اس گیم دا ناں رکھدا اے۔"
+        "description": "پیش رفت دے ایونٹس تے OER Schema مارک اپ وچ اس گیم دا ناں رکھدا اے۔",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "گیم آئی ڈی",
-        "description": "اختیاری۔ پیش رفت دے ایونٹس وچ اس گیم نوں صفحے دیاں ہور گیماں توں وکھرا کردا اے۔"
+        "description": "اختیاری۔ پیش رفت دے ایونٹس وچ اس گیم نوں صفحے دیاں ہور گیماں توں وکھرا کردا اے۔",
+        "property": "gameId"
       }
     ]
   }

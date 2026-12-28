@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Рәсем",
-        "description": "Бәяләмәгә рәсем өстәгез."
+        "description": "Бәяләмәгә рәсем өстәгез.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Тулы исем",
-        "description": "Бәяләмә бирүче кешенең исеме."
+        "description": "Бәяләмә бирүче кешенең исеме.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Вазыйфа яки эш урыны",
-        "description": "Кешенең вазыйфасы яки эш исеме."
+        "description": "Кешенең вазыйфасы яки эш исеме.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Цитата",
-        "description": "Бәяләмә авторыннан цитата."
+        "description": "Бәяләмә авторыннан цитата.",
+        "slot": ""
+      },
+      {
+        "title": "Йолдызлар",
+        "description": "Кеше биргән йолдызлар, 1 дән 5 кә кадәр. Йолдыз булмаса, буш калдырыгыз.",
+        "property": "rating"
+      },
+      {
+        "title": "Кайдан алынган",
+        "description": "Өземтә алынган сайт яки басма.",
+        "property": "source"
+      },
+      {
+        "title": "Оригиналга сылтама",
+        "description": "Өземтә беренче тапкыр бастырылган адрес.",
+        "property": "link"
       }
     ]
   }

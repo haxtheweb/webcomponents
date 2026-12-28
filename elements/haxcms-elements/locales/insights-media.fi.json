@@ -59,5 +59,13 @@
   "titleGeneric": "Yleinen",
   "titleOk": "Näyttää hyvältä",
   "filesList": "Sivuston tiedostoluettelo",
-  "inFilesList": "Sivuston tiedostoluettelossa"
+  "inFilesList": "Sivuston tiedostoluettelossa",
+  "rebuilding": "Muodostetaan uudelleen…",
+  "rebuildDone": "Muodostettu uudelleen. {n} sivua muuttui.",
+  "rebuildDoneOne": "Muodostettu uudelleen. 1 sivu muuttui.",
+  "rebuildSame": "Jokaisen sivun luettelo oli jo ajan tasalla.",
+  "rebuildFailed": "Hakemistoa ei voitu muodostaa uudelleen.",
+  "minutesNote": "{n}/{total} YouTube-videosta",
+  "minutesNotAsked": "YouTube-videoita ei ole vielä haettu",
+  "noYoutube": "Ei haettavia YouTube-videoita"
 }

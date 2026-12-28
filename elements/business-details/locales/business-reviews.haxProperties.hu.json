@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Vállalkozás értékelései",
+    "description": "Amit az ügyfelek mondtak, egymás mellett, az összes értékelésre mutató hivatkozással. A Vállalkozás adatai blokkot követi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Címsor",
+        "description": "Az értékelések fölött jelenik meg.",
+        "property": "heading"
+      }
+    ]
+  }
+}

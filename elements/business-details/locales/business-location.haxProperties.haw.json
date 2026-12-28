@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Wahi o ka ʻoihana",
+    "description": "Ka helu wahi, ka loulou kuhikuhi ala a me ka palapala ʻāina. Hahai i ka poloka Nā kikoʻī ʻoihana."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Poʻo",
+        "description": "Hōʻike ʻia ma luna o ka helu wahi.",
+        "property": "heading"
+      },
+      {
+        "title": "E haʻalele i ka palapala ʻāina",
+        "description": "Hōʻike i ka helu wahi a me nā kuhikuhi ala wale nō.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

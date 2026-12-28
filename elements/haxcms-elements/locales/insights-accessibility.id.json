@@ -107,5 +107,8 @@
   "wcagChecksHint": "Pemeriksaan halaman tersimpan dan pengaturan situs",
   "wcag22Caption": "Kriteria keberhasilan WCAG 2.2 AA",
   "fileMissing": "File tidak ada",
-  "fileMissingReason": "File gambar tidak ditemukan di alamat ini. Unggah di Files atau perbaiki alamat di halaman."
+  "fileMissingReason": "File gambar tidak ditemukan di alamat ini. Unggah di Files atau perbaiki alamat di halaman.",
+  "captionsYoutubeNote": "video dengan teks; periksa yang dibuat otomatis",
+  "captionsNotAsked": "belum dicari",
+  "noYoutube": "tidak ada video YouTube untuk dicari"
 }

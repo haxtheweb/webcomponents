@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Τίτλος"
+        "title": "Τίτλος",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Ημερομηνία έναρξης"
+        "title": "Ημερομηνία έναρξης",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Ημερομηνία λήξης (προαιρετικά)"
+        "title": "Ημερομηνία λήξης (προαιρετικά)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Σχετικές δεξιότητες",
-        "description": "Επιλέξτε το κουμπί + για να αρχίσετε να προσθέτετε δεξιότητες"
+        "description": "Επιλέξτε το κουμπί + για να αρχίσετε να προσθέτετε δεξιότητες",
+        "properties": [
+          {
+            "title": "Δεξιότητα",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

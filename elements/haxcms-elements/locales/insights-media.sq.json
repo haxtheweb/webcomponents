@@ -59,5 +59,13 @@
   "titleGeneric": "I përgjithshëm",
   "titleOk": "Duket në rregull",
   "filesList": "Lista e skedarëve të sajtit",
-  "inFilesList": "Në listën e skedarëve të sajtit"
+  "inFilesList": "Në listën e skedarëve të sajtit",
+  "rebuilding": "Po rindërtohet…",
+  "rebuildDone": "U rindërtua. {n} faqe ndryshuan.",
+  "rebuildDoneOne": "U rindërtua. 1 faqe ndryshoi.",
+  "rebuildSame": "Lista e çdo faqeje ishte tashmë e saktë.",
+  "rebuildFailed": "Indeksi nuk mund të rindërtohej.",
+  "minutesNote": "{n} nga {total} video YouTube",
+  "minutesNotAsked": "Video YouTube ende të pakërkuara",
+  "noYoutube": "Asnjë video YouTube për t’u kërkuar"
 }

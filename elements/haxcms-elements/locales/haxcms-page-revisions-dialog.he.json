@@ -149,5 +149,10 @@
   "yesterday": "אתמול",
   "restoreRecordedMessage": "גרסת הדף שוחזרה: {title}, הגרסה מ-{when}",
   "savedWithOtherPages": "נשמר יחד עם שינויים בדפים אחרים",
-  "pageNotInSite": "דף שכבר אינו באתר"
+  "pageNotInSite": "דף שכבר אינו באתר",
+  "opFile": "שינוי בקובץ",
+  "addedWordsOne": "+מילה אחת",
+  "removedWordsOne": "−מילה אחת",
+  "addedLinesOne": "+שורה אחת",
+  "removedLinesOne": "−שורה אחת"
 }

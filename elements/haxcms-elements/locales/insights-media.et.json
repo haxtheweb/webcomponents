@@ -59,5 +59,13 @@
   "titleGeneric": "Üldine",
   "titleOk": "Tundub korras",
   "filesList": "Saidi failide loend",
-  "inFilesList": "Saidi failide loendis"
+  "inFilesList": "Saidi failide loendis",
+  "rebuilding": "Uuesti koostamine…",
+  "rebuildDone": "Uuesti koostatud. Muutus {n} lehte.",
+  "rebuildDoneOne": "Uuesti koostatud. Muutus 1 leht.",
+  "rebuildSame": "Iga lehe loend oli juba õige.",
+  "rebuildFailed": "Indeksit ei õnnestunud uuesti koostada.",
+  "minutesNote": "{n} YouTube'i videot {total}-st",
+  "minutesNotAsked": "YouTube'i videoid pole veel järele vaadatud",
+  "noYoutube": "Järele vaadatavaid YouTube'i videoid pole"
 }

@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Musoro wekutsvaga"
+        "title": "Musoro wekutsvaga",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Kutsvaga",
-        "description": "Prompt inoratidzwa pascreen yekutanga. Udza mutambi kuti rwendo urwu rwekudiniko."
+        "description": "Prompt inoratidzwa pascreen yekutanga. Udza mutambi kuti rwendo urwu rwekudiniko.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Pfungwa",
-        "description": "Pfungwa imwe neimwe imba ine chikara."
+        "description": "Pfungwa imwe neimwe imba ine chikara.",
+        "properties": [
+          {
+            "title": "Zita",
+            "property": "label"
+          },
+          {
+            "title": "Mutsara mupfupi unoratidzwa mushure mekuvhurwa",
+            "property": "link"
+          },
+          {
+            "title": "Chii",
+            "description": "Unoratidzwa kana imba yavhurwa uye murunyorwa rwekudzokorora.",
+            "property": "text"
+          },
+          {
+            "title": "Mubvunzo",
+            "description": "Unobvunzwa kana pfungwa yakuwana. Siya pasina chinhu kuti ubvunze kuti ndeipi tsananguro yayo.",
+            "property": "question"
+          },
+          {
+            "title": "Sarudzo, imwe pamutsara mumwe",
+            "description": "Isa mhinduro CHAIYO pamutsara wekutanga. Mutambo unodzivhenganisa.",
+            "property": "choices"
+          },
+          {
+            "title": "Zano mushure memhinduro isiriyo",
+            "property": "hint"
+          },
+          {
+            "title": "Chinongedzo chekudzidza zvakawanda",
+            "description": "Zvisiri zvekumanikidza. Inotanga ne https:// kana /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Zita riri pakati",
-        "description": "Pfungwa inoumbwa nepfungwa dzese pamwe chete."
+        "description": "Pfungwa inoumbwa nepfungwa dzese pamwe chete.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Mushure memutambo",
-        "description": "Hazvisi zvekumanikidzwa. Inotsiva bhokisi rekukopa prompt pachikamu chekupedzisa nezvinyorwa zvako, senhanho inotevera kana link."
+        "description": "Hazvisi zvekumanikidzwa. Inotsiva bhokisi rekukopa prompt pachikamu chekupedzisa nezvinyorwa zvako, senhanho inotevera kana link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Mabhatani akawedzerwa mushure memutambo",
-        "description": "Hazvisi zvekumanikidzwa. Mabhatani kana malink anoratidzwa padhuze neTambazve pachikamu chekupedzisa."
+        "description": "Hazvisi zvekumanikidzwa. Mabhatani kana malink anoratidzwa padhuze neTambazve pachikamu chekupedzisa.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Moyo",
-        "description": "Mhinduro dzisiri dzechokwadi pfungwa isati yatiza."
+        "description": "Mhinduro dzisiri dzechokwadi pfungwa isati yatiza.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Mbeu yemunhu",
-        "description": "Zvinyorwa zvipi zvazvo. Mbeu imwe chete inogadzira munhu mumwe chete nguva dzese. Iyi ndiyo mbeu inoshandiswa neHAX avatar."
+        "description": "Zvinyorwa zvipi zvazvo. Mbeu imwe chete inogadzira munhu mumwe chete nguva dzese. Iyi ndiyo mbeu inoshandiswa neHAX avatar.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Shandisa munhu wemunhu akapinda",
-        "description": "Kana mumwe munhu akapinda muHAX, munhu uyu anotaridzika seavatar yake. Vamwe vese vanoona mbeu iri pamusoro."
+        "description": "Kana mumwe munhu akapinda muHAX, munhu uyu anotaridzika seavatar yake. Vamwe vese vanoona mbeu iri pamusoro.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Ngowani yemunhu",
         "options": {
           "none": "Hapana",
@@ -67,37 +100,38 @@
           "party": "Mabiko",
           "pirate": "Gororo regungwa",
           "watermelon": "Tsvanzva"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Musoro wekupedzisa"
+        "title": "Musoro wekupedzisa",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Meseji yekupedzisa"
+        "title": "Meseji yekupedzisa",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Mutsetse uri pamusoro peprompt",
-        "description": "Siya usina chinhu kuti uwane mutsetse wepakutanga."
+        "description": "Siya usina chinhu kuti uwane mutsetse wepakutanga.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt yekukopa",
-        "description": "Inoratidzwa pachikamu chekupedzisa nebhatani rekukopa. Idzima kuti ufukidze bhokisi."
+        "description": "Inoratidzwa pachikamu chekupedzisa nebhatani rekukopa. Idzima kuti ufukidze bhokisi.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Zita remutambo",
-        "description": "Inopa mutambo uyu zita muzviitiko zvekufambira mberi uye pamarkup yeOER Schema."
+        "description": "Inopa mutambo uyu zita muzviitiko zvekufambira mberi uye pamarkup yeOER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Id yemutambo",
-        "description": "Hazvisi zvekumanikidzwa. Inosiyanisa mutambo uyu nemimwe iri papeji muzviitiko zvekufambira mberi."
+        "description": "Hazvisi zvekumanikidzwa. Inosiyanisa mutambo uyu nemimwe iri papeji muzviitiko zvekufambira mberi.",
+        "property": "gameId"
       }
     ]
   }

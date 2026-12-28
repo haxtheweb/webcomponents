@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Bedriuwsresinsjes",
+    "description": "Wat klanten seine, njonken inoar, mei in keppeling nei al jo resinsjes. Folget it blok Bedriuwsgegevens."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kop",
+        "description": "Wurdt boppe de resinsjes toand.",
+        "property": "heading"
+      }
+    ]
+  }
+}

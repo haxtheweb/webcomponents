@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Eingabeart",
         "description": "Wéi de Student mellt, wéi et him geet. Béid benotzen eng Skala vun 0 bis 4 (Note: F=0, D=1, C=2, B=3, A=4; Stëmmung: ganz niddereg=0 bis super=4).",
         "options": {
           "grade": "Buschtawennote",
           "mood": "Stëmmung"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Fro",
-        "description": "Fro un de Student. Eidel loossen, fir de Standard fir d'Eingabeart ze benotzen."
+        "description": "Fro un de Student. Eidel loossen, fir de Standard fir d'Eingabeart ze benotzen.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Impulser",
-        "description": "Feedback, dat fir e Beräich vun Äntwerten ugewise gëtt. Deen éischte passende Beräich gëtt benotzt."
+        "description": "Feedback, dat fir e Beräich vun Äntwerten ugewise gëtt. Deen éischte passende Beräich gëtt benotzt.",
+        "properties": [
+          {
+            "title": "Mindestwäert",
+            "description": "Niddregst Äntwert (0 bis 4), fir déi dësen Unstouss gëllt. Eidel loosse fir keng ënnescht Limitt.",
+            "property": "minValue"
+          },
+          {
+            "title": "Héchstwäert",
+            "description": "Héchst Äntwert (0 bis 4), fir déi dësen Unstouss gëllt. Eidel loosse fir keng iewescht Limitt.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Unstouss",
+            "description": "Feedback oder Virschlag, deen dem Schüler gewise gëtt.",
+            "property": "nudge"
+          },
+          {
+            "title": "Link",
+            "description": "Fakultativ Säit fir ze widderhuelen, zum Beispill node/15 oder eng voll URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

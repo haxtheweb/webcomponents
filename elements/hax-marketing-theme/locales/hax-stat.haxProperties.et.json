@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Arv, milleni loendada"
+        "title": "Arv, milleni loendada",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Enne arvu"
+        "title": "Enne arvu",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Pärast arvu"
+        "title": "Pärast arvu",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Sõnad arvu asemel"
+        "title": "Tuhandete eraldaja (näiteks tühik)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Mida see loendab"
+        "title": "Sõnad arvu asemel",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Loo aadress hax.cloudis (stories/ee450a19)"
+        "title": "Mida see loendab",
+        "property": "label"
+      },
+      {
+        "title": "Loo aadress hax.cloudis (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

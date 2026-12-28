@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "U scaricamentu di u situ s'hè piantatu",
   "jobProgress": "{title}: prugressione",
   "nothingShownHidden": "Nunda ùn hà bisognu di a vostra attenzione ({count} piattati)",
-  "onlyNews": "Nunda ùn hà bisognu di a vostra attenzione. Novu in Nutizie: {count}"
+  "onlyNews": "Nunda ùn hà bisognu di a vostra attenzione. Novu in Nutizie: {count}",
+  "stalePages": "{count} pagine micca arregistrate dapoi {days} ghjorni",
+  "stalePagesOne": "1 pagina micca arregistrata dapoi {days} ghjorni",
+  "brokenLinks": "{count} ligami esterni ùn funzionanu più",
+  "brokenLinksOne": "1 ligame esternu ùn funziona più"
 }

@@ -13,5 +13,10 @@
   "sendHelpSite": "Maak 'n nuwe kwessie op hierdie werf se bewaarplek oop. Jy kan dit nagaan voordat dit gestuur word.",
   "sendHelpHax": "Maak 'n nuwe kwessie in haxtheweb/issues oop. Jy kan dit nagaan voordat dit gestuur word.",
   "already": "Reeds gerapporteer?",
-  "picked": "Gekies: {what}"
+  "picked": "Gekies: {what}",
+  "move": "Skuif hierdie paneel",
+  "moveHelp": "Sleep om te skuif. Pyltjiesleutels skuif dit ook; Home sit dit terug.",
+  "collapse": "Vou hierdie paneel in",
+  "expand": "Vou hierdie paneel uit",
+  "lensesOff": "Die lense is af, so die bladsy werk soos gewoonlik. Skakel die lense aan om dele van die bladsy te kies."
 }

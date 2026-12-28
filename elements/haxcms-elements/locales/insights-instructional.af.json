@@ -59,8 +59,20 @@
   "showFewer": "Wys minder",
   "comingSoon": "Kom binnekort",
   "thresholds": "Drempels",
-  "thresholdsTitle": "Drempels is vir eers vas.",
+  "thresholdsTitle": "Wat as te lank, te dun of te oud tel",
   "thresholdsInUse": "'n Teksmuur het meer as {perHeading} paragrawe per opskrif; 'n lang bladsy het {longPage} of meer paragrawe; 'n dun bladsy het minder as {thinWords} woorde.",
   "thresholdsBody": "Hulle sal per werf verstelbaar wees.",
-  "noWeeks": "Geen afdelings is as weke benoem nie."
+  "noWeeks": "Geen afdelings is as weke benoem nie.",
+  "needsServer": "Benodig ’n bediener",
+  "changeThresholds": "Verander",
+  "perHeadingLabel": "Paragrawe per opskrif",
+  "perHeadingHelp": "Meer as dit is ’n muur van teks",
+  "longPageLabel": "Paragrawe op ’n lang bladsy",
+  "longPageHelp": "Soveel of meer",
+  "thinLabel": "Woorde op ’n dun bladsy",
+  "thinHelp": "Minder as dit",
+  "oldLabel": "Jare totdat ’n bladsy oud is",
+  "oldHelp": "Word in Varsheid gebruik",
+  "veryOldLabel": "Jare totdat ’n bladsy baie oud is",
+  "veryOldHelp": "Nie gouer as oud nie"
 }

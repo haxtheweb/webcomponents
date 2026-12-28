@@ -138,5 +138,7 @@
   "undoAction": "Batalaké: {action}",
   "undone": "Dibatalaké: {action}",
   "unlockedPage": "Kunci {title} dibukak",
-  "withSubpages": "karo {count} sub-kaca"
+  "withSubpages": "karo {count} sub-kaca",
+  "pageCountOne": "1 kaca",
+  "unpublished": "Durung diterbitake"
 }

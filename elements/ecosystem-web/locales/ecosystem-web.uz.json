@@ -37,6 +37,7 @@
   "schema": "Sxema shartnomalari",
   "rel": "Munosabatlar",
   "dragHint": "Surish uchun torting · masshtab uchun chimdang yoki Ctrl + aylantiring",
+  "tileKeys": "Strelka tugmalari katakdan katakka oʻtadi",
   "prerelease": "Reliz oldi",
   "planned": "Rejalashtirilgan",
   "gap": "Boʻshliq",

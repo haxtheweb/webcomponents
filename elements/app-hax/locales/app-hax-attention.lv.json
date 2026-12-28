@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Vietnes lejupielāde apstājās",
   "jobProgress": "{title}: progress",
   "nothingShownHidden": "Nekas neprasa jūsu uzmanību ({count} paslēpti)",
-  "onlyNews": "Nekas neprasa jūsu uzmanību. Jaunumos jauni: {count}"
+  "onlyNews": "Nekas neprasa jūsu uzmanību. Jaunumos jauni: {count}",
+  "stalePages": "Lapas, kas nav saglabātas (dienas: {days}): {count}",
+  "stalePagesOne": "1 lapa nav saglabāta (dienas: {days})",
+  "brokenLinks": "Ārējās saites, kas pārstājušas darboties: {count}",
+  "brokenLinksOne": "1 ārējā saite pārstāja darboties"
 }

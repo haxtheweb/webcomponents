@@ -2,6 +2,7 @@
   "keyNumbers": "Sleutelgetalle",
   "flow": "Vloei",
   "flowNote": "van die vyf dele, oor {n} lesse",
+  "flowNoteOne": "van die vyf dele, oor 1 les",
   "cadences": "Lesse wat afsluit",
   "cadencesNote": "eindig op 'n outentieke kadens",
   "rests": "Rustekens",

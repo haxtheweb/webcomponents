@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Bedrijfsrecensies",
+    "description": "Wat klanten zeiden, naast elkaar, met een link naar al je recensies. Volgt het blok Bedrijfsgegevens."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kop",
+        "description": "Wordt boven de recensies getoond.",
+        "property": "heading"
+      }
+    ]
+  }
+}

@@ -21,5 +21,6 @@
   "demoSaved": "{region} opgeslagen in deze demo. Er wordt niets verzonden.",
   "saveFailed": "{region} is niet opgeslagen: {reason}",
   "nameRequired": "Elk stuk inhoud heeft een naam nodig.",
-  "hiddenUnreadable": "inhoud die deze pagina niet toont, kon niet worden gelezen om de plaats ervan te behouden"
+  "hiddenUnreadable": "inhoud die deze pagina niet toont, kon niet worden gelezen om de plaats ervan te behouden",
+  "noConnection": "de server kon niet worden bereikt. Controleer je verbinding en sla daarna opnieuw op."
 }

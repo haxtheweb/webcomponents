@@ -138,5 +138,7 @@
   "undoAction": "Адрабіць: {action}",
   "undone": "Адроблена: {action}",
   "unlockedPage": "{title} разблакавана",
-  "withSubpages": "з падстаронкамі ({count})"
+  "withSubpages": "з падстаронкамі ({count})",
+  "pageCountOne": "1 старонка",
+  "unpublished": "Не апублікавана"
 }

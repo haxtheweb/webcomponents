@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Kilde",
-        "description": "URL for dette mediet."
+        "description": "URL for dette mediet.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Tittel",
-        "description": "Tittel som vises under videoen."
+        "description": "Tittel som vises under videoen.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Plakatbilde",
-        "description": "URL til plakatbilde."
+        "description": "URL til plakatbilde.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Teksting",
+        "description": "URL til tekstingsfilen. Hvis du vil legge til flere språk, tømmer du dette feltet, velger videoen på nytt og oppgir alle filer under tekstspor.",
+        "property": "track"
+      },
+      {
         "title": "Tekstspor",
-        "description": "Teksting, undertekster, beskrivelser og andre tekstspor for videoen."
+        "description": "Teksting, undertekster, beskrivelser og andre tekstspor for videoen.",
+        "properties": [
+          {
+            "title": "Sporfil",
+            "description": "URL til sporfilen (WebVTT-format).",
+            "property": "src"
+          },
+          {
+            "title": "Etikett",
+            "description": "Etikett for sporet (f.eks. 'Engelsk', 'Spansk', 'Synstolking').",
+            "property": "label"
+          },
+          {
+            "title": "Språkkode",
+            "description": "Språkkode på to bokstaver (f.eks. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Sportype",
+            "description": "Typen tekstspor.",
+            "options": {
+              "subtitles": "Undertekster",
+              "captions": "Teksting for hørselshemmede",
+              "descriptions": "Beskrivelser",
+              "chapters": "Kapitler",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Starttid",
-        "description": "Start videoen på et bestemt tidspunkt (sekunder)."
+        "description": "Start videoen på et bestemt tidspunkt (sekunder).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Sluttid",
-        "description": "Avslutt videoen på et bestemt tidspunkt (sekunder), krever en starttid."
+        "description": "Avslutt videoen på et bestemt tidspunkt (sekunder), krever en starttid.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Aktiver læringsmodus",
-        "description": "Deaktiverer spoling forover og bakover."
+        "description": "Deaktiverer spoling forover og bakover.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Fjern knappen Åpne på YouTube",
-        "description": "Fjerner knappen for å åpne videoen på YouTube."
+        "description": "Fjerner knappen for å åpne videoen på YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Ta med en delingslenke?",
-        "description": "Gir en lenke for å dele videoen."
+        "description": "Gir en lenke for å dele videoen.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Skjul tidsstempler",
-        "description": "Skjul tidsstemplene i transkripsjonen."
+        "description": "Skjul tidsstemplene i transkripsjonen.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Skjul transkripsjon",
-        "description": "Skjul transkripsjonen som standard."
+        "description": "Skjul transkripsjonen som standard.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Synstolkingsspor",
-        "description": "URL til et synstolkingsspor (MP3-fil) som beskriver visuelle elementer."
+        "description": "URL til et synstolkingsspor (MP3-fil) som beskriver visuelle elementer.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Aksentfarge",
-        "description": "(foreldet) Velg aksentfargen for spilleren."
+        "description": "(foreldet) Velg aksentfargen for spilleren.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Angir om CORS skal brukes.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Tillat avspilling i bakgrunnen",
-        "description": "Fortsett avspillingen når nettleserfanen mister fokus."
+        "description": "Fortsett avspillingen når nettleserfanen mister fokus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Mørkt tema for transkripsjon",
-        "description": "Aktiver mørkt tema for transkripsjonen."
+        "description": "Aktiver mørkt tema for transkripsjonen.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Deaktiver interaktivitet",
-        "description": "Deaktiver interaktiv modus som gjør transkripsjonen klikkbar."
+        "description": "Deaktiver interaktiv modus som gjør transkripsjonen klikkbar.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Språk",
-        "description": "Språket i mediet."
+        "description": "Språket i mediet.",
+        "property": "lang"
       }
     ]
   }

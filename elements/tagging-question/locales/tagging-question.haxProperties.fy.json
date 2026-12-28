@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Fraach",
-        "description": "Fraach dêr't brûkers op reagearje moatte."
+        "description": "Fraach dêr't brûkers op reagearje moatte.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Antwurden"
+        "title": "Antwurden",
+        "properties": [
+          {
+            "title": "Goed",
+            "description": "Oft dit antwurd goed is.",
+            "property": "correct"
+          },
+          {
+            "title": "Antwurd",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Ynklapber",
-        "description": "Lit dizze fraach sjen as in rige dy't iepen en ticht giet. As jo ien iepenje, geane de oare ynklapbere fragen deniby ticht."
+        "description": "Lit dizze fraach sjen as in rige dy't iepen en ticht giet. As jo ien iepenje, geane de oare ynklapbere fragen deniby ticht.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ynklapt starte",
-        "description": "As ynklapber, begjint it as in sletten rige dy't allinne de fraach en de status toant."
+        "description": "As ynklapber, begjint it as in sletten rige dy't allinne de fraach en de status toant.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Beoardielingsformaat",
-        "description": "OER Schema: beoardielingsformaat foar dizze toets (bgl. punten, letter, persintaazje, foltôging)."
+        "description": "OER Schema: beoardielingsformaat foar dizze toets (bgl. punten, letter, persintaazje, foltôging).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leardoel",
-        "description": "OER Schema: leardoel dat by dizze toets heart."
+        "description": "OER Schema: leardoel dat by dizze toets heart.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Namme fan de kwis",
-        "description": "Kwisnamme foar xAPI-identifikaasje yn analysesystemen."
+        "description": "Kwisnamme foar xAPI-identifikaasje yn analysesystemen.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus dêr't dizze toets foar bedoeld is."
+        "description": "OER Schema: kursus dêr't dizze toets foar bedoeld is.",
+        "property": "forCourse"
       }
     ]
   }

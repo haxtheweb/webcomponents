@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Nombre fins on comptar"
+        "title": "Nombre fins on comptar",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Abans del nombre"
+        "title": "Abans del nombre",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Després del nombre"
+        "title": "Després del nombre",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Paraules en lloc d'un nombre"
+        "title": "Separador de milers (per exemple, una coma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Què compta"
+        "title": "Paraules en lloc d'un nombre",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adreça de la història a hax.cloud (stories/ee450a19)"
+        "title": "Què compta",
+        "property": "label"
+      },
+      {
+        "title": "Adreça de la història a hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

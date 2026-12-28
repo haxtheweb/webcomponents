@@ -4,5 +4,6 @@
   "rotateRight": "Nach rechts drehen",
   "mirrorImage": "Bild spiegeln",
   "openInNewWindow": "In neuem Fenster öffnen",
-  "imageTools": "Bildwerkzeuge"
+  "imageTools": "Bildwerkzeuge",
+  "imageViewer": "Bild: Pfeiltasten verschieben, Plus und Minus zoomen"
 }

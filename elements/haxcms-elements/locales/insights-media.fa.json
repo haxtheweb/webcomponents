@@ -59,5 +59,13 @@
   "titleGeneric": "کلی",
   "titleOk": "به نظر درست است",
   "filesList": "فهرست فایل‌های سایت",
-  "inFilesList": "در فهرست فایل‌های سایت"
+  "inFilesList": "در فهرست فایل‌های سایت",
+  "rebuilding": "در حال بازسازی…",
+  "rebuildDone": "بازسازی شد. {n} صفحه تغییر کرد.",
+  "rebuildDoneOne": "بازسازی شد. ۱ صفحه تغییر کرد.",
+  "rebuildSame": "فهرست همهٔ صفحه‌ها از قبل درست بود.",
+  "rebuildFailed": "نمایه بازسازی نشد.",
+  "minutesNote": "{n} از {total} ویدیوی YouTube",
+  "minutesNotAsked": "ویدیوهای YouTube هنوز جست‌وجو نشده‌اند",
+  "noYoutube": "ویدیوی YouTube برای جست‌وجو نیست"
 }

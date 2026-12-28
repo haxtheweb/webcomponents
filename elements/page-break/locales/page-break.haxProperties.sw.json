@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Kichwa",
-        "description": "Kichwa kinachoonyeshwa kwenye mandhari na kama kichwa cha kwanza."
+        "description": "Kichwa kinachoonyeshwa kwenye mandhari na kama kichwa cha kwanza.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Aina",
         "description": "Lebo inayoonekana ya muktadha wa ukurasa.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Tafiti",
           "watch": "Tazama",
           "write": "Andika"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Lebo",
-        "description": "Orodha ya lebo zilizotenganishwa kwa koma."
+        "description": "Orodha ya lebo zilizotenganishwa kwa koma.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL ya Kiungo",
-        "description": "URL ya kuelekeza upya inayoonyeshwa badala ya maudhui ya ukurasa."
+        "description": "URL ya kuelekeza upya inayoonyeshwa badala ya maudhui ya ukurasa.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Lengo la Kiungo",
         "description": "Fungua viungo katika dirisha lile lile au dirisha jipya.",
         "options": {
           "_self": "Dirisha lile lile",
           "_blank": "Dirisha jipya"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Imechapishwa",
-        "description": "Wageni huona kurasa zilizochapishwa tu. Kuacha kuchapisha huficha ukurasa huu na kila ukurasa ulio chini yake kwa wageni, pamoja na kwenye menyu; wahariri walioingia bado wanauona."
+        "description": "Wageni huona kurasa zilizochapishwa tu. Kuacha kuchapisha huficha ukurasa huu na kila ukurasa ulio chini yake kwa wageni, pamoja na kwenye menyu; wahariri walioingia bado wanauona.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Ficha kwenye menyu",
-        "description": "Usiweke ukurasa huu kwenye menyu na urambazaji. Tofauti na kuondoa uchapishaji, ukurasa unabaki wa umma na hufunguka kwa yeyote aliye na URL yake."
+        "description": "Usiweke ukurasa huu kwenye menyu na urambazaji. Tofauti na kuondoa uchapishaji, ukurasa unabaki wa umma na hufunguka kwa yeyote aliye na URL yake.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Funga ukurasa",
-        "description": "Zuia mabadiliko kwenye ukurasa huu (maudhui, hali ya uchapishaji, kufuta) hadi ufunguliwe. Haibadilishi ni nani anayeweza kuuona."
+        "description": "Zuia mabadiliko kwenye ukurasa huu (maudhui, hali ya uchapishaji, kufuta) hadi ufunguliwe. Haibadilishi ni nani anayeweza kuuona.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Batilisha slug ya kiotomatiki",
-        "description": "Funga slug isisasishwe kiotomatiki kulingana na kichwa au mzazi."
+        "description": "Funga slug isisasishwe kiotomatiki kulingana na kichwa au mzazi.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Njia",
-        "description": "Slug ya URL ya ukurasa huu."
+        "description": "Slug ya URL ya ukurasa huu.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Maelezo",
-        "description": "Maelezo yanayotumika katika mikusanyiko na uboreshaji wa injini za utafutaji."
+        "description": "Maelezo yanayotumika katika mikusanyiko na uboreshaji wa injini za utafutaji.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Midia",
-        "description": "Midia inayowakilisha ukurasa, inayotumika katika baadhi ya mandhari na mionekano."
+        "description": "Midia inayowakilisha ukurasa, inayotumika katika baadhi ya mandhari na mionekano.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Ficha kichwa cha ukurasa",
-        "description": "Kichwa cha ukurasa kinaonyeshwa kwa chaguomsingi. Kificha wakati ukurasa unaanza na kichwa chake chenyewe, kama vile bango kuu."
-      },
-      {
-        "property": "icon",
-        "title": "Aikoni",
-        "description": "Aikoni inayohusishwa na ukurasa huu kwenye tovuti."
-      },
-      {
-        "property": "accentColor",
-        "title": "Rangi ya msisitizo",
-        "description": "Rangi inayohusishwa na ukurasa huu kwenye tovuti."
-      },
-      {
-        "property": "noderefs",
-        "title": "Maudhui yanayohusiana",
-        "description": "Kurasa zinazohusiana na ukurasa huu."
-      },
-      {
-        "property": "parent",
-        "title": "Mzazi",
-        "description": "Njia ya ukurasa mzazi."
-      },
-      {
-        "property": "imageFraming",
         "title": "Uwekaji wa bango",
-        "description": "Jinsi midia inavyokaa kwenye bango la mandhari katika kila ukubwa wa skrini, katika mandhari zinazoionyesha kama bango."
+        "description": "Jinsi midia inavyokaa kwenye bango la mandhari katika kila ukubwa wa skrini, katika mandhari zinazoionyesha kama bango.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Ficha kichwa cha ukurasa",
+        "description": "Kichwa cha ukurasa kinaonyeshwa kwa chaguomsingi. Kificha wakati ukurasa unaanza na kichwa chake chenyewe, kama vile bango kuu.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Aikoni",
+        "description": "Aikoni inayohusishwa na ukurasa huu kwenye tovuti.",
+        "property": "icon"
+      },
+      {
+        "title": "Rangi ya msisitizo",
+        "description": "Rangi inayohusishwa na ukurasa huu kwenye tovuti.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Maudhui yanayohusiana",
+        "description": "Kurasa zinazohusiana na ukurasa huu.",
+        "properties": [
+          {
+            "title": "Ukurasa",
+            "description": "Ukurasa unaohusiana.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Aina ya Huluki",
         "description": "Chaguo-msingi ni ukurasa isipowekwa vinginevyo.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Uainishaji",
           "taxonomyTerm": "Neno la uainishaji",
           "region": "Eneo"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Mandhari ya ukurasa",
-        "description": "Batilisha mandhari kwa ukurasa huu pekee."
+        "description": "Batilisha mandhari kwa ukurasa huu pekee.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Mwandishi",
-        "description": "Jina la mtumiaji wa mtu wa mwisho kubadilisha ukurasa huu."
-      },
-      {
-        "property": "description",
-        "title": "Maelezo",
-        "description": "Maelezo yanayotumika katika mikusanyiko na uboreshaji wa injini za utafutaji."
-      },
-      {
-        "property": "icon",
-        "title": "Aikoni",
-        "description": "Aikoni inayohusishwa na ukurasa huu kwenye tovuti."
-      },
-      {
-        "property": "accentColor",
-        "title": "Rangi ya msisitizo",
-        "description": "Rangi inayohusishwa na ukurasa huu kwenye tovuti."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Ficha kwenye menyu",
-        "description": "Ficha ukurasa huu kwenye menyu huku URL yake ikibaki."
-      },
-      {
-        "property": "order",
-        "title": "Mpangilio",
-        "description": "Mpangilio ukilinganishwa na kurasa ndugu."
+        "description": "Jina la mtumiaji wa mtu wa mwisho kubadilisha ukurasa huu.",
+        "property": "author"
       }
     ]
   }

@@ -149,5 +149,10 @@
   "yesterday": "ڪالهه",
   "restoreRecordedMessage": "صفحي جو نسخو بحال ٿيو: {title}، {when} وارو نسخو",
   "savedWithOtherPages": "ٻين صفحن جي تبديلين سان گڏ محفوظ ٿيو",
-  "pageNotInSite": "اهڙو صفحو جيڪو هاڻي سائيٽ ۾ ناهي"
+  "pageNotInSite": "اهڙو صفحو جيڪو هاڻي سائيٽ ۾ ناهي",
+  "opFile": "فائل ۾ تبديلي",
+  "addedWordsOne": "+1 لفظ",
+  "removedWordsOne": "−1 لفظ",
+  "addedLinesOne": "+1 سٽ",
+  "removedLinesOne": "−1 سٽ"
 }

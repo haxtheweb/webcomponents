@@ -87,5 +87,13 @@
   "remindersText": "Pangéling kanggo kaca sing ora disenggol sajroné {days} dina.",
   "remindersTextYear": "Pangéling kanggo kaca sing ora disenggol sajroné setaun.",
   "timelineDatesHint": "Saka wektu saben kaca digawé lan pungkasan diowahi",
-  "noDatedChanges": "Durung ana owahan sing ana tanggalé"
+  "noDatedChanges": "Durung ana owahan sing ana tanggalé",
+  "needsServer": "Butuh server",
+  "remindersHelp": "Lonceng ing meja kerja ngandhani sampeyan yen kaca sing diterbitake ora disimpen suwene iki.",
+  "remindLabel": "Elingake aku babagan kaca sing ora disimpen suwene",
+  "remindOff": "Ora tau",
+  "remind90": "3 sasi",
+  "remind180": "6 sasi",
+  "remind365": "Setaun",
+  "remind730": "2 taun"
 }

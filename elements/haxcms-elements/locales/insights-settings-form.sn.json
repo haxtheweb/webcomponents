@@ -1,0 +1,9 @@
+{
+  "save": "Chengeta",
+  "saving": "Kuchengetedza…",
+  "useDefaults": "Shandisa zvekutanga",
+  "saved": "Zvachengetedzwa",
+  "saveFailed": "Zvigadziriso izvi hazvina kukwanisa kuchengetwa.",
+  "wholeNumber": "{label}: nhamba yakazara kubva pa{min} kusvika pa{max}",
+  "daysOption": "Mazuva {n}"
+}

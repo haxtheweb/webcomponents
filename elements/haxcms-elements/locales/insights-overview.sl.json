@@ -56,8 +56,19 @@
   "folderFlagged": "Preveri",
   "folderFlaggedLabel": "strani, ki niso v poimenovani mapi",
   "noFolders": "Še ni strani za združevanje.",
-  "laterTitle": "Pozneje, s ponudnikom vpogledov na strežniku",
-  "laterHistory": "Shranjeni rezultati in zgodovina",
-  "laterSchedule": "Načrtovani ponovni pregledi",
-  "laterCli": "Isto poročilo iz ukazne vrstice"
+  "laterTitle": "Pozneje",
+  "laterHistory": "Pretekli pregledi",
+  "laterSchedule": "Samodejno ponovno pregledovanje",
+  "laterCli": "Isto poročilo iz ukazne vrstice",
+  "needsServer": "Potrebuje strežnik",
+  "pastScans": "Pretekli pregledi",
+  "pastScansHint": "Seštevki vsakega pregleda celotnega spletišča, eden na dan",
+  "measureScore": "Zdravje spletišča",
+  "measureFix": "Preverjanje strani: za popraviti",
+  "rescanLabel": "Preglej znova",
+  "rescanHelp": "Teče v ozadju, ko nekdo odpre spletišče za urejanje in je zadnji pregled tako star.",
+  "rescanOff": "Samo ko to zahtevam",
+  "rescanDay": "Po enem dnevu",
+  "rescanWeek": "Po enem tednu",
+  "rescanMonth": "Po 30 dneh"
 }

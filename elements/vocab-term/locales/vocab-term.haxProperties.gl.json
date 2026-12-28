@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termo",
-        "description": "A palabra ou frase na que os lectores fan clic para ver a súa definición."
+        "description": "A palabra ou frase na que os lectores fan clic para ver a súa definición.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definición",
-        "description": "Definición que se mostra ao facer clic no termo."
+        "description": "Definición que se mostra ao facer clic no termo.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Xanela emerxente",
-        "description": "Mostrar a definición nunha xanela emerxente en lugar de en liña."
+        "description": "Mostrar a definición nunha xanela emerxente en lugar de en liña.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Ligazóns",
-        "description": "Lista de ligazóns complementarias asociadas a este termo."
+        "description": "Lista de ligazóns complementarias asociadas a este termo.",
+        "properties": [
+          {
+            "title": "Título da ligazón",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

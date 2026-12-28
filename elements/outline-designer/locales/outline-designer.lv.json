@@ -138,5 +138,7 @@
   "undoAction": "Atsaukt: {action}",
   "undone": "Atsaukts: {action}",
   "unlockedPage": "Atbloķēta: {title}",
-  "withSubpages": "ar apakšlapām ({count})"
+  "withSubpages": "ar apakšlapām ({count})",
+  "pageCountOne": "1 lapa",
+  "unpublished": "Nepublicēta"
 }

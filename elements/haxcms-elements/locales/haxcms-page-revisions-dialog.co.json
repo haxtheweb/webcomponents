@@ -149,5 +149,10 @@
   "yesterday": "Eri",
   "restoreRecordedMessage": "Revisione di pagina ristabilita: {title}, a versione di {when}",
   "savedWithOtherPages": "Arregistratu inseme cù cambiamenti d'altre pagine",
-  "pageNotInSite": "Una pagina chì ùn hè più in u situ"
+  "pageNotInSite": "Una pagina chì ùn hè più in u situ",
+  "opFile": "Cambiamentu di schedariu",
+  "addedWordsOne": "+1 parolla",
+  "removedWordsOne": "−1 parolla",
+  "addedLinesOne": "+1 linea",
+  "removedLinesOne": "−1 linea"
 }

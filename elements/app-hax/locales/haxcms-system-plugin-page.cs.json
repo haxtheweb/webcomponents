@@ -36,5 +36,9 @@
   "close": "Zavřít",
   "levelInfo": "Informace",
   "levelWarn": "Upozornění",
-  "levelError": "Chyba"
+  "levelError": "Chyba",
+  "leaveTitle": "Odejít s neuloženými změnami?",
+  "leaveText": "Změny na této obrazovce nebyly uloženy.",
+  "stay": "Zůstat",
+  "discardAndLeave": "Zahodit změny"
 }

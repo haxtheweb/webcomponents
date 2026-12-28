@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pregunta",
-        "description": "Pregunta á que deben responder os usuarios."
+        "description": "Pregunta á que deben responder os usuarios.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Aleatorizar",
-        "description": "Ordenar as respostas aleatoriamente de forma dinámica."
+        "description": "Ordenar as respostas aleatoriamente de forma dinámica.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Resposta única",
-        "description": "Permitir só unha resposta."
+        "description": "Permitir só unha resposta.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Respostas"
+        "title": "Respostas",
+        "properties": [
+          {
+            "title": "Resposta",
+            "property": "label"
+          },
+          {
+            "title": "Correcta",
+            "description": "Se esta resposta é correcta.",
+            "property": "correct"
+          },
+          {
+            "title": "Imaxe",
+            "description": "Imaxe que se mostra con esta resposta.",
+            "property": "image"
+          },
+          {
+            "title": "Texto alternativo da imaxe",
+            "description": "Texto alternativo para a imaxe.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Despregable",
-        "description": "Amosa esta pregunta como unha fila que se abre e se pecha. Ao abrir unha, péchanse as outras preguntas despregables que ten ao lado."
+        "description": "Amosa esta pregunta como unha fila que se abre e se pecha. Ao abrir unha, péchanse as outras preguntas despregables que ten ao lado.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Comezar pregado",
-        "description": "Cando é despregable, comeza como unha fila pechada que só amosa a pregunta e o seu estado."
+        "description": "Cando é despregable, comeza como unha fila pechada que só amosa a pregunta e o seu estado.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato de cualificación",
-        "description": "OER Schema: formato de cualificación desta avaliación (p. ex. puntos, letra, porcentaxe, completado)."
+        "description": "OER Schema: formato de cualificación desta avaliación (p. ex. puntos, letra, porcentaxe, completado).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obxectivo de aprendizaxe",
-        "description": "OER Schema: obxectivo de aprendizaxe asociado a esta avaliación."
+        "description": "OER Schema: obxectivo de aprendizaxe asociado a esta avaliación.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome do cuestionario",
-        "description": "Nome do cuestionario usado para a identificación xAPI en sistemas de analítica."
+        "description": "Nome do cuestionario usado para a identificación xAPI en sistemas de analítica.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curso",
-        "description": "OER Schema: curso ao que se destina esta avaliación."
+        "description": "OER Schema: curso ao que se destina esta avaliación.",
+        "property": "forCourse"
       }
     ]
   }

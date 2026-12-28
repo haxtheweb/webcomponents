@@ -6,5 +6,7 @@
   "exitFullScreen": "Keluar dari layar penuh",
   "notSupported": "Sepertinya browser web Anda tidak dikonfigurasi untuk menampilkan berkas PDF. Tidak masalah, cukup",
   "notSupportedLink": "klik di sini untuk mengunduh berkas PDF.",
-  "download": "Unduh"
+  "download": "Unduh",
+  "opensOutside": "PDF ini dibuka di halamannya sendiri.",
+  "openPdf": "Buka PDF"
 }

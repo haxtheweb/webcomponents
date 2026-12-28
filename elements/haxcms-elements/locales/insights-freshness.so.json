@@ -87,5 +87,13 @@
   "remindersText": "Xasuusin bogagga aan la taaban {days} maalmood.",
   "remindersTextYear": "Xasuusin bogagga aan la taaban sannad.",
   "timelineDatesHint": "Laga bilaabo markii bog kasta la sameeyay iyo markii ugu dambaysay ee la beddelay",
-  "noDatedChanges": "Weli ma jiraan isbeddello taariikh leh"
+  "noDatedChanges": "Weli ma jiraan isbeddello taariikh leh",
+  "needsServer": "Wuxuu u baahan yahay server",
+  "remindersHelp": "Gambaleelka miiskaaga shaqada ayaa kuu sheega marka bogagga la daabacay aan la kaydin muddadan.",
+  "remindLabel": "I xusuusi bogagga aan la kaydin muddo ah",
+  "remindOff": "Marnaba",
+  "remind90": "3 bilood",
+  "remind180": "6 bilood",
+  "remind365": "Hal sano",
+  "remind730": "2 sano"
 }

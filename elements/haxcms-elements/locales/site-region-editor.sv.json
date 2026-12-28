@@ -21,5 +21,6 @@
   "demoSaved": "{region} sparad i den här demon. Inget skickas.",
   "saveFailed": "{region} sparades inte: {reason}",
   "nameRequired": "Varje innehållsdel behöver ett namn.",
-  "hiddenUnreadable": "innehåll som den här sidan inte visar kunde inte läsas för att behålla sin plats"
+  "hiddenUnreadable": "innehåll som den här sidan inte visar kunde inte läsas för att behålla sin plats",
+  "noConnection": "det gick inte att nå servern. Kontrollera anslutningen och spara igen."
 }

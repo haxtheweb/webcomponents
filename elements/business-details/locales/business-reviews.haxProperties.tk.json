@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Biznes synlary",
+    "description": "Müşderileriň aýdanlary ýanaşyk, ähli synlaryňyza baglanyşyk bilen. Biznes maglumatlary blogyna eýerýär."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sözbaşy",
+        "description": "Synlaryň ýokarsynda görkezilýär.",
+        "property": "heading"
+      }
+    ]
+  }
+}

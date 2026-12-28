@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Tipu d'intrata",
         "description": "Cumu u studiente dice cumu si trova. Tutti dui impieganu una scala da 0 à 4 (votu: F=0, D=1, C=2, B=3, A=4; umore: bassu assai=0 à eccellente=4).",
         "options": {
           "grade": "Votu in lettere",
           "mood": "Umore"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Dumanda",
-        "description": "Dumanda per u studiente. Lascia vòta per aduprà quella predefinita di u tipu d'intrata."
+        "description": "Dumanda per u studiente. Lascia vòta per aduprà quella predefinita di u tipu d'intrata.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Spinte",
-        "description": "Cummenti mostri per una gamma di risposte. Hè adupratu u primu intervallu currispundente."
+        "description": "Cummenti mostri per una gamma di risposte. Hè adupratu u primu intervallu currispundente.",
+        "properties": [
+          {
+            "title": "Valore minimu",
+            "description": "A risposta più bassa (da 0 à 4) à a quale s’applica st’incitu. Lasciate viotu per ùn avè limita inferiore.",
+            "property": "minValue"
+          },
+          {
+            "title": "Valore massimu",
+            "description": "A risposta più alta (da 0 à 4) à a quale s’applica st’incitu. Lasciate viotu per ùn avè limita superiore.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Incitu",
+            "description": "Riscontru o suggerimentu mustratu à u scularu.",
+            "property": "nudge"
+          },
+          {
+            "title": "Ligame",
+            "description": "Pagina facultativa da rivede, cum’è node/15 o un URL cumpletu.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

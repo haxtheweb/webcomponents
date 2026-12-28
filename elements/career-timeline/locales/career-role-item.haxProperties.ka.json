@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "სათაური"
+        "title": "სათაური",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "დაწყების თარიღი"
+        "title": "დაწყების თარიღი",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "დასრულების თარიღი (არასავალდებულო)"
+        "title": "დასრულების თარიღი (არასავალდებულო)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "დაკავშირებული უნარები",
-        "description": "უნარების დასამატებლად აირჩიეთ + ღილაკი"
+        "description": "უნარების დასამატებლად აირჩიეთ + ღილაკი",
+        "properties": [
+          {
+            "title": "უნარი",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

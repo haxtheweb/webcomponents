@@ -138,5 +138,7 @@
   "undoAction": "Hlehlisa: {action}",
   "undone": "Kuhlehlisiwe: {action}",
   "unlockedPage": "Kuvulwe i-{title}",
-  "withSubpages": "namakhasi angaphansi angu-{count}"
+  "withSubpages": "namakhasi angaphansi angu-{count}",
+  "pageCountOne": "Ikhasi eli-1",
+  "unpublished": "Akushicilelwe"
 }

@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Título",
-        "description": "O que os alunos devem encontrar, mostrado no cabeçalho."
+        "description": "O que os alunos devem encontrar, mostrado no cabeçalho.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Palavras",
-        "description": "As palavras a esconder. Espaços e pontuação ficam fora da grade. As palavras que não cabem são listadas durante a edição e ficam de fora para os alunos."
+        "description": "As palavras a esconder. Espaços e pontuação ficam fora da grade. As palavras que não cabem são listadas durante a edição e ficam de fora para os alunos.",
+        "properties": [
+          {
+            "title": "Palavra",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Tamanho da grade",
-        "description": "Letras por lado, de 4 a 16. Deixe vazio para caber a palavra mais longa (até 12). Mais de 12 rola para os lados em um celular."
+        "description": "Letras por lado, de 4 a 16. Deixe vazio para caber a palavra mais longa (até 12). Mais de 12 rola para os lados em um celular.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Palavras na diagonal",
-        "description": "Também esconder palavras na diagonal. Mais difícil."
+        "description": "Também esconder palavras na diagonal. Mais difícil.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Palavras de trás para frente",
-        "description": "Também esconder palavras escritas de trás para frente. Mais difícil."
+        "description": "Também esconder palavras escritas de trás para frente. Mais difícil.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Cor de destaque",
-        "description": "Cor opcional para o chip do cabeçalho, a primeira letra escolhida e o botão."
+        "description": "Cor opcional para o chip do cabeçalho, a primeira letra escolhida e o botão.",
+        "property": "accentColor"
       }
     ]
   }

@@ -6,6 +6,9 @@
   "next": "Seterusnya",
   "nextSites": "Laman seterusnya",
   "viewNextSites": "Lihat laman seterusnya dalam karusel",
+  "sitesShown": "Laman dipaparkan: {count}",
+  "sitesFailed": "Laman anda tidak dapat dimuatkan.",
+  "tryAgain": "Cuba lagi",
   "noResults": "Tiada hasil",
   "noResultsCreateNewSite": "Tiada hasil, Cipta laman baharu!",
   "noArchivedSites": "Tiada laman diarkibkan"

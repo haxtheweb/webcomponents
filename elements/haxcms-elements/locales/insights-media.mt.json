@@ -59,5 +59,13 @@
   "titleGeneric": "Ġeneriku",
   "titleOk": "Jidher OK",
   "filesList": "Il-lista tal-fajls tas-sit",
-  "inFilesList": "Fil-lista tal-fajls tas-sit"
+  "inFilesList": "Fil-lista tal-fajls tas-sit",
+  "rebuilding": "Qed jinbena mill-ġdid…",
+  "rebuildDone": "Inbena mill-ġdid. {n} paġni nbidlu.",
+  "rebuildDoneOne": "Inbena mill-ġdid. Paġna 1 inbidlet.",
+  "rebuildSame": "Il-lista ta’ kull paġna diġà kienet tajba.",
+  "rebuildFailed": "L-indiċi ma setax jinbena mill-ġdid.",
+  "minutesNote": "{n} minn {total} vidjo ta’ YouTube",
+  "minutesNotAsked": "Vidjows ta’ YouTube li għadhom ma ġewx imfittxa",
+  "noYoutube": "L-ebda vidjo ta’ YouTube x’tfittex"
 }

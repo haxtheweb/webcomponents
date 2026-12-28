@@ -101,5 +101,14 @@
   "result": "Rezulto",
   "noProblems": "Ĉiu kontrolita ekstera ligilo respondis.",
   "noOutsideToCheck": "Neniuj eksteraj ligiloj por kontroli.",
-  "linkFindingsHint": "Laŭ la ligiloj en ĉiu paĝo kaj la adresoj de la paĝoj de la retejo"
+  "linkFindingsHint": "Laŭ la ligiloj en ĉiu paĝo kaj la adresoj de la paĝoj de la retejo",
+  "needsServer": "Bezonas servilon",
+  "recheckLabel": "Rekontroli eksterajn ligilojn",
+  "recheckHelp": "Ruliĝas fone, kiam iu, kiu povas redakti ĉi tiun retejon, malfermas ĝin. Ligiloj, kiuj funkciis kaj ĉesis, montriĝas ĉe la sonorilo en la panelo.",
+  "recheckOff": "Neniam",
+  "recheck7": "Ĉiusemajne",
+  "recheck30": "Ĉiumonate",
+  "recheck90": "Ĉiun 3-an monaton",
+  "lastChecked": "Laste kontrolita {date}",
+  "stoppedOn": "Ĉesis funkcii {date}"
 }

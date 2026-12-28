@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Gulaalliin biraawzarri kun {title}f kuuse ni haqama. Fuulli olkaa'ame akkuma jirutti hafa.",
   "keptEditsDiscarded": "Gulaalliin {title} hin olkaa'amne gatame",
   "pageNotSaved": "Fuulli kun hin olkaa'amne: saarvarri olkaa'uu hin dandeenye. Gulaalliin kee biraawzara kana keessatti kuufameera.",
-  "pageNotSavedReason": "Fuulli kun hin olkaa'amne: {reason} Gulaalliin kee biraawzara kana keessatti kuufameera."
+  "pageNotSavedReason": "Fuulli kun hin olkaa'amne: {reason} Gulaalliin kee biraawzara kana keessatti kuufameera.",
+  "createdPages": "Fuulonni {count} uumamaniiru",
+  "pageMovedUp": "Fuulli ol sochoofameera",
+  "pageMovedDown": "Fuulli gadi sochoofameera",
+  "pageMovedIn": "Fuulli sadarkaa tokko gara keessaatti sochoofameera",
+  "pageMovedOut": "Fuulli sadarkaa tokko gara alaatti sochoofameera",
+  "pageMoved": "Fuulli sochoofameera",
+  "regionsNotShown": "{theme} naannoowwan kanneen hin agarsiisu: {regions}. Wanti isaan keessa jiru ni eegama, dhiyeessa isaan qabu keessattis deebi'ee mul'ata.",
+  "seeRegions": "Naannoowwan ilaali"
 }

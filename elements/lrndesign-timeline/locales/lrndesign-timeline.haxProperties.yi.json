@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "צײַטליניע־טיטל",
-        "description": "אַ טיטל פֿאַר דער צײַט־ליניע."
+        "description": "אַ טיטל פֿאַר דער צײַט־ליניע.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "צײַט־ליניע־באַשרײַבונג",
-        "description": "אָפּציאָנעלער טעקסט וואָס באַשרײַבט די צײַט־ליניע."
+        "description": "אָפּציאָנעלער טעקסט וואָס באַשרײַבט די צײַט־ליניע.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "צײַט־ליניע־געשעענישן",
-        "description": "די געשעענישן אין דער צײַט־ליניע"
+        "description": "די געשעענישן אין דער צײַט־ליניע",
+        "properties": [
+          {
+            "title": "קעפּל פֿון געשעעניש",
+            "description": "דאָס קעפּל פֿאַר דער געשעעניש.",
+            "property": "heading"
+          },
+          {
+            "title": "פּרטים פֿון געשעעניש",
+            "description": "דער הויפּט־טעקסט מיט פּרטים פֿון דער געשעעניש.",
+            "property": "details"
+          },
+          {
+            "title": "בילד פֿון געשעעניש",
+            "description": "דער וועג צום בילד.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "alt־טעקסט פֿאַרן בילד פֿון דער געשעעניש",
+            "description": "דער alt־טעקסט פֿון בילד (פֿאַר צוטריטלעכקייט).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "אַקצענט־קאָליר",
-        "description": "אַן אָפּציאָנעלער אַקצענט־קאָליר."
+        "description": "אַן אָפּציאָנעלער אַקצענט־קאָליר.",
+        "property": "accentColor"
       }
     ]
   }

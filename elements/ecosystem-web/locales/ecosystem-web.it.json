@@ -37,6 +37,7 @@
   "schema": "Contratti di schema",
   "rel": "Relazioni",
   "dragHint": "Trascina per spostare · avvicina le dita o Ctrl + scorrimento per lo zoom",
+  "tileKeys": "I tasti freccia spostano da una tessera all’altra",
   "prerelease": "Pre-release",
   "planned": "Pianificato",
   "gap": "Lacuna",

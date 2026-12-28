@@ -8,5 +8,18 @@
   "search": "Cari",
   "toggleDarkMode": "Aktifkan/nonaktifkan mode gelap",
   "pageNavigation": "Navigasi halaman",
-  "lastUpdated": "Terakhir diperbarui"
+  "lastUpdated": "Terakhir diperbarui",
+  "viewFullPhoto": "Lihat foto penuh",
+  "moreFrom": "Lainnya dari {title}",
+  "filterLinks": "Saring tautan",
+  "noMatches": "Tidak ada tautan yang cocok.",
+  "slideLeft": "Slide sebelumnya",
+  "slideRight": "Slide berikutnya",
+  "slideUp": "Naik satu tingkat",
+  "slideDown": "Turun satu tingkat",
+  "slideCount": "Slide {at} dari {of}",
+  "linkedFrom": "Ditautkan dari",
+  "linksTo": "Menautkan ke",
+  "noLinks": "Belum ada apa pun.",
+  "connections": "Koneksi"
 }

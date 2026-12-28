@@ -152,6 +152,8 @@
   "typeForQuickActions": "برای کنش‌های سریع «/» را تایپ کنید",
   "addBlockHere": "افزودن بلوک در اینجا (/)",
   "leaveEditingHint": "در حال ویرایش. Tab متن را تورفتگی می‌دهد. برای خروج از ناحیهٔ ویرایش، Esc و سپس Tab را بزنید.",
+  "blockAdded": "{block} افزوده شد",
+  "blocksAdded": "بلوک‌های افزوده‌شده: {count}",
   "uploadSuccessful": "بارگذاری موفق بود!",
   "cantHandleLinkType": "متأسفیم، HAX هنوز نمی‌داند با این نوع پیوند چه کند.",
   "pickHowToPresent": "نحوه نمایش این {type} را انتخاب کنید",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "الگوی «{title}» با ۱ فایل ذخیره شد ({where})",
   "templateSavedInWithFiles": "الگوی «{title}» با {count} فایل ذخیره شد ({where})",
   "templateSavedInWithoutFiles": "الگوی «{title}» ذخیره شد ({where})، اما فایل‌هایش نه: {message}",
-  "uploadTooLarge": "فایل {size} مگابایت است و این سایت فایل‌های تا {max} مگابایت را می‌پذیرد"
+  "uploadTooLarge": "فایل {size} مگابایت است و این سایت فایل‌های تا {max} مگابایت را می‌پذیرد",
+  "whatShouldHappenWithImages": "با این تصاویر چه شود؟",
+  "imagesDropCancelled": "تصاویر در فایل‌های سایت شما بارگذاری شدند اما در صفحه قرار نگرفتند.",
+  "noBlocksMatch": "هیچ بلوکی با «{text}» مطابقت ندارد",
+  "blocksShown": "بلوک‌های نمایش‌داده‌شده: {count}",
+  "openFolderTitle": "باز کردن پوشه",
+  "openFolder": "باز کردن پوشهٔ {name}",
+  "folderEmpty": "این پوشه خالی است. فایل‌ها را در بالا رها کنید تا اینجا بارگذاری شوند.",
+  "folderFiles": "{n} فایل",
+  "uploadToFolder": "بارگذاری در پوشه"
 }

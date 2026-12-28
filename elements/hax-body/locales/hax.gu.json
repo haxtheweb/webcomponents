@@ -152,6 +152,8 @@
   "typeForQuickActions": "ઝડપી ક્રિયાઓ માટે '/' ટાઇપ કરો",
   "addBlockHere": "અહીં બ્લૉક ઉમેરો (/)",
   "leaveEditingHint": "સંપાદન. Tab ટેક્સ્ટને અંદર ખસેડે છે. સંપાદન વિસ્તાર છોડવા માટે Escape દબાવો, પછી Tab.",
+  "blockAdded": "{block} ઉમેર્યું",
+  "blocksAdded": "ઉમેરેલા બ્લોક્સ: {count}",
   "uploadSuccessful": "અપલોડ સફળ!",
   "cantHandleLinkType": "માફ કરશો, HAX ને હજુ તે પ્રકારની લિંક કેવી રીતે સંભાળવી તે ખબર નથી.",
   "pickHowToPresent": "આ {type} કેવી રીતે પ્રસ્તુત કરવું તે પસંદ કરો",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "ટેમ્પ્લેટ \"{title}\" 1 ફાઇલ સાથે સાચવ્યું ({where})",
   "templateSavedInWithFiles": "ટેમ્પ્લેટ \"{title}\" {count} ફાઇલો સાથે સાચવ્યું ({where})",
   "templateSavedInWithoutFiles": "ટેમ્પ્લેટ \"{title}\" સાચવ્યું ({where}), પણ તેની ફાઇલો નહીં: {message}",
-  "uploadTooLarge": "ફાઇલ {size} MB છે, અને આ સાઇટ {max} MB સુધીની ફાઇલો સ્વીકારે છે"
+  "uploadTooLarge": "ફાઇલ {size} MB છે, અને આ સાઇટ {max} MB સુધીની ફાઇલો સ્વીકારે છે",
+  "whatShouldHappenWithImages": "આ છબીઓનું શું કરવું?",
+  "imagesDropCancelled": "છબીઓ તમારી સાઇટની ફાઇલોમાં અપલોડ થઈ, પણ પાના પર મુકાઈ નથી.",
+  "noBlocksMatch": "“{text}” સાથે કોઈ બ્લૉક મેળ ખાતો નથી",
+  "blocksShown": "બતાવેલા બ્લોક્સ: {count}",
+  "openFolderTitle": "ફોલ્ડર ખોલો",
+  "openFolder": "{name} ફોલ્ડર ખોલો",
+  "folderEmpty": "આ ફોલ્ડર ખાલી છે. અહીં અપલોડ કરવા ઉપર ફાઇલો છોડો.",
+  "folderFiles": "{n} ફાઇલો",
+  "uploadToFolder": "ફોલ્ડરમાં અપલોડ કરો"
 }

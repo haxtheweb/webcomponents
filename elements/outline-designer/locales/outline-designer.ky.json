@@ -138,5 +138,7 @@
   "undoAction": "Кайтаруу: {action}",
   "undone": "Кайтарылды: {action}",
   "unlockedPage": "{title} кулпусу ачылды",
-  "withSubpages": "{count} ички барагы менен"
+  "withSubpages": "{count} ички барагы менен",
+  "pageCountOne": "1 барак",
+  "unpublished": "Жарыяланбаган"
 }

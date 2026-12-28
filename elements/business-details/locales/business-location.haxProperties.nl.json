@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Bedrijfslocatie",
+    "description": "Het adres, een routelink en een kaart. Volgt het blok Bedrijfsgegevens."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kop",
+        "description": "Wordt boven het adres getoond.",
+        "property": "heading"
+      },
+      {
+        "title": "Kaart weglaten",
+        "description": "Toon alleen het adres en de routebeschrijving.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

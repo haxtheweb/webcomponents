@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL de la ressource",
-        "description": "Adresse de la page web à intégrer."
+        "description": "Adresse de la page web à intégrer.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Hauteur",
-        "description": "Hauteur de la page intégrée."
+        "description": "Hauteur de la page intégrée.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Largeur",
-        "description": "Largeur de la page intégrée."
+        "description": "Largeur de la page intégrée.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fichier du fournisseur de labs",
+        "description": "Pour un lab dans le navigateur : le fichier du fournisseur, une adresse se terminant par /.well-known/lab-supplier.json. Utilisez ensuite « Vérifier les labs » dans le bloc pour en choisir un. Les apprenants voient ce dont le lab a besoin et le démarrent eux-mêmes.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Rempli quand vous choisissez un lab dans le bloc.",
+        "property": "lab"
+      },
+      {
+        "title": "Version du lab",
+        "description": "Garder le lab à une version donnée, par exemple 1.2.0. Laissez vide pour sa version actuelle.",
+        "property": "version"
+      },
+      {
         "title": "Autoriser les formulaires",
-        "description": "Permettre à la page intégrée d'envoyer des formulaires."
+        "description": "Permettre à la page intégrée d'envoyer des formulaires.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Autoriser les fenêtres pop-up",
-        "description": "Permettre à la page intégrée d'ouvrir des pop-ups et de nouveaux onglets."
+        "description": "Permettre à la page intégrée d'ouvrir des pop-ups et de nouveaux onglets.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Autoriser les boîtes de dialogue",
-        "description": "Permettre à la page intégrée d'afficher des boîtes d'alerte, de confirmation et d'impression."
+        "description": "Permettre à la page intégrée d'afficher des boîtes d'alerte, de confirmation et d'impression.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Autoriser les téléchargements",
-        "description": "Permettre à la page intégrée de télécharger des fichiers."
+        "description": "Permettre à la page intégrée de télécharger des fichiers.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Autoriser les applications de cet ordinateur",
-        "description": "Permettre à la page intégrée de demander l'accès à des applications sur l'ordinateur ou le réseau du visiteur, comme une IA locale. Le navigateur demande d'abord au visiteur."
+        "description": "Permettre à la page intégrée de demander l'accès à des applications sur l'ordinateur ou le réseau du visiteur, comme une IA locale. Le navigateur demande d'abord au visiteur.",
+        "property": "localNetwork"
       }
     ]
   }

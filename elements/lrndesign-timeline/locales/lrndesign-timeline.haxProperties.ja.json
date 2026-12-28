@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "タイムラインのタイトル",
-        "description": "タイムラインのタイトル。"
+        "description": "タイムラインのタイトル。",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "タイムラインの説明",
-        "description": "タイムラインを説明する任意のテキスト。"
+        "description": "タイムラインを説明する任意のテキスト。",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "タイムラインの出来事",
-        "description": "タイムラインのイベント"
+        "description": "タイムラインのイベント",
+        "properties": [
+          {
+            "title": "出来事の見出し",
+            "description": "出来事の見出しです。",
+            "property": "heading"
+          },
+          {
+            "title": "出来事の詳細",
+            "description": "出来事の詳細を書く本文です。",
+            "property": "details"
+          },
+          {
+            "title": "出来事の画像",
+            "description": "画像のパスです。",
+            "property": "imagesrc"
+          },
+          {
+            "title": "出来事の画像の代替テキスト",
+            "description": "画像の代替テキストです（アクセシビリティ用）。",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "アクセントカラー",
-        "description": "任意のアクセントカラー。"
+        "description": "任意のアクセントカラー。",
+        "property": "accentColor"
       }
     ]
   }

@@ -59,5 +59,13 @@
   "titleGeneric": "Cyffredinol",
   "titleOk": "Yn edrych yn iawn",
   "filesList": "Rhestr ffeiliau'r wefan",
-  "inFilesList": "Yn rhestr ffeiliau'r wefan"
+  "inFilesList": "Yn rhestr ffeiliau'r wefan",
+  "rebuilding": "Yn ailadeiladu…",
+  "rebuildDone": "Wedi'i ailadeiladu. Newidiwyd {n} tudalen.",
+  "rebuildDoneOne": "Wedi'i ailadeiladu. Newidiwyd 1 dudalen.",
+  "rebuildSame": "Roedd rhestr pob tudalen eisoes yn gywir.",
+  "rebuildFailed": "Doedd dim modd ailadeiladu'r mynegai.",
+  "minutesNote": "{n} o {total} fideo YouTube",
+  "minutesNotAsked": "Fideos YouTube heb eu chwilio eto",
+  "noYoutube": "Dim fideos YouTube i'w chwilio"
 }

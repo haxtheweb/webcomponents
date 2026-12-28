@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Tirada loo tirinayo"
+        "title": "Tirada loo tirinayo",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Tirada ka hor"
+        "title": "Tirada ka hor",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Tirada kadib"
+        "title": "Tirada kadib",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Erayo halkii tiro"
+        "title": "Kala-soocaha kumanaanka (tusaale ahaan hakad)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Waxa ay tiriso"
+        "title": "Erayo halkii tiro",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Cinwaanka sheekada ee hax.cloud (stories/ee450a19)"
+        "title": "Waxa ay tiriso",
+        "property": "label"
+      },
+      {
+        "title": "Cinwaanka sheekada ee hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

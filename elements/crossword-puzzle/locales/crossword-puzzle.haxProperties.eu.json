@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Izenburua",
-        "description": "Gurutzegramaren gainean erakusten den izenburua edo galdera."
+        "description": "Gurutzegramaren gainean erakusten den izenburua edo galdera.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Hitzak",
-        "description": "Hitz bakoitza eta haren pista. Sareta zerrenda honetatik sortzen da: hitzik luzeena lehenik kokatzen da eta besteek letra partekatuetan gurutzatzen dute."
+        "description": "Hitz bakoitza eta haren pista. Sareta zerrenda honetatik sortzen da: hitzik luzeena lehenik kokatzen da eta besteek letra partekatuetan gurutzatzen dute.",
+        "properties": [
+          {
+            "title": "Hitza",
+            "description": "Erantzuna. Zuriuneak eta puntuazioa saretatik kanpo uzten dira.",
+            "property": "label"
+          },
+          {
+            "title": "Arrastoa",
+            "description": "Ikasleek hitza asmatzeko irakurtzen dutena.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Saiakerak",
-        "description": "Zenbat aldiz egiazta dezakeen ikasle batek. 0k mugagabea esan nahi du."
+        "description": "Zenbat aldiz egiazta dezakeen ikasle batek. 0k mugagabea esan nahi du.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Azentu-kolorea",
-        "description": "Aukerako kolorea goiburuko txartelerako, hitz aktiborako eta ekintza-botoietarako."
+        "description": "Aukerako kolorea goiburuko txartelerako, hitz aktiborako eta ekintza-botoietarako.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Tolesgarria",
-        "description": "Erakutsi gurutzegrama hau ireki eta ixten den errenkada gisa. Bat irekitzeak ondoko beste galdera tolesgarriak ixten ditu."
+        "description": "Erakutsi gurutzegrama hau ireki eta ixten den errenkada gisa. Bat irekitzeak ondoko beste galdera tolesgarriak ixten ditu.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Hasi tolestuta",
-        "description": "Tolesgarria denean, hasi izenburua eta haren egoera soilik erakusten dituen errenkada itxi gisa."
+        "description": "Tolesgarria denean, hasi izenburua eta haren egoera soilik erakusten dituen errenkada itxi gisa.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Kalifikazio-formatua",
-        "description": "OER Schema: ebaluazio honen kalifikazio-formatua (adib. puntuak, letra, ehunekoa, osaketa)."
+        "description": "OER Schema: ebaluazio honen kalifikazio-formatua (adib. puntuak, letra, ehunekoa, osaketa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ikaskuntza-helburua",
-        "description": "OER Schema: ebaluazio honekin lotutako ikaskuntza-helburua."
+        "description": "OER Schema: ebaluazio honekin lotutako ikaskuntza-helburua.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Galdetegiaren izena",
-        "description": "Analitika-sistemetan xAPI identifikaziorako erabiltzen den galdetegiaren izena."
+        "description": "Analitika-sistemetan xAPI identifikaziorako erabiltzen den galdetegiaren izena.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ikastaroa",
-        "description": "OER Schema: ebaluazio hau zein ikastarorentzat den."
+        "description": "OER Schema: ebaluazio hau zein ikastarorentzat den.",
+        "property": "forCourse"
       }
     ]
   }

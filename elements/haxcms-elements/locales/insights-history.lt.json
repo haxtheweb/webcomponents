@@ -1,0 +1,11 @@
+{
+  "noScans": "Išsaugotų skenavimų dar nėra. Nuskaitykite visą svetainę, kad išsaugotumėte pirmąjį.",
+  "oneScan": "Pirmasis skenavimas išsaugotas {date}. Pokyčiai rodomi po skenavimo kitą dieną.",
+  "since": "nuo {date}",
+  "noChange": "Be pokyčių",
+  "better": "geriau",
+  "worse": "blogiau",
+  "table": "Visi išsaugoti skenavimai",
+  "tableRecent": "Paskutiniai išsaugoti skenavimai: {n}",
+  "date": "Data"
+}

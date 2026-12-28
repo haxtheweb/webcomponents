@@ -152,6 +152,8 @@
   "typeForQuickActions": "Skriv '/' for hurtige handlinger",
   "addBlockHere": "Tilføj en blok her (/)",
   "leaveEditingHint": "Redigering. Tab indrykker tekst. For at forlade redigeringsområdet skal du trykke på Escape og derefter Tab.",
+  "blockAdded": "{block} tilføjet",
+  "blocksAdded": "Tilføjede blokke: {count}",
   "uploadSuccessful": "Upload fuldført!",
   "cantHandleLinkType": "Beklager, HAX ved endnu ikke, hvordan den type link skal håndteres.",
   "pickHowToPresent": "Vælg, hvordan denne {type} skal vises",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Skabelonen \"{title}\" er gemt med 1 fil ({where})",
   "templateSavedInWithFiles": "Skabelonen \"{title}\" er gemt med {count} filer ({where})",
   "templateSavedInWithoutFiles": "Skabelonen \"{title}\" er gemt ({where}), men ikke dens filer: {message}",
-  "uploadTooLarge": "filen er {size} MB, og dette websted modtager filer på op til {max} MB"
+  "uploadTooLarge": "filen er {size} MB, og dette websted modtager filer på op til {max} MB",
+  "whatShouldHappenWithImages": "Hvad skal der ske med disse billeder?",
+  "imagesDropCancelled": "Billederne blev uploadet til webstedets filer, men ikke placeret på siden.",
+  "noBlocksMatch": "Ingen blokke matcher ”{text}”",
+  "blocksShown": "Viste blokke: {count}",
+  "openFolderTitle": "Åbn mappe",
+  "openFolder": "Åbn mappen {name}",
+  "folderEmpty": "Denne mappe er tom. Slip filer ovenfor for at uploade dem hertil.",
+  "folderFiles": "{n} filer",
+  "uploadToFolder": "Upload til mappe"
 }

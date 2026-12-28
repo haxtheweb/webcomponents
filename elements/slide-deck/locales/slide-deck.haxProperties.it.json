@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifest della presentazione",
-        "description": "Trascina un file .pptx e verrà convertito automaticamente in una presentazione. Il campo viene impostato sul percorso del deck.json risultante."
+        "description": "Trascina un file .pptx e verrà convertito automaticamente in una presentazione. Il campo viene impostato sul percorso del deck.json risultante.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narrazione",
-        "description": "Registra o carica ciò che dici su ogni diapositiva, con un file di sottotitoli WebVTT facoltativo. Lascia vuota una diapositiva se si spiega da sola."
+        "description": "Registra o carica ciò che dici su ogni diapositiva, con un file di sottotitoli WebVTT facoltativo. Lascia vuota una diapositiva se si spiega da sola.",
+        "properties": [
+          {
+            "title": "Diapositiva",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "Registralo qui o carica un mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "File dei sottotitoli (WebVTT)",
+            "description": "Facoltativo: sottotitoli sincronizzati da un file .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Secondi sulle diapositive senza narrazione",
-        "description": "Per quanto resta visibile una diapositiva senza registrazione durante la riproduzione della lezione. 10 se vuoto."
+        "description": "Per quanto resta visibile una diapositiva senza registrazione durante la riproduzione della lezione. 10 se vuoto.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Layout della narrazione",
         "description": "Dove si trova il lettore della narrazione: sotto la diapositiva, o accanto su schermi larghi e a schermo intero. Chi studia può cambiarlo da Layout.",
         "options": {
           "below": "Sotto la diapositiva",
           "side": "Accanto alla diapositiva"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID della presentazione",
-        "description": "Necessario solo quando una pagina contiene più di una presentazione, così i link alle diapositive restano distinti"
+        "description": "Necessario solo quando una pagina contiene più di una presentazione, così i link alle diapositive restano distinti",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Consenti il download",
-        "description": "Mostra un pulsante per scaricare il file PowerPoint originale nei controlli del lettore"
+        "description": "Mostra un pulsante per scaricare il file PowerPoint originale nei controlli del lettore",
+        "property": "downloadable"
       }
     ]
   }

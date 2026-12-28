@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Titel vist i temaet og som første overskrift."
+        "description": "Titel vist i temaet og som første overskrift.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Type",
         "description": "Visuel kontekstetiket for siden.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Undersøg",
           "watch": "Se",
           "write": "Skriv"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tags",
-        "description": "Kommasepareret liste over tags."
+        "description": "Kommasepareret liste over tags.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Link-URL",
-        "description": "Omdirigerings-URL, der vises i stedet for sidens indhold."
+        "description": "Omdirigerings-URL, der vises i stedet for sidens indhold.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Linkmål",
         "description": "Åbn links i samme vindue eller i et nyt vindue.",
         "options": {
           "_self": "Samme vindue",
           "_blank": "Nyt vindue"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Udgivet",
-        "description": "Besøgende ser kun udgivne sider. Hvis du ophæver udgivelsen, skjules denne side og alle sider under den for besøgende, også i menuer; redaktører, der er logget ind, kan stadig se dem."
+        "description": "Besøgende ser kun udgivne sider. Hvis du ophæver udgivelsen, skjules denne side og alle sider under den for besøgende, også i menuer; redaktører, der er logget ind, kan stadig se dem.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Skjul i menu",
-        "description": "Udelad denne side fra menuer og navigation. Modsat afpublicering forbliver siden offentlig og kan åbnes af alle med dens URL."
+        "description": "Udelad denne side fra menuer og navigation. Modsat afpublicering forbliver siden offentlig og kan åbnes af alle med dens URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Lås side",
-        "description": "Stop ændringer af denne side (indhold, udgivelsesstatus, sletning), indtil den låses op. Det ændrer ikke, hvem der kan se den."
+        "description": "Stop ændringer af denne side (indhold, udgivelsesstatus, sletning), indtil den låses op. Det ændrer ikke, hvem der kan se den.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Tilsidesæt automatisk slug",
-        "description": "Lås sluggen mod automatiske opdateringer baseret på titel eller overordnet side."
+        "description": "Lås sluggen mod automatiske opdateringer baseret på titel eller overordnet side.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Sti",
-        "description": "URL-slug for denne side."
+        "description": "URL-slug for denne side.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Beskrivelse",
-        "description": "Beskrivelse brugt i samlinger og søgemaskineoptimering."
+        "description": "Beskrivelse brugt i samlinger og søgemaskineoptimering.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Medier",
-        "description": "Medier, der repræsenterer siden, og som bruges i nogle temaer og visninger."
+        "description": "Medier, der repræsenterer siden, og som bruges i nogle temaer og visninger.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Skjul sidetitel",
-        "description": "Sidetitlen vises som standard. Skjul den, når siden starter med sin egen overskrift, f.eks. en hero."
-      },
-      {
-        "property": "icon",
-        "title": "Ikon",
-        "description": "Ikon knyttet til denne side på webstedet."
-      },
-      {
-        "property": "accentColor",
-        "title": "Accentfarve",
-        "description": "Farve knyttet til denne side på webstedet."
-      },
-      {
-        "property": "noderefs",
-        "title": "Relateret indhold",
-        "description": "Sider relateret til denne side."
-      },
-      {
-        "property": "parent",
-        "title": "Overordnet",
-        "description": "Sti til den overordnede side."
-      },
-      {
-        "property": "imageFraming",
         "title": "Bannerudsnit",
-        "description": "Hvordan mediet placeres i temaets banner ved hver skærmstørrelse, i temaer der viser det som banner."
+        "description": "Hvordan mediet placeres i temaets banner ved hver skærmstørrelse, i temaer der viser det som banner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Skjul sidetitel",
+        "description": "Sidetitlen vises som standard. Skjul den, når siden starter med sin egen overskrift, f.eks. en hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikon",
+        "description": "Ikon knyttet til denne side på webstedet.",
+        "property": "icon"
+      },
+      {
+        "title": "Accentfarve",
+        "description": "Farve knyttet til denne side på webstedet.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Relateret indhold",
+        "description": "Sider relateret til denne side.",
+        "properties": [
+          {
+            "title": "Side",
+            "description": "Relateret side.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Enhedstype",
         "description": "Er som standard side, medmindre andet er angivet.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomi",
           "taxonomyTerm": "Taksonomiterm",
           "region": "Område"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Sidetema",
-        "description": "Tilsidesæt temaet kun for denne side."
+        "description": "Tilsidesæt temaet kun for denne side.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Forfatter",
-        "description": "Brugernavn på den person, der sidst ændrede denne side."
-      },
-      {
-        "property": "description",
-        "title": "Beskrivelse",
-        "description": "Beskrivelse brugt i samlinger og til søgemaskineoptimering."
-      },
-      {
-        "property": "icon",
-        "title": "Ikon",
-        "description": "Ikon, der er knyttet til denne side på webstedet."
-      },
-      {
-        "property": "accentColor",
-        "title": "Accentfarve",
-        "description": "Farve, der er knyttet til denne side på webstedet."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Skjul i menu",
-        "description": "Skjul denne side i menuer, men behold dens URL."
-      },
-      {
-        "property": "order",
-        "title": "Rækkefølge",
-        "description": "Rækkefølge i forhold til sideordnede sider."
+        "description": "Brugernavn på den person, der sidst ændrede denne side.",
+        "property": "author"
       }
     ]
   }

@@ -59,5 +59,13 @@
   "titleGeneric": "כללית",
   "titleOk": "נראה תקין",
   "filesList": "רשימת הקבצים של האתר",
-  "inFilesList": "ברשימת הקבצים של האתר"
+  "inFilesList": "ברשימת הקבצים של האתר",
+  "rebuilding": "בונה מחדש…",
+  "rebuildDone": "נבנה מחדש. {n} דפים השתנו.",
+  "rebuildDoneOne": "נבנה מחדש. דף אחד השתנה.",
+  "rebuildSame": "הרשימה של כל דף כבר הייתה נכונה.",
+  "rebuildFailed": "לא ניתן היה לבנות מחדש את האינדקס.",
+  "minutesNote": "{n} מתוך {total} סרטוני YouTube",
+  "minutesNotAsked": "סרטוני YouTube עדיין לא אותרו",
+  "noYoutube": "אין סרטוני YouTube לאיתור"
 }

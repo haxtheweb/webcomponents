@@ -1,0 +1,15 @@
+{
+  "hours": "Giờ mở cửa",
+  "visit": "Ghé thăm",
+  "contact": "Liên hệ",
+  "openUntil": "Mở cửa đến {time}",
+  "opensToday": "Đóng cửa, mở lúc {time}",
+  "opensTomorrow": "Đóng cửa, mở lúc {time} ngày mai",
+  "opensOn": "Đóng cửa, mở lúc {time} {day}",
+  "closed": "Đóng cửa",
+  "getDirections": "Chỉ đường",
+  "mapOf": "Bản đồ của {place}",
+  "nothingYet": "Thêm khối Thông tin doanh nghiệp vào trang này hoặc vào chân trang, thông tin sẽ hiện ở đây.",
+  "readReviews": "Đọc đánh giá về chúng tôi",
+  "readReviewsOn": "Đọc đánh giá về chúng tôi trên {site}"
+}

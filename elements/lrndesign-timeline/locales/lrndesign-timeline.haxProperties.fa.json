@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "عنوان خط زمانی",
-        "description": "عنوانی برای خط زمانی."
+        "description": "عنوانی برای خط زمانی.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "توضیحات خط زمانی",
-        "description": "متن اختیاری در توصیف خط زمانی."
+        "description": "متن اختیاری در توصیف خط زمانی.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "رویدادهای خط زمانی",
-        "description": "رویدادهای خط زمانی"
+        "description": "رویدادهای خط زمانی",
+        "properties": [
+          {
+            "title": "عنوان رویداد",
+            "description": "عنوان رویداد.",
+            "property": "heading"
+          },
+          {
+            "title": "جزئیات رویداد",
+            "description": "متن اصلی همراه با جزئیات رویداد.",
+            "property": "details"
+          },
+          {
+            "title": "تصویر رویداد",
+            "description": "مسیر تصویر.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "متن جایگزین تصویر رویداد",
+            "description": "متن جایگزین تصویر (برای دسترس‌پذیری).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "رنگ تأکیدی",
-        "description": "رنگ تأکیدی اختیاری."
+        "description": "رنگ تأکیدی اختیاری.",
+        "property": "accentColor"
       }
     ]
   }

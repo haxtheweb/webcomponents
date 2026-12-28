@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Bedriuwsgegevens",
+    "description": "Iepeningstiden, adres, telefoan en bestelkeppeling fan in lyts bedriuw. Set it ien kear yn de foettekst en it stiet op elke side."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Bedriuwsnamme",
+        "description": "De namme op it útheakboerd.",
+        "property": "name"
+      },
+      {
+        "title": "Soarte bedriuw",
+        "description": "Fertelt sykmasines wat it is.",
+        "options": {
+          "LocalBusiness": "Pleatslik bedriuw",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Kafee of kofjehûs",
+          "Bakery": "Bakkerij",
+          "BarOrPub": "Bar of pub",
+          "Store": "Winkel",
+          "HairSalon": "Kapsalon of barbier",
+          "AutoRepair": "Autogaraazje",
+          "ExerciseGym": "Sportskoalle of studio",
+          "HomeAndConstructionBusiness": "Tsjinsten oan hûs",
+          "ProfessionalService": "Saaklike tsjinstferliening"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Iepeningstiden",
+        "description": "Dagen, dan tiden, mei in puntkomma tusken de items: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Brûk in komma foar twa iepeningen op ien dei.",
+        "property": "hours"
+      },
+      {
+        "title": "Tiidsône",
+        "description": "Wêr't de iepeningstiden jilde, lykas America/New_York. Wurdt brûkt om te sizzen oft it no iepen is.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefoan",
+        "description": "Wurdt toand sa't it skreaun is, en bellet as der op tikke wurdt.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mail",
+        "description": "In adres dêr't minsken nei skriuwe kinne.",
+        "property": "email"
+      },
+      {
+        "title": "Strjitte en húsnûmer",
+        "description": "Nûmer en strjitte.",
+        "property": "street"
+      },
+      {
+        "title": "Plak",
+        "description": "Doarp of stêd.",
+        "property": "city"
+      },
+      {
+        "title": "Steat of provinsje",
+        "description": "Sa't it op post skreaun wurdt.",
+        "property": "region"
+      },
+      {
+        "title": "Postkoade",
+        "description": "ZIP- of postkoade.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Keppeling om te bestellen of te reservearjen",
+        "description": "Wêr't minsken bestelle, reservearje of boeke.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Tekst fan de bestelknop",
+        "description": "Lykas Online bestelle of Reservearje in tafel.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Keppeling nei resinsjes",
+        "description": "Wêr't minsken resinsjes oer jo lêze en efterlitte, lykas jo side op Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Resinsjewebstek",
+        "description": "Hoe't dy webstek hjit, lykas Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

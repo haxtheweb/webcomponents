@@ -8,5 +8,18 @@
   "search": "Qidirish",
   "toggleDarkMode": "Tungi rejimni almashtirish",
   "pageNavigation": "Sahifa navigatsiyasi",
-  "lastUpdated": "Oxirgi yangilanish"
+  "lastUpdated": "Oxirgi yangilanish",
+  "viewFullPhoto": "Toʻliq suratni koʻrish",
+  "moreFrom": "{title} dan koʻproq",
+  "filterLinks": "Havolalarni saralash",
+  "noMatches": "Mos havola yoʻq.",
+  "slideLeft": "Oldingi slayd",
+  "slideRight": "Keyingi slayd",
+  "slideUp": "Bir daraja yuqoriga",
+  "slideDown": "Bir daraja pastga",
+  "slideCount": "Slayd {at} / {of}",
+  "linkedFrom": "Bu yerga havola berganlar",
+  "linksTo": "Havola beradi",
+  "noLinks": "Hali hech narsa yoʻq.",
+  "connections": "Aloqalar"
 }

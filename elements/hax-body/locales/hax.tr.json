@@ -152,6 +152,8 @@
   "typeForQuickActions": "Hızlı eylemler için '/' yazın",
   "addBlockHere": "Buraya blok ekle (/)",
   "leaveEditingHint": "Düzenleniyor. Tab metni girintiler. Düzenleme alanından çıkmak için Escape'e, ardından Tab'a basın.",
+  "blockAdded": "{block} eklendi",
+  "blocksAdded": "Eklenen blok: {count}",
   "uploadSuccessful": "Yükleme başarılı!",
   "cantHandleLinkType": "Üzgünüz, HAX bu tür bir bağlantıyı nasıl işleyeceğini henüz bilmiyor.",
   "pickHowToPresent": "Bu {type} öğesinin nasıl sunulacağını seçin",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "\"{title}\" şablonu 1 dosyayla kaydedildi ({where})",
   "templateSavedInWithFiles": "\"{title}\" şablonu {count} dosyayla kaydedildi ({where})",
   "templateSavedInWithoutFiles": "\"{title}\" şablonu kaydedildi ({where}), ancak dosyaları kaydedilmedi: {message}",
-  "uploadTooLarge": "dosya {size} MB, bu site ise en fazla {max} MB dosya kabul ediyor"
+  "uploadTooLarge": "dosya {size} MB, bu site ise en fazla {max} MB dosya kabul ediyor",
+  "whatShouldHappenWithImages": "Bu görsellerle ne yapılsın?",
+  "imagesDropCancelled": "Görseller site dosyalarınıza yüklendi ancak sayfaya yerleştirilmedi.",
+  "noBlocksMatch": "“{text}” ile eşleşen blok yok",
+  "blocksShown": "Gösterilen blok: {count}",
+  "openFolderTitle": "Klasörü aç",
+  "openFolder": "{name} klasörünü aç",
+  "folderEmpty": "Bu klasör boş. Yüklemek için dosyaları yukarıya bırakın.",
+  "folderFiles": "{n} dosya",
+  "uploadToFolder": "Klasöre yükle"
 }

@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Ìbéèrè",
-        "description": "Ìbéèrè tí àwọn olùlò yóò dáhùn."
+        "description": "Ìbéèrè tí àwọn olùlò yóò dáhùn.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Àwọn Ìdáhùn Tí Ó Ṣeé Ṣe"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Orúkọ ìdánwò kékeré náà",
-        "description": "Orúkọ ìdánwò kékeré tí a fi ránṣẹ́ fún lílò ní àwọn àyíká tí xAPI ń darí láti dá ẹyọ yìí mọ̀"
+        "title": "Àwọn Ìdáhùn Tí Ó Ṣeé Ṣe",
+        "properties": [
+          {
+            "title": "Ìdáhùn",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Tó ṣeé ká",
-        "description": "Fi ìbéèrè yìí hàn bí ìlà tó ń ṣí tó sì ń padé. Ṣíṣí ọ̀kan yóò pa àwọn ìbéèrè míì tó ṣeé ká tó wà lẹ́gbẹ̀ẹ́ rẹ̀."
-      },
-      {
-        "property": "collapsed",
-        "title": "Bẹ̀rẹ̀ ní ká",
-        "description": "Nígbà tó bá ṣeé ká, bẹ̀rẹ̀ bí ìlà tí a ti pa tó ń fi ìbéèrè àti ipò rẹ̀ nìkan hàn."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Fi àwọn ìdáhùn pamọ́ nínú ojú-ìwé",
-        "description": "Fún ìdánrawò nìkan. Ó ń fi ìdáhùn kọ̀ọ̀kan pamọ́ gẹ́gẹ́ bí hash kí ó má baà sí nínú orísun ojú-ìwé. Àwọn akẹ́kọ̀ọ́ ṣì lè fojú díwọ̀n ìdáhùn láti inú àkójọ kékeré, nítorí náà má ṣe lo èyí fún iṣẹ́ tí a ń fún ní máàkì láé. Àwọn ìdáhùn tí a fi pamọ́ ń hàn bí àmì kékeré nínú olóòtú; tẹ ìdáhùn tuntun láti rọ́pò ọ̀kan."
+        "description": "Fún ìdánrawò nìkan. Ó ń fi ìdáhùn kọ̀ọ̀kan pamọ́ gẹ́gẹ́ bí hash kí ó má baà sí nínú orísun ojú-ìwé. Àwọn akẹ́kọ̀ọ́ ṣì lè fojú díwọ̀n ìdáhùn láti inú àkójọ kékeré, nítorí náà má ṣe lo èyí fún iṣẹ́ tí a ń fún ní máàkì láé. Àwọn ìdáhùn tí a fi pamọ́ ń hàn bí àmì kékeré nínú olóòtú; tẹ ìdáhùn tuntun láti rọ́pò ọ̀kan.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Tó ṣeé ká",
+        "description": "Fi ìbéèrè yìí hàn bí ìlà tó ń ṣí tó sì ń padé. Ṣíṣí ọ̀kan yóò pa àwọn ìbéèrè míì tó ṣeé ká tó wà lẹ́gbẹ̀ẹ́ rẹ̀.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Bẹ̀rẹ̀ ní ká",
+        "description": "Nígbà tó bá ṣeé ká, bẹ̀rẹ̀ bí ìlà tí a ti pa tó ń fi ìbéèrè àti ipò rẹ̀ nìkan hàn.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Orúkọ ìdánwò kékeré náà",
+        "description": "Orúkọ ìdánwò kékeré tí a fi ránṣẹ́ fún lílò ní àwọn àyíká tí xAPI ń darí láti dá ẹyọ yìí mọ̀",
+        "property": "quizName"
       }
     ]
   }

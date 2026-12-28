@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pregunta",
-        "description": "Encabezado de la pregunta."
+        "description": "Encabezado de la pregunta.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Diseño",
         "description": "Lista: respuestas apiladas en filas. Tarjetas de imagen: una fila de tarjetas que se ajusta, cada una con su imagen y botones para mover antes / después.",
         "options": {
           "": "Lista",
           "cards": "Tarjetas de imagen"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Respuestas",
-        "description": "El orden de las respuestas define la secuencia correcta."
+        "description": "El orden de las respuestas define la secuencia correcta.",
+        "properties": [
+          {
+            "title": "Respuesta",
+            "property": "label"
+          },
+          {
+            "title": "Imagen",
+            "description": "Imagen que se muestra con esta respuesta.",
+            "property": "image"
+          },
+          {
+            "title": "Texto alternativo de la imagen",
+            "description": "Texto alternativo de la imagen.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Plegable",
-        "description": "Muestra esta pregunta como una fila que se abre y se cierra. Al abrir una, se cierran las demás preguntas plegables que tiene al lado."
+        "description": "Muestra esta pregunta como una fila que se abre y se cierra. Al abrir una, se cierran las demás preguntas plegables que tiene al lado.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Iniciar plegado",
-        "description": "Si es plegable, comienza como una fila cerrada que solo muestra la pregunta y su estado."
+        "description": "Si es plegable, comienza como una fila cerrada que solo muestra la pregunta y su estado.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato de calificación",
-        "description": "OER Schema: formato de calificación de esta evaluación (p. ej., puntos, letra, porcentaje, finalización)."
+        "description": "OER Schema: formato de calificación de esta evaluación (p. ej., puntos, letra, porcentaje, finalización).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objetivo de aprendizaje",
-        "description": "OER Schema: objetivo de aprendizaje asociado a esta evaluación."
+        "description": "OER Schema: objetivo de aprendizaje asociado a esta evaluación.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nombre del cuestionario",
-        "description": "Nombre del cuestionario usado para la identificación xAPI en sistemas de analítica."
+        "description": "Nombre del cuestionario usado para la identificación xAPI en sistemas de analítica.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curso",
-        "description": "OER Schema: curso al que está destinada esta evaluación."
+        "description": "OER Schema: curso al que está destinada esta evaluación.",
+        "property": "forCourse"
       }
     ]
   }

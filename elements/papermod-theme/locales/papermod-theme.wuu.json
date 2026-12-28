@@ -8,5 +8,18 @@
   "search": "搜索",
   "toggleDarkMode": "切换深色模式",
   "pageNavigation": "页面导航",
-  "lastUpdated": "最近更新"
+  "lastUpdated": "最近更新",
+  "viewFullPhoto": "看完整照片",
+  "moreFrom": "{title} 里个更多内容",
+  "filterLinks": "筛选链接",
+  "noMatches": "呒没匹配个链接。",
+  "slideLeft": "上一张幻灯片",
+  "slideRight": "下一张幻灯片",
+  "slideUp": "上一层",
+  "slideDown": "下一层",
+  "slideCount": "幻灯片 {at}/{of}",
+  "linkedFrom": "啥地方链过来",
+  "linksTo": "链到啥地方",
+  "noLinks": "还呒没。",
+  "connections": "联系"
 }

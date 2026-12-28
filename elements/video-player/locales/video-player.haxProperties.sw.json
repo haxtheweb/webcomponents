@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Chanzo",
-        "description": "URL ya midia hii."
+        "description": "URL ya midia hii.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Kichwa",
-        "description": "Kichwa kinachoonyeshwa chini ya video."
+        "description": "Kichwa kinachoonyeshwa chini ya video.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Picha ya bango",
-        "description": "URL ya picha ya bango."
+        "description": "URL ya picha ya bango.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Manukuu",
+        "description": "URL ya faili ya manukuu. Ili kuongeza lugha zaidi, futa hii, chagua video tena na uorodheshe kila faili katika Nyimbo za maandishi.",
+        "property": "track"
+      },
+      {
         "title": "Nyimbo za maandishi",
-        "description": "Manukuu, tafsiri za maandishi, maelezo na nyimbo nyingine za maandishi za video."
+        "description": "Manukuu, tafsiri za maandishi, maelezo na nyimbo nyingine za maandishi za video.",
+        "properties": [
+          {
+            "title": "Faili ya wimbo",
+            "description": "URL ya faili ya wimbo (muundo wa WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Lebo",
+            "description": "Lebo ya wimbo (k.m. 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Msimbo wa lugha",
+            "description": "Msimbo wa lugha wa herufi mbili (k.m. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Aina ya wimbo",
+            "description": "Aina ya wimbo wa maandishi.",
+            "options": {
+              "subtitles": "Tafsiri za maandishi",
+              "captions": "Manukuu",
+              "descriptions": "Maelezo",
+              "chapters": "Sura",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Muda wa kuanza",
-        "description": "Anza video kwa muda maalum (sekunde)."
+        "description": "Anza video kwa muda maalum (sekunde).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Muda wa kumaliza",
-        "description": "Maliza video kwa muda maalum (sekunde), inahitaji muda wa kuanza."
+        "description": "Maliza video kwa muda maalum (sekunde), inahitaji muda wa kuanza.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Washa hali ya kujifunza",
-        "description": "Huzima kusogeza mbele haraka na kurudisha nyuma."
+        "description": "Huzima kusogeza mbele haraka na kurudisha nyuma.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Ondoa kitufe cha kufungua kwenye YouTube",
-        "description": "Huondoa kitufe cha kufungua video kwenye YouTube."
+        "description": "Huondoa kitufe cha kufungua video kwenye YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Jumuisha kiungo cha kushiriki?",
-        "description": "Hutoa kiungo cha kushiriki video."
+        "description": "Hutoa kiungo cha kushiriki video.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Ficha mihuri ya muda",
-        "description": "Ficha mihuri ya muda kwenye nakala ya maandishi."
+        "description": "Ficha mihuri ya muda kwenye nakala ya maandishi.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Ficha Nakala ya Maandishi",
-        "description": "Ficha nakala ya maandishi kwa chaguomsingi."
+        "description": "Ficha nakala ya maandishi kwa chaguomsingi.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Wimbo wa maelezo ya sauti",
-        "description": "URL ya wimbo wa maelezo ya sauti (faili ya MP3) unaosimulia vipengele vinavyoonekana."
+        "description": "URL ya wimbo wa maelezo ya sauti (faili ya MP3) unaosimulia vipengele vinavyoonekana.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Rangi ya msisitizo",
-        "description": "(imepitwa na wakati) Chagua rangi ya msisitizo ya kicheza."
+        "description": "(imepitwa na wakati) Chagua rangi ya msisitizo ya kicheza.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Huonyesha kama kutumia CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Ruhusu kucheza chinichini",
-        "description": "Endelea kucheza kichupo cha kivinjari kinapopoteza fokasi."
+        "description": "Endelea kucheza kichupo cha kivinjari kinapopoteza fokasi.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Mandhari ya giza kwa nakala ya maandishi",
-        "description": "Washa mandhari ya giza kwa nakala ya maandishi."
+        "description": "Washa mandhari ya giza kwa nakala ya maandishi.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Zima Mwingiliano",
-        "description": "Zima hali shirikishi inayofanya nakala ya maandishi ibofyeke."
+        "description": "Zima hali shirikishi inayofanya nakala ya maandishi ibofyeke.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Lugha",
-        "description": "Lugha ya midia."
+        "description": "Lugha ya midia.",
+        "property": "lang"
       }
     ]
   }

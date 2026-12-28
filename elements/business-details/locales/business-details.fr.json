@@ -1,0 +1,15 @@
+{
+  "hours": "Horaires",
+  "visit": "Nous rendre visite",
+  "contact": "Contact",
+  "openUntil": "Ouvert jusqu’à {time}",
+  "opensToday": "Fermé, ouvre à {time}",
+  "opensTomorrow": "Fermé, ouvre demain à {time}",
+  "opensOn": "Fermé, ouvre {day} à {time}",
+  "closed": "Fermé",
+  "getDirections": "Itinéraire",
+  "mapOf": "Plan d’accès : {place}",
+  "nothingYet": "Ajoutez un bloc Informations sur l’entreprise à cette page ou au pied de page, et ses informations s’afficheront ici.",
+  "readReviews": "Lire nos avis",
+  "readReviewsOn": "Lire nos avis sur {site}"
+}

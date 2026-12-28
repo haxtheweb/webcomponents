@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Gallery ng Larawan",
-    "description": "Gallery na nagpapakita ng mga larawan sa grid, masonry, o slideshow na layout."
+    "description": "Isang gallery na nagpapakita ng mga larawan sa layout na grid, masonry, buong hilera, o slideshow."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Mode ng pagpapakita",
         "description": "Paano ipapakita ang mga larawan sa gallery.",
         "options": {
           "grid": "Grid",
           "masonry": "Masonry",
+          "rows": "Buong hilera",
           "gallery": "Galeriya"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktibong index",
-        "description": "Index ng aktibong larawang sisimulan sa gallery mode."
+        "description": "Index ng aktibong larawang sisimulan sa gallery mode.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Mga larawan",
-        "description": "Ang mga larawan sa gallery. Hindi ito ine-edit dito: ginagamit ito ng balangkas ng pahina para malaman kung aling mga block ang puwedeng ihulog sa loob."
+        "description": "Ang mga larawan sa gallery. Hindi ito ine-edit dito: ginagamit ito ng balangkas ng pahina para malaman kung aling mga block ang puwedeng ihulog sa loob.",
+        "slot": ""
       }
     ]
   }

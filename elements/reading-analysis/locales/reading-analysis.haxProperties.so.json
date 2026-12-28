@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Su'aal",
-        "description": "Waxa ardayda laga codsanayo inay ka helaan qoraalka."
+        "description": "Waxa ardayda laga codsanayo inay ka helaan qoraalka.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Hawl",
         "description": "Calan dhig caddaynta: ardaydu waxay calan kasta dhigaan agta caddayntiisa. Mid dooro: ardaydu waxay doortaan qaybta keliya ee sida ugu fiican uga jawaabaysa su'aasha.",
         "options": {
           "flag": "Calaamadee caddaymaha",
           "one": "Dooro mid"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Ardaydu waxay doortaan",
         "description": "Waxa ardaygu qoraalka ku tilmaamo. Sawirrada mar walba waa la dooran karaa.",
         "options": {
           "sentence": "Weedho",
           "paragraph": "Cutubyo",
           "figure": "Sawirrada oo keliya"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Calamado",
-        "description": "Summadaha ardaydu dhigaan. Isticmaal Calaamadee jawaabaha ee liiska qaybta si aad u doorato meesha mid kasta ka tirsan yahay."
+        "description": "Summadaha ardaydu dhigaan. Isticmaal Calaamadee jawaabaha ee liiska qaybta si aad u doorato meesha mid kasta ka tirsan yahay.",
+        "properties": [
+          {
+            "title": "Calan",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Qoraal",
-        "description": "Qoraalka ardaydu ka shaqeeyaan. HTML kasta: cinwaanno, baaragaraafyo, liisas iyo sawirro."
+        "description": "Qoraalka ardaydu ka shaqeeyaan. HTML kasta: cinwaanno, baaragaraafyo, liisas iyo sawirro.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Isku dayo",
-        "description": "Inta jeer ee ardaygu hubin karo. 0 macnaheedu waa xad la'aan."
+        "description": "Inta jeer ee ardaygu hubin karo. 0 macnaheedu waa xad la'aan.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "La isku laaban karo",
-        "description": "U muuji su'aashan sidii saf furma oo xirma. Mid furiddiisa wuxuu xidhayaa su'aalaha kale ee la isku laaban karo ee ku dhow."
+        "description": "U muuji su'aashan sidii saf furma oo xirma. Mid furiddiisa wuxuu xidhayaa su'aalaha kale ee la isku laaban karo ee ku dhow.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ku bilow isku laaban",
-        "description": "Marka la isku laaban karo, ku bilow saf xiran oo muujinaya su'aasha iyo xaaladeeda oo keliya."
+        "description": "Marka la isku laaban karo, ku bilow saf xiran oo muujinaya su'aasha iyo xaaladeeda oo keliya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Qaabka dhibcaha",
-        "description": "OER Schema: qaabka dhibcaha qiimayntan (tusaale dhibco, xaraf, boqolkiiba, dhammaystir)."
+        "description": "OER Schema: qaabka dhibcaha qiimayntan (tusaale dhibco, xaraf, boqolkiiba, dhammaystir).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ujeeddada waxbarasho",
-        "description": "OER Schema: ujeeddada waxbarasho ee la xiriirta qiimayntan."
+        "description": "OER Schema: ujeeddada waxbarasho ee la xiriirta qiimayntan.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Magaca imtixaanka",
-        "description": "Magaca imtixaanka loo gudbiyo deegaannada xAPI si loo aqoonsado walaxdan"
+        "description": "Magaca imtixaanka loo gudbiyo deegaannada xAPI si loo aqoonsado walaxdan",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Koorso",
-        "description": "OER Schema: koorsada loogu talagalay qiimayntan."
+        "description": "OER Schema: koorsada loogu talagalay qiimayntan.",
+        "property": "forCourse"
       }
     ]
   }

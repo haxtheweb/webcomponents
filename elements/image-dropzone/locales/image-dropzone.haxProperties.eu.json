@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Irudia",
-        "description": "Ikasleek etiketak kokatzen dituzten irudia."
+        "description": "Ikasleek etiketak kokatzen dituzten irudia.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Testu alternatiboa",
-        "description": "Irudia deskribatzen du ikusi ezin dutenentzat. Ez esan etiketak non doazen."
+        "description": "Irudia deskribatzen du ikusi ezin dutenentzat. Ez esan etiketak non doazen.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Irudiaren izenburua",
-        "description": "Irudiaren izenburu labur ikusgai bat, haren gainean erakutsia."
+        "description": "Irudiaren izenburu labur ikusgai bat, haren gainean erakutsia.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Galdera",
-        "description": "Ikasleei etiketekin egiteko eskatzen zaiena."
+        "description": "Ikasleei etiketekin egiteko eskatzen zaiena.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etiketak eta eremuak",
-        "description": "Elementu bakoitza ikasleek koka dezaketen etiketa bat da. Eman etiketa bati eremu-izen bat haren eremua irudian jartzeko; eremu-izenik gabeko etiketa inon ez dagoen soberakina da. Eremuen zenbakiak irudiaren ehunekoak dira."
+        "description": "Elementu bakoitza ikasleek koka dezaketen etiketa bat da. Eman etiketa bati eremu-izen bat haren eremua irudian jartzeko; eremu-izenik gabeko etiketa inon ez dagoen soberakina da. Eremuen zenbakiak irudiaren ehunekoak dira.",
+        "properties": [
+          {
+            "title": "Etiketa",
+            "description": "Ikasleek kokatzen duten testua.",
+            "property": "label"
+          },
+          {
+            "title": "Zonaren izena",
+            "description": "Pantaila-irakurgailuek etiketa honen zonari nola deitzen dioten, adibidez Goiko banda. Deskribatu non dagoen, ez bertan zer doan. Utzi hutsik etiketa gehigarri baterako.",
+            "property": "zone"
+          },
+          {
+            "title": "Ezkerra (%)",
+            "description": "Zonaren distantzia irudiaren ezkerreko ertzetik.",
+            "property": "x"
+          },
+          {
+            "title": "Goia (%)",
+            "description": "Zonaren distantzia irudiaren goiko ertzetik.",
+            "property": "y"
+          },
+          {
+            "title": "Zabalera (%)",
+            "description": "Zonaren zabalera.",
+            "property": "width"
+          },
+          {
+            "title": "Altuera (%)",
+            "description": "Zonaren altuera.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Irudi-oina",
-        "description": "Irudiaren azpian erakusten den aukerako oina."
+        "description": "Irudiaren azpian erakusten den aukerako oina.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Saiakerak",
-        "description": "Zenbat aldiz egiazta dezakeen ikasle batek. 0k mugagabea esan nahi du."
+        "description": "Zenbat aldiz egiazta dezakeen ikasle batek. 0k mugagabea esan nahi du.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Nahastu etiketak",
-        "description": "Erakutsi etiketak ordena desberdinean bisita bakoitzean."
+        "description": "Erakutsi etiketak ordena desberdinean bisita bakoitzean.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Tolesgarria",
-        "description": "Erakutsi galdera hau ireki eta ixten den errenkada gisa. Bat irekitzeak ondoko beste galdera tolesgarriak ixten ditu."
+        "description": "Erakutsi galdera hau ireki eta ixten den errenkada gisa. Bat irekitzeak ondoko beste galdera tolesgarriak ixten ditu.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Hasi tolestuta",
-        "description": "Tolesgarria denean, hasi galdera eta haren egoera soilik erakusten dituen errenkada itxi gisa."
+        "description": "Tolesgarria denean, hasi galdera eta haren egoera soilik erakusten dituen errenkada itxi gisa.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Kalifikazio-formatua",
-        "description": "OER Schema: ebaluazio honen kalifikazio-formatua (adib. puntuak, letra, ehunekoa, osaketa)."
+        "description": "OER Schema: ebaluazio honen kalifikazio-formatua (adib. puntuak, letra, ehunekoa, osaketa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ikaskuntza-helburua",
-        "description": "OER Schema: ebaluazio honekin lotutako ikaskuntza-helburua."
+        "description": "OER Schema: ebaluazio honekin lotutako ikaskuntza-helburua.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Galdetegiaren izena",
-        "description": "Analitika-sistemetan xAPI identifikaziorako erabiltzen den galdetegiaren izena."
+        "description": "Analitika-sistemetan xAPI identifikaziorako erabiltzen den galdetegiaren izena.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ikastaroa",
-        "description": "OER Schema: ebaluazio hau zein ikastarorentzat den."
+        "description": "OER Schema: ebaluazio hau zein ikastarorentzat den.",
+        "property": "forCourse"
       }
     ]
   }

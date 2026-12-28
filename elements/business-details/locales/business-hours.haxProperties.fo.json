@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Upplatingartíðir hjá fyritøkuni",
+    "description": "Um opið er nú, og vikan. Fylgir blokkinum við fyritøkuupplýsingum."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Yvirskrift",
+        "description": "Víst omanfyri upplatingartíðirnar.",
+        "property": "heading"
+      },
+      {
+        "title": "Bert opið ella stongt nú",
+        "description": "Lat vikuna vera burtur.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

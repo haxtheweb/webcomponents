@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Küsimus",
-        "description": "Mida õppijad peavad tekstist leidma."
+        "description": "Mida õppijad peavad tekstist leidma.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Tegevus",
         "description": "Tõendite märkimine: õppijad kleebivad iga lipukese selle tõendi kõrvale. Ühe valimine: õppijad valivad ainsa lõigu, mis vastab küsimusele kõige paremini.",
         "options": {
           "flag": "Märgi tõendid",
           "one": "Vali üks"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Õppijad valivad",
         "description": "Millele õppija tekstis osutab. Jooniseid saab alati valida.",
         "options": {
           "sentence": "Laused",
           "paragraph": "Lõigud",
           "figure": "Ainult joonised"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Lipukesed",
-        "description": "Sildid, mida õppijad paigutavad. Kasuta ploki menüüs käsku Märgi vastused, et valida, kuhu igaüks kuulub."
+        "description": "Sildid, mida õppijad paigutavad. Kasuta ploki menüüs käsku Märgi vastused, et valida, kuhu igaüks kuulub.",
+        "properties": [
+          {
+            "title": "Märgis",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Tekst",
-        "description": "Tekst, millega õppijad töötavad. Mis tahes HTML: pealkirjad, lõigud, loendid ja joonised."
+        "description": "Tekst, millega õppijad töötavad. Mis tahes HTML: pealkirjad, lõigud, loendid ja joonised.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Katsed",
-        "description": "Mitu korda õppija saab kontrollida. 0 tähendab piiramatult."
+        "description": "Mitu korda õppija saab kontrollida. 0 tähendab piiramatult.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Voldutav",
-        "description": "Kuva see küsimus real, mida saab avada ja sulgeda. Ühe avamine sulgeb selle kõrval olevad teised voldutavad küsimused."
+        "description": "Kuva see küsimus real, mida saab avada ja sulgeda. Ühe avamine sulgeb selle kõrval olevad teised voldutavad küsimused.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Alusta volditult",
-        "description": "Voldutava puhul algab see suletud reana, mis näitab ainult küsimust ja selle olekut."
+        "description": "Voldutava puhul algab see suletud reana, mis näitab ainult küsimust ja selle olekut.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Hindamisvorming",
-        "description": "OER Schema: selle hindamise hindamisvorming (nt punktid, täht, protsent, sooritus)."
+        "description": "OER Schema: selle hindamise hindamisvorming (nt punktid, täht, protsent, sooritus).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Õpieesmärk",
-        "description": "OER Schema: selle hindamisega seotud õpieesmärk."
+        "description": "OER Schema: selle hindamisega seotud õpieesmärk.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testi nimi",
-        "description": "Testi nimi, mida kasutatakse xAPI-põhistes keskkondades selle üksuse tuvastamiseks"
+        "description": "Testi nimi, mida kasutatakse xAPI-põhistes keskkondades selle üksuse tuvastamiseks",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus, millele see hindamine on mõeldud."
+        "description": "OER Schema: kursus, millele see hindamine on mõeldud.",
+        "property": "forCourse"
       }
     ]
   }

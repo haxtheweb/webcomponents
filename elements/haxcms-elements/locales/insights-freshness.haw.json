@@ -87,5 +87,13 @@
   "remindersText": "Nā hoʻomanaʻo no nā ʻaoʻao i hoʻopā ʻole ʻia i loko o {days} lā.",
   "remindersTextYear": "Nā hoʻomanaʻo no nā ʻaoʻao i hoʻopā ʻole ʻia i loko o hoʻokahi makahiki.",
   "timelineDatesHint": "Mai ka manawa i hana ʻia ai a i loli hope ʻia ai kēlā me kēia ʻaoʻao",
-  "noDatedChanges": "ʻAʻohe loli me ka lā i kēia manawa"
+  "noDatedChanges": "ʻAʻohe loli me ka lā i kēia manawa",
+  "needsServer": "Pono i kikowaena",
+  "remindersHelp": "Haʻi ka bele ma kāu papa hana iā ʻoe ke ʻole i mālama ʻia nā ʻaoʻao i paʻi ʻia no kēia lōʻihi.",
+  "remindLabel": "E hoʻomanaʻo mai iaʻu e pili ana i nā ʻaoʻao i mālama ʻole ʻia no",
+  "remindOff": "ʻAʻole loa",
+  "remind90": "3 mahina",
+  "remind180": "6 mahina",
+  "remind365": "Hoʻokahi makahiki",
+  "remind730": "2 makahiki"
 }

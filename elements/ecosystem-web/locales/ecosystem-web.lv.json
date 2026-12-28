@@ -37,6 +37,7 @@
   "schema": "Shēmu līgumi",
   "rel": "Attiecības",
   "dragHint": "Velciet, lai pārvietotu · savelciet ar pirkstiem vai Ctrl + ritināšana, lai tālummainītu",
+  "tileKeys": "Ar bulttaustiņiem pārvietojas no lauciņa uz lauciņu",
   "prerelease": "Pirmsizlaide",
   "planned": "Plānots",
   "gap": "Robs",

@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Rikuchiypa manifiestón",
-        "description": "Huk .pptx archivota wischuy, kikillanmanta diapositivakunaman tikrakunqa. Kay campoqa lluqsiq deck.json ñanman churakun."
+        "description": "Huk .pptx archivota wischuy, kikillanmanta diapositivakunaman tikrakunqa. Kay campoqa lluqsiq deck.json ñanman churakun.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Willakuy rimay",
-        "description": "Sapa diapositiva hawapi imatachus ninki chayta grabay utaq churay, munaspaqa WebVTT subtítulo archivowan. Diapositivaqa kikinmanta sut'inchakun chayqa ch'usaqta saqiy."
+        "description": "Sapa diapositiva hawapi imatachus ninki chayta grabay utaq churay, munaspaqa WebVTT subtítulo archivowan. Diapositivaqa kikinmanta sut'inchakun chayqa ch'usaqta saqiy.",
+        "properties": [
+          {
+            "title": "Diapositiva",
+            "property": "title"
+          },
+          {
+            "title": "Uyarina",
+            "description": "Kaypi grabay utaq huk mp3 wichachiy.",
+            "property": "audio"
+          },
+          {
+            "title": "Subtitulo willay q'ipi (WebVTT)",
+            "description": "Munaspa: huk .vtt willay q'ipimanta pachachasqa subtitulokuna.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Mana willakuyniyuq diapositivakunapi segundokuna",
-        "description": "Yachachiy puriptin, mana imapas grabasqa diapositivaqa hayk'a unaytam rikukun. Ch'usaq saqisqa kaptinqa 10."
+        "description": "Yachachiy puriptin, mana imapas grabasqa diapositivaqa hayk'a unaytam rikukun. Ch'usaq saqisqa kaptinqa 10.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Willakuypa churakuynin",
         "description": "Willakuy reproductorqa maypi tiyan: diapositivapa uranpi, utaq hatun pantallakunapi tukuy pantallapipas waqtanpi. Yachaqkunaqa Churakuymanta tikrayta atinku.",
         "options": {
           "below": "Diapositivapa uranpi",
           "side": "Diapositivapa waqtanpi"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Deck ID",
-        "description": "Huk p'anqapi huk deckmanta aswan kaptinlla necesitakun, diapositiva linkkuna sapaq kanankupaq"
+        "description": "Huk p'anqapi huk deckmanta aswan kaptinlla necesitakun, diapositiva linkkuna sapaq kanankupaq",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Uraykachiyta saqiy",
-        "description": "Puriyachiq kamachiykunapi ñawpaq PowerPoint archivota uraykachinapaq butonta rikuchiy"
+        "description": "Puriyachiq kamachiykunapi ñawpaq PowerPoint archivota uraykachinapaq butonta rikuchiy",
+        "property": "downloadable"
       }
     ]
   }

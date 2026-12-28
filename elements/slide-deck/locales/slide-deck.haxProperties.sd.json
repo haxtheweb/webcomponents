@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "ڊيڪ مينيفيسٽ",
-        "description": "هڪ .pptx فائل ڇڏيو ۽ اها خودڪار طور سلائيڊ ڊيڪ ۾ بدلجي ويندي. فيلڊ نتيجي ۾ ٺهيل deck.json جي رستي تي سيٽ ٿئي ٿي."
+        "description": "هڪ .pptx فائل ڇڏيو ۽ اها خودڪار طور سلائيڊ ڊيڪ ۾ بدلجي ويندي. فيلڊ نتيجي ۾ ٺهيل deck.json جي رستي تي سيٽ ٿئي ٿي.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "آوازي بيان",
-        "description": "هر سلائيڊ تي جيڪو توهان چئو ٿا اهو رڪارڊ يا اپلوڊ ڪريو، اختياري WebVTT ڪيپشن فائل سان. جيڪڏهن سلائيڊ پاڻ واضح آهي ته ان کي خالي ڇڏيو."
+        "description": "هر سلائيڊ تي جيڪو توهان چئو ٿا اهو رڪارڊ يا اپلوڊ ڪريو، اختياري WebVTT ڪيپشن فائل سان. جيڪڏهن سلائيڊ پاڻ واضح آهي ته ان کي خالي ڇڏيو.",
+        "properties": [
+          {
+            "title": "سلائيڊ",
+            "property": "title"
+          },
+          {
+            "title": "آڊيو",
+            "description": "هتي رڪارڊ ڪريو يا mp3 اپلوڊ ڪريو.",
+            "property": "audio"
+          },
+          {
+            "title": "ڪيپشن فائل (WebVTT)",
+            "description": "اختياري: .vtt فائل مان وقت سان ڪيپشن.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "بنا بيان جي سلائيڊن تي سيڪنڊ",
-        "description": "ليڪچر هلڻ وقت بنا رڪارڊنگ واري سلائيڊ ڪيتري دير ڏيکاري وڃي. خالي ڇڏڻ تي 10."
+        "description": "ليڪچر هلڻ وقت بنا رڪارڊنگ واري سلائيڊ ڪيتري دير ڏيکاري وڃي. خالي ڇڏڻ تي 10.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "بيان جي ترتيب",
         "description": "بيان وارو پليئر ڪٿي هجي: سلائيڊ جي هيٺان، يا ويڪرين اسڪرينن ۽ مڪمل اسڪرين تي ان جي ڀرسان. سکندڙ ان کي ترتيب مان تبديل ڪري سگهن ٿا.",
         "options": {
           "below": "سلائيڊ جي هيٺان",
           "side": "سلائيڊ جي ڀرسان"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ڊيڪ آئي ڊي",
-        "description": "صرف تڏهن گهربل جڏهن هڪ صفحي ۾ هڪ کان وڌيڪ ڊيڪ هجن، ته جيئن سلائيڊ لنڪون الڳ رهن"
+        "description": "صرف تڏهن گهربل جڏهن هڪ صفحي ۾ هڪ کان وڌيڪ ڊيڪ هجن، ته جيئن سلائيڊ لنڪون الڳ رهن",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "ڊائونلوڊ جي اجازت ڏيو",
-        "description": "پليئر ڪنٽرولز ۾ اصل PowerPoint فائل لاءِ ڊائونلوڊ بٽڻ ڏيکاريو"
+        "description": "پليئر ڪنٽرولز ۾ اصل PowerPoint فائل لاءِ ڊائونلوڊ بٽڻ ڏيکاريو",
+        "property": "downloadable"
       }
     ]
   }

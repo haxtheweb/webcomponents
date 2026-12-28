@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Iwwerschrëft vun der Quest"
+        "title": "Iwwerschrëft vun der Quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Quest",
-        "description": "De Prompt um Startbildschierm. Sot dem Spiller, wofir d'Rees ass."
+        "description": "De Prompt um Startbildschierm. Sot dem Spiller, wofir d'Rees ass.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Konzepter",
-        "description": "All Konzept ass eng Plack op der Kaart."
+        "description": "All Konzept ass eng Plack op der Kaart.",
+        "properties": [
+          {
+            "title": "Numm",
+            "property": "label"
+          },
+          {
+            "title": "Buschtawen op der Kachel",
+            "description": "Bis zu 3 Zeechen op der Kachel. Eidel loossen, fir den éischte Buschtaf ze benotzen.",
+            "property": "glyph"
+          },
+          {
+            "title": "Kuerze Saz, deen no dem Fannen ugewise gëtt",
+            "property": "link"
+          },
+          {
+            "title": "Wat et ass",
+            "description": "Een oder zwee Sätz, déi ugewise ginn, wann d'Figur et beréiert.",
+            "property": "text"
+          },
+          {
+            "title": "Link fir méi ze léieren",
+            "description": "Fakultativ. Eng Webadress, déi mat https:// oder / ufänkt",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Label an der Mëtt",
-        "description": "D'Iddi, op déi sech all d'Konzepter zesummenzielen."
+        "description": "D'Iddi, op déi sech all d'Konzepter zesummenzielen.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Nom Spill",
-        "description": "Optional. Ersetzt d'Këscht fir e Prompt ze kopéieren um Schlusspanel duerch däin eegenen Inhalt, zum Beispill e nächste Schrëtt oder e Link."
+        "description": "Optional. Ersetzt d'Këscht fir e Prompt ze kopéieren um Schlusspanel duerch däin eegenen Inhalt, zum Beispill e nächste Schrëtt oder e Link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Zousätzlech Knäppercher nom Spill",
-        "description": "Optional. Knäpper oder Linken, déi niewent Nach eng Kéier spillen um Schlusspanel ugewise ginn."
+        "description": "Optional. Knäpper oder Linken, déi niewent Nach eng Kéier spillen um Schlusspanel ugewise ginn.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Seed vum Charakter",
-        "description": "Iergendeen Text. Dee selwechte Seed mécht ëmmer dee selwechte Charakter. Dëst ass deen selwechte Seed, deen och den HAX-Avatar benotzt."
+        "description": "Iergendeen Text. Dee selwechte Seed mécht ëmmer dee selwechte Charakter. Dëst ass deen selwechte Seed, deen och den HAX-Avatar benotzt.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Charakter vun der ugemellter Persoun benotzen",
-        "description": "Wann een bei HAX ugemellt ass, gesäit de Charakter aus wéi säin eegenen Avatar. Jiddereen anescht gesäit de Seed hei uewen."
+        "description": "Wann een bei HAX ugemellt ass, gesäit de Charakter aus wéi säin eegenen Avatar. Jiddereen anescht gesäit de Seed hei uewen.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hutt vum Charakter",
         "options": {
           "none": "Keen",
@@ -62,37 +86,38 @@
           "party": "Party",
           "pirate": "Piratt",
           "watermelon": "Waassermeloun"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Iwwerschrëft um Enn"
+        "title": "Iwwerschrëft um Enn",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Message um Enn"
+        "title": "Message um Enn",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Zeil iwwer dem Prompt",
-        "description": "Eidel loossen fir déi Standardzeil."
+        "description": "Eidel loossen fir déi Standardzeil.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt zum Kopéieren",
-        "description": "Gëtt um Schlusspanel mat engem Kopéier-Knapp ugewisen. Läsch en, fir d'Këscht ze verstoppen."
+        "description": "Gëtt um Schlusspanel mat engem Kopéier-Knapp ugewisen. Läsch en, fir d'Këscht ze verstoppen.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Numm vum Spill",
-        "description": "Benennt dëst Spill an de Fortschrëttsevenementer a bei der OER Schema-Markéierung."
+        "description": "Benennt dëst Spill an de Fortschrëttsevenementer a bei der OER Schema-Markéierung.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spill-ID",
-        "description": "Optional. Ënnerscheet dëst Spill vun anere Spiller op der Säit an de Fortschrëttsevenementer."
+        "description": "Optional. Ënnerscheet dëst Spill vun anere Spiller op der Säit an de Fortschrëttsevenementer.",
+        "property": "gameId"
       }
     ]
   }

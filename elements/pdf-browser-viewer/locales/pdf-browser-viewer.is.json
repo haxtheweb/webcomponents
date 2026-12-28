@@ -6,5 +6,7 @@
   "exitFullScreen": "Hætta í fullum skjá",
   "notSupported": "Svo virðist sem vafrinn þinn sé ekki stilltur til að sýna PDF-skrár. Engar áhyggjur, bara",
   "notSupportedLink": "smelltu hér til að sækja PDF-skrána.",
-  "download": "Sækja"
+  "download": "Sækja",
+  "opensOutside": "Þetta PDF-skjal opnast á eigin síðu.",
+  "openPdf": "Opna PDF-skjalið"
 }

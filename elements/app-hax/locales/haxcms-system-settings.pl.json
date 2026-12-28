@@ -89,7 +89,7 @@
   "info": "Informacja",
   "comingSoon": "Wkrótce",
   "systemSettings": "Ustawienia systemowe",
-  "systemSettingsDescription": "Ustawienia systemowe dla stanu środowiska, zestawów, motywów, dozwolonych bloków, integracji, domyślnych ustawień multimediów, domyślnej konfiguracji i globalnego kodu własnego.",
+  "systemSettingsDescription": "Ustawienia na poziomie systemu: stan działania, zestawy, motywy, dozwolone bloki, domyślne ustawienia multimediów i konfiguracji oraz globalny kod niestandardowy.",
   "loadingSkeletonOptions": "Wczytywanie opcji zestawów…",
   "dragDropSkeleton": "Przeciągnij i upuść plik JSON zestawu, aby dodać go do zestawów użytkownika.",
   "uploadEndpointUnavailable": "Punkt końcowy przesyłania jest niedostępny dla tego backendu.",

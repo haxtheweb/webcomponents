@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Wat leerders gevra word. Skryf 'n veranderlike se naam tussen krulhakies, soos {d}, om sy waarde te wys."
+        "description": "Wat leerders gevra word. Skryf 'n veranderlike se naam tussen krulhakies, soos {d}, om sy waarde te wys.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Eenheid",
-        "description": "As teks langs die antwoordveld gewys, byvoorbeeld km/h."
+        "description": "As teks langs die antwoordveld gewys, byvoorbeeld km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Antwoord",
-        "description": "Die korrekte getal. Laat leeg wanneer 'n formule die antwoord uitwerk."
+        "description": "Die korrekte getal. Laat leeg wanneer 'n formule die antwoord uitwerk.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formule",
-        "description": "Werk die antwoord uit die veranderlikes uit, byvoorbeeld d / (t / 60). Kan + - * / ^, hakies, sqrt() en abs() gebruik. Word in plaas van die antwoord gebruik wanneer dit gestel is."
+        "description": "Werk die antwoord uit die veranderlikes uit, byvoorbeeld d / (t / 60). Kan + - * / ^, hakies, sqrt() en abs() gebruik. Word in plaas van die antwoord gebruik wanneer dit gestel is.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Veranderlikes",
-        "description": "Getalle wat die formule en die vraag gebruik. Elkeen kry 'n waarde tussen sy laagste en hoogste, in stappe."
+        "description": "Getalle wat die formule en die vraag gebruik. Elkeen kry 'n waarde tussen sy laagste en hoogste, in stappe.",
+        "properties": [
+          {
+            "title": "Naam",
+            "description": "Letters, syfers en onderstrepe, wat met ’n letter begin.",
+            "property": "name"
+          },
+          {
+            "title": "Laagste",
+            "property": "min"
+          },
+          {
+            "title": "Hoogste",
+            "property": "max"
+          },
+          {
+            "title": "Stap",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Toleransie",
-        "description": "Hoe ver van die presiese antwoord nog tel. 0 beteken presies, of afgerond tot die desimale plekke hieronder."
+        "description": "Hoe ver van die presiese antwoord nog tel. 0 beteken presies, of afgerond tot die desimale plekke hieronder.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Toleransietipe",
         "description": "Absoluut: plus of minus die toleransie. Persent: plus of minus daardie persentasie van die presiese antwoord.",
         "options": {
           "absolute": "Absoluut",
           "percent": "Persent"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Desimale plekke",
-        "description": "Leerders word gevra om tot soveel plekke af te rond, en die antwoord word so afgerond gewys. Laat leeg vir geen afronding."
+        "description": "Leerders word gevra om tot soveel plekke af te rond, en die antwoord word so afgerond gewys. Laat leeg vir geen afronding.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Pogings",
-        "description": "Hoeveel keer 'n leerder kan kontroleer. 0 beteken onbeperk."
+        "description": "Hoeveel keer 'n leerder kan kontroleer. 0 beteken onbeperk.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nuwe getalle by elke poging",
-        "description": "Trek nuwe veranderlike waardes elke keer as 'n leerder weer probeer. Hul vorige antwoord word dan nie gewys wanneer hulle terugkom nie, net of hulle dit reg gehad het."
+        "description": "Trek nuwe veranderlike waardes elke keer as 'n leerder weer probeer. Hul vorige antwoord word dan nie gewys wanneer hulle terugkom nie, net of hulle dit reg gehad het.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Invoubaar",
-        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. Om een oop te maak, maak die ander invoubare vrae langsaan toe."
+        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. Om een oop te maak, maak die ander invoubare vrae langsaan toe.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Begin ingevou",
-        "description": "Wanneer invoubaar, begin as 'n toe ry wat net die vraag en sy status wys."
+        "description": "Wanneer invoubaar, begin as 'n toe ry wat net die vraag en sy status wys.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van die vasvra",
-        "description": "Vasvranaam wat vir xAPI-identifikasie in analitiese stelsels gebruik word."
+        "description": "Vasvranaam wat vir xAPI-identifikasie in analitiese stelsels gebruik word.",
+        "property": "quizName"
       }
     ]
   }

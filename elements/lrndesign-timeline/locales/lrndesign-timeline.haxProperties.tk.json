@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Wagt çyzgysynyň ady",
-        "description": "Wagt çyzygy üçin at."
+        "description": "Wagt çyzygy üçin at.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Wagt çyzygynyň düşündirişi",
-        "description": "Wagt çyzygyny beýan edýän goşmaça tekst."
+        "description": "Wagt çyzygyny beýan edýän goşmaça tekst.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Wagt çyzygynyň wakalary",
-        "description": "Wagt çyzygyndaky wakalar"
+        "description": "Wagt çyzygyndaky wakalar",
+        "properties": [
+          {
+            "title": "Wakanyň sözbaşysy",
+            "description": "Waka üçin sözbaşy.",
+            "property": "heading"
+          },
+          {
+            "title": "Waka barada jikme-jiklikler",
+            "description": "Waka barada jikme-jiklikleri öz içine alýan esasy tekst.",
+            "property": "details"
+          },
+          {
+            "title": "Wakanyň suraty",
+            "description": "Suratyň ýoly.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Waka suratynyň alt teksti",
+            "description": "Suratyň alt teksti (elýeterlilik üçin).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Aksent reňki",
-        "description": "Goşmaça aksent reňki."
+        "description": "Goşmaça aksent reňki.",
+        "property": "accentColor"
       }
     ]
   }

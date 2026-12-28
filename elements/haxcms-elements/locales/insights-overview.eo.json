@@ -56,8 +56,19 @@
   "folderFlagged": "Kontroli",
   "folderFlaggedLabel": "paĝoj ne en nomita dosierujo",
   "noFolders": "Ankoraŭ neniuj paĝoj por grupigi.",
-  "laterTitle": "Poste, kun servilflanka analiza provizanto",
-  "laterHistory": "Konservitaj rezultoj kaj historio",
-  "laterSchedule": "Planitaj reskanadoj",
-  "laterCli": "La sama raporto el la komandlinio"
+  "laterTitle": "Poste",
+  "laterHistory": "Antaŭaj skanadoj",
+  "laterSchedule": "Aŭtomata reskanado",
+  "laterCli": "La sama raporto el la komandlinio",
+  "needsServer": "Bezonas servilon",
+  "pastScans": "Antaŭaj skanadoj",
+  "pastScansHint": "La sumoj de ĉiu skanado de la tuta retejo, unu en tago",
+  "measureScore": "Reteja sano",
+  "measureFix": "Paĝkontrolo: riparendaj",
+  "rescanLabel": "Skani denove",
+  "rescanHelp": "Ruliĝas fone, kiam iu malfermas ĉi tiun retejon por redakti ĝin kaj la lasta skanado estas tiom malnova.",
+  "rescanOff": "Nur kiam mi petas",
+  "rescanDay": "Post tago",
+  "rescanWeek": "Post semajno",
+  "rescanMonth": "Post 30 tagoj"
 }

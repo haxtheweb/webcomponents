@@ -4,5 +4,6 @@
   "rotateRight": "Rotera åt höger",
   "mirrorImage": "Spegelvänd bild",
   "openInNewWindow": "Öppna i nytt fönster",
-  "imageTools": "Bildverktyg"
+  "imageTools": "Bildverktyg",
+  "imageViewer": "Bild: piltangenterna flyttar, plus och minus zoomar"
 }

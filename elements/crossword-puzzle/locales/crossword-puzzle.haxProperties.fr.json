@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Titre",
-        "description": "Le titre ou la question affiché au-dessus des mots croisés."
+        "description": "Le titre ou la question affiché au-dessus des mots croisés.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Mots",
-        "description": "Chaque mot et sa définition. La grille est générée à partir de cette liste : le mot le plus long est placé en premier et les autres le croisent sur des lettres communes."
+        "description": "Chaque mot et sa définition. La grille est générée à partir de cette liste : le mot le plus long est placé en premier et les autres le croisent sur des lettres communes.",
+        "properties": [
+          {
+            "title": "Mot",
+            "description": "La réponse. Les espaces et la ponctuation ne figurent pas dans la grille.",
+            "property": "label"
+          },
+          {
+            "title": "Définition",
+            "description": "Ce que les apprenants lisent pour trouver le mot.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Tentatives",
-        "description": "Combien de fois un apprenant peut vérifier. 0 signifie illimité."
+        "description": "Combien de fois un apprenant peut vérifier. 0 signifie illimité.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Couleur d'accent",
-        "description": "Couleur facultative pour la pastille d'en-tête, le mot actif et les boutons d'action."
+        "description": "Couleur facultative pour la pastille d'en-tête, le mot actif et les boutons d'action.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Repliable",
-        "description": "Afficher ces mots croisés sous forme de ligne qui s'ouvre et se ferme. En ouvrir une ferme les autres questions repliables à côté."
+        "description": "Afficher ces mots croisés sous forme de ligne qui s'ouvre et se ferme. En ouvrir une ferme les autres questions repliables à côté.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Démarrer replié",
-        "description": "Si repliable, commencer comme une ligne fermée qui n'affiche que le titre et son état."
+        "description": "Si repliable, commencer comme une ligne fermée qui n'affiche que le titre et son état.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de notation",
-        "description": "OER Schema : format de notation de cette évaluation (par ex. points, lettre, pourcentage, achèvement)."
+        "description": "OER Schema : format de notation de cette évaluation (par ex. points, lettre, pourcentage, achèvement).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objectif d'apprentissage",
-        "description": "OER Schema : objectif d'apprentissage associé à cette évaluation."
+        "description": "OER Schema : objectif d'apprentissage associé à cette évaluation.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nom du quiz",
-        "description": "Nom du quiz utilisé pour l'identification xAPI dans les systèmes d'analyse."
+        "description": "Nom du quiz utilisé pour l'identification xAPI dans les systèmes d'analyse.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cours",
-        "description": "OER Schema : cours auquel cette évaluation est destinée."
+        "description": "OER Schema : cours auquel cette évaluation est destinée.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "ગણતરી કરવાની સંખ્યા"
+        "title": "ગણતરી કરવાની સંખ્યા",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "સંખ્યા પહેલાં"
+        "title": "સંખ્યા પહેલાં",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "સંખ્યા પછી"
+        "title": "સંખ્યા પછી",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "સંખ્યાને બદલે શબ્દો"
+        "title": "હજારનું વિભાજક (ઉદાહરણ તરીકે અલ્પવિરામ)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "તે શું ગણે છે"
+        "title": "સંખ્યાને બદલે શબ્દો",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud પર વાર્તાનું સરનામું (stories/ee450a19)"
+        "title": "તે શું ગણે છે",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud પર વાર્તાનું સરનામું (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

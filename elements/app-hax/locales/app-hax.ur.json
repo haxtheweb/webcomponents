@@ -188,5 +188,7 @@
   "selectedOnSave": "منتخب، محفوظ کرنے پر لاگو ہو گا",
   "nothingAtAddressBefore": "اس پتے پر کوئی سائٹ یا صفحہ نہیں:",
   "nothingAtAddressAfter": "۔ ہو سکتا ہے یہ غلط لکھا گیا ہو، یا سائٹ آرکائیو ہو چکی ہو۔ آپ کی سائٹس نیچے ہیں۔",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "کسی سائٹ کا پتہ بدلیں…",
+  "changeASiteAddressName": "کسی سائٹ کا پتہ بدلیں"
 }

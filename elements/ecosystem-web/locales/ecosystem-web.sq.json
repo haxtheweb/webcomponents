@@ -37,6 +37,7 @@
   "schema": "Kontrata skemash",
   "rel": "Marrëdhëniet",
   "dragHint": "Tërhiqni për të lëvizur · bashkoni gishtat ose Ctrl + rrotullim për të zmadhuar",
+  "tileKeys": "Tastet me shigjeta kalojnë nga pllakëza në pllakëz",
   "prerelease": "Para-lëshim",
   "planned": "E planifikuar",
   "gap": "Mungesë",

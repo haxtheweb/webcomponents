@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "تفاصيل النشاط التجاري",
+    "description": "ساعات العمل والعنوان والهاتف ورابط الطلب لنشاط تجاري صغير. ضعها في التذييل مرة واحدة لتظهر في كل صفحة."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "اسم النشاط التجاري",
+        "description": "الاسم المكتوب على اللافتة.",
+        "property": "name"
+      },
+      {
+        "title": "نوع النشاط التجاري",
+        "description": "يخبر محركات البحث بماهيته.",
+        "options": {
+          "LocalBusiness": "نشاط تجاري محلي",
+          "Restaurant": "مطعم",
+          "CafeOrCoffeeShop": "مقهى",
+          "Bakery": "مخبز",
+          "BarOrPub": "بار أو حانة",
+          "Store": "متجر",
+          "HairSalon": "صالون شعر أو حلاق",
+          "AutoRepair": "إصلاح السيارات",
+          "ExerciseGym": "صالة رياضية أو استوديو",
+          "HomeAndConstructionBusiness": "خدمات منزلية",
+          "ProfessionalService": "خدمة مهنية"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "ساعات العمل",
+        "description": "الأيام ثم الأوقات، مع فاصلة منقوطة بين الإدخالات: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. استخدم فاصلة لفترتي عمل في اليوم الواحد.",
+        "property": "hours"
+      },
+      {
+        "title": "المنطقة الزمنية",
+        "description": "المنطقة التي تُحسب بها ساعات العمل، مثل America/New_York. تُستخدم لتحديد ما إذا كان مفتوحًا الآن.",
+        "property": "timeZone"
+      },
+      {
+        "title": "هاتف",
+        "description": "يظهر كما هو مكتوب، ويتصل عند النقر عليه.",
+        "property": "phone"
+      },
+      {
+        "title": "البريد الإلكتروني",
+        "description": "عنوان يمكن للناس مراسلتك عليه.",
+        "property": "email"
+      },
+      {
+        "title": "عنوان الشارع",
+        "description": "الرقم واسم الشارع.",
+        "property": "street"
+      },
+      {
+        "title": "المدينة",
+        "description": "البلدة أو المدينة.",
+        "property": "city"
+      },
+      {
+        "title": "الولاية أو المقاطعة",
+        "description": "كما يُكتب على البريد.",
+        "property": "region"
+      },
+      {
+        "title": "الرمز البريدي",
+        "description": "رمز ZIP أو الرمز البريدي.",
+        "property": "postalCode"
+      },
+      {
+        "title": "رابط الطلب أو الحجز",
+        "description": "المكان الذي يطلب منه الناس أو يحجزون.",
+        "property": "orderLink"
+      },
+      {
+        "title": "نص زر الطلب",
+        "description": "مثل «اطلب عبر الإنترنت» أو «احجز طاولة».",
+        "property": "orderLabel"
+      },
+      {
+        "title": "رابط التقييمات",
+        "description": "المكان الذي يقرأ فيه الناس تقييماتك ويكتبونها، مثل صفحتك على Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "موقع التقييمات",
+        "description": "اسم ذلك الموقع، مثل Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

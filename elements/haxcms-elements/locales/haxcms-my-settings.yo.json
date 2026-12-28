@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Pa àwọn àyípadà ẹ̀dá-ìtàn rẹ tì?",
   "discardCharacterMessage": "Ẹ̀dá-ìtàn rẹ ní àwọn àyípadà tí a kò fi pamọ́. Pípa á dé báyìí yóò fi í sílẹ̀ bí ó ti wà.",
   "discardChanges": "Pa àwọn àyípadà tì",
-  "keepEditing": "Máa ṣàtúnṣe lọ"
+  "keepEditing": "Máa ṣàtúnṣe lọ",
+  "language": "Èdè",
+  "workbenchLanguage": "Èdè tábìlì iṣẹ́",
+  "languageHelp": "Tábìlì iṣẹ́ ń tẹ̀lé èdè aṣàwákiri rẹ àyàfi tí o bá yan ọ̀kan níbí. Ojú-òpó kọ̀ọ̀kan ní èdè tirẹ̀, tí a ṣètò nínú ètò SEO rẹ̀.",
+  "languageFollowing": "Ó ń tẹ̀lé èdè aṣàwákiri rẹ.",
+  "useBrowserLanguage": "Lo èdè aṣàwákiri mi"
 }

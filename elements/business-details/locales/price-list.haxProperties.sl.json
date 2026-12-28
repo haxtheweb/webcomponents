@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Cenik",
+    "description": "Stvari in njihove cene, postavljene kot natisnjen jedilnik."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naslov",
+        "description": "Ime tega dela seznama, na primer Pica.",
+        "property": "heading"
+      },
+      {
+        "title": "Vrstica pod naslovom",
+        "description": "Nekaj, kar velja za vse na seznamu, na primer Vse pice merijo 14 palcev.",
+        "property": "intro"
+      },
+      {
+        "title": "Stolpci",
+        "description": "Dva stolpca na širokih zaslonih.",
+        "options": {
+          "1": "En",
+          "2": "Dva"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

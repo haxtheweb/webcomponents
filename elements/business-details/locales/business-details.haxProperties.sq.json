@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Të dhënat e biznesit",
+    "description": "Orari, adresa, telefoni dhe lidhja e porosive të një biznesi të vogël. Vendoseni një herë në fundfaqe dhe shfaqet në çdo faqe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Emri i biznesit",
+        "description": "Emri në tabelë.",
+        "property": "name"
+      },
+      {
+        "title": "Lloji i biznesit",
+        "description": "U tregon motorëve të kërkimit se çfarë është.",
+        "options": {
+          "LocalBusiness": "Biznes lokal",
+          "Restaurant": "Restorant",
+          "CafeOrCoffeeShop": "Kafene",
+          "Bakery": "Furrë buke",
+          "BarOrPub": "Bar ose pab",
+          "Store": "Dyqan",
+          "HairSalon": "Sallon flokësh ose berber",
+          "AutoRepair": "Autoservis",
+          "ExerciseGym": "Palestër ose studio",
+          "HomeAndConstructionBusiness": "Shërbime për shtëpinë",
+          "ProfessionalService": "Shërbim profesional"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Orari",
+        "description": "Ditët, pastaj orët, me pikëpresje mes zërave: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Përdorni presje për dy hapje në një ditë.",
+        "property": "hours"
+      },
+      {
+        "title": "Zona kohore",
+        "description": "Vendi sipas të cilit mbahet orari, si America/New_York. Përdoret për të treguar nëse është hapur tani.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Shfaqet siç shkruhet dhe telefonon kur preket.",
+        "property": "phone"
+      },
+      {
+        "title": "Email",
+        "description": "Një adresë ku njerëzit mund të shkruajnë.",
+        "property": "email"
+      },
+      {
+        "title": "Adresa e rrugës",
+        "description": "Numri dhe rruga.",
+        "property": "street"
+      },
+      {
+        "title": "Qyteti",
+        "description": "Qytezë ose qytet.",
+        "property": "city"
+      },
+      {
+        "title": "Shteti ose provinca",
+        "description": "Siç shkruhet në postë.",
+        "property": "region"
+      },
+      {
+        "title": "Kodi postar",
+        "description": "Kodi ZIP ose postar.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Lidhja për porosi ose rezervim",
+        "description": "Ku njerëzit porosisin ose rezervojnë.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Teksti i butonit të porosisë",
+        "description": "Si Porosit në internet ose Rezervo një tavolinë.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Lidhja e vlerësimeve",
+        "description": "Ku njerëzit lexojnë dhe lënë vlerësime për ju, si faqja juaj në Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Sajti i vlerësimeve",
+        "description": "Si quhet ai sajt, si Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

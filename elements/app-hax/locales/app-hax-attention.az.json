@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Saytın endirilməsi dayandı",
   "jobProgress": "{title}: irəliləyiş",
   "nothingShownHidden": "Diqqətinizi tələb edən heç nə yoxdur ({count} gizli)",
-  "onlyNews": "Diqqətinizi tələb edən heç nə yoxdur. «Yeniliklər» bölməsində yeni: {count}"
+  "onlyNews": "Diqqətinizi tələb edən heç nə yoxdur. «Yeniliklər» bölməsində yeni: {count}",
+  "stalePages": "{count} səhifə {days} gündür yadda saxlanmayıb",
+  "stalePagesOne": "1 səhifə {days} gündür yadda saxlanmayıb",
+  "brokenLinks": "{count} xarici keçid işləmir",
+  "brokenLinksOne": "1 xarici keçid işləmir"
 }

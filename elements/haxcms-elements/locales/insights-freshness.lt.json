@@ -87,5 +87,13 @@
   "remindersText": "Priminimai apie puslapius, neliestus {days} d.",
   "remindersTextYear": "Priminimai apie puslapius, neliestus metus.",
   "timelineDatesHint": "Pagal tai, kada kiekvienas puslapis sukurtas ir paskutinį kartą pakeistas",
-  "noDatedChanges": "Kol kas nėra pakeitimų su data"
+  "noDatedChanges": "Kol kas nėra pakeitimų su data",
+  "needsServer": "Reikia serverio",
+  "remindersHelp": "Varpelis darbastalyje praneša, kai paskelbti puslapiai neišsaugoti tiek laiko.",
+  "remindLabel": "Priminti apie puslapius, neišsaugotus",
+  "remindOff": "Niekada",
+  "remind90": "3 mėnesius",
+  "remind180": "6 mėnesius",
+  "remind365": "Metus",
+  "remind730": "2 metus"
 }

@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "До какого числа считать"
+        "title": "До какого числа считать",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Перед числом"
+        "title": "Перед числом",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "После числа"
+        "title": "После числа",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Слова вместо числа"
+        "title": "Разделитель тысяч (например, запятая)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Что считается"
+        "title": "Слова вместо числа",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Адрес истории на hax.cloud (stories/ee450a19)"
+        "title": "Что считается",
+        "property": "label"
+      },
+      {
+        "title": "Адрес истории на hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

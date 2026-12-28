@@ -56,5 +56,7 @@
   "siteArchived": "Retejo arkivita: {title}",
   "restoreSiteTitle": "Ĉu restarigi {title}?",
   "restoreSiteMessage": "{title} revenas al viaj aktivaj retejoj.",
-  "restoreSiteConfirm": "Restarigi retejon"
+  "restoreSiteConfirm": "Restarigi retejon",
+  "changeAddress": "Ŝanĝi adreson",
+  "siteAddressChanged": "Adreso ŝanĝita: {title}"
 }

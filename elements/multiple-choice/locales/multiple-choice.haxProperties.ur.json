@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "سوال",
-        "description": "وہ سوال جس کا صارفین جواب دیں۔"
+        "description": "وہ سوال جس کا صارفین جواب دیں۔",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "بے ترتیب کریں",
-        "description": "جوابات کو متحرک طور پر بے ترتیب کریں۔"
+        "description": "جوابات کو متحرک طور پر بے ترتیب کریں۔",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "واحد جواب",
-        "description": "صرف ایک جواب کی اجازت دیں۔"
+        "description": "صرف ایک جواب کی اجازت دیں۔",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "جوابات"
+        "title": "جوابات",
+        "properties": [
+          {
+            "title": "جواب",
+            "property": "label"
+          },
+          {
+            "title": "درست",
+            "description": "آیا یہ جواب درست ہے۔",
+            "property": "correct"
+          },
+          {
+            "title": "تصویر",
+            "description": "اس جواب کے ساتھ دکھائی جانے والی تصویر۔",
+            "property": "image"
+          },
+          {
+            "title": "تصویر کا alt متن",
+            "description": "تصویر کے لیے متبادل متن۔",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "سمیٹنے کے قابل",
-        "description": "اس سوال کو ایک ایسی قطار کے طور پر دکھائیں جو کھلتی اور بند ہوتی ہے۔ ایک کو کھولنے سے اس کے ساتھ والے دوسرے سمیٹنے کے قابل سوالات بند ہو جاتے ہیں۔"
+        "description": "اس سوال کو ایک ایسی قطار کے طور پر دکھائیں جو کھلتی اور بند ہوتی ہے۔ ایک کو کھولنے سے اس کے ساتھ والے دوسرے سمیٹنے کے قابل سوالات بند ہو جاتے ہیں۔",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمٹی ہوئی حالت میں شروع کریں",
-        "description": "سمیٹنے کے قابل ہونے پر، ایک بند قطار کے طور پر شروع کریں جو صرف سوال اور اس کی حالت دکھائے۔"
+        "description": "سمیٹنے کے قابل ہونے پر، ایک بند قطار کے طور پر شروع کریں جو صرف سوال اور اس کی حالت دکھائے۔",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "درجہ بندی کا فارمیٹ",
-        "description": "OER Schema: اس جانچ کا درجہ بندی فارمیٹ (مثلاً پوائنٹس، حرفی گریڈ، فیصد، تکمیل)۔"
+        "description": "OER Schema: اس جانچ کا درجہ بندی فارمیٹ (مثلاً پوائنٹس، حرفی گریڈ، فیصد، تکمیل)۔",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "تعلیمی مقصد",
-        "description": "OER Schema: اس جانچ سے وابستہ تعلیمی مقصد۔"
+        "description": "OER Schema: اس جانچ سے وابستہ تعلیمی مقصد۔",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "کوئز کا نام",
-        "description": "تجزیاتی نظاموں میں xAPI شناخت کے لیے استعمال ہونے والا کوئز کا نام۔"
+        "description": "تجزیاتی نظاموں میں xAPI شناخت کے لیے استعمال ہونے والا کوئز کا نام۔",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: وہ کورس جس کے لیے یہ جانچ ہے۔"
+        "description": "OER Schema: وہ کورس جس کے لیے یہ جانچ ہے۔",
+        "property": "forCourse"
       }
     ]
   }

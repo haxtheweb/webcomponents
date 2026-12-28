@@ -188,5 +188,7 @@
   "selectedOnSave": "Ahọrọ, ọ ga-arụ ọrụ mgbe ị chekwara",
   "nothingAtAddressBefore": "Enweghị saịtị ma ọ bụ ibe dị na",
   "nothingAtAddressAfter": ". Ọ nwere ike ịbụ na edehiere ya, ma ọ bụ na etinyela saịtị ahụ n'ebe nchekwa. Saịtị gị dị n'okpuru.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Gbanwee adreesị saịtị…",
+  "changeASiteAddressName": "Gbanwee adreesị saịtị"
 }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Загаловак"
+        "title": "Загаловак",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Дата пачатку"
+        "title": "Дата пачатку",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Дата заканчэння (неабавязкова)"
+        "title": "Дата заканчэння (неабавязкова)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Звязаныя навыкі",
-        "description": "Націсніце кнопку +, каб пачаць дадаваць навыкі"
+        "description": "Націсніце кнопку +, каб пачаць дадаваць навыкі",
+        "properties": [
+          {
+            "title": "Навык",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

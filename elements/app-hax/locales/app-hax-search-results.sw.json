@@ -6,6 +6,9 @@
   "next": "Inayofuata",
   "nextSites": "Tovuti zinazofuata",
   "viewNextSites": "Tazama tovuti zinazofuata kwenye jukwa",
+  "sitesShown": "Tovuti zinazoonyeshwa: {count}",
+  "sitesFailed": "Tovuti zako hazikuweza kupakiwa.",
+  "tryAgain": "Jaribu tena",
   "noResults": "Hakuna matokeo",
   "noResultsCreateNewSite": "Hakuna matokeo, Unda tovuti mpya!",
   "noArchivedSites": "Hakuna tovuti zilizohifadhiwa kwenye kumbukumbu"

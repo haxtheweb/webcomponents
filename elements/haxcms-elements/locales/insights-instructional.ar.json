@@ -59,8 +59,20 @@
   "showFewer": "عرض أقل",
   "comingSoon": "قريبًا",
   "thresholds": "الحدود",
-  "thresholdsTitle": "الحدود ثابتة حاليًا.",
+  "thresholdsTitle": "ما الذي يُعدّ أطول أو أقصر أو أقدم مما ينبغي",
   "thresholdsInUse": "جدار النص فيه أكثر من {perHeading} فقرات لكل عنوان؛ والصفحة الطويلة فيها {longPage} فقرات أو أكثر؛ والصفحة الهزيلة فيها أقل من {thinWords} كلمة.",
   "thresholdsBody": "ستصبح قابلة للتعديل لكل موقع.",
-  "noWeeks": "لا توجد أقسام مسماة كأسابيع."
+  "noWeeks": "لا توجد أقسام مسماة كأسابيع.",
+  "needsServer": "يحتاج إلى خادم",
+  "changeThresholds": "تغيير",
+  "perHeadingLabel": "الفقرات لكل عنوان",
+  "perHeadingHelp": "ما زاد على ذلك يُعدّ جدارًا من النص",
+  "longPageLabel": "الفقرات في الصفحة الطويلة",
+  "longPageHelp": "هذا العدد أو أكثر",
+  "thinLabel": "الكلمات في الصفحة الهزيلة",
+  "thinHelp": "أقل من هذا العدد",
+  "oldLabel": "السنوات حتى تصبح الصفحة قديمة",
+  "oldHelp": "يُستخدم في «الحداثة»",
+  "veryOldLabel": "السنوات حتى تصبح الصفحة قديمة جدًا",
+  "veryOldHelp": "ليس أقل من مدة «قديمة»"
 }

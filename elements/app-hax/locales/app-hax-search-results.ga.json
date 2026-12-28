@@ -6,6 +6,9 @@
   "next": "Ar aghaidh",
   "nextSites": "Na chéad suíomhanna eile",
   "viewNextSites": "Féach ar na chéad suíomhanna eile sa timpeallán",
+  "sitesShown": "Suíomhanna ar taispeáint: {count}",
+  "sitesFailed": "Níorbh fhéidir do shuíomhanna a lódáil.",
+  "tryAgain": "Bain triail eile as",
   "noResults": "Gan torthaí",
   "noResultsCreateNewSite": "Gan torthaí, Cruthaigh suíomh nua!",
   "noArchivedSites": "Níl aon suíomhanna cartlannaithe"

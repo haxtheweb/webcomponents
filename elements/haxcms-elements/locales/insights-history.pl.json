@@ -1,0 +1,11 @@
+{
+  "noScans": "Nie ma jeszcze zapisanych skanów. Przeskanuj całą witrynę, aby zapisać pierwszy.",
+  "oneScan": "Pierwszy skan zapisano {date}. Zmiany pojawią się po skanie w innym dniu.",
+  "since": "od {date}",
+  "noChange": "Bez zmian",
+  "better": "lepiej",
+  "worse": "gorzej",
+  "table": "Wszystkie zapisane skany",
+  "tableRecent": "Ostatnie zapisane skany ({n})",
+  "date": "Data"
+}

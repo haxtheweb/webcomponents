@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Reseñas del negocio",
+    "description": "Lo que dijeron los clientes, en columnas, con un enlace a todas tus reseñas. Sigue el bloque de datos del negocio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Encabezado",
+        "description": "Se muestra encima de las reseñas.",
+        "property": "heading"
+      }
+    ]
+  }
+}

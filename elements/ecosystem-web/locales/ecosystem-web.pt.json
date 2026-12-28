@@ -37,6 +37,7 @@
   "schema": "Contratos de esquema",
   "rel": "Relacionamentos",
   "dragHint": "Arraste para mover · faça pinça ou Ctrl + rolagem para dar zoom",
+  "tileKeys": "As teclas de seta passam de peça em peça",
   "prerelease": "Pré-lançamento",
   "planned": "Planejado",
   "gap": "Lacuna",

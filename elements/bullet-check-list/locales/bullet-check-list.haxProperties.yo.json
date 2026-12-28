@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Àkọlé",
-        "description": "Orúkọ àkójọ náà. A ń kà á sókè gẹ́gẹ́ bí àmì ẹgbẹ́ àwọn àpótí àmì."
+        "description": "Orúkọ àkójọ náà. A ń kà á sókè gẹ́gẹ́ bí àmì ẹgbẹ́ àwọn àpótí àmì.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Àwọn ohun",
-        "description": "Ohun kọ̀ọ̀kan jẹ́ àpótí àmì. Àwọn òǹkàwé kò lè yí àwọn ohun tí a ti sàmì sí tàbí tí a ti dí padà."
+        "description": "Ohun kọ̀ọ̀kan jẹ́ àpótí àmì. Àwọn òǹkàwé kò lè yí àwọn ohun tí a ti sàmì sí tàbí tí a ti dí padà.",
+        "properties": [
+          {
+            "title": "Àmì-orúkọ",
+            "property": "label"
+          },
+          {
+            "title": "A ti sàmì sí i tẹ́lẹ̀",
+            "description": "A fi hàn bí èyí tí a parí tí a sì tì.",
+            "property": "checked"
+          },
+          {
+            "title": "Àìṣiṣẹ́",
+            "description": "A fi hàn ṣùgbọ́n àwọn òǹkàwé kò lè yí i padà.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Olónọ́mbà",
-        "description": "Fi àkójọ olónọ́mbà hàn dípò olóńbọ́ọ̀lù."
+        "description": "Fi àkójọ olónọ́mbà hàn dípò olóńbọ́ọ̀lù.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Ipò",
         "description": "Ó ń yí àwọn àwọ̀ padà láti bá stop-note mu.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Ìfìdímúlẹ̀",
           "warning": "Ìkìlọ̀",
           "stop": "Dúró"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID ìpamọ́",
-        "description": "ID aláìlẹ́gbẹ́ tí a ń lò láti rántí ìlọsíwájú òǹkàwé lórí ẹ̀rọ wọn. A ń ṣẹ̀dá rẹ̀ fúnra rẹ̀; yí i padà nìkan láti pín ìlọsíwájú láàárín àwọn àkójọ tàbí láti bẹ̀rẹ̀ lákọ̀tun."
+        "description": "ID aláìlẹ́gbẹ́ tí a ń lò láti rántí ìlọsíwájú òǹkàwé lórí ẹ̀rọ wọn. A ń ṣẹ̀dá rẹ̀ fúnra rẹ̀; yí i padà nìkan láti pín ìlọsíwájú láàárín àwọn àkójọ tàbí láti bẹ̀rẹ̀ lákọ̀tun.",
+        "property": "storageId"
       }
     ]
   }

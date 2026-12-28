@@ -21,5 +21,6 @@
   "demoSaved": "{region} sačuvano u ovoj demonstraciji. Ništa se ne šalje.",
   "saveFailed": "{region} nije sačuvano: {reason}",
   "nameRequired": "Svaki dio sadržaja treba naziv.",
-  "hiddenUnreadable": "sadržaj koji ova stranica ne prikazuje nije se mogao pročitati da bi zadržao svoje mjesto"
+  "hiddenUnreadable": "sadržaj koji ova stranica ne prikazuje nije se mogao pročitati da bi zadržao svoje mjesto",
+  "noConnection": "server nije bio dostupan. Provjerite vezu, pa ponovo sačuvajte."
 }

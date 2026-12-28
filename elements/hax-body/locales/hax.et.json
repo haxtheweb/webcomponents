@@ -152,6 +152,8 @@
   "typeForQuickActions": "Kiirtoimingute jaoks sisesta „/“",
   "addBlockHere": "Lisa siia plokk (/)",
   "leaveEditingHint": "Muutmine. Tab taandab teksti. Muutmisalast lahkumiseks vajuta Esc ja seejärel Tab.",
+  "blockAdded": "{block} lisatud",
+  "blocksAdded": "Lisatud plokke: {count}",
   "uploadSuccessful": "Üleslaadimine õnnestus!",
   "cantHandleLinkType": "Vabandust, HAX ei oska seda tüüpi linki veel käsitleda.",
   "pickHowToPresent": "Vali, kuidas see {type} esitada",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Mall „{title}“ salvestatud 1 failiga ({where})",
   "templateSavedInWithFiles": "Mall „{title}“ salvestatud {count} failiga ({where})",
   "templateSavedInWithoutFiles": "Mall „{title}“ salvestatud ({where}), kuid ilma failideta: {message}",
-  "uploadTooLarge": "fail on {size} MB, aga see sait võtab vastu faile kuni {max} MB"
+  "uploadTooLarge": "fail on {size} MB, aga see sait võtab vastu faile kuni {max} MB",
+  "whatShouldHappenWithImages": "Mida nende piltidega teha?",
+  "imagesDropCancelled": "Pildid laaditi üles saidi failidesse, kuid neid ei paigutatud lehele.",
+  "noBlocksMatch": "Ükski plokk ei vasta otsingule „{text}“",
+  "blocksShown": "Kuvatud plokke: {count}",
+  "openFolderTitle": "Ava kaust",
+  "openFolder": "Ava kaust {name}",
+  "folderEmpty": "See kaust on tühi. Failide siia üleslaadimiseks lohista need ülal olevale alale.",
+  "folderFiles": "{n} faili",
+  "uploadToFolder": "Laadi kausta üles"
 }

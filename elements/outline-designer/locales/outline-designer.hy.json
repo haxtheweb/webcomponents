@@ -138,5 +138,7 @@
   "undoAction": "Հետարկել՝ {action}",
   "undone": "Հետարկվեց՝ {action}",
   "unlockedPage": "{title}-ն ապակողպվեց",
-  "withSubpages": "{count} ենթաէջով"
+  "withSubpages": "{count} ենթաէջով",
+  "pageCountOne": "1 էջ",
+  "unpublished": "Չհրապարակված"
 }

@@ -149,5 +149,10 @@
   "yesterday": "Gisteren",
   "restoreRecordedMessage": "Paginaversie hersteld: {title}, de versie van {when}",
   "savedWithOtherPages": "Samen opgeslagen met wijzigingen aan andere pagina's",
-  "pageNotInSite": "Een pagina die niet meer in de site staat"
+  "pageNotInSite": "Een pagina die niet meer in de site staat",
+  "opFile": "Bestandswijziging",
+  "addedWordsOne": "+1 woord",
+  "removedWordsOne": "−1 woord",
+  "addedLinesOne": "+1 regel",
+  "removedLinesOne": "−1 regel"
 }

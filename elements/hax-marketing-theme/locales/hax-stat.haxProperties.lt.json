@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Skaičius, iki kurio didėti"
+        "title": "Skaičius, iki kurio didėti",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Prieš skaičių"
+        "title": "Prieš skaičių",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Po skaičiaus"
+        "title": "Po skaičiaus",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Žodžiai vietoj skaičiaus"
+        "title": "Tūkstančių skyriklis (pavyzdžiui, kablelis)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Ką jis skaičiuoja"
+        "title": "Žodžiai vietoj skaičiaus",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Istorijos adresas hax.cloud (stories/ee450a19)"
+        "title": "Ką jis skaičiuoja",
+        "property": "label"
+      },
+      {
+        "title": "Istorijos adresas hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

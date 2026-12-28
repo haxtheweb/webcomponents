@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Сарлавҳаи хронология",
-        "description": "Сарлавҳа барои хати вақт."
+        "description": "Сарлавҳа барои хати вақт.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Тавсифи хати вақт",
-        "description": "Матни ихтиёрӣ, ки хати вақтро тавсиф мекунад."
+        "description": "Матни ихтиёрӣ, ки хати вақтро тавсиф мекунад.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Рӯйдодҳои хати вақт",
-        "description": "Рӯйдодҳо дар хатти замон"
+        "description": "Рӯйдодҳо дар хатти замон",
+        "properties": [
+          {
+            "title": "Сарлавҳаи рӯйдод",
+            "description": "Сарлавҳаи рӯйдод.",
+            "property": "heading"
+          },
+          {
+            "title": "Тафсилоти рӯйдод",
+            "description": "Матни асосӣ бо тафсилоти рӯйдод.",
+            "property": "details"
+          },
+          {
+            "title": "Тасвири рӯйдод",
+            "description": "Масири тасвир.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Матни alt-и тасвири рӯйдод",
+            "description": "Матни alt-и тасвир (барои дастрасӣ).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Ранги таъкидӣ",
-        "description": "Ранги таъкидии ихтиёрӣ."
+        "description": "Ранги таъкидии ихтиёрӣ.",
+        "property": "accentColor"
       }
     ]
   }

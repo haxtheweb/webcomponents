@@ -56,5 +56,7 @@
   "siteArchived": "Web archivován: {title}",
   "restoreSiteTitle": "Obnovit {title}?",
   "restoreSiteMessage": "{title} se vrátí mezi vaše aktivní weby.",
-  "restoreSiteConfirm": "Obnovit web"
+  "restoreSiteConfirm": "Obnovit web",
+  "changeAddress": "Změnit adresu",
+  "siteAddressChanged": "Adresa změněna: {title}"
 }

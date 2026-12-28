@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "د مهال‌وېش سرلیک",
-        "description": "د مهالوېش لپاره سرلیک."
+        "description": "د مهالوېش لپاره سرلیک.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "د مهالوېش تشریح",
-        "description": "د مهالوېش تشریح کوونکی اختیاري متن."
+        "description": "د مهالوېش تشریح کوونکی اختیاري متن.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "د مهالوېش پېښې",
-        "description": "په مهالوېش کې پېښې"
+        "description": "په مهالوېش کې پېښې",
+        "properties": [
+          {
+            "title": "د پېښې سرلیک",
+            "description": "د پېښې سرلیک.",
+            "property": "heading"
+          },
+          {
+            "title": "د پېښې جزئیات",
+            "description": "د پېښې د جزئیاتو اصلي متن.",
+            "property": "details"
+          },
+          {
+            "title": "د پېښې انځور",
+            "description": "د انځور لاره.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "د پېښې د انځور alt متن",
+            "description": "د انځور alt متن (د لاسرسي لپاره).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "تاکیدي رنګ",
-        "description": "اختیاري تاکیدي رنګ."
+        "description": "اختیاري تاکیدي رنګ.",
+        "property": "accentColor"
       }
     ]
   }

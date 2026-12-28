@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Maelezo ya biashara",
+    "description": "Saa za kazi, anwani, simu na kiungo cha kuagiza cha biashara ndogo. Kiweke kwenye kijachini mara moja na kitaonekana kwenye kila ukurasa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Jina la biashara",
+        "description": "Jina lililo kwenye bango.",
+        "property": "name"
+      },
+      {
+        "title": "Aina ya biashara",
+        "description": "Huziambia injini za utafutaji ni kitu gani.",
+        "options": {
+          "LocalBusiness": "Biashara ya mtaani",
+          "Restaurant": "Mkahawa",
+          "CafeOrCoffeeShop": "Mgahawa au duka la kahawa",
+          "Bakery": "Duka la mikate",
+          "BarOrPub": "Baa",
+          "Store": "Duka",
+          "HairSalon": "Saluni au kinyozi",
+          "AutoRepair": "Ukarabati wa magari",
+          "ExerciseGym": "Jimu au studio",
+          "HomeAndConstructionBusiness": "Huduma za nyumbani",
+          "ProfessionalService": "Huduma ya kitaalamu"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Saa za kazi",
+        "description": "Siku, kisha saa, na nukta-mkato kati ya maingizo: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Tumia koma kwa vipindi viwili vya kufungua ndani ya siku moja.",
+        "property": "hours"
+      },
+      {
+        "title": "Saa za eneo",
+        "description": "Mahali ambapo saa za kazi zinafuatwa, kama vile America/New_York. Hutumika kusema iwapo imefunguliwa sasa.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Simu",
+        "description": "Inaonyeshwa kama ilivyoandikwa, na hupiga simu ikiguswa.",
+        "property": "phone"
+      },
+      {
+        "title": "Barua pepe",
+        "description": "Anwani ambayo watu wanaweza kuandikia.",
+        "property": "email"
+      },
+      {
+        "title": "Anwani ya mtaa",
+        "description": "Nambari na mtaa.",
+        "property": "street"
+      },
+      {
+        "title": "Jiji",
+        "description": "Mji au jiji.",
+        "property": "city"
+      },
+      {
+        "title": "Jimbo au mkoa",
+        "description": "Kama inavyoandikwa kwenye barua.",
+        "property": "region"
+      },
+      {
+        "title": "Msimbo wa posta",
+        "description": "ZIP au msimbo wa posta.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Kiungo cha kuagiza au kuweka nafasi",
+        "description": "Mahali watu wanapoagiza au kuweka nafasi.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Maandishi ya kitufe cha kuagiza",
+        "description": "Kama vile Agiza mtandaoni au Weka nafasi ya meza.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Kiungo cha maoni",
+        "description": "Mahali watu wanaposoma na kuacha maoni kukuhusu, kama vile ukurasa wako kwenye Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Tovuti ya maoni",
+        "description": "Jina la tovuti hiyo, kama vile Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

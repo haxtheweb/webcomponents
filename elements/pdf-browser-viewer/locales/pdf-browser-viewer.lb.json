@@ -6,5 +6,7 @@
   "exitFullScreen": "Vollbild verloossen",
   "notSupported": "Et schéngt, datt Äre Webbrowser net agestallt ass fir PDF-Dateien unzeweisen. Keng Suerg, einfach",
   "notSupportedLink": "klickt hei fir d'PDF-Datei erofzelueden.",
-  "download": "Eroflueden"
+  "download": "Eroflueden",
+  "opensOutside": "Dëse PDF gëtt op senger eegener Säit opgemaach.",
+  "openPdf": "PDF opmaachen"
 }

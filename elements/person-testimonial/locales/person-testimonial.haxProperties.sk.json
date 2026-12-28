@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Obrázok",
-        "description": "Pridať obrázok k referencii."
+        "description": "Pridať obrázok k referencii.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Celé meno",
-        "description": "Meno osoby, ktorá poskytuje referenciu."
+        "description": "Meno osoby, ktorá poskytuje referenciu.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Pozícia alebo pracovný titul",
-        "description": "Pozícia alebo pracovný titul osoby."
+        "description": "Pozícia alebo pracovný titul osoby.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citát",
-        "description": "Citát autora referencie."
+        "description": "Citát autora referencie.",
+        "slot": ""
+      },
+      {
+        "title": "Hviezdičky",
+        "description": "Počet hviezdičiek od danej osoby, od 1 do 5. Ak nechcete žiadne, nechajte prázdne.",
+        "property": "rating"
+      },
+      {
+        "title": "Odkiaľ pochádza",
+        "description": "Web alebo noviny, odkiaľ citát pochádza.",
+        "property": "source"
+      },
+      {
+        "title": "Odkaz na originál",
+        "description": "Adresa citátu tam, kde bol prvýkrát zverejnený.",
+        "property": "link"
       }
     ]
   }

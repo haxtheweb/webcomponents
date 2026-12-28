@@ -56,5 +56,7 @@
   "siteArchived": "An adana shafi: {title}",
   "restoreSiteTitle": "Maido {title}?",
   "restoreSiteMessage": "{title} zai koma cikin shafukanka masu aiki.",
-  "restoreSiteConfirm": "Maido shafi"
+  "restoreSiteConfirm": "Maido shafi",
+  "changeAddress": "Canza adireshi",
+  "siteAddressChanged": "An canza adireshi: {title}"
 }

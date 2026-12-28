@@ -107,5 +107,8 @@
   "wcagChecksHint": "Preverjanja shranjenih strani in nastavitev spletnega mesta",
   "wcag22Caption": "Merila uspešnosti WCAG 2.2 AA",
   "fileMissing": "Datoteka manjka",
-  "fileMissingReason": "Slikovne datoteke na tem naslovu ni bilo mogoče najti. Naložite jo v Datoteke ali popravite naslov na strani."
+  "fileMissingReason": "Slikovne datoteke na tem naslovu ni bilo mogoče najti. Naložite jo v Datoteke ali popravite naslov na strani.",
+  "captionsYoutubeNote": "videoposnetkov s podnapisi; preverite samodejne",
+  "captionsNotAsked": "še ni poizvedeno",
+  "noYoutube": "ni videoposnetkov YouTube za poizvedbo"
 }

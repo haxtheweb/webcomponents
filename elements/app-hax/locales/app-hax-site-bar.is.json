@@ -56,5 +56,7 @@
   "siteArchived": "Vefur settur í geymslu: {title}",
   "restoreSiteTitle": "Endurheimta {title}?",
   "restoreSiteMessage": "{title} fer aftur í virku vefina þína.",
-  "restoreSiteConfirm": "Endurheimta vef"
+  "restoreSiteConfirm": "Endurheimta vef",
+  "changeAddress": "Breyta vistfangi",
+  "siteAddressChanged": "Vistfangi breytt: {title}"
 }

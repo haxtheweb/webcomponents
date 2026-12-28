@@ -19,5 +19,7 @@
   "noScreen": "Táto obrazovka zatiaľ nie je k dispozícii.",
   "scannedKept": "Vo vašom prehliadači sa {when} skontrolovali stránky ({pages}). Tento prehľad sa neuchováva; karta vašej stránky si ponechá kontrolu stránok.",
   "scannedOneKept": "Vo vašom prehliadači sa {when} skontrolovala 1 stránka. Tento prehľad sa neuchováva; karta vašej stránky si ponechá kontrolu stránok.",
-  "pageCheckTotals": "Kontrola týchto stránok, ktorú započítava karta vašej stránky: na opravu {fix}, na preverenie {check}"
+  "pageCheckTotals": "Kontrola týchto stránok, ktorú započítava karta vašej stránky: na opravu {fix}, na preverenie {check}",
+  "scannedSaved": "Vo vašom prehliadači sa {when} skontrolovali stránky ({pages}). Súčty sa ukladajú k predchádzajúcim kontrolám tohto webu.",
+  "scannedOneSaved": "Vo vašom prehliadači sa {when} skontrolovala 1 stránka. Súčty sa ukladajú k predchádzajúcim kontrolám tohto webu."
 }

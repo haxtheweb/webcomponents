@@ -13,5 +13,10 @@
   "sendHelpSite": "Bu saytın repozitoriyasında yeni məsələ açır. Göndərilməzdən əvvəl onu nəzərdən keçirə bilərsiniz.",
   "sendHelpHax": "haxtheweb/issues-də yeni məsələ açır. Göndərilməzdən əvvəl onu nəzərdən keçirə bilərsiniz.",
   "already": "Artıq bildirilib?",
-  "picked": "Seçildi: {what}"
+  "picked": "Seçildi: {what}",
+  "move": "Bu paneli köçür",
+  "moveHelp": "Köçürmək üçün sürükləyin. Ox düymələri də hərəkət etdirir; Home onu yerinə qaytarır.",
+  "collapse": "Bu paneli yığ",
+  "expand": "Bu paneli aç",
+  "lensesOff": "Linzalar söndürülüb, ona görə səhifə adi qaydada işləyir. Səhifənin hissələrini seçmək üçün linzaları açın."
 }

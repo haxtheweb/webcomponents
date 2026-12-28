@@ -107,5 +107,8 @@
   "wcagChecksHint": "Hubinta bogagga la keydiyay iyo dejinta goobta",
   "wcag22Caption": "Shuruudaha guusha WCAG 2.2 AA",
   "fileMissing": "Faylku wuu maqan yahay",
-  "fileMissingReason": "Faylka sawirka lagama helin cinwaankan. Ku soo rar Faylasha ama sax cinwaanka bogga."
+  "fileMissingReason": "Faylka sawirka lagama helin cinwaankan. Ku soo rar Faylasha ama sax cinwaanka bogga.",
+  "captionsYoutubeNote": "muuqaallo leh qoraal-hoosaad; hubi kuwa otomaatigga ah",
+  "captionsNotAsked": "weli lama raadin",
+  "noYoutube": "ma jiraan muuqaallo YouTube oo la raadinayo"
 }

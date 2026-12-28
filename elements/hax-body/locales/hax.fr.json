@@ -152,6 +152,8 @@
   "typeForQuickActions": "Tapez « / » pour les actions rapides",
   "addBlockHere": "Ajouter un bloc ici (/)",
   "leaveEditingHint": "Modification. Tab met le texte en retrait. Pour quitter la zone de modification, appuyez sur Échap, puis sur Tab.",
+  "blockAdded": "{block} ajouté",
+  "blocksAdded": "Blocs ajoutés : {count}",
   "uploadSuccessful": "Téléversement réussi !",
   "cantHandleLinkType": "Désolé, HAX ne sait pas encore gérer ce type de lien.",
   "pickHowToPresent": "Choisissez comment présenter ce {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Modèle « {title} » enregistré avec 1 fichier ({where})",
   "templateSavedInWithFiles": "Modèle « {title} » enregistré avec {count} fichiers ({where})",
   "templateSavedInWithoutFiles": "Modèle « {title} » enregistré ({where}), mais pas ses fichiers : {message}",
-  "uploadTooLarge": "le fichier fait {size} Mo, et ce site accepte les fichiers jusqu’à {max} Mo"
+  "uploadTooLarge": "le fichier fait {size} Mo, et ce site accepte les fichiers jusqu’à {max} Mo",
+  "whatShouldHappenWithImages": "Que faire de ces images ?",
+  "imagesDropCancelled": "Les images ont été téléversées dans les fichiers de votre site, mais pas placées sur la page.",
+  "noBlocksMatch": "Aucun bloc ne correspond à « {text} »",
+  "blocksShown": "Blocs affichés : {count}",
+  "openFolderTitle": "Ouvrir le dossier",
+  "openFolder": "Ouvrir le dossier {name}",
+  "folderEmpty": "Ce dossier est vide. Déposez des fichiers ci-dessus pour les y téléverser.",
+  "folderFiles": "{n} fichiers",
+  "uploadToFolder": "Téléverser dans le dossier"
 }

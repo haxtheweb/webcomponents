@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "ចំណងជើង"
+        "title": "ចំណងជើង",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "កាលបរិច្ឆេទចាប់ផ្ដើម"
+        "title": "កាលបរិច្ឆេទចាប់ផ្ដើម",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "កាលបរិច្ឆេទបញ្ចប់ (ស្រេចចិត្ត)"
+        "title": "កាលបរិច្ឆេទបញ្ចប់ (ស្រេចចិត្ត)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "ជំនាញពាក់ព័ន្ធ",
-        "description": "ជ្រើសរើសប៊ូតុង + ដើម្បីចាប់ផ្ដើមបន្ថែមជំនាញ"
+        "description": "ជ្រើសរើសប៊ូតុង + ដើម្បីចាប់ផ្ដើមបន្ថែមជំនាញ",
+        "properties": [
+          {
+            "title": "ជំនាញ",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Umthombo",
-        "description": "I-URL yale midiya."
+        "description": "I-URL yale midiya.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Isihloko",
-        "description": "Isihloko esiboniswa ngezansi kwevidiyo."
+        "description": "Isihloko esiboniswa ngezansi kwevidiyo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Isithombe sephosta",
-        "description": "I-URL yesithombe sephosta."
+        "description": "I-URL yesithombe sephosta.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Imibhalo engezansi evaliwe",
+        "description": "I-URL yefayela lemibhalo engezansi. Ukuze wengeze ezinye izilimi, sula lokhu, khetha ividiyo futhi bese ufaka ohlwini wonke amafayela kumathrekhi ombhalo.",
+        "property": "track"
+      },
+      {
         "title": "Amathrekhi ombhalo",
-        "description": "Imibhalo engezansi, imibhalo yokuhumusha, izincazelo, namanye amathrekhi ombhalo wevidiyo."
+        "description": "Imibhalo engezansi, imibhalo yokuhumusha, izincazelo, namanye amathrekhi ombhalo wevidiyo.",
+        "properties": [
+          {
+            "title": "Ifayela lethrekhi",
+            "description": "I-URL yefayela lethrekhi (ifomethi ye-WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Ilebula",
+            "description": "Ilebula yethrekhi (isb., 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Ikhodi yolimi",
+            "description": "Ikhodi yolimi enezinhlamvu ezimbili (isb., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Uhlobo lwethrekhi",
+            "description": "Uhlobo lwethrekhi yombhalo.",
+            "options": {
+              "subtitles": "Imibhalo yokuhumusha",
+              "captions": "Imibhalo engezansi",
+              "descriptions": "Izincazelo",
+              "chapters": "Izahluko",
+              "metadata": "Imethadatha"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Isikhathi sokuqala",
-        "description": "Qala ividiyo ngesikhathi esithile (amasekhondi)."
+        "description": "Qala ividiyo ngesikhathi esithile (amasekhondi).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Isikhathi sokuphela",
-        "description": "Qeda ividiyo ngesikhathi esithile (amasekhondi), kudinga isikhathi sokuqala."
+        "description": "Qeda ividiyo ngesikhathi esithile (amasekhondi), kudinga isikhathi sokuqala.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Vula imodi yokufunda",
-        "description": "Kuvala ukudlulisela phambili nokubuyisela emuva."
+        "description": "Kuvala ukudlulisela phambili nokubuyisela emuva.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Susa inkinobho yokuvula ku-YouTube",
-        "description": "Kususa inkinobho yokuvula ividiyo ku-YouTube."
+        "description": "Kususa inkinobho yokuvula ividiyo ku-YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Faka isixhumanisi sokwabelana?",
-        "description": "Kunikeza isixhumanisi sokwabelana ngevidiyo."
+        "description": "Kunikeza isixhumanisi sokwabelana ngevidiyo.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Fihla izitembu zesikhathi",
-        "description": "Fihla izitembu zesikhathi embhalweni."
+        "description": "Fihla izitembu zesikhathi embhalweni.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Fihla Umbhalo",
-        "description": "Fihla umbhalo ngokuzenzakalelayo."
+        "description": "Fihla umbhalo ngokuzenzakalelayo.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Ithrekhi yencazelo ezwakalayo",
-        "description": "I-URL yethrekhi yencazelo ezwakalayo (ifayela le-MP3) elandisa ngezinto ezibonakalayo."
+        "description": "I-URL yethrekhi yencazelo ezwakalayo (ifayela le-MP3) elandisa ngezinto ezibonakalayo.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Umbala wokugcizelela",
-        "description": "(akusasetshenziswa) Khetha umbala wokugcizelela wesidlali."
+        "description": "(akusasetshenziswa) Khetha umbala wokugcizelela wesidlali.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "I-Crossorigin",
         "description": "Kubonisa ukuthi kusetshenziswe i-CORS yini.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Vumela ukudlala ngemuva",
-        "description": "Qhubeka udlala lapho ithebhu yesiphequluli ilahlekelwa ukugxila."
+        "description": "Qhubeka udlala lapho ithebhu yesiphequluli ilahlekelwa ukugxila.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Ithimu emnyama yombhalo",
-        "description": "Vula ithimu emnyama yombhalo."
+        "description": "Vula ithimu emnyama yombhalo.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Vala Ukusebenzisana",
-        "description": "Vala imodi yokusebenzisana eyenza umbhalo uchofozeke."
+        "description": "Vala imodi yokusebenzisana eyenza umbhalo uchofozeke.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Ulimi",
-        "description": "Ulimi lwemidiya."
+        "description": "Ulimi lwemidiya.",
+        "property": "lang"
       }
     ]
   }

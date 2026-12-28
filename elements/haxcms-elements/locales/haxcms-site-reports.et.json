@@ -19,5 +19,7 @@
   "noScreen": "See kuva pole veel saadaval.",
   "scannedKept": "Skaneeriti {pages} lehte sinu brauseris {when}. Seda aruannet ei säilitata; sinu saidikaart säilitab oma lehekontrolli.",
   "scannedOneKept": "Skaneeriti 1 leht sinu brauseris {when}. Seda aruannet ei säilitata; sinu saidikaart säilitab oma lehekontrolli.",
-  "pageCheckTotals": "Nende lehtede lehekontroll, mida sinu saidikaart arvestab: {fix} parandada, {check} üle vaadata"
+  "pageCheckTotals": "Nende lehtede lehekontroll, mida sinu saidikaart arvestab: {fix} parandada, {check} üle vaadata",
+  "scannedSaved": "Sinu brauseris skannitud {pages} lehte {when}. Koondarvud on salvestatud selle saidi varasemate skannimiste hulka.",
+  "scannedOneSaved": "Sinu brauseris skannitud 1 leht {when}. Koondarvud on salvestatud selle saidi varasemate skannimiste hulka."
 }

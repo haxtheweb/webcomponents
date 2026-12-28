@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Gambar",
-        "description": "Tambahkan gambar ke testimoni."
+        "description": "Tambahkan gambar ke testimoni.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Nama Lengkap",
-        "description": "Nama orang yang memberikan testimoni."
+        "description": "Nama orang yang memberikan testimoni.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Posisi atau Jabatan",
-        "description": "Posisi atau jabatan orang tersebut."
+        "description": "Posisi atau jabatan orang tersebut.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Kutipan",
-        "description": "Kutipan dari pemberi testimoni."
+        "description": "Kutipan dari pemberi testimoni.",
+        "slot": ""
+      },
+      {
+        "title": "Bintang",
+        "description": "Bintang yang diberikan orang tersebut, dari 1 sampai 5. Kosongkan jika tidak ada.",
+        "property": "rating"
+      },
+      {
+        "title": "Asalnya",
+        "description": "Situs atau surat kabar sumber kutipan.",
+        "property": "source"
+      },
+      {
+        "title": "Tautan ke sumber asli",
+        "description": "Alamat kutipan tempat pertama kali diterbitkan.",
+        "property": "link"
       }
     ]
   }

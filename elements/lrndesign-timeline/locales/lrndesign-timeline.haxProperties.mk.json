@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Наслов на временската линија",
-        "description": "Наслов за временската линија."
+        "description": "Наслов за временската линија.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Опис на временската линија",
-        "description": "Изборен текст што ја опишува временската линија."
+        "description": "Изборен текст што ја опишува временската линија.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Настани на временската линија",
-        "description": "Настаните во временската линија"
+        "description": "Настаните во временската линија",
+        "properties": [
+          {
+            "title": "Наслов на настанот",
+            "description": "Насловот на настанот.",
+            "property": "heading"
+          },
+          {
+            "title": "Детали за настанот",
+            "description": "Главниот текст со детали за настанот.",
+            "property": "details"
+          },
+          {
+            "title": "Слика за настанот",
+            "description": "Патеката на сликата.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alt текст на сликата за настанот",
+            "description": "Alt текстот на сликата (за пристапност).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Акцентна боја",
-        "description": "Изборна акцентна боја."
+        "description": "Изборна акцентна боја.",
+        "property": "accentColor"
       }
     ]
   }

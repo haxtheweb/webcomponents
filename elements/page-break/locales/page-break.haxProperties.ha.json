@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Take",
-        "description": "Taken da ake nunawa a jigon da kanun farko."
+        "description": "Taken da ake nunawa a jigon da kanun farko.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Nau'i",
         "description": "Lakabin mahallin shafi na gani.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Bincike",
           "watch": "Kalla",
           "write": "Rubuta"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tag-tag",
-        "description": "Jerin tag-tag da aka raba da waƙafi."
+        "description": "Jerin tag-tag da aka raba da waƙafi.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL na Mahaɗi",
-        "description": "URL na turawa da ake nunawa maimakon abun cikin shafi."
+        "description": "URL na turawa da ake nunawa maimakon abun cikin shafi.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Manufar Mahaɗi",
         "description": "Buɗe mahaɗai a taga ɗaya ko sabuwar taga.",
         "options": {
           "_self": "Taga ɗaya",
           "_blank": "Sabuwar taga"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "An wallafa",
-        "description": "Baƙi suna ganin shafukan da aka wallafa ne kawai. Janye wallafa yana ɓoye wannan shafi da kowane shafi da ke ƙarƙashinsa daga baƙi, har da a cikin menu; editocin da suka shiga har yanzu suna ganinsa."
+        "description": "Baƙi suna ganin shafukan da aka wallafa ne kawai. Janye wallafa yana ɓoye wannan shafi da kowane shafi da ke ƙarƙashinsa daga baƙi, har da a cikin menu; editocin da suka shiga har yanzu suna ganinsa.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Ɓoye a menu",
-        "description": "Cire wannan shafi daga menu da kewayawa. Ba kamar soke wallafawa ba, shafin yana ci gaba da zama na jama'a kuma yana buɗewa ga duk wanda ke da URL ɗinsa."
+        "description": "Cire wannan shafi daga menu da kewayawa. Ba kamar soke wallafawa ba, shafin yana ci gaba da zama na jama'a kuma yana buɗewa ga duk wanda ke da URL ɗinsa.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Kulle shafi",
-        "description": "Hana canje-canje ga wannan shafi (abun ciki, matsayin wallafa, sharewa) har sai an buɗe shi. Ba ya canza wanda zai iya ganinsa."
+        "description": "Hana canje-canje ga wannan shafi (abun ciki, matsayin wallafa, sharewa) har sai an buɗe shi. Ba ya canza wanda zai iya ganinsa.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Ƙetare slug na atomatik",
-        "description": "Kulle slug daga sabuntawa ta atomatik bisa take ko uwa."
+        "description": "Kulle slug daga sabuntawa ta atomatik bisa take ko uwa.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Hanya",
-        "description": "Slug na URL na wannan shafi."
+        "description": "Slug na URL na wannan shafi.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Bayani",
-        "description": "Bayanin da ake amfani da shi a tarin abubuwa da inganta injunan bincike."
+        "description": "Bayanin da ake amfani da shi a tarin abubuwa da inganta injunan bincike.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Kafofi",
-        "description": "Kafofin da ke wakiltar shafin, ana amfani da su a wasu jigogi da ra'ayoyi."
+        "description": "Kafofin da ke wakiltar shafin, ana amfani da su a wasu jigogi da ra'ayoyi.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Ɓoye taken shafi",
-        "description": "Taken shafi yana bayyana ta tsohuwa. Ɓoye shi idan shafin ya fara da nasa kanun, kamar babban banner."
-      },
-      {
-        "property": "icon",
-        "title": "Gunki",
-        "description": "Gunkin da ke da alaƙa da wannan shafi a shafin yanar gizo."
-      },
-      {
-        "property": "accentColor",
-        "title": "Launin ƙawa",
-        "description": "Launin da ke da alaƙa da wannan shafi a shafin yanar gizo."
-      },
-      {
-        "property": "noderefs",
-        "title": "Abun ciki mai alaƙa",
-        "description": "Shafukan da ke da alaƙa da wannan shafi."
-      },
-      {
-        "property": "parent",
-        "title": "Uwa",
-        "description": "Hanyar shafin uwa."
-      },
-      {
-        "property": "imageFraming",
         "title": "Tsarin hoton banner",
-        "description": "Yadda kafofin watsa labarai ke zama a cikin banner na jigo a kowane girman allo, a jigogin da ke nuna shi a matsayin banner."
+        "description": "Yadda kafofin watsa labarai ke zama a cikin banner na jigo a kowane girman allo, a jigogin da ke nuna shi a matsayin banner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Ɓoye taken shafi",
+        "description": "Taken shafi yana bayyana ta tsohuwa. Ɓoye shi idan shafin ya fara da nasa kanun, kamar babban banner.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Gunki",
+        "description": "Gunkin da ke da alaƙa da wannan shafi a shafin yanar gizo.",
+        "property": "icon"
+      },
+      {
+        "title": "Launin ƙawa",
+        "description": "Launin da ke da alaƙa da wannan shafi a shafin yanar gizo.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Abun ciki mai alaƙa",
+        "description": "Shafukan da ke da alaƙa da wannan shafi.",
+        "properties": [
+          {
+            "title": "Shafi",
+            "description": "Shafi mai alaƙa.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Nau'in Abu",
         "description": "Shafi ne a matsayin tsoho sai dai idan an saita wani.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Rarrabuwa",
           "taxonomyTerm": "Kalmar rarrabuwa",
           "region": "Yanki"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Jigon shafi",
-        "description": "Maye gurbin jigo don wannan shafi kawai."
+        "description": "Maye gurbin jigo don wannan shafi kawai.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Marubuci",
-        "description": "Sunan mai amfani na mutumin ƙarshe da ya gyara wannan shafi."
-      },
-      {
-        "property": "description",
-        "title": "Bayani",
-        "description": "Bayanin da ake amfani da shi a tarin abubuwa da inganta injin bincike (SEO)."
-      },
-      {
-        "property": "icon",
-        "title": "Alama",
-        "description": "Alamar da ke da alaƙa da wannan shafi a shafin yanar gizon."
-      },
-      {
-        "property": "accentColor",
-        "title": "Launin ƙawa",
-        "description": "Launin da ke da alaƙa da wannan shafi a shafin yanar gizon."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Ɓoye a menu",
-        "description": "Ɓoye wannan shafi daga menu tare da ajiye URL ɗinsa."
-      },
-      {
-        "property": "order",
-        "title": "Tsari",
-        "description": "Tsari dangane da shafukan 'yan'uwa."
+        "description": "Sunan mai amfani na mutumin ƙarshe da ya gyara wannan shafi.",
+        "property": "author"
       }
     ]
   }

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Immaġni",
-        "description": "Żid immaġni max-xhieda."
+        "description": "Żid immaġni max-xhieda.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Isem sħiħ",
-        "description": "Isem il-persuna li qed tagħti x-xhieda."
+        "description": "Isem il-persuna li qed tagħti x-xhieda.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Pożizzjoni jew titlu tax-xogħol",
-        "description": "Il-pożizzjoni jew it-titlu tax-xogħol tal-persuna."
+        "description": "Il-pożizzjoni jew it-titlu tax-xogħol tal-persuna.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Kwotazzjoni",
-        "description": "Kwotazzjoni mill-awtur tax-xhieda."
+        "description": "Kwotazzjoni mill-awtur tax-xhieda.",
+        "slot": ""
+      },
+      {
+        "title": "Stilel",
+        "description": "Stilel li tat il-persuna, minn 1 sa 5. Ħalli vojt għal xejn.",
+        "property": "rating"
+      },
+      {
+        "title": "Minn fejn ġie",
+        "description": "Is-sit jew il-gazzetta li minnha ġiet il-kwotazzjoni.",
+        "property": "source"
+      },
+      {
+        "title": "Link għall-oriġinal",
+        "description": "Indirizz tal-kwotazzjoni fejn dehret l-ewwel.",
+        "property": "link"
       }
     ]
   }

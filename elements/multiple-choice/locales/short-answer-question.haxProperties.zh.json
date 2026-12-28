@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "问题",
-        "description": "供用户作答的问题。"
+        "description": "供用户作答的问题。",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "可能的答案"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "测验名称",
-        "description": "传入的测验名称，用于在 xAPI 驱动的环境中识别此项目"
+        "title": "可能的答案",
+        "properties": [
+          {
+            "title": "答案",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "可折叠",
-        "description": "将此问题显示为可展开和收起的一行。展开其中一个时,旁边其他可折叠的问题会收起。"
-      },
-      {
-        "property": "collapsed",
-        "title": "默认折叠",
-        "description": "可折叠时,默认显示为仅包含问题及其状态的收起行。"
-      },
-      {
-        "property": "hashedAnswers",
         "title": "在页面中隐藏答案",
-        "description": "仅供练习。将每个答案保存为哈希值，使其不出现在页面源代码中。学习者仍可从少量选项中猜出答案，因此切勿用于计分作业。已保存的答案在编辑器中显示为圆点；输入新答案即可替换。"
+        "description": "仅供练习。将每个答案保存为哈希值，使其不出现在页面源代码中。学习者仍可从少量选项中猜出答案，因此切勿用于计分作业。已保存的答案在编辑器中显示为圆点；输入新答案即可替换。",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "可折叠",
+        "description": "将此问题显示为可展开和收起的一行。展开其中一个时,旁边其他可折叠的问题会收起。",
+        "property": "collapsible"
+      },
+      {
+        "title": "默认折叠",
+        "description": "可折叠时,默认显示为仅包含问题及其状态的收起行。",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "测验名称",
+        "description": "传入的测验名称，用于在 xAPI 驱动的环境中识别此项目",
+        "property": "quizName"
       }
     ]
   }

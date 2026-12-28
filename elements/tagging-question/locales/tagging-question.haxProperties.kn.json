@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "ಪ್ರಶ್ನೆ",
-        "description": "ಬಳಕೆದಾರರು ಉತ್ತರಿಸಬೇಕಾದ ಪ್ರಶ್ನೆ."
+        "description": "ಬಳಕೆದಾರರು ಉತ್ತರಿಸಬೇಕಾದ ಪ್ರಶ್ನೆ.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "ಉತ್ತರಗಳು"
+        "title": "ಉತ್ತರಗಳು",
+        "properties": [
+          {
+            "title": "ಸರಿ",
+            "description": "ಈ ಉತ್ತರ ಸರಿಯೇ ಎಂಬುದು.",
+            "property": "correct"
+          },
+          {
+            "title": "ಉತ್ತರ",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ಮಡಚಬಹುದಾದ",
-        "description": "ಈ ಪ್ರಶ್ನೆಯನ್ನು ತೆರೆಯುವ ಮತ್ತು ಮುಚ್ಚುವ ಸಾಲಾಗಿ ತೋರಿಸಿ. ಒಂದನ್ನು ತೆರೆದರೆ ಅದರ ಪಕ್ಕದ ಇತರ ಮಡಚಬಹುದಾದ ಪ್ರಶ್ನೆಗಳು ಮುಚ್ಚುತ್ತವೆ."
+        "description": "ಈ ಪ್ರಶ್ನೆಯನ್ನು ತೆರೆಯುವ ಮತ್ತು ಮುಚ್ಚುವ ಸಾಲಾಗಿ ತೋರಿಸಿ. ಒಂದನ್ನು ತೆರೆದರೆ ಅದರ ಪಕ್ಕದ ಇತರ ಮಡಚಬಹುದಾದ ಪ್ರಶ್ನೆಗಳು ಮುಚ್ಚುತ್ತವೆ.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ಮಡಚಿದ ಸ್ಥಿತಿಯಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ",
-        "description": "ಮಡಚಬಹುದಾದಾಗ, ಪ್ರಶ್ನೆ ಮತ್ತು ಅದರ ಸ್ಥಿತಿಯನ್ನು ಮಾತ್ರ ತೋರಿಸುವ ಮುಚ್ಚಿದ ಸಾಲಾಗಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ."
+        "description": "ಮಡಚಬಹುದಾದಾಗ, ಪ್ರಶ್ನೆ ಮತ್ತು ಅದರ ಸ್ಥಿತಿಯನ್ನು ಮಾತ್ರ ತೋರಿಸುವ ಮುಚ್ಚಿದ ಸಾಲಾಗಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "ಶ್ರೇಣೀಕರಣ ಸ್ವರೂಪ",
-        "description": "OER Schema: ಈ ಮೌಲ್ಯಮಾಪನದ ಶ್ರೇಣೀಕರಣ ಸ್ವರೂಪ (ಉದಾ. ಅಂಕಗಳು, ಗ್ರೇಡ್ ಅಕ್ಷರ, ಶೇಕಡಾ, ಪೂರ್ಣಗೊಳಿಕೆ)."
+        "description": "OER Schema: ಈ ಮೌಲ್ಯಮಾಪನದ ಶ್ರೇಣೀಕರಣ ಸ್ವರೂಪ (ಉದಾ. ಅಂಕಗಳು, ಗ್ರೇಡ್ ಅಕ್ಷರ, ಶೇಕಡಾ, ಪೂರ್ಣಗೊಳಿಕೆ).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "ಕಲಿಕಾ ಉದ್ದೇಶ",
-        "description": "OER Schema: ಈ ಮೌಲ್ಯಮಾಪನಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಕಲಿಕಾ ಉದ್ದೇಶ."
+        "description": "OER Schema: ಈ ಮೌಲ್ಯಮಾಪನಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಕಲಿಕಾ ಉದ್ದೇಶ.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ರಸಪ್ರಶ್ನೆಯ ಹೆಸರು",
-        "description": "ವಿಶ್ಲೇಷಣಾ ವ್ಯವಸ್ಥೆಗಳಲ್ಲಿ xAPI ಗುರುತಿಸುವಿಕೆಗೆ ಬಳಸುವ ರಸಪ್ರಶ್ನೆಯ ಹೆಸರು."
+        "description": "ವಿಶ್ಲೇಷಣಾ ವ್ಯವಸ್ಥೆಗಳಲ್ಲಿ xAPI ಗುರುತಿಸುವಿಕೆಗೆ ಬಳಸುವ ರಸಪ್ರಶ್ನೆಯ ಹೆಸರು.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ಕೋರ್ಸ್",
-        "description": "OER Schema: ಈ ಮೌಲ್ಯಮಾಪನ ಉದ್ದೇಶಿಸಿರುವ ಕೋರ್ಸ್."
+        "description": "OER Schema: ಈ ಮೌಲ್ಯಮಾಪನ ಉದ್ದೇಶಿಸಿರುವ ಕೋರ್ಸ್.",
+        "property": "forCourse"
       }
     ]
   }

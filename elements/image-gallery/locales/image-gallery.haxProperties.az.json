@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Şəkil qalereyası",
-    "description": "Şəkilləri şəbəkə, mozaika və ya slayd şou düzənində təqdim edən qalereya."
+    "description": "Şəkilləri tor, mozaika, tam sətir və ya slayd-şou düzümündə göstərən qalereya."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Göstərmə rejimi",
         "description": "Şəkillərin qalereyada necə təqdim olunacağı.",
         "options": {
           "grid": "Şəbəkə",
           "masonry": "Mozaika",
+          "rows": "Tam sətirlər",
           "gallery": "Qalereya"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktiv indeks",
-        "description": "Qalereya rejimində başlanacaq aktiv şəklin indeksi."
+        "description": "Qalereya rejimində başlanacaq aktiv şəklin indeksi.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Şəkillər",
-        "description": "Qalereyadakı şəkillər. Burada redaktə olunmur: səhifə konturu hansı blokların buraya buraxıla biləcəyini bilmək üçün ondan istifadə edir."
+        "description": "Qalereyadakı şəkillər. Burada redaktə olunmur: səhifə konturu hansı blokların buraya buraxıla biləcəyini bilmək üçün ondan istifadə edir.",
+        "slot": ""
       }
     ]
   }

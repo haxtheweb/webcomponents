@@ -59,8 +59,20 @@
   "showFewer": "Kamroq koʻrsatish",
   "comingSoon": "Tez orada",
   "thresholds": "Chegaralar",
-  "thresholdsTitle": "Hozircha chegaralar oʻzgarmas.",
+  "thresholdsTitle": "Nima juda uzun, juda qisqa yoki juda eski hisoblanadi",
   "thresholdsInUse": "Matn devorida har bir sarlavhaga {perHeading} tadan ortiq xatboshi bor; uzun sahifada {longPage} yoki undan ortiq xatboshi bor; yupqa sahifada {thinWords} soʻzdan kam.",
   "thresholdsBody": "Ularni har bir sayt uchun sozlash mumkin boʻladi.",
-  "noWeeks": "Hech bir boʻlim hafta deb nomlanmagan."
+  "noWeeks": "Hech bir boʻlim hafta deb nomlanmagan.",
+  "needsServer": "Server talab qiladi",
+  "changeThresholds": "Oʻzgartirish",
+  "perHeadingLabel": "Har bir sarlavhaga xatboshilar",
+  "perHeadingHelp": "Bundan koʻpi yaxlit matn devoridir",
+  "longPageLabel": "Uzun sahifadagi xatboshilar",
+  "longPageHelp": "Shuncha yoki undan koʻp",
+  "thinLabel": "Kam mazmunli sahifadagi soʻzlar",
+  "thinHelp": "Bundan kam",
+  "oldLabel": "Sahifa eski boʻlguncha yillar",
+  "oldHelp": "Dolzarblik boʻlimida ishlatiladi",
+  "veryOldLabel": "Sahifa juda eski boʻlguncha yillar",
+  "veryOldHelp": "Eski muddatidan oldin boʻlmasin"
 }

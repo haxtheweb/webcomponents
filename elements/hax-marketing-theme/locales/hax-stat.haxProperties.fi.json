@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Luku, johon lasketaan"
+        "title": "Luku, johon lasketaan",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Ennen lukua"
+        "title": "Ennen lukua",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Luvun jälkeen"
+        "title": "Luvun jälkeen",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Sanat luvun sijaan"
+        "title": "Tuhaterotin (esimerkiksi välilyönti)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Mitä se laskee"
+        "title": "Sanat luvun sijaan",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Tarinan osoite hax.cloudissa (stories/ee450a19)"
+        "title": "Mitä se laskee",
+        "property": "label"
+      },
+      {
+        "title": "Tarinan osoite hax.cloudissa (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

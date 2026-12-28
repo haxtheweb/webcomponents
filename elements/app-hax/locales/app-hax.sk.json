@@ -188,5 +188,7 @@
   "selectedOnSave": "Vybraná, použije sa po uložení",
   "nothingAtAddressBefore": "Na adrese",
   "nothingAtAddressAfter": " nie je žiadna stránka. Adresa môže byť zle napísaná alebo je stránka archivovaná. Vaše stránky sú nižšie.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Zmeniť adresu webu…",
+  "changeASiteAddressName": "Zmeniť adresu webu"
 }

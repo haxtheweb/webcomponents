@@ -56,8 +56,19 @@
   "folderFlagged": "Kontrollo",
   "folderFlaggedLabel": "faqe jo në një dosje me emër",
   "noFolders": "Ende nuk ka faqe për t'u grupuar.",
-  "laterTitle": "Më vonë, me një ofrues analizash në anën e serverit",
-  "laterHistory": "Rezultatet e ruajtura dhe historiku",
-  "laterSchedule": "Riskanime të planifikuara",
-  "laterCli": "I njëjti raport nga rreshti i komandave"
+  "laterTitle": "Më vonë",
+  "laterHistory": "Skanimet e mëparshme",
+  "laterSchedule": "Skanim i përsëritur vetvetiu",
+  "laterCli": "I njëjti raport nga rreshti i komandave",
+  "needsServer": "Kërkon një server",
+  "pastScans": "Skanimet e mëparshme",
+  "pastScansHint": "Totalet e çdo skanimi të të gjithë sajtit, një në ditë",
+  "measureScore": "Shëndeti i sajtit",
+  "measureFix": "Kontrolli i faqeve: për t’u rregulluar",
+  "rescanLabel": "Skano përsëri",
+  "rescanHelp": "Ekzekutohet në sfond kur dikush e hap këtë sajt për ta redaktuar dhe skanimi i fundit është kaq i vjetër.",
+  "rescanOff": "Vetëm kur e kërkoj",
+  "rescanDay": "Pas një dite",
+  "rescanWeek": "Pas një jave",
+  "rescanMonth": "Pas 30 ditësh"
 }

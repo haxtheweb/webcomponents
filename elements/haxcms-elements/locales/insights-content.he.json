@@ -63,5 +63,10 @@
   "comingSoon": "בקרוב",
   "trendsTitle": "מגמות",
   "trendsBody": "מילים ודפים לאורך זמן, ומה השתנה מאז הסריקה האחרונה.",
-  "byTopPageHint": "דפים ברמה העליונה של המתאר, עם כל מה שמתחתיהם"
+  "byTopPageHint": "דפים ברמה העליונה של המתאר, עם כל מה שמתחתיהם",
+  "needsServer": "דורש שרת",
+  "trendsHint": "שינויים בין סריקות של כל האתר, אחת ביום",
+  "measurePages": "דפים",
+  "measureWords": "מילים",
+  "measureParagraphs": "פסקאות"
 }

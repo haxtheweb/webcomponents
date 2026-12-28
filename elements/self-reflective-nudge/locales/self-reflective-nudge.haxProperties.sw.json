@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Aina ya ingizo",
         "description": "Jinsi mwanafunzi anavyoripoti anavyoendelea. Zote mbili hutumia kipimo cha 0 hadi 4 (daraja: F=0, D=1, C=2, B=3, A=4; hali: chini sana=0 hadi bora kabisa=4).",
         "options": {
           "grade": "Daraja la herufi",
           "mood": "Hali"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Swali",
-        "description": "Swali kwa mwanafunzi. Acha tupu ili kutumia chaguo-msingi la aina ya ingizo."
+        "description": "Swali kwa mwanafunzi. Acha tupu ili kutumia chaguo-msingi la aina ya ingizo.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Vichocheo",
-        "description": "Maoni yanayoonyeshwa kwa safu ya majibu. Safu ya kwanza inayolingana ndiyo hutumika."
+        "description": "Maoni yanayoonyeshwa kwa safu ya majibu. Safu ya kwanza inayolingana ndiyo hutumika.",
+        "properties": [
+          {
+            "title": "Thamani ya chini",
+            "description": "Jibu la chini zaidi (0 hadi 4) ambalo kikumbusho hiki kinahusu. Acha wazi ikiwa hakuna kikomo cha chini.",
+            "property": "minValue"
+          },
+          {
+            "title": "Thamani ya juu",
+            "description": "Jibu la juu zaidi (0 hadi 4) ambalo kikumbusho hiki kinahusu. Acha wazi ikiwa hakuna kikomo cha juu.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Kikumbusho",
+            "description": "Maoni au pendekezo linaloonyeshwa kwa mwanafunzi.",
+            "property": "nudge"
+          },
+          {
+            "title": "Kiungo",
+            "description": "Ukurasa wa kupitia tena, si lazima, kama vile node/15 au URL kamili.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

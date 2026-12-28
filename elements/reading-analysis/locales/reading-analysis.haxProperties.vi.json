@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Câu hỏi",
-        "description": "Điều người học cần tìm trong bài đọc."
+        "description": "Điều người học cần tìm trong bài đọc.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Hoạt động",
         "description": "Cắm cờ bằng chứng: người học đặt mỗi lá cờ cạnh bằng chứng cho nó. Chọn một: người học chọn đoạn duy nhất trả lời câu hỏi tốt nhất.",
         "options": {
           "flag": "Đánh dấu bằng chứng",
           "one": "Chọn một"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Người học chọn",
         "description": "Thứ người học chỉ vào trong bài đọc. Luôn có thể chọn hình.",
         "options": {
           "sentence": "Câu",
           "paragraph": "Đoạn văn",
           "figure": "Chỉ hình minh họa"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Cờ",
-        "description": "Các nhãn người học đặt. Dùng Đánh dấu đáp án trong menu khối để chọn nơi mỗi nhãn thuộc về."
+        "description": "Các nhãn người học đặt. Dùng Đánh dấu đáp án trong menu khối để chọn nơi mỗi nhãn thuộc về.",
+        "properties": [
+          {
+            "title": "Cờ đánh dấu",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Bài đọc",
-        "description": "Bài đọc người học làm việc. Bất kỳ HTML nào: tiêu đề, đoạn văn, danh sách và hình."
+        "description": "Bài đọc người học làm việc. Bất kỳ HTML nào: tiêu đề, đoạn văn, danh sách và hình.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Số lần thử",
-        "description": "Số lần người học có thể kiểm tra. 0 nghĩa là không giới hạn."
+        "description": "Số lần người học có thể kiểm tra. 0 nghĩa là không giới hạn.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Có thể thu gọn",
-        "description": "Hiển thị câu hỏi này dưới dạng một hàng có thể mở và đóng. Mở một câu sẽ đóng các câu hỏi thu gọn khác bên cạnh."
+        "description": "Hiển thị câu hỏi này dưới dạng một hàng có thể mở và đóng. Mở một câu sẽ đóng các câu hỏi thu gọn khác bên cạnh.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Bắt đầu ở trạng thái thu gọn",
-        "description": "Khi có thể thu gọn, bắt đầu dưới dạng hàng đóng chỉ hiển thị câu hỏi và trạng thái của nó."
+        "description": "Khi có thể thu gọn, bắt đầu dưới dạng hàng đóng chỉ hiển thị câu hỏi và trạng thái của nó.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Hình thức chấm điểm",
-        "description": "OER Schema: hình thức chấm điểm cho bài đánh giá này (ví dụ: điểm số, điểm chữ, phần trăm, hoàn thành)."
+        "description": "OER Schema: hình thức chấm điểm cho bài đánh giá này (ví dụ: điểm số, điểm chữ, phần trăm, hoàn thành).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mục tiêu học tập",
-        "description": "OER Schema: mục tiêu học tập gắn với bài đánh giá này."
+        "description": "OER Schema: mục tiêu học tập gắn với bài đánh giá này.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tên bài kiểm tra",
-        "description": "Tên bài kiểm tra được truyền vào để nhận dạng mục này trong các môi trường dựa trên xAPI"
+        "description": "Tên bài kiểm tra được truyền vào để nhận dạng mục này trong các môi trường dựa trên xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Khóa học",
-        "description": "OER Schema: khóa học mà bài đánh giá này dành cho."
+        "description": "OER Schema: khóa học mà bài đánh giá này dành cho.",
+        "property": "forCourse"
       }
     ]
   }

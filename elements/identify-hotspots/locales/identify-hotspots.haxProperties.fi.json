@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Kuva",
-        "description": "Kuva, jota oppijat tutkivat."
+        "description": "Kuva, jota oppijat tutkivat.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Vaihtoehtoinen teksti",
-        "description": "Kuvailee kuvan niille, jotka eivät näe sitä. Sitä ei koskaan näytetä otsikkona."
+        "description": "Kuvailee kuvan niille, jotka eivät näe sitä. Sitä ei koskaan näytetä otsikkona.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Otsikko",
-        "description": "Lyhyt näkyvä otsikko kuvan yläpuolella."
+        "description": "Lyhyt näkyvä otsikko kuvan yläpuolella.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Kysymys",
-        "description": "Mitä oppijoita pyydetään löytämään kuvasta."
+        "description": "Mitä oppijoita pyydetään löytämään kuvasta.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Vastaukset",
-        "description": "Jokainen vastaus on nimetty soikio kuvassa. Sijainti ja koko ovat prosentteja kuvasta, mitattuna sen vasemmasta yläkulmasta. Muokattaessa jokainen vastaus on ääriviivattu kuvaan."
+        "description": "Jokainen vastaus on nimetty soikio kuvassa. Sijainti ja koko ovat prosentteja kuvasta, mitattuna sen vasemmasta yläkulmasta. Muokattaessa jokainen vastaus on ääriviivattu kuvaan.",
+        "properties": [
+          {
+            "title": "Nimi",
+            "description": "Ilmoitetaan, kun oppija löytää tai valitsee tämän alueen.",
+            "property": "label"
+          },
+          {
+            "title": "Vasen (%)",
+            "description": "Alueen vasen reuna.",
+            "property": "x"
+          },
+          {
+            "title": "Ylä (%)",
+            "description": "Alueen yläreuna.",
+            "property": "y"
+          },
+          {
+            "title": "Leveys (%)",
+            "description": "Kuinka leveä alue on.",
+            "property": "width"
+          },
+          {
+            "title": "Korkeus (%)",
+            "description": "Kuinka korkea alue on.",
+            "property": "height"
+          },
+          {
+            "title": "Etsittävä kohde",
+            "description": "Päällä: oppijoiden täytyy löytää tämä alue. Pois: nimetty harhautus, joka lasketaan hudiksi.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Yritykset",
-        "description": "Montako kertaa oppija voi yrittää. 0 tarkoittaa rajoittamatonta."
+        "description": "Montako kertaa oppija voi yrittää. 0 tarkoittaa rajoittamatonta.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Sallitut ohilyönnit",
-        "description": "Montako ohilyöntiä päättää yrityksen. 0 tarkoittaa rajoittamatonta, ja oppijat saavat Lopeta-painikkeen."
+        "description": "Montako ohilyöntiä päättää yrityksen. 0 tarkoittaa rajoittamatonta, ja oppijat saavat Lopeta-painikkeen.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Kutistettava",
-        "description": "Näytä tämä kysymys avautuvana ja sulkeutuvana rivinä. Yhden avaaminen sulkee viereiset kutistettavat kysymykset."
+        "description": "Näytä tämä kysymys avautuvana ja sulkeutuvana rivinä. Yhden avaaminen sulkee viereiset kutistettavat kysymykset.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Aloita kutistettuna",
-        "description": "Kun kutistettava, aloita suljettuna rivinä, joka näyttää vain kysymyksen ja tilan."
+        "description": "Kun kutistettava, aloita suljettuna rivinä, joka näyttää vain kysymyksen ja tilan.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Arviointimuoto",
-        "description": "OER Schema: tämän arvioinnin arviointimuoto (esim. pisteet, kirjain, prosentti, suoritus)."
+        "description": "OER Schema: tämän arvioinnin arviointimuoto (esim. pisteet, kirjain, prosentti, suoritus).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Oppimistavoite",
-        "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite."
+        "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tietovisan nimi",
-        "description": "Tietovisan nimi, joka välitetään xAPI-pohjaisiin ympäristöihin tämän kohteen tunnistamista varten"
+        "description": "Tietovisan nimi, joka välitetään xAPI-pohjaisiin ympäristöihin tämän kohteen tunnistamista varten",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurssi",
-        "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu."
+        "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu.",
+        "property": "forCourse"
       }
     ]
   }

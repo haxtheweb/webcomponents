@@ -138,5 +138,7 @@
   "undoAction": "واپس کریں: {action}",
   "undone": "واپس کیا: {action}",
   "unlockedPage": "{title} غیر مقفل کیا",
-  "withSubpages": "{count} ذیلی صفحات کے ساتھ"
+  "withSubpages": "{count} ذیلی صفحات کے ساتھ",
+  "pageCountOne": "1 صفحہ",
+  "unpublished": "غیر شائع شدہ"
 }

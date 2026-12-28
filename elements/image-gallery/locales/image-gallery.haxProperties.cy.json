@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Oriel Delweddau",
-    "description": "Oriel sy'n cyflwyno delweddau mewn cynlluniau grid, gwaith maen neu sioe sleidiau."
+    "description": "Oriel sy'n cyflwyno delweddau mewn cynllun grid, gwaith maen, rhes lawn neu sioe sleidiau."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Modd dangos",
         "description": "Sut i gyflwyno'r delweddau yn yr oriel.",
         "options": {
           "grid": "Grid",
           "masonry": "Gwaith maen",
+          "rows": "Rhesi llawn",
           "gallery": "Oriel"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Mynegai gweithredol",
-        "description": "Mynegai'r ddelwedd weithredol i ddechrau arni ym modd oriel."
+        "description": "Mynegai'r ddelwedd weithredol i ddechrau arni ym modd oriel.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Delweddau",
-        "description": "Y delweddau yn yr oriel. Ni chânt eu golygu yma: mae amlinelliad y dudalen yn eu defnyddio i wybod pa flociau y gellir eu gollwng i mewn."
+        "description": "Y delweddau yn yr oriel. Ni chânt eu golygu yma: mae amlinelliad y dudalen yn eu defnyddio i wybod pa flociau y gellir eu gollwng i mewn.",
+        "slot": ""
       }
     ]
   }

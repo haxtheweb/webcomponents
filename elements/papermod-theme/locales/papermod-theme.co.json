@@ -8,5 +8,18 @@
   "search": "Circà",
   "toggleDarkMode": "Cambià u modu scuru",
   "pageNavigation": "Navigazione di pagina",
-  "lastUpdated": "Ultimu aghjurnamentu"
+  "lastUpdated": "Ultimu aghjurnamentu",
+  "viewFullPhoto": "Vede a foto sana",
+  "moreFrom": "Di più da {title}",
+  "filterLinks": "Filtrà i ligami",
+  "noMatches": "Nisunu ligame currisponde.",
+  "slideLeft": "Diapusitiva precedente",
+  "slideRight": "Diapusitiva seguente",
+  "slideUp": "Cullà d’un livellu",
+  "slideDown": "Falà d’un livellu",
+  "slideCount": "Diapusitiva {at} di {of}",
+  "linkedFrom": "Ligata da",
+  "linksTo": "Liga versu",
+  "noLinks": "Ancu nunda.",
+  "connections": "Cunnessioni"
 }

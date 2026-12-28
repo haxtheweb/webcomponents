@@ -36,5 +36,9 @@
   "close": "Rufe",
   "levelInfo": "Bayani",
   "levelWarn": "Gargaɗi",
-  "levelError": "Kuskure"
+  "levelError": "Kuskure",
+  "leaveTitle": "A fita da canje-canjen da ba a ajiye ba?",
+  "leaveText": "Ba a ajiye abin da ka canza a wannan allon ba.",
+  "stay": "Zauna",
+  "discardAndLeave": "Watsar da canje-canje"
 }

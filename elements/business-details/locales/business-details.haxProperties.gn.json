@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Ñemuha mba'emimi",
+    "description": "Ñemuha michĩva aravo, kundaharape, pumbyry ha mba'ejerure joaju. Emoĩ ipyreheguápe peteĩ jey ha ojehechauka opaite kuatiaroguépe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ñemuha réra",
+        "description": "Téra oĩva techaukahápe.",
+        "property": "name"
+      },
+      {
+        "title": "Ñemuha mba'ichagua",
+        "description": "He'i hekaha motorpe mba'épa ha'e.",
+        "options": {
+          "LocalBusiness": "Ñemuha tendagua",
+          "Restaurant": "Karuha",
+          "CafeOrCoffeeShop": "Kafe ryru térã kafetería",
+          "Bakery": "Mbujapeapoha",
+          "BarOrPub": "Bar térã pub",
+          "Store": "Ñemuha",
+          "HairSalon": "Akãrague ñeha'ãha térã mbarbéro",
+          "AutoRepair": "Mba'yrumýi myatyrõha",
+          "ExerciseGym": "Gimnasio térã estudio",
+          "HomeAndConstructionBusiness": "Óga rembiaporã",
+          "ProfessionalService": "Mba'apo katupyry rembiaporã"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Aravo",
+        "description": "Ára, upéi aravo, kyta ha kyguái reheve mokõi mba'e mbytépe: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Eiporu kyguái mokõi jeike peteĩ árape g̃uarã.",
+        "property": "hours"
+      },
+      {
+        "title": "Aravo rendaguasu",
+        "description": "Moõpa aravo oñeñongatu, ha'eháicha America/New_York. Ojeporu oje'e hag̃ua ojepe'ápa ko'ág̃a.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Pumbyry",
+        "description": "Ojehechauka ojehaiháicha, ha ohenói ojepokóramo hese.",
+        "property": "phone"
+      },
+      {
+        "title": "Ñanduti veve",
+        "description": "Kundaharape tapicha ohai hag̃uáme.",
+        "property": "email"
+      },
+      {
+        "title": "Tape kundaharape",
+        "description": "Papapy ha tape.",
+        "property": "street"
+      },
+      {
+        "title": "Táva",
+        "description": "Táva térã tavaguasu.",
+        "property": "city"
+      },
+      {
+        "title": "Tetãvore térã provincia",
+        "description": "Ojehaiháicha kuatiañe'ẽme.",
+        "property": "region"
+      },
+      {
+        "title": "Código postal",
+        "description": "ZIP térã código postal.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Mba'ejerure térã ñeñongatu joaju",
+        "description": "Moõpa tapicha ojerure, oñongatu térã orreserva.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Mba'ejerure votõ moñe'ẽrã",
+        "description": "Ha'eháicha Ejerure ñandutípe térã Eñongatu peteĩ mesa.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Ñe'ẽme'ẽ joaju",
+        "description": "Moõpa tapicha omoñe'ẽ ha oheja he'íva nderehe, ha'eháicha ne kuatiarogue Google-pe.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Ñe'ẽme'ẽ tenda",
+        "description": "Mba'éichapa héra upe tenda, ha'eháicha Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

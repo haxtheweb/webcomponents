@@ -87,5 +87,13 @@
   "remindersText": "Erinnerungen für Seiten, die seit {days} Tagen nicht bearbeitet wurden.",
   "remindersTextYear": "Erinnerungen für Seiten, die seit einem Jahr nicht bearbeitet wurden.",
   "timelineDatesHint": "Nach Erstellungs- und letztem Änderungsdatum jeder Seite",
-  "noDatedChanges": "Noch keine datierten Änderungen"
+  "noDatedChanges": "Noch keine datierten Änderungen",
+  "needsServer": "Benötigt einen Server",
+  "remindersHelp": "Die Glocke auf deiner Werkbank meldet, wenn veröffentlichte Seiten so lange nicht gespeichert wurden.",
+  "remindLabel": "Erinnere mich an Seiten, die nicht gespeichert wurden seit",
+  "remindOff": "Nie",
+  "remind90": "3 Monaten",
+  "remind180": "6 Monaten",
+  "remind365": "Einem Jahr",
+  "remind730": "2 Jahren"
 }

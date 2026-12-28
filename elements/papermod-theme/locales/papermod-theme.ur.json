@@ -8,5 +8,18 @@
   "search": "تلاش",
   "toggleDarkMode": "ڈارک موڈ تبدیل کریں",
   "pageNavigation": "صفحہ نیویگیشن",
-  "lastUpdated": "آخری تازہ کاری"
+  "lastUpdated": "آخری تازہ کاری",
+  "viewFullPhoto": "پوری تصویر دیکھیں",
+  "moreFrom": "{title} سے مزید",
+  "filterLinks": "لنکس فلٹر کریں",
+  "noMatches": "کوئی لنک مماثل نہیں۔",
+  "slideLeft": "پچھلی سلائیڈ",
+  "slideRight": "اگلی سلائیڈ",
+  "slideUp": "ایک سطح اوپر",
+  "slideDown": "ایک سطح نیچے",
+  "slideCount": "سلائیڈ {at} از {of}",
+  "linkedFrom": "یہاں سے لنک شدہ",
+  "linksTo": "ان سے لنک",
+  "noLinks": "ابھی کچھ نہیں۔",
+  "connections": "روابط"
 }

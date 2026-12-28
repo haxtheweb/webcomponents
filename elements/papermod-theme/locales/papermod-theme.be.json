@@ -8,5 +8,18 @@
   "search": "Пошук",
   "toggleDarkMode": "Пераключыць цёмны рэжым",
   "pageNavigation": "Навігацыя па старонцы",
-  "lastUpdated": "Апошняе абнаўленне"
+  "lastUpdated": "Апошняе абнаўленне",
+  "viewFullPhoto": "Паглядзець фота цалкам",
+  "moreFrom": "Яшчэ з «{title}»",
+  "filterLinks": "Фільтр спасылак",
+  "noMatches": "Адпаведных спасылак няма.",
+  "slideLeft": "Папярэдні слайд",
+  "slideRight": "Наступны слайд",
+  "slideUp": "Узровень вышэй",
+  "slideDown": "Узровень ніжэй",
+  "slideCount": "Слайд {at} з {of}",
+  "linkedFrom": "Спасылаюцца адсюль",
+  "linksTo": "Спасылаецца на",
+  "noLinks": "Пакуль нічога няма.",
+  "connections": "Сувязі"
 }

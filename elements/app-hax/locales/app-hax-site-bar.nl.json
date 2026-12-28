@@ -56,5 +56,7 @@
   "siteArchived": "Site gearchiveerd: {title}",
   "restoreSiteTitle": "{title} herstellen?",
   "restoreSiteMessage": "{title} gaat terug naar je actieve sites.",
-  "restoreSiteConfirm": "Site herstellen"
+  "restoreSiteConfirm": "Site herstellen",
+  "changeAddress": "Adres wijzigen",
+  "siteAddressChanged": "Adres gewijzigd: {title}"
 }

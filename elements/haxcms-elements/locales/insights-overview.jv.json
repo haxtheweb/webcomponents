@@ -56,8 +56,19 @@
   "folderFlagged": "Priksa",
   "folderFlaggedLabel": "kaca sing ora ana ing folder kanthi jeneng",
   "noFolders": "Durung ana kaca sing bisa diklompokaké.",
-  "laterTitle": "Mbésuk, karo panyedhiya wawasan ing sisih server",
-  "laterHistory": "Asil sing disimpen lan riwayat",
-  "laterSchedule": "Pemindaian ulang terjadwal",
-  "laterCli": "Lapuran sing padha saka baris prentah"
+  "laterTitle": "Mengko",
+  "laterHistory": "Pindaian lawas",
+  "laterSchedule": "Mindai maneh dhewe",
+  "laterCli": "Lapuran sing padha saka baris prentah",
+  "needsServer": "Butuh server",
+  "pastScans": "Pindaian lawas",
+  "pastScansHint": "Gunggung saben pindaian sasitus, sedina sepisan",
+  "measureScore": "Kasarasan situs",
+  "measureFix": "Priksa kaca: perlu didandani",
+  "rescanLabel": "Pindai maneh",
+  "rescanHelp": "Mlaku ing latar mburi nalika ana wong mbukak situs iki kanggo nyunting lan pindaian pungkasan wis suwene iki.",
+  "rescanOff": "Mung yen aku njaluk",
+  "rescanDay": "Sawise sedina",
+  "rescanWeek": "Sawise seminggu",
+  "rescanMonth": "Sawise 30 dina"
 }

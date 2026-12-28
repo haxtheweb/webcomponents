@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "Un agente en esta pestaña pide hacer esto en tu sitio.",
+  "webmcpDelete": "Esto puede eliminar o reorganizar contenido.",
+  "webmcpAllow": "Permitir una vez",
+  "webmcpRefuse": "No permitir",
+  "webmcpMore": "y {count} más"
+}

@@ -107,5 +107,8 @@
   "wcagChecksHint": "Verificações das páginas salvas e das configurações do site",
   "wcag22Caption": "Critérios de sucesso WCAG 2.2 AA",
   "fileMissing": "Arquivo ausente",
-  "fileMissingReason": "O arquivo de imagem não foi encontrado neste endereço. Envie-o em Arquivos ou corrija o endereço na página."
+  "fileMissingReason": "O arquivo de imagem não foi encontrado neste endereço. Envie-o em Arquivos ou corrija o endereço na página.",
+  "captionsYoutubeNote": "vídeos com legendas; confira as automáticas",
+  "captionsNotAsked": "ainda não consultados",
+  "noYoutube": "nenhum vídeo do YouTube para consultar"
 }

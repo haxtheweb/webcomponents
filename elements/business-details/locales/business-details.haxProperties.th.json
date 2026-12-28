@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "รายละเอียดธุรกิจ",
+    "description": "เวลาทำการ ที่อยู่ โทรศัพท์ และลิงก์สั่งซื้อของธุรกิจขนาดเล็ก วางไว้ในส่วนท้ายครั้งเดียวก็จะแสดงในทุกหน้า"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ชื่อธุรกิจ",
+        "description": "ชื่อบนป้ายร้าน",
+        "property": "name"
+      },
+      {
+        "title": "ประเภทธุรกิจ",
+        "description": "บอกเครื่องมือค้นหาว่าเป็นธุรกิจอะไร",
+        "options": {
+          "LocalBusiness": "ธุรกิจในท้องถิ่น",
+          "Restaurant": "ร้านอาหาร",
+          "CafeOrCoffeeShop": "คาเฟ่หรือร้านกาแฟ",
+          "Bakery": "ร้านเบเกอรี่",
+          "BarOrPub": "บาร์หรือผับ",
+          "Store": "ร้านค้า",
+          "HairSalon": "ร้านทำผมหรือร้านตัดผม",
+          "AutoRepair": "อู่ซ่อมรถ",
+          "ExerciseGym": "ยิมหรือสตูดิโอ",
+          "HomeAndConstructionBusiness": "บริการเกี่ยวกับบ้าน",
+          "ProfessionalService": "บริการวิชาชีพ"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "เวลาทำการ",
+        "description": "ระบุวันแล้วตามด้วยเวลา คั่นแต่ละรายการด้วยอัฒภาค: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed ใช้จุลภาคหากเปิดสองช่วงในหนึ่งวัน",
+        "property": "hours"
+      },
+      {
+        "title": "เขตเวลา",
+        "description": "เขตเวลาของเวลาทำการ เช่น America/New_York ใช้เพื่อบอกว่าตอนนี้เปิดอยู่หรือไม่",
+        "property": "timeZone"
+      },
+      {
+        "title": "โทรศัพท์",
+        "description": "แสดงตามที่เขียน และโทรออกเมื่อแตะ",
+        "property": "phone"
+      },
+      {
+        "title": "อีเมล",
+        "description": "ที่อยู่ที่ผู้คนเขียนถึงได้",
+        "property": "email"
+      },
+      {
+        "title": "ที่อยู่",
+        "description": "บ้านเลขที่และถนน",
+        "property": "street"
+      },
+      {
+        "title": "เมือง",
+        "description": "เมืองหรือนคร",
+        "property": "city"
+      },
+      {
+        "title": "รัฐหรือจังหวัด",
+        "description": "ตามที่เขียนบนจดหมาย",
+        "property": "region"
+      },
+      {
+        "title": "รหัสไปรษณีย์",
+        "description": "รหัส ZIP หรือรหัสไปรษณีย์",
+        "property": "postalCode"
+      },
+      {
+        "title": "ลิงก์สั่งซื้อหรือจอง",
+        "description": "ที่ที่ผู้คนสั่งซื้อ สำรอง หรือจอง",
+        "property": "orderLink"
+      },
+      {
+        "title": "ข้อความบนปุ่มสั่งซื้อ",
+        "description": "เช่น สั่งออนไลน์ หรือ จองโต๊ะ",
+        "property": "orderLabel"
+      },
+      {
+        "title": "ลิงก์รีวิว",
+        "description": "ที่ที่ผู้คนอ่านและเขียนรีวิวเกี่ยวกับคุณ เช่น หน้าของคุณบน Google",
+        "property": "reviewLink"
+      },
+      {
+        "title": "เว็บไซต์รีวิว",
+        "description": "ชื่อของเว็บไซต์นั้น เช่น Google",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

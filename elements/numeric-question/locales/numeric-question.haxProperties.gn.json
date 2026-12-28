@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Porandu",
-        "description": "Mba'épa oñeporandu temimbo'ekuérape. Ehai peteĩ variable réra llave ryepýpe, {d}-icha, ehechauka hag̃ua hepy."
+        "description": "Mba'épa oñeporandu temimbo'ekuérape. Ehai peteĩ variable réra llave ryepýpe, {d}-icha, ehechauka hag̃ua hepy.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Ñemboja'i",
-        "description": "Ojehechauka moñe'ẽrã ramo mbohovái renda ykére, techapyrã km/h."
+        "description": "Ojehechauka moñe'ẽrã ramo mbohovái renda ykére, techapyrã km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Mbohovái",
-        "description": "Papapy hekopetéva. Eheja nandi peteĩ fórmula omoha'ãngárõ mbohovái."
+        "description": "Papapy hekopetéva. Eheja nandi peteĩ fórmula omoha'ãngárõ mbohovái.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Fórmula",
-        "description": "Omoha'ãnga mbohovái variable guive, techapyrã d / (t / 60). Ikatu oipuru + - * / ^, paréntesis, sqrt() ha abs(). Ojeipuru mbohovái rendaguépe oñemoĩramo."
+        "description": "Omoha'ãnga mbohovái variable guive, techapyrã d / (t / 60). Ikatu oipuru + - * / ^, paréntesis, sqrt() ha abs(). Ojeipuru mbohovái rendaguépe oñemoĩramo.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Variable",
-        "description": "Papapy fórmula ha porandu oipurúva. Peteĩteĩ ojagarra peteĩ hepy imichĩvéva ha iyvatevéva pa'ũme, jehasápe."
+        "description": "Papapy fórmula ha porandu oipurúva. Peteĩteĩ ojagarra peteĩ hepy imichĩvéva ha iyvatevéva pa'ũme, jehasápe.",
+        "properties": [
+          {
+            "title": "Téra",
+            "description": "Tai, papapy ha guyrapa'ũ yvyguy, oñepyrũva taípe.",
+            "property": "name"
+          },
+          {
+            "title": "Michĩvéva",
+            "property": "min"
+          },
+          {
+            "title": "Yvatevéva",
+            "property": "max"
+          },
+          {
+            "title": "Pyrũ",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolerancia",
-        "description": "Mboy mombyrýpa mbohovái hekopetévagui oñemoneĩ gueteri. 0 he'ise hekopete, térã oñemoapu'áva decimal iguýpe oĩvape."
+        "description": "Mboy mombyrýpa mbohovái hekopetévagui oñemoneĩ gueteri. 0 he'ise hekopete, térã oñemoapu'áva decimal iguýpe oĩvape.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Tolerancia reko",
         "description": "Absoluto: hetave térã sa'ive tolerancia. Porcentaje: hetave térã sa'ive upe porcentaje mbohovái hekopetévagui.",
         "options": {
           "absolute": "Absoluto",
           "percent": "Porcentaje"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Decimal",
-        "description": "Ojejerure temimbo'ekuérape omoapu'a hag̃ua kóva mboy decimal-pe, ha mbohovái ojehechauka oñemoapu'ávo. Eheja nandi ani hag̃ua oñemoapu'a."
+        "description": "Ojejerure temimbo'ekuérape omoapu'a hag̃ua kóva mboy decimal-pe, ha mbohovái ojehechauka oñemoapu'ávo. Eheja nandi ani hag̃ua oñemoapu'a.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Ñeha'ãkuéra",
-        "description": "Mboy jey temimbo'e ikatu ohechajey. 0 he'ise ndaipóri ñemboja'i."
+        "description": "Mboy jey temimbo'e ikatu ohechajey. 0 he'ise ndaipóri ñemboja'i.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Papapy pyahu peteĩteĩ ñeha'ãme",
-        "description": "Emoĩ variable hepy pyahu peteĩteĩ jey temimbo'e oñeha'ãjeývo. Upéi imbohovái mboyvegua ndojehechaukái ou jeývo, oĩporãpa añoite."
+        "description": "Emoĩ variable hepy pyahu peteĩteĩ jey temimbo'e oñeha'ãjeývo. Upéi imbohovái mboyvegua ndojehechaukái ou jeývo, oĩporãpa añoite.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Ikatúva oñemboty",
-        "description": "Ehechauka ko porandu tysýi ramo ojepe'a ha oñembotýva. Peteĩ jepe'a omboty ambue porandu ikatúva oñemboty hi'ykére oĩva."
+        "description": "Ehechauka ko porandu tysýi ramo ojepe'a ha oñembotýva. Peteĩ jepe'a omboty ambue porandu ikatúva oñemboty hi'ykére oĩva.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Eñepyrũ oñembotývo",
-        "description": "Ikatúramo oñemboty, eñepyrũ tysýi oñembotýva ramo ohechaukáva porandu ha hekotee añoite."
+        "description": "Ikatúramo oñemboty, eñepyrũ tysýi oñembotýva ramo ohechaukáva porandu ha hekotee añoite.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Porandupy réra",
-        "description": "Porandupy réra ojeipurúva xAPI jehechakuaápe análisis sistema-pe."
+        "description": "Porandupy réra ojeipurúva xAPI jehechakuaápe análisis sistema-pe.",
+        "property": "quizName"
       }
     ]
   }

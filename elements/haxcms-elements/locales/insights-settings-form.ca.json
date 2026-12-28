@@ -1,0 +1,9 @@
+{
+  "save": "Desa",
+  "saving": "S'està desant…",
+  "useDefaults": "Fes servir els valors per defecte",
+  "saved": "Desat",
+  "saveFailed": "No s'ha pogut desar aquesta configuració.",
+  "wholeNumber": "{label}: un nombre enter de {min} a {max}",
+  "daysOption": "{n} dies"
+}

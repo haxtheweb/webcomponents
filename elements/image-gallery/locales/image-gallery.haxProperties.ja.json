@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "画像ギャラリー",
-    "description": "画像をグリッド、メイソンリー、スライドショーのレイアウトで表示するギャラリー。"
+    "description": "画像をグリッド、メイソンリー、横一列、スライドショーのレイアウトで表示するギャラリーです。"
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "表示モード",
         "description": "ギャラリー内の画像の表示方法。",
         "options": {
           "grid": "グリッド",
           "masonry": "メイソンリー",
+          "rows": "横一列",
           "gallery": "ギャラリー"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "アクティブなインデックス",
-        "description": "ギャラリーモードで最初に表示する画像のインデックス。"
+        "description": "ギャラリーモードで最初に表示する画像のインデックス。",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "画像",
-        "description": "ギャラリーの画像。ここでは編集しません: ページの構成がドロップできるブロックを判断するために使います。"
+        "description": "ギャラリーの画像。ここでは編集しません: ページの構成がドロップできるブロックを判断するために使います。",
+        "slot": ""
       }
     ]
   }

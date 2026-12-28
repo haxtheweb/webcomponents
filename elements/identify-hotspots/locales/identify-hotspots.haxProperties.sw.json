@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Picha",
-        "description": "Picha ambayo wanafunzi hutafuta ndani yake."
+        "description": "Picha ambayo wanafunzi hutafuta ndani yake.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Maandishi mbadala",
-        "description": "Inaeleza picha kwa watu wasioweza kuiona. Haionyeshwi kamwe kama kichwa."
+        "description": "Inaeleza picha kwa watu wasioweza kuiona. Haionyeshwi kamwe kama kichwa.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Kichwa",
-        "description": "Kichwa kifupi kinachoonekana juu ya picha."
+        "description": "Kichwa kifupi kinachoonekana juu ya picha.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Swali",
-        "description": "Kile wanafunzi wanachoombwa kupata kwenye picha."
+        "description": "Kile wanafunzi wanachoombwa kupata kwenye picha.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Majibu",
-        "description": "Kila jibu ni duaradufu yenye jina kwenye picha. Nafasi na ukubwa ni asilimia za picha, zikipimwa kutoka kona yake ya juu kushoto. Wakati wa kuhariri, kila jibu linazungushiwa mstari kwenye picha."
+        "description": "Kila jibu ni duaradufu yenye jina kwenye picha. Nafasi na ukubwa ni asilimia za picha, zikipimwa kutoka kona yake ya juu kushoto. Wakati wa kuhariri, kila jibu linazungushiwa mstari kwenye picha.",
+        "properties": [
+          {
+            "title": "Jina",
+            "description": "Hutangazwa mwanafunzi anapopata au kuchagua eneo hili.",
+            "property": "label"
+          },
+          {
+            "title": "Kushoto (%)",
+            "description": "Ukingo wa kushoto wa eneo.",
+            "property": "x"
+          },
+          {
+            "title": "Juu (%)",
+            "description": "Ukingo wa juu wa eneo.",
+            "property": "y"
+          },
+          {
+            "title": "Upana (%)",
+            "description": "Upana wa eneo.",
+            "property": "width"
+          },
+          {
+            "title": "Urefu (%)",
+            "description": "Urefu wa eneo.",
+            "property": "height"
+          },
+          {
+            "title": "Eneo la kutafuta",
+            "description": "Imewashwa: wanafunzi lazima watafute eneo hili. Imezimwa: mtego uliotajwa jina unaohesabiwa kama kukosea.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Majaribio",
-        "description": "Ni mara ngapi mwanafunzi anaweza kujaribu. 0 inamaanisha bila kikomo."
+        "description": "Ni mara ngapi mwanafunzi anaweza kujaribu. 0 inamaanisha bila kikomo.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Makosa yanayoruhusiwa",
-        "description": "Ni makosa mangapi yanamaliza jaribio. 0 inamaanisha bila kikomo, na wanafunzi wanapata kitufe cha Maliza."
+        "description": "Ni makosa mangapi yanamaliza jaribio. 0 inamaanisha bila kikomo, na wanafunzi wanapata kitufe cha Maliza.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Inayokunjika",
-        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika kando yake."
+        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika kando yake.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Anza ikiwa imekunjwa",
-        "description": "Ikiwa inakunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake tu."
+        "description": "Ikiwa inakunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake tu.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Muundo wa upimaji",
-        "description": "OER Schema: muundo wa upimaji wa tathmini hii (k.m. pointi, herufi, asilimia, ukamilishaji)."
+        "description": "OER Schema: muundo wa upimaji wa tathmini hii (k.m. pointi, herufi, asilimia, ukamilishaji).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lengo la kujifunza",
-        "description": "OER Schema: lengo la kujifunza linalohusishwa na tathmini hii."
+        "description": "OER Schema: lengo la kujifunza linalohusishwa na tathmini hii.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jina la jaribio",
-        "description": "Jina la jaribio linalopitishwa kwa matumizi katika mazingira yanayoendeshwa na xAPI kwa utambulisho wa kipengee hiki"
+        "description": "Jina la jaribio linalopitishwa kwa matumizi katika mazingira yanayoendeshwa na xAPI kwa utambulisho wa kipengee hiki",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kozi",
-        "description": "OER Schema: kozi ambayo tathmini hii imekusudiwa."
+        "description": "OER Schema: kozi ambayo tathmini hii imekusudiwa.",
+        "property": "forCourse"
       }
     ]
   }

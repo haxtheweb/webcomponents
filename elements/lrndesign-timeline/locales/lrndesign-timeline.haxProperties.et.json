@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Ajajoone pealkiri",
-        "description": "Ajajoone pealkiri."
+        "description": "Ajajoone pealkiri.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Ajajoone kirjeldus",
-        "description": "Valikuline ajajoont kirjeldav tekst."
+        "description": "Valikuline ajajoont kirjeldav tekst.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Ajajoone sündmused",
-        "description": "Ajajoone sündmused"
+        "description": "Ajajoone sündmused",
+        "properties": [
+          {
+            "title": "Sündmuse pealkiri",
+            "description": "Sündmuse pealkiri.",
+            "property": "heading"
+          },
+          {
+            "title": "Sündmuse üksikasjad",
+            "description": "Põhitekst sündmuse üksikasjadega.",
+            "property": "details"
+          },
+          {
+            "title": "Sündmuse pilt",
+            "description": "Pildi asukoht.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Sündmuse pildi alternatiivtekst",
+            "description": "Pildi alternatiivtekst (ligipääsetavuse jaoks).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Rõhuvärv",
-        "description": "Valikuline rõhuvärv."
+        "description": "Valikuline rõhuvärv.",
+        "property": "accentColor"
       }
     ]
   }

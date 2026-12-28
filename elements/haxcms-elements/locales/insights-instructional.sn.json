@@ -59,8 +59,20 @@
   "showFewer": "Ratidza zvishoma",
   "comingSoon": "Zvichauya munguva pfupi",
   "thresholds": "Miganhu",
-  "thresholdsTitle": "Miganhu yakatemwa parizvino.",
+  "thresholdsTitle": "Zvinoverengwa sezvakarebesa, zvakatetepa kana zvakwegura",
   "thresholdsInUse": "Madziro emavara ane ndima dzinopfuura {perHeading} pamusoro umwe; peji refu rine ndima {longPage} kana kupfuura; peji rakatetepa rine mazwi ari pasi pe{thinWords}.",
   "thresholdsBody": "Ichagona kuchinjwa pasaiti imwe neimwe.",
-  "noWeeks": "Hapana zvikamu zvakatumidzwa sevhiki."
+  "noWeeks": "Hapana zvikamu zvakatumidzwa sevhiki.",
+  "needsServer": "Inoda seva",
+  "changeThresholds": "Chinja",
+  "perHeadingLabel": "Ndima pamusoro mumwe",
+  "perHeadingHelp": "Kupfuura apa idutu remavara",
+  "longPageLabel": "Ndima papeji refu",
+  "longPageHelp": "Huwandu uhu kana kupfuura",
+  "thinLabel": "Mazwi papeji dete",
+  "thinHelp": "Zvishoma pane izvi",
+  "oldLabel": "Makore kusvikira peji rakwegura",
+  "oldHelp": "Inoshandiswa muKutsva",
+  "veryOldLabel": "Makore kusvikira peji rakwegura zvikuru",
+  "veryOldHelp": "Kwete nekukurumidza kupfuura rakwegura"
 }

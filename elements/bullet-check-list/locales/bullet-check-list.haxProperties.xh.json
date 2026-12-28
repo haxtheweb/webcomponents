@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Isihloko",
-        "description": "Igama loluhlu. Lifundwa ngokuvakalayo njengelebhile yeqela leebhokisi zokukhangela."
+        "description": "Igama loluhlu. Lifundwa ngokuvakalayo njengelebhile yeqela leebhokisi zokukhangela.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Izinto",
-        "description": "Into nganye yibhokisi yokukhangela. Izinto eziphawuliweyo okanye ezivaliweyo azinakutshintshwa ngabafundi."
+        "description": "Into nganye yibhokisi yokukhangela. Izinto eziphawuliweyo okanye ezivaliweyo azinakutshintshwa ngabafundi.",
+        "properties": [
+          {
+            "title": "Ileyibhile",
+            "property": "label"
+          },
+          {
+            "title": "Sele ikhethiwe",
+            "description": "Iboniswa njengegqityiweyo kwaye itshixiwe.",
+            "property": "checked"
+          },
+          {
+            "title": "Kuvaliwe",
+            "description": "Iyaboniswa kodwa abafundi abakwazi ukuyitshintsha.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Ezinamanani",
-        "description": "Bonisa uluhlu olunamanani endaweni yoluhlu olunamachaphaza."
+        "description": "Bonisa uluhlu olunamanani endaweni yoluhlu olunamachaphaza.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Isimo",
         "description": "Itshintsha imibala ukuze ihambelane ne-stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Ukuqinisekisa",
           "warning": "Isilumkiso",
           "stop": "Yima"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "I-id yokugcina",
-        "description": "I-id ekhethekileyo esetyenziswa ukukhumbula inkqubela yomfundi kwisixhobo sakhe. Yenziwa ngokuzenzekelayo; yitshintshe kuphela ukwabelana ngenkqubela phakathi kwezintlu okanye ukuqala ngokutsha."
+        "description": "I-id ekhethekileyo esetyenziswa ukukhumbula inkqubela yomfundi kwisixhobo sakhe. Yenziwa ngokuzenzekelayo; yitshintshe kuphela ukwabelana ngenkqubela phakathi kwezintlu okanye ukuqala ngokutsha.",
+        "property": "storageId"
       }
     ]
   }

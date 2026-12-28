@@ -15,5 +15,10 @@
   "discardCharacterTitle": "የገጸ ባህሪዎን ለውጦች ይጣሉ?",
   "discardCharacterMessage": "ገጸ ባህሪዎ ያልተቀመጡ ለውጦች አሉት። አሁን መዝጋት እንደነበረ ይተወዋል።",
   "discardChanges": "ለውጦችን ጣል",
-  "keepEditing": "ማርትዕ ቀጥል"
+  "keepEditing": "ማርትዕ ቀጥል",
+  "language": "ቋንቋ",
+  "workbenchLanguage": "የሥራ ጠረጴዛ ቋንቋ",
+  "languageHelp": "እዚህ ካልመረጡ በስተቀር የሥራ ጠረጴዛው የአሳሽዎን ቋንቋ ይከተላል። እያንዳንዱ ድረ-ገጽ በSEO ቅንብሮቹ የተቀመጠውን የራሱን ቋንቋ ይይዛል።",
+  "languageFollowing": "የአሳሽዎን ቋንቋ በመከተል ላይ።",
+  "useBrowserLanguage": "የአሳሼን ቋንቋ ተጠቀም"
 }

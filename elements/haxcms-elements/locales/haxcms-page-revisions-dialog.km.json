@@ -149,5 +149,10 @@
   "yesterday": "ម្សិលមិញ",
   "restoreRecordedMessage": "បានស្ដារកំណែទំព័រ៖ {title}, កំណែពី {when}",
   "savedWithOtherPages": "បានរក្សាទុករួមជាមួយការផ្លាស់ប្ដូរទៅទំព័រផ្សេងទៀត",
-  "pageNotInSite": "ទំព័រដែលលែងមាននៅក្នុងគេហទំព័រ"
+  "pageNotInSite": "ទំព័រដែលលែងមាននៅក្នុងគេហទំព័រ",
+  "opFile": "ការផ្លាស់ប្ដូរឯកសារ",
+  "addedWordsOne": "+1 ពាក្យ",
+  "removedWordsOne": "−1 ពាក្យ",
+  "addedLinesOne": "+1 បន្ទាត់",
+  "removedLinesOne": "−1 បន្ទាត់"
 }

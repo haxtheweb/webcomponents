@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Vállalkozás nyitvatartása",
+    "description": "Hogy most nyitva van-e, és a heti rend. A Vállalkozás adatai blokkot követi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Címsor",
+        "description": "A nyitvatartás fölött jelenik meg.",
+        "property": "heading"
+      },
+      {
+        "title": "Csak a jelenlegi nyitva vagy zárva állapot",
+        "description": "A heti rend elhagyása.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

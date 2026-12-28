@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titulu di a cronulugia",
-        "description": "Un titulu per a cronolugia."
+        "description": "Un titulu per a cronolugia.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Descrizzione di a cronolugia",
-        "description": "Testu facultativu chì discrive a cronolugia."
+        "description": "Testu facultativu chì discrive a cronolugia.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Eventi di a cronolugia",
-        "description": "L'eventi di a cronolugia"
+        "description": "L'eventi di a cronolugia",
+        "properties": [
+          {
+            "title": "Titulu di l’avvenimentu",
+            "description": "U titulu per l’avvenimentu.",
+            "property": "heading"
+          },
+          {
+            "title": "Dettagli di l’avvenimentu",
+            "description": "U testu cù i dettagli di l’avvenimentu.",
+            "property": "details"
+          },
+          {
+            "title": "Imagine di l’avvenimentu",
+            "description": "U chjassu di l’imagine.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Testu alternativu di l’imagine di l’avvenimentu",
+            "description": "U testu alternativu di l’imagine (per l’accessibilità).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Culore d'accentu",
-        "description": "Un culore d'accentu facultativu."
+        "description": "Un culore d'accentu facultativu.",
+        "property": "accentColor"
       }
     ]
   }

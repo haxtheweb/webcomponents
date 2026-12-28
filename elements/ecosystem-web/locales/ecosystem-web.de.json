@@ -37,6 +37,7 @@
   "schema": "Schemaverträge",
   "rel": "Beziehungen",
   "dragHint": "Ziehen zum Verschieben · Pinch oder Ctrl + Scrollen zum Zoomen",
+  "tileKeys": "Mit den Pfeiltasten wechselst du von Kachel zu Kachel",
   "prerelease": "Vorabversion",
   "planned": "Geplant",
   "gap": "Lücke",

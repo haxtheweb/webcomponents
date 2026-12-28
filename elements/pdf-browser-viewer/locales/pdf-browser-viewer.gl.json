@@ -6,5 +6,7 @@
   "exitFullScreen": "Saír da pantalla completa",
   "notSupported": "Parece que o teu navegador web non está configurado para mostrar ficheiros PDF. Non pasa nada, só tes que",
   "notSupportedLink": "facer clic aquí para descargar o ficheiro PDF.",
-  "download": "Descargar"
+  "download": "Descargar",
+  "opensOutside": "Este PDF ábrese na súa propia páxina.",
+  "openPdf": "Abrir o PDF"
 }

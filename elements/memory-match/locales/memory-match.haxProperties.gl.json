@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Título",
-        "description": "O enunciado mostrado na cabeceira, por exemplo: Relaciona o termo coa súa función."
+        "description": "O enunciado mostrado na cabeceira, por exemplo: Relaciona o termo coa súa función.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Parellas",
-        "description": "Cada parella son dúas cartas que van xuntas, normalmente un termo e o seu significado. Cada lado precisa texto, unha imaxe ou ambos."
+        "description": "Cada parella son dúas cartas que van xuntas, normalmente un termo e o seu significado. Cada lado precisa texto, unha imaxe ou ambos.",
+        "properties": [
+          {
+            "title": "Texto da primeira carta",
+            "description": "Por exemplo, o termo.",
+            "property": "a"
+          },
+          {
+            "title": "Imaxe da primeira carta",
+            "description": "Imaxe pequena opcional.",
+            "property": "aImage"
+          },
+          {
+            "title": "Descrición da imaxe da primeira carta",
+            "description": "Texto alternativo para a imaxe. Necesario cando a carta non ten texto.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Texto da segunda carta",
+            "description": "Por exemplo, o significado.",
+            "property": "b"
+          },
+          {
+            "title": "Imaxe da segunda carta",
+            "description": "Imaxe pequena opcional.",
+            "property": "bImage"
+          },
+          {
+            "title": "Descrición da imaxe da segunda carta",
+            "description": "Texto alternativo para a imaxe. Necesario cando a carta non ten texto.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Cor de realce",
-        "description": "Cor opcional para a etiqueta da cabeceira, o dorso das cartas e o botón."
+        "description": "Cor opcional para a etiqueta da cabeceira, o dorso das cartas e o botón.",
+        "property": "accentColor"
       }
     ]
   }

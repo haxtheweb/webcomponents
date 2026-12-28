@@ -8,5 +8,18 @@
   "search": "Căutare",
   "toggleDarkMode": "Comutați modul întunecat",
   "pageNavigation": "Navigare în pagină",
-  "lastUpdated": "Ultima actualizare"
+  "lastUpdated": "Ultima actualizare",
+  "viewFullPhoto": "Vezi fotografia întreagă",
+  "moreFrom": "Mai multe din {title}",
+  "filterLinks": "Filtrează linkurile",
+  "noMatches": "Niciun link nu se potrivește.",
+  "slideLeft": "Diapozitivul anterior",
+  "slideRight": "Diapozitivul următor",
+  "slideUp": "Un nivel mai sus",
+  "slideDown": "Un nivel mai jos",
+  "slideCount": "Diapozitivul {at} din {of}",
+  "linkedFrom": "Legături de la",
+  "linksTo": "Legături către",
+  "noLinks": "Încă nimic.",
+  "connections": "Conexiuni"
 }

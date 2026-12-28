@@ -149,5 +149,10 @@
   "yesterday": "Ieri",
   "restoreRecordedMessage": "Revizie de pagină restaurată: {title}, versiunea din {when}",
   "savedWithOtherPages": "Salvat împreună cu modificări ale altor pagini",
-  "pageNotInSite": "O pagină care nu mai este în site"
+  "pageNotInSite": "O pagină care nu mai este în site",
+  "opFile": "Modificare de fișier",
+  "addedWordsOne": "+1 cuvânt",
+  "removedWordsOne": "−1 cuvânt",
+  "addedLinesOne": "+1 rând",
+  "removedLinesOne": "−1 rând"
 }

@@ -101,5 +101,14 @@
   "result": "Encam",
   "noProblems": "Her girêdana derve ya kontrolkirî bersiv da.",
   "noOutsideToCheck": "Girêdanên derve ji bo kontrolê tune ne.",
-  "linkFindingsHint": "Ji girêdanên li ser her rûpelê û navnîşanên rûpelên malperê"
+  "linkFindingsHint": "Ji girêdanên li ser her rûpelê û navnîşanên rûpelên malperê",
+  "needsServer": "Pêdiviya wê bi serverê heye",
+  "recheckLabel": "Girêdanên derve dîsa kontrol bike",
+  "recheckHelp": "Dema kesekî ku dikare vê malperê biguherîne wê veke, li paşperdeyê dixebite. Girêdanên ku dixebitîn û rawestiyan di zengila li ser panela kontrolê de xuya dibin.",
+  "recheckOff": "Tu carî",
+  "recheck7": "Her hefte",
+  "recheck30": "Her meh",
+  "recheck90": "Her 3 mehan",
+  "lastChecked": "Kontrola dawî {date}",
+  "stoppedOn": "Di {date} de ji xebatê ket"
 }

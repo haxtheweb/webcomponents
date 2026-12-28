@@ -56,8 +56,19 @@
   "folderFlagged": "Sprawdź",
   "folderFlaggedLabel": "strony spoza nazwanego folderu",
   "noFolders": "Jeszcze brak stron do pogrupowania.",
-  "laterTitle": "Później, z dostawcą analiz po stronie serwera",
-  "laterHistory": "Zapisane wyniki i historia",
-  "laterSchedule": "Zaplanowane ponowne skanowania",
-  "laterCli": "Ten sam raport z wiersza poleceń"
+  "laterTitle": "Później",
+  "laterHistory": "Poprzednie skany",
+  "laterSchedule": "Automatyczne ponowne skanowanie",
+  "laterCli": "Ten sam raport z wiersza poleceń",
+  "needsServer": "Wymaga serwera",
+  "pastScans": "Poprzednie skany",
+  "pastScansHint": "Sumy z każdego skanu całej witryny, jeden dziennie",
+  "measureScore": "Kondycja witryny",
+  "measureFix": "Kontrola stron: do poprawy",
+  "rescanLabel": "Skanuj ponownie",
+  "rescanHelp": "Działa w tle, gdy ktoś otworzy witrynę w celu edycji, a ostatni skan jest tak stary.",
+  "rescanOff": "Tylko gdy o to poproszę",
+  "rescanDay": "Po dniu",
+  "rescanWeek": "Po tygodniu",
+  "rescanMonth": "Po 30 dniach"
 }

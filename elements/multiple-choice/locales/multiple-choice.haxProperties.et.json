@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Küsimus",
-        "description": "Küsimus, millele kasutajad vastavad."
+        "description": "Küsimus, millele kasutajad vastavad.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Juhuslik järjekord",
-        "description": "Sega vastuseid dünaamiliselt."
+        "description": "Sega vastuseid dünaamiliselt.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Üks vastus",
-        "description": "Luba ainult üks vastus."
+        "description": "Luba ainult üks vastus.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Vastused"
+        "title": "Vastused",
+        "properties": [
+          {
+            "title": "Vastus",
+            "property": "label"
+          },
+          {
+            "title": "Õige",
+            "description": "Kas see vastus on õige.",
+            "property": "correct"
+          },
+          {
+            "title": "Pilt",
+            "description": "Koos selle vastusega kuvatav pilt.",
+            "property": "image"
+          },
+          {
+            "title": "Pildi alternatiivtekst",
+            "description": "Pildi alternatiivtekst.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Voldutav",
-        "description": "Kuva see küsimus real, mida saab avada ja sulgeda. Ühe avamine sulgeb selle kõrval olevad teised voldutavad küsimused."
+        "description": "Kuva see küsimus real, mida saab avada ja sulgeda. Ühe avamine sulgeb selle kõrval olevad teised voldutavad küsimused.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Alusta volditult",
-        "description": "Voldutava puhul algab see suletud reana, mis näitab ainult küsimust ja selle olekut."
+        "description": "Voldutava puhul algab see suletud reana, mis näitab ainult küsimust ja selle olekut.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Hindamisvorming",
-        "description": "OER Schema: selle hindamise hindamisvorming (nt punktid, täht, protsent, sooritus)."
+        "description": "OER Schema: selle hindamise hindamisvorming (nt punktid, täht, protsent, sooritus).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Õpieesmärk",
-        "description": "OER Schema: selle hindamisega seotud õpieesmärk."
+        "description": "OER Schema: selle hindamisega seotud õpieesmärk.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testi nimi",
-        "description": "Testi nimi, mida kasutatakse analüütikasüsteemides xAPI-tuvastuseks."
+        "description": "Testi nimi, mida kasutatakse analüütikasüsteemides xAPI-tuvastuseks.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus, millele see hindamine on mõeldud."
+        "description": "OER Schema: kursus, millele see hindamine on mõeldud.",
+        "property": "forCourse"
       }
     ]
   }

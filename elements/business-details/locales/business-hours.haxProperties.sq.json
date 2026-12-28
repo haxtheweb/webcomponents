@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Orari i biznesit",
+    "description": "Nëse është hapur tani, dhe java. Ndjek bllokun Të dhënat e biznesit."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titulli",
+        "description": "Shfaqet mbi orar.",
+        "property": "heading"
+      },
+      {
+        "title": "Vetëm hapur ose mbyllur tani",
+        "description": "Mos e përfshi javën.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

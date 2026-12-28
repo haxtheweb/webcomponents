@@ -6,6 +6,9 @@
   "next": "Järgmine",
   "nextSites": "Järgmised saidid",
   "viewNextSites": "Vaata karussellis järgmisi saite",
+  "sitesShown": "Kuvatud saite: {count}",
+  "sitesFailed": "Sinu saite ei õnnestunud laadida.",
+  "tryAgain": "Proovi uuesti",
   "noResults": "Tulemusi pole",
   "noResultsCreateNewSite": "Tulemusi pole, loo uus sait!",
   "noArchivedSites": "Arhiveeritud saite pole"

@@ -56,5 +56,7 @@
   "siteArchived": "Suíomh cartlannaithe: {title}",
   "restoreSiteTitle": "Athchóirigh {title}?",
   "restoreSiteMessage": "Téann {title} ar ais chuig do shuíomhanna gníomhacha.",
-  "restoreSiteConfirm": "Athchóirigh an suíomh"
+  "restoreSiteConfirm": "Athchóirigh an suíomh",
+  "changeAddress": "Athraigh an seoladh",
+  "siteAddressChanged": "Athraíodh an seoladh: {title}"
 }

@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titill",
-        "description": "Hvað nemendur eru beðnir um að finna, sýnt í hausnum."
+        "description": "Hvað nemendur eru beðnir um að finna, sýnt í hausnum.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Orð",
-        "description": "Orðin sem á að fela. Bil og greinarmerki eru skilin eftir úr netinu. Orð sem passa ekki eru talin upp meðan þú breytir og skilin eftir fyrir nemendur."
+        "description": "Orðin sem á að fela. Bil og greinarmerki eru skilin eftir úr netinu. Orð sem passa ekki eru talin upp meðan þú breytir og skilin eftir fyrir nemendur.",
+        "properties": [
+          {
+            "title": "Orð",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Stærð nets",
-        "description": "Stafir á hverja hlið, 4 til 16. Skildu eftir autt til að passa lengsta orðið (allt að 12). Meira en 12 skrunast til hliðar í síma."
+        "description": "Stafir á hverja hlið, 4 til 16. Skildu eftir autt til að passa lengsta orðið (allt að 12). Meira en 12 skrunast til hliðar í síma.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Orð á ská",
-        "description": "Fela líka orð á ská. Erfiðara."
+        "description": "Fela líka orð á ská. Erfiðara.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Orð afturábak",
-        "description": "Fela líka orð skrifuð afturábak. Erfiðara."
+        "description": "Fela líka orð skrifuð afturábak. Erfiðara.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Áherslulitur",
-        "description": "Valfrjáls litur fyrir haus-merkið, valinn fyrsta staf og hnappinn."
+        "description": "Valfrjáls litur fyrir haus-merkið, valinn fyrsta staf og hnappinn.",
+        "property": "accentColor"
       }
     ]
   }

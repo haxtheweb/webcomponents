@@ -8,5 +8,18 @@
   "search": "חיפוש",
   "toggleDarkMode": "החלפת מצב כהה",
   "pageNavigation": "ניווט בדף",
-  "lastUpdated": "עודכן לאחרונה"
+  "lastUpdated": "עודכן לאחרונה",
+  "viewFullPhoto": "הצגת התמונה המלאה",
+  "moreFrom": "עוד מתוך {title}",
+  "filterLinks": "סינון קישורים",
+  "noMatches": "אין קישורים תואמים.",
+  "slideLeft": "השקופית הקודמת",
+  "slideRight": "השקופית הבאה",
+  "slideUp": "רמה אחת למעלה",
+  "slideDown": "רמה אחת למטה",
+  "slideCount": "שקופית {at} מתוך {of}",
+  "linkedFrom": "מקושר מתוך",
+  "linksTo": "מקשר אל",
+  "noLinks": "עדיין אין כלום.",
+  "connections": "קשרים"
 }

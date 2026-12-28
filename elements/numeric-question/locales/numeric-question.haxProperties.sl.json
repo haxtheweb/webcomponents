@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vprašanje",
-        "description": "Kaj sprašujete učence. Ime spremenljivke zapišite v zavitih oklepajih, kot {d}, da se prikaže njena vrednost."
+        "description": "Kaj sprašujete učence. Ime spremenljivke zapišite v zavitih oklepajih, kot {d}, da se prikaže njena vrednost.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Enota",
-        "description": "Prikazana kot besedilo ob polju za odgovor, na primer km/h."
+        "description": "Prikazana kot besedilo ob polju za odgovor, na primer km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Odgovor",
-        "description": "Pravilno število. Pustite prazno, ko odgovor izračuna formula."
+        "description": "Pravilno število. Pustite prazno, ko odgovor izračuna formula.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formula",
-        "description": "Izračuna odgovor iz spremenljivk, na primer d / (t / 60). Lahko uporablja + - * / ^, oklepaje, sqrt() in abs(). Če je nastavljena, se uporabi namesto odgovora."
+        "description": "Izračuna odgovor iz spremenljivk, na primer d / (t / 60). Lahko uporablja + - * / ^, oklepaje, sqrt() in abs(). Če je nastavljena, se uporabi namesto odgovora.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Spremenljivke",
-        "description": "Števila, ki jih uporabljata formula in vprašanje. Vsako zavzame vrednost med svojo najnižjo in najvišjo, po korakih."
+        "description": "Števila, ki jih uporabljata formula in vprašanje. Vsako zavzame vrednost med svojo najnižjo in najvišjo, po korakih.",
+        "properties": [
+          {
+            "title": "Ime",
+            "description": "Črke, števke in podčrtaji, začne se s črko.",
+            "property": "name"
+          },
+          {
+            "title": "Najnižja",
+            "property": "min"
+          },
+          {
+            "title": "Najvišja",
+            "property": "max"
+          },
+          {
+            "title": "Korak",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Toleranca",
-        "description": "Kako daleč od točnega odgovora še šteje. 0 pomeni točno ali zaokroženo na spodnja decimalna mesta."
+        "description": "Kako daleč od točnega odgovora še šteje. 0 pomeni točno ali zaokroženo na spodnja decimalna mesta.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Vrsta tolerance",
         "description": "Absolutna: plus ali minus toleranca. Odstotna: plus ali minus ta odstotek točnega odgovora.",
         "options": {
           "absolute": "Absolutna",
           "percent": "Odstotna"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Decimalna mesta",
-        "description": "Učenci morajo zaokrožiti na toliko mest, odgovor pa je prikazan zaokrožen nanje. Pustite prazno za brez zaokroževanja."
+        "description": "Učenci morajo zaokrožiti na toliko mest, odgovor pa je prikazan zaokrožen nanje. Pustite prazno za brez zaokroževanja.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Poskusi",
-        "description": "Kolikokrat lahko učenec preveri. 0 pomeni neomejeno."
+        "description": "Kolikokrat lahko učenec preveri. 0 pomeni neomejeno.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nova števila ob vsakem poskusu",
-        "description": "Ob vsakem novem poskusu učenca izžrebaj nove vrednosti spremenljivk. Njegov prejšnji odgovor se ob vrnitvi ne prikaže, le ali je bil pravilen."
+        "description": "Ob vsakem novem poskusu učenca izžrebaj nove vrednosti spremenljivk. Njegov prejšnji odgovor se ob vrnitvi ne prikaže, le ali je bil pravilen.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Zložljivo",
-        "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Odpiranje enega zapre druga zložljiva vprašanja ob njem."
+        "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Odpiranje enega zapre druga zložljiva vprašanja ob njem.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Začni zloženo",
-        "description": "Ko je zložljivo, začni kot zaprta vrstica, ki prikazuje le vprašanje in njegovo stanje."
+        "description": "Ko je zložljivo, začni kot zaprta vrstica, ki prikazuje le vprašanje in njegovo stanje.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ime kviza",
-        "description": "Ime kviza za identifikacijo xAPI v analitičnih sistemih."
+        "description": "Ime kviza za identifikacijo xAPI v analitičnih sistemih.",
+        "property": "quizName"
       }
     ]
   }

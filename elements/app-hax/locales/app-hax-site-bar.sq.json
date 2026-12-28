@@ -56,5 +56,7 @@
   "siteArchived": "Sajti u arkivua: {title}",
   "restoreSiteTitle": "Të rikthehet {title}?",
   "restoreSiteMessage": "{title} kthehet te sajtet tuaja aktive.",
-  "restoreSiteConfirm": "Rikthe sajtin"
+  "restoreSiteConfirm": "Rikthe sajtin",
+  "changeAddress": "Ndrysho adresën",
+  "siteAddressChanged": "Adresa u ndryshua: {title}"
 }

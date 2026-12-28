@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Geschäftsstandort",
+    "description": "Die Adresse, ein Routenlink und eine Karte. Folgt dem Block „Geschäftsdaten“."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Überschrift",
+        "description": "Wird über der Adresse angezeigt.",
+        "property": "heading"
+      },
+      {
+        "title": "Karte weglassen",
+        "description": "Nur Adresse und Route anzeigen.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

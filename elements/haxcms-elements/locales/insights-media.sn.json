@@ -59,5 +59,13 @@
   "titleGeneric": "Zvakawandisa",
   "titleOk": "Zvakanaka",
   "filesList": "Rondedzero yemafaira esaiti",
-  "inFilesList": "Murondedzero yemafaira esaiti"
+  "inFilesList": "Murondedzero yemafaira esaiti",
+  "rebuilding": "Kuvaka patsva…",
+  "rebuildDone": "Yavakwa patsva. Mapeji {n} achinja.",
+  "rebuildDoneOne": "Yavakwa patsva. Peji 1 rachinja.",
+  "rebuildSame": "Runyorwa rwepeji rega rega rwaive rwakatorurama.",
+  "rebuildFailed": "Indekisi haina kukwanisa kuvakwa patsva.",
+  "minutesNote": "{n} pamavhidhiyo {total} eYouTube",
+  "minutesNotAsked": "Mavhidhiyo eYouTube haasati atsvagwa",
+  "noYoutube": "Hapana mavhidhiyo eYouTube ekutsvaga"
 }

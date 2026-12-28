@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Negozioaren ordutegia",
+    "description": "Orain irekita dagoen, eta asteko ordutegia. Negozioaren xehetasunak blokeari jarraitzen dio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Izenburua",
+        "description": "Ordutegiaren gainean erakusten da.",
+        "property": "heading"
+      },
+      {
+        "title": "Orain irekita ala itxita dagoen bakarrik",
+        "description": "Utzi astea kanpoan.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

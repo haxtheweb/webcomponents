@@ -59,8 +59,20 @@
   "showFewer": "Manner weisen",
   "comingSoon": "Kënnt geschwënn",
   "thresholds": "Schwellwäerter",
-  "thresholdsTitle": "D'Schwellwäerter sinn de Moment fix.",
+  "thresholdsTitle": "Wat als ze laang, ze dënn oder ze al zielt",
   "thresholdsInUse": "Eng Textmauer huet méi wéi {perHeading} Paragraphen pro Iwwerschrëft; eng laang Säit huet {longPage} oder méi Paragraphen; eng dënn Säit huet ënner {thinWords} Wierder.",
   "thresholdsBody": "Si wäerte pro Websäit astellbar sinn.",
-  "noWeeks": "Keng Sektioune si wéi Wochen benannt."
+  "noWeeks": "Keng Sektioune si wéi Wochen benannt.",
+  "needsServer": "Brauch e Server",
+  "changeThresholds": "Änneren",
+  "perHeadingLabel": "Paragraphen pro Iwwerschrëft",
+  "perHeadingHelp": "Méi wéi dat ass eng Textmauer",
+  "longPageLabel": "Paragraphen op enger laanger Säit",
+  "longPageHelp": "Esou vill oder méi",
+  "thinLabel": "Wierder op enger dënner Säit",
+  "thinHelp": "Manner wéi dat",
+  "oldLabel": "Joren, bis eng Säit al ass",
+  "oldHelp": "Gëtt bei der Aktualitéit benotzt",
+  "veryOldLabel": "Joren, bis eng Säit ganz al ass",
+  "veryOldHelp": "Net méi fréi wéi al"
 }

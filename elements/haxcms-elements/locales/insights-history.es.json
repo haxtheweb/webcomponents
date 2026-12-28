@@ -1,0 +1,11 @@
+{
+  "noScans": "Todavía no hay análisis guardados. Analiza todo el sitio para guardar el primero.",
+  "oneScan": "Primer análisis guardado el {date}. Los cambios se muestran tras un análisis en otro día.",
+  "since": "desde el {date}",
+  "noChange": "Sin cambios",
+  "better": "mejor",
+  "worse": "peor",
+  "table": "Todos los análisis guardados",
+  "tableRecent": "Los últimos {n} análisis guardados",
+  "date": "Fecha"
+}

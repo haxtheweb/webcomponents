@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Liste des prix",
+    "description": "Des articles et leurs prix, présentés comme une carte imprimée."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titre",
+        "description": "Le nom de cette partie de la liste, par exemple Pizzas.",
+        "property": "heading"
+      },
+      {
+        "title": "Ligne sous le titre",
+        "description": "Une précision valable pour tout ce qu’elle contient, par exemple « Toutes les pizzas font 14 pouces ».",
+        "property": "intro"
+      },
+      {
+        "title": "Colonnes",
+        "description": "Deux colonnes sur les grands écrans.",
+        "options": {
+          "1": "Une",
+          "2": "Deux"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

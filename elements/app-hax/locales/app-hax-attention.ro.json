@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Descărcarea site-ului s-a oprit",
   "jobProgress": "{title}: progres",
   "nothingShownHidden": "Nimic nu necesită atenția dvs. ({count} ascunse)",
-  "onlyNews": "Nimic nu necesită atenția dvs. Noutăți în Ce e nou: {count}"
+  "onlyNews": "Nimic nu necesită atenția dvs. Noutăți în Ce e nou: {count}",
+  "stalePages": "{count} pagini nesalvate de {days} zile",
+  "stalePagesOne": "1 pagină nesalvată de {days} zile",
+  "brokenLinks": "{count} linkuri externe nu mai funcționează",
+  "brokenLinksOne": "1 link extern nu mai funcționează"
 }

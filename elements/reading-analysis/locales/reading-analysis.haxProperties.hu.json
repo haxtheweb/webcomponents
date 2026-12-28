@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Kérdés",
-        "description": "Mit kell a tanulóknak megtalálniuk a szövegben."
+        "description": "Mit kell a tanulóknak megtalálniuk a szövegben.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Tevékenység",
         "description": "Bizonyítékok megjelölése: a tanulók minden zászlót a hozzá tartozó bizonyíték mellé ragasztanak. Egy kiválasztása: a tanulók azt az egy részt választják, amely a legjobban válaszol a kérdésre.",
         "options": {
           "flag": "Bizonyíték megjelölése",
           "one": "Egy kiválasztása"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "A tanulók kijelölik",
         "description": "Amire a tanuló rámutat a szövegben. Az ábrák mindig kijelölhetők.",
         "options": {
           "sentence": "Mondatok",
           "paragraph": "Bekezdések",
           "figure": "Csak ábrák"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Zászlók",
-        "description": "A tanulók által elhelyezett címkék. A blokk menüjében a Válaszok megjelölése paranccsal választhatod ki, hová tartoznak az egyes címkék."
+        "description": "A tanulók által elhelyezett címkék. A blokk menüjében a Válaszok megjelölése paranccsal választhatod ki, hová tartoznak az egyes címkék.",
+        "properties": [
+          {
+            "title": "Jelölés",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Szöveg",
-        "description": "A szöveg, amelyben a tanulók dolgoznak. Bármilyen HTML: címsorok, bekezdések, listák és ábrák."
+        "description": "A szöveg, amelyben a tanulók dolgoznak. Bármilyen HTML: címsorok, bekezdések, listák és ábrák.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Próbálkozások",
-        "description": "Hányszor ellenőrizhet a tanuló. A 0 korlátlant jelent."
+        "description": "Hányszor ellenőrizhet a tanuló. A 0 korlátlant jelent.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Összecsukható",
-        "description": "Jelenítse meg ezt a kérdést megnyíló és bezáródó sorként. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést."
+        "description": "Jelenítse meg ezt a kérdést megnyíló és bezáródó sorként. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Összecsukva induljon",
-        "description": "Összecsukható esetén zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
+        "description": "Összecsukható esetén zárt sorként indul, amely csak a kérdést és az állapotát mutatja.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Értékelési formátum",
-        "description": "OER Schema: az értékelés pontozási formátuma (pl. pont, érdemjegy, százalék, teljesítés)."
+        "description": "OER Schema: az értékelés pontozási formátuma (pl. pont, érdemjegy, százalék, teljesítés).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tanulási cél",
-        "description": "OER Schema: az értékeléshez kapcsolódó tanulási cél."
+        "description": "OER Schema: az értékeléshez kapcsolódó tanulási cél.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "A kvíz neve",
-        "description": "A kvíz neve, amely xAPI-alapú környezetekben az elem azonosítására szolgál"
+        "description": "A kvíz neve, amely xAPI-alapú környezetekben az elem azonosítására szolgál",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurzus",
-        "description": "OER Schema: a kurzus, amelyhez az értékelés készült."
+        "description": "OER Schema: a kurzus, amelyhez az értékelés készült.",
+        "property": "forCourse"
       }
     ]
   }

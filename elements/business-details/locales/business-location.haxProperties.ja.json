@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "店舗の所在地",
+    "description": "住所、経路リンク、地図。「店舗情報」ブロックの内容を使います。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "見出し",
+        "description": "住所の上に表示されます。",
+        "property": "heading"
+      },
+      {
+        "title": "地図を表示しない",
+        "description": "住所と経路のみを表示します。",
+        "property": "noMap"
+      }
+    ]
+  }
+}

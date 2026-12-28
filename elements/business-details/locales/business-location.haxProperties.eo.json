@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Loko de la entrepreno",
+    "description": "La adreso, ligilo al vojindikoj kaj mapo. Sekvas la blokon Entreprenaj detaloj."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titolo",
+        "description": "Montrata super la adreso.",
+        "property": "heading"
+      },
+      {
+        "title": "Ellasi la mapon",
+        "description": "Montri nur la adreson kaj vojindikojn.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

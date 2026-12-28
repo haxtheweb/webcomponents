@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Mata-duree",
-        "description": "Gaaffii mata-duree keessatti mul'atu, fakkeenyaaf: Jecha hojii isaa waliin walsimsiisi."
+        "description": "Gaaffii mata-duree keessatti mul'atu, fakkeenyaaf: Jecha hojii isaa waliin walsimsiisi.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Cimdiiwwan",
-        "description": "Cimdiin tokkoon tokkoon kaardiiwwan lama walitti dhufan, yeroo baay'ee jechaa fi hiika isaa ti. Gamni tokko barreeffama, suuraa ykn lachuu barbaada."
+        "description": "Cimdiin tokkoon tokkoon kaardiiwwan lama walitti dhufan, yeroo baay'ee jechaa fi hiika isaa ti. Gamni tokko barreeffama, suuraa ykn lachuu barbaada.",
+        "properties": [
+          {
+            "title": "Barreeffama kaardii jalqabaa",
+            "description": "Fakkeenyaaf jechicha.",
+            "property": "a"
+          },
+          {
+            "title": "Fakkii kaardii jalqabaa",
+            "description": "Fakkii xiqqaa filannoo.",
+            "property": "aImage"
+          },
+          {
+            "title": "Ibsa fakkii kaardii jalqabaa",
+            "description": "Barreeffama bakka bu'aa fakkii. Yeroo kaardiin barreeffama hin qabne barbaachisa.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Barreeffama kaardii lammaffaa",
+            "description": "Fakkeenyaaf hiika isaa.",
+            "property": "b"
+          },
+          {
+            "title": "Fakkii kaardii lammaffaa",
+            "description": "Fakkii xiqqaa filannoo.",
+            "property": "bImage"
+          },
+          {
+            "title": "Ibsa fakkii kaardii lammaffaa",
+            "description": "Barreeffama bakka bu'aa fakkii. Yeroo kaardiin barreeffama hin qabne barbaachisa.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Halluu calaqqee",
-        "description": "Halluu filannoo mallattoo mata-duree, duuba kaardiiwwanii fi qabduutiif."
+        "description": "Halluu filannoo mallattoo mata-duree, duuba kaardiiwwanii fi qabduutiif.",
+        "property": "accentColor"
       }
     ]
   }

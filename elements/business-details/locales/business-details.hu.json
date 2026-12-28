@@ -1,0 +1,15 @@
+{
+  "hours": "Nyitvatartás",
+  "visit": "Látogasson el hozzánk",
+  "contact": "Kapcsolat",
+  "openUntil": "Nyitva eddig: {time}",
+  "opensToday": "Zárva, nyitás: {time}",
+  "opensTomorrow": "Zárva, nyitás holnap: {time}",
+  "opensOn": "Zárva, nyitás: {day}, {time}",
+  "closed": "Zárva",
+  "getDirections": "Útvonaltervezés",
+  "mapOf": "{place} térképe",
+  "nothingYet": "Adjon Vállalkozás adatai blokkot ehhez az oldalhoz vagy a lábléchez, és az adatai itt jelennek meg.",
+  "readReviews": "Olvassa el az értékeléseinket",
+  "readReviewsOn": "Olvassa el az értékeléseinket itt: {site}"
+}

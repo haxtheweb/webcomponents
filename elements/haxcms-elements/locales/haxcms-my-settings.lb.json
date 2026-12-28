@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Är Ännerunge vum Charakter verwerfen?",
   "discardCharacterMessage": "Äre Charakter huet Ännerungen, déi net gespäichert sinn. Wann Dir elo zoumaacht, bleift en wéi e war.",
   "discardChanges": "Ännerunge verwerfen",
-  "keepEditing": "Weider änneren"
+  "keepEditing": "Weider änneren",
+  "language": "Sprooch",
+  "workbenchLanguage": "Sprooch vun der Wierkbänk",
+  "languageHelp": "D'Wierkbänk hëlt d'Sprooch vun Ärem Browser, ausser Dir wielt hei eng. All Site behält seng eege Sprooch, déi an de SEO-Astellunge festgeluecht gëtt.",
+  "languageFollowing": "D'Sprooch vun Ärem Browser gëtt benotzt.",
+  "useBrowserLanguage": "Sprooch vu mengem Browser benotzen"
 }

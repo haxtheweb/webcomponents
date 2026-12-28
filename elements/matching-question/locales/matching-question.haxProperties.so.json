@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Su'aal",
-        "description": "Su'aal isticmaalayaasha. Calaamadee meelaha lagu dhigo, kadibna qor jawaabaha ilaa meesha xigta."
+        "description": "Su'aal isticmaalayaasha. Calaamadee meelaha lagu dhigo, kadibna qor jawaabaha ilaa meesha xigta.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Jawaabaha"
+        "title": "Jawaabaha",
+        "properties": [
+          {
+            "title": "Bartilmaameed",
+            "property": "correct"
+          },
+          {
+            "title": "Calaamad",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "La isku laaban karo",
-        "description": "U muuji su'aashan sidii saf furma oo xirma. Mid furiddiisa wuxuu xidhayaa su'aalaha kale ee la isku laaban karo ee ku dhow."
+        "description": "U muuji su'aashan sidii saf furma oo xirma. Mid furiddiisa wuxuu xidhayaa su'aalaha kale ee la isku laaban karo ee ku dhow.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ku bilow isku laaban",
-        "description": "Marka la isku laaban karo, ku bilow saf xiran oo muujinaya su'aasha iyo xaaladeeda oo keliya."
+        "description": "Marka la isku laaban karo, ku bilow saf xiran oo muujinaya su'aasha iyo xaaladeeda oo keliya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Qaabka dhibcaha",
-        "description": "OER Schema: qaabka dhibcaha qiimayntan (tusaale dhibco, xaraf, boqolkiiba, dhammaystir)."
+        "description": "OER Schema: qaabka dhibcaha qiimayntan (tusaale dhibco, xaraf, boqolkiiba, dhammaystir).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ujeeddada waxbarasho",
-        "description": "OER Schema: ujeeddada waxbarasho ee la xiriirta qiimayntan."
+        "description": "OER Schema: ujeeddada waxbarasho ee la xiriirta qiimayntan.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Magaca imtixaanka",
-        "description": "Magaca imtixaanka loo isticmaalo aqoonsiga xAPI ee nidaamyada falanqaynta."
+        "description": "Magaca imtixaanka loo isticmaalo aqoonsiga xAPI ee nidaamyada falanqaynta.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Koorso",
-        "description": "OER Schema: koorsada loogu talagalay qiimayntan."
+        "description": "OER Schema: koorsada loogu talagalay qiimayntan.",
+        "property": "forCourse"
       }
     ]
   }

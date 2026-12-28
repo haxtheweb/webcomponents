@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Igalari yeMifanekiso",
-    "description": "Igalari ebonisa imifanekiso ngokwegridi, ngokwezitena okanye ngomboniso wezilayidi."
+    "description": "Igalari ebonisa imifanekiso ngoyilo lwegridi, lwe-masonry, lomqolo opheleleyo, okanye lwe-slideshow."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Imowudi yokubonisa",
         "description": "Indlela yokubonisa imifanekiso kwigalari.",
         "options": {
           "grid": "Igridi",
           "masonry": "Izitena",
+          "rows": "Imiqolo epheleleyo",
           "gallery": "Igalari"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Isalathiso esisebenzayo",
-        "description": "Isalathiso somfanekiso ekuqalwa ngawo kwimowudi yegalari."
+        "description": "Isalathiso somfanekiso ekuqalwa ngawo kwimowudi yegalari.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Imifanekiso",
-        "description": "Imifanekiso ekwigalari. Ayihlelwa apha: isishwankathelo sephepha siyisebenzisela ukwazi ukuba zeziphi iibhloko ezinokuwiselwa ngaphakathi."
+        "description": "Imifanekiso ekwigalari. Ayihlelwa apha: isishwankathelo sephepha siyisebenzisela ukwazi ukuba zeziphi iibhloko ezinokuwiselwa ngaphakathi.",
+        "slot": ""
       }
     ]
   }

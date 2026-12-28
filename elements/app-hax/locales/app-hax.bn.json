@@ -188,5 +188,7 @@
   "selectedOnSave": "নির্বাচিত, সংরক্ষণ করলে প্রযোজ্য হবে",
   "nothingAtAddressBefore": "এখানে কোনো সাইট বা পৃষ্ঠা নেই:",
   "nothingAtAddressAfter": "। এটি ভুল টাইপ হতে পারে, অথবা সাইটটি আর্কাইভ করা হতে পারে। আপনার সাইটগুলো নিচে আছে।",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "সাইটের ঠিকানা বদলান…",
+  "changeASiteAddressName": "সাইটের ঠিকানা বদলান"
 }

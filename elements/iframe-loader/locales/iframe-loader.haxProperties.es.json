@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL del recurso",
-        "description": "Dirección de la página web que se insertará."
+        "description": "Dirección de la página web que se insertará.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Altura",
-        "description": "Altura de la página insertada."
+        "description": "Altura de la página insertada.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Ancho",
-        "description": "Ancho de la página insertada."
+        "description": "Ancho de la página insertada.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Archivo del proveedor de Labs",
+        "description": "Para un Lab de navegador: el archivo del proveedor, una dirección que termina en /.well-known/lab-supplier.json. Después usa Consultar los Labs en el bloque para elegir uno. Los estudiantes ven lo que necesita el Lab y lo inician por sí mismos.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Se rellena cuando eliges un Lab en el bloque.",
+        "property": "lab"
+      },
+      {
+        "title": "Versión del Lab",
+        "description": "Mantén el Lab en una sola versión, como 1.2.0. Déjalo vacío para usar la versión actual.",
+        "property": "version"
+      },
+      {
         "title": "Permitir formularios",
-        "description": "Permite que la página incrustada envíe formularios."
+        "description": "Permite que la página incrustada envíe formularios.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Permitir ventanas emergentes",
-        "description": "Permite que la página incrustada abra ventanas emergentes y pestañas nuevas."
+        "description": "Permite que la página incrustada abra ventanas emergentes y pestañas nuevas.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Permitir diálogos",
-        "description": "Permite que la página incrustada muestre diálogos de alerta, confirmación e impresión."
+        "description": "Permite que la página incrustada muestre diálogos de alerta, confirmación e impresión.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Permitir descargas",
-        "description": "Permite que la página incrustada descargue archivos."
+        "description": "Permite que la página incrustada descargue archivos.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Permitir aplicaciones en este ordenador",
-        "description": "Permite que la página incrustada pida acceso a aplicaciones del propio ordenador o red del visitante, como una IA local. El navegador pregunta primero al visitante."
+        "description": "Permite que la página incrustada pida acceso a aplicaciones del propio ordenador o red del visitante, como una IA local. El navegador pregunta primero al visitante.",
+        "property": "localNetwork"
       }
     ]
   }

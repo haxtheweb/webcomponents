@@ -19,5 +19,7 @@
   "noScreen": "Wannan allon ba ya samuwa tukuna.",
   "scannedKept": "An bincika shafuka {pages} a burauzarka {when}. Ba a ajiye wannan rahoto ba; katin shafinka yana riƙe binciken shafinsa.",
   "scannedOneKept": "An bincika shafi 1 a burauzarka {when}. Ba a ajiye wannan rahoto ba; katin shafinka yana riƙe binciken shafinsa.",
-  "pageCheckTotals": "Binciken waɗannan shafuka, wanda katin shafinka ke ƙirgawa: {fix} don gyarawa, {check} don dubawa"
+  "pageCheckTotals": "Binciken waɗannan shafuka, wanda katin shafinka ke ƙirgawa: {fix} don gyarawa, {check} don dubawa",
+  "scannedSaved": "An duba shafuka {pages} a burauzarka {when}. An ajiye jimillar a binciken baya na wannan gidan yanar gizo.",
+  "scannedOneSaved": "An duba shafi 1 a burauzarka {when}. An ajiye jimillar a binciken baya na wannan gidan yanar gizo."
 }

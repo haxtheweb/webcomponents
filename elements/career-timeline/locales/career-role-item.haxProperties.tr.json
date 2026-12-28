@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Başlık"
+        "title": "Başlık",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Başlangıç Tarihi"
+        "title": "Başlangıç Tarihi",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Bitiş Tarihi (İsteğe Bağlı)"
+        "title": "Bitiş Tarihi (İsteğe Bağlı)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "İlişkili Beceriler",
-        "description": "Beceri eklemeye başlamak için + düğmesini seçin"
+        "description": "Beceri eklemeye başlamak için + düğmesini seçin",
+        "properties": [
+          {
+            "title": "Beceri",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Uimhir le comhaireamh suas chuici"
+        "title": "Uimhir le comhaireamh suas chuici",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Roimh an uimhir"
+        "title": "Roimh an uimhir",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Tar éis na huimhreach"
+        "title": "Tar éis na huimhreach",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Focail in ionad uimhreach"
+        "title": "Deighilteoir na mílte (mar shampla camóg)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Cad a chomhaireann sé"
+        "title": "Focail in ionad uimhreach",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Seoladh an scéil ar hax.cloud (stories/ee450a19)"
+        "title": "Cad a chomhaireann sé",
+        "property": "label"
+      },
+      {
+        "title": "Seoladh an scéil ar hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

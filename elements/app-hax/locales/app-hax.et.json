@@ -188,5 +188,7 @@
   "selectedOnSave": "Valitud, rakendub salvestamisel",
   "nothingAtAddressBefore": "Sellel aadressil pole saiti ega lehte:",
   "nothingAtAddressAfter": ". See võib olla valesti sisestatud või sait võib olla arhiveeritud. Sinu saidid on allpool.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Muuda saidi aadressi…",
+  "changeASiteAddressName": "Muuda saidi aadressi"
 }

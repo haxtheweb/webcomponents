@@ -21,5 +21,6 @@
   "demoSaved": "{region} an dëser Demo gespäichert. Et gëtt näischt geschéckt.",
   "saveFailed": "{region} gouf net gespäichert: {reason}",
   "nameRequired": "All Stéck Inhalt brauch en Numm.",
-  "hiddenUnreadable": "Inhalt, deen dës Säit net weist, konnt net gelies ginn, fir seng Plaz ze halen"
+  "hiddenUnreadable": "Inhalt, deen dës Säit net weist, konnt net gelies ginn, fir seng Plaz ze halen",
+  "noConnection": "de Server konnt net erreecht ginn. Préift Är Verbindung a späichert dann nach eng Kéier."
 }

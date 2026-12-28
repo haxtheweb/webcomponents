@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "ಶೀರ್ಷಿಕೆ"
+        "title": "ಶೀರ್ಷಿಕೆ",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "ಪ್ರಾರಂಭ ದಿನಾಂಕ"
+        "title": "ಪ್ರಾರಂಭ ದಿನಾಂಕ",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "ಅಂತಿಮ ದಿನಾಂಕ (ಐಚ್ಛಿಕ)"
+        "title": "ಅಂತಿಮ ದಿನಾಂಕ (ಐಚ್ಛಿಕ)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "ಸಂಬಂಧಿತ ಕೌಶಲ್ಯಗಳು",
-        "description": "ಕೌಶಲ್ಯಗಳನ್ನು ಸೇರಿಸಲು + ಬಟನ್ ಆಯ್ಕೆಮಾಡಿ"
+        "description": "ಕೌಶಲ್ಯಗಳನ್ನು ಸೇರಿಸಲು + ಬಟನ್ ಆಯ್ಕೆಮಾಡಿ",
+        "properties": [
+          {
+            "title": "ಕೌಶಲ್ಯ",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

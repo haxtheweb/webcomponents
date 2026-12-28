@@ -188,5 +188,7 @@
   "selectedOnSave": "Ausgewählt, gilt nach dem Speichern",
   "nothingAtAddressBefore": "Es gibt keine Website oder Seite unter",
   "nothingAtAddressAfter": ". Möglicherweise ist die Adresse falsch geschrieben oder die Website wurde archiviert. Deine Websites findest du unten.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Adresse einer Website ändern…",
+  "changeASiteAddressName": "Adresse einer Website ändern"
 }

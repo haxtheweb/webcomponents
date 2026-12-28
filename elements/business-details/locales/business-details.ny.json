@@ -1,0 +1,15 @@
+{
+  "hours": "Maola otsegula",
+  "visit": "Tiyendereni",
+  "contact": "Lumikizanani nafe",
+  "openUntil": "Tatsegula mpaka {time}",
+  "opensToday": "Tatseka, titsegula {time}",
+  "opensTomorrow": "Tatseka, titsegula mawa {time}",
+  "opensOn": "Tatseka, titsegula {day} {time}",
+  "closed": "Tatseka",
+  "getDirections": "Pezani njira yofikirako",
+  "mapOf": "Mapu a {place}",
+  "nothingYet": "Onjezani gawo la Zambiri za bizinesi pa tsamba ili kapena pansi pa tsamba, ndipo zambiri zake zidzaonekera pano.",
+  "readReviews": "Werengani ndemanga za ife",
+  "readReviewsOn": "Werengani ndemanga za ife pa {site}"
+}

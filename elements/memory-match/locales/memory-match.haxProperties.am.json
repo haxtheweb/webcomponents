@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "ርዕስ",
-        "description": "በራስጌው ውስጥ የሚታይ ጥያቄ፣ ለምሳሌ፦ ቃሉን ከሥራው ጋር አዛምድ።"
+        "description": "በራስጌው ውስጥ የሚታይ ጥያቄ፣ ለምሳሌ፦ ቃሉን ከሥራው ጋር አዛምድ።",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "ጥንዶች",
-        "description": "እያንዳንዱ ጥንድ አብረው የሚሄዱ ሁለት ካርዶች ነው፣ ብዙውን ጊዜ ቃል እና ትርጉሙ። አንድ ጎን ጽሑፍ፣ ምስል ወይም ሁለቱንም ይፈልጋል።"
+        "description": "እያንዳንዱ ጥንድ አብረው የሚሄዱ ሁለት ካርዶች ነው፣ ብዙውን ጊዜ ቃል እና ትርጉሙ። አንድ ጎን ጽሑፍ፣ ምስል ወይም ሁለቱንም ይፈልጋል።",
+        "properties": [
+          {
+            "title": "የመጀመሪያው ካርድ ጽሑፍ",
+            "description": "ለምሳሌ ቃሉ።",
+            "property": "a"
+          },
+          {
+            "title": "የመጀመሪያው ካርድ ምስል",
+            "description": "አማራጭ ትንሽ ምስል።",
+            "property": "aImage"
+          },
+          {
+            "title": "የመጀመሪያው ካርድ ምስል መግለጫ",
+            "description": "ለምስሉ አማራጭ ጽሑፍ። ካርዱ ጽሑፍ ከሌለው ያስፈልጋል።",
+            "property": "aAlt"
+          },
+          {
+            "title": "የሁለተኛው ካርድ ጽሑፍ",
+            "description": "ለምሳሌ ትርጉሙ።",
+            "property": "b"
+          },
+          {
+            "title": "የሁለተኛው ካርድ ምስል",
+            "description": "አማራጭ ትንሽ ምስል።",
+            "property": "bImage"
+          },
+          {
+            "title": "የሁለተኛው ካርድ ምስል መግለጫ",
+            "description": "ለምስሉ አማራጭ ጽሑፍ። ካርዱ ጽሑፍ ከሌለው ያስፈልጋል።",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "የማድመቂያ ቀለም",
-        "description": "ለራስጌ ቺፕ፣ ለካርዶቹ ጀርባ እና ለአዝራሩ አማራጭ ቀለም።"
+        "description": "ለራስጌ ቺፕ፣ ለካርዶቹ ጀርባ እና ለአዝራሩ አማራጭ ቀለም።",
+        "property": "accentColor"
       }
     ]
   }

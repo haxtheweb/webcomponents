@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Ceist",
-        "description": "Ceanntásc na ceiste."
+        "description": "Ceanntásc na ceiste.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Leagan amach",
         "description": "Liosta: freagraí carntha i sraitheanna. Cártaí íomhá: sraith cártaí a fhillteann, gach ceann lena íomhá féin agus cnaipí chun bogadh níos luaithe / níos déanaí.",
         "options": {
           "": "Liosta",
           "cards": "Cártaí íomhá"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Freagraí",
-        "description": "Sainmhíníonn ord na bhfreagraí an t-ord ceart."
+        "description": "Sainmhíníonn ord na bhfreagraí an t-ord ceart.",
+        "properties": [
+          {
+            "title": "Freagra",
+            "property": "label"
+          },
+          {
+            "title": "Íomhá",
+            "description": "Íomhá a thaispeántar leis an bhfreagra seo.",
+            "property": "image"
+          },
+          {
+            "title": "Téacs malartach íomhá",
+            "description": "Téacs malartach don íomhá.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Infhillte",
-        "description": "Taispeáin an cheist seo mar shraith a osclaíonn agus a dhúnann. Má osclaítear ceann amháin, dúntar na ceisteanna infhillte eile in aice leis."
+        "description": "Taispeáin an cheist seo mar shraith a osclaíonn agus a dhúnann. Má osclaítear ceann amháin, dúntar na ceisteanna infhillte eile in aice leis.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Tosaigh fillte",
-        "description": "Nuair atá sé infhillte, tosaíonn sé mar shraith dúnta nach dtaispeánann ach an cheist agus a stádas."
+        "description": "Nuair atá sé infhillte, tosaíonn sé mar shraith dúnta nach dtaispeánann ach an cheist agus a stádas.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formáid ghrádaithe",
-        "description": "OER Schema: formáid ghrádaithe don mheasúnú seo (m.sh. pointí, litir, céatadán, críochnú)."
+        "description": "OER Schema: formáid ghrádaithe don mheasúnú seo (m.sh. pointí, litir, céatadán, críochnú).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cuspóir foghlama",
-        "description": "OER Schema: cuspóir foghlama a bhaineann leis an measúnú seo."
+        "description": "OER Schema: cuspóir foghlama a bhaineann leis an measúnú seo.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ainm an tráth na gceist",
-        "description": "Ainm an tráth na gceist a úsáidtear chun aithint xAPI i gcórais anailíse."
+        "description": "Ainm an tráth na gceist a úsáidtear chun aithint xAPI i gcórais anailíse.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cúrsa",
-        "description": "OER Schema: an cúrsa a bhfuil an measúnú seo beartaithe dó."
+        "description": "OER Schema: an cúrsa a bhfuil an measúnú seo beartaithe dó.",
+        "property": "forCourse"
       }
     ]
   }

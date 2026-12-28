@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "I-URL yesixhobo",
-        "description": "Idilesi yephepha lewebhu eliza kuzinziswa."
+        "description": "Idilesi yephepha lewebhu eliza kuzinziswa.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Ubude",
-        "description": "Ukuphakama kwephepha elizinzisiweyo."
+        "description": "Ukuphakama kwephepha elizinzisiweyo.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Ububanzi",
-        "description": "Ububanzi bephepha elizinzisiweyo."
+        "description": "Ububanzi bephepha elizinzisiweyo.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Ifayile yomboneleli we-lab",
+        "description": "Kwi-lab yebhrawuza: ifayile yomboneleli, idilesi ephela nge-/.well-known/lab-supplier.json. Emva koko sebenzisa u-Jonga ii-lab kwibhloko ukukhetha enye. Abafundi babona oko kufunwa yi-lab baze bayiqalise ngokwabo.",
+        "property": "manifest"
+      },
+      {
+        "title": "I-Lab",
+        "description": "Izaliswa xa ukhetha i-lab kwibhloko.",
+        "property": "lab"
+      },
+      {
+        "title": "Inguqulelo ye-lab",
+        "description": "Gcina i-lab kwinguqulelo enye, njenge-1.2.0. Shiya kungenanto ukuze kusetyenziswe inguqulelo yayo yangoku.",
+        "property": "version"
+      },
+      {
         "title": "Vumela iifom",
-        "description": "Vumela iphepha elifakiweyo lingenise iifom."
+        "description": "Vumela iphepha elifakiweyo lingenise iifom.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Vumela ii-pop-up",
-        "description": "Vumela iphepha elifakiweyo livule ii-pop-up neethebhu ezintsha."
+        "description": "Vumela iphepha elifakiweyo livule ii-pop-up neethebhu ezintsha.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Vumela iibhokisi zencoko",
-        "description": "Vumela iphepha elifakiweyo libonise iibhokisi zencoko zesilumkiso, zokuqinisekisa nezokushicilela."
+        "description": "Vumela iphepha elifakiweyo libonise iibhokisi zencoko zesilumkiso, zokuqinisekisa nezokushicilela.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Vumela ukukhuphela",
-        "description": "Vumela iphepha elifakiweyo likhuphele iifayile."
+        "description": "Vumela iphepha elifakiweyo likhuphele iifayile.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Vumela ii-app kule khompyutha",
-        "description": "Vumela iphepha elifakiweyo licele ukufikelela kwii-app kwikhompyutha okanye kuthungelwano lwendwendwe ngokwalo, ezinjenge-AI yasekhaya. Ibhrawuza ibuza undwendwe kuqala."
+        "description": "Vumela iphepha elifakiweyo licele ukufikelela kwii-app kwikhompyutha okanye kuthungelwano lwendwendwe ngokwalo, ezinjenge-AI yasekhaya. Ibhrawuza ibuza undwendwe kuqala.",
+        "property": "localNetwork"
       }
     ]
   }

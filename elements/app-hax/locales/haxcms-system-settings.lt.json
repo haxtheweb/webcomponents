@@ -89,7 +89,7 @@
   "info": "Informacija",
   "comingSoon": "Netrukus",
   "systemSettings": "Sistemos nustatymai",
-  "systemSettingsDescription": "Sistemos lygmens valdikliai vykdymo aplinkos būsenai, rinkiniams, temoms, leidžiamiems blokams, integracijoms, medijos numatytiesiems nustatymams, konfigūracijos numatytiesiems nustatymams ir visuotiniam pasirinktiniam kodui.",
+  "systemSettingsDescription": "Sistemos lygio valdikliai: vykdymo būsena, rinkiniai, temos, leidžiami blokai, medijos numatytosios reikšmės, konfigūracijos numatytosios reikšmės ir visuotinis pasirinktinis kodas.",
   "loadingSkeletonOptions": "Įkeliamos rinkinių parinktys…",
   "dragDropSkeleton": "Nuvilkite rinkinio JSON failą, kad pridėtumėte jį prie naudotojo rinkinių.",
   "uploadEndpointUnavailable": "Šiam serveriui įkėlimo galinis taškas nepasiekiamas.",

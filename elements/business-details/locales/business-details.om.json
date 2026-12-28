@@ -1,0 +1,15 @@
+{
+  "hours": "Sa'aatii hojii",
+  "visit": "Nu daawwadhaa",
+  "contact": "Nu qunnamaa",
+  "openUntil": "Hanga {time} tti banaadha",
+  "opensToday": "Cufaadha, {time} tti banama",
+  "opensTomorrow": "Cufaadha, bor {time} tti banama",
+  "opensOn": "Cufaadha, {day} {time} tti banama",
+  "closed": "Cufaadha",
+  "getDirections": "Kallattii argadhu",
+  "mapOf": "Kaartaa {place}",
+  "nothingYet": "Kutaa Bal'ina daldalaa fuula kanatti ykn miila fuulaatti dabali, bal'inni isaas asitti mul'ata.",
+  "readReviews": "Yaada maamiltootaa dubbisi",
+  "readReviewsOn": "Yaada maamiltootaa {site} irratti dubbisi"
+}

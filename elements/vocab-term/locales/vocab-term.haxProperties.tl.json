@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termino",
-        "description": "Ang salita o pariralang kini-click ng mga mambabasa para makita ang kahulugan nito."
+        "description": "Ang salita o pariralang kini-click ng mga mambabasa para makita ang kahulugan nito.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Kahulugan",
-        "description": "Kahulugang ipinapakita kapag na-click ang termino."
+        "description": "Kahulugang ipinapakita kapag na-click ang termino.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Popover",
-        "description": "Ipakita ang kahulugan sa popover sa halip na inline."
+        "description": "Ipakita ang kahulugan sa popover sa halip na inline.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Mga Link",
-        "description": "Listahan ng mga karagdagang link na kaugnay ng terminong ito."
+        "description": "Listahan ng mga karagdagang link na kaugnay ng terminong ito.",
+        "properties": [
+          {
+            "title": "Pamagat ng link",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

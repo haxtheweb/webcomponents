@@ -1,0 +1,11 @@
+{
+  "noScans": "Zatiaľ žiadne uložené kontroly. Skontrolujte celý web a uložte prvú.",
+  "oneScan": "Prvá kontrola bola uložená {date}. Zmeny sa zobrazia po kontrole v iný deň.",
+  "since": "od {date}",
+  "noChange": "Bez zmeny",
+  "better": "lepšie",
+  "worse": "horšie",
+  "table": "Všetky uložené kontroly",
+  "tableRecent": "Posledné uložené kontroly ({n})",
+  "date": "Dátum"
+}

@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imagen",
-        "description": "La imagen en la que buscan los estudiantes."
+        "description": "La imagen en la que buscan los estudiantes.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Texto alternativo",
-        "description": "Describe la imagen para las personas que no pueden verla. Nunca se muestra como título."
+        "description": "Describe la imagen para las personas que no pueden verla. Nunca se muestra como título.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Título",
-        "description": "Un título corto visible que se muestra sobre la imagen."
+        "description": "Un título corto visible que se muestra sobre la imagen.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pregunta",
-        "description": "Lo que se pide a los estudiantes que encuentren en la imagen."
+        "description": "Lo que se pide a los estudiantes que encuentren en la imagen.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Respuestas",
-        "description": "Cada respuesta es un óvalo con nombre sobre la imagen. La posición y el tamaño son porcentajes de la imagen, medidos desde su esquina superior izquierda. Durante la edición, cada respuesta aparece contorneada en la imagen."
+        "description": "Cada respuesta es un óvalo con nombre sobre la imagen. La posición y el tamaño son porcentajes de la imagen, medidos desde su esquina superior izquierda. Durante la edición, cada respuesta aparece contorneada en la imagen.",
+        "properties": [
+          {
+            "title": "Nombre",
+            "description": "Se anuncia cuando un estudiante encuentra o selecciona esta zona.",
+            "property": "label"
+          },
+          {
+            "title": "Izquierda (%)",
+            "description": "Borde izquierdo de la zona.",
+            "property": "x"
+          },
+          {
+            "title": "Arriba (%)",
+            "description": "Borde superior de la zona.",
+            "property": "y"
+          },
+          {
+            "title": "Anchura (%)",
+            "description": "Lo ancha que es la zona.",
+            "property": "width"
+          },
+          {
+            "title": "Altura (%)",
+            "description": "Lo alta que es la zona.",
+            "property": "height"
+          },
+          {
+            "title": "Zona activa que hay que encontrar",
+            "description": "Activado: los estudiantes deben encontrar esta zona. Desactivado: un señuelo con nombre que cuenta como fallo.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Intentos",
-        "description": "Cuántas veces puede intentarlo un estudiante. 0 significa ilimitado."
+        "description": "Cuántas veces puede intentarlo un estudiante. 0 significa ilimitado.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Fallos permitidos",
-        "description": "Cuántos fallos terminan un intento. 0 significa ilimitado, y los estudiantes reciben un botón Terminar."
+        "description": "Cuántos fallos terminan un intento. 0 significa ilimitado, y los estudiantes reciben un botón Terminar.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Plegable",
-        "description": "Muestra esta pregunta como una fila que se abre y se cierra. Abrir una cierra las demás preguntas plegables que tenga al lado."
+        "description": "Muestra esta pregunta como una fila que se abre y se cierra. Abrir una cierra las demás preguntas plegables que tenga al lado.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Empezar plegado",
-        "description": "Si es plegable, empieza como una fila cerrada que solo muestra la pregunta y su estado."
+        "description": "Si es plegable, empieza como una fila cerrada que solo muestra la pregunta y su estado.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato de calificación",
-        "description": "OER Schema: formato de calificación de esta evaluación (p. ej., puntos, letra, porcentaje, finalización)."
+        "description": "OER Schema: formato de calificación de esta evaluación (p. ej., puntos, letra, porcentaje, finalización).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objetivo de aprendizaje",
-        "description": "OER Schema: objetivo de aprendizaje asociado a esta evaluación."
+        "description": "OER Schema: objetivo de aprendizaje asociado a esta evaluación.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nombre del cuestionario",
-        "description": "Nombre del cuestionario que se pasa para identificar este elemento en entornos basados en xAPI"
+        "description": "Nombre del cuestionario que se pasa para identificar este elemento en entornos basados en xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curso",
-        "description": "OER Schema: curso al que va destinada esta evaluación."
+        "description": "OER Schema: curso al que va destinada esta evaluación.",
+        "property": "forCourse"
       }
     ]
   }

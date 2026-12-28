@@ -1,0 +1,11 @@
+{
+  "noScans": "Echekwabeghị nnyocha ọ bụla. Nyochaa saịtị dum iji chekwaa nke mbụ.",
+  "oneScan": "Echekwara nnyocha mbụ {date}. Mgbanwe na-apụta mgbe emechara nnyocha n'ụbọchị ọzọ.",
+  "since": "kemgbe {date}",
+  "noChange": "Enweghị mgbanwe",
+  "better": "ka mma",
+  "worse": "ka njọ",
+  "table": "Nnyocha echekwara niile",
+  "tableRecent": "Nnyocha {n} ikpeazụ echekwara",
+  "date": "Ụbọchị"
+}

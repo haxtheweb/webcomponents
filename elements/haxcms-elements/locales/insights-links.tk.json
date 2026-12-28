@@ -101,5 +101,14 @@
   "result": "Netije",
   "noProblems": "Barlanan her daşky baglanyşyk jogap berdi.",
   "noOutsideToCheck": "Barlamaly daşky baglanyşyk ýok.",
-  "linkFindingsHint": "Her sahypadaky baglanyşyklardan we saýtyň sahypalarynyň salgylaryndan"
+  "linkFindingsHint": "Her sahypadaky baglanyşyklardan we saýtyň sahypalarynyň salgylaryndan",
+  "needsServer": "Serwer talap edýär",
+  "recheckLabel": "Daşky baglanyşyklary täzeden barla",
+  "recheckHelp": "Bu saýty redaktirläp bilýän biri ony açanda fonda işleýär. Işläp duran we soň bes eden baglanyşyklar dolandyryş panelindäki jaňda görünýär.",
+  "recheckOff": "Hiç haçan",
+  "recheck7": "Her hepde",
+  "recheck30": "Her aý",
+  "recheck90": "Her 3 aýdan",
+  "lastChecked": "Soňky barlag: {date}",
+  "stoppedOn": "Işlemegini bes eden senesi: {date}"
 }

@@ -63,5 +63,10 @@
   "comingSoon": "Kuyeza maduze",
   "trendsTitle": "Izitayela",
   "trendsBody": "Amagama namakhasi ngokuhamba kwesikhathi, nalokho okushintshile kusukela ekuskeneni kokugcina.",
-  "byTopPageHint": "Amakhasi aphezulu ohlakeni, nakho konke okungaphansi kwawo"
+  "byTopPageHint": "Amakhasi aphezulu ohlakeni, nakho konke okungaphansi kwawo",
+  "needsServer": "Idinga iseva",
+  "trendsHint": "Izinguquko phakathi kwezikena zesayithi lonke, kanye ngosuku",
+  "measurePages": "Amakhasi",
+  "measureWords": "Amagama",
+  "measureParagraphs": "Izigatshana"
 }

@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Swali",
-        "description": "Swali ambalo watumiaji watajibu."
+        "description": "Swali ambalo watumiaji watajibu.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Sentensi",
-        "description": "Sentensi itakayobadilishwa kuwa shughuli ya kuweka alama kwenye maneno."
+        "description": "Sentensi itakayobadilishwa kuwa shughuli ya kuweka alama kwenye maneno.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Majibu"
+        "title": "Majibu",
+        "properties": [
+          {
+            "title": "Sahihi",
+            "description": "Je, hili ni sahihi",
+            "property": "correct"
+          },
+          {
+            "title": "Jibu",
+            "property": "label"
+          },
+          {
+            "title": "Maoni, likichaguliwa",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Maoni, lisipochaguliwa",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Inayokunjika",
-        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika yaliyo kando yake."
+        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika yaliyo kando yake.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Anza ikiwa imekunjwa",
-        "description": "Inapokunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee."
+        "description": "Inapokunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Muundo wa kupanga alama",
-        "description": "OER Schema: muundo wa kupanga alama wa tathmini hii (k.m. pointi, herufi, asilimia, ukamilishaji)."
+        "description": "OER Schema: muundo wa kupanga alama wa tathmini hii (k.m. pointi, herufi, asilimia, ukamilishaji).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lengo la kujifunza",
-        "description": "OER Schema: lengo la kujifunza linalohusiana na tathmini hii."
+        "description": "OER Schema: lengo la kujifunza linalohusiana na tathmini hii.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jina la jaribio",
-        "description": "Jina la jaribio linalopitishwa kwa matumizi katika mazingira yanayoendeshwa na xAPI ili kutambulisha kipengee hiki"
+        "description": "Jina la jaribio linalopitishwa kwa matumizi katika mazingira yanayoendeshwa na xAPI ili kutambulisha kipengee hiki",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kozi",
-        "description": "OER Schema: kozi ambayo tathmini hii imekusudiwa."
+        "description": "OER Schema: kozi ambayo tathmini hii imekusudiwa.",
+        "property": "forCourse"
       }
     ]
   }

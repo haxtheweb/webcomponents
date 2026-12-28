@@ -59,5 +59,13 @@
   "titleGeneric": "Ерөнхий",
   "titleOk": "Зүгээр харагдаж байна",
   "filesList": "Сайтын файлын жагсаалт",
-  "inFilesList": "Сайтын файлын жагсаалтад"
+  "inFilesList": "Сайтын файлын жагсаалтад",
+  "rebuilding": "Дахин бүтээж байна…",
+  "rebuildDone": "Дахин бүтээлээ. {n} хуудас өөрчлөгдсөн.",
+  "rebuildDoneOne": "Дахин бүтээлээ. 1 хуудас өөрчлөгдсөн.",
+  "rebuildSame": "Хуудас бүрийн жагсаалт аль хэдийн зөв байсан.",
+  "rebuildFailed": "Индексийг дахин бүтээж чадсангүй.",
+  "minutesNote": "{total} YouTube видеоноос {n}",
+  "minutesNotAsked": "YouTube видеонуудыг хараахан хайгаагүй",
+  "noYoutube": "Хайх YouTube видео алга"
 }

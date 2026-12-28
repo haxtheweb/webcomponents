@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Elveti a karakter módosításait?",
   "discardCharacterMessage": "A karakterén nem mentett módosítások vannak. Ha most bezárja, a korábbi állapotában marad.",
   "discardChanges": "Módosítások elvetése",
-  "keepEditing": "Szerkesztés folytatása"
+  "keepEditing": "Szerkesztés folytatása",
+  "language": "Nyelv",
+  "workbenchLanguage": "Munkapad nyelve",
+  "languageHelp": "A munkapad a böngésző nyelvét követi, hacsak itt nem választ másikat. Minden webhely megtartja saját nyelvét, amely a SEO-beállításaiban adható meg.",
+  "languageFollowing": "A böngésző nyelvét követi.",
+  "useBrowserLanguage": "A böngészőm nyelvének használata"
 }

@@ -56,8 +56,19 @@
   "folderFlagged": "Periksa",
   "folderFlaggedLabel": "halaman yang tidak berada di folder bernama",
   "noFolders": "Belum ada halaman untuk dikelompokkan.",
-  "laterTitle": "Nanti, dengan penyedia wawasan di sisi server",
-  "laterHistory": "Hasil tersimpan dan riwayat",
-  "laterSchedule": "Pemindaian ulang terjadwal",
-  "laterCli": "Laporan yang sama dari baris perintah"
+  "laterTitle": "Nanti",
+  "laterHistory": "Pemindaian terdahulu",
+  "laterSchedule": "Memindai ulang dengan sendirinya",
+  "laterCli": "Laporan yang sama dari baris perintah",
+  "needsServer": "Butuh server",
+  "pastScans": "Pemindaian terdahulu",
+  "pastScansHint": "Total setiap pemindaian seluruh situs, satu per hari",
+  "measureScore": "Kesehatan situs",
+  "measureFix": "Pemeriksaan halaman: perlu diperbaiki",
+  "rescanLabel": "Pindai lagi",
+  "rescanHelp": "Berjalan di latar belakang saat seseorang membuka situs ini untuk mengedit dan pemindaian terakhir sudah selama ini.",
+  "rescanOff": "Hanya saat saya minta",
+  "rescanDay": "Setelah sehari",
+  "rescanWeek": "Setelah seminggu",
+  "rescanMonth": "Setelah 30 hari"
 }

@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Tytuł osi czasu",
-        "description": "Tytuł osi czasu."
+        "description": "Tytuł osi czasu.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Opis osi czasu",
-        "description": "Opcjonalny tekst opisujący oś czasu."
+        "description": "Opcjonalny tekst opisujący oś czasu.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Wydarzenia osi czasu",
-        "description": "Wydarzenia na osi czasu"
+        "description": "Wydarzenia na osi czasu",
+        "properties": [
+          {
+            "title": "Nagłówek wydarzenia",
+            "description": "Nagłówek tego wydarzenia.",
+            "property": "heading"
+          },
+          {
+            "title": "Szczegóły wydarzenia",
+            "description": "Treść ze szczegółami wydarzenia.",
+            "property": "details"
+          },
+          {
+            "title": "Obraz wydarzenia",
+            "description": "Ścieżka do obrazu.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Tekst alternatywny obrazu wydarzenia",
+            "description": "Tekst alternatywny obrazu (dla dostępności).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Kolor akcentu",
-        "description": "Opcjonalny kolor akcentu."
+        "description": "Opcjonalny kolor akcentu.",
+        "property": "accentColor"
       }
     ]
   }

@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Rikch'a",
-        "description": "Yachaqaqkuna etiquetakunata churasqanku rikch'a."
+        "description": "Yachaqaqkuna etiquetakunata churasqanku rikch'a.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Rantin qillqa",
-        "description": "Mana rikuyta atiqkunapaq rikch'ata willan. Ama etiquetakuna maymanchus rinanta willaychu."
+        "description": "Mana rikuyta atiqkunapaq rikch'ata willan. Ama etiquetakuna maymanchus rinanta willaychu.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Rikch'ap sutin",
-        "description": "Rikch'apaq pisi rikukuq suti, hanaqninpi rikuchisqa."
+        "description": "Rikch'apaq pisi rikukuq suti, hanaqninpi rikuchisqa.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Tapuy",
-        "description": "Yachaqaqkunata etiquetakunawan imatachus rurananpaq mañakun."
+        "description": "Yachaqaqkunata etiquetakunawan imatachus rurananpaq mañakun.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etiquetakuna suyukuna ima",
-        "description": "Sapa kaq yachaqaqkuna churanankupaq etiqueta. Huk etiquetaman suyu sutita quy suyunta rikch'api churanapaq; mana suyu sutiyuq etiquetaqa yapasqam, mana maymanpas kanchu. Suyu yupaykunaqa rikch'ap porcentajenmi."
+        "description": "Sapa kaq yachaqaqkuna churanankupaq etiqueta. Huk etiquetaman suyu sutita quy suyunta rikch'api churanapaq; mana suyu sutiyuq etiquetaqa yapasqam, mana maymanpas kanchu. Suyu yupaykunaqa rikch'ap porcentajenmi.",
+        "properties": [
+          {
+            "title": "Etiqueta",
+            "description": "Yachakuqkuna churanan qillqa.",
+            "property": "label"
+          },
+          {
+            "title": "K'itipa sutin",
+            "description": "Pantalla ñawinchaqkuna kay etiquetapa k'ititan imaynata sutichanku, kayhina Hanaq siq'i. Maypi kasqanta willakuy, ama chayman ima rinanta. Yapa etiquetapaq ch'usaqta saqiy.",
+            "property": "zone"
+          },
+          {
+            "title": "Lluq'i (%)",
+            "description": "Rikch'apa lluq'i patanmanta k'itipa karunchakuynin.",
+            "property": "x"
+          },
+          {
+            "title": "Hanaq (%)",
+            "description": "Rikch'apa hanaq patanmanta k'itipa karunchakuynin.",
+            "property": "y"
+          },
+          {
+            "title": "Kinray (%)",
+            "description": "K'itipa kinraynin.",
+            "property": "width"
+          },
+          {
+            "title": "Sayay (%)",
+            "description": "K'itipa sayaynin.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Rikch'a willay",
-        "description": "Rikch'ap uranpi munaspa rikuchina willay."
+        "description": "Rikch'ap uranpi munaspa rikuchina willay.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Ruraykuykuna",
-        "description": "Huk yachaqaq hayk'a kutitam qhawanman. 0 niyta munan mana saywayuq."
+        "description": "Huk yachaqaq hayk'a kutitam qhawanman. 0 niyta munan mana saywayuq.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Etiquetakunata chaqruy",
-        "description": "Sapa watukuypi etiquetakunata huk siq'ipi rikuchiy."
+        "description": "Sapa watukuypi etiquetakunata huk siq'ipi rikuchiy.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "K'uyunalla",
-        "description": "Kay tapuyta kichakuq wichq'akuq siq'i hina rikuchiy. Hukta kichayqa waqtanpi kaq huk k'uyunalla tapuykunata wichq'an."
+        "description": "Kay tapuyta kichakuq wichq'akuq siq'i hina rikuchiy. Hukta kichayqa waqtanpi kaq huk k'uyunalla tapuykunata wichq'an.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "K'uyusqa qallariy",
-        "description": "K'uyunalla kaptinqa, tapuyllata kaqnintawan rikuchiq wichq'asqa siq'i hina qallariy."
+        "description": "K'uyunalla kaptinqa, tapuyllata kaqnintawan rikuchiq wichq'asqa siq'i hina qallariy.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Chaninchay laya",
-        "description": "OER Schema: kay chaninchaypa chaninchay layan (kayhina puntokuna, siq'i, porcentaje, tukuchay)."
+        "description": "OER Schema: kay chaninchaypa chaninchay layan (kayhina puntokuna, siq'i, porcentaje, tukuchay).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Yachay munay",
-        "description": "OER Schema: kay chaninchaywan t'inkisqa yachay munay."
+        "description": "OER Schema: kay chaninchaywan t'inkisqa yachay munay.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tapukuyp sutin",
-        "description": "Análisis sistemakunapi xAPI riqsinapaq llamk'achisqa tapukuy suti."
+        "description": "Análisis sistemakunapi xAPI riqsinapaq llamk'achisqa tapukuy suti.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Yachaqay",
-        "description": "OER Schema: kay chaninchay maymanchus rinan yachaqay."
+        "description": "OER Schema: kay chaninchay maymanchus rinan yachaqay.",
+        "property": "forCourse"
       }
     ]
   }

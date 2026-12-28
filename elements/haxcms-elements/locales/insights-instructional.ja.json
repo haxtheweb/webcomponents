@@ -59,8 +59,20 @@
   "showFewer": "表示を減らす",
   "comingSoon": "近日公開",
   "thresholds": "しきい値",
-  "thresholdsTitle": "しきい値は現在固定です。",
+  "thresholdsTitle": "長すぎる・薄すぎる・古すぎると判定する基準",
   "thresholdsInUse": "テキストの壁は見出しあたり {perHeading} 段落を超えるもの、長いページは {longPage} 段落以上のもの、内容の薄いページは {thinWords} 語未満のものです。",
   "thresholdsBody": "今後、サイトごとに調整できるようになります。",
-  "noWeeks": "週として名付けられたセクションはありません。"
+  "noWeeks": "週として名付けられたセクションはありません。",
+  "needsServer": "サーバーが必要",
+  "changeThresholds": "変更",
+  "perHeadingLabel": "見出しあたりの段落数",
+  "perHeadingHelp": "これを超えると文章が詰まりすぎです",
+  "longPageLabel": "長いページの段落数",
+  "longPageHelp": "この数以上",
+  "thinLabel": "内容が薄いページの単語数",
+  "thinHelp": "この数未満",
+  "oldLabel": "ページを古いとみなす年数",
+  "oldHelp": "「鮮度」で使用します",
+  "veryOldLabel": "ページを非常に古いとみなす年数",
+  "veryOldHelp": "「古い」より短くはできません"
 }

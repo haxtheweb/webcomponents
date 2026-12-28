@@ -152,6 +152,8 @@
   "typeForQuickActions": "Skriva '/' fyri skjótar atgerðir",
   "addBlockHere": "Legg ein blokk afturat her (/)",
   "leaveEditingHint": "Rættar. Tab dregur tekst inn. Fyri at fara úr rættingarøkinum, trýst á Escape og síðan á Tab.",
+  "blockAdded": "{block} lagdur afturat",
+  "blocksAdded": "Blokkar lagdir afturat: {count}",
   "uploadSuccessful": "Upplegging eydnaðist!",
   "cantHandleLinkType": "Tíverri, HAX veit enn ikki, hvussu tað skal handfara tað slagið av leinki.",
   "pickHowToPresent": "Vel, hvussu hetta {type} skal vísast",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Skabelónin \"{title}\" er goymd við 1 fílu ({where})",
   "templateSavedInWithFiles": "Skabelónin \"{title}\" er goymd við {count} fílum ({where})",
   "templateSavedInWithoutFiles": "Skabelónin \"{title}\" er goymd ({where}), men ikki fílurnar: {message}",
-  "uploadTooLarge": "fílan er {size} MB, og henda heimasíðan tekur fílur upp til {max} MB"
+  "uploadTooLarge": "fílan er {size} MB, og henda heimasíðan tekur fílur upp til {max} MB",
+  "whatShouldHappenWithImages": "Hvat skal henda við hesum myndum?",
+  "imagesDropCancelled": "Myndirnar vórðu sendar upp í heimasíðufílurnar, men ikki settar á síðuna.",
+  "noBlocksMatch": "Eingir blokkar samsvara við „{text}“",
+  "blocksShown": "Vístir blokkar: {count}",
+  "openFolderTitle": "Lat mappu upp",
+  "openFolder": "Lat mappuna {name} upp",
+  "folderEmpty": "Henda mappan er tóm. Slepp fílur omanfyri fyri at senda tær upp higar.",
+  "folderFiles": "{n} fílur",
+  "uploadToFolder": "Send upp í mappu"
 }

@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "എണ്ണേണ്ട സംഖ്യ"
+        "title": "എണ്ണേണ്ട സംഖ്യ",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "സംഖ്യയ്ക്ക് മുമ്പ്"
+        "title": "സംഖ്യയ്ക്ക് മുമ്പ്",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "സംഖ്യയ്ക്ക് ശേഷം"
+        "title": "സംഖ്യയ്ക്ക് ശേഷം",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "സംഖ്യയ്ക്ക് പകരം വാക്കുകൾ"
+        "title": "ആയിരം വേർതിരിക്കുന്ന ചിഹ്നം (ഉദാഹരണത്തിന് ഒരു കോമ)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "ഇത് എന്ത് എണ്ണുന്നു"
+        "title": "സംഖ്യയ്ക്ക് പകരം വാക്കുകൾ",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud-ലെ കഥയുടെ വിലാസം (stories/ee450a19)"
+        "title": "ഇത് എന്ത് എണ്ണുന്നു",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud-ലെ കഥയുടെ വിലാസം (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

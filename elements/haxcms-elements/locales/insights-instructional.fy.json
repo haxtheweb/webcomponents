@@ -59,8 +59,20 @@
   "showFewer": "Minder sjen litte",
   "comingSoon": "Komt gau",
   "thresholds": "Drompelwearden",
-  "thresholdsTitle": "Drompelwearden lizze foar no fêst.",
+  "thresholdsTitle": "Wat jildt as te lang, te tin of te âld",
   "thresholdsInUse": "In muorre fan tekst hat mear as {perHeading} alinea's per kop; in lange side hat {longPage} of mear alinea's; in tinne side hat ûnder {thinWords} wurden.",
   "thresholdsBody": "Se sille per webstek ynstelber wurde.",
-  "noWeeks": "Gjin seksjes binne as wiken neamd."
+  "noWeeks": "Gjin seksjes binne as wiken neamd.",
+  "needsServer": "Hat in server nedich",
+  "changeThresholds": "Feroarje",
+  "perHeadingLabel": "Alinea's per kop",
+  "perHeadingHelp": "Mear as dit is in muorre fan tekst",
+  "longPageLabel": "Alinea's op in lange side",
+  "longPageHelp": "Safolle of mear",
+  "thinLabel": "Wurden op in tinne side",
+  "thinHelp": "Minder as dit",
+  "oldLabel": "Jierren oant in side âld is",
+  "oldHelp": "Brûkt yn Aktualiteit",
+  "veryOldLabel": "Jierren oant in side hiel âld is",
+  "veryOldHelp": "Net earder as âld"
 }

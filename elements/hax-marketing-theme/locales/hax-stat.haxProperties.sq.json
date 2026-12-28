@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Numri deri ku numërohet"
+        "title": "Numri deri ku numërohet",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Para numrit"
+        "title": "Para numrit",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Pas numrit"
+        "title": "Pas numrit",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Fjalë në vend të numrit"
+        "title": "Ndarësi i mijësheve (për shembull një presje)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Çfarë numëron"
+        "title": "Fjalë në vend të numrit",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adresa e historisë në hax.cloud (stories/ee450a19)"
+        "title": "Çfarë numëron",
+        "property": "label"
+      },
+      {
+        "title": "Adresa e historisë në hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

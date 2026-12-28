@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Virksomhedsoplysninger",
+    "description": "En lille virksomheds åbningstider, adresse, telefon og bestillingslink. Placer den én gang i sidefoden, så vises den på alle sider."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Virksomhedens navn",
+        "description": "Navnet på skiltet.",
+        "property": "name"
+      },
+      {
+        "title": "Virksomhedstype",
+        "description": "Fortæller søgemaskiner, hvad det er.",
+        "options": {
+          "LocalBusiness": "Lokal virksomhed",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Café eller kaffebar",
+          "Bakery": "Bageri",
+          "BarOrPub": "Bar eller pub",
+          "Store": "Butik",
+          "HairSalon": "Frisørsalon eller barber",
+          "AutoRepair": "Autoværksted",
+          "ExerciseGym": "Fitnesscenter eller studie",
+          "HomeAndConstructionBusiness": "Håndværk og hjemmeservice",
+          "ProfessionalService": "Professionel service"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Åbningstider",
+        "description": "Dage og derefter tider, med semikolon mellem posterne: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Brug komma ved to åbningstider på samme dag.",
+        "property": "hours"
+      },
+      {
+        "title": "Tidszone",
+        "description": "Tidszonen for åbningstiderne, f.eks. America/New_York. Bruges til at vise, om der er åbent nu.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Vises, som det er skrevet, og ringer op, når man trykker.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mail",
+        "description": "En adresse, folk kan skrive til.",
+        "property": "email"
+      },
+      {
+        "title": "Gadeadresse",
+        "description": "Gade og husnummer.",
+        "property": "street"
+      },
+      {
+        "title": "By",
+        "description": "By.",
+        "property": "city"
+      },
+      {
+        "title": "Stat eller provins",
+        "description": "Som det skrives på post.",
+        "property": "region"
+      },
+      {
+        "title": "Postnummer",
+        "description": "ZIP eller postnummer.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Link til bestilling eller booking",
+        "description": "Hvor folk bestiller, reserverer eller booker.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Tekst på bestillingsknappen",
+        "description": "F.eks. Bestil online eller Book et bord.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link til anmeldelser",
+        "description": "Hvor folk læser og skriver anmeldelser af dig, f.eks. din side på Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Anmeldelsesside",
+        "description": "Hvad siden hedder, f.eks. Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

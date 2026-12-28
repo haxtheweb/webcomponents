@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Misijos antraštė"
+        "title": "Misijos antraštė",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Misija",
-        "description": "Tekstas pradžios ekrane."
+        "description": "Tekstas pradžios ekrane.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Sąvokos",
-        "description": "Gerosios pagaunamos, blogosios peršokamos."
+        "description": "Gerosios pagaunamos, blogosios peršokamos.",
+        "properties": [
+          {
+            "title": "Pavadinimas",
+            "property": "label"
+          },
+          {
+            "title": "Geras ar blogas",
+            "options": {
+              "good": "Geras",
+              "bad": "Blogas"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Kodėl tai gerai ar blogai",
+            "description": "Rodoma, kai veikėjas tai sutinka, ir dar kartą apžvalgoje.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Bėgimo trukmė sekundėmis",
-        "description": "Maždaug kiek trunka bėgimas įprastu greičiu."
+        "description": "Maždaug kiek trunka bėgimas įprastu greičiu.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Po žaidimo",
-        "description": "Neprivaloma. Pabaigos skydelyje pakeičia užklausos kopijavimo langelį tavo turiniu, pavyzdžiui, kitu žingsniu ar nuoroda."
+        "description": "Neprivaloma. Pabaigos skydelyje pakeičia užklausos kopijavimo langelį tavo turiniu, pavyzdžiui, kitu žingsniu ar nuoroda.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Papildomi mygtukai po žaidimo",
-        "description": "Neprivaloma. Mygtukai ar nuorodos, rodomi šalia Žaisti dar kartą pabaigos skydelyje."
+        "description": "Neprivaloma. Mygtukai ar nuorodos, rodomi šalia Žaisti dar kartą pabaigos skydelyje.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Veikėjo sėkla",
-        "description": "Bet koks tekstas. Ta pati sėkla visada sukuria tą patį veikėją. Tai ta pati sėkla, kurią naudoja HAX avataras."
+        "description": "Bet koks tekstas. Ta pati sėkla visada sukuria tą patį veikėją. Tai ta pati sėkla, kurią naudoja HAX avataras.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Naudoti prisijungusio asmens veikėją",
-        "description": "Kai kas nors prisijungęs prie HAX, veikėjas atrodo kaip jo avataras. Visi kiti mato aukščiau nurodytą sėklą."
+        "description": "Kai kas nors prisijungęs prie HAX, veikėjas atrodo kaip jo avataras. Visi kiti mato aukščiau nurodytą sėklą.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Veikėjo skrybėlė",
         "options": {
           "none": "Jokios",
@@ -62,40 +80,41 @@
           "party": "Šventė",
           "pirate": "Piratas",
           "watermelon": "Arbūzas"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Išlaikymo balas",
-        "description": "Skaičius nuo 0 iki 1. Siunčiamas su baigtos eigos įvykiu kaip sėkmės riba."
+        "description": "Skaičius nuo 0 iki 1. Siunčiamas su baigtos eigos įvykiu kaip sėkmės riba.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Pabaigos antraštė"
+        "title": "Pabaigos antraštė",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Pabaigos žinutė"
+        "title": "Pabaigos žinutė",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Eilutė virš užklausos"
+        "title": "Eilutė virš užklausos",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Užklausa kopijuoti"
+        "title": "Užklausa kopijuoti",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Žaidimo pavadinimas",
-        "description": "Įvardija šį žaidimą eigos įvykiuose ir OER Schema žymėjime."
+        "description": "Įvardija šį žaidimą eigos įvykiuose ir OER Schema žymėjime.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Žaidimo ID",
-        "description": "Neprivaloma. Eigos įvykiuose atskiria šį žaidimą nuo kitų puslapyje."
+        "description": "Neprivaloma. Eigos įvykiuose atskiria šį žaidimą nuo kitų puslapyje.",
+        "property": "gameId"
       }
     ]
   }

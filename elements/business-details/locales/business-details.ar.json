@@ -1,0 +1,15 @@
+{
+  "hours": "ساعات العمل",
+  "visit": "زورونا",
+  "contact": "اتصل بنا",
+  "openUntil": "مفتوح حتى {time}",
+  "opensToday": "مغلق، يفتح الساعة {time}",
+  "opensTomorrow": "مغلق، يفتح غدًا الساعة {time}",
+  "opensOn": "مغلق، يفتح {day} الساعة {time}",
+  "closed": "مغلق",
+  "getDirections": "الحصول على الاتجاهات",
+  "mapOf": "خريطة {place}",
+  "nothingYet": "أضف كتلة تفاصيل النشاط التجاري إلى هذه الصفحة أو إلى التذييل، وستظهر تفاصيلها هنا.",
+  "readReviews": "اقرأ تقييماتنا",
+  "readReviewsOn": "اقرأ تقييماتنا على {site}"
+}

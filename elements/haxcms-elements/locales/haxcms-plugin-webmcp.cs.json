@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "Agent na této kartě žádá o provedení této akce na vašem webu.",
+  "webmcpDelete": "Může to smazat nebo přeuspořádat obsah.",
+  "webmcpAllow": "Povolit jednou",
+  "webmcpRefuse": "Nepovolovat",
+  "webmcpMore": "a {count} dalších"
+}

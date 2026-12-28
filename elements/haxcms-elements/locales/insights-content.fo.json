@@ -63,5 +63,10 @@
   "comingSoon": "Kemur skjótt",
   "trendsTitle": "Rák",
   "trendsBody": "Orð og síður yvir tíð, og hvat er broytt síðan seinastu skanningina.",
-  "byTopPageHint": "Síður ovast í yvirlitinum, við øllum undir teimum"
+  "byTopPageHint": "Síður ovast í yvirlitinum, við øllum undir teimum",
+  "needsServer": "Hevur brúk fyri einum ambætara",
+  "trendsHint": "Broytingar millum skanningar av allari heimasíðuni, ein um dagin",
+  "measurePages": "Síður",
+  "measureWords": "Orð",
+  "measureParagraphs": "Petti"
 }

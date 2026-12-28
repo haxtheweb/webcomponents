@@ -6,5 +6,7 @@
   "exitFullScreen": "Phuma esikrinini esigcwele",
   "notSupported": "Kubonakala sengathi isiphequluli sakho se-Web asilungiselelwe ukubonisa amafayela e-PDF. Ungakhathazeki, nje",
   "notSupportedLink": "chofoza lapha ukulanda ifayela le-PDF.",
-  "download": "Landa"
+  "download": "Landa",
+  "opensOutside": "Le PDF ivuleka ekhasini layo.",
+  "openPdf": "Vula i-PDF"
 }

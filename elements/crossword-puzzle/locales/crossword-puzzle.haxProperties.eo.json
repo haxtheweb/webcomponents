@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Titolo",
-        "description": "La titolo aŭ demando montrata super la krucvortenigmo."
+        "description": "La titolo aŭ demando montrata super la krucvortenigmo.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Vortoj",
-        "description": "Ĉiu vorto kaj ĝia indiko. La krado estas generata el ĉi tiu listo: la plej longa vorto estas metita unue, kaj la aliaj krucas ĝin ĉe komunaj literoj."
+        "description": "Ĉiu vorto kaj ĝia indiko. La krado estas generata el ĉi tiu listo: la plej longa vorto estas metita unue, kaj la aliaj krucas ĝin ĉe komunaj literoj.",
+        "properties": [
+          {
+            "title": "Vorto",
+            "description": "La respondo. Spacoj kaj interpunkcio estas ellasitaj el la krado.",
+            "property": "label"
+          },
+          {
+            "title": "Difino",
+            "description": "Kion lernantoj legas por trovi la vorton.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Provoj",
-        "description": "Kiom da fojoj lernanto povas kontroli. 0 signifas senlime."
+        "description": "Kiom da fojoj lernanto povas kontroli. 0 signifas senlime.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Akcenta koloro",
-        "description": "Nedeviga koloro por la kapa ĉipo, la aktiva vorto kaj la agobutonoj."
+        "description": "Nedeviga koloro por la kapa ĉipo, la aktiva vorto kaj la agobutonoj.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Faldebla",
-        "description": "Montri ĉi tiun krucvortenigmon kiel vicon, kiu malfermiĝas kaj fermiĝas. Malfermi unu fermas la aliajn faldeblajn demandojn apud ĝi."
+        "description": "Montri ĉi tiun krucvortenigmon kiel vicon, kiu malfermiĝas kaj fermiĝas. Malfermi unu fermas la aliajn faldeblajn demandojn apud ĝi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Komenci faldita",
-        "description": "Se faldebla, komenci kiel fermita vico, kiu montras nur la titolon kaj ĝian staton."
+        "description": "Se faldebla, komenci kiel fermita vico, kiu montras nur la titolon kaj ĝian staton.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Taksada formato",
-        "description": "OER Schema: taksada formato por ĉi tiu takso (ekz. poentoj, litero, procento, kompletigo)."
+        "description": "OER Schema: taksada formato por ĉi tiu takso (ekz. poentoj, litero, procento, kompletigo).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lerncelo",
-        "description": "OER Schema: lerncelo asociita kun ĉi tiu takso."
+        "description": "OER Schema: lerncelo asociita kun ĉi tiu takso.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nomo de la kvizo",
-        "description": "Nomo de la kvizo uzata por xAPI-identigo en analizaj sistemoj."
+        "description": "Nomo de la kvizo uzata por xAPI-identigo en analizaj sistemoj.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurso",
-        "description": "OER Schema: kurso, por kiu ĉi tiu takso estas celita."
+        "description": "OER Schema: kurso, por kiu ĉi tiu takso estas celita.",
+        "property": "forCourse"
       }
     ]
   }

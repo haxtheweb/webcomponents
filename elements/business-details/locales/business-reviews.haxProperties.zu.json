@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ukubuyekeza kwebhizinisi",
+    "description": "Lokho okushiwo amakhasimende, kubekwe eceleni, nesixhumanisi sakho konke ukubuyekeza kwakho. Ilandela ibhulokhi yemininingwane yebhizinisi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isihloko",
+        "description": "Kuboniswa ngaphezu kokubuyekeza.",
+        "property": "heading"
+      }
+    ]
+  }
+}

@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manifesto da presentación",
-        "description": "Solta un ficheiro .pptx e converterase automaticamente nunha presentación de diapositivas. O campo establécese na ruta do deck.json resultante."
+        "description": "Solta un ficheiro .pptx e converterase automaticamente nunha presentación de diapositivas. O campo establécese na ruta do deck.json resultante.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Narración",
-        "description": "Grava ou sube o que dis sobre cada diapositiva, cun ficheiro de subtítulos WebVTT opcional. Deixa unha diapositiva baleira se se explica por si mesma."
+        "description": "Grava ou sube o que dis sobre cada diapositiva, cun ficheiro de subtítulos WebVTT opcional. Deixa unha diapositiva baleira se se explica por si mesma.",
+        "properties": [
+          {
+            "title": "Diapositiva",
+            "property": "title"
+          },
+          {
+            "title": "Audio",
+            "description": "Grávao aquí ou sube un mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Ficheiro de subtítulos (WebVTT)",
+            "description": "Opcional: subtítulos sincronizados dun ficheiro .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Segundos nas diapositivas sen narración",
-        "description": "Canto tempo permanece unha diapositiva sen nada gravado cando se reproduce a lección. 10 se se deixa baleiro."
+        "description": "Canto tempo permanece unha diapositiva sen nada gravado cando se reproduce a lección. 10 se se deixa baleiro.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Disposición da narración",
         "description": "Onde vai o reprodutor da narración: debaixo da diapositiva, ou ao seu carón en pantallas anchas e en pantalla completa. O alumnado pode cambialo desde Disposición.",
         "options": {
           "below": "Debaixo da diapositiva",
           "side": "Ao carón da diapositiva"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID da presentación",
-        "description": "Só é necesario cando unha páxina contén máis dunha presentación, para que as ligazóns ás diapositivas sigan sendo distintas"
+        "description": "Só é necesario cando unha páxina contén máis dunha presentación, para que as ligazóns ás diapositivas sigan sendo distintas",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Permitir descarga",
-        "description": "Mostrar un botón para descargar o ficheiro PowerPoint orixinal nos controis do reprodutor"
+        "description": "Mostrar un botón para descargar o ficheiro PowerPoint orixinal nos controis do reprodutor",
+        "property": "downloadable"
       }
     ]
   }

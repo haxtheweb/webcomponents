@@ -108,5 +108,6 @@
   "stay": "Rester",
   "discardAndLeave": "Abandonner et quitter",
   "saveAndLeave": "Enregistrer et quitter",
-  "toolbar": "Barre d'outils"
+  "toolbar": "Barre d'outils",
+  "pluginScreenDescription": "Ajouté par un plugin sur ce site"
 }

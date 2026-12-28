@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "اصطلاح",
-        "description": "واژه یا عبارتی که خوانندگان برای دیدن تعریفش کلیک می‌کنند."
+        "description": "واژه یا عبارتی که خوانندگان برای دیدن تعریفش کلیک می‌کنند.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "تعریف",
-        "description": "تعریفی که با کلیک روی اصطلاح نمایش داده می‌شود."
+        "description": "تعریفی که با کلیک روی اصطلاح نمایش داده می‌شود.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "پنجرهٔ شناور",
-        "description": "نمایش تعریف در پنجرهٔ شناور به‌جای درون‌خطی."
+        "description": "نمایش تعریف در پنجرهٔ شناور به‌جای درون‌خطی.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "پیوندها",
-        "description": "فهرست پیوندهای تکمیلی مرتبط با این اصطلاح."
+        "description": "فهرست پیوندهای تکمیلی مرتبط با این اصطلاح.",
+        "properties": [
+          {
+            "title": "عنوان پیوند",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

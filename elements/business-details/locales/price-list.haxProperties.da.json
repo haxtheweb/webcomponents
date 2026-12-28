@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Prisliste",
+    "description": "Ting og hvad de koster, sat op som et trykt menukort."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Overskrift",
+        "description": "Navnet på denne del af listen, f.eks. Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Linje under overskriften",
+        "description": "Noget, der gælder for alt i den, f.eks. Alle pizzaer er 14 tommer.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolonner",
+        "description": "To kolonner på brede skærme.",
+        "options": {
+          "1": "En",
+          "2": "To"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

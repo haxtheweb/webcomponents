@@ -56,5 +56,7 @@
   "siteArchived": "Ñanduti renda oñeñongatu: {title}",
   "restoreSiteTitle": "Emyengovia {title}?",
   "restoreSiteMessage": "{title} oho jey nde ñanduti renda oikóvape.",
-  "restoreSiteConfirm": "Emyengovia ñanduti renda"
+  "restoreSiteConfirm": "Emyengovia ñanduti renda",
+  "changeAddress": "Emoambue kundaharape",
+  "siteAddressChanged": "Kundaharape oñemoambue: {title}"
 }

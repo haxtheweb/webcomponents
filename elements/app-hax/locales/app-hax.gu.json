@@ -188,5 +188,7 @@
   "selectedOnSave": "પસંદ કરેલ, સાચવો ત્યારે લાગુ થશે",
   "nothingAtAddressBefore": "અહીં કોઈ સાઇટ કે પેજ નથી:",
   "nothingAtAddressAfter": ". કદાચ ખોટું ટાઇપ થયું છે, અથવા સાઇટ આર્કાઇવ થઈ હોઈ શકે. તમારી સાઇટો નીચે છે.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "સાઇટનું સરનામું બદલો…",
+  "changeASiteAddressName": "સાઇટનું સરનામું બદલો"
 }

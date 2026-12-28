@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL do recurso",
-        "description": "Enderezo da páxina web que se vai incrustar."
+        "description": "Enderezo da páxina web que se vai incrustar.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Altura",
-        "description": "Altura da páxina incrustada."
+        "description": "Altura da páxina incrustada.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Largura",
-        "description": "Largura da páxina incrustada."
+        "description": "Largura da páxina incrustada.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Ficheiro do provedor de laboratorios",
+        "description": "Para un laboratorio de navegador: o ficheiro do provedor, un enderezo que remata en /.well-known/lab-supplier.json. Despois usa Consultar os laboratorios no bloque para escoller un. O alumnado ve o que necesita o laboratorio e iníciao por si mesmo.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laboratorio",
+        "description": "Énchese cando escolles un laboratorio no bloque.",
+        "property": "lab"
+      },
+      {
+        "title": "Versión do laboratorio",
+        "description": "Mantén o laboratorio nunha soa versión, como 1.2.0. Déixao baleiro para usar a versión actual.",
+        "property": "version"
+      },
+      {
         "title": "Permitir formularios",
-        "description": "Permite que a páxina incrustada envíe formularios."
+        "description": "Permite que a páxina incrustada envíe formularios.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Permitir xanelas emerxentes",
-        "description": "Permite que a páxina incrustada abra xanelas emerxentes e novas lapelas."
+        "description": "Permite que a páxina incrustada abra xanelas emerxentes e novas lapelas.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Permitir diálogos",
-        "description": "Permite que a páxina incrustada mostre diálogos de alerta, confirmación e impresión."
+        "description": "Permite que a páxina incrustada mostre diálogos de alerta, confirmación e impresión.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Permitir descargas",
-        "description": "Permite que a páxina incrustada descargue ficheiros."
+        "description": "Permite que a páxina incrustada descargue ficheiros.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Permitir aplicacións neste computador",
-        "description": "Permite que a páxina incrustada pida acceso a aplicacións do propio computador ou rede do visitante, como unha IA local. O navegador pregúntalle antes ao visitante."
+        "description": "Permite que a páxina incrustada pida acceso a aplicacións do propio computador ou rede do visitante, como unha IA local. O navegador pregúntalle antes ao visitante.",
+        "property": "localNetwork"
       }
     ]
   }

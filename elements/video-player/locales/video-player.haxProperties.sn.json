@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Kwakabva",
-        "description": "URL yemidhiya iyi."
+        "description": "URL yemidhiya iyi.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Musoro",
-        "description": "Zita rinoratidzwa pasi pevhidhiyo."
+        "description": "Zita rinoratidzwa pasi pevhidhiyo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Mufananidzo weposter",
-        "description": "URL yemufananidzo weposter."
+        "description": "URL yemufananidzo weposter.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Ma caption akavharwa",
+        "description": "URL yefaira remazwi ari pasi. Kuti uwedzere mimwe mitauro, bvisa iyi, sarudza vhidhiyo zvakare wonyora faira rega rega muText tracks.",
+        "property": "track"
+      },
+      {
         "title": "Mitsetse yemavara",
-        "description": "Mazwi ari pasi, shanduro, tsananguro, nedzimwe mitsetse yemavara yevhidhiyo."
+        "description": "Mazwi ari pasi, shanduro, tsananguro, nedzimwe mitsetse yemavara yevhidhiyo.",
+        "properties": [
+          {
+            "title": "Faira remutsetse",
+            "description": "URL yefaira remutsetse (WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Zita",
+            "description": "Zita remutsetse (semuenzaniso, 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Kodhi yemutauro",
+            "description": "Kodhi yemutauro yemavara maviri (semuenzaniso, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Rudzi rwemutsetse",
+            "description": "Rudzi rwemutsetse wemavara.",
+            "options": {
+              "subtitles": "Shanduro dziri pasi",
+              "captions": "Mazwi ari pasi",
+              "descriptions": "Tsananguro",
+              "chapters": "Zvitsauko",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Nguva yekutanga",
-        "description": "Tanga vhidhiyo panguva chaiyo (masekondi)."
+        "description": "Tanga vhidhiyo panguva chaiyo (masekondi).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Nguva yekupedzisira",
-        "description": "Pedza vhidhiyo panguva chaiyo (masekondi), inoda nguva yekutanga."
+        "description": "Pedza vhidhiyo panguva chaiyo (masekondi), inoda nguva yekutanga.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Batidza modhi yekudzidza",
-        "description": "Inodzima kumhanyisa mberi nekudzosera shure."
+        "description": "Inodzima kumhanyisa mberi nekudzosera shure.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Bvisa bhatani rekuvhura paYouTube",
-        "description": "Inobvisa bhatani rekuvhura vhidhiyo paYouTube."
+        "description": "Inobvisa bhatani rekuvhura vhidhiyo paYouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Isa chinongedzo chekugovera?",
-        "description": "Inopa chinongedzo chekugovera vhidhiyo."
+        "description": "Inopa chinongedzo chekugovera vhidhiyo.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Vanza nguva",
-        "description": "Vanza nguva dziri patranscript."
+        "description": "Vanza nguva dziri patranscript.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Vanza Transcript",
-        "description": "Vanza transcript sezvakagara."
+        "description": "Vanza transcript sezvakagara.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Mutsetse weTsananguro Yeodhiyo",
-        "description": "URL kumutsetse wetsananguro yeodhiyo (faira reMP3) unotsanangura zvinoonekwa."
+        "description": "URL kumutsetse wetsananguro yeodhiyo (faira reMP3) unotsanangura zvinoonekwa.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Ruvara rwekusimbisa",
-        "description": "(yakasiiwa) Sarudza ruvara rweaccent rwemutambi."
+        "description": "(yakasiiwa) Sarudza ruvara rweaccent rwemutambi.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Inoratidza kana CORS ichishandiswa.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Bvumira kutamba kumashure",
-        "description": "Ramba uchitamba kana tebhu yebhurawuza yarasa kutariswa."
+        "description": "Ramba uchitamba kana tebhu yebhurawuza yarasa kutariswa.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Dingindira rerima retranscript",
-        "description": "Batidza dingindira rerima retranscript."
+        "description": "Batidza dingindira rerima retranscript.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Dzima Kupindurana",
-        "description": "Dzima modhi yekupindurana inoita kuti transcript idzvanyike."
+        "description": "Dzima modhi yekupindurana inoita kuti transcript idzvanyike.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Mutauro",
-        "description": "Mutauro wemidhiya."
+        "description": "Mutauro wemidhiya.",
+        "property": "lang"
       }
     ]
   }

@@ -21,5 +21,6 @@
   "demoSaved": "{region} gemt i denne demo. Intet sendes.",
   "saveFailed": "{region} blev ikke gemt: {reason}",
   "nameRequired": "Alt indhold skal have et navn.",
-  "hiddenUnreadable": "indhold, som denne side ikke viser, kunne ikke læses for at bevare sin plads"
+  "hiddenUnreadable": "indhold, som denne side ikke viser, kunne ikke læses for at bevare sin plads",
+  "noConnection": "der kunne ikke oprettes forbindelse til serveren. Tjek din forbindelse, og gem igen."
 }

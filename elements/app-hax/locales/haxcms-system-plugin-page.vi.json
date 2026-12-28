@@ -36,5 +36,9 @@
   "close": "Đóng",
   "levelInfo": "Thông tin",
   "levelWarn": "Cảnh báo",
-  "levelError": "Lỗi"
+  "levelError": "Lỗi",
+  "leaveTitle": "Rời đi khi còn thay đổi chưa lưu?",
+  "leaveText": "Những gì bạn thay đổi trên màn hình này chưa được lưu.",
+  "stay": "Ở lại",
+  "discardAndLeave": "Hủy thay đổi"
 }

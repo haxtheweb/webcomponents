@@ -1,0 +1,15 @@
+{
+  "hours": "Ëffnungszäiten",
+  "visit": "Besicht eis",
+  "contact": "Kontakt",
+  "openUntil": "Op bis {time}",
+  "opensToday": "Zou, mécht um {time} op",
+  "opensTomorrow": "Zou, mécht muer um {time} op",
+  "opensOn": "Zou, mécht {day} um {time} op",
+  "closed": "Zou",
+  "getDirections": "Wee weisen",
+  "mapOf": "Kaart vu(n) {place}",
+  "nothingYet": "Setzt e Block „Geschäftsdetailer“ op dës Säit oder an de Fouss, da ginn seng Detailer hei ugewisen.",
+  "readReviews": "Liest eis Bewäertungen",
+  "readReviewsOn": "Liest eis Bewäertungen op {site}"
+}

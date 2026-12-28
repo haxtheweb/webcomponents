@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Wákàtí ìṣòwò",
+    "description": "Bóyá ó ṣí báyìí, àti ọ̀sẹ̀ náà. Ó tẹ̀lé búlọ́ọ̀kù Àlàyé ìṣòwò."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Àkọlé",
+        "description": "A fi hàn lókè àwọn wákàtí.",
+        "property": "heading"
+      },
+      {
+        "title": "Ṣíṣí tàbí pípa báyìí nìkan",
+        "description": "Yọ ọ̀sẹ̀ náà sílẹ̀.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

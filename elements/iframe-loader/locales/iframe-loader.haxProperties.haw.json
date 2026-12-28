@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL Kumuwaiwai",
-        "description": "Ka helu wahi o ka ʻaoʻao pūnaewele e hoʻokomo ai."
+        "description": "Ka helu wahi o ka ʻaoʻao pūnaewele e hoʻokomo ai.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Kiʻekiʻe",
-        "description": "Ke kiʻekiʻe o ka ʻaoʻao i hoʻokomo ʻia."
+        "description": "Ke kiʻekiʻe o ka ʻaoʻao i hoʻokomo ʻia.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Ākea",
-        "description": "Ka laulā o ka ʻaoʻao i hoʻokomo ʻia."
+        "description": "Ka laulā o ka ʻaoʻao i hoʻokomo ʻia.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Faila mea hoʻolako keʻena hoʻokolohua",
+        "description": "No kahi keʻena hoʻokolohua ma ka polokalamu kele pūnaewele: ka faila a ka mea hoʻolako, he helu wahi e pau ana me /.well-known/lab-supplier.json. A laila e hoʻohana iā E nānā i nā keʻena hoʻokolohua ma ka poloka e koho i kekahi. ʻIke nā haumāna i nā mea a ke keʻena e pono ai a hoʻomaka iā ia iho.",
+        "property": "manifest"
+      },
+      {
+        "title": "Keʻena hoʻokolohua",
+        "description": "Hoʻopiha ʻia ke koho ʻoe i kahi keʻena hoʻokolohua ma ka poloka.",
+        "property": "lab"
+      },
+      {
+        "title": "Mana o ke keʻena hoʻokolohua",
+        "description": "E waiho i ke keʻena hoʻokolohua ma hoʻokahi mana, e laʻa 1.2.0. E waiho hakahaka no kona mana o kēia manawa.",
+        "property": "version"
+      },
+      {
         "title": "ʻAe i nā palapala noi",
-        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e waiho i nā palapala noi."
+        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e waiho i nā palapala noi.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "ʻAe i nā puka aniani lele",
-        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e wehe i nā puka aniani lele a me nā lepe hou."
+        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e wehe i nā puka aniani lele a me nā lepe hou.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "ʻAe i nā pahu kamaʻilio",
-        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e hōʻike i nā pahu kamaʻilio hoʻāla, hōʻoia a paʻi."
+        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e hōʻike i nā pahu kamaʻilio hoʻāla, hōʻoia a paʻi.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "ʻAe i nā hoʻoiho",
-        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e hoʻoiho i nā faila."
+        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e hoʻoiho i nā faila.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "ʻAe i nā polokalamu ma kēia kamepiula",
-        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e noi e hiki i nā polokalamu ma ke kamepiula a pūnaewele paha o ka malihini ponoʻī, e like me kahi AI kūloko. Nīnau mua ka polokalamu kele i ka malihini."
+        "description": "E ʻae i ka ʻaoʻao i hoʻokomo ʻia e noi e hiki i nā polokalamu ma ke kamepiula a pūnaewele paha o ka malihini ponoʻī, e like me kahi AI kūloko. Nīnau mua ka polokalamu kele i ka malihini.",
+        "property": "localNetwork"
       }
     ]
   }

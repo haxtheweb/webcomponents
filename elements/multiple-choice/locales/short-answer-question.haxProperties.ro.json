@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Întrebare",
-        "description": "Întrebarea la care răspund utilizatorii."
+        "description": "Întrebarea la care răspund utilizatorii.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Răspunsuri posibile"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Numele testului",
-        "description": "Numele testului transmis pentru identificarea acestui element în medii bazate pe xAPI"
+        "title": "Răspunsuri posibile",
+        "properties": [
+          {
+            "title": "Răspuns",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Pliabil",
-        "description": "Afișează această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea."
-      },
-      {
-        "property": "collapsed",
-        "title": "Pornește pliat",
-        "description": "Când este pliabil, pornește ca un rând închis care arată doar întrebarea și starea ei."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Ascunde răspunsurile în pagină",
-        "description": "Doar pentru exersare. Salvează fiecare răspuns ca hash, astfel încât să nu apară în sursa paginii. Cursanții pot totuși ghici răspunsurile dintr-un set mic, deci nu folosiți niciodată această opțiune pentru lucrări notate. Răspunsurile salvate apar ca puncte în editor; tastați un răspuns nou pentru a-l înlocui pe unul."
+        "description": "Doar pentru exersare. Salvează fiecare răspuns ca hash, astfel încât să nu apară în sursa paginii. Cursanții pot totuși ghici răspunsurile dintr-un set mic, deci nu folosiți niciodată această opțiune pentru lucrări notate. Răspunsurile salvate apar ca puncte în editor; tastați un răspuns nou pentru a-l înlocui pe unul.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Pliabil",
+        "description": "Afișează această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Pornește pliat",
+        "description": "Când este pliabil, pornește ca un rând închis care arată doar întrebarea și starea ei.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Numele testului",
+        "description": "Numele testului transmis pentru identificarea acestui element în medii bazate pe xAPI",
+        "property": "quizName"
       }
     ]
   }

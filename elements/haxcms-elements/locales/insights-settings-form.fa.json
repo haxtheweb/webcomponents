@@ -1,0 +1,9 @@
+{
+  "save": "ذخیره",
+  "saving": "در حال ذخیره…",
+  "useDefaults": "استفاده از پیش‌فرض‌ها",
+  "saved": "ذخیره شد",
+  "saveFailed": "این تنظیمات ذخیره نشد.",
+  "wholeNumber": "{label}: عددی صحیح از {min} تا {max}",
+  "daysOption": "{n} روز"
+}

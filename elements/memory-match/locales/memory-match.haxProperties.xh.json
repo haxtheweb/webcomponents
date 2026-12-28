@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Isihloko",
-        "description": "Umyalelo oboniswa kwisihloko, umzekelo: Dibanisa igama nomsebenzi walo."
+        "description": "Umyalelo oboniswa kwisihloko, umzekelo: Dibanisa igama nomsebenzi walo.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Izibini",
-        "description": "Isibini ngasinye ngamakhadi amabini ahambelanayo, ngesiqhelo igama nentsingiselo yalo. Icala lifuna isicatshulwa, umfanekiso, okanye zombini."
+        "description": "Isibini ngasinye ngamakhadi amabini ahambelanayo, ngesiqhelo igama nentsingiselo yalo. Icala lifuna isicatshulwa, umfanekiso, okanye zombini.",
+        "properties": [
+          {
+            "title": "Umbhalo wekhadi lokuqala",
+            "description": "Umzekelo, igama.",
+            "property": "a"
+          },
+          {
+            "title": "Umfanekiso wekhadi lokuqala",
+            "description": "Umfanekiso omncinane, ukuba uyathanda.",
+            "property": "aImage"
+          },
+          {
+            "title": "Inkcazo yomfanekiso wekhadi lokuqala",
+            "description": "Umbhalo ongenayo womfanekiso. Uyafuneka xa ikhadi lingenambhalo.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Umbhalo wekhadi lesibini",
+            "description": "Umzekelo, intsingiselo.",
+            "property": "b"
+          },
+          {
+            "title": "Umfanekiso wekhadi lesibini",
+            "description": "Umfanekiso omncinane, ukuba uyathanda.",
+            "property": "bImage"
+          },
+          {
+            "title": "Inkcazo yomfanekiso wekhadi lesibini",
+            "description": "Umbhalo ongenayo womfanekiso. Uyafuneka xa ikhadi lingenambhalo.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Umbala wogxininiso",
-        "description": "Umbala ongakhethwa wetshiphu yesihloko, umva wamakhadi neqhosha."
+        "description": "Umbala ongakhethwa wetshiphu yesihloko, umva wamakhadi neqhosha.",
+        "property": "accentColor"
       }
     ]
   }

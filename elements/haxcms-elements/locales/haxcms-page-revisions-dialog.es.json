@@ -149,5 +149,10 @@
   "yesterday": "Ayer",
   "restoreRecordedMessage": "Revisión de página restaurada: {title}, la versión de {when}",
   "savedWithOtherPages": "Guardado junto con cambios en otras páginas",
-  "pageNotInSite": "Una página que ya no está en el sitio"
+  "pageNotInSite": "Una página que ya no está en el sitio",
+  "opFile": "Cambio de archivo",
+  "addedWordsOne": "+1 palabra",
+  "removedWordsOne": "−1 palabra",
+  "addedLinesOne": "+1 línea",
+  "removedLinesOne": "−1 línea"
 }

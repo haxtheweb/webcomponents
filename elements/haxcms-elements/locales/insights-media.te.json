@@ -59,5 +59,13 @@
   "titleGeneric": "సాధారణం",
   "titleOk": "సరిగ్గా ఉంది",
   "filesList": "సైట్ ఫైల్‌ల జాబితా",
-  "inFilesList": "సైట్ ఫైల్‌ల జాబితాలో"
+  "inFilesList": "సైట్ ఫైల్‌ల జాబితాలో",
+  "rebuilding": "పునర్నిర్మిస్తోంది…",
+  "rebuildDone": "పునర్నిర్మించబడింది. {n} పేజీలు మారాయి.",
+  "rebuildDoneOne": "పునర్నిర్మించబడింది. 1 పేజీ మారింది.",
+  "rebuildSame": "ప్రతి పేజీ జాబితా ఇప్పటికే సరిగ్గా ఉంది.",
+  "rebuildFailed": "ఇండెక్స్‌ను పునర్నిర్మించలేకపోయాము.",
+  "minutesNote": "{total} YouTube వీడియోలలో {n}",
+  "minutesNotAsked": "YouTube వీడియోలను ఇంకా వెతకలేదు",
+  "noYoutube": "వెతకడానికి YouTube వీడియోలు లేవు"
 }

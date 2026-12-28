@@ -149,5 +149,10 @@
   "yesterday": "Ilbieraħ",
   "restoreRecordedMessage": "Reviżjoni tal-paġna rrestawrata: {title}, il-verżjoni ta' {when}",
   "savedWithOtherPages": "Issejvjata flimkien ma' bidliet f'paġni oħra",
-  "pageNotInSite": "Paġna li m'għadhiex fis-sit"
+  "pageNotInSite": "Paġna li m'għadhiex fis-sit",
+  "opFile": "Bidla f’fajl",
+  "addedWordsOne": "+kelma 1",
+  "removedWordsOne": "−kelma 1",
+  "addedLinesOne": "+linja 1",
+  "removedLinesOne": "−linja 1"
 }

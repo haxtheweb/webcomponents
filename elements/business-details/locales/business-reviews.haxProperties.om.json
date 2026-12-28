@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Yaada maamiltoota daldalaa",
+    "description": "Waan maamiltoonni jedhan, cinaa walii, geessituu yaada kee hundaatti geessu wajjin. Kutaa Bal'ina daldalaa hordofa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Mata duree",
+        "description": "Yaada maamiltootaa gubbaatti agarsiifama.",
+        "property": "heading"
+      }
+    ]
+  }
+}

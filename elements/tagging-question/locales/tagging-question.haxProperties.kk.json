@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Сұрақ",
-        "description": "Пайдаланушылар жауап беретін сұрақ."
+        "description": "Пайдаланушылар жауап беретін сұрақ.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Жауаптар"
+        "title": "Жауаптар",
+        "properties": [
+          {
+            "title": "Дұрыс",
+            "description": "Бұл жауап дұрыс па.",
+            "property": "correct"
+          },
+          {
+            "title": "Жауап",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Жиналмалы",
-        "description": "Бұл сұрақты ашылып-жабылатын жол ретінде көрсетіңіз. Біреуін ашқанда жанындағы басқа жиналмалы сұрақтар жабылады."
+        "description": "Бұл сұрақты ашылып-жабылатын жол ретінде көрсетіңіз. Біреуін ашқанда жанындағы басқа жиналмалы сұрақтар жабылады.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Жиналған күйде бастау",
-        "description": "Жиналмалы болғанда, тек сұрақ пен оның күйін көрсететін жабық жол ретінде басталады."
+        "description": "Жиналмалы болғанда, тек сұрақ пен оның күйін көрсететін жабық жол ретінде басталады.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Бағалау пішімі",
-        "description": "OER Schema: осы бағалаудың бағалау пішімі (мысалы, ұпай, әріп, пайыз, орындалу)."
+        "description": "OER Schema: осы бағалаудың бағалау пішімі (мысалы, ұпай, әріп, пайыз, орындалу).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Оқу мақсаты",
-        "description": "OER Schema: осы бағалаумен байланысты оқу мақсаты."
+        "description": "OER Schema: осы бағалаумен байланысты оқу мақсаты.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Тест атауы",
-        "description": "Аналитика жүйелерінде xAPI сәйкестендіруі үшін қолданылатын тест атауы."
+        "description": "Аналитика жүйелерінде xAPI сәйкестендіруі үшін қолданылатын тест атауы.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: осы бағалау арналған курс."
+        "description": "OER Schema: осы бағалау арналған курс.",
+        "property": "forCourse"
       }
     ]
   }

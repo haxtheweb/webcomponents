@@ -152,6 +152,8 @@
   "typeForQuickActions": "Vnesite »/« za hitra dejanja",
   "addBlockHere": "Dodaj blok sem (/)",
   "leaveEditingHint": "Urejanje. Tab zamakne besedilo. Če želite zapustiti območje urejanja, pritisnite Escape in nato Tab.",
+  "blockAdded": "Dodano: {block}",
+  "blocksAdded": "Dodani bloki: {count}",
   "uploadSuccessful": "Nalaganje je uspelo!",
   "cantHandleLinkType": "Žal HAX še ne zna obravnavati te vrste povezave.",
   "pickHowToPresent": "Izberite, kako predstaviti {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Predloga »{title}« je shranjena z 1 datoteko ({where})",
   "templateSavedInWithFiles": "Predloga »{title}« je shranjena, število datotek: {count} ({where})",
   "templateSavedInWithoutFiles": "Predloga »{title}« je shranjena ({where}), njene datoteke pa ne: {message}",
-  "uploadTooLarge": "datoteka ima {size} MB, to spletno mesto pa sprejema datoteke do {max} MB"
+  "uploadTooLarge": "datoteka ima {size} MB, to spletno mesto pa sprejema datoteke do {max} MB",
+  "whatShouldHappenWithImages": "Kaj naj se zgodi s temi slikami?",
+  "imagesDropCancelled": "Slike so bile naložene med datoteke spletišča, vendar niso postavljene na stran.",
+  "noBlocksMatch": "Noben blok se ne ujema z »{text}«",
+  "blocksShown": "Prikazani bloki: {count}",
+  "openFolderTitle": "Odpri mapo",
+  "openFolder": "Odpri mapo {name}",
+  "folderEmpty": "Ta mapa je prazna. Spustite datoteke zgoraj, da jih naložite sem.",
+  "folderFiles": "Datotek: {n}",
+  "uploadToFolder": "Naloži v mapo"
 }

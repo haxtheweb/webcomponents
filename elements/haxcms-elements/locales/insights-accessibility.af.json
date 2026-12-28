@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontroles van die gestoorde bladsye en werfinstellings",
   "wcag22Caption": "WCAG 2.2 AA-suksesmaatstawwe",
   "fileMissing": "Lêer ontbreek",
-  "fileMissingReason": "Die beeldlêer is nie by hierdie adres gevind nie. Laai dit op in Lêers of herstel die adres op die bladsy."
+  "fileMissingReason": "Die beeldlêer is nie by hierdie adres gevind nie. Laai dit op in Lêers of herstel die adres op die bladsy.",
+  "captionsYoutubeNote": "video’s met onderskrifte; kontroleer die outomatiese",
+  "captionsNotAsked": "nog nie opgesoek nie",
+  "noYoutube": "geen YouTube-video’s om op te soek nie"
 }

@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Pinagmulan",
-        "description": "URL para sa media na ito."
+        "description": "URL para sa media na ito.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Pamagat",
-        "description": "Pamagat na ipinapakita sa ibaba ng video."
+        "description": "Pamagat na ipinapakita sa ibaba ng video.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Poster na larawan",
-        "description": "URL ng poster na larawan."
+        "description": "URL ng poster na larawan.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Mga closed caption",
+        "description": "Ang URL para sa file ng caption. Para magdagdag ng iba pang wika, burahin ito, piliin muli ang video at ilista ang bawat file sa Mga text track.",
+        "property": "track"
+      },
+      {
         "title": "Mga text track",
-        "description": "Mga closed caption, subtitle, paglalarawan, at iba pang text track para sa video."
+        "description": "Mga closed caption, subtitle, paglalarawan, at iba pang text track para sa video.",
+        "properties": [
+          {
+            "title": "File ng track",
+            "description": "URL para sa file ng track (WebVTT format).",
+            "property": "src"
+          },
+          {
+            "title": "Label",
+            "description": "Label para sa track (hal., 'Ingles', 'Espanyol', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Code ng wika",
+            "description": "Dalawang-titik na code ng wika (hal., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Uri ng track",
+            "description": "Ang uri ng text track.",
+            "options": {
+              "subtitles": "Mga Subtitle",
+              "captions": "Mga Caption",
+              "descriptions": "Mga Paglalarawan",
+              "chapters": "Mga Kabanata",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Oras ng simula",
-        "description": "Simulan ang video sa partikular na oras (segundo)."
+        "description": "Simulan ang video sa partikular na oras (segundo).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Oras ng pagtatapos",
-        "description": "Tapusin ang video sa partikular na oras (segundo), kailangan ng oras ng simula."
+        "description": "Tapusin ang video sa partikular na oras (segundo), kailangan ng oras ng simula.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Paganahin ang learning mode",
-        "description": "Dini-disable ang fast forward at rewind."
+        "description": "Dini-disable ang fast forward at rewind.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Alisin ang button na buksan sa YouTube",
-        "description": "Inaalis ang button para buksan ang video sa YouTube."
+        "description": "Inaalis ang button para buksan ang video sa YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Isama ang share link?",
-        "description": "Nagbibigay ng link para ibahagi ang video."
+        "description": "Nagbibigay ng link para ibahagi ang video.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Itago ang mga timestamp",
-        "description": "Itago ang mga timestamp sa transcript."
+        "description": "Itago ang mga timestamp sa transcript.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Itago ang Transcript",
-        "description": "Itago ang transcript bilang default."
+        "description": "Itago ang transcript bilang default.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Track ng Audio Description",
-        "description": "URL sa isang audio description track (MP3 file) na nagsasalaysay ng mga biswal na elemento."
+        "description": "URL sa isang audio description track (MP3 file) na nagsasalaysay ng mga biswal na elemento.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Accent na kulay",
-        "description": "(deprecated) Piliin ang accent na kulay para sa player."
+        "description": "(deprecated) Piliin ang accent na kulay para sa player.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Ipinapahiwatig kung gagamit ng CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Payagan ang pag-play sa background",
-        "description": "Patuloy na mag-play kapag nawala ang focus sa tab ng browser."
+        "description": "Patuloy na mag-play kapag nawala ang focus sa tab ng browser.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Madilim na tema para sa transcript",
-        "description": "Paganahin ang madilim na tema para sa transcript."
+        "description": "Paganahin ang madilim na tema para sa transcript.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "I-disable ang Interactive",
-        "description": "I-disable ang interactive mode na ginagawang maki-click ang transcript."
+        "description": "I-disable ang interactive mode na ginagawang maki-click ang transcript.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Wika",
-        "description": "Wika ng media."
+        "description": "Wika ng media.",
+        "property": "lang"
       }
     ]
   }

@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Judhul quest"
+        "title": "Judhul quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Petualangan",
-        "description": "Prompt ing layar wiwitan."
+        "description": "Prompt ing layar wiwitan.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Konsep",
-        "description": "Sing apik dijupuk, sing ala dilumpati."
+        "description": "Sing apik dijupuk, sing ala dilumpati.",
+        "properties": [
+          {
+            "title": "Jeneng",
+            "property": "label"
+          },
+          {
+            "title": "Apik utawa ala",
+            "options": {
+              "good": "Apik",
+              "bad": "Ala"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Kenapa apik utawa ala",
+            "description": "Ditampilake nalika karakter ketemu lan sepisan maneh ing ringkesan.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Dawane mlayu ing detik",
-        "description": "Kira-kira suwene mlayu kanthi kacepetan normal."
+        "description": "Kira-kira suwene mlayu kanthi kacepetan normal.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Sawise game",
-        "description": "Opsional. Ngganti kothak salin prompt ing panel pungkasan nganggo isimu dhewe, kayata langkah sabanjure utawa tautan."
+        "description": "Opsional. Ngganti kothak salin prompt ing panel pungkasan nganggo isimu dhewe, kayata langkah sabanjure utawa tautan.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Tombol tambahan sawise game",
-        "description": "Opsional. Tombol utawa tautan sing katon ing sandhinge Main maneh ing panel pungkasan."
+        "description": "Opsional. Tombol utawa tautan sing katon ing sandhinge Main maneh ing panel pungkasan.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Seed karakter",
-        "description": "Teks apa wae. Seed sing padha mesthi nggawe karakter sing padha. Iki seed sing padha karo sing dienggo avatar HAX."
+        "description": "Teks apa wae. Seed sing padha mesthi nggawe karakter sing padha. Iki seed sing padha karo sing dienggo avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Gunakake karakter wong sing wis mlebu",
-        "description": "Yen ana wong mlebu ing HAX, karakter katon kaya avatar dheweke dhewe. Wong liya weruh seed ing ndhuwur."
+        "description": "Yen ana wong mlebu ing HAX, karakter katon kaya avatar dheweke dhewe. Wong liya weruh seed ing ndhuwur.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Topi karakter",
         "options": {
           "none": "Ora ana",
@@ -62,40 +80,41 @@
           "party": "Pesta",
           "pirate": "Bajak laut",
           "watermelon": "Semangka"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Skor lulus",
-        "description": "Angka saka 0 nganti 1. Dikirim bareng acara kemajuan rampung minangka ambang kasil."
+        "description": "Angka saka 0 nganti 1. Dikirim bareng acara kemajuan rampung minangka ambang kasil.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Judhul pungkasan"
+        "title": "Judhul pungkasan",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Pesen pungkasan"
+        "title": "Pesen pungkasan",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Baris ing ndhuwur prompt"
+        "title": "Baris ing ndhuwur prompt",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Prompt kanggo disalin"
+        "title": "Prompt kanggo disalin",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Jeneng game",
-        "description": "Menehi jeneng game iki ing acara kemajuan lan markup OER Schema."
+        "description": "Menehi jeneng game iki ing acara kemajuan lan markup OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID game",
-        "description": "Opsional. Mbedakake game iki saka liyane ing kaca ing acara kemajuan."
+        "description": "Opsional. Mbedakake game iki saka liyane ing kaca ing acara kemajuan.",
+        "property": "gameId"
       }
     ]
   }

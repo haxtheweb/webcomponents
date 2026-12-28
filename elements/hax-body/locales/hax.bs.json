@@ -152,6 +152,8 @@
   "typeForQuickActions": "Upišite „/“ za brze radnje",
   "addBlockHere": "Dodaj blok ovdje (/)",
   "leaveEditingHint": "Uređivanje. Tab uvlači tekst. Da napustite područje uređivanja, pritisnite Esc, a zatim Tab.",
+  "blockAdded": "Dodan blok: {block}",
+  "blocksAdded": "Dodano blokova: {count}",
   "uploadSuccessful": "Otpremanje uspješno!",
   "cantHandleLinkType": "Nažalost, HAX još ne zna kako obraditi tu vrstu linka.",
   "pickHowToPresent": "Odaberite kako prikazati ovaj {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Šablon „{title}“ sačuvan s 1 datotekom ({where})",
   "templateSavedInWithFiles": "Šablon „{title}“ sačuvan, broj datoteka: {count} ({where})",
   "templateSavedInWithoutFiles": "Šablon „{title}“ sačuvan ({where}), ali ne i njegove datoteke: {message}",
-  "uploadTooLarge": "datoteka ima {size} MB, a ova stranica prima datoteke do {max} MB"
+  "uploadTooLarge": "datoteka ima {size} MB, a ova stranica prima datoteke do {max} MB",
+  "whatShouldHappenWithImages": "Šta uraditi s ovim slikama?",
+  "imagesDropCancelled": "Slike su otpremljene u datoteke vašeg sajta, ali nisu postavljene na stranicu.",
+  "noBlocksMatch": "Nijedan blok ne odgovara pojmu \"{text}\"",
+  "blocksShown": "Prikazano blokova: {count}",
+  "openFolderTitle": "Otvori folder",
+  "openFolder": "Otvori folder {name}",
+  "folderEmpty": "Ovaj folder je prazan. Prevucite datoteke iznad da ih otpremite ovdje.",
+  "folderFiles": "Datoteka: {n}",
+  "uploadToFolder": "Otpremi u folder"
 }

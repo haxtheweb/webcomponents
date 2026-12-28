@@ -63,5 +63,10 @@
   "comingSoon": "Zikubwera posachedwa",
   "trendsTitle": "Machitidwe",
   "trendsBody": "Mawu ndi masamba pakapita nthawi, ndi zomwe zasintha kuyambira kuyang'ana komaliza.",
-  "byTopPageHint": "Masamba apamwamba a ndondomeko, pamodzi ndi zonse za pansi pawo"
+  "byTopPageHint": "Masamba apamwamba a ndondomeko, pamodzi ndi zonse za pansi pawo",
+  "needsServer": "Ikufunika seva",
+  "trendsHint": "Kusintha pakati pa kuunika kwa webusayiti yonse, kamodzi pa tsiku",
+  "measurePages": "Masamba",
+  "measureWords": "Mawu",
+  "measureParagraphs": "Ndime"
 }

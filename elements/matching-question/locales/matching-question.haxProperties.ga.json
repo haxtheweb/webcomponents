@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Ceist",
-        "description": "Ceist d'úsáideoirí. Marcáil na spriocanna scaoilte, ansin liostaigh freagraí go dtí an chéad sprioc eile."
+        "description": "Ceist d'úsáideoirí. Marcáil na spriocanna scaoilte, ansin liostaigh freagraí go dtí an chéad sprioc eile.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Freagraí"
+        "title": "Freagraí",
+        "properties": [
+          {
+            "title": "Sprioc",
+            "property": "correct"
+          },
+          {
+            "title": "Lipéad",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Infhillte",
-        "description": "Taispeáin an cheist seo mar shraith a osclaíonn agus a dhúnann. Má osclaítear ceann amháin, dúntar na ceisteanna infhillte eile in aice leis."
+        "description": "Taispeáin an cheist seo mar shraith a osclaíonn agus a dhúnann. Má osclaítear ceann amháin, dúntar na ceisteanna infhillte eile in aice leis.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Tosaigh fillte",
-        "description": "Nuair atá sé infhillte, tosaíonn sé mar shraith dúnta nach dtaispeánann ach an cheist agus a stádas."
+        "description": "Nuair atá sé infhillte, tosaíonn sé mar shraith dúnta nach dtaispeánann ach an cheist agus a stádas.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formáid ghrádaithe",
-        "description": "OER Schema: formáid ghrádaithe don mheasúnú seo (m.sh. pointí, litir, céatadán, críochnú)."
+        "description": "OER Schema: formáid ghrádaithe don mheasúnú seo (m.sh. pointí, litir, céatadán, críochnú).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cuspóir foghlama",
-        "description": "OER Schema: cuspóir foghlama a bhaineann leis an measúnú seo."
+        "description": "OER Schema: cuspóir foghlama a bhaineann leis an measúnú seo.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ainm an tráth na gceist",
-        "description": "Ainm an tráth na gceist a úsáidtear chun aithint xAPI i gcórais anailíse."
+        "description": "Ainm an tráth na gceist a úsáidtear chun aithint xAPI i gcórais anailíse.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cúrsa",
-        "description": "OER Schema: an cúrsa a bhfuil an measúnú seo beartaithe dó."
+        "description": "OER Schema: an cúrsa a bhfuil an measúnú seo beartaithe dó.",
+        "property": "forCourse"
       }
     ]
   }

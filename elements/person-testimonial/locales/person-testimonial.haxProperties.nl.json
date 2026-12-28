@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Afbeelding",
-        "description": "Voeg een afbeelding toe aan de getuigenis."
+        "description": "Voeg een afbeelding toe aan de getuigenis.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Volledige naam",
-        "description": "Naam van de persoon die de getuigenis geeft."
+        "description": "Naam van de persoon die de getuigenis geeft.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Functie of functietitel",
-        "description": "Functie of functietitel van de persoon."
+        "description": "Functie of functietitel van de persoon.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citaat",
-        "description": "Citaat van de auteur van de getuigenis."
+        "description": "Citaat van de auteur van de getuigenis.",
+        "slot": ""
+      },
+      {
+        "title": "Sterren",
+        "description": "Aantal sterren dat de persoon gaf, van 1 tot 5. Laat leeg voor geen.",
+        "property": "rating"
+      },
+      {
+        "title": "Waar het vandaan komt",
+        "description": "De site of krant waar het citaat vandaan komt.",
+        "property": "source"
+      },
+      {
+        "title": "Link naar het origineel",
+        "description": "Adres van het citaat waar het voor het eerst is geplaatst.",
+        "property": "link"
       }
     ]
   }

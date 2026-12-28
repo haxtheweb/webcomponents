@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Mhando yekupinza",
         "description": "Nzira yaanoudza nayo mudzidzi kuti ari kuita sei. Dzose dzinoshandisa chiyero che0 kusvika ku4 (giredhi: F=0, D=1, C=2, B=3, A=4; manzwiro: pasi zvikuru=0 kusvika zvakanakisa=4).",
         "options": {
           "grade": "Giredhi remavara",
           "mood": "Manzwiro"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Mubvunzo",
-        "description": "Mubvunzo wemudzidzi. Siya uri pasina kuti ushandise zvakajairwa zvemhando yekupinza."
+        "description": "Mubvunzo wemudzidzi. Siya uri pasina kuti ushandise zvakajairwa zvemhando yekupinza.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Kurudziro",
-        "description": "Mhinduro inoratidzwa pamhando dzakasiyana dzemhinduro. Inoshandiswa renji yekutanga inoenderana."
+        "description": "Mhinduro inoratidzwa pamhando dzakasiyana dzemhinduro. Inoshandiswa renji yekutanga inoenderana.",
+        "properties": [
+          {
+            "title": "Kukosha kudiki",
+            "description": "Mhinduro yepasi (0 kusvika pa4) inoshandirwa rangariro iyi. Siya pasina chinhu kana pasina muganhu wepasi.",
+            "property": "minValue"
+          },
+          {
+            "title": "Kukosha kukuru",
+            "description": "Mhinduro yepamusoro (0 kusvika pa4) inoshandirwa rangariro iyi. Siya pasina chinhu kana pasina muganhu wepamusoro.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Rangariro",
+            "description": "Mhinduro kana zano rinoratidzwa kumudzidzi.",
+            "property": "nudge"
+          },
+          {
+            "title": "Chinongedzo",
+            "description": "Peji rekudzokorora, kana uchida, senode/15 kana URL yakazara.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titolo della cronologia",
-        "description": "Un titolo per la cronologia."
+        "description": "Un titolo per la cronologia.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Descrizione della cronologia",
-        "description": "Testo facoltativo che descrive la cronologia."
+        "description": "Testo facoltativo che descrive la cronologia.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Eventi della cronologia",
-        "description": "Gli eventi nella cronologia"
+        "description": "Gli eventi nella cronologia",
+        "properties": [
+          {
+            "title": "Intestazione dell’evento",
+            "description": "L’intestazione per l’evento.",
+            "property": "heading"
+          },
+          {
+            "title": "Dettagli dell’evento",
+            "description": "Il testo con i dettagli dell’evento.",
+            "property": "details"
+          },
+          {
+            "title": "Immagine dell’evento",
+            "description": "Il percorso dell’immagine.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Testo alternativo dell’immagine dell’evento",
+            "description": "Il testo alternativo dell’immagine (per l’accessibilità).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Colore di accento",
-        "description": "Un colore di accento facoltativo."
+        "description": "Un colore di accento facoltativo.",
+        "property": "accentColor"
       }
     ]
   }

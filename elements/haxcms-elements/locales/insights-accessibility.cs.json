@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontroly uložených stránek a nastavení webu",
   "wcag22Caption": "Kritéria úspěšnosti WCAG 2.2 AA",
   "fileMissing": "Chybí soubor",
-  "fileMissingReason": "Soubor obrázku nebyl na této adrese nalezen. Nahrajte jej v Souborech nebo opravte adresu na stránce."
+  "fileMissingReason": "Soubor obrázku nebyl na této adrese nalezen. Nahrajte jej v Souborech nebo opravte adresu na stránce.",
+  "captionsYoutubeNote": "videí s titulky; zkontrolujte automatické",
+  "captionsNotAsked": "zatím nezjištěno",
+  "noYoutube": "žádná videa na YouTube ke zjištění"
 }

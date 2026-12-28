@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Léiriú na sraithe",
-        "description": "Scaoil comhad .pptx agus tiontaítear go huathoibríoch é ina shraith sleamhnán. Socraítear an réimse go cosán an deck.json a chruthaítear."
+        "description": "Scaoil comhad .pptx agus tiontaítear go huathoibríoch é ina shraith sleamhnán. Socraítear an réimse go cosán an deck.json a chruthaítear.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Insint",
-        "description": "Taifead nó uaslódáil a ndeir tú thar gach sleamhnán, le comhad fotheideal WebVTT roghnach. Fág sleamhnán folamh má mhíníonn sé é féin."
+        "description": "Taifead nó uaslódáil a ndeir tú thar gach sleamhnán, le comhad fotheideal WebVTT roghnach. Fág sleamhnán folamh má mhíníonn sé é féin.",
+        "properties": [
+          {
+            "title": "Sleamhnán",
+            "property": "title"
+          },
+          {
+            "title": "Fuaim",
+            "description": "Taifead anseo é nó uaslódáil mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Comhad fotheideal (WebVTT)",
+            "description": "Roghnach: fotheidil amaithe ó chomhad .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Soicindí ar shleamhnáin gan scéalaíocht",
-        "description": "Cé chomh fada a fhanann sleamhnán gan aon rud taifeadta ar an scáileán nuair a sheinntear an léacht. 10 má fhágtar folamh é."
+        "description": "Cé chomh fada a fhanann sleamhnán gan aon rud taifeadta ar an scáileán nuair a sheinntear an léacht. 10 má fhágtar folamh é.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Leagan amach na scéalaíochta",
         "description": "Cá suíonn seinnteoir na scéalaíochta: faoin sleamhnán, nó lena thaobh ar scáileáin leathana agus ar lánscáileán. Is féidir le foghlaimeoirí é a athrú ó Leagan amach.",
         "options": {
           "below": "Faoin sleamhnán",
           "side": "Le taobh an sleamhnáin"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Aitheantas an deic",
-        "description": "Níl gá leis ach nuair a bhíonn níos mó ná deic amháin ar leathanach, ionas go bhfanann naisc na sleamhnán ar leith"
+        "description": "Níl gá leis ach nuair a bhíonn níos mó ná deic amháin ar leathanach, ionas go bhfanann naisc na sleamhnán ar leith",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Ceadaigh íoslódáil",
-        "description": "Taispeáin cnaipe íoslódála don bhunchomhad PowerPoint i rialuithe an tseinnteora"
+        "description": "Taispeáin cnaipe íoslódála don bhunchomhad PowerPoint i rialuithe an tseinnteora",
+        "property": "downloadable"
       }
     ]
   }

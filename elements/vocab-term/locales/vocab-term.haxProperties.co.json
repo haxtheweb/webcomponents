@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termine",
-        "description": "A parolla o a frase chì i lettori cliccanu per vede a so definizione."
+        "description": "A parolla o a frase chì i lettori cliccanu per vede a so definizione.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definizione",
-        "description": "Definizione affissata quandu si clicca nant'à u termine."
+        "description": "Definizione affissata quandu si clicca nant'à u termine.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Finestra pop-up",
-        "description": "Affissà a definizione in una finestra pop-up invece d'integrata in u testu."
+        "description": "Affissà a definizione in una finestra pop-up invece d'integrata in u testu.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Ligami",
-        "description": "Lista di ligami cumplementarii assuciati à stu termine."
+        "description": "Lista di ligami cumplementarii assuciati à stu termine.",
+        "properties": [
+          {
+            "title": "Titulu di u ligame",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

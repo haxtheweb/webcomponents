@@ -101,5 +101,14 @@
   "result": "Resultaat",
   "noProblems": "Elke gecontroleerde externe link gaf antwoord.",
   "noOutsideToCheck": "Geen externe links om te controleren.",
-  "linkFindingsHint": "Op basis van de links op elke pagina en de adressen van de pagina's van de site"
+  "linkFindingsHint": "Op basis van de links op elke pagina en de adressen van de pagina's van de site",
+  "needsServer": "Heeft een server nodig",
+  "recheckLabel": "Externe links opnieuw controleren",
+  "recheckHelp": "Draait op de achtergrond wanneer iemand die deze site kan bewerken hem opent. Links die werkten en zijn gestopt, verschijnen bij de bel op het dashboard.",
+  "recheckOff": "Nooit",
+  "recheck7": "Elke week",
+  "recheck30": "Elke maand",
+  "recheck90": "Elke 3 maanden",
+  "lastChecked": "Laatst gecontroleerd op {date}",
+  "stoppedOn": "Werkt niet meer sinds {date}"
 }

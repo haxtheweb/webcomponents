@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Bildo",
-        "description": "Aldoni bildon al la atesto."
+        "description": "Aldoni bildon al la atesto.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Plena nomo",
-        "description": "Nomo de la persono, kiu donas la ateston."
+        "description": "Nomo de la persono, kiu donas la ateston.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Posteno aŭ laborpostena titolo",
-        "description": "Posteno aŭ laborpostena titolo de la persono."
+        "description": "Posteno aŭ laborpostena titolo de la persono.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citaĵo",
-        "description": "Citaĵo de la aŭtoro de la atesto."
+        "description": "Citaĵo de la aŭtoro de la atesto.",
+        "slot": ""
+      },
+      {
+        "title": "Steloj",
+        "description": "Steloj donitaj de la persono, de 1 ĝis 5. Lasu malplena por neniuj.",
+        "property": "rating"
+      },
+      {
+        "title": "De kie ĝi venis",
+        "description": "La retejo aŭ gazeto, el kiu venas la citaĵo.",
+        "property": "source"
+      },
+      {
+        "title": "Ligilo al la originalo",
+        "description": "Adreso de la citaĵo tie, kie ĝi unue aperis.",
+        "property": "link"
       }
     ]
   }

@@ -1,0 +1,11 @@
+{
+  "noScans": "Oraindik ez da eskaneatzerik gorde. Eskaneatu gune osoa lehena gordetzeko.",
+  "oneScan": "Lehen eskaneatzea noiz gordea: {date}. Aldaketak beste egun bateko eskaneatze baten ondoren erakusten dira.",
+  "since": "data honetatik: {date}",
+  "noChange": "Aldaketarik ez",
+  "better": "hobeto",
+  "worse": "okerrago",
+  "table": "Gordetako eskaneatze guztiak",
+  "tableRecent": "Gordetako azken {n} eskaneatzeak",
+  "date": "Data"
+}

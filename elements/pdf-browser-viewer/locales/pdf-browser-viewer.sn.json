@@ -6,5 +6,7 @@
   "exitFullScreen": "Buda pachiratidziro chizere",
   "notSupported": "Zvinoita sokunge brouzer yako haina kugadziriswa kuratidza mafaera ePDF. Usanetseke, chete",
   "notSupportedLink": "dzvanya pano kuti utore faera yePDF.",
-  "download": "Tora"
+  "download": "Tora",
+  "opensOutside": "PDF iyi inovhurika papeji rayo pachayo.",
+  "openPdf": "Vhura PDF"
 }

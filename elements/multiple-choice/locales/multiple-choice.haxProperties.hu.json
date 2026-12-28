@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Kérdés",
-        "description": "A kérdés, amelyre a felhasználók válaszolnak."
+        "description": "A kérdés, amelyre a felhasználók válaszolnak.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Véletlen sorrend",
-        "description": "A válaszok dinamikus összekeverése."
+        "description": "A válaszok dinamikus összekeverése.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Egyetlen válasz",
-        "description": "Csak egy válasz engedélyezése."
+        "description": "Csak egy válasz engedélyezése.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Válaszok"
+        "title": "Válaszok",
+        "properties": [
+          {
+            "title": "Válasz",
+            "property": "label"
+          },
+          {
+            "title": "Helyes",
+            "description": "Helyes-e ez a válasz.",
+            "property": "correct"
+          },
+          {
+            "title": "Kép",
+            "description": "A válasszal együtt megjelenő kép.",
+            "property": "image"
+          },
+          {
+            "title": "Kép helyettesítő szövege",
+            "description": "A kép helyettesítő szövege.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Összecsukható",
-        "description": "Jelenítse meg ezt a kérdést megnyíló és bezáródó sorként. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést."
+        "description": "Jelenítse meg ezt a kérdést megnyíló és bezáródó sorként. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Összecsukva induljon",
-        "description": "Összecsukható esetén zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
+        "description": "Összecsukható esetén zárt sorként indul, amely csak a kérdést és az állapotát mutatja.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Értékelési formátum",
-        "description": "OER Schema: az értékelés pontozási formátuma (pl. pont, érdemjegy, százalék, teljesítés)."
+        "description": "OER Schema: az értékelés pontozási formátuma (pl. pont, érdemjegy, százalék, teljesítés).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tanulási cél",
-        "description": "OER Schema: az értékeléshez kapcsolódó tanulási cél."
+        "description": "OER Schema: az értékeléshez kapcsolódó tanulási cél.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "A kvíz neve",
-        "description": "A kvíz neve, amely az elemzőrendszerekben xAPI-azonosításra szolgál."
+        "description": "A kvíz neve, amely az elemzőrendszerekben xAPI-azonosításra szolgál.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurzus",
-        "description": "OER Schema: a kurzus, amelyhez az értékelés készült."
+        "description": "OER Schema: a kurzus, amelyhez az értékelés készült.",
+        "property": "forCourse"
       }
     ]
   }

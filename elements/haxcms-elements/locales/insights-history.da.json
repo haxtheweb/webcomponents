@@ -1,0 +1,11 @@
+{
+  "noScans": "Ingen scanninger gemt endnu. Scan hele webstedet for at gemme den første.",
+  "oneScan": "Første scanning gemt {date}. Ændringer vises efter en scanning en anden dag.",
+  "since": "siden {date}",
+  "noChange": "Ingen ændring",
+  "better": "bedre",
+  "worse": "værre",
+  "table": "Alle gemte scanninger",
+  "tableRecent": "De seneste {n} gemte scanninger",
+  "date": "Dato"
+}

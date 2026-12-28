@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Afbeeldingengalerij",
-    "description": "Een galerij die afbeeldingen toont als raster, metselwerk of diavoorstelling."
+    "description": "Een galerij die afbeeldingen toont als raster, masonry, volledige rijen of diavoorstelling."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Weergavemodus",
         "description": "Hoe de afbeeldingen in de galerij worden getoond.",
         "options": {
           "grid": "Raster",
           "masonry": "Metselwerk",
+          "rows": "Volledige rijen",
           "gallery": "Galerij"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Actieve index",
-        "description": "Index van de actieve afbeelding waarmee de galerijmodus begint."
+        "description": "Index van de actieve afbeelding waarmee de galerijmodus begint.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Afbeeldingen",
-        "description": "De afbeeldingen in de galerij. Wordt hier niet bewerkt: het paginaoverzicht gebruikt het om te weten welke blokken erin kunnen worden neergezet."
+        "description": "De afbeeldingen in de galerij. Wordt hier niet bewerkt: het paginaoverzicht gebruikt het om te weten welke blokken erin kunnen worden neergezet.",
+        "slot": ""
       }
     ]
   }

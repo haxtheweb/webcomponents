@@ -87,5 +87,13 @@
   "remindersText": "提醒 {days} 日呒没动过个页面。",
   "remindersTextYear": "提醒一年呒没动过个页面。",
   "timelineDatesHint": "根据每只页面啥辰光做个搭最后一趟改个",
-  "noDatedChanges": "还呒没带日期个改动"
+  "noDatedChanges": "还呒没带日期个改动",
+  "needsServer": "需要服务器",
+  "remindersHelp": "发布个页面有介许多辰光呒没保存，工作台浪个铃会告诉侬。",
+  "remindLabel": "下头辰光里呒没保存个页面要提醒我",
+  "remindOff": "从来勿要",
+  "remind90": "3 个月",
+  "remind180": "6 个月",
+  "remind365": "一年",
+  "remind730": "2 年"
 }

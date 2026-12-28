@@ -21,5 +21,6 @@
   "demoSaved": "Echekwala {region} na ngosi a. Ọ dịghị ihe e zipụrụ.",
   "saveFailed": "Echekwaghị {region}: {reason}",
   "nameRequired": "Ọdịnaya ọ bụla chọrọ aha.",
-  "hiddenUnreadable": "enweghị ike ịgụ ọdịnaya peeji a anaghị egosi iji debe ọnọdụ ya"
+  "hiddenUnreadable": "enweghị ike ịgụ ọdịnaya peeji a anaghị egosi iji debe ọnọdụ ya",
+  "noConnection": "enweghị ike iru sava. Lelee njikọ gị, wee chekwaa ọzọ."
 }

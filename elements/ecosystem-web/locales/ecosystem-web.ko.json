@@ -37,6 +37,7 @@
   "schema": "스키마 계약",
   "rel": "관계",
   "dragHint": "드래그하여 이동 · 핀치 또는 Ctrl + 스크롤로 확대/축소",
+  "tileKeys": "화살표 키로 타일 사이를 이동합니다",
   "prerelease": "사전 출시",
   "planned": "계획됨",
   "gap": "공백",

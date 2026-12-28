@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Iddoo daldalaa",
+    "description": "Teessoo, geessituu kallattii fi kaartaa. Kutaa Bal'ina daldalaa hordofa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Mata duree",
+        "description": "Teessoo gubbaatti agarsiifama.",
+        "property": "heading"
+      },
+      {
+        "title": "Kaartaa hin galchin",
+        "description": "Teessoo fi kallattii qofa agarsiisi.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

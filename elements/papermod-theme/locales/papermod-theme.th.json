@@ -8,5 +8,18 @@
   "search": "ค้นหา",
   "toggleDarkMode": "สลับโหมดมืด",
   "pageNavigation": "การนำทางหน้า",
-  "lastUpdated": "อัปเดตล่าสุด"
+  "lastUpdated": "อัปเดตล่าสุด",
+  "viewFullPhoto": "ดูรูปภาพขนาดเต็ม",
+  "moreFrom": "เพิ่มเติมจาก {title}",
+  "filterLinks": "กรองลิงก์",
+  "noMatches": "ไม่มีลิงก์ที่ตรงกัน",
+  "slideLeft": "สไลด์ก่อนหน้า",
+  "slideRight": "สไลด์ถัดไป",
+  "slideUp": "ขึ้นหนึ่งระดับ",
+  "slideDown": "ลงหนึ่งระดับ",
+  "slideCount": "สไลด์ {at} จาก {of}",
+  "linkedFrom": "ลิงก์มาจาก",
+  "linksTo": "ลิงก์ไปยัง",
+  "noLinks": "ยังไม่มีอะไร",
+  "connections": "ความเชื่อมโยง"
 }

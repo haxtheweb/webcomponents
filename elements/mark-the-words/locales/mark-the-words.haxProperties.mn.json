@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Асуулт",
-        "description": "Хэрэглэгчдийн хариулах асуулт."
+        "description": "Хэрэглэгчдийн хариулах асуулт.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Өгүүлбэр",
-        "description": "Үг тэмдэглэх харилцан үйлдэл болгон хөрвүүлэх өгүүлбэр."
+        "description": "Үг тэмдэглэх харилцан үйлдэл болгон хөрвүүлэх өгүүлбэр.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Хариултууд"
+        "title": "Хариултууд",
+        "properties": [
+          {
+            "title": "Зөв",
+            "description": "Энэ зөв үү",
+            "property": "correct"
+          },
+          {
+            "title": "Хариулт",
+            "property": "label"
+          },
+          {
+            "title": "Санал хүсэлт, сонгосон үед",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Санал хүсэлт, сонгоогүй үед",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Эвхэгдэх",
-        "description": "Энэ асуултыг нээгдэж, хаагддаг мөр хэлбэрээр харуулна. Нэгийг нь нээхэд хажууд байгаа бусад эвхэгдэх асуултууд хаагдана."
+        "description": "Энэ асуултыг нээгдэж, хаагддаг мөр хэлбэрээр харуулна. Нэгийг нь нээхэд хажууд байгаа бусад эвхэгдэх асуултууд хаагдана.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Эвхсэн байдлаар эхлэх",
-        "description": "Эвхэгдэх үед зөвхөн асуулт болон түүний төлөвийг харуулсан хаалттай мөр байдлаар эхэлнэ."
+        "description": "Эвхэгдэх үед зөвхөн асуулт болон түүний төлөвийг харуулсан хаалттай мөр байдлаар эхэлнэ.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Дүгнэх хэлбэр",
-        "description": "OER Schema: энэ үнэлгээний дүгнэх хэлбэр (жишээ нь оноо, үсэг, хувь, гүйцэтгэл)."
+        "description": "OER Schema: энэ үнэлгээний дүгнэх хэлбэр (жишээ нь оноо, үсэг, хувь, гүйцэтгэл).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Сургалтын зорилт",
-        "description": "OER Schema: энэ үнэлгээтэй холбоотой сургалтын зорилт."
+        "description": "OER Schema: энэ үнэлгээтэй холбоотой сургалтын зорилт.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Шалгалтын нэр",
-        "description": "xAPI-д суурилсан орчинд энэ зүйлийг танихад ашиглахаар дамжуулах шалгалтын нэр"
+        "description": "xAPI-д суурилсан орчинд энэ зүйлийг танихад ашиглахаар дамжуулах шалгалтын нэр",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Хичээл",
-        "description": "OER Schema: энэ үнэлгээг зориулсан хичээл."
+        "description": "OER Schema: энэ үнэлгээг зориулсан хичээл.",
+        "property": "forCourse"
       }
     ]
   }

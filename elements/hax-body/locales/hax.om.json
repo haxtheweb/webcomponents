@@ -152,6 +152,8 @@
   "typeForQuickActions": "Gochaalee ariifataa argachuuf '/' barreessi",
   "addBlockHere": "Kutaa asitti dabali (/)",
   "leaveEditingHint": "Gulaaluu. Tab barreeffama gara keessaatti galcha. Bakka gulaallii keessaa ba'uuf, Escape tuqi, achiis Tab.",
+  "blockAdded": "{block} dabalameera",
+  "blocksAdded": "Blokiiwwan dabalaman: {count}",
   "uploadSuccessful": "Ol fe'iinsi milkaa'eera!",
   "cantHandleLinkType": "Dhiifama, HAX gosa liinkii sana akkamitti akka qabatu ammallee hin beeku.",
   "pickHowToPresent": "{type} kana akkamitti akka dhiyeessitu fili",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Moodeelli \"{title}\" faayilii 1 waliin olkaa'ameera ({where})",
   "templateSavedInWithFiles": "Moodeelli \"{title}\" faayilii {count} waliin olkaa'ameera ({where})",
   "templateSavedInWithoutFiles": "Moodeelli \"{title}\" olkaa'ameera ({where}), garuu faayiloonni isaa hin olkaa'amne: {message}",
-  "uploadTooLarge": "faayiliin {size} MB dha, marsariitiin kun immoo faayiloota hanga {max} MB fudhata"
+  "uploadTooLarge": "faayiliin {size} MB dha, marsariitiin kun immoo faayiloota hanga {max} MB fudhata",
+  "whatShouldHappenWithImages": "Fakkiiwwan kanneen maal haa taanu?",
+  "imagesDropCancelled": "Fakkiiwwan gara faayiloota marsariitii keetiitti ol fe'amaniiru garuu fuula irra hin kaa'amne.",
+  "noBlocksMatch": "Blokiin \"{text}\" wajjin walsimu hin jiru",
+  "blocksShown": "Blokiiwwan agarsiifaman: {count}",
+  "openFolderTitle": "Foldara bani",
+  "openFolder": "Foldara {name} bani",
+  "folderEmpty": "Foldarri kun duwwaa dha. Faayiloota asitti ol fe'uuf gubbaatti gad dhiisi.",
+  "folderFiles": "Faayiloota {n}",
+  "uploadToFolder": "Gara foldaraatti ol fe'i"
 }

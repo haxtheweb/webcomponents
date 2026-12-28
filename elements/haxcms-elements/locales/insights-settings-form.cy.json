@@ -1,0 +1,9 @@
+{
+  "save": "Cadw",
+  "saving": "Yn cadw…",
+  "useDefaults": "Defnyddio'r rhagosodiadau",
+  "saved": "Wedi'i gadw",
+  "saveFailed": "Doedd dim modd cadw'r gosodiadau hyn.",
+  "wholeNumber": "{label}: rhif cyfan o {min} i {max}",
+  "daysOption": "{n} diwrnod"
+}

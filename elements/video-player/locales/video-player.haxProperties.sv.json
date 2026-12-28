@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Källa",
-        "description": "URL för det här mediet."
+        "description": "URL för det här mediet.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titel",
-        "description": "Titel som visas under videon."
+        "description": "Titel som visas under videon.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Affischbild",
-        "description": "URL till affischbild."
+        "description": "URL till affischbild.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Undertexter",
+        "description": "URL till undertextfilen. Om du vill lägga till fler språk, töm det här fältet, välj videon igen och ange alla filer under textspår.",
+        "property": "track"
+      },
+      {
         "title": "Textspår",
-        "description": "Undertexter för hörselskadade, översättningstexter, beskrivningar och andra textspår för videon."
+        "description": "Undertexter för hörselskadade, översättningstexter, beskrivningar och andra textspår för videon.",
+        "properties": [
+          {
+            "title": "Spårfil",
+            "description": "URL för spårfilen (WebVTT-format).",
+            "property": "src"
+          },
+          {
+            "title": "Etikett",
+            "description": "Etikett för spåret (t.ex. 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Språkkod",
+            "description": "Språkkod med två bokstäver (t.ex. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Spårtyp",
+            "description": "Typ av textspår.",
+            "options": {
+              "subtitles": "Översättningstexter",
+              "captions": "Undertexter",
+              "descriptions": "Beskrivningar",
+              "chapters": "Kapitel",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Starttid",
-        "description": "Starta videon vid en specifik tidpunkt (sekunder)."
+        "description": "Starta videon vid en specifik tidpunkt (sekunder).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Sluttid",
-        "description": "Avsluta videon vid en specifik tidpunkt (sekunder), kräver en starttid."
+        "description": "Avsluta videon vid en specifik tidpunkt (sekunder), kräver en starttid.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Aktivera inlärningsläge",
-        "description": "Inaktiverar snabbspolning framåt och bakåt."
+        "description": "Inaktiverar snabbspolning framåt och bakåt.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Ta bort knappen Öppna på YouTube",
-        "description": "Tar bort knappen för att öppna videon på YouTube."
+        "description": "Tar bort knappen för att öppna videon på YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Inkludera en delningslänk?",
-        "description": "Ger en länk för att dela videon."
+        "description": "Ger en länk för att dela videon.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Dölj tidsstämplar",
-        "description": "Dölj tidsstämplarna i transkriptionen."
+        "description": "Dölj tidsstämplarna i transkriptionen.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Dölj transkription",
-        "description": "Dölj transkriptionen som standard."
+        "description": "Dölj transkriptionen som standard.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Syntolkningsspår",
-        "description": "URL till ett syntolkningsspår (MP3-fil) som berättar om visuella element."
+        "description": "URL till ett syntolkningsspår (MP3-fil) som berättar om visuella element.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Accentfärg",
-        "description": "(föråldrad) Välj spelarens accentfärg."
+        "description": "(föråldrad) Välj spelarens accentfärg.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Anger om CORS ska användas.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Tillåt uppspelning i bakgrunden",
-        "description": "Fortsätt spela när webbläsarfliken tappar fokus."
+        "description": "Fortsätt spela när webbläsarfliken tappar fokus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Mörkt tema för transkription",
-        "description": "Aktivera mörkt tema för transkriptionen."
+        "description": "Aktivera mörkt tema för transkriptionen.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Inaktivera interaktivitet",
-        "description": "Inaktivera interaktivt läge som gör transkriptionen klickbar."
+        "description": "Inaktivera interaktivt läge som gör transkriptionen klickbar.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Språk",
-        "description": "Mediets språk."
+        "description": "Mediets språk.",
+        "property": "lang"
       }
     ]
   }

@@ -8,5 +8,18 @@
   "search": "ፈልግ",
   "toggleDarkMode": "ጨለማ ሁነታን ቀያይር",
   "pageNavigation": "የገጽ አሰሳ",
-  "lastUpdated": "ለመጨረሻ ጊዜ የተዘመነው"
+  "lastUpdated": "ለመጨረሻ ጊዜ የተዘመነው",
+  "viewFullPhoto": "ሙሉውን ፎቶ ተመልከት",
+  "moreFrom": "ተጨማሪ ከ{title}",
+  "filterLinks": "አገናኞችን አጣራ",
+  "noMatches": "የሚዛመዱ አገናኞች የሉም።",
+  "slideLeft": "ቀዳሚ ስላይድ",
+  "slideRight": "ቀጣይ ስላይድ",
+  "slideUp": "አንድ ደረጃ ወደ ላይ",
+  "slideDown": "አንድ ደረጃ ወደ ታች",
+  "slideCount": "ስላይድ {at} ከ{of}",
+  "linkedFrom": "ወደዚህ የሚያገናኙ",
+  "linksTo": "የሚያገናኘው ወደ",
+  "noLinks": "ገና ምንም የለም።",
+  "connections": "ግንኙነቶች"
 }

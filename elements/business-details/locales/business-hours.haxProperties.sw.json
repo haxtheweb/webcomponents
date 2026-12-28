@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Saa za biashara",
+    "description": "Iwapo imefunguliwa sasa, na ratiba ya wiki. Hufuata kizuizi cha Maelezo ya biashara."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kichwa",
+        "description": "Huonyeshwa juu ya saa za kazi.",
+        "property": "heading"
+      },
+      {
+        "title": "Wazi au imefungwa sasa tu",
+        "description": "Usionyeshe ratiba ya wiki.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

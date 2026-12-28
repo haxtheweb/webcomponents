@@ -188,5 +188,7 @@
   "selectedOnSave": "ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ, ಉಳಿಸಿದಾಗ ಅನ್ವಯವಾಗುತ್ತದೆ",
   "nothingAtAddressBefore": "ಈ ವಿಳಾಸದಲ್ಲಿ ಯಾವುದೇ ಸೈಟ್ ಅಥವಾ ಪುಟ ಇಲ್ಲ:",
   "nothingAtAddressAfter": ". ಅದು ತಪ್ಪಾಗಿ ಟೈಪ್ ಆಗಿರಬಹುದು, ಅಥವಾ ಸೈಟ್ ಆರ್ಕೈವ್ ಆಗಿರಬಹುದು. ನಿಮ್ಮ ಸೈಟ್‌ಗಳು ಕೆಳಗಿವೆ.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "ಸೈಟ್‌ನ ವಿಳಾಸವನ್ನು ಬದಲಾಯಿಸಿ…",
+  "changeASiteAddressName": "ಸೈಟ್‌ನ ವಿಳಾಸವನ್ನು ಬದಲಾಯಿಸಿ"
 }

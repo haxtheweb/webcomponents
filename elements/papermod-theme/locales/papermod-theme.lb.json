@@ -8,5 +8,18 @@
   "search": "Sichen",
   "toggleDarkMode": "Donkele Modus ëmschalten",
   "pageNavigation": "Säitennavigatioun",
-  "lastUpdated": "Lescht aktualiséiert"
+  "lastUpdated": "Lescht aktualiséiert",
+  "viewFullPhoto": "Ganz Foto weisen",
+  "moreFrom": "Méi vu(n) {title}",
+  "filterLinks": "Linke filteren",
+  "noMatches": "Kee Link passt.",
+  "slideLeft": "Viregt Dia",
+  "slideRight": "Nächst Dia",
+  "slideUp": "Een Niveau erop",
+  "slideDown": "Een Niveau erof",
+  "slideCount": "Dia {at} vun {of}",
+  "linkedFrom": "Verlinkt vun",
+  "linksTo": "Verlinkt op",
+  "noLinks": "Nach näischt.",
+  "connections": "Verbindungen"
 }

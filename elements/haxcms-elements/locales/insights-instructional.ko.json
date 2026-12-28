@@ -59,8 +59,20 @@
   "showFewer": "간략히 표시",
   "comingSoon": "곧 제공 예정",
   "thresholds": "기준값",
-  "thresholdsTitle": "기준값은 현재 고정되어 있습니다.",
+  "thresholdsTitle": "너무 길거나, 빈약하거나, 오래된 것의 기준",
   "thresholdsInUse": "텍스트 벽은 제목당 단락이 {perHeading}개를 넘는 경우, 긴 페이지는 단락이 {longPage}개 이상인 경우, 내용이 적은 페이지는 {thinWords}단어 미만인 경우입니다.",
   "thresholdsBody": "앞으로 사이트별로 조정할 수 있게 됩니다.",
-  "noWeeks": "주 단위로 이름 붙은 섹션이 없습니다."
+  "noWeeks": "주 단위로 이름 붙은 섹션이 없습니다.",
+  "needsServer": "서버 필요",
+  "changeThresholds": "변경",
+  "perHeadingLabel": "제목당 단락 수",
+  "perHeadingHelp": "이보다 많으면 글이 빽빽한 벽이 됩니다",
+  "longPageLabel": "긴 페이지의 단락 수",
+  "longPageHelp": "이 수 이상",
+  "thinLabel": "빈약한 페이지의 단어 수",
+  "thinHelp": "이 수 미만",
+  "oldLabel": "페이지를 오래된 것으로 보는 연수",
+  "oldHelp": "최신성에 사용됨",
+  "veryOldLabel": "페이지를 매우 오래된 것으로 보는 연수",
+  "veryOldHelp": "'오래됨' 기준보다 짧을 수 없음"
 }

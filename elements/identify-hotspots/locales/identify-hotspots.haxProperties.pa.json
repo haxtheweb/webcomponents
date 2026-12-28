@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "ਚਿੱਤਰ",
-        "description": "ਉਹ ਤਸਵੀਰ ਜਿਸ ਵਿੱਚ ਸਿੱਖਣ ਵਾਲੇ ਖੋਜਦੇ ਹਨ।"
+        "description": "ਉਹ ਤਸਵੀਰ ਜਿਸ ਵਿੱਚ ਸਿੱਖਣ ਵਾਲੇ ਖੋਜਦੇ ਹਨ।",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "ਵਿਕਲਪਿਕ ਟੈਕਸਟ",
-        "description": "ਉਨ੍ਹਾਂ ਲੋਕਾਂ ਲਈ ਤਸਵੀਰ ਦਾ ਵਰਣਨ ਜੋ ਇਸਨੂੰ ਨਹੀਂ ਦੇਖ ਸਕਦੇ। ਇਹ ਕਦੇ ਸਿਰਲੇਖ ਵਜੋਂ ਨਹੀਂ ਦਿਖਦਾ।"
+        "description": "ਉਨ੍ਹਾਂ ਲੋਕਾਂ ਲਈ ਤਸਵੀਰ ਦਾ ਵਰਣਨ ਜੋ ਇਸਨੂੰ ਨਹੀਂ ਦੇਖ ਸਕਦੇ। ਇਹ ਕਦੇ ਸਿਰਲੇਖ ਵਜੋਂ ਨਹੀਂ ਦਿਖਦਾ।",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "ਸਿਰਲੇਖ",
-        "description": "ਤਸਵੀਰ ਦੇ ਉੱਪਰ ਦਿਖਣ ਵਾਲਾ ਛੋਟਾ ਸਿਰਲੇਖ।"
+        "description": "ਤਸਵੀਰ ਦੇ ਉੱਪਰ ਦਿਖਣ ਵਾਲਾ ਛੋਟਾ ਸਿਰਲੇਖ।",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "ਸਵਾਲ",
-        "description": "ਸਿੱਖਣ ਵਾਲਿਆਂ ਨੂੰ ਤਸਵੀਰ ਵਿੱਚ ਕੀ ਲੱਭਣ ਲਈ ਕਿਹਾ ਜਾਂਦਾ ਹੈ।"
+        "description": "ਸਿੱਖਣ ਵਾਲਿਆਂ ਨੂੰ ਤਸਵੀਰ ਵਿੱਚ ਕੀ ਲੱਭਣ ਲਈ ਕਿਹਾ ਜਾਂਦਾ ਹੈ।",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "ਜਵਾਬ",
-        "description": "ਹਰ ਜਵਾਬ ਤਸਵੀਰ ਤੇ ਇੱਕ ਨਾਮ ਵਾਲਾ ਅੰਡਾਕਾਰ ਹੈ। ਥਾਂ ਅਤੇ ਆਕਾਰ ਤਸਵੀਰ ਦੇ ਪ੍ਰਤੀਸ਼ਤ ਹਨ, ਇਸਦੇ ਉੱਪਰਲੇ ਖੱਬੇ ਕੋਨੇ ਤੋਂ ਮਾਪੇ। ਸੋਧ ਦੌਰਾਨ, ਹਰ ਜਵਾਬ ਦੀ ਰੂਪਰੇਖਾ ਤਸਵੀਰ ਤੇ ਦਿਖਦੀ ਹੈ।"
+        "description": "ਹਰ ਜਵਾਬ ਤਸਵੀਰ ਤੇ ਇੱਕ ਨਾਮ ਵਾਲਾ ਅੰਡਾਕਾਰ ਹੈ। ਥਾਂ ਅਤੇ ਆਕਾਰ ਤਸਵੀਰ ਦੇ ਪ੍ਰਤੀਸ਼ਤ ਹਨ, ਇਸਦੇ ਉੱਪਰਲੇ ਖੱਬੇ ਕੋਨੇ ਤੋਂ ਮਾਪੇ। ਸੋਧ ਦੌਰਾਨ, ਹਰ ਜਵਾਬ ਦੀ ਰੂਪਰੇਖਾ ਤਸਵੀਰ ਤੇ ਦਿਖਦੀ ਹੈ।",
+        "properties": [
+          {
+            "title": "ਨਾਮ",
+            "description": "ਜਦੋਂ ਸਿੱਖਣ ਵਾਲਾ ਇਹ ਖੇਤਰ ਲੱਭਦਾ ਜਾਂ ਚੁਣਦਾ ਹੈ ਤਾਂ ਐਲਾਨ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।",
+            "property": "label"
+          },
+          {
+            "title": "ਖੱਬੇ (%)",
+            "description": "ਖੇਤਰ ਦਾ ਖੱਬਾ ਕਿਨਾਰਾ।",
+            "property": "x"
+          },
+          {
+            "title": "ਉੱਪਰ (%)",
+            "description": "ਖੇਤਰ ਦਾ ਉੱਪਰਲਾ ਕਿਨਾਰਾ।",
+            "property": "y"
+          },
+          {
+            "title": "ਚੌੜਾਈ (%)",
+            "description": "ਖੇਤਰ ਕਿੰਨਾ ਚੌੜਾ ਹੈ।",
+            "property": "width"
+          },
+          {
+            "title": "ਉਚਾਈ (%)",
+            "description": "ਖੇਤਰ ਕਿੰਨਾ ਉੱਚਾ ਹੈ।",
+            "property": "height"
+          },
+          {
+            "title": "ਲੱਭਣ ਵਾਲਾ ਹੌਟਸਪੌਟ",
+            "description": "ਚਾਲੂ: ਸਿੱਖਣ ਵਾਲਿਆਂ ਨੂੰ ਇਹ ਖੇਤਰ ਲੱਭਣਾ ਪਵੇਗਾ। ਬੰਦ: ਨਾਮ ਵਾਲਾ ਭੁਲੇਖਾ, ਜੋ ਗ਼ਲਤੀ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ।",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "ਕੋਸ਼ਿਸ਼ਾਂ",
-        "description": "ਸਿੱਖਣ ਵਾਲਾ ਕਿੰਨੀ ਵਾਰ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦਾ ਹੈ। 0 ਦਾ ਮਤਲਬ ਬੇਅੰਤ।"
+        "description": "ਸਿੱਖਣ ਵਾਲਾ ਕਿੰਨੀ ਵਾਰ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦਾ ਹੈ। 0 ਦਾ ਮਤਲਬ ਬੇਅੰਤ।",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "ਮਨਜ਼ੂਰ ਖੁੰਝਾਂ",
-        "description": "ਕਿੰਨੀਆਂ ਖੁੰਝਾਂ ਕੋਸ਼ਿਸ਼ ਖਤਮ ਕਰਦੀਆਂ ਹਨ। 0 ਦਾ ਮਤਲਬ ਬੇਅੰਤ, ਅਤੇ ਸਿੱਖਣ ਵਾਲਿਆਂ ਨੂੰ ਖਤਮ ਕਰੋ ਬਟਨ ਮਿਲਦਾ ਹੈ।"
+        "description": "ਕਿੰਨੀਆਂ ਖੁੰਝਾਂ ਕੋਸ਼ਿਸ਼ ਖਤਮ ਕਰਦੀਆਂ ਹਨ। 0 ਦਾ ਮਤਲਬ ਬੇਅੰਤ, ਅਤੇ ਸਿੱਖਣ ਵਾਲਿਆਂ ਨੂੰ ਖਤਮ ਕਰੋ ਬਟਨ ਮਿਲਦਾ ਹੈ।",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "ਸਮੇਟਣਯੋਗ",
-        "description": "ਇਸ ਸਵਾਲ ਨੂੰ ਖੁੱਲ੍ਹਣ ਅਤੇ ਬੰਦ ਹੋਣ ਵਾਲੀ ਕਤਾਰ ਵਜੋਂ ਦਿਖਾਓ। ਇੱਕ ਖੋਲ੍ਹਣ ਤੇ ਨਾਲ ਦੇ ਹੋਰ ਸਮੇਟਣਯੋਗ ਸਵਾਲ ਬੰਦ ਹੋ ਜਾਂਦੇ ਹਨ।"
+        "description": "ਇਸ ਸਵਾਲ ਨੂੰ ਖੁੱਲ੍ਹਣ ਅਤੇ ਬੰਦ ਹੋਣ ਵਾਲੀ ਕਤਾਰ ਵਜੋਂ ਦਿਖਾਓ। ਇੱਕ ਖੋਲ੍ਹਣ ਤੇ ਨਾਲ ਦੇ ਹੋਰ ਸਮੇਟਣਯੋਗ ਸਵਾਲ ਬੰਦ ਹੋ ਜਾਂਦੇ ਹਨ।",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ਸਮੇਟਿਆ ਸ਼ੁਰੂ ਕਰੋ",
-        "description": "ਸਮੇਟਣਯੋਗ ਹੋਣ ਤੇ, ਬੰਦ ਕਤਾਰ ਵਜੋਂ ਸ਼ੁਰੂ ਕਰੋ ਜੋ ਸਿਰਫ਼ ਸਵਾਲ ਅਤੇ ਉਸਦੀ ਸਥਿਤੀ ਦਿਖਾਉਂਦੀ ਹੈ।"
+        "description": "ਸਮੇਟਣਯੋਗ ਹੋਣ ਤੇ, ਬੰਦ ਕਤਾਰ ਵਜੋਂ ਸ਼ੁਰੂ ਕਰੋ ਜੋ ਸਿਰਫ਼ ਸਵਾਲ ਅਤੇ ਉਸਦੀ ਸਥਿਤੀ ਦਿਖਾਉਂਦੀ ਹੈ।",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "ਗ੍ਰੇਡਿੰਗ ਫਾਰਮੈਟ",
-        "description": "OER Schema: ਇਸ ਮੁਲਾਂਕਣ ਲਈ ਗ੍ਰੇਡਿੰਗ ਫਾਰਮੈਟ (ਜਿਵੇਂ ਅੰਕ, ਅੱਖਰ, ਪ੍ਰਤੀਸ਼ਤ, ਪੂਰਤੀ)।"
+        "description": "OER Schema: ਇਸ ਮੁਲਾਂਕਣ ਲਈ ਗ੍ਰੇਡਿੰਗ ਫਾਰਮੈਟ (ਜਿਵੇਂ ਅੰਕ, ਅੱਖਰ, ਪ੍ਰਤੀਸ਼ਤ, ਪੂਰਤੀ)।",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "ਸਿੱਖਣ ਦਾ ਉਦੇਸ਼",
-        "description": "OER Schema: ਇਸ ਮੁਲਾਂਕਣ ਨਾਲ ਜੁੜਿਆ ਸਿੱਖਣ ਦਾ ਉਦੇਸ਼।"
+        "description": "OER Schema: ਇਸ ਮੁਲਾਂਕਣ ਨਾਲ ਜੁੜਿਆ ਸਿੱਖਣ ਦਾ ਉਦੇਸ਼।",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ਕੁਇਜ਼ ਦਾ ਨਾਮ",
-        "description": "xAPI ਆਧਾਰਿਤ ਵਾਤਾਵਰਣਾਂ ਵਿੱਚ ਇਸ ਆਈਟਮ ਦੀ ਪਛਾਣ ਲਈ ਦਿੱਤਾ ਕੁਇਜ਼ ਨਾਮ"
+        "description": "xAPI ਆਧਾਰਿਤ ਵਾਤਾਵਰਣਾਂ ਵਿੱਚ ਇਸ ਆਈਟਮ ਦੀ ਪਛਾਣ ਲਈ ਦਿੱਤਾ ਕੁਇਜ਼ ਨਾਮ",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ਕੋਰਸ",
-        "description": "OER Schema: ਉਹ ਕੋਰਸ ਜਿਸ ਲਈ ਇਹ ਮੁਲਾਂਕਣ ਹੈ।"
+        "description": "OER Schema: ਉਹ ਕੋਰਸ ਜਿਸ ਲਈ ਇਹ ਮੁਲਾਂਕਣ ਹੈ।",
+        "property": "forCourse"
       }
     ]
   }

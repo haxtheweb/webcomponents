@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Titel",
-        "description": "De titel of fraach toand boppe it krúswurd."
+        "description": "De titel of fraach toand boppe it krúswurd.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Wurden",
-        "description": "Elk wurd en syn omskriuwing. It rooster wurdt generearre út dizze list: it langste wurd wurdt earst pleatst en de oaren krúse it op dielde letters."
+        "description": "Elk wurd en syn omskriuwing. It rooster wurdt generearre út dizze list: it langste wurd wurdt earst pleatst en de oaren krúse it op dielde letters.",
+        "properties": [
+          {
+            "title": "Wurd",
+            "description": "It antwurd. Spaasjes en lêstekens wurde út it roaster weilitten.",
+            "property": "label"
+          },
+          {
+            "title": "Oanwizing",
+            "description": "Wat learlingen lêze om it wurd te rieden.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pogingen",
-        "description": "Hoefolle kear in learling kontrolearje kin. 0 betsjut ûnbeheind."
+        "description": "Hoefolle kear in learling kontrolearje kin. 0 betsjut ûnbeheind.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Aksintkleur",
-        "description": "Opsjonele kleur foar it kopteksttsjip, it aktive wurd en de aksjeknoppen."
+        "description": "Opsjonele kleur foar it kopteksttsjip, it aktive wurd en de aksjeknoppen.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Ynklapber",
-        "description": "Dit krúswurd sjen litte as in rige dy't iepen en ticht giet. As jo der ien iepenje, slute de oare ynklapbere fragen dêrneist."
+        "description": "Dit krúswurd sjen litte as in rige dy't iepen en ticht giet. As jo der ien iepenje, slute de oare ynklapbere fragen dêrneist.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ynklapt begjinne",
-        "description": "As it ynklapber is, begjinne as in sletten rige dy't allinnich de titel en de status toant."
+        "description": "As it ynklapber is, begjinne as in sletten rige dy't allinnich de titel en de status toant.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Beoardielingsformaat",
-        "description": "OER Schema: beoardielingsformaat foar dizze toetsing (bgl. punten, letter, persintaazje, foltôging)."
+        "description": "OER Schema: beoardielingsformaat foar dizze toetsing (bgl. punten, letter, persintaazje, foltôging).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leardoel",
-        "description": "OER Schema: leardoel dat by dizze toetsing heart."
+        "description": "OER Schema: leardoel dat by dizze toetsing heart.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Namme fan de kwis",
-        "description": "Kwisnamme dy't brûkt wurdt foar xAPI-identifikaasje yn analysesystemen."
+        "description": "Kwisnamme dy't brûkt wurdt foar xAPI-identifikaasje yn analysesystemen.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus dêr't dizze toetsing foar bedoeld is."
+        "description": "OER Schema: kursus dêr't dizze toetsing foar bedoeld is.",
+        "property": "forCourse"
       }
     ]
   }

@@ -21,5 +21,6 @@
   "demoSaved": "{region} išsaugota šioje demonstracijoje. Niekas nesiunčiama.",
   "saveFailed": "{region} neišsaugota: {reason}",
   "nameRequired": "Kiekvienam turinio elementui reikia pavadinimo.",
-  "hiddenUnreadable": "turinio, kurio šis puslapis nerodo, nepavyko perskaityti, kad būtų išlaikyta jo vieta"
+  "hiddenUnreadable": "turinio, kurio šis puslapis nerodo, nepavyko perskaityti, kad būtų išlaikyta jo vieta",
+  "noConnection": "nepavyko pasiekti serverio. Patikrinkite ryšį ir išsaugokite dar kartą."
 }

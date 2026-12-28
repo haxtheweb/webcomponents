@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ebe azụmahịa dị",
+    "description": "Adreesị, njikọ ntuziaka ụzọ na maapụ. Na-eso ngọngọ Nkọwa azụmahịa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isiokwu",
+        "description": "A na-egosi ya n'elu adreesị.",
+        "property": "heading"
+      },
+      {
+        "title": "Hapụ maapụ",
+        "description": "Gosi naanị adreesị na ntuziaka ụzọ.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

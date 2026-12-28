@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "بيان مجموعة الشرائح",
-        "description": "أفلت ملف .pptx وسيُحوَّل تلقائيًا إلى مجموعة شرائح. يُضبط الحقل على مسار deck.json الناتج."
+        "description": "أفلت ملف .pptx وسيُحوَّل تلقائيًا إلى مجموعة شرائح. يُضبط الحقل على مسار deck.json الناتج.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "السرد الصوتي",
-        "description": "سجّل أو ارفع ما تقوله على كل شريحة، مع ملف ترجمة WebVTT اختياري. اترك الشريحة فارغة إذا كانت تشرح نفسها."
+        "description": "سجّل أو ارفع ما تقوله على كل شريحة، مع ملف ترجمة WebVTT اختياري. اترك الشريحة فارغة إذا كانت تشرح نفسها.",
+        "properties": [
+          {
+            "title": "شريحة",
+            "property": "title"
+          },
+          {
+            "title": "الصوت",
+            "description": "سجّله هنا أو ارفع ملف mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "ملف الترجمة المصاحبة (WebVTT)",
+            "description": "اختياري: ترجمة مصاحبة موقوتة من ملف ‎.vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "الثواني على الشرائح بدون تعليق صوتي",
-        "description": "المدة التي تبقى فيها الشريحة غير المسجّلة معروضة عند تشغيل المحاضرة. 10 إذا تُرك فارغًا."
+        "description": "المدة التي تبقى فيها الشريحة غير المسجّلة معروضة عند تشغيل المحاضرة. 10 إذا تُرك فارغًا.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "تخطيط التعليق الصوتي",
         "description": "مكان مشغل التعليق الصوتي: أسفل الشريحة، أو بجانبها على الشاشات العريضة وفي ملء الشاشة. يمكن للمتعلمين تغييره من التخطيط.",
         "options": {
           "below": "أسفل الشريحة",
           "side": "بجانب الشريحة"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "معرّف العرض",
-        "description": "مطلوب فقط عندما تحتوي الصفحة على أكثر من عرض شرائح، لتبقى روابط الشرائح مميزة"
+        "description": "مطلوب فقط عندما تحتوي الصفحة على أكثر من عرض شرائح، لتبقى روابط الشرائح مميزة",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "السماح بالتنزيل",
-        "description": "إظهار زر لتنزيل ملف PowerPoint الأصلي في عناصر التحكم بالمشغل"
+        "description": "إظهار زر لتنزيل ملف PowerPoint الأصلي في عناصر التحكم بالمشغل",
+        "property": "downloadable"
       }
     ]
   }

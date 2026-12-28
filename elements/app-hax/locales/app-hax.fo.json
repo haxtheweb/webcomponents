@@ -188,5 +188,7 @@
   "selectedOnSave": "Valt, verður nýtt, tá tú goymir",
   "nothingAtAddressBefore": "Eingin heimasíða ella síða er á",
   "nothingAtAddressAfter": ". Tað kann vera skeivt skrivað, ella heimasíðan kann vera skjalfest. Tínar heimasíður eru niðanfyri.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Broyt adressuna hjá heimasíðu…",
+  "changeASiteAddressName": "Broyt adressuna hjá heimasíðu"
 }

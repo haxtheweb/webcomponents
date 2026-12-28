@@ -152,6 +152,8 @@
   "typeForQuickActions": "שרײַב '/' פֿאַר שנעלע אַקציעס",
   "addBlockHere": "לייג צו אַ בלאָק דאָ (/)",
   "leaveEditingHint": "מע רעדאַקטירט. Tab רוקט אַרײַן טעקסט. כּדי אַרויסצוגיין פֿונעם רעדאַקטיר־שטח, דריק Escape, דערנאָך Tab.",
+  "blockAdded": "{block} צוגעלייגט",
+  "blocksAdded": "צוגעלייגטע בלאָקן: {count}",
   "uploadSuccessful": "אַרויפֿלאָדן הצלחהדיק!",
   "cantHandleLinkType": "אַנטשולדיק, HAX ווייסט נאָך נישט ווי צו באַהאַנדלען אַזאַ טיפּ לינק.",
   "pickHowToPresent": "קלײַב ווי צו ווײַזן דעם {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "מוסטער „{title}“ אָפּגעהיט מיט 1 טעקע ({where})",
   "templateSavedInWithFiles": "מוסטער „{title}“ אָפּגעהיט מיט {count} טעקעס ({where})",
   "templateSavedInWithoutFiles": "מוסטער „{title}“ אָפּגעהיט ({where}), אָבער נישט זײַנע טעקעס: {message}",
-  "uploadTooLarge": "די טעקע איז {size} MB, און דאָס וועבזײַטל נעמט אָן טעקעס ביז {max} MB"
+  "uploadTooLarge": "די טעקע איז {size} MB, און דאָס וועבזײַטל נעמט אָן טעקעס ביז {max} MB",
+  "whatShouldHappenWithImages": "וואָס זאָל געשען מיט די בילדער?",
+  "imagesDropCancelled": "די בילדער זײַנען אַרויפֿגעלאָדן געוואָרן צו די טעקעס פֿון אײַער וועבזײַטל, אָבער נישט געשטעלט אויפֿן בלאַט.",
+  "noBlocksMatch": "קיין בלאָקן פּאַסן נישט צו „{text}“",
+  "blocksShown": "געוויזענע בלאָקן: {count}",
+  "openFolderTitle": "עפֿענען טאָרבע",
+  "openFolder": "עפֿענען טאָרבע {name}",
+  "folderEmpty": "די טאָרבע איז ליידיק. לאָזט פֿאַלן טעקעס אויבן כּדי זיי אַרויפֿצולאָדן אַהער.",
+  "folderFiles": "{n} טעקעס",
+  "uploadToFolder": "אַרויפֿלאָדן אין טאָרבע"
 }

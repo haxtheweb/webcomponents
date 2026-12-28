@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "پوښتنه",
-        "description": "د کاروونکو لپاره پوښتنه. د پرېښودو موخې نښه کړئ، بیا تر راتلونکې موخې پورې ځوابونه ولیکئ."
+        "description": "د کاروونکو لپاره پوښتنه. د پرېښودو موخې نښه کړئ، بیا تر راتلونکې موخې پورې ځوابونه ولیکئ.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "ځوابونه"
+        "title": "ځوابونه",
+        "properties": [
+          {
+            "title": "هدف",
+            "property": "correct"
+          },
+          {
+            "title": "لیبل",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "د ټولیدو وړ",
-        "description": "دا پوښتنه د داسې قطار په توګه وښایاست چې خلاصیږي او بندیږي. یو خلاصول د هغه ترڅنګ نورې د ټولیدو وړ پوښتنې بندوي."
+        "description": "دا پوښتنه د داسې قطار په توګه وښایاست چې خلاصیږي او بندیږي. یو خلاصول د هغه ترڅنګ نورې د ټولیدو وړ پوښتنې بندوي.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ټول شوی پیل کړئ",
-        "description": "کله چې د ټولیدو وړ وي، د بند قطار په توګه پیل کړئ چې یوازې پوښتنه او د هغې حالت ښیي."
+        "description": "کله چې د ټولیدو وړ وي، د بند قطار په توګه پیل کړئ چې یوازې پوښتنه او د هغې حالت ښیي.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "د نمرو بڼه",
-        "description": "OER Schema: د دې ارزونې د نمرو بڼه (لکه نمرې، توری، سلنه، بشپړتیا)."
+        "description": "OER Schema: د دې ارزونې د نمرو بڼه (لکه نمرې، توری، سلنه، بشپړتیا).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "د زده کړې موخه",
-        "description": "OER Schema: د دې ارزونې پورې تړلې د زده کړې موخه."
+        "description": "OER Schema: د دې ارزونې پورې تړلې د زده کړې موخه.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "د ازموینې نوم",
-        "description": "د ازموینې نوم چې د تحلیلي سیسټمونو په xAPI پېژندنه کې کارول کېږي."
+        "description": "د ازموینې نوم چې د تحلیلي سیسټمونو په xAPI پېژندنه کې کارول کېږي.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: هغه کورس چې دا ارزونه ورته ټاکل شوې."
+        "description": "OER Schema: هغه کورس چې دا ارزونه ورته ټاکل شوې.",
+        "property": "forCourse"
       }
     ]
   }

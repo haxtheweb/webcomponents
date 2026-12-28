@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "שעות פעילות",
+    "description": "האם פתוח כעת, ושעות השבוע. מתעדכן לפי הבלוק „פרטי העסק”."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "כותרת",
+        "description": "מוצגת מעל השעות.",
+        "property": "heading"
+      },
+      {
+        "title": "רק פתוח או סגור כעת",
+        "description": "בלי הפירוט השבועי.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

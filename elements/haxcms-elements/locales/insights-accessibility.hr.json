@@ -107,5 +107,8 @@
   "wcagChecksHint": "Provjere spremljenih stranica i postavki web-mjesta",
   "wcag22Caption": "WCAG 2.2 AA kriteriji uspješnosti",
   "fileMissing": "Datoteka nedostaje",
-  "fileMissingReason": "Datoteka slike nije pronađena na ovoj adresi. Prenesite je u Datotekama ili ispravite adresu na stranici."
+  "fileMissingReason": "Datoteka slike nije pronađena na ovoj adresi. Prenesite je u Datotekama ili ispravite adresu na stranici.",
+  "captionsYoutubeNote": "videozapisi s titlovima; provjerite automatske",
+  "captionsNotAsked": "još nije potraženo",
+  "noYoutube": "nema YouTube videozapisa za provjeru"
 }

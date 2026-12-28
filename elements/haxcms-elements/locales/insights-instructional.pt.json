@@ -59,8 +59,20 @@
   "showFewer": "Mostrar menos",
   "comingSoon": "Em breve",
   "thresholds": "Limites",
-  "thresholdsTitle": "Os limites são fixos por enquanto.",
+  "thresholdsTitle": "O que conta como longo demais, raso demais ou antigo demais",
   "thresholdsInUse": "Uma parede de texto tem mais de {perHeading} parágrafos por título; uma página longa tem {longPage} parágrafos ou mais; uma página rala tem menos de {thinWords} palavras.",
   "thresholdsBody": "Eles poderão ser ajustados por site.",
-  "noWeeks": "Nenhuma seção tem nome de semana."
+  "noWeeks": "Nenhuma seção tem nome de semana.",
+  "needsServer": "Precisa de um servidor",
+  "changeThresholds": "Alterar",
+  "perHeadingLabel": "Parágrafos por título",
+  "perHeadingHelp": "Mais que isso é um paredão de texto",
+  "longPageLabel": "Parágrafos em uma página longa",
+  "longPageHelp": "Esta quantidade ou mais",
+  "thinLabel": "Palavras em uma página rasa",
+  "thinHelp": "Menos que isso",
+  "oldLabel": "Anos até uma página ficar antiga",
+  "oldHelp": "Usado em Atualidade",
+  "veryOldLabel": "Anos até uma página ficar muito antiga",
+  "veryOldHelp": "Não antes de ficar antiga"
 }

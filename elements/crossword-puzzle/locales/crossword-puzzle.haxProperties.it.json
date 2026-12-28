@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Titolo",
-        "description": "Il titolo o la domanda mostrati sopra il cruciverba."
+        "description": "Il titolo o la domanda mostrati sopra il cruciverba.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Parole",
-        "description": "Ogni parola e la sua definizione. La griglia è generata da questo elenco: la parola più lunga viene inserita per prima e le altre la incrociano su lettere comuni."
+        "description": "Ogni parola e la sua definizione. La griglia è generata da questo elenco: la parola più lunga viene inserita per prima e le altre la incrociano su lettere comuni.",
+        "properties": [
+          {
+            "title": "Parola",
+            "description": "La risposta. Spazi e punteggiatura non compaiono nella griglia.",
+            "property": "label"
+          },
+          {
+            "title": "Definizione",
+            "description": "Ciò che gli studenti leggono per trovare la parola.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Tentativi",
-        "description": "Quante volte uno studente può verificare. 0 significa illimitato."
+        "description": "Quante volte uno studente può verificare. 0 significa illimitato.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Colore di accento",
-        "description": "Colore facoltativo per l'etichetta dell'intestazione, la parola attiva e i pulsanti di azione."
+        "description": "Colore facoltativo per l'etichetta dell'intestazione, la parola attiva e i pulsanti di azione.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Comprimibile",
-        "description": "Mostra questo cruciverba come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto."
+        "description": "Mostra questo cruciverba come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Inizia compresso",
-        "description": "Se comprimibile, inizia come riga chiusa che mostra solo il titolo e il suo stato."
+        "description": "Se comprimibile, inizia come riga chiusa che mostra solo il titolo e il suo stato.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato di valutazione",
-        "description": "OER Schema: formato di valutazione per questa verifica (ad es. punti, lettera, percentuale, completamento)."
+        "description": "OER Schema: formato di valutazione per questa verifica (ad es. punti, lettera, percentuale, completamento).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obiettivo di apprendimento",
-        "description": "OER Schema: obiettivo di apprendimento associato a questa verifica."
+        "description": "OER Schema: obiettivo di apprendimento associato a questa verifica.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome del quiz",
-        "description": "Nome del quiz usato per l'identificazione xAPI nei sistemi di analisi."
+        "description": "Nome del quiz usato per l'identificazione xAPI nei sistemi di analisi.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Corso",
-        "description": "OER Schema: corso a cui è destinata questa verifica."
+        "description": "OER Schema: corso a cui è destinata questa verifica.",
+        "property": "forCourse"
       }
     ]
   }

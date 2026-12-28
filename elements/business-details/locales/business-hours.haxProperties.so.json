@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Saacadaha ganacsiga",
+    "description": "In hadda furan yahay, iyo toddobaadka. Wuxuu raacaa baloogga Faahfaahinta ganacsiga."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Cinwaan",
+        "description": "Waxaa lagu muujiyaa saacadaha korkooda.",
+        "property": "heading"
+      },
+      {
+        "title": "Kaliya hadda furan ama xiran",
+        "description": "Toddobaadka ha ku darin.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

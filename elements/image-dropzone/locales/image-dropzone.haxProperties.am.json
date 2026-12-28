@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "ምስል",
-        "description": "ተማሪዎች መለያዎችን የሚያስቀምጡበት ምስል።"
+        "description": "ተማሪዎች መለያዎችን የሚያስቀምጡበት ምስል።",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "አማራጭ ጽሑፍ",
-        "description": "ማየት ለማይችሉ ሰዎች ምስሉን ይገልጻል። መለያዎቹ የት እንደሚሄዱ አይግለጹ።"
+        "description": "ማየት ለማይችሉ ሰዎች ምስሉን ይገልጻል። መለያዎቹ የት እንደሚሄዱ አይግለጹ።",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "የምስል ርዕስ",
-        "description": "ለምስሉ አጭር የሚታይ ርዕስ፣ ከላዩ የሚታይ።"
+        "description": "ለምስሉ አጭር የሚታይ ርዕስ፣ ከላዩ የሚታይ።",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "ጥያቄ",
-        "description": "ተማሪዎች በመለያዎቹ እንዲያደርጉ የሚጠየቁት።"
+        "description": "ተማሪዎች በመለያዎቹ እንዲያደርጉ የሚጠየቁት።",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "መለያዎች እና ዞኖች",
-        "description": "እያንዳንዱ ንጥል ተማሪዎች ሊያስቀምጡት የሚችሉት መለያ ነው። ዞኑን በምስሉ ላይ ለማስቀመጥ ለመለያ የዞን ስም ይስጡት፤ የዞን ስም የሌለው መለያ የትም የማይገባ ትርፍ ነው። የዞን ቁጥሮች የምስሉ በመቶዎች ናቸው።"
+        "description": "እያንዳንዱ ንጥል ተማሪዎች ሊያስቀምጡት የሚችሉት መለያ ነው። ዞኑን በምስሉ ላይ ለማስቀመጥ ለመለያ የዞን ስም ይስጡት፤ የዞን ስም የሌለው መለያ የትም የማይገባ ትርፍ ነው። የዞን ቁጥሮች የምስሉ በመቶዎች ናቸው።",
+        "properties": [
+          {
+            "title": "መለያ",
+            "description": "ተማሪዎች የሚያስቀምጡት ጽሑፍ።",
+            "property": "label"
+          },
+          {
+            "title": "የዞን ስም",
+            "description": "የማያ ገጽ አንባቢዎች የዚህን መለያ ዞን የሚጠሩበት፣ ለምሳሌ የላይኛው ሰንበር። እዚያ ምን እንደሚገባ ሳይሆን የት እንዳለ ይግለጹ። ለተጨማሪ መለያ ባዶ ይተዉት።",
+            "property": "zone"
+          },
+          {
+            "title": "ግራ (%)",
+            "description": "ዞኑ ከምስሉ የግራ ጠርዝ ያለው ርቀት።",
+            "property": "x"
+          },
+          {
+            "title": "ላይ (%)",
+            "description": "ዞኑ ከምስሉ የላይኛው ጠርዝ ያለው ርቀት።",
+            "property": "y"
+          },
+          {
+            "title": "ስፋት (%)",
+            "description": "የዞኑ ስፋት።",
+            "property": "width"
+          },
+          {
+            "title": "ቁመት (%)",
+            "description": "የዞኑ ቁመት።",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "መግለጫ ጽሑፍ",
-        "description": "ከምስሉ ስር የሚታይ አማራጭ መግለጫ ጽሑፍ።"
+        "description": "ከምስሉ ስር የሚታይ አማራጭ መግለጫ ጽሑፍ።",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "ሙከራዎች",
-        "description": "አንድ ተማሪ ስንት ጊዜ መፈተሽ እንደሚችል። 0 ማለት ያልተገደበ ማለት ነው።"
+        "description": "አንድ ተማሪ ስንት ጊዜ መፈተሽ እንደሚችል። 0 ማለት ያልተገደበ ማለት ነው።",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "መለያዎችን አቀላቅል",
-        "description": "በእያንዳንዱ ጉብኝት መለያዎቹን በተለያየ ቅደም ተከተል አሳይ።"
+        "description": "በእያንዳንዱ ጉብኝት መለያዎቹን በተለያየ ቅደም ተከተል አሳይ።",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "ሊታጠፍ የሚችል",
-        "description": "ይህን ጥያቄ የሚከፈት እና የሚዘጋ ረድፍ አድርገህ አሳይ። አንዱን መክፈት ከጎኑ ያሉትን ሌሎች ሊታጠፉ የሚችሉ ጥያቄዎችን ይዘጋል።"
+        "description": "ይህን ጥያቄ የሚከፈት እና የሚዘጋ ረድፍ አድርገህ አሳይ። አንዱን መክፈት ከጎኑ ያሉትን ሌሎች ሊታጠፉ የሚችሉ ጥያቄዎችን ይዘጋል።",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ታጥፎ ይጀምር",
-        "description": "ሊታጠፍ የሚችል ሲሆን ጥያቄውን እና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።"
+        "description": "ሊታጠፍ የሚችል ሲሆን ጥያቄውን እና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "የውጤት አሰጣጥ ቅርጸት",
-        "description": "OER Schema፦ ለዚህ ምዘና የውጤት አሰጣጥ ቅርጸት (ለምሳሌ ነጥቦች፣ ፊደል፣ በመቶ፣ ማጠናቀቅ)።"
+        "description": "OER Schema፦ ለዚህ ምዘና የውጤት አሰጣጥ ቅርጸት (ለምሳሌ ነጥቦች፣ ፊደል፣ በመቶ፣ ማጠናቀቅ)።",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "የመማር ዓላማ",
-        "description": "OER Schema፦ ከዚህ ምዘና ጋር የተያያዘ የመማር ዓላማ።"
+        "description": "OER Schema፦ ከዚህ ምዘና ጋር የተያያዘ የመማር ዓላማ።",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "የፈተናው ስም",
-        "description": "በትንታኔ ስርዓቶች ውስጥ ለ xAPI መለያ የሚያገለግል የፈተና ስም።"
+        "description": "በትንታኔ ስርዓቶች ውስጥ ለ xAPI መለያ የሚያገለግል የፈተና ስም።",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ኮርስ",
-        "description": "OER Schema፦ ይህ ምዘና የታሰበለት ኮርስ።"
+        "description": "OER Schema፦ ይህ ምዘና የታሰበለት ኮርስ።",
+        "property": "forCourse"
       }
     ]
   }

@@ -138,5 +138,7 @@
   "undoAction": "Rückgängig: {action}",
   "undone": "Rückgängig gemacht: {action}",
   "unlockedPage": "{title} entsperrt",
-  "withSubpages": "mit {count} Unterseiten"
+  "withSubpages": "mit {count} Unterseiten",
+  "pageCountOne": "1 Seite",
+  "unpublished": "Unveröffentlicht"
 }

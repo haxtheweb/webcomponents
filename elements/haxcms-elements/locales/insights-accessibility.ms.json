@@ -107,5 +107,8 @@
   "wcagChecksHint": "Semakan halaman yang disimpan dan tetapan laman",
   "wcag22Caption": "Kriteria kejayaan WCAG 2.2 AA",
   "fileMissing": "Fail tiada",
-  "fileMissingReason": "Fail imej tidak ditemui di alamat ini. Muat naiknya dalam Fail atau betulkan alamat pada halaman."
+  "fileMissingReason": "Fail imej tidak ditemui di alamat ini. Muat naiknya dalam Fail atau betulkan alamat pada halaman.",
+  "captionsYoutubeNote": "video dengan kapsyen; semak kapsyen automatik",
+  "captionsNotAsked": "belum dicari",
+  "noYoutube": "tiada video YouTube untuk dicari"
 }

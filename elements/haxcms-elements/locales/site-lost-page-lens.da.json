@@ -13,5 +13,10 @@
   "sendHelpSite": "Opretter et nyt issue i dette websteds repository. Du kan gennemse det, før det sendes.",
   "sendHelpHax": "Opretter et nyt issue i haxtheweb/issues. Du kan gennemse det, før det sendes.",
   "already": "Allerede rapporteret?",
-  "picked": "Valgt: {what}"
+  "picked": "Valgt: {what}",
+  "move": "Flyt dette panel",
+  "moveHelp": "Træk for at flytte. Piletasterne flytter det også; Home sætter det tilbage.",
+  "collapse": "Skjul dette panel",
+  "expand": "Udvid dette panel",
+  "lensesOff": "Linserne er slået fra, så siden virker som normalt. Slå linserne til for at vælge dele af siden."
 }

@@ -63,5 +63,10 @@
   "comingSoon": "Wkrótce",
   "trendsTitle": "Trendy",
   "trendsBody": "Słowa i strony w czasie oraz zmiany od ostatniego skanowania.",
-  "byTopPageHint": "Strony najwyższego poziomu konspektu wraz ze wszystkim, co jest pod nimi"
+  "byTopPageHint": "Strony najwyższego poziomu konspektu wraz ze wszystkim, co jest pod nimi",
+  "needsServer": "Wymaga serwera",
+  "trendsHint": "Zmiany między skanami całej witryny, jeden dziennie",
+  "measurePages": "Strony",
+  "measureWords": "Słowa",
+  "measureParagraphs": "Akapity"
 }

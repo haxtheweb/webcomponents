@@ -138,5 +138,7 @@
   "undoAction": "Réckgängeg maachen: {action}",
   "undone": "Réckgängeg gemaach: {action}",
   "unlockedPage": "{title} entspaart",
-  "withSubpages": "mat {count} Ënnersäiten"
+  "withSubpages": "mat {count} Ënnersäiten",
+  "pageCountOne": "1 Säit",
+  "unpublished": "Net publizéiert"
 }

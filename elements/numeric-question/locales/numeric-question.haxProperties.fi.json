@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Kysymys",
-        "description": "Mitä oppijoilta kysytään. Kirjoita muuttujan nimi aaltosulkeisiin, kuten {d}, näyttääksesi sen arvon."
+        "description": "Mitä oppijoilta kysytään. Kirjoita muuttujan nimi aaltosulkeisiin, kuten {d}, näyttääksesi sen arvon.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Yksikkö",
-        "description": "Näytetään tekstinä vastauskentän vieressä, esimerkiksi km/h."
+        "description": "Näytetään tekstinä vastauskentän vieressä, esimerkiksi km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Vastaus",
-        "description": "Oikea luku. Jätä tyhjäksi, kun kaava laskee vastauksen."
+        "description": "Oikea luku. Jätä tyhjäksi, kun kaava laskee vastauksen.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Kaava",
-        "description": "Laskee vastauksen muuttujista, esimerkiksi d / (t / 60). Voi käyttää merkkejä + - * / ^, sulkeita, sqrt() ja abs(). Käytetään vastauksen sijaan, kun asetettu."
+        "description": "Laskee vastauksen muuttujista, esimerkiksi d / (t / 60). Voi käyttää merkkejä + - * / ^, sulkeita, sqrt() ja abs(). Käytetään vastauksen sijaan, kun asetettu.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Muuttujat",
-        "description": "Luvut, joita kaava ja kysymys käyttävät. Kukin saa arvon pienimmän ja suurimman arvonsa väliltä askelin."
+        "description": "Luvut, joita kaava ja kysymys käyttävät. Kukin saa arvon pienimmän ja suurimman arvonsa väliltä askelin.",
+        "properties": [
+          {
+            "title": "Nimi",
+            "description": "Kirjaimia, numeroita ja alaviivoja, alkaa kirjaimella.",
+            "property": "name"
+          },
+          {
+            "title": "Pienin",
+            "property": "min"
+          },
+          {
+            "title": "Suurin",
+            "property": "max"
+          },
+          {
+            "title": "Askel",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Toleranssi",
-        "description": "Kuinka kaukana tarkasta vastauksesta vielä hyväksytään. 0 tarkoittaa tarkkaa tai alla olevaan desimaalimäärään pyöristettyä."
+        "description": "Kuinka kaukana tarkasta vastauksesta vielä hyväksytään. 0 tarkoittaa tarkkaa tai alla olevaan desimaalimäärään pyöristettyä.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Toleranssin tyyppi",
         "description": "Absoluuttinen: plus tai miinus toleranssi. Prosentti: plus tai miinus kyseinen prosentti tarkasta vastauksesta.",
         "options": {
           "absolute": "Absoluuttinen",
           "percent": "Prosentti"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Desimaalit",
-        "description": "Oppijoita pyydetään pyöristämään näin moneen desimaaliin, ja vastaus näytetään siihen pyöristettynä. Jätä tyhjäksi, jos pyöristystä ei käytetä."
+        "description": "Oppijoita pyydetään pyöristämään näin moneen desimaaliin, ja vastaus näytetään siihen pyöristettynä. Jätä tyhjäksi, jos pyöristystä ei käytetä.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Yritykset",
-        "description": "Montako kertaa oppija voi tarkistaa. 0 tarkoittaa rajoittamatonta."
+        "description": "Montako kertaa oppija voi tarkistaa. 0 tarkoittaa rajoittamatonta.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Uudet luvut joka yrityksellä",
-        "description": "Arvo muuttujille uudet arvot aina, kun oppija yrittää uudelleen. Aiempaa vastausta ei silloin näytetä palatessa, vain se, oliko se oikein."
+        "description": "Arvo muuttujille uudet arvot aina, kun oppija yrittää uudelleen. Aiempaa vastausta ei silloin näytetä palatessa, vain se, oliko se oikein.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Kutistettava",
-        "description": "Näytä tämä kysymys avautuvana ja sulkeutuvana rivinä. Yhden avaaminen sulkee viereiset kutistettavat kysymykset."
+        "description": "Näytä tämä kysymys avautuvana ja sulkeutuvana rivinä. Yhden avaaminen sulkee viereiset kutistettavat kysymykset.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Aloita kutistettuna",
-        "description": "Kun kutistettava, aloita suljettuna rivinä, joka näyttää vain kysymyksen ja tilan."
+        "description": "Kun kutistettava, aloita suljettuna rivinä, joka näyttää vain kysymyksen ja tilan.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tietovisan nimi",
-        "description": "Tietovisan nimi, jota käytetään xAPI-tunnistukseen analytiikkajärjestelmissä."
+        "description": "Tietovisan nimi, jota käytetään xAPI-tunnistukseen analytiikkajärjestelmissä.",
+        "property": "quizName"
       }
     ]
   }

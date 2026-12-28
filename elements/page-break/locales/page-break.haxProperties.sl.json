@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Naslov",
-        "description": "Naslov, prikazan v temi in prvem naslovu."
+        "description": "Naslov, prikazan v temi in prvem naslovu.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Vrsta",
         "description": "Vizualna oznaka konteksta strani.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Raziskuj",
           "watch": "Glej",
           "write": "Piši"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Oznake",
-        "description": "Seznam oznak, ločenih z vejicami."
+        "description": "Seznam oznak, ločenih z vejicami.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL povezave",
-        "description": "URL preusmeritve, prikazan namesto vsebine strani."
+        "description": "URL preusmeritve, prikazan namesto vsebine strani.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Cilj povezave",
         "description": "Odpri povezave v istem ali novem oknu.",
         "options": {
           "_self": "Isto okno",
           "_blank": "Novo okno"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Objavljeno",
-        "description": "Obiskovalci vidijo samo objavljene strani. Preklic objave pred obiskovalci skrije to stran in vse strani pod njo, tudi v menijih; prijavljeni uredniki jo še vedno vidijo."
+        "description": "Obiskovalci vidijo samo objavljene strani. Preklic objave pred obiskovalci skrije to stran in vse strani pod njo, tudi v menijih; prijavljeni uredniki jo še vedno vidijo.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Skrij v meniju",
-        "description": "Izpusti to stran iz menijev in navigacije. Za razliko od preklica objave stran ostane javna in se odpre vsakomur z njenim URL-jem."
+        "description": "Izpusti to stran iz menijev in navigacije. Za razliko od preklica objave stran ostane javna in se odpre vsakomur z njenim URL-jem.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Zakleni stran",
-        "description": "Prepreči spremembe te strani (vsebina, stanje objave, brisanje), dokler ni odklenjena. Ne spremeni tega, kdo jo lahko vidi."
+        "description": "Prepreči spremembe te strani (vsebina, stanje objave, brisanje), dokler ni odklenjena. Ne spremeni tega, kdo jo lahko vidi.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Preglasi samodejni slug",
-        "description": "Zakleni slug pred samodejnimi posodobitvami na podlagi naslova ali nadrejene strani."
+        "description": "Zakleni slug pred samodejnimi posodobitvami na podlagi naslova ali nadrejene strani.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Pot",
-        "description": "URL slug te strani."
+        "description": "URL slug te strani.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Opis",
-        "description": "Opis, uporabljen v zbirkah in za optimizacijo za iskalnike."
+        "description": "Opis, uporabljen v zbirkah in za optimizacijo za iskalnike.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Mediji",
-        "description": "Mediji, ki predstavljajo stran, uporabljeni v nekaterih temah in pogledih."
+        "description": "Mediji, ki predstavljajo stran, uporabljeni v nekaterih temah in pogledih.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Skrij naslov strani",
-        "description": "Naslov strani je privzeto prikazan. Skrijte ga, ko se stran začne z lastnim naslovom, na primer z uvodnim blokom."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ikona, povezana s to stranjo na spletnem mestu."
-      },
-      {
-        "property": "accentColor",
-        "title": "Poudarna barva",
-        "description": "Barva, povezana s to stranjo na spletnem mestu."
-      },
-      {
-        "property": "noderefs",
-        "title": "Sorodna vsebina",
-        "description": "Strani, povezane s to stranjo."
-      },
-      {
-        "property": "parent",
-        "title": "Nadrejena",
-        "description": "Pot nadrejene strani."
-      },
-      {
-        "property": "imageFraming",
         "title": "Kadriranje pasice",
-        "description": "Kako je medij postavljen v pasici teme pri vsaki velikosti zaslona, v temah, ki ga prikazujejo kot pasico."
+        "description": "Kako je medij postavljen v pasici teme pri vsaki velikosti zaslona, v temah, ki ga prikazujejo kot pasico.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Skrij naslov strani",
+        "description": "Naslov strani je privzeto prikazan. Skrijte ga, ko se stran začne z lastnim naslovom, na primer z uvodnim blokom.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikona",
+        "description": "Ikona, povezana s to stranjo na spletnem mestu.",
+        "property": "icon"
+      },
+      {
+        "title": "Poudarna barva",
+        "description": "Barva, povezana s to stranjo na spletnem mestu.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Sorodna vsebina",
+        "description": "Strani, povezane s to stranjo.",
+        "properties": [
+          {
+            "title": "Stran",
+            "description": "Povezana stran.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Vrsta entitete",
         "description": "Privzeto stran, razen če je nastavljeno drugače.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomija",
           "taxonomyTerm": "Izraz taksonomije",
           "region": "Območje"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Tema strani",
-        "description": "Preglasi temo samo za to stran."
+        "description": "Preglasi temo samo za to stran.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Avtor",
-        "description": "Uporabniško ime osebe, ki je to stran nazadnje spremenila."
-      },
-      {
-        "property": "description",
-        "title": "Opis",
-        "description": "Opis, uporabljen v zbirkah in za optimizacijo za iskalnike."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ikona, povezana s to stranjo na spletnem mestu."
-      },
-      {
-        "property": "accentColor",
-        "title": "Poudarna barva",
-        "description": "Barva, povezana s to stranjo na spletnem mestu."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Skrij v meniju",
-        "description": "Skrij to stran iz menijev, vendar ohrani njen URL."
-      },
-      {
-        "property": "order",
-        "title": "Vrstni red",
-        "description": "Vrstni red glede na sorodne strani."
+        "description": "Uporabniško ime osebe, ki je to stran nazadnje spremenila.",
+        "property": "author"
       }
     ]
   }

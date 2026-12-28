@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Teitl y llinell amser",
-        "description": "Teitl ar gyfer y llinell amser."
+        "description": "Teitl ar gyfer y llinell amser.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Disgrifiad y Llinell Amser",
-        "description": "Testun dewisol yn disgrifio'r llinell amser."
+        "description": "Testun dewisol yn disgrifio'r llinell amser.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Digwyddiadau'r Llinell Amser",
-        "description": "Y digwyddiadau yn y llinell amser"
+        "description": "Y digwyddiadau yn y llinell amser",
+        "properties": [
+          {
+            "title": "Pennawd y digwyddiad",
+            "description": "Y pennawd ar gyfer y digwyddiad.",
+            "property": "heading"
+          },
+          {
+            "title": "Manylion y digwyddiad",
+            "description": "Y prif destun gyda manylion y digwyddiad.",
+            "property": "details"
+          },
+          {
+            "title": "Delwedd y digwyddiad",
+            "description": "Llwybr y ddelwedd.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Testun amgen delwedd y digwyddiad",
+            "description": "Testun amgen y ddelwedd (ar gyfer hygyrchedd).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Lliw Acen",
-        "description": "Lliw acen dewisol."
+        "description": "Lliw acen dewisol.",
+        "property": "accentColor"
       }
     ]
   }

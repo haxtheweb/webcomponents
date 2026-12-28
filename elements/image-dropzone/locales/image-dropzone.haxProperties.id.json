@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Gambar",
-        "description": "Gambar tempat pelajar menempatkan label."
+        "description": "Gambar tempat pelajar menempatkan label.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Teks alternatif",
-        "description": "Menjelaskan gambar untuk orang yang tidak dapat melihatnya. Jangan bocorkan letak label."
+        "description": "Menjelaskan gambar untuk orang yang tidak dapat melihatnya. Jangan bocorkan letak label.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Judul gambar",
-        "description": "Judul singkat yang terlihat untuk gambar, ditampilkan di atasnya."
+        "description": "Judul singkat yang terlihat untuk gambar, ditampilkan di atasnya.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pertanyaan",
-        "description": "Apa yang diminta untuk dilakukan pelajar dengan label."
+        "description": "Apa yang diminta untuk dilakukan pelajar dengan label.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Label dan zona",
-        "description": "Setiap item adalah label yang dapat ditempatkan pelajar. Beri label nama zona untuk menempatkan zonanya pada gambar; label tanpa nama zona adalah tambahan yang tidak termasuk di mana pun. Angka zona adalah persentase gambar."
+        "description": "Setiap item adalah label yang dapat ditempatkan pelajar. Beri label nama zona untuk menempatkan zonanya pada gambar; label tanpa nama zona adalah tambahan yang tidak termasuk di mana pun. Angka zona adalah persentase gambar.",
+        "properties": [
+          {
+            "title": "Label",
+            "description": "Teks yang ditempatkan pelajar.",
+            "property": "label"
+          },
+          {
+            "title": "Nama zona",
+            "description": "Sebutan pembaca layar untuk zona label ini, seperti Pita atas. Jelaskan letaknya, bukan apa yang harus ditaruh di sana. Kosongkan untuk label tambahan.",
+            "property": "zone"
+          },
+          {
+            "title": "Kiri (%)",
+            "description": "Jarak zona dari tepi kiri gambar.",
+            "property": "x"
+          },
+          {
+            "title": "Atas (%)",
+            "description": "Jarak zona dari tepi atas gambar.",
+            "property": "y"
+          },
+          {
+            "title": "Lebar (%)",
+            "description": "Lebar zona.",
+            "property": "width"
+          },
+          {
+            "title": "Tinggi (%)",
+            "description": "Tinggi zona.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Keterangan",
-        "description": "Keterangan opsional yang ditampilkan di bawah gambar."
+        "description": "Keterangan opsional yang ditampilkan di bawah gambar.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Percobaan",
-        "description": "Berapa kali pelajar dapat memeriksa. 0 berarti tidak terbatas."
+        "description": "Berapa kali pelajar dapat memeriksa. 0 berarti tidak terbatas.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Acak label",
-        "description": "Tampilkan label dalam urutan berbeda setiap kunjungan."
+        "description": "Tampilkan label dalam urutan berbeda setiap kunjungan.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Dapat diciutkan",
-        "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya."
+        "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Mulai dalam keadaan tertutup",
-        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya."
+        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format penilaian",
-        "description": "OER Schema: format penilaian untuk asesmen ini (mis. poin, huruf, persen, penyelesaian)."
+        "description": "OER Schema: format penilaian untuk asesmen ini (mis. poin, huruf, persen, penyelesaian).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tujuan pembelajaran",
-        "description": "OER Schema: tujuan pembelajaran yang terkait dengan asesmen ini."
+        "description": "OER Schema: tujuan pembelajaran yang terkait dengan asesmen ini.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nama kuis",
-        "description": "Nama kuis yang digunakan untuk identifikasi xAPI dalam sistem analitik."
+        "description": "Nama kuis yang digunakan untuk identifikasi xAPI dalam sistem analitik.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus yang dituju oleh asesmen ini."
+        "description": "OER Schema: kursus yang dituju oleh asesmen ini.",
+        "property": "forCourse"
       }
     ]
   }

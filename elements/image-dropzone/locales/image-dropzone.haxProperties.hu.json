@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Kép",
-        "description": "A kép, amelyre a tanulók a címkéket helyezik."
+        "description": "A kép, amelyre a tanulók a címkéket helyezik.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Helyettesítő szöveg",
-        "description": "Leírja a képet azok számára, akik nem látják. Ne árulja el, hová kerülnek a címkék."
+        "description": "Leírja a képet azok számára, akik nem látják. Ne árulja el, hová kerülnek a címkék.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Kép címe",
-        "description": "Rövid, látható cím a képhez, fölötte jelenik meg."
+        "description": "Rövid, látható cím a képhez, fölötte jelenik meg.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Kérdés",
-        "description": "Mit kell a tanulóknak tenniük a címkékkel."
+        "description": "Mit kell a tanulóknak tenniük a címkékkel.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Címkék és zónák",
-        "description": "Minden elem egy címke, amelyet a tanulók elhelyezhetnek. Adjon a címkének zónanevet, hogy a zónája megjelenjen a képen; a zónanév nélküli címke felesleges, sehová sem tartozik. A zónák számai a kép százalékában értendők."
+        "description": "Minden elem egy címke, amelyet a tanulók elhelyezhetnek. Adjon a címkének zónanevet, hogy a zónája megjelenjen a képen; a zónanév nélküli címke felesleges, sehová sem tartozik. A zónák számai a kép százalékában értendők.",
+        "properties": [
+          {
+            "title": "Címke",
+            "description": "A tanulók által elhelyezendő szöveg.",
+            "property": "label"
+          },
+          {
+            "title": "Zóna neve",
+            "description": "Ahogyan a képernyőolvasók nevezik e címke zónáját, például Felső sáv. Azt írja le, hol van, ne azt, hogy mi kerül oda. Többletcímkénél hagyja üresen.",
+            "property": "zone"
+          },
+          {
+            "title": "Bal (%)",
+            "description": "A zóna távolsága a kép bal szélétől.",
+            "property": "x"
+          },
+          {
+            "title": "Felül (%)",
+            "description": "A zóna távolsága a kép felső szélétől.",
+            "property": "y"
+          },
+          {
+            "title": "Szélesség (%)",
+            "description": "A zóna szélessége.",
+            "property": "width"
+          },
+          {
+            "title": "Magasság (%)",
+            "description": "A zóna magassága.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Képaláírás",
-        "description": "Opcionális képaláírás a kép alatt."
+        "description": "Opcionális képaláírás a kép alatt.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Próbálkozások",
-        "description": "Hányszor ellenőrizhet a tanuló. A 0 korlátlant jelent."
+        "description": "Hányszor ellenőrizhet a tanuló. A 0 korlátlant jelent.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Címkék keverése",
-        "description": "A címkék minden látogatáskor más sorrendben jelennek meg."
+        "description": "A címkék minden látogatáskor más sorrendben jelennek meg.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Összecsukható",
-        "description": "A kérdés nyitható-csukható sorként jelenik meg. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést."
+        "description": "A kérdés nyitható-csukható sorként jelenik meg. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Összecsukva induljon",
-        "description": "Összecsukható módban zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
+        "description": "Összecsukható módban zárt sorként indul, amely csak a kérdést és az állapotát mutatja.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Értékelési forma",
-        "description": "OER Schema: az értékelés formája (pl. pontok, osztályzat, százalék, teljesítés)."
+        "description": "OER Schema: az értékelés formája (pl. pontok, osztályzat, százalék, teljesítés).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tanulási cél",
-        "description": "OER Schema: az értékeléshez tartozó tanulási cél."
+        "description": "OER Schema: az értékeléshez tartozó tanulási cél.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "A kvíz neve",
-        "description": "Az elemzőrendszerekben xAPI-azonosításra használt kvíznév."
+        "description": "Az elemzőrendszerekben xAPI-azonosításra használt kvíznév.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurzus",
-        "description": "OER Schema: a kurzus, amelyhez ez az értékelés készült."
+        "description": "OER Schema: a kurzus, amelyhez ez az értékelés készült.",
+        "property": "forCourse"
       }
     ]
   }

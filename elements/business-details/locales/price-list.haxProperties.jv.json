@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Dhaptar rega",
+    "description": "Barang lan regane, disusun kaya menu cithakan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Irah-irahan",
+        "description": "Jeneng perangan dhaptar iki, kayata Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Baris ing ngisor irah-irahan",
+        "description": "Bab sing bener kanggo kabeh isine, kayata Kabeh pizza ukurane 14 inci.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolom",
+        "description": "Rong kolom ing layar amba.",
+        "options": {
+          "1": "Siji",
+          "2": "Loro"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

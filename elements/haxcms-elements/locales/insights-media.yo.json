@@ -59,5 +59,13 @@
   "titleGeneric": "Gbogbogbòò",
   "titleOk": "Ó dà bí ẹni pé ó dára",
   "filesList": "Àtòjọ fáìlì ojú-òpó náà",
-  "inFilesList": "Nínú àtòjọ fáìlì ojú-òpó náà"
+  "inFilesList": "Nínú àtòjọ fáìlì ojú-òpó náà",
+  "rebuilding": "Ó ń tún kọ́…",
+  "rebuildDone": "A ti tún un kọ́. Ojú-ìwé {n} yí padà.",
+  "rebuildDoneOne": "A ti tún un kọ́. Ojú-ìwé 1 yí padà.",
+  "rebuildSame": "Àtòjọ gbogbo ojú-ìwé ti tọ́ tẹ́lẹ̀.",
+  "rebuildFailed": "Kò ṣeé ṣe láti tún atọ́ka kọ́.",
+  "minutesNote": "{n} nínú fídíò YouTube {total}",
+  "minutesNotAsked": "A kò tíì wá àwọn fídíò YouTube",
+  "noYoutube": "Kò sí fídíò YouTube láti wá"
 }

@@ -56,5 +56,7 @@
   "siteArchived": "Đã lưu trữ trang web: {title}",
   "restoreSiteTitle": "Khôi phục {title}?",
   "restoreSiteMessage": "{title} quay lại danh sách trang đang hoạt động.",
-  "restoreSiteConfirm": "Khôi phục trang web"
+  "restoreSiteConfirm": "Khôi phục trang web",
+  "changeAddress": "Đổi địa chỉ",
+  "siteAddressChanged": "Đã đổi địa chỉ: {title}"
 }

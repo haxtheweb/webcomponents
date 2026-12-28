@@ -188,5 +188,7 @@
   "selectedOnSave": "Kiválasztva, mentéskor lép életbe",
   "nothingAtAddressBefore": "Nincs webhely vagy oldal ezen a címen:",
   "nothingAtAddressAfter": ". Lehet, hogy elírta, vagy a webhely archiválva van. A webhelyei alább láthatók.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Webhely címének módosítása…",
+  "changeASiteAddressName": "Webhely címének módosítása"
 }

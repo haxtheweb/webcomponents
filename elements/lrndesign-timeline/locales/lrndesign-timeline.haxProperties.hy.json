@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Ժամանակագծի վերնագիր",
-        "description": "Ժամանակագծի վերնագիր։"
+        "description": "Ժամանակագծի վերնագիր։",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Ժամանակագծի նկարագրություն",
-        "description": "Ժամանակագիծը նկարագրող ընտրովի տեքստ։"
+        "description": "Ժամանակագիծը նկարագրող ընտրովի տեքստ։",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Ժամանակագծի իրադարձություններ",
-        "description": "Ժամանակագծի իրադարձությունները"
+        "description": "Ժամանակագծի իրադարձությունները",
+        "properties": [
+          {
+            "title": "Իրադարձության վերնագիր",
+            "description": "Իրադարձության վերնագիրը։",
+            "property": "heading"
+          },
+          {
+            "title": "Իրադարձության մանրամասներ",
+            "description": "Հիմնական տեքստը՝ իրադարձության մանրամասներով։",
+            "property": "details"
+          },
+          {
+            "title": "Իրադարձության պատկեր",
+            "description": "Պատկերի ուղին։",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Իրադարձության պատկերի Alt տեքստ",
+            "description": "Պատկերի alt տեքստը (մատչելիության համար)։",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Շեշտադրման գույն",
-        "description": "Ըստ ցանկության շեշտադրման գույն։"
+        "description": "Ըստ ցանկության շեշտադրման գույն։",
+        "property": "accentColor"
       }
     ]
   }

@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "د سوداګرۍ جزئیات",
+    "description": "د یوې کوچنۍ سوداګرۍ ساعتونه، پته، تلیفون او د فرمایش لینک. یو ځل یې په لاندینۍ برخه کې ولګوئ، په هره پاڼه کې به ښکاره شي."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "د سوداګرۍ نوم",
+        "description": "هغه نوم چې په لوحه لیکل شوی.",
+        "property": "name"
+      },
+      {
+        "title": "د سوداګرۍ ډول",
+        "description": "لټون ماشینونو ته وايي چې دا څه شی دی.",
+        "options": {
+          "LocalBusiness": "سیمه‌ییزه سوداګري",
+          "Restaurant": "رستورانت",
+          "CafeOrCoffeeShop": "کیفې یا د قهوې دوکان",
+          "Bakery": "نانوایي",
+          "BarOrPub": "بار یا میخانه",
+          "Store": "دوکان",
+          "HairSalon": "سلمانۍ یا سینګارتون",
+          "AutoRepair": "د موټرو ترمیم",
+          "ExerciseGym": "جم یا سټوډیو",
+          "HomeAndConstructionBusiness": "د کور خدمتونه",
+          "ProfessionalService": "مسلکي خدمت"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "کاري ساعتونه",
+        "description": "ورځې، بیا وختونه، د ننوتنو ترمنځ سیمیکولن: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. په یوه ورځ کې د دوو ځلو خلاصېدو لپاره کامه وکاروئ.",
+        "property": "hours"
+      },
+      {
+        "title": "د وخت سیمه",
+        "description": "هغه ځای چې ساعتونه پرې حساب دي، لکه America/New_York. د دې ویلو لپاره کارول کېږي چې اوس خلاص دی که نه.",
+        "property": "timeZone"
+      },
+      {
+        "title": "تلیفون",
+        "description": "لکه څنګه چې لیکل شوی ښودل کېږي، او په ټک کولو زنګ وهي.",
+        "property": "phone"
+      },
+      {
+        "title": "برېښنالیک",
+        "description": "هغه پته چې خلک ورته لیکلی شي.",
+        "property": "email"
+      },
+      {
+        "title": "د سړک پته",
+        "description": "شمېره او سړک.",
+        "property": "street"
+      },
+      {
+        "title": "ښار",
+        "description": "ښارګوټی یا ښار.",
+        "property": "city"
+      },
+      {
+        "title": "ایالت یا ولایت",
+        "description": "لکه څنګه چې په پوستي لیک کې لیکل کېږي.",
+        "property": "region"
+      },
+      {
+        "title": "پوستي کوډ",
+        "description": "ZIP یا پوستي کوډ.",
+        "property": "postalCode"
+      },
+      {
+        "title": "د فرمایش یا بکینګ لینک",
+        "description": "هغه ځای چې خلک فرمایش ورکوي، ځای ساتي یا بکینګ کوي.",
+        "property": "orderLink"
+      },
+      {
+        "title": "د فرمایش تڼۍ متن",
+        "description": "لکه آنلاین فرمایش ورکړئ یا مېز ونیسئ.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "د نظرونو لینک",
+        "description": "هغه ځای چې خلک ستاسو په اړه نظرونه لولي او پرېږدي، لکه په Google کې ستاسو پاڼه.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "د نظرونو سایټ",
+        "description": "د هغه سایټ نوم، لکه Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

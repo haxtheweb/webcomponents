@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Тақырып"
+        "title": "Тақырып",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Басталу күні"
+        "title": "Басталу күні",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Аяқталу күні (міндетті емес)"
+        "title": "Аяқталу күні (міндетті емес)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Байланысты дағдылар",
-        "description": "Дағдыларды қосуды бастау үшін + түймесін таңдаңыз"
+        "description": "Дағдыларды қосуды бастау үшін + түймесін таңдаңыз",
+        "properties": [
+          {
+            "title": "Дағды",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

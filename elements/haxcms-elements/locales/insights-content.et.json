@@ -63,5 +63,10 @@
   "comingSoon": "Tulekul",
   "trendsTitle": "Trendid",
   "trendsBody": "Sõnad ja lehed aja jooksul ning mis on pärast viimast skannimist muutunud.",
-  "byTopPageHint": "Struktuuri ülemise taseme lehed koos kõigega nende all"
+  "byTopPageHint": "Struktuuri ülemise taseme lehed koos kõigega nende all",
+  "needsServer": "Vajab serverit",
+  "trendsHint": "Muutused kogu saidi skannimiste vahel, üks päevas",
+  "measurePages": "Lehed",
+  "measureWords": "Sõnad",
+  "measureParagraphs": "Lõigud"
 }

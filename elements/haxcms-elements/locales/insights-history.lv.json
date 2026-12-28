@@ -1,0 +1,11 @@
+{
+  "noScans": "Vēl nav saglabātu skenējumu. Noskenējiet visu vietni, lai saglabātu pirmo.",
+  "oneScan": "Pirmais skenējums saglabāts {date}. Izmaiņas parādās pēc skenēšanas citā dienā.",
+  "since": "kopš {date}",
+  "noChange": "Bez izmaiņām",
+  "better": "labāk",
+  "worse": "sliktāk",
+  "table": "Visi saglabātie skenējumi",
+  "tableRecent": "Pēdējie saglabātie skenējumi: {n}",
+  "date": "Datums"
+}

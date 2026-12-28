@@ -188,5 +188,7 @@
   "selectedOnSave": "ఎంచుకోబడింది, మీరు సేవ్ చేసినప్పుడు వర్తిస్తుంది",
   "nothingAtAddressBefore": "ఈ చిరునామాలో సైట్ లేదా పేజీ లేదు:",
   "nothingAtAddressAfter": ". ఇది తప్పుగా టైప్ చేయబడి ఉండవచ్చు, లేదా సైట్ ఆర్కైవ్ చేయబడి ఉండవచ్చు. మీ సైట్‌లు కింద ఉన్నాయి.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "సైట్ చిరునామాను మార్చండి…",
+  "changeASiteAddressName": "సైట్ చిరునామాను మార్చండి"
 }

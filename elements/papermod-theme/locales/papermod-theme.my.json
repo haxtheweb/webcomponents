@@ -8,5 +8,18 @@
   "search": "ရှာဖွေရန်",
   "toggleDarkMode": "အမှောင်မုဒ် ဖွင့်/ပိတ်ရန်",
   "pageNavigation": "စာမျက်နှာလမ်းညွှန်",
-  "lastUpdated": "နောက်ဆုံး အပ်ဒိတ်"
+  "lastUpdated": "နောက်ဆုံး အပ်ဒိတ်",
+  "viewFullPhoto": "ဓာတ်ပုံ အပြည့်ကြည့်ရန်",
+  "moreFrom": "{title} မှ နောက်ထပ်",
+  "filterLinks": "လင့်ခ်များ စစ်ထုတ်ရန်",
+  "noMatches": "ကိုက်ညီသော လင့်ခ် မရှိပါ။",
+  "slideLeft": "ယခင် ဆလိုက်",
+  "slideRight": "နောက် ဆလိုက်",
+  "slideUp": "တစ်ဆင့် အပေါ်သို့",
+  "slideDown": "တစ်ဆင့် အောက်သို့",
+  "slideCount": "ဆလိုက် {at} / {of}",
+  "linkedFrom": "ဤနေရာမှ လင့်ခ်ချိတ်ထား",
+  "linksTo": "လင့်ခ်ချိတ်ထားသည့်နေရာ",
+  "noLinks": "ဘာမျှ မရှိသေးပါ။",
+  "connections": "ဆက်သွယ်မှုများ"
 }

@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "תמונה",
-        "description": "התמונה שבה הלומדים מחפשים."
+        "description": "התמונה שבה הלומדים מחפשים.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "טקסט חלופי",
-        "description": "מתאר את התמונה עבור אנשים שלא יכולים לראות אותה. לעולם לא מוצג ככותרת."
+        "description": "מתאר את התמונה עבור אנשים שלא יכולים לראות אותה. לעולם לא מוצג ככותרת.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "כותרת",
-        "description": "כותרת קצרה גלויה שמוצגת מעל התמונה."
+        "description": "כותרת קצרה גלויה שמוצגת מעל התמונה.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "שאלה",
-        "description": "מה הלומדים מתבקשים למצוא בתמונה."
+        "description": "מה הלומדים מתבקשים למצוא בתמונה.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "תשובות",
-        "description": "כל תשובה היא אליפסה עם שם על התמונה. המיקום והגודל הם אחוזים מהתמונה, נמדדים מהפינה השמאלית העליונה שלה. בזמן העריכה, כל תשובה מסומנת בקו מתאר על התמונה."
+        "description": "כל תשובה היא אליפסה עם שם על התמונה. המיקום והגודל הם אחוזים מהתמונה, נמדדים מהפינה השמאלית העליונה שלה. בזמן העריכה, כל תשובה מסומנת בקו מתאר על התמונה.",
+        "properties": [
+          {
+            "title": "שם",
+            "description": "מוכרז כשלומד מוצא או בוחר את האזור הזה.",
+            "property": "label"
+          },
+          {
+            "title": "שמאל (%)",
+            "description": "הקצה השמאלי של השטח.",
+            "property": "x"
+          },
+          {
+            "title": "למעלה (%)",
+            "description": "הקצה העליון של השטח.",
+            "property": "y"
+          },
+          {
+            "title": "רוחב (%)",
+            "description": "כמה רחב השטח.",
+            "property": "width"
+          },
+          {
+            "title": "גובה (%)",
+            "description": "כמה גבוה השטח.",
+            "property": "height"
+          },
+          {
+            "title": "נקודה חמה שיש למצוא",
+            "description": "פעיל: הלומדים חייבים למצוא את השטח הזה. כבוי: מסיח בעל שם שנחשב להחטאה.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "ניסיונות",
-        "description": "כמה פעמים לומד יכול לנסות. 0 פירושו ללא הגבלה."
+        "description": "כמה פעמים לומד יכול לנסות. 0 פירושו ללא הגבלה.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "החטאות מותרות",
-        "description": "כמה החטאות מסיימות ניסיון. 0 פירושו ללא הגבלה, והלומדים מקבלים כפתור סיום."
+        "description": "כמה החטאות מסיימות ניסיון. 0 פירושו ללא הגבלה, והלומדים מקבלים כפתור סיום.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "מתקפל",
-        "description": "הצגת השאלה כשורה שנפתחת ונסגרת. פתיחת אחת סוגרת את השאלות המתקפלות האחרות לידה."
+        "description": "הצגת השאלה כשורה שנפתחת ונסגרת. פתיחת אחת סוגרת את השאלות המתקפלות האחרות לידה.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "להתחיל מקופל",
-        "description": "כשמתקפל, להתחיל כשורה סגורה שמציגה רק את השאלה ואת המצב שלה."
+        "description": "כשמתקפל, להתחיל כשורה סגורה שמציגה רק את השאלה ואת המצב שלה.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "שיטת ציון",
-        "description": "OER Schema: שיטת הציון של ההערכה הזו (למשל נקודות, אות, אחוז, השלמה)."
+        "description": "OER Schema: שיטת הציון של ההערכה הזו (למשל נקודות, אות, אחוז, השלמה).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "מטרת למידה",
-        "description": "OER Schema: מטרת הלמידה הקשורה להערכה הזו."
+        "description": "OER Schema: מטרת הלמידה הקשורה להערכה הזו.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "שם הבוחן",
-        "description": "שם הבוחן שמועבר לשימוש בסביבות מבוססות xAPI לזיהוי הפריט הזה"
+        "description": "שם הבוחן שמועבר לשימוש בסביבות מבוססות xAPI לזיהוי הפריט הזה",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "קורס",
-        "description": "OER Schema: הקורס שעבורו מיועדת ההערכה הזו."
+        "description": "OER Schema: הקורס שעבורו מיועדת ההערכה הזו.",
+        "property": "forCourse"
       }
     ]
   }

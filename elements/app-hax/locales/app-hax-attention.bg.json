@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Изтеглянето на сайта спря",
   "jobProgress": "{title}: напредък",
   "nothingShownHidden": "Нищо не изисква вниманието ви ({count} скрити)",
-  "onlyNews": "Нищо не изисква вниманието ви. Нови в Какво ново: {count}"
+  "onlyNews": "Нищо не изисква вниманието ви. Нови в Какво ново: {count}",
+  "stalePages": "{count} страници не са запазвани от {days} дни",
+  "stalePagesOne": "1 страница не е запазвана от {days} дни",
+  "brokenLinks": "{count} външни връзки спряха да работят",
+  "brokenLinksOne": "1 външна връзка спря да работи"
 }

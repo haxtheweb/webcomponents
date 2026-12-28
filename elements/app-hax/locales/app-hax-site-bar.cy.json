@@ -56,5 +56,7 @@
   "siteArchived": "Gwefan wedi'i harchifo: {title}",
   "restoreSiteTitle": "Adfer {title}?",
   "restoreSiteMessage": "Mae {title} yn mynd yn ôl i'ch gwefannau gweithredol.",
-  "restoreSiteConfirm": "Adfer y wefan"
+  "restoreSiteConfirm": "Adfer y wefan",
+  "changeAddress": "Newid cyfeiriad",
+  "siteAddressChanged": "Cyfeiriad wedi'i newid: {title}"
 }

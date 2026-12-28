@@ -8,5 +8,18 @@
   "search": "Kërko",
   "toggleDarkMode": "Ndrysho modalitetin e errët",
   "pageNavigation": "Navigimi i faqes",
-  "lastUpdated": "Përditësuar së fundi"
+  "lastUpdated": "Përditësuar së fundi",
+  "viewFullPhoto": "Shiko foton e plotë",
+  "moreFrom": "Më shumë nga {title}",
+  "filterLinks": "Filtro lidhjet",
+  "noMatches": "Asnjë lidhje nuk përputhet.",
+  "slideLeft": "Diapozitivi i mëparshëm",
+  "slideRight": "Diapozitivi tjetër",
+  "slideUp": "Një nivel lart",
+  "slideDown": "Një nivel poshtë",
+  "slideCount": "Diapozitivi {at} nga {of}",
+  "linkedFrom": "Lidhur nga",
+  "linksTo": "Lidhet me",
+  "noLinks": "Ende asgjë.",
+  "connections": "Lidhjet"
 }

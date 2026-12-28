@@ -101,5 +101,14 @@
   "result": "Natija",
   "noProblems": "Tekshirilgan har bir tashqi havola javob berdi.",
   "noOutsideToCheck": "Tekshiriladigan tashqi havolalar yoʻq.",
-  "linkFindingsHint": "Har bir sahifadagi havolalar va sayt sahifalarining manzillaridan"
+  "linkFindingsHint": "Har bir sahifadagi havolalar va sayt sahifalarining manzillaridan",
+  "needsServer": "Server talab qiladi",
+  "recheckLabel": "Tashqi havolalarni qayta tekshirish",
+  "recheckHelp": "Bu saytni tahrirlay oladigan kishi uni ochganda fonda ishlaydi. Ishlab turib toʻxtagan havolalar boshqaruv panelidagi qoʻngʻiroqchada koʻrinadi.",
+  "recheckOff": "Hech qachon",
+  "recheck7": "Har hafta",
+  "recheck30": "Har oy",
+  "recheck90": "Har 3 oyda",
+  "lastChecked": "Oxirgi tekshiruv: {date}",
+  "stoppedOn": "Ishlamay qolgan sana: {date}"
 }

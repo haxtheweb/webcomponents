@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "قیمت نامے کی چیز",
+    "description": "ایک چیز اور اس کی قیمت۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "نام",
+        "description": "اس کا نام۔",
+        "property": "name"
+      },
+      {
+        "title": "قیمت",
+        "description": "جیسے پڑھا جانا چاہیے: $14، $30 سے، $4 / $6۔",
+        "property": "price"
+      },
+      {
+        "title": "نوٹ",
+        "description": "نام کے بعد مختصر الفاظ، جیسے «سبزی والا» یا «مصالحے دار»۔",
+        "property": "note"
+      },
+      {
+        "title": "ختم ہو چکا",
+        "description": "فہرست میں اپنی جگہ برقرار رکھتا ہے، کاٹے ہوئے خط کے ساتھ۔",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -188,5 +188,7 @@
   "selectedOnSave": "E zgjedhur, zbatohet kur ruani",
   "nothingAtAddressBefore": "Nuk ka sajt ose faqe në",
   "nothingAtAddressAfter": ". Mund të jetë shkruar gabim, ose sajti mund të jetë arkivuar. Sajtet tuaja janë më poshtë.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Ndrysho adresën e një sajti…",
+  "changeASiteAddressName": "Ndrysho adresën e një sajti"
 }

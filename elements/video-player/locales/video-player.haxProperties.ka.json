@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "წყარო",
-        "description": "ამ მედიის URL."
+        "description": "ამ მედიის URL.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "სათაური",
-        "description": "ვიდეოს ქვემოთ ნაჩვენები სათაური."
+        "description": "ვიდეოს ქვემოთ ნაჩვენები სათაური.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "პოსტერის სურათი",
-        "description": "პოსტერის სურათის URL."
+        "description": "პოსტერის სურათის URL.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "დახურული სუბტიტრები",
+        "description": "სუბტიტრების ფაილის URL. მეტი ენის დასამატებლად გაასუფთავეთ ეს ველი, ხელახლა აირჩიეთ ვიდეო და ჩამოთვალეთ ყველა ფაილი ველში „ტექსტური ტრეკები“.",
+        "property": "track"
+      },
+      {
         "title": "ტექსტური ტრეკები",
-        "description": "ვიდეოს დახურული ტიტრები, სუბტიტრები, აღწერები და სხვა ტექსტური ტრეკები."
+        "description": "ვიდეოს დახურული ტიტრები, სუბტიტრები, აღწერები და სხვა ტექსტური ტრეკები.",
+        "properties": [
+          {
+            "title": "ტრეკის ფაილი",
+            "description": "ტრეკის ფაილის URL (WebVTT ფორმატი).",
+            "property": "src"
+          },
+          {
+            "title": "იარლიყი",
+            "description": "ტრეკის იარლიყი (მაგ., 'ინგლისური', 'ესპანური', 'აუდიოაღწერა').",
+            "property": "label"
+          },
+          {
+            "title": "ენის კოდი",
+            "description": "ორასოიანი ენის კოდი (მაგ., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "ტრეკის ტიპი",
+            "description": "ტექსტური ტრეკის ტიპი.",
+            "options": {
+              "subtitles": "სუბტიტრები",
+              "captions": "ტიტრები",
+              "descriptions": "აღწერები",
+              "chapters": "თავები",
+              "metadata": "მეტამონაცემები"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "დაწყების დრო",
-        "description": "ვიდეოს დაწყება კონკრეტული დროიდან (წამებში)."
+        "description": "ვიდეოს დაწყება კონკრეტული დროიდან (წამებში).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "დასრულების დრო",
-        "description": "ვიდეოს დასრულება კონკრეტულ დროზე (წამებში); საჭიროებს დაწყების დროს."
+        "description": "ვიდეოს დასრულება კონკრეტულ დროზე (წამებში); საჭიროებს დაწყების დროს.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "სასწავლო რეჟიმის ჩართვა",
-        "description": "თიშავს წინ და უკან გადახვევას."
+        "description": "თიშავს წინ და უკან გადახვევას.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "„YouTube-ზე გახსნის“ ღილაკის მოშორება",
-        "description": "შლის ღილაკს, რომელიც ვიდეოს YouTube-ზე ხსნის."
+        "description": "შლის ღილაკს, რომელიც ვიდეოს YouTube-ზე ხსნის.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "დავამატოთ გაზიარების ბმული?",
-        "description": "იძლევა ვიდეოს გასაზიარებელ ბმულს."
+        "description": "იძლევა ვიდეოს გასაზიარებელ ბმულს.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "დროის ნიშნულების დამალვა",
-        "description": "ტრანსკრიპტში დროის ნიშნულების დამალვა."
+        "description": "ტრანსკრიპტში დროის ნიშნულების დამალვა.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "ტრანსკრიპტის დამალვა",
-        "description": "ტრანსკრიპტის ნაგულისხმევად დამალვა."
+        "description": "ტრანსკრიპტის ნაგულისხმევად დამალვა.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "აუდიოაღწერის ტრეკი",
-        "description": "აუდიოაღწერის ტრეკის (MP3 ფაილი) URL, რომელიც ვიზუალურ ელემენტებს ახმოვანებს."
+        "description": "აუდიოაღწერის ტრეკის (MP3 ფაილი) URL, რომელიც ვიზუალურ ელემენტებს ახმოვანებს.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "აქცენტის ფერი",
-        "description": "(მოძველებული) აირჩიეთ პლეერის აქცენტის ფერი."
+        "description": "(მოძველებული) აირჩიეთ პლეერის აქცენტის ფერი.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "მიუთითებს, გამოიყენოს თუ არა CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "ფონური დაკვრის დაშვება",
-        "description": "დაკვრის გაგრძელება, როცა ბრაუზერის ჩანართი ფოკუსს კარგავს."
+        "description": "დაკვრის გაგრძელება, როცა ბრაუზერის ჩანართი ფოკუსს კარგავს.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "ტრანსკრიპტის მუქი თემა",
-        "description": "ტრანსკრიპტისთვის მუქი თემის ჩართვა."
+        "description": "ტრანსკრიპტისთვის მუქი თემის ჩართვა.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "ინტერაქტიულობის გამორთვა",
-        "description": "ინტერაქტიული რეჟიმის გამორთვა, რომელიც ტრანსკრიპტს დაწკაპუნებადს ხდის."
+        "description": "ინტერაქტიული რეჟიმის გამორთვა, რომელიც ტრანსკრიპტს დაწკაპუნებადს ხდის.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "ენა",
-        "description": "მედიის ენა."
+        "description": "მედიის ენა.",
+        "property": "lang"
       }
     ]
   }

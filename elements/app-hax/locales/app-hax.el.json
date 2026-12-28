@@ -188,5 +188,7 @@
   "selectedOnSave": "Επιλεγμένο, εφαρμόζεται κατά την αποθήκευση",
   "nothingAtAddressBefore": "Δεν υπάρχει ιστότοπος ή σελίδα στη διεύθυνση",
   "nothingAtAddressAfter": ". Ίσως έχει πληκτρολογηθεί λάθος ή ο ιστότοπος έχει αρχειοθετηθεί. Οι ιστότοποί σας βρίσκονται παρακάτω.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Αλλαγή διεύθυνσης ιστότοπου…",
+  "changeASiteAddressName": "Αλλαγή διεύθυνσης ιστότοπου"
 }

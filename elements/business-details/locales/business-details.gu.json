@@ -1,0 +1,15 @@
+{
+  "hours": "સમય",
+  "visit": "મુલાકાત લો",
+  "contact": "સંપર્ક",
+  "openUntil": "{time} સુધી ખુલ્લું",
+  "opensToday": "બંધ, {time} વાગ્યે ખુલશે",
+  "opensTomorrow": "બંધ, આવતી કાલે {time} વાગ્યે ખુલશે",
+  "opensOn": "બંધ, {day} {time} વાગ્યે ખુલશે",
+  "closed": "બંધ",
+  "getDirections": "રસ્તો જુઓ",
+  "mapOf": "{place} નો નકશો",
+  "nothingYet": "આ પાનામાં કે ફૂટરમાં વ્યવસાયની વિગતો બ્લૉક ઉમેરો, એટલે તેની વિગતો અહીં દેખાશે.",
+  "readReviews": "અમારા રિવ્યૂ વાંચો",
+  "readReviewsOn": "{site} પર અમારા રિવ્યૂ વાંચો"
+}

@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Odrzucić zmiany postaci?",
   "discardCharacterMessage": "Twoja postać ma niezapisane zmiany. Zamknięcie teraz pozostawi ją bez zmian.",
   "discardChanges": "Odrzuć zmiany",
-  "keepEditing": "Kontynuuj edycję"
+  "keepEditing": "Kontynuuj edycję",
+  "language": "Język",
+  "workbenchLanguage": "Język warsztatu",
+  "languageHelp": "Warsztat używa języka przeglądarki, chyba że wybierzesz tu inny. Każda witryna zachowuje własny język, ustawiany w jej ustawieniach SEO.",
+  "languageFollowing": "Zgodnie z językiem przeglądarki.",
+  "useBrowserLanguage": "Użyj języka mojej przeglądarki"
 }

@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Broytingarnar, sum hesin kagin goymdi fyri {title}, verða strikaðar. Goymda síðan verður verandi, sum hon er.",
   "keptEditsDiscarded": "Kastaði ógoymdu broytingarnar á {title}",
   "pageNotSaved": "Henda síðan varð ikki goymd: ambætarin kundi ikki goyma hana. Tínar broytingar verða goymdar í hesum kaga.",
-  "pageNotSavedReason": "Henda síðan varð ikki goymd: {reason} Tínar broytingar verða goymdar í hesum kaga."
+  "pageNotSavedReason": "Henda síðan varð ikki goymd: {reason} Tínar broytingar verða goymdar í hesum kaga.",
+  "createdPages": "{count} síður stovnaðar",
+  "pageMovedUp": "Síðan flutt upp",
+  "pageMovedDown": "Síðan flutt niður",
+  "pageMovedIn": "Síðan flutt eitt stig inn",
+  "pageMovedOut": "Síðan flutt eitt stig út",
+  "pageMoved": "Síðan flutt",
+  "regionsNotShown": "{theme} vísir ikki hesi øki: {regions}. Tað, sum er í teimum, verður goymt og sæst aftur í einum tema, sum hevur tey.",
+  "seeRegions": "Sí øki"
 }

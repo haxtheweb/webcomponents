@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titre",
-        "description": "Titre affiché dans le thème et comme premier titre."
+        "description": "Titre affiché dans le thème et comme premier titre.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Type",
         "description": "Libellé visuel du contexte de la page.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Rechercher",
           "watch": "Regarder",
           "write": "Écrire"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Étiquettes",
-        "description": "Liste d'étiquettes séparées par des virgules."
+        "description": "Liste d'étiquettes séparées par des virgules.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL du lien",
-        "description": "URL de redirection affichée à la place du contenu de la page."
+        "description": "URL de redirection affichée à la place du contenu de la page.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Cible du lien",
         "description": "Ouvrir les liens dans la même fenêtre ou dans une nouvelle fenêtre.",
         "options": {
           "_self": "Même fenêtre",
           "_blank": "Nouvelle fenêtre"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Publiée",
-        "description": "Les visiteurs ne voient que les pages publiées. Dépublier masque cette page et toutes ses sous-pages aux visiteurs, y compris dans les menus ; les éditeurs connectés la voient toujours."
+        "description": "Les visiteurs ne voient que les pages publiées. Dépublier masque cette page et toutes ses sous-pages aux visiteurs, y compris dans les menus ; les éditeurs connectés la voient toujours.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Masquer dans le menu",
-        "description": "Exclure cette page des menus et de la navigation. Contrairement à la dépublication, la page reste publique et s'ouvre pour toute personne ayant son URL."
+        "description": "Exclure cette page des menus et de la navigation. Contrairement à la dépublication, la page reste publique et s'ouvre pour toute personne ayant son URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Verrouiller la page",
-        "description": "Empêche toute modification de cette page (contenu, état de publication, suppression) jusqu'à son déverrouillage. Ne change pas qui peut la voir."
+        "description": "Empêche toute modification de cette page (contenu, état de publication, suppression) jusqu'à son déverrouillage. Ne change pas qui peut la voir.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Remplacer le slug automatique",
-        "description": "Empêcher la mise à jour automatique du slug selon le titre ou la page parente."
+        "description": "Empêcher la mise à jour automatique du slug selon le titre ou la page parente.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Chemin",
-        "description": "Slug d'URL de cette page."
+        "description": "Slug d'URL de cette page.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Description",
-        "description": "Description utilisée dans les collections et pour le référencement."
+        "description": "Description utilisée dans les collections et pour le référencement.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Média",
-        "description": "Média qui représente la page, utilisé dans certains thèmes et vues."
+        "description": "Média qui représente la page, utilisé dans certains thèmes et vues.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Masquer le titre de la page",
-        "description": "Le titre de la page s'affiche par défaut. Masquez-le quand la page commence par son propre titre, comme une bannière."
-      },
-      {
-        "property": "icon",
-        "title": "Icône",
-        "description": "Icône associée à cette page dans le site."
-      },
-      {
-        "property": "accentColor",
-        "title": "Couleur d'accent",
-        "description": "Couleur associée à cette page dans le site."
-      },
-      {
-        "property": "noderefs",
-        "title": "Contenu associé",
-        "description": "Pages associées à cette page."
-      },
-      {
-        "property": "parent",
-        "title": "Parent",
-        "description": "Chemin de la page parente."
-      },
-      {
-        "property": "imageFraming",
         "title": "Cadrage de la bannière",
-        "description": "Comment le média se place dans la bannière du thème à chaque taille d'écran, dans les thèmes qui l'affichent en bannière."
+        "description": "Comment le média se place dans la bannière du thème à chaque taille d'écran, dans les thèmes qui l'affichent en bannière.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Masquer le titre de la page",
+        "description": "Le titre de la page s'affiche par défaut. Masquez-le quand la page commence par son propre titre, comme une bannière.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Icône",
+        "description": "Icône associée à cette page dans le site.",
+        "property": "icon"
+      },
+      {
+        "title": "Couleur d'accent",
+        "description": "Couleur associée à cette page dans le site.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Contenu associé",
+        "description": "Pages associées à cette page.",
+        "properties": [
+          {
+            "title": "Page",
+            "description": "Page associée.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Type d'entité",
         "description": "Page par défaut, sauf indication contraire.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taxonomie",
           "taxonomyTerm": "Terme de taxonomie",
           "region": "Région"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Thème de la page",
-        "description": "Remplacer le thème pour cette page uniquement."
+        "description": "Remplacer le thème pour cette page uniquement.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Auteur",
-        "description": "Nom d'utilisateur de la dernière personne ayant modifié cette page."
-      },
-      {
-        "property": "description",
-        "title": "Description",
-        "description": "Description utilisée dans les collections et pour le référencement (SEO)."
-      },
-      {
-        "property": "icon",
-        "title": "Icône",
-        "description": "Icône associée à cette page dans le site."
-      },
-      {
-        "property": "accentColor",
-        "title": "Couleur d'accent",
-        "description": "Couleur associée à cette page dans le site."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Masquer dans le menu",
-        "description": "Masquer cette page des menus tout en conservant son URL."
-      },
-      {
-        "property": "order",
-        "title": "Ordre",
-        "description": "Ordre par rapport aux pages sœurs."
+        "description": "Nom d'utilisateur de la dernière personne ayant modifié cette page.",
+        "property": "author"
       }
     ]
   }

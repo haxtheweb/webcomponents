@@ -188,5 +188,7 @@
   "selectedOnSave": "Odabrana, primjenjuje se pri spremanju",
   "nothingAtAddressBefore": "Ne postoji web-mjesto ni stranica na adresi",
   "nothingAtAddressAfter": ". Možda je pogrešno upisana ili je web-mjesto arhivirano. Vaša web-mjesta nalaze se u nastavku.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Promijeni adresu web-mjesta…",
+  "changeASiteAddressName": "Promjena adrese web-mjesta"
 }

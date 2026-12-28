@@ -107,5 +107,8 @@
   "wcagChecksHint": "Gordetako orrien eta gunearen ezarpenen egiaztapenak",
   "wcag22Caption": "WCAG 2.2 AA arrakasta-irizpideak",
   "fileMissing": "Fitxategia falta da",
-  "fileMissingReason": "Ez da irudi-fitxategia aurkitu helbide honetan. Igo ezazu Fitxategiak atalean edo zuzendu helbidea orrian."
+  "fileMissingReason": "Ez da irudi-fitxategia aurkitu helbide honetan. Igo ezazu Fitxategiak atalean edo zuzendu helbidea orrian.",
+  "captionsYoutubeNote": "bideo azpitituluekin; egiaztatu automatikoak",
+  "captionsNotAsked": "oraindik kontsultatu gabe",
+  "noYoutube": "ez dago kontsultatzeko YouTube bideorik"
 }

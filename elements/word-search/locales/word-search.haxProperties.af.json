@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Wat leerders gevra word om te vind, in die opskrif gewys."
+        "description": "Wat leerders gevra word om te vind, in die opskrif gewys.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Woorde",
-        "description": "Die woorde om te versteek. Spasies en leestekens word uit die rooster gelaat. Woorde wat nie pas nie, word gelys terwyl jy redigeer en vir leerders uitgelaat."
+        "description": "Die woorde om te versteek. Spasies en leestekens word uit die rooster gelaat. Woorde wat nie pas nie, word gelys terwyl jy redigeer en vir leerders uitgelaat.",
+        "properties": [
+          {
+            "title": "Woord",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Roostergrootte",
-        "description": "Letters per kant, 4 tot 16. Laat leeg om by die langste woord te pas (tot 12). Meer as 12 rol sywaarts op 'n foon."
+        "description": "Letters per kant, 4 tot 16. Laat leeg om by die langste woord te pas (tot 12). Meer as 12 rol sywaarts op 'n foon.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Diagonale woorde",
-        "description": "Versteek ook woorde diagonaal. Moeiliker."
+        "description": "Versteek ook woorde diagonaal. Moeiliker.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Agterstevoor woorde",
-        "description": "Versteek ook woorde wat agterstevoor geskryf is. Moeiliker."
+        "description": "Versteek ook woorde wat agterstevoor geskryf is. Moeiliker.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Aksentkleur",
-        "description": "Opsionele kleur vir die opskrifskyfie, die gekose eerste letter en die knoppie."
+        "description": "Opsionele kleur vir die opskrifskyfie, die gekose eerste letter en die knoppie.",
+        "property": "accentColor"
       }
     ]
   }

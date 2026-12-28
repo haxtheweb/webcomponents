@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Titel"
+        "title": "Titel",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Ufanksdatum"
+        "title": "Ufanksdatum",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Enndatum (optional)"
+        "title": "Enndatum (optional)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Zougehéiereg Kompetenzen",
-        "description": "Wielt de +-Knäppchen, fir Kompetenzen derbäizesetzen"
+        "description": "Wielt de +-Knäppchen, fir Kompetenzen derbäizesetzen",
+        "properties": [
+          {
+            "title": "Fäegkeet",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

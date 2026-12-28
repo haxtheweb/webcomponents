@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Llista de preus",
+    "description": "Coses i el que costen, presentades com una carta impresa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Encapçalament",
+        "description": "El nom d'aquesta part de la llista, com ara Pizzes.",
+        "property": "heading"
+      },
+      {
+        "title": "Línia sota l'encapçalament",
+        "description": "Una cosa certa de tot el que conté, com ara Totes les pizzes fan 14 polzades.",
+        "property": "intro"
+      },
+      {
+        "title": "Columnes",
+        "description": "Dues columnes en pantalles amples.",
+        "options": {
+          "1": "Una",
+          "2": "Dues"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

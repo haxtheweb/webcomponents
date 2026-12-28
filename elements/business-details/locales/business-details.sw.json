@@ -1,0 +1,15 @@
+{
+  "hours": "Saa za kazi",
+  "visit": "Tutembelee",
+  "contact": "Wasiliana nasi",
+  "openUntil": "Wazi hadi {time}",
+  "opensToday": "Imefungwa, inafunguliwa saa {time}",
+  "opensTomorrow": "Imefungwa, inafunguliwa kesho saa {time}",
+  "opensOn": "Imefungwa, inafunguliwa {day} saa {time}",
+  "closed": "Imefungwa",
+  "getDirections": "Pata maelekezo",
+  "mapOf": "Ramani ya {place}",
+  "nothingYet": "Ongeza kizuizi cha Maelezo ya biashara kwenye ukurasa huu au kwenye kijachini, na maelezo yake yataonekana hapa.",
+  "readReviews": "Soma maoni kutuhusu",
+  "readReviewsOn": "Soma maoni kutuhusu kwenye {site}"
+}

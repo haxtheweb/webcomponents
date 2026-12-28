@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Küldetés címe"
+        "title": "Küldetés címe",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Küldetés",
-        "description": "A kezdőképernyőn látható felirat. Mondd el a játékosnak, mire való az út."
+        "description": "A kezdőképernyőn látható felirat. Mondd el a játékosnak, mire való az út.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Fogalmak",
-        "description": "Minden fogalom egy ház egy szörnnyel."
+        "description": "Minden fogalom egy ház egy szörnnyel.",
+        "properties": [
+          {
+            "title": "Név",
+            "property": "label"
+          },
+          {
+            "title": "A feloldás után megjelenő rövid kifejezés",
+            "property": "link"
+          },
+          {
+            "title": "Mi ez",
+            "description": "A ház feloldásakor és az ismétlő listában jelenik meg.",
+            "property": "text"
+          },
+          {
+            "title": "Kérdés",
+            "description": "Akkor hangzik el, amikor a fogalom megtalálja Önt. Hagyja üresen, ha azt kérdezzék, melyik leírás tartozik hozzá.",
+            "property": "question"
+          },
+          {
+            "title": "Választási lehetőségek, soronként egy",
+            "description": "A HELYES választ írja az első sorba. A játék összekeveri őket.",
+            "property": "choices"
+          },
+          {
+            "title": "Tipp rossz válasz után",
+            "property": "hint"
+          },
+          {
+            "title": "További információk hivatkozása",
+            "description": "Nem kötelező. Kezdete: https:// vagy /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Középső felirat",
-        "description": "Az az ötlet, amivé az összes fogalom összeáll."
+        "description": "Az az ötlet, amivé az összes fogalom összeáll.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "A játék után",
-        "description": "Nem kötelező. A befejező panel prompt-másoló mezőjét a saját tartalmaddal váltja fel, például következő lépéssel vagy hivatkozással."
+        "description": "Nem kötelező. A befejező panel prompt-másoló mezőjét a saját tartalmaddal váltja fel, például következő lépéssel vagy hivatkozással.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "További gombok a játék után",
-        "description": "Nem kötelező. Gombok vagy hivatkozások az Újra gomb mellett a befejező panelen."
+        "description": "Nem kötelező. Gombok vagy hivatkozások az Újra gomb mellett a befejező panelen.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Szívek",
-        "description": "Rossz válaszok, mielőtt a fogalom elmenekül."
+        "description": "Rossz válaszok, mielőtt a fogalom elmenekül.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Karakter seed",
-        "description": "Bármilyen szöveg. Ugyanabból a seedből mindig ugyanaz a karakter lesz. Ugyanezt a seedet használja a HAX avatar."
+        "description": "Bármilyen szöveg. Ugyanabból a seedből mindig ugyanaz a karakter lesz. Ugyanezt a seedet használja a HAX avatar.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "A bejelentkezett személy karakterét használja",
-        "description": "Ha valaki be van jelentkezve a HAX-ba, a karakter a saját avatarjára hasonlít. Mindenki más a fenti seedet látja."
+        "description": "Ha valaki be van jelentkezve a HAX-ba, a karakter a saját avatarjára hasonlít. Mindenki más a fenti seedet látja.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Karakter sapkája",
         "options": {
           "none": "Nincs",
@@ -67,37 +100,38 @@
           "party": "Parti",
           "pirate": "Kalóz",
           "watermelon": "Görögdinnye"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Befejező cím"
+        "title": "Befejező cím",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Befejező üzenet"
+        "title": "Befejező üzenet",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Sor a prompt felett",
-        "description": "Hagyd üresen az alapértelmezett sorhoz."
+        "description": "Hagyd üresen az alapértelmezett sorhoz.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Másolandó prompt",
-        "description": "A befejező panelen jelenik meg másolás gombbal. Töröld ki, ha el akarod rejteni a mezőt."
+        "description": "A befejező panelen jelenik meg másolás gombbal. Töröld ki, ha el akarod rejteni a mezőt.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Játék neve",
-        "description": "Ezen a néven szerepel a játék az előrehaladási eseményekben és az OER Schema jelölésben."
+        "description": "Ezen a néven szerepel a játék az előrehaladási eseményekben és az OER Schema jelölésben.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Játék azonosítója",
-        "description": "Nem kötelező. Megkülönbözteti ezt a játékot az oldalon lévő többitől az előrehaladási eseményekben."
+        "description": "Nem kötelező. Megkülönbözteti ezt a játékot az oldalon lévő többitől az előrehaladási eseményekben.",
+        "property": "gameId"
       }
     ]
   }

@@ -152,6 +152,8 @@
   "typeForQuickActions": "I-type ang '/' para sa mabilisang aksyon",
   "addBlockHere": "Magdagdag ng block dito (/)",
   "leaveEditingHint": "Nag-e-edit. Ini-indent ng Tab ang teksto. Para umalis sa lugar ng pag-edit, pindutin ang Escape, pagkatapos Tab.",
+  "blockAdded": "Naidagdag ang {block}",
+  "blocksAdded": "Mga blokeng naidagdag: {count}",
   "uploadSuccessful": "Matagumpay ang pag-upload!",
   "cantHandleLinkType": "Paumanhin, hindi pa alam ng HAX kung paano hawakan ang ganitong uri ng link.",
   "pickHowToPresent": "Piliin kung paano ipapakita ang {type} na ito",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Na-save ang template na \"{title}\" kasama ang 1 file ({where})",
   "templateSavedInWithFiles": "Na-save ang template na \"{title}\" kasama ang {count} file ({where})",
   "templateSavedInWithoutFiles": "Na-save ang template na \"{title}\" ({where}), pero hindi ang mga file nito: {message}",
-  "uploadTooLarge": "{size} MB ang file, at tumatanggap ang site na ito ng mga file na hanggang {max} MB"
+  "uploadTooLarge": "{size} MB ang file, at tumatanggap ang site na ito ng mga file na hanggang {max} MB",
+  "whatShouldHappenWithImages": "Ano ang dapat gawin sa mga larawang ito?",
+  "imagesDropCancelled": "Na-upload ang mga larawan sa mga file ng iyong site pero hindi inilagay sa pahina.",
+  "noBlocksMatch": "Walang blokeng tumutugma sa \"{text}\"",
+  "blocksShown": "Mga blokeng ipinapakita: {count}",
+  "openFolderTitle": "Buksan ang folder",
+  "openFolder": "Buksan ang folder na {name}",
+  "folderEmpty": "Walang laman ang folder na ito. I-drop ang mga file sa itaas para i-upload dito.",
+  "folderFiles": "{n} file",
+  "uploadToFolder": "I-upload sa folder"
 }

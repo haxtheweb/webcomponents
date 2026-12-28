@@ -37,6 +37,7 @@
   "schema": "Skipanarsáttmálar",
   "rel": "Sambond",
   "dragHint": "Drag fyri at flyta · klemm ella Ctrl + rulla fyri at forstørra",
+  "tileKeys": "Pílknøttarnir flyta frá brikku til brikku",
   "prerelease": "Forútgáva",
   "planned": "Ætlað",
   "gap": "Glopp",

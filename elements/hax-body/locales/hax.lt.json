@@ -152,6 +152,8 @@
   "typeForQuickActions": "Įveskite „/“ greitiems veiksmams",
   "addBlockHere": "Pridėti bloką čia (/)",
   "leaveEditingHint": "Redaguojama. Tab įtraukia tekstą. Norėdami išeiti iš redagavimo srities, paspauskite Escape, tada Tab.",
+  "blockAdded": "Pridėta: {block}",
+  "blocksAdded": "Pridėta blokų: {count}",
   "uploadSuccessful": "Įkelta sėkmingai!",
   "cantHandleLinkType": "Atsiprašome, HAX dar nežino, kaip apdoroti tokio tipo nuorodą.",
   "pickHowToPresent": "Pasirinkite, kaip pateikti šį {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Šablonas „{title}“ išsaugotas su 1 failu ({where})",
   "templateSavedInWithFiles": "Šablonas „{title}“ išsaugotas, failų: {count} ({where})",
   "templateSavedInWithoutFiles": "Šablonas „{title}“ išsaugotas ({where}), bet be failų: {message}",
-  "uploadTooLarge": "failas yra {size} MB, o ši svetainė priima failus iki {max} MB"
+  "uploadTooLarge": "failas yra {size} MB, o ši svetainė priima failus iki {max} MB",
+  "whatShouldHappenWithImages": "Ką daryti su šiais vaizdais?",
+  "imagesDropCancelled": "Vaizdai įkelti į jūsų svetainės failus, bet į puslapį neįdėti.",
+  "noBlocksMatch": "Nėra blokų, atitinkančių „{text}“",
+  "blocksShown": "Rodoma blokų: {count}",
+  "openFolderTitle": "Atidaryti aplanką",
+  "openFolder": "Atidaryti aplanką {name}",
+  "folderEmpty": "Šis aplankas tuščias. Numeskite failus viršuje, kad įkeltumėte juos čia.",
+  "folderFiles": "Failų: {n}",
+  "uploadToFolder": "Įkelti į aplanką"
 }

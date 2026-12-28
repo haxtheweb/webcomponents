@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Bild",
-        "description": "Lägg till en bild i omdömet."
+        "description": "Lägg till en bild i omdömet.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Fullständigt namn",
-        "description": "Namn på personen som ger omdömet."
+        "description": "Namn på personen som ger omdömet.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Befattning eller yrkestitel",
-        "description": "Personens befattning eller yrkestitel."
+        "description": "Personens befattning eller yrkestitel.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citat",
-        "description": "Citat från omdömets författare."
+        "description": "Citat från omdömets författare.",
+        "slot": ""
+      },
+      {
+        "title": "Stjärnor",
+        "description": "Stjärnor som personen gav, från 1 till 5. Lämna tomt för inga.",
+        "property": "rating"
+      },
+      {
+        "title": "Var det kommer ifrån",
+        "description": "Webbplatsen eller tidningen som citatet kommer från.",
+        "property": "source"
+      },
+      {
+        "title": "Länk till originalet",
+        "description": "Adressen till citatet där det först publicerades.",
+        "property": "link"
       }
     ]
   }

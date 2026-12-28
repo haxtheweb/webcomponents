@@ -152,6 +152,8 @@
   "typeForQuickActions": "Ketik '/' untuk tindakan cepat",
   "addBlockHere": "Tambah blok di sini (/)",
   "leaveEditingHint": "Menyunting. Tab membuat indentasi teks. Untuk keluar dari area penyuntingan, tekan Escape, lalu Tab.",
+  "blockAdded": "{block} ditambahkan",
+  "blocksAdded": "Blok ditambahkan: {count}",
   "uploadSuccessful": "Unggahan berhasil!",
   "cantHandleLinkType": "Maaf, HAX belum tahu cara menangani jenis tautan tersebut.",
   "pickHowToPresent": "Pilih cara menyajikan {type} ini",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Templat \"{title}\" disimpan dengan 1 file ({where})",
   "templateSavedInWithFiles": "Templat \"{title}\" disimpan dengan {count} file ({where})",
   "templateSavedInWithoutFiles": "Templat \"{title}\" disimpan ({where}), tetapi filenya tidak: {message}",
-  "uploadTooLarge": "file berukuran {size} MB, dan situs ini menerima file hingga {max} MB"
+  "uploadTooLarge": "file berukuran {size} MB, dan situs ini menerima file hingga {max} MB",
+  "whatShouldHappenWithImages": "Apa yang harus dilakukan dengan gambar ini?",
+  "imagesDropCancelled": "Gambar sudah diunggah ke file situs Anda tetapi tidak diletakkan di halaman.",
+  "noBlocksMatch": "Tidak ada blok yang cocok dengan \"{text}\"",
+  "blocksShown": "Blok ditampilkan: {count}",
+  "openFolderTitle": "Buka folder",
+  "openFolder": "Buka folder {name}",
+  "folderEmpty": "Folder ini kosong. Letakkan file di atas untuk mengunggahnya ke sini.",
+  "folderFiles": "{n} file",
+  "uploadToFolder": "Unggah ke folder"
 }

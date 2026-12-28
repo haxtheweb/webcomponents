@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL Akụrụngwa",
-        "description": "Adreesị ibe weebụ a ga-agbakwunye."
+        "description": "Adreesị ibe weebụ a ga-agbakwunye.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Ogo",
-        "description": "Ịdị elu nke ibe agbakwunyere."
+        "description": "Ịdị elu nke ibe agbakwunyere.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Obosara",
-        "description": "Obosara nke ibe agbakwunyere."
+        "description": "Obosara nke ibe agbakwunyere.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Faịlụ onye na-eweta ụlọ nyocha",
+        "description": "Maka ụlọ nyocha ihe nchọgharị: faịlụ onye na-eweta, adreesị na-agwụ na /.well-known/lab-supplier.json. Wee jiri Lelee ụlọ nyocha na ngọngọ ahụ họrọ otu. Ndị mmụta na-ahụ ihe ụlọ nyocha chọrọ ma malite ya n'onwe ha.",
+        "property": "manifest"
+      },
+      {
+        "title": "Ụlọ nyocha",
+        "description": "A na-ejupụta ya mgbe ị họọrọ ụlọ nyocha na ngọngọ.",
+        "property": "lab"
+      },
+      {
+        "title": "Ụdị ụlọ nyocha",
+        "description": "Debe ụlọ nyocha n'otu ụdị, dịka 1.2.0. Hapụ ya efu maka ụdị ya dị ugbu a.",
+        "property": "version"
+      },
+      {
         "title": "Kwe ka fọm",
-        "description": "Kwe ka peeji etinyere zipụ fọm."
+        "description": "Kwe ka peeji etinyere zipụ fọm.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Kwe ka pop-up",
-        "description": "Kwe ka peeji etinyere mepee pop-up na taabụ ọhụrụ."
+        "description": "Kwe ka peeji etinyere mepee pop-up na taabụ ọhụrụ.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Kwe ka igbe mkparịta",
-        "description": "Kwe ka peeji etinyere gosi igbe ịdọ aka ná ntị, nkwenye na mbipụta."
+        "description": "Kwe ka peeji etinyere gosi igbe ịdọ aka ná ntị, nkwenye na mbipụta.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Kwe ka nbudata",
-        "description": "Kwe ka peeji etinyere budata faịlụ."
+        "description": "Kwe ka peeji etinyere budata faịlụ.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Kwe ka ngwa dị na kọmputa a",
-        "description": "Kwe ka peeji etinyere rịọ iru ngwa dị na kọmputa ma ọ bụ netwọk nke onye ọbịa, dị ka AI mpaghara. Ihe nchọgharị na-ebu ụzọ jụọ onye ọbịa."
+        "description": "Kwe ka peeji etinyere rịọ iru ngwa dị na kọmputa ma ọ bụ netwọk nke onye ọbịa, dị ka AI mpaghara. Ihe nchọgharị na-ebu ụzọ jụọ onye ọbịa.",
+        "property": "localNetwork"
       }
     ]
   }

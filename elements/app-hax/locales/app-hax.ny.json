@@ -188,5 +188,7 @@
   "selectedOnSave": "Yosankhidwa, idzagwira ntchito mukasunga",
   "nothingAtAddressBefore": "Palibe webusayiti kapena tsamba pa",
   "nothingAtAddressAfter": ". Mwina adilesi yalembedwa molakwika, kapena webusayiti yasungidwa. Mawebusayiti anu ali pansipa.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Sinthani adiresi ya webusayiti…",
+  "changeASiteAddressName": "Sinthani adiresi ya webusayiti"
 }

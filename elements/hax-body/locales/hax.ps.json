@@ -152,6 +152,8 @@
   "typeForQuickActions": "د چټکو کړنو لپاره '/' ټایپ کړئ",
   "addBlockHere": "دلته یو بلاک ورزیات کړئ (/)",
   "leaveEditingHint": "سمون روان دی. Tab متن دننه کوي. د سمون له سیمې د وتلو لپاره Esc، بیا Tab کېکاږئ.",
+  "blockAdded": "{block} ورزیات شو",
+  "blocksAdded": "ورزیات شوي بلاکونه: {count}",
   "uploadSuccessful": "پورته کول بریالي شول!",
   "cantHandleLinkType": "بښنه غواړو، HAX لا نه پوهېږي چې دا ډول لینک څنګه اداره کړي.",
   "pickHowToPresent": "وټاکئ چې دا {type} څنګه وړاندې کړئ",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "قالب \"{title}\" له ۱ فایل سره وساتل شو ({where})",
   "templateSavedInWithFiles": "قالب \"{title}\" له {count} فایلونو سره وساتل شو ({where})",
   "templateSavedInWithoutFiles": "قالب \"{title}\" وساتل شو ({where})، خو فایلونه یې نه: {message}",
-  "uploadTooLarge": "فایل {size} MB دی، او دا سایټ تر {max} MB پورې فایلونه مني"
+  "uploadTooLarge": "فایل {size} MB دی، او دا سایټ تر {max} MB پورې فایلونه مني",
+  "whatShouldHappenWithImages": "له دې انځورونو سره باید څه وشي؟",
+  "imagesDropCancelled": "انځورونه ستاسو د سایټ فایلونو ته پورته شول خو په پاڼه کې ونه لګول شول.",
+  "noBlocksMatch": "هېڅ بلاک له «{text}» سره سمون نه خوري",
+  "blocksShown": "ښودل شوي بلاکونه: {count}",
+  "openFolderTitle": "فولډر پرانیزئ",
+  "openFolder": "فولډر {name} پرانیزئ",
+  "folderEmpty": "دا فولډر خالي دی. دلته د پورته کولو لپاره فایلونه پورته پرېږدئ.",
+  "folderFiles": "{n} فایلونه",
+  "uploadToFolder": "فولډر ته پورته کړئ"
 }

@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Manylion busnes",
+    "description": "Oriau, cyfeiriad, ffôn a dolen archebu busnes bach. Rhowch ef yn y troedyn unwaith ac mae'n ymddangos ar bob tudalen."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Enw'r busnes",
+        "description": "Yr enw ar yr arwydd.",
+        "property": "name"
+      },
+      {
+        "title": "Math o fusnes",
+        "description": "Mae'n dweud wrth beiriannau chwilio beth ydyw.",
+        "options": {
+          "LocalBusiness": "Busnes lleol",
+          "Restaurant": "Bwyty",
+          "CafeOrCoffeeShop": "Caffi neu siop goffi",
+          "Bakery": "Becws",
+          "BarOrPub": "Bar neu dafarn",
+          "Store": "Siop",
+          "HairSalon": "Salon gwallt neu farbwr",
+          "AutoRepair": "Trwsio ceir",
+          "ExerciseGym": "Campfa neu stiwdio",
+          "HomeAndConstructionBusiness": "Gwasanaethau cartref",
+          "ProfessionalService": "Gwasanaeth proffesiynol"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Oriau",
+        "description": "Dyddiau, yna amseroedd, gyda hanner colon rhwng cofnodion: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Defnyddiwch goma ar gyfer dau gyfnod agor mewn diwrnod.",
+        "property": "hours"
+      },
+      {
+        "title": "Cylchfa amser",
+        "description": "Lle cedwir yr oriau, fel America/New_York. Defnyddir i ddweud a yw ar agor nawr.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Ffôn",
+        "description": "Dangosir fel y'i hysgrifennwyd, ac mae'n deialu wrth ei dapio.",
+        "property": "phone"
+      },
+      {
+        "title": "E-bost",
+        "description": "Cyfeiriad y gall pobl ysgrifennu ato.",
+        "property": "email"
+      },
+      {
+        "title": "Cyfeiriad stryd",
+        "description": "Rhif a stryd.",
+        "property": "street"
+      },
+      {
+        "title": "Dinas",
+        "description": "Tref neu ddinas.",
+        "property": "city"
+      },
+      {
+        "title": "Talaith neu sir",
+        "description": "Fel y mae wedi'i ysgrifennu ar y post.",
+        "property": "region"
+      },
+      {
+        "title": "Cod post",
+        "description": "Cod ZIP neu god post.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Dolen archebu neu gadw lle",
+        "description": "Lle mae pobl yn archebu neu'n cadw lle.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Testun y botwm archebu",
+        "description": "Megis Archebu ar-lein neu Cadw bwrdd.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Dolen adolygiadau",
+        "description": "Lle mae pobl yn darllen ac yn gadael adolygiadau amdanoch, fel eich tudalen ar Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Safle adolygiadau",
+        "description": "Enw'r safle hwnnw, fel Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

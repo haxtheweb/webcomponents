@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Wat leerlingen in de tekst moeten vinden."
+        "description": "Wat leerlingen in de tekst moeten vinden.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Activiteit",
         "description": "Bewijs markeren: leerlingen plakken elk vlaggetje naast het bewijs ervoor. Eén selecteren: leerlingen kiezen de ene passage die de vraag het best beantwoordt.",
         "options": {
           "flag": "Bewijs markeren",
           "one": "Kies er één"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Leerlingen selecteren",
         "description": "Waar een leerling in de tekst naar wijst. Afbeeldingen kunnen altijd worden geselecteerd.",
         "options": {
           "sentence": "Zinnen",
           "paragraph": "Alinea's",
           "figure": "Alleen figuren"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Vlaggetjes",
-        "description": "De labels die leerlingen plaatsen. Gebruik Antwoorden markeren in het blokmenu om te kiezen waar elk label hoort."
+        "description": "De labels die leerlingen plaatsen. Gebruik Antwoorden markeren in het blokmenu om te kiezen waar elk label hoort.",
+        "properties": [
+          {
+            "title": "Markering",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Leestekst",
-        "description": "De tekst waarin leerlingen werken. Alle HTML: koppen, alinea's, lijsten en afbeeldingen."
+        "description": "De tekst waarin leerlingen werken. Alle HTML: koppen, alinea's, lijsten en afbeeldingen.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pogingen",
-        "description": "Hoe vaak een leerling kan controleren. 0 betekent onbeperkt."
+        "description": "Hoe vaak een leerling kan controleren. 0 betekent onbeperkt.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Inklapbaar",
-        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
+        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Begin ingeklapt",
-        "description": "Begin bij inklapbaar als een gesloten rij die alleen de vraag en de status toont."
+        "description": "Begin bij inklapbaar als een gesloten rij die alleen de vraag en de status toont.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Beoordelingsformaat",
-        "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing)."
+        "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leerdoel",
-        "description": "OER Schema: leerdoel dat bij deze toets hoort."
+        "description": "OER Schema: leerdoel dat bij deze toets hoort.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van de quiz",
-        "description": "Quiznaam die wordt doorgegeven in xAPI-omgevingen om dit item te identificeren"
+        "description": "Quiznaam die wordt doorgegeven in xAPI-omgevingen om dit item te identificeren",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cursus",
-        "description": "OER Schema: cursus waarvoor deze toets bedoeld is."
+        "description": "OER Schema: cursus waarvoor deze toets bedoeld is.",
+        "property": "forCourse"
       }
     ]
   }

@@ -59,5 +59,13 @@
   "titleGeneric": "Umum",
   "titleOk": "Nampak OK",
   "filesList": "Senarai fail laman",
-  "inFilesList": "Dalam senarai fail laman"
+  "inFilesList": "Dalam senarai fail laman",
+  "rebuilding": "Membina semula…",
+  "rebuildDone": "Dibina semula. {n} halaman berubah.",
+  "rebuildDoneOne": "Dibina semula. 1 halaman berubah.",
+  "rebuildSame": "Senarai setiap halaman sudah pun betul.",
+  "rebuildFailed": "Indeks tidak dapat dibina semula.",
+  "minutesNote": "{n} daripada {total} video YouTube",
+  "minutesNotAsked": "Video YouTube belum dicari",
+  "noYoutube": "Tiada video YouTube untuk dicari"
 }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Heiti",
-        "description": "Orðið ella orðingurin, sum lesarar klikkja á fyri at síggja týdningin."
+        "description": "Orðið ella orðingurin, sum lesarar klikkja á fyri at síggja týdningin.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Allýsing",
-        "description": "Allýsing, sum verður víst, tá klikt verður á heitið."
+        "description": "Allýsing, sum verður víst, tá klikt verður á heitið.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Sprettigluggi",
-        "description": "Vís allýsingina í einum sprettiglugga í staðin fyri í tekstinum."
+        "description": "Vís allýsingina í einum sprettiglugga í staðin fyri í tekstinum.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Leinki",
-        "description": "Listi av viðbótarleinkjum knýttum at hesum heitinum."
+        "description": "Listi av viðbótarleinkjum knýttum at hesum heitinum.",
+        "properties": [
+          {
+            "title": "Heiti á leinkinum",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

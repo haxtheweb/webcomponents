@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Hình ảnh",
-        "description": "Thêm hình ảnh vào lời chứng thực."
+        "description": "Thêm hình ảnh vào lời chứng thực.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Họ và tên",
-        "description": "Tên của người đưa ra lời chứng thực."
+        "description": "Tên của người đưa ra lời chứng thực.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Vị trí hoặc chức danh",
-        "description": "Vị trí hoặc chức danh của người đó."
+        "description": "Vị trí hoặc chức danh của người đó.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Trích dẫn",
-        "description": "Trích dẫn từ tác giả lời chứng thực."
+        "description": "Trích dẫn từ tác giả lời chứng thực.",
+        "slot": ""
+      },
+      {
+        "title": "Sao",
+        "description": "Số sao người đó chấm, từ 1 đến 5. Để trống nếu không có.",
+        "property": "rating"
+      },
+      {
+        "title": "Nguồn gốc",
+        "description": "Trang web hoặc báo mà câu trích dẫn lấy từ đó.",
+        "property": "source"
+      },
+      {
+        "title": "Liên kết đến bản gốc",
+        "description": "Địa chỉ nơi câu trích dẫn được đăng lần đầu.",
+        "property": "link"
       }
     ]
   }

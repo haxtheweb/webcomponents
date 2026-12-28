@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Küsimus",
-        "description": "Küsimus, millele kasutajad vastavad."
+        "description": "Küsimus, millele kasutajad vastavad.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Väide",
-        "description": "Väide, millest tehakse sõnade märkimise interaktsioon."
+        "description": "Väide, millest tehakse sõnade märkimise interaktsioon.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Vastused"
+        "title": "Vastused",
+        "properties": [
+          {
+            "title": "Õige",
+            "description": "Kas see on õige",
+            "property": "correct"
+          },
+          {
+            "title": "Vastus",
+            "property": "label"
+          },
+          {
+            "title": "Tagasiside, kui valitud",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Tagasiside, kui valimata",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Voldutav",
-        "description": "Kuva see küsimus real, mida saab avada ja sulgeda. Ühe avamine sulgeb selle kõrval olevad teised voldutavad küsimused."
+        "description": "Kuva see küsimus real, mida saab avada ja sulgeda. Ühe avamine sulgeb selle kõrval olevad teised voldutavad küsimused.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Alusta volditult",
-        "description": "Voldutava puhul algab see suletud reana, mis näitab ainult küsimust ja selle olekut."
+        "description": "Voldutava puhul algab see suletud reana, mis näitab ainult küsimust ja selle olekut.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Hindamisvorming",
-        "description": "OER Schema: selle hindamise hindamisvorming (nt punktid, täht, protsent, sooritus)."
+        "description": "OER Schema: selle hindamise hindamisvorming (nt punktid, täht, protsent, sooritus).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Õpieesmärk",
-        "description": "OER Schema: selle hindamisega seotud õpieesmärk."
+        "description": "OER Schema: selle hindamisega seotud õpieesmärk.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testi nimi",
-        "description": "Testi nimi, mida kasutatakse xAPI-põhistes keskkondades selle üksuse tuvastamiseks"
+        "description": "Testi nimi, mida kasutatakse xAPI-põhistes keskkondades selle üksuse tuvastamiseks",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus, millele see hindamine on mõeldud."
+        "description": "OER Schema: kursus, millele see hindamine on mõeldud.",
+        "property": "forCourse"
       }
     ]
   }

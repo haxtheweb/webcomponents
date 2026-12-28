@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Mistoqsija",
-        "description": "Mistoqsija biex l-utenti jwieġbu għaliha."
+        "description": "Mistoqsija biex l-utenti jwieġbu għaliha.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Tweġibiet"
+        "title": "Tweġibiet",
+        "properties": [
+          {
+            "title": "Korrett",
+            "description": "Jekk din it-tweġiba hijiex korretta.",
+            "property": "correct"
+          },
+          {
+            "title": "Tweġiba",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Jista' jintwa",
-        "description": "Uri din il-mistoqsija bħala ringiela li tinfetaħ u tingħalaq. Meta tiftaħ waħda, tingħalaq il-mistoqsijiet l-oħra li jistgħu jintwew ħdejha."
+        "description": "Uri din il-mistoqsija bħala ringiela li tinfetaħ u tingħalaq. Meta tiftaħ waħda, tingħalaq il-mistoqsijiet l-oħra li jistgħu jintwew ħdejha.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ibda mitwi",
-        "description": "Meta jista' jintwi, ibda bħala ringiela magħluqa li turi biss il-mistoqsija u l-istatus tagħha."
+        "description": "Meta jista' jintwi, ibda bħala ringiela magħluqa li turi biss il-mistoqsija u l-istatus tagħha.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format tal-gradi",
-        "description": "OER Schema: format tal-gradi għal din il-valutazzjoni (eż. punti, ittra, perċentwal, tlestija)."
+        "description": "OER Schema: format tal-gradi għal din il-valutazzjoni (eż. punti, ittra, perċentwal, tlestija).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Għan tat-tagħlim",
-        "description": "OER Schema: għan tat-tagħlim assoċjat ma' din il-valutazzjoni."
+        "description": "OER Schema: għan tat-tagħlim assoċjat ma' din il-valutazzjoni.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Isem il-kwizz",
-        "description": "Isem il-kwizz użat għall-identifikazzjoni xAPI f'sistemi tal-analitika."
+        "description": "Isem il-kwizz użat għall-identifikazzjoni xAPI f'sistemi tal-analitika.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kors",
-        "description": "OER Schema: il-kors li għalih hija maħsuba din il-valutazzjoni."
+        "description": "OER Schema: il-kors li għalih hija maħsuba din il-valutazzjoni.",
+        "property": "forCourse"
       }
     ]
   }

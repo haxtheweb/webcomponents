@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Uzņēmuma informācija",
+    "description": "Maza uzņēmuma darba laiks, adrese, tālrunis un pasūtīšanas saite. Ievietojiet to kājenē vienreiz, un tas parādīsies katrā lapā."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Uzņēmuma nosaukums",
+        "description": "Nosaukums uz izkārtnes.",
+        "property": "name"
+      },
+      {
+        "title": "Uzņēmuma veids",
+        "description": "Paskaidro meklētājprogrammām, kas tas ir.",
+        "options": {
+          "LocalBusiness": "Vietējais uzņēmums",
+          "Restaurant": "Restorāns",
+          "CafeOrCoffeeShop": "Kafejnīca",
+          "Bakery": "Maiznīca",
+          "BarOrPub": "Bārs vai krogs",
+          "Store": "Veikals",
+          "HairSalon": "Frizētava vai bārddzinis",
+          "AutoRepair": "Auto remonts",
+          "ExerciseGym": "Sporta zāle vai studija",
+          "HomeAndConstructionBusiness": "Mājas pakalpojumi",
+          "ProfessionalService": "Profesionāli pakalpojumi"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Darba laiks",
+        "description": "Dienas, tad laiki, ierakstus atdalot ar semikolu: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Diviem darba posmiem vienā dienā izmantojiet komatu.",
+        "property": "hours"
+      },
+      {
+        "title": "Laika josla",
+        "description": "Kur darba laiks ir spēkā, piemēram, America/New_York. Izmanto, lai noteiktu, vai pašlaik ir atvērts.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Tālrunis",
+        "description": "Tiek rādīts, kā ierakstīts, un pieskaroties tiek zvanīts.",
+        "property": "phone"
+      },
+      {
+        "title": "E-pasts",
+        "description": "Adrese, uz kuru cilvēki var rakstīt.",
+        "property": "email"
+      },
+      {
+        "title": "Ielas adrese",
+        "description": "Numurs un iela.",
+        "property": "street"
+      },
+      {
+        "title": "Pilsēta",
+        "description": "Pilsēta vai ciems.",
+        "property": "city"
+      },
+      {
+        "title": "Novads vai province",
+        "description": "Kā raksta uz pasta sūtījumiem.",
+        "property": "region"
+      },
+      {
+        "title": "Pasta indekss",
+        "description": "ZIP vai pasta indekss.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Pasūtīšanas vai rezervēšanas saite",
+        "description": "Kur cilvēki pasūta vai rezervē.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Pasūtīšanas pogas teksts",
+        "description": "Piemēram, „Pasūtīt tiešsaistē” vai „Rezervēt galdiņu”.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Atsauksmju saite",
+        "description": "Kur cilvēki lasa un atstāj atsauksmes par jums, piemēram, jūsu lapa Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Atsauksmju vietne",
+        "description": "Kā šo vietni sauc, piemēram, Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pyetja",
-        "description": "Pyetja të cilës përdoruesit duhet t'i përgjigjen."
+        "description": "Pyetja të cilës përdoruesit duhet t'i përgjigjen.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Përgjigjet"
+        "title": "Përgjigjet",
+        "properties": [
+          {
+            "title": "E saktë",
+            "description": "Nëse kjo përgjigje është e saktë.",
+            "property": "correct"
+          },
+          {
+            "title": "Përgjigjja",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "I palosshëm",
-        "description": "Shfaqe këtë pyetje si një rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj."
+        "description": "Shfaqe këtë pyetje si një rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Fillo e palosur",
-        "description": "Kur është i palosshëm, fillo si rresht i mbyllur që tregon vetëm pyetjen dhe statusin e saj."
+        "description": "Kur është i palosshëm, fillo si rresht i mbyllur që tregon vetëm pyetjen dhe statusin e saj.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formati i vlerësimit",
-        "description": "OER Schema: formati i vlerësimit për këtë test (p.sh. pikë, shkronjë, përqindje, përfundim)."
+        "description": "OER Schema: formati i vlerësimit për këtë test (p.sh. pikë, shkronjë, përqindje, përfundim).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objektivi mësimor",
-        "description": "OER Schema: objektivi mësimor i lidhur me këtë vlerësim."
+        "description": "OER Schema: objektivi mësimor i lidhur me këtë vlerësim.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Emri i kuizit",
-        "description": "Emri i kuizit i përdorur për identifikim xAPI në sistemet analitike."
+        "description": "Emri i kuizit i përdorur për identifikim xAPI në sistemet analitike.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursi",
-        "description": "OER Schema: kursi për të cilin është menduar ky vlerësim."
+        "description": "OER Schema: kursi për të cilin është menduar ky vlerësim.",
+        "property": "forCourse"
       }
     ]
   }

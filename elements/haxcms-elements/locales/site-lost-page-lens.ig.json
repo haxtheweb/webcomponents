@@ -13,5 +13,10 @@
   "sendHelpSite": "Na-emepe okwu ọhụrụ na ebe nchekwa saịtị a. Ị nwere ike inyocha ya tupu e zipụ ya.",
   "sendHelpHax": "Na-emepe okwu ọhụrụ na haxtheweb/issues. Ị nwere ike inyocha ya tupu e zipụ ya.",
   "already": "Akọọla ya?",
-  "picked": "Ahọrọ: {what}"
+  "picked": "Ahọrọ: {what}",
+  "move": "Bugharịa panel a",
+  "moveHelp": "Dọrọ iji bugharịa. Igodo akụ na-ebugharị ya kwa; Home na-eweghachi ya.",
+  "collapse": "Kpọkọọ panel a",
+  "expand": "Gbasaa panel a",
+  "lensesOff": "Agbanyụrụ lens ndị ahụ, ya mere ibe ahụ na-arụ ọrụ dịka ọ dị na mbụ. Gbanye lens iji họrọ akụkụ nke ibe."
 }

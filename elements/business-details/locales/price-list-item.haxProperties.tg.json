@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Банди рӯйхати нархҳо",
+    "description": "Як чиз ва нархи он."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ном",
+        "description": "Он чӣ ном дорад.",
+        "property": "name"
+      },
+      {
+        "title": "Нарх",
+        "description": "Ҳамон тавре ки бояд хонда шавад: $14, аз $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Қайд",
+        "description": "Калимаҳои кӯтоҳ пас аз ном, масалан гиёҳхорӣ ё тунд.",
+        "property": "note"
+      },
+      {
+        "title": "Фурӯхта шуд",
+        "description": "Ҷойи худро дар рӯйхат нигоҳ медорад, бо хати бурриш.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

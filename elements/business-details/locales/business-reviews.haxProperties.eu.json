@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Negozioaren iritziak",
+    "description": "Bezeroek esandakoa, elkarren ondoan, zure iritzi guztietarako esteka batekin. Negozioaren xehetasunak blokeari jarraitzen dio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Izenburua",
+        "description": "Iritzien gainean erakusten da.",
+        "property": "heading"
+      }
+    ]
+  }
+}

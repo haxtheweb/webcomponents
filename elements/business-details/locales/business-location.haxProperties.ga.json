@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Suíomh an ghnó",
+    "description": "An seoladh, nasc treoracha agus léarscáil. Leanann sé an bloc Sonraí gnó."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ceannteideal",
+        "description": "Taispeántar os cionn an tseolta.",
+        "property": "heading"
+      },
+      {
+        "title": "Fág an léarscáil ar lár",
+        "description": "Ná taispeáin ach an seoladh agus na treoracha.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

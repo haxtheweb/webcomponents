@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Poʻo inoa",
-        "description": "Ke kauoha i hōʻike ʻia ma ke poʻo, no ka laʻana: E hoʻopili i ka huaʻōlelo i kāna hana."
+        "description": "Ke kauoha i hōʻike ʻia ma ke poʻo, no ka laʻana: E hoʻopili i ka huaʻōlelo i kāna hana.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Nā pālua",
-        "description": "He ʻelua kāleka pili kēlā me kēia pālua, he huaʻōlelo a me kona manaʻo ma ka maʻamau. Pono kekahi ʻaoʻao i kikokikona, kiʻi, a i ʻole lāua ʻelua."
+        "description": "He ʻelua kāleka pili kēlā me kēia pālua, he huaʻōlelo a me kona manaʻo ma ka maʻamau. Pono kekahi ʻaoʻao i kikokikona, kiʻi, a i ʻole lāua ʻelua.",
+        "properties": [
+          {
+            "title": "Kikokikona o ke kāleka mua",
+            "description": "E laʻa, ka huaʻōlelo.",
+            "property": "a"
+          },
+          {
+            "title": "Kiʻi o ke kāleka mua",
+            "description": "Kiʻi liʻiliʻi koho.",
+            "property": "aImage"
+          },
+          {
+            "title": "Wehewehe kiʻi o ke kāleka mua",
+            "description": "Kikokikona pani no ke kiʻi. Pono ke ʻole he kikokikona o ke kāleka.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Kikokikona o ke kāleka ʻelua",
+            "description": "E laʻa, ka manaʻo.",
+            "property": "b"
+          },
+          {
+            "title": "Kiʻi o ke kāleka ʻelua",
+            "description": "Kiʻi liʻiliʻi koho.",
+            "property": "bImage"
+          },
+          {
+            "title": "Wehewehe kiʻi o ke kāleka ʻelua",
+            "description": "Kikokikona pani no ke kiʻi. Pono ke ʻole he kikokikona o ke kāleka.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Waihoʻoluʻu koʻikoʻi",
-        "description": "Waihoʻoluʻu koho no ka ʻāpana poʻo, nā kua kāleka a me ke pihi."
+        "description": "Waihoʻoluʻu koho no ka ʻāpana poʻo, nā kua kāleka a me ke pihi.",
+        "property": "accentColor"
       }
     ]
   }

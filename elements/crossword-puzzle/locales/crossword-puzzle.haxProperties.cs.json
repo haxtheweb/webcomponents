@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Název",
-        "description": "Název nebo otázka zobrazená nad křížovkou."
+        "description": "Název nebo otázka zobrazená nad křížovkou.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Slova",
-        "description": "Každé slovo a jeho legenda. Mřížka se generuje z tohoto seznamu: nejdelší slovo se umístí první a ostatní ho kříží ve sdílených písmenech."
+        "description": "Každé slovo a jeho legenda. Mřížka se generuje z tohoto seznamu: nejdelší slovo se umístí první a ostatní ho kříží ve sdílených písmenech.",
+        "properties": [
+          {
+            "title": "Slovo",
+            "description": "Odpověď. Mezery a interpunkce se v mřížce vynechávají.",
+            "property": "label"
+          },
+          {
+            "title": "Nápověda",
+            "description": "Co si žáci přečtou, aby uhodli slovo.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pokusy",
-        "description": "Kolikrát může student kontrolovat. 0 znamená neomezeně."
+        "description": "Kolikrát může student kontrolovat. 0 znamená neomezeně.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Zvýrazňující barva",
-        "description": "Volitelná barva štítku záhlaví, aktivního slova a akčních tlačítek."
+        "description": "Volitelná barva štítku záhlaví, aktivního slova a akčních tlačítek.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Sbalitelné",
-        "description": "Zobrazit tuto křížovku jako řádek, který se otevírá a zavírá. Otevření jednoho zavře ostatní sbalitelné otázky vedle něj."
+        "description": "Zobrazit tuto křížovku jako řádek, který se otevírá a zavírá. Otevření jednoho zavře ostatní sbalitelné otázky vedle něj.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Začít sbalené",
-        "description": "Je-li sbalitelné, začít jako zavřený řádek, který ukazuje jen název a stav."
+        "description": "Je-li sbalitelné, začít jako zavřený řádek, který ukazuje jen název a stav.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formát hodnocení",
-        "description": "OER Schema: formát hodnocení tohoto testu (např. body, známka, procenta, dokončení)."
+        "description": "OER Schema: formát hodnocení tohoto testu (např. body, známka, procenta, dokončení).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Vzdělávací cíl",
-        "description": "OER Schema: vzdělávací cíl spojený s tímto testem."
+        "description": "OER Schema: vzdělávací cíl spojený s tímto testem.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Název kvízu",
-        "description": "Název kvízu používaný k identifikaci xAPI v analytických systémech."
+        "description": "Název kvízu používaný k identifikaci xAPI v analytických systémech.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurz",
-        "description": "OER Schema: kurz, pro který je tento test určen."
+        "description": "OER Schema: kurz, pro který je tento test určen.",
+        "property": "forCourse"
       }
     ]
   }

@@ -59,5 +59,13 @@
   "titleGeneric": "Genèric",
   "titleOk": "Sembla correcte",
   "filesList": "La llista de fitxers del lloc",
-  "inFilesList": "A la llista de fitxers del lloc"
+  "inFilesList": "A la llista de fitxers del lloc",
+  "rebuilding": "S'està reconstruint…",
+  "rebuildDone": "Reconstruït. S'han canviat {n} pàgines.",
+  "rebuildDoneOne": "Reconstruït. S'ha canviat 1 pàgina.",
+  "rebuildSame": "La llista de cada pàgina ja era correcta.",
+  "rebuildFailed": "No s'ha pogut reconstruir l'índex.",
+  "minutesNote": "{n} de {total} vídeos de YouTube",
+  "minutesNotAsked": "Vídeos de YouTube encara no consultats",
+  "noYoutube": "Cap vídeo de YouTube per consultar"
 }

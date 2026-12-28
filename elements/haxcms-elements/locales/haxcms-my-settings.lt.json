@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Atmesti veikėjo pakeitimus?",
   "discardCharacterMessage": "Jūsų veikėjas turi neišsaugotų pakeitimų. Uždarius dabar, jis liks toks, koks buvo.",
   "discardChanges": "Atmesti pakeitimus",
-  "keepEditing": "Toliau redaguoti"
+  "keepEditing": "Toliau redaguoti",
+  "language": "Kalba",
+  "workbenchLanguage": "Darbastalio kalba",
+  "languageHelp": "Darbastalis naudoja jūsų naršyklės kalbą, nebent čia pasirinksite kitą. Kiekviena svetainė išlaiko savo kalbą, nustatytą jos SEO nustatymuose.",
+  "languageFollowing": "Naudojama jūsų naršyklės kalba.",
+  "useBrowserLanguage": "Naudoti mano naršyklės kalbą"
 }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "पद",
-        "description": "पाठकहरूले परिभाषा हेर्न क्लिक गर्ने शब्द वा वाक्यांश।"
+        "description": "पाठकहरूले परिभाषा हेर्न क्लिक गर्ने शब्द वा वाक्यांश।",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "परिभाषा",
-        "description": "पदमा क्लिक गर्दा देखाइने परिभाषा।"
+        "description": "पदमा क्लिक गर्दा देखाइने परिभाषा।",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "पपओभर",
-        "description": "परिभाषालाई इनलाइनको सट्टा पपओभरमा देखाउनुहोस्।"
+        "description": "परिभाषालाई इनलाइनको सट्टा पपओभरमा देखाउनुहोस्।",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "लिङ्कहरू",
-        "description": "यस पदसँग सम्बन्धित पूरक लिङ्कहरूको सूची।"
+        "description": "यस पदसँग सम्बन्धित पूरक लिङ्कहरूको सूची।",
+        "properties": [
+          {
+            "title": "लिङ्कको शीर्षक",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

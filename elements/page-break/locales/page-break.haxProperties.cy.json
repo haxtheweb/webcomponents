@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Teitl",
-        "description": "Teitl a ddangosir yn y thema a'r pennawd cyntaf."
+        "description": "Teitl a ddangosir yn y thema a'r pennawd cyntaf.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Math",
         "description": "Label gweledol cyd-destun y dudalen.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Ymchwilio",
           "watch": "Gwylio",
           "write": "Ysgrifennu"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tagiau",
-        "description": "Rhestr o dagiau wedi'u gwahanu gan atalnodau."
+        "description": "Rhestr o dagiau wedi'u gwahanu gan atalnodau.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL y Ddolen",
-        "description": "URL ailgyfeirio a ddangosir yn lle cynnwys y dudalen."
+        "description": "URL ailgyfeirio a ddangosir yn lle cynnwys y dudalen.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Targed y Ddolen",
         "description": "Agor dolenni yn yr un ffenestr neu mewn ffenestr newydd.",
         "options": {
           "_self": "Yr un ffenestr",
           "_blank": "Ffenestr newydd"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Wedi'i chyhoeddi",
-        "description": "Dim ond tudalennau wedi'u cyhoeddi y mae ymwelwyr yn eu gweld. Mae dadgyhoeddi'n cuddio'r dudalen hon a phob tudalen oddi tani rhag ymwelwyr, gan gynnwys mewn dewislenni; mae golygyddion sydd wedi mewngofnodi yn dal i'w gweld."
+        "description": "Dim ond tudalennau wedi'u cyhoeddi y mae ymwelwyr yn eu gweld. Mae dadgyhoeddi'n cuddio'r dudalen hon a phob tudalen oddi tani rhag ymwelwyr, gan gynnwys mewn dewislenni; mae golygyddion sydd wedi mewngofnodi yn dal i'w gweld.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Cuddio yn y ddewislen",
-        "description": "Gadael y dudalen hon allan o ddewislenni a llywio. Yn wahanol i ddadgyhoeddi, mae'r dudalen yn aros yn gyhoeddus ac yn agor i unrhyw un sydd â'i URL."
+        "description": "Gadael y dudalen hon allan o ddewislenni a llywio. Yn wahanol i ddadgyhoeddi, mae'r dudalen yn aros yn gyhoeddus ac yn agor i unrhyw un sydd â'i URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Cloi'r dudalen",
-        "description": "Atal newidiadau i'r dudalen hon (cynnwys, statws cyhoeddi, dileu) nes iddi gael ei datgloi. Nid yw'n newid pwy all ei gweld."
+        "description": "Atal newidiadau i'r dudalen hon (cynnwys, statws cyhoeddi, dileu) nes iddi gael ei datgloi. Nid yw'n newid pwy all ei gweld.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Diystyru'r slug awtomatig",
-        "description": "Cloi'r slug rhag diweddariadau awtomatig yn seiliedig ar y teitl neu'r rhiant."
+        "description": "Cloi'r slug rhag diweddariadau awtomatig yn seiliedig ar y teitl neu'r rhiant.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Llwybr",
-        "description": "Slug URL ar gyfer y dudalen hon."
+        "description": "Slug URL ar gyfer y dudalen hon.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Disgrifiad",
-        "description": "Disgrifiad a ddefnyddir mewn casgliadau ac optimeiddio peiriannau chwilio."
+        "description": "Disgrifiad a ddefnyddir mewn casgliadau ac optimeiddio peiriannau chwilio.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Cyfryngau",
-        "description": "Cyfryngau sy'n cynrychioli'r dudalen, a ddefnyddir mewn rhai themâu a golygon."
+        "description": "Cyfryngau sy'n cynrychioli'r dudalen, a ddefnyddir mewn rhai themâu a golygon.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Cuddio teitl y dudalen",
-        "description": "Mae teitl y dudalen yn dangos yn ddiofyn. Cuddiwch ef pan fydd y dudalen yn dechrau gyda'i phennawd ei hun, fel baner arwr."
-      },
-      {
-        "property": "icon",
-        "title": "Eicon",
-        "description": "Eicon sy'n gysylltiedig â'r dudalen hon yn y wefan."
-      },
-      {
-        "property": "accentColor",
-        "title": "Lliw acen",
-        "description": "Lliw sy'n gysylltiedig â'r dudalen hon yn y wefan."
-      },
-      {
-        "property": "noderefs",
-        "title": "Cynnwys cysylltiedig",
-        "description": "Tudalennau sy'n gysylltiedig â'r dudalen hon."
-      },
-      {
-        "property": "parent",
-        "title": "Rhiant",
-        "description": "Llwybr y dudalen rhiant."
-      },
-      {
-        "property": "imageFraming",
         "title": "Fframio baner",
-        "description": "Sut mae'r cyfryngau'n eistedd ym maner y thema ar bob maint sgrin, mewn themâu sy'n ei ddangos fel baner."
+        "description": "Sut mae'r cyfryngau'n eistedd ym maner y thema ar bob maint sgrin, mewn themâu sy'n ei ddangos fel baner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Cuddio teitl y dudalen",
+        "description": "Mae teitl y dudalen yn dangos yn ddiofyn. Cuddiwch ef pan fydd y dudalen yn dechrau gyda'i phennawd ei hun, fel baner arwr.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Eicon",
+        "description": "Eicon sy'n gysylltiedig â'r dudalen hon yn y wefan.",
+        "property": "icon"
+      },
+      {
+        "title": "Lliw acen",
+        "description": "Lliw sy'n gysylltiedig â'r dudalen hon yn y wefan.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Cynnwys cysylltiedig",
+        "description": "Tudalennau sy'n gysylltiedig â'r dudalen hon.",
+        "properties": [
+          {
+            "title": "Tudalen",
+            "description": "Tudalen gysylltiedig.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Math o Endid",
         "description": "Tudalen yw'r rhagosodiad oni bai ei fod wedi'i osod fel arall.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Tacsonomeg",
           "taxonomyTerm": "Term tacsonomeg",
           "region": "Rhanbarth"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Thema'r dudalen",
-        "description": "Diystyru'r thema ar gyfer y dudalen hon yn unig."
+        "description": "Diystyru'r thema ar gyfer y dudalen hon yn unig.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Awdur",
-        "description": "Enw defnyddiwr y person olaf i addasu'r dudalen hon."
-      },
-      {
-        "property": "description",
-        "title": "Disgrifiad",
-        "description": "Disgrifiad a ddefnyddir mewn casgliadau ac ar gyfer optimeiddio peiriannau chwilio."
-      },
-      {
-        "property": "icon",
-        "title": "Eicon",
-        "description": "Eicon sy'n gysylltiedig â'r dudalen hon ar y wefan."
-      },
-      {
-        "property": "accentColor",
-        "title": "Lliw acen",
-        "description": "Lliw sy'n gysylltiedig â'r dudalen hon ar y wefan."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Cuddio yn y ddewislen",
-        "description": "Cuddio'r dudalen hon o ddewislenni gan gadw ei URL."
-      },
-      {
-        "property": "order",
-        "title": "Trefn",
-        "description": "Trefn o'i chymharu â thudalennau cyfatebol."
+        "description": "Enw defnyddiwr y person olaf i addasu'r dudalen hon.",
+        "property": "author"
       }
     ]
   }

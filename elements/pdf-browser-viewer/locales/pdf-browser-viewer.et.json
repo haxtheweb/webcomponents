@@ -6,5 +6,7 @@
   "exitFullScreen": "Välju täisekraanilt",
   "notSupported": "Paistab, et sinu veebibrauser pole seadistatud PDF-faile kuvama. Pole hullu,",
   "notSupportedLink": "PDF-faili allalaadimiseks klõpsa siin.",
-  "download": "Laadi alla"
+  "download": "Laadi alla",
+  "opensOutside": "See PDF avaneb eraldi lehel.",
+  "openPdf": "Ava PDF"
 }

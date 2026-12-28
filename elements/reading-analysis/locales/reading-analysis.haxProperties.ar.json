@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "السؤال",
-        "description": "ما يُطلب من المتعلمين إيجاده في نص القراءة."
+        "description": "ما يُطلب من المتعلمين إيجاده في نص القراءة.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "النشاط",
         "description": "وضع علامات على الأدلة: يلصق المتعلمون كل علامة بجانب الدليل عليها. اختيار واحد: يختار المتعلمون المقطع الوحيد الذي يجيب عن السؤال على أفضل وجه.",
         "options": {
           "flag": "تمييز الأدلة",
           "one": "اختر واحدًا"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "ما يحدده المتعلمون",
         "description": "ما يشير إليه المتعلم في نص القراءة. يمكن دائمًا تحديد الأشكال.",
         "options": {
           "sentence": "جمل",
           "paragraph": "فقرات",
           "figure": "الأشكال فقط"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "العلامات",
-        "description": "التسميات التي يضعها المتعلمون. استخدم تحديد الإجابات في قائمة الكتلة لاختيار مكان كل منها."
+        "description": "التسميات التي يضعها المتعلمون. استخدم تحديد الإجابات في قائمة الكتلة لاختيار مكان كل منها.",
+        "properties": [
+          {
+            "title": "إشارة",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "نص القراءة",
-        "description": "نص القراءة الذي يعمل فيه المتعلمون. أي HTML: عناوين وفقرات وقوائم وأشكال."
+        "description": "نص القراءة الذي يعمل فيه المتعلمون. أي HTML: عناوين وفقرات وقوائم وأشكال.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "المحاولات",
-        "description": "عدد المرات التي يمكن للمتعلم فيها التحقق. 0 يعني بلا حدود."
+        "description": "عدد المرات التي يمكن للمتعلم فيها التحقق. 0 يعني بلا حدود.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "قابل للطي",
-        "description": "اعرض هذا السؤال كصف يُفتح ويُغلق. فتح سؤال يغلق الأسئلة القابلة للطي الأخرى المجاورة له."
+        "description": "اعرض هذا السؤال كصف يُفتح ويُغلق. فتح سؤال يغلق الأسئلة القابلة للطي الأخرى المجاورة له.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ابدأ مطويًا",
-        "description": "عند تفعيل الطي، يبدأ كصف مغلق يعرض السؤال وحالته فقط."
+        "description": "عند تفعيل الطي، يبدأ كصف مغلق يعرض السؤال وحالته فقط.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "صيغة التقدير",
-        "description": "OER Schema: صيغة تقدير هذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال)."
+        "description": "OER Schema: صيغة تقدير هذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "هدف التعلّم",
-        "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم."
+        "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "اسم الاختبار",
-        "description": "اسم الاختبار المُمرَّر للاستخدام في البيئات المعتمدة على xAPI لتعريف هذا العنصر"
+        "description": "اسم الاختبار المُمرَّر للاستخدام في البيئات المعتمدة على xAPI لتعريف هذا العنصر",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "المقرر",
-        "description": "OER Schema: المقرر المخصص له هذا التقييم."
+        "description": "OER Schema: المقرر المخصص له هذا التقييم.",
+        "property": "forCourse"
       }
     ]
   }

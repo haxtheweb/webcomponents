@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Извор",
-        "description": "URL за овај медиј."
+        "description": "URL за овај медиј.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Наслов",
-        "description": "Наслов приказан испод видеа."
+        "description": "Наслов приказан испод видеа.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Постер слика",
-        "description": "URL постер слике."
+        "description": "URL постер слике.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Титлови",
+        "description": "URL датотеке титлова. Да бисте додали још језика, обришите ово, поново изаберите видео и наведите све датотеке у Текстуалним тракама.",
+        "property": "track"
+      },
+      {
         "title": "Текстуалне нумере",
-        "description": "Титлови за глуве и наглуве, преводни титлови, описи и друге текстуалне нумере за видео."
+        "description": "Титлови за глуве и наглуве, преводни титлови, описи и друге текстуалне нумере за видео.",
+        "properties": [
+          {
+            "title": "Датотека траке",
+            "description": "URL датотеке траке (WebVTT формат).",
+            "property": "src"
+          },
+          {
+            "title": "Ознака",
+            "description": "Ознака траке (нпр. 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Код језика",
+            "description": "Двословни код језика (нпр. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Тип траке",
+            "description": "Тип текстуалне траке.",
+            "options": {
+              "subtitles": "Преводни титлови",
+              "captions": "Титлови",
+              "descriptions": "Описи",
+              "chapters": "Поглавља",
+              "metadata": "Метаподаци"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Време почетка",
-        "description": "Покрени видео од одређеног времена (у секундама)."
+        "description": "Покрени видео од одређеног времена (у секундама).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Време завршетка",
-        "description": "Заврши видео у одређено време (у секундама), захтева време почетка."
+        "description": "Заврши видео у одређено време (у секундама), захтева време почетка.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Омогући режим учења",
-        "description": "Онемогућава премотавање унапред и уназад."
+        "description": "Онемогућава премотавање унапред и уназад.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Уклони дугме за отварање на YouTube-у",
-        "description": "Уклања дугме за отварање видеа на YouTube-у."
+        "description": "Уклања дугме за отварање видеа на YouTube-у.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Укључити везу за дељење?",
-        "description": "Пружа везу за дељење видеа."
+        "description": "Пружа везу за дељење видеа.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Сакриј временске ознаке",
-        "description": "Сакриј временске ознаке у транскрипту."
+        "description": "Сакриј временске ознаке у транскрипту.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Сакриј транскрипт",
-        "description": "Подразумевано сакриј транскрипт."
+        "description": "Подразумевано сакриј транскрипт.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Нумера аудио описа",
-        "description": "URL нумере аудио описа (MP3 датотека) која пружа нарацију визуелних елемената."
+        "description": "URL нумере аудио описа (MP3 датотека) која пружа нарацију визуелних елемената.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Акцентна боја",
-        "description": "(застарело) Изаберите боју акцента за плејер."
+        "description": "(застарело) Изаберите боју акцента за плејер.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Означава да ли се користи CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Дозволи репродукцију у позадини",
-        "description": "Настави репродукцију када картица прегледача изгуби фокус."
+        "description": "Настави репродукцију када картица прегледача изгуби фокус.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Тамна тема за транскрипт",
-        "description": "Омогући тамну тему за транскрипт."
+        "description": "Омогући тамну тему за транскрипт.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Онемогући интерактивност",
-        "description": "Онемогући интерактивни режим који транскрипт чини кликабилним."
+        "description": "Онемогући интерактивни режим који транскрипт чини кликабилним.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Језик",
-        "description": "Језик медија."
+        "description": "Језик медија.",
+        "property": "lang"
       }
     ]
   }

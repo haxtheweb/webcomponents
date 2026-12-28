@@ -6,6 +6,9 @@
   "next": "Келесі",
   "nextSites": "Келесі сайттар",
   "viewNextSites": "Каруселдегі келесі сайттарды қарау",
+  "sitesShown": "Көрсетілген сайттар: {count}",
+  "sitesFailed": "Сайттарыңызды жүктеу мүмкін болмады.",
+  "tryAgain": "Қайталап көру",
   "noResults": "Нәтиже жоқ",
   "noResultsCreateNewSite": "Нәтиже жоқ, жаңа сайт жасаңыз!",
   "noArchivedSites": "Мұрағатталған сайттар жоқ"

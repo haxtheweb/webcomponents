@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Títol de la missió"
+        "title": "Títol de la missió",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Missió",
-        "description": "La indicació que es mostra a la pantalla d'inici. Explica al jugador per a què serveix el viatge."
+        "description": "La indicació que es mostra a la pantalla d'inici. Explica al jugador per a què serveix el viatge.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Conceptes",
-        "description": "Cada concepte és una casa amb un monstre."
+        "description": "Cada concepte és una casa amb un monstre.",
+        "properties": [
+          {
+            "title": "Nom",
+            "property": "label"
+          },
+          {
+            "title": "Frase curta que es mostra quan es desbloqueja",
+            "property": "link"
+          },
+          {
+            "title": "Què és",
+            "description": "Es mostra quan es desbloqueja la casa i a la llista de repàs.",
+            "property": "text"
+          },
+          {
+            "title": "Pregunta",
+            "description": "Es fa quan el concepte et troba. Deixa-ho buit per preguntar quina descripció li correspon.",
+            "property": "question"
+          },
+          {
+            "title": "Opcions, una per línia",
+            "description": "Posa la resposta CORRECTA a la primera línia. El joc les barreja.",
+            "property": "choices"
+          },
+          {
+            "title": "Pista després d'una resposta incorrecta",
+            "property": "hint"
+          },
+          {
+            "title": "Enllaç per saber-ne més",
+            "description": "Opcional. Comença per https:// o /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Etiqueta central",
-        "description": "La idea a la qual porten tots els conceptes."
+        "description": "La idea a la qual porten tots els conceptes.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Després del joc",
-        "description": "Opcional. Substitueix el quadre de còpia de la indicació al panell final pel teu propi contingut, com ara un pas següent o un enllaç."
+        "description": "Opcional. Substitueix el quadre de còpia de la indicació al panell final pel teu propi contingut, com ara un pas següent o un enllaç.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Botons addicionals després del joc",
-        "description": "Opcional. Botons o enllaços que es mostren al costat de Torna a jugar al panell final."
+        "description": "Opcional. Botons o enllaços que es mostren al costat de Torna a jugar al panell final.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Cors",
-        "description": "Respostes errònies abans que el concepte s'escapi."
+        "description": "Respostes errònies abans que el concepte s'escapi.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Llavor del personatge",
-        "description": "Qualsevol text. La mateixa llavor sempre crea el mateix personatge. És la mateixa llavor que fa servir l'avatar de HAX."
+        "description": "Qualsevol text. La mateixa llavor sempre crea el mateix personatge. És la mateixa llavor que fa servir l'avatar de HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Fes servir el personatge de la persona connectada",
-        "description": "Quan algú ha iniciat sessió a HAX, el personatge s'assembla al seu propi avatar. La resta de gent veu la llavor de dalt."
+        "description": "Quan algú ha iniciat sessió a HAX, el personatge s'assembla al seu propi avatar. La resta de gent veu la llavor de dalt.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Barret del personatge",
         "options": {
           "none": "Cap",
@@ -67,37 +100,38 @@
           "party": "Festa",
           "pirate": "Pirata",
           "watermelon": "Síndria"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Títol del final"
+        "title": "Títol del final",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Missatge final"
+        "title": "Missatge final",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Línia sobre la indicació",
-        "description": "Deixa-ho buit per al text per defecte."
+        "description": "Deixa-ho buit per al text per defecte.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Indicació per copiar",
-        "description": "Es mostra al panell final amb un botó de còpia. Esborra-la per amagar el quadre."
+        "description": "Es mostra al panell final amb un botó de còpia. Esborra-la per amagar el quadre.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nom del joc",
-        "description": "Dona nom a aquest joc als esdeveniments de progrés i al marcatge d'OER Schema."
+        "description": "Dona nom a aquest joc als esdeveniments de progrés i al marcatge d'OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Identificador del joc",
-        "description": "Opcional. Distingeix aquest joc dels altres de la pàgina als esdeveniments de progrés."
+        "description": "Opcional. Distingeix aquest joc dels altres de la pàgina als esdeveniments de progrés.",
+        "property": "gameId"
       }
     ]
   }

@@ -21,5 +21,6 @@
   "demoSaved": "{region} imehifadhiwa katika onyesho hili. Hakuna kinachotumwa.",
   "saveFailed": "{region} haikuhifadhiwa: {reason}",
   "nameRequired": "Kila kipande cha maudhui kinahitaji jina.",
-  "hiddenUnreadable": "maudhui ambayo ukurasa huu hauonyeshi hayakuweza kusomwa ili kuhifadhi nafasi yake"
+  "hiddenUnreadable": "maudhui ambayo ukurasa huu hauonyeshi hayakuweza kusomwa ili kuhifadhi nafasi yake",
+  "noConnection": "seva haikuweza kufikiwa. Angalia muunganisho wako, kisha uhifadhi tena."
 }

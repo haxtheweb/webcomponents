@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Pilt",
-        "description": "Lisa iseloomustusele pilt."
+        "description": "Lisa iseloomustusele pilt.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Täisnimi",
-        "description": "Iseloomustuse andja nimi."
+        "description": "Iseloomustuse andja nimi.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Ametikoht või ametinimetus",
-        "description": "Isiku ametikoht või ametinimetus."
+        "description": "Isiku ametikoht või ametinimetus.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Tsitaat",
-        "description": "Iseloomustuse autori tsitaat."
+        "description": "Iseloomustuse autori tsitaat.",
+        "slot": ""
+      },
+      {
+        "title": "Tärnid",
+        "description": "Inimese antud tärnid, 1 kuni 5. Kui tärne pole, jäta tühjaks.",
+        "property": "rating"
+      },
+      {
+        "title": "Kust see pärineb",
+        "description": "Sait või väljaanne, kust tsitaat pärit on.",
+        "property": "source"
+      },
+      {
+        "title": "Link originaalile",
+        "description": "Aadress, kus tsitaat esmakordselt avaldati.",
+        "property": "link"
       }
     ]
   }

@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "ಕಾಲರೇಖೆಯ ಶೀರ್ಷಿಕೆ",
-        "description": "ಟೈಮ್‌ಲೈನ್‌ಗೆ ಶೀರ್ಷಿಕೆ."
+        "description": "ಟೈಮ್‌ಲೈನ್‌ಗೆ ಶೀರ್ಷಿಕೆ.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "ಟೈಮ್‌ಲೈನ್ ವಿವರಣೆ",
-        "description": "ಟೈಮ್‌ಲೈನ್ ಅನ್ನು ವಿವರಿಸುವ ಐಚ್ಛಿಕ ಪಠ್ಯ."
+        "description": "ಟೈಮ್‌ಲೈನ್ ಅನ್ನು ವಿವರಿಸುವ ಐಚ್ಛಿಕ ಪಠ್ಯ.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "ಟೈಮ್‌ಲೈನ್ ಘಟನೆಗಳು",
-        "description": "ಟೈಮ್‌ಲೈನ್‌ನಲ್ಲಿನ ಘಟನೆಗಳು"
+        "description": "ಟೈಮ್‌ಲೈನ್‌ನಲ್ಲಿನ ಘಟನೆಗಳು",
+        "properties": [
+          {
+            "title": "ಕಾರ್ಯಕ್ರಮದ ಶೀರ್ಷಿಕೆ",
+            "description": "ಕಾರ್ಯಕ್ರಮದ ಶೀರ್ಷಿಕೆ.",
+            "property": "heading"
+          },
+          {
+            "title": "ಕಾರ್ಯಕ್ರಮದ ವಿವರಗಳು",
+            "description": "ಕಾರ್ಯಕ್ರಮದ ವಿವರಗಳಿರುವ ಮುಖ್ಯ ಪಠ್ಯ.",
+            "property": "details"
+          },
+          {
+            "title": "ಕಾರ್ಯಕ್ರಮದ ಚಿತ್ರ",
+            "description": "ಚಿತ್ರದ ಮಾರ್ಗ.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "ಕಾರ್ಯಕ್ರಮದ ಚಿತ್ರದ alt ಪಠ್ಯ",
+            "description": "ಚಿತ್ರದ alt ಪಠ್ಯ (ಪ್ರವೇಶಸಾಧ್ಯತೆಗಾಗಿ).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "ಒತ್ತು ಬಣ್ಣ",
-        "description": "ಐಚ್ಛಿಕ ಒತ್ತು ಬಣ್ಣ."
+        "description": "ಐಚ್ಛಿಕ ಒತ್ತು ಬಣ್ಣ.",
+        "property": "accentColor"
       }
     ]
   }

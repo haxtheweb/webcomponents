@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Listans namn. Läses upp som etikett för gruppen av kryssrutor."
+        "description": "Listans namn. Läses upp som etikett för gruppen av kryssrutor.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Punkter",
-        "description": "Varje punkt är en kryssruta. Ikryssade eller inaktiverade punkter kan inte ändras av läsarna."
+        "description": "Varje punkt är en kryssruta. Ikryssade eller inaktiverade punkter kan inte ändras av läsarna.",
+        "properties": [
+          {
+            "title": "Etikett",
+            "property": "label"
+          },
+          {
+            "title": "Redan ikryssad",
+            "description": "Visas som klar och låst.",
+            "property": "checked"
+          },
+          {
+            "title": "Inaktiverad",
+            "description": "Visas, men läsarna kan inte ändra den.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numrerad",
-        "description": "Visa en numrerad lista i stället för en punktlista."
+        "description": "Visa en numrerad lista i stället för en punktlista.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Ändrar färgerna så att de matchar stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Bekräftelse",
           "warning": "Varning",
           "stop": "Stopp"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Lagrings-id",
-        "description": "Unikt id som används för att spara läsarens framsteg på deras enhet. Genereras automatiskt; ändra det bara för att dela framsteg mellan listor eller för att börja om."
+        "description": "Unikt id som används för att spara läsarens framsteg på deras enhet. Genereras automatiskt; ändra det bara för att dela framsteg mellan listor eller för att börja om.",
+        "property": "storageId"
       }
     ]
   }

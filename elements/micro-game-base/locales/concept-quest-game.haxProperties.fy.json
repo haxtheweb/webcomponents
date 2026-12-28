@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Opdrachtkop"
+        "title": "Opdrachtkop",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Opdracht",
-        "description": "De prompt dy't op it startskerm toand wurdt. Fertel de spiler wêr't de reis foar is."
+        "description": "De prompt dy't op it startskerm toand wurdt. Fertel de spiler wêr't de reis foar is.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Konsepten",
-        "description": "Elk konsept is in hûs mei in meunster."
+        "description": "Elk konsept is in hûs mei in meunster.",
+        "properties": [
+          {
+            "title": "Namme",
+            "property": "label"
+          },
+          {
+            "title": "Koarte sin dy't toand wurdt neidat it ûntskoattele is",
+            "property": "link"
+          },
+          {
+            "title": "Wat it is",
+            "description": "Wurdt toand as it hûs ûntskoattele wurdt en yn de werhellingslist.",
+            "property": "text"
+          },
+          {
+            "title": "Fraach",
+            "description": "Wurdt steld as it begryp jo fynt. Lit leech om te freegjen hokker beskriuwing derby heart.",
+            "property": "question"
+          },
+          {
+            "title": "Karren, ien per rigel",
+            "description": "Set it GOEDE antwurd op de earste rigel. It spul husselet se.",
+            "property": "choices"
+          },
+          {
+            "title": "Hint nei in ferkeard antwurd",
+            "property": "hint"
+          },
+          {
+            "title": "Keppeling foar mear ynformaasje",
+            "description": "Opsjoneel. Begjint mei https:// of /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Midsenlabel",
-        "description": "It idee dêr't alle konsepten op útkomme."
+        "description": "It idee dêr't alle konsepten op útkomme.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Nei it spultsje",
-        "description": "Opsjoneel. Ferfangt it kopiearfak foar de prompt op it einpaniel troch jo eigen ynhâld, lykas in folgjende stap of in keppeling."
+        "description": "Opsjoneel. Ferfangt it kopiearfak foar de prompt op it einpaniel troch jo eigen ynhâld, lykas in folgjende stap of in keppeling.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Ekstra knoppen nei it spultsje",
-        "description": "Opsjoneel. Knoppen of keppelingen njonken Nochris spylje op it einpaniel."
+        "description": "Opsjoneel. Knoppen of keppelingen njonken Nochris spylje op it einpaniel.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Herten",
-        "description": "Ferkearde antwurden foardat it konsept ûntkomt."
+        "description": "Ferkearde antwurden foardat it konsept ûntkomt.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Figuerseed",
-        "description": "Hokker tekst dan ek. Deselde seed makket altyd itselde figuer. Dit is deselde seed dy't de HAX-avatar brûkt."
+        "description": "Hokker tekst dan ek. Deselde seed makket altyd itselde figuer. Dit is deselde seed dy't de HAX-avatar brûkt.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Brûk it figuer fan de oanmelde persoan",
-        "description": "As immen oanmeld is by HAX, sjocht it figuer der út as harren eigen avatar. Elkenien oars sjocht de seed hjirboppe."
+        "description": "As immen oanmeld is by HAX, sjocht it figuer der út as harren eigen avatar. Elkenien oars sjocht de seed hjirboppe.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Figuerhoed",
         "options": {
           "none": "Gjin",
@@ -67,37 +100,38 @@
           "party": "Feest",
           "pirate": "Piraat",
           "watermelon": "Wettermeloen"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Einkop"
+        "title": "Einkop",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Einberjocht"
+        "title": "Einberjocht",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Rigel boppe de prompt",
-        "description": "Lit leech foar de standertrigel."
+        "description": "Lit leech foar de standertrigel.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt om te kopiearjen",
-        "description": "Toand op it einpaniel mei in kopiearknop. Wiskje it om it fak te ferbergjen."
+        "description": "Toand op it einpaniel mei in kopiearknop. Wiskje it om it fak te ferbergjen.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spultsjenamme",
-        "description": "Neamt dit spultsje yn foartgongsgebeurtenissen en OER Schema-markup."
+        "description": "Neamt dit spultsje yn foartgongsgebeurtenissen en OER Schema-markup.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spultsje-id",
-        "description": "Opsjoneel. Skiedt dit spultsje fan oaren op de side yn foartgongsgebeurtenissen."
+        "description": "Opsjoneel. Skiedt dit spultsje fan oaren op de side yn foartgongsgebeurtenissen.",
+        "property": "gameId"
       }
     ]
   }

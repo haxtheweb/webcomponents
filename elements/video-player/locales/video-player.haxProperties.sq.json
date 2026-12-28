@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Burimi",
-        "description": "URL-ja e kësaj medie."
+        "description": "URL-ja e kësaj medie.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titulli",
-        "description": "Titulli që shfaqet poshtë videos."
+        "description": "Titulli që shfaqet poshtë videos.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Imazhi poster",
-        "description": "URL-ja e imazhit poster."
+        "description": "URL-ja e imazhit poster.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Titrat",
+        "description": "URL-ja e skedarit të titrave. Për të shtuar më shumë gjuhë, pastrojeni këtë, zgjidhni videon përsëri dhe listoni çdo skedar te Gjurmët e tekstit.",
+        "property": "track"
+      },
+      {
         "title": "Gjurmët e tekstit",
-        "description": "Titra, nëntitra, përshkrime dhe gjurmë të tjera teksti për videon."
+        "description": "Titra, nëntitra, përshkrime dhe gjurmë të tjera teksti për videon.",
+        "properties": [
+          {
+            "title": "Skedari i gjurmës",
+            "description": "URL për skedarin e gjurmës (formati WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Etiketa",
+            "description": "Etiketa për gjurmën (p.sh., 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Kodi i gjuhës",
+            "description": "Kodi dyshkronjor i gjuhës (p.sh., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Lloji i gjurmës",
+            "description": "Lloji i gjurmës së tekstit.",
+            "options": {
+              "subtitles": "Nëntitra",
+              "captions": "Titra",
+              "descriptions": "Përshkrime",
+              "chapters": "Kapituj",
+              "metadata": "Meta të dhëna"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Koha e fillimit",
-        "description": "Fillo videon në një kohë të caktuar (sekonda)."
+        "description": "Fillo videon në një kohë të caktuar (sekonda).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Koha e mbarimit",
-        "description": "Përfundo videon në një kohë të caktuar (sekonda), kërkon një kohë fillimi."
+        "description": "Përfundo videon në një kohë të caktuar (sekonda), kërkon një kohë fillimi.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Aktivizo modalitetin e të mësuarit",
-        "description": "Çaktivizon kalimin përpara dhe mbrapa."
+        "description": "Çaktivizon kalimin përpara dhe mbrapa.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Hiq butonin e hapjes në YouTube",
-        "description": "Heq butonin për hapjen e videos në YouTube."
+        "description": "Heq butonin për hapjen e videos në YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Të përfshihet lidhje ndarjeje?",
-        "description": "Jep një lidhje për të ndarë videon."
+        "description": "Jep një lidhje për të ndarë videon.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Fshih vulat kohore",
-        "description": "Fshih vulat kohore në transkript."
+        "description": "Fshih vulat kohore në transkript.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Fshih transkriptin",
-        "description": "Fshih transkriptin si parazgjedhje."
+        "description": "Fshih transkriptin si parazgjedhje.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Gjurma e përshkrimit audio",
-        "description": "URL për një gjurmë përshkrimi audio (skedar MP3) që rrëfen elementet vizuale."
+        "description": "URL për një gjurmë përshkrimi audio (skedar MP3) që rrëfen elementet vizuale.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Ngjyra theksuese",
-        "description": "(i vjetruar) Zgjidh ngjyrën theksuese për luajtësin."
+        "description": "(i vjetruar) Zgjidh ngjyrën theksuese për luajtësin.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Tregon nëse duhet përdorur CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Lejo luajtjen në sfond",
-        "description": "Vazhdo luajtjen kur skeda e shfletuesit humbet fokusin."
+        "description": "Vazhdo luajtjen kur skeda e shfletuesit humbet fokusin.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Temë e errët për transkriptin",
-        "description": "Aktivizo temën e errët për transkriptin."
+        "description": "Aktivizo temën e errët për transkriptin.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Çaktivizo interaktivitetin",
-        "description": "Çaktivizo modalitetin interaktiv që e bën transkriptin të klikueshëm."
+        "description": "Çaktivizo modalitetin interaktiv që e bën transkriptin të klikueshëm.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Gjuha",
-        "description": "Gjuha e medias."
+        "description": "Gjuha e medias.",
+        "property": "lang"
       }
     ]
   }

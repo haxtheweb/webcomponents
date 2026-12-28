@@ -37,6 +37,7 @@
   "schema": "Schemų sutartys",
   "rel": "Ryšiai",
   "dragHint": "Vilkite, kad slinktumėte · suimkite pirštais arba Ctrl + slinkimas, kad keistumėte mastelį",
+  "tileKeys": "Rodyklių klavišais pereinama nuo plytelės prie plytelės",
   "prerelease": "Išankstinė versija",
   "planned": "Suplanuota",
   "gap": "Spraga",

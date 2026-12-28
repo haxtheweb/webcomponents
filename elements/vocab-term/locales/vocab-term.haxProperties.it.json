@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termine",
-        "description": "La parola o frase su cui i lettori fanno clic per vederne la definizione."
+        "description": "La parola o frase su cui i lettori fanno clic per vederne la definizione.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definizione",
-        "description": "Definizione mostrata quando si fa clic sul termine."
+        "description": "Definizione mostrata quando si fa clic sul termine.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Popover",
-        "description": "Mostra la definizione in un popover invece che in linea."
+        "description": "Mostra la definizione in un popover invece che in linea.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Link",
-        "description": "Elenco di link supplementari associati a questo termine."
+        "description": "Elenco di link supplementari associati a questo termine.",
+        "properties": [
+          {
+            "title": "Titolo del link",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

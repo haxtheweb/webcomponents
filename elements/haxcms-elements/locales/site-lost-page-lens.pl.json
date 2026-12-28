@@ -13,5 +13,10 @@
   "sendHelpSite": "Otwiera nowe zgłoszenie w repozytorium tej witryny. Możesz je przejrzeć przed wysłaniem.",
   "sendHelpHax": "Otwiera nowe zgłoszenie w haxtheweb/issues. Możesz je przejrzeć przed wysłaniem.",
   "already": "Już zgłoszone?",
-  "picked": "Wybrano: {what}"
+  "picked": "Wybrano: {what}",
+  "move": "Przenieś ten panel",
+  "moveHelp": "Przeciągnij, aby przenieść. Strzałki też go przesuwają; Home przywraca go na miejsce.",
+  "collapse": "Zwiń ten panel",
+  "expand": "Rozwiń ten panel",
+  "lensesOff": "Soczewki są wyłączone, więc strona działa jak zwykle. Włącz soczewki, aby wybierać części strony."
 }

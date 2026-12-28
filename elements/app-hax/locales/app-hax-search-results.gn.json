@@ -6,6 +6,9 @@
   "next": "Upeigua",
   "nextSites": "Tenda upeigua",
   "viewNextSites": "Ehecha tenda upeigua jerépe",
+  "sitesShown": "Tenda ojehechaukáva: {count}",
+  "sitesFailed": "Ndaikatúi ojehupyty ne tendakuéra.",
+  "tryAgain": "Eha'ã jey",
   "noResults": "Ndaipóri tembiapokue",
   "noResultsCreateNewSite": "Ndaipóri tembiapokue, Emoheñói tenda pyahu!",
   "noArchivedSites": "Ndaipóri tenda ñongatupyre"

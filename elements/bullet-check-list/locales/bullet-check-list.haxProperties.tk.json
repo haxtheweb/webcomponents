@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Sözbaşy",
-        "description": "Sanawyň ady. Belgi gutujyklary toparynyň belligi hökmünde sesli okalýar."
+        "description": "Sanawyň ady. Belgi gutujyklary toparynyň belligi hökmünde sesli okalýar.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Elementler",
-        "description": "Her element belgi gutujygy. Bellenen ýa-da öçürilen elementleri okyjylar üýtgedip bilmeýär."
+        "description": "Her element belgi gutujygy. Bellenen ýa-da öçürilen elementleri okyjylar üýtgedip bilmeýär.",
+        "properties": [
+          {
+            "title": "Bellik",
+            "property": "label"
+          },
+          {
+            "title": "Öňünden bellenen",
+            "description": "Ýerine ýetirilen hökmünde görkezilýär we gulplanýar.",
+            "property": "checked"
+          },
+          {
+            "title": "Öçürilen",
+            "description": "Görkezilýär, ýöne okyjylar ony üýtgedip bilmeýär.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Belgili",
-        "description": "Nokatly sanawyň ýerine belgili sanaw görkez."
+        "description": "Nokatly sanawyň ýerine belgili sanaw görkez.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Ýagdaý",
         "description": "Reňkleri stop-note bilen gabat getirmek üçin üýtgedýär.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Tassyklama",
           "warning": "Duýduryş",
           "stop": "Duruz"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Ammar id-si",
-        "description": "Okyjynyň öňe gidişini onuň enjamynda ýatda saklamak üçin ulanylýan üýtgeşik id. Awtomatik döredilýär; diňe sanawlaryň arasynda öňe gidişi paýlaşmak ýa-da täzeden başlamak üçin üýtgediň."
+        "description": "Okyjynyň öňe gidişini onuň enjamynda ýatda saklamak üçin ulanylýan üýtgeşik id. Awtomatik döredilýär; diňe sanawlaryň arasynda öňe gidişi paýlaşmak ýa-da täzeden başlamak üçin üýtgediň.",
+        "property": "storageId"
       }
     ]
   }

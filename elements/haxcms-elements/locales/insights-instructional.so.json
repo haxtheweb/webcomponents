@@ -59,8 +59,20 @@
   "showFewer": "Muuji wax yar",
   "comingSoon": "Dhowaan ayuu imanayaa",
   "thresholds": "Xadadka",
-  "thresholdsTitle": "Xadadku hadda waa go'an yihiin.",
+  "thresholdsTitle": "Waxa loo tiriyo aad u dheer, aad u caato ah ama aad u gaboobay",
   "thresholdsInUse": "Darbi qoraal ah wuxuu leeyahay in ka badan {perHeading} baaragaraaf cinwaan kasta; bog dheer wuxuu leeyahay {longPage} baaragaraaf ama ka badan; bog khafiif ah wuxuu leeyahay wax ka yar {thinWords} eray.",
   "thresholdsBody": "Waxaa lagu hagaajin karaa goob kasta.",
-  "noWeeks": "Qaybo looma magacaabin toddobaadyo."
+  "noWeeks": "Qaybo looma magacaabin toddobaadyo.",
+  "needsServer": "Wuxuu u baahan yahay server",
+  "changeThresholds": "Beddel",
+  "perHeadingLabel": "Baaragaraafyo cinwaan kasta",
+  "perHeadingHelp": "Wax intan ka badan waa darbi qoraal ah",
+  "longPageLabel": "Baaragaraafyo bog dheer",
+  "longPageHelp": "Intan ama ka badan",
+  "thinLabel": "Erayada bog nuxurkiisu yar yahay",
+  "thinHelp": "Wax intan ka yar",
+  "oldLabel": "Sanadaha ilaa bog gaboobo",
+  "oldHelp": "Waxaa loo isticmaalaa Cusub",
+  "veryOldLabel": "Sanadaha ilaa bog aad u gaboobo",
+  "veryOldHelp": "Kama horreyn karo gabow"
 }

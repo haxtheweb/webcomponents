@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Element de la llista de preus",
+    "description": "Una cosa i el que costa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nom",
+        "description": "Com es diu.",
+        "property": "name"
+      },
+      {
+        "title": "Preu",
+        "description": "Tal com s'ha de llegir: $14, des de $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Nota",
+        "description": "Poques paraules després del nom, com ara vegetarià o picant.",
+        "property": "note"
+      },
+      {
+        "title": "Exhaurit",
+        "description": "Manté el lloc a la llista, ratllat.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

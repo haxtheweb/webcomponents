@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Soru",
-        "description": "Öğrenenlere sorulan. Değerini göstermek için {d} gibi bir değişken adını süslü parantez içinde yazın."
+        "description": "Öğrenenlere sorulan. Değerini göstermek için {d} gibi bir değişken adını süslü parantez içinde yazın.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Birim",
-        "description": "Yanıt alanının yanında metin olarak gösterilir, örneğin km/h."
+        "description": "Yanıt alanının yanında metin olarak gösterilir, örneğin km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Yanıt",
-        "description": "Doğru sayı. Yanıtı bir formül hesaplıyorsa boş bırakın."
+        "description": "Doğru sayı. Yanıtı bir formül hesaplıyorsa boş bırakın.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formül",
-        "description": "Yanıtı değişkenlerden hesaplar, örneğin d / (t / 60). + - * / ^, parantezler, sqrt() ve abs() kullanılabilir. Ayarlandığında yanıtın yerine kullanılır."
+        "description": "Yanıtı değişkenlerden hesaplar, örneğin d / (t / 60). + - * / ^, parantezler, sqrt() ve abs() kullanılabilir. Ayarlandığında yanıtın yerine kullanılır.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Değişkenler",
-        "description": "Formülün ve sorunun kullandığı sayılar. Her biri en düşük ve en yüksek değeri arasında, adımlarla bir değer alır."
+        "description": "Formülün ve sorunun kullandığı sayılar. Her biri en düşük ve en yüksek değeri arasında, adımlarla bir değer alır.",
+        "properties": [
+          {
+            "title": "Ad",
+            "description": "Harf, rakam ve alt çizgi; bir harfle başlamalı.",
+            "property": "name"
+          },
+          {
+            "title": "En düşük",
+            "property": "min"
+          },
+          {
+            "title": "En yüksek",
+            "property": "max"
+          },
+          {
+            "title": "Adım",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolerans",
-        "description": "Kesin yanıttan ne kadar uzağın hâlâ kabul edildiği. 0 kesin veya aşağıdaki ondalık basamaklara yuvarlanmış demektir."
+        "description": "Kesin yanıttan ne kadar uzağın hâlâ kabul edildiği. 0 kesin veya aşağıdaki ondalık basamaklara yuvarlanmış demektir.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Tolerans türü",
         "description": "Mutlak: artı veya eksi tolerans. Yüzde: kesin yanıtın artı veya eksi o yüzdesi.",
         "options": {
           "absolute": "Mutlak",
           "percent": "Yüzde"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Ondalık basamaklar",
-        "description": "Öğrenenlerden bu kadar basamağa yuvarlamaları istenir ve yanıt buna yuvarlanmış olarak gösterilir. Yuvarlama olmaması için boş bırakın."
+        "description": "Öğrenenlerden bu kadar basamağa yuvarlamaları istenir ve yanıt buna yuvarlanmış olarak gösterilir. Yuvarlama olmaması için boş bırakın.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Denemeler",
-        "description": "Bir öğrenenin kaç kez denetleyebileceği. 0 sınırsız demektir."
+        "description": "Bir öğrenenin kaç kez denetleyebileceği. 0 sınırsız demektir.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Her denemede yeni sayılar",
-        "description": "Öğrenen her yeniden denediğinde yeni değişken değerleri üret. Geri döndüklerinde önceki yanıtları gösterilmez, yalnızca doğru yapıp yapmadıkları gösterilir."
+        "description": "Öğrenen her yeniden denediğinde yeni değişken değerleri üret. Geri döndüklerinde önceki yanıtları gösterilmez, yalnızca doğru yapıp yapmadıkları gösterilir.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Daraltılabilir",
-        "description": "Bu soruyu açılıp kapanan bir satır olarak göster. Birini açmak yanındaki diğer daraltılabilir soruları kapatır."
+        "description": "Bu soruyu açılıp kapanan bir satır olarak göster. Birini açmak yanındaki diğer daraltılabilir soruları kapatır.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Daraltılmış başla",
-        "description": "Daraltılabilir olduğunda yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla."
+        "description": "Daraltılabilir olduğunda yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testin adı",
-        "description": "Analiz sistemlerinde xAPI tanımlaması için kullanılan test adı."
+        "description": "Analiz sistemlerinde xAPI tanımlaması için kullanılan test adı.",
+        "property": "quizName"
       }
     ]
   }

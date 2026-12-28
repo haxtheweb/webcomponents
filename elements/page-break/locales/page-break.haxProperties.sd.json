@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "عنوان",
-        "description": "ٿيم ۽ پهرين سرخي ۾ ڏيکاريل عنوان."
+        "description": "ٿيم ۽ پهرين سرخي ۾ ڏيکاريل عنوان.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "قسم",
         "description": "بصري صفحي جي حوالي جو ليبل.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "تحقيق",
           "watch": "ڏسو",
           "write": "لکو"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "ٽيگ",
-        "description": "ڪاما سان ڌار ٽيگن جي لسٽ."
+        "description": "ڪاما سان ڌار ٽيگن جي لسٽ.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "لنڪ URL",
-        "description": "صفحي جي مواد بدران ڏيکاريل ري ڊائريڪٽ URL."
+        "description": "صفحي جي مواد بدران ڏيکاريل ري ڊائريڪٽ URL.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "لنڪ ٽارگيٽ",
         "description": "لنڪون ساڳي ونڊو يا نئين ونڊو ۾ کوليو.",
         "options": {
           "_self": "ساڳي ونڊو",
           "_blank": "نئين ونڊو"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "شايع ٿيل",
-        "description": "گهمندڙن کي صرف شايع ٿيل صفحا نظر ايندا آهن. اشاعت ختم ڪرڻ سان هي صفحو ۽ ان هيٺ سڀ صفحا گهمندڙن کان لڪي وڃن ٿا، مينيو ۾ به؛ لاگ ان ٿيل ايڊيٽر ان کي اڃا به ڏسي سگهن ٿا."
+        "description": "گهمندڙن کي صرف شايع ٿيل صفحا نظر ايندا آهن. اشاعت ختم ڪرڻ سان هي صفحو ۽ ان هيٺ سڀ صفحا گهمندڙن کان لڪي وڃن ٿا، مينيو ۾ به؛ لاگ ان ٿيل ايڊيٽر ان کي اڃا به ڏسي سگهن ٿا.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "مينيو ۾ لڪايو",
-        "description": "هن صفحي کي مينيوز ۽ نيويگيشن کان ٻاهر رکو. اڻ ڇپائڻ جي برعڪس، صفحو عوامي رهي ٿو ۽ هر ان لاءِ کلي ٿو جنهن وٽ ان جو URL آهي."
+        "description": "هن صفحي کي مينيوز ۽ نيويگيشن کان ٻاهر رکو. اڻ ڇپائڻ جي برعڪس، صفحو عوامي رهي ٿو ۽ هر ان لاءِ کلي ٿو جنهن وٽ ان جو URL آهي.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "صفحو لاڪ ڪريو",
-        "description": "ان لاڪ ٿيڻ تائين هن صفحي ۾ تبديليون (مواد، اشاعت جي حالت، ڊليٽ ڪرڻ) روڪيو. ان سان اهو نٿو بدلجي ته صفحو ڪير ڏسي سگهي ٿو."
+        "description": "ان لاڪ ٿيڻ تائين هن صفحي ۾ تبديليون (مواد، اشاعت جي حالت، ڊليٽ ڪرڻ) روڪيو. ان سان اهو نٿو بدلجي ته صفحو ڪير ڏسي سگهي ٿو.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "خودڪار slug اوور رائيڊ ڪريو",
-        "description": "عنوان يا پيرنٽ جي بنياد تي خودڪار تازه ڪارين کان slug لاڪ ڪريو."
+        "description": "عنوان يا پيرنٽ جي بنياد تي خودڪار تازه ڪارين کان slug لاڪ ڪريو.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "رستو",
-        "description": "هن صفحي لاءِ URL slug."
+        "description": "هن صفحي لاءِ URL slug.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "وضاحت",
-        "description": "مجموعن ۽ سرچ انجڻ آپٽمائيزيشن ۾ استعمال ٿيندڙ وضاحت."
+        "description": "مجموعن ۽ سرچ انجڻ آپٽمائيزيشن ۾ استعمال ٿيندڙ وضاحت.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "ميڊيا",
-        "description": "صفحي جي نمائندگي ڪندڙ ميڊيا، ڪجهه ٿيمن ۽ ڏيکن ۾ استعمال ٿيندڙ."
+        "description": "صفحي جي نمائندگي ڪندڙ ميڊيا، ڪجهه ٿيمن ۽ ڏيکن ۾ استعمال ٿيندڙ.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "صفحي جو عنوان لڪايو",
-        "description": "صفحي جو عنوان ڊفالٽ طور ڏيکاريو وڃي ٿو. ان کي لڪايو جڏهن صفحو پنهنجي عنوان سان شروع ٿئي، جهڙوڪ هيرو."
-      },
-      {
-        "property": "icon",
-        "title": "آئڪن",
-        "description": "سائيٽ ۾ هن صفحي سان لاڳاپيل آئڪن."
-      },
-      {
-        "property": "accentColor",
-        "title": "نمايان رنگ",
-        "description": "سائيٽ ۾ هن صفحي سان لاڳاپيل رنگ."
-      },
-      {
-        "property": "noderefs",
-        "title": "لاڳاپيل مواد",
-        "description": "هن صفحي سان لاڳاپيل صفحا."
-      },
-      {
-        "property": "parent",
-        "title": "پيرنٽ",
-        "description": "پيرنٽ صفحي جو رستو."
-      },
-      {
-        "property": "imageFraming",
         "title": "بينر فريمنگ",
-        "description": "جن ٿيمن ۾ ميڊيا بينر طور ڏيکاريو وڃي ٿو، انهن ۾ هر اسڪرين سائيز تي ميڊيا ٿيم جي بينر ۾ ڪيئن ٺهي ٿو."
+        "description": "جن ٿيمن ۾ ميڊيا بينر طور ڏيکاريو وڃي ٿو، انهن ۾ هر اسڪرين سائيز تي ميڊيا ٿيم جي بينر ۾ ڪيئن ٺهي ٿو.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "صفحي جو عنوان لڪايو",
+        "description": "صفحي جو عنوان ڊفالٽ طور ڏيکاريو وڃي ٿو. ان کي لڪايو جڏهن صفحو پنهنجي عنوان سان شروع ٿئي، جهڙوڪ هيرو.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "آئڪن",
+        "description": "سائيٽ ۾ هن صفحي سان لاڳاپيل آئڪن.",
+        "property": "icon"
+      },
+      {
+        "title": "نمايان رنگ",
+        "description": "سائيٽ ۾ هن صفحي سان لاڳاپيل رنگ.",
+        "property": "accentColor"
+      },
+      {
+        "title": "لاڳاپيل مواد",
+        "description": "هن صفحي سان لاڳاپيل صفحا.",
+        "properties": [
+          {
+            "title": "صفحو",
+            "description": "لاڳاپيل صفحو.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "اداري جو قسم",
         "description": "جيستائين ٻي صورت ۾ مقرر نه ڪجي، ڊفالٽ صفحو آهي.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "درجه بندي",
           "taxonomyTerm": "درجه بندي جو اصطلاح",
           "region": "علائقو"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "صفحي جو ٿيم",
-        "description": "صرف هن صفحي لاءِ ٿيم اوور رائيڊ ڪريو."
+        "description": "صرف هن صفحي لاءِ ٿيم اوور رائيڊ ڪريو.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "ليکڪ",
-        "description": "هن صفحي ۾ آخري تبديلي ڪندڙ شخص جو يوزرنيم."
-      },
-      {
-        "property": "description",
-        "title": "وضاحت",
-        "description": "ڪليڪشنن ۽ سرچ انجڻ آپٽيمائيزيشن (SEO) ۾ استعمال ٿيندڙ وضاحت."
-      },
-      {
-        "property": "icon",
-        "title": "آئڪن",
-        "description": "سائيٽ ۾ هن صفحي سان لاڳاپيل آئڪن."
-      },
-      {
-        "property": "accentColor",
-        "title": "نمايان رنگ",
-        "description": "سائيٽ ۾ هن صفحي سان لاڳاپيل رنگ."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "مينيو ۾ لڪايو",
-        "description": "هن صفحي کي مينيوز مان لڪايو پر ان جو URL برقرار رکو."
-      },
-      {
-        "property": "order",
-        "title": "ترتيب",
-        "description": "ڀيڻ صفحن جي نسبت ترتيب."
+        "description": "هن صفحي ۾ آخري تبديلي ڪندڙ شخص جو يوزرنيم.",
+        "property": "author"
       }
     ]
   }

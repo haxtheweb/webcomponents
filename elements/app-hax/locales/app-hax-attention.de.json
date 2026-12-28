@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Der Website-Download wurde abgebrochen",
   "jobProgress": "{title}: Fortschritt",
   "nothingShownHidden": "Nichts erfordert deine Aufmerksamkeit ({count} ausgeblendet)",
-  "onlyNews": "Nichts erfordert deine Aufmerksamkeit. Neu unter „Neuigkeiten“: {count}"
+  "onlyNews": "Nichts erfordert deine Aufmerksamkeit. Neu unter „Neuigkeiten“: {count}",
+  "stalePages": "{count} Seiten seit {days} Tagen nicht gespeichert",
+  "stalePagesOne": "1 Seite seit {days} Tagen nicht gespeichert",
+  "brokenLinks": "{count} externe Links funktionieren nicht mehr",
+  "brokenLinksOne": "1 externer Link funktioniert nicht mehr"
 }

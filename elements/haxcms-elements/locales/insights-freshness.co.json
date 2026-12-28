@@ -87,5 +87,13 @@
   "remindersText": "Prumemoria per e pagine micca tocche dapoi {days} ghjorni.",
   "remindersTextYear": "Prumemoria per e pagine micca tocche dapoi un annu.",
   "timelineDatesHint": "Da quandu ogni pagina hè stata creata è mudificata l'ultima volta",
-  "noDatedChanges": "Ancu nisun cambiamentu datatu"
+  "noDatedChanges": "Ancu nisun cambiamentu datatu",
+  "needsServer": "Richiede un servitore",
+  "remindersHelp": "A campana nant’à u vostru bancu di travagliu vi avvisa quandu e pagine publicate ùn sò micca state arregistrate dapoi tantu tempu.",
+  "remindLabel": "Ramintatemi e pagine micca arregistrate dapoi",
+  "remindOff": "Mai",
+  "remind90": "3 mesi",
+  "remind180": "6 mesi",
+  "remind365": "Un annu",
+  "remind730": "2 anni"
 }

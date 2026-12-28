@@ -21,5 +21,6 @@
   "demoSaved": "{region} u ruajt në këtë demo. Asgjë nuk dërgohet.",
   "saveFailed": "{region} nuk u ruajt: {reason}",
   "nameRequired": "Çdo pjesë përmbajtjeje ka nevojë për një emër.",
-  "hiddenUnreadable": "përmbajtja që kjo faqe nuk shfaq nuk mund të lexohej për të ruajtur vendin e saj"
+  "hiddenUnreadable": "përmbajtja që kjo faqe nuk shfaq nuk mund të lexohej për të ruajtur vendin e saj",
+  "noConnection": "serveri nuk mund të arrihej. Kontrolloni lidhjen tuaj, pastaj ruajeni përsëri."
 }

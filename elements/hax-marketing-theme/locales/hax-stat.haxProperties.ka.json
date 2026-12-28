@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "რიცხვი, რომლამდეც ითვლის"
+        "title": "რიცხვი, რომლამდეც ითვლის",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "რიცხვის წინ"
+        "title": "რიცხვის წინ",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "რიცხვის შემდეგ"
+        "title": "რიცხვის შემდეგ",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "სიტყვები რიცხვის ნაცვლად"
+        "title": "ათასების გამყოფი (მაგალითად, მძიმე)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "რას ითვლის"
+        "title": "სიტყვები რიცხვის ნაცვლად",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "ისტორიის მისამართი hax.cloud-ზე (stories/ee450a19)"
+        "title": "რას ითვლის",
+        "property": "label"
+      },
+      {
+        "title": "ისტორიის მისამართი hax.cloud-ზე (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

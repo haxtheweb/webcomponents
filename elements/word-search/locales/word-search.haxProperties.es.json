@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Título",
-        "description": "Lo que se pide a los estudiantes que encuentren, mostrado en la cabecera."
+        "description": "Lo que se pide a los estudiantes que encuentren, mostrado en la cabecera.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Palabras",
-        "description": "Las palabras que se ocultarán. Los espacios y la puntuación se omiten de la cuadrícula. Las palabras que no caben se listan mientras editas y se omiten para los estudiantes."
+        "description": "Las palabras que se ocultarán. Los espacios y la puntuación se omiten de la cuadrícula. Las palabras que no caben se listan mientras editas y se omiten para los estudiantes.",
+        "properties": [
+          {
+            "title": "Palabra",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Tamaño de la cuadrícula",
-        "description": "Letras por lado, de 4 a 16. Déjalo vacío para ajustarse a la palabra más larga (hasta 12). Más de 12 se desplaza en horizontal en un teléfono."
+        "description": "Letras por lado, de 4 a 16. Déjalo vacío para ajustarse a la palabra más larga (hasta 12). Más de 12 se desplaza en horizontal en un teléfono.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Palabras en diagonal",
-        "description": "Ocultar también palabras en diagonal. Más difícil."
+        "description": "Ocultar también palabras en diagonal. Más difícil.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Palabras al revés",
-        "description": "Ocultar también palabras escritas al revés. Más difícil."
+        "description": "Ocultar también palabras escritas al revés. Más difícil.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Color de acento",
-        "description": "Color opcional para la etiqueta de la cabecera, la primera letra elegida y el botón."
+        "description": "Color opcional para la etiqueta de la cabecera, la primera letra elegida y el botón.",
+        "property": "accentColor"
       }
     ]
   }

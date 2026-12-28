@@ -63,5 +63,10 @@
   "comingSoon": "Ñaqhallam hamunqa",
   "trendsTitle": "Puriykuna",
   "trendsBody": "Simikuna panqakunapas pacha purisqanman hina, qhipa qhawariymanta ima tikrasqanpas.",
-  "byTopPageHint": "Outline-pa hanaqninpi p'anqakuna, uranpi llapan kaqkunawan"
+  "byTopPageHint": "Outline-pa hanaqninpi p'anqakuna, uranpi llapan kaqkunawan",
+  "needsServer": "Huk servidorta munan",
+  "trendsHint": "Llapan kiti escaneokuna ukhupi tikraykuna, sapa p'unchaw huk",
+  "measurePages": "Panqakuna",
+  "measureWords": "Simikuna",
+  "measureParagraphs": "Parrafokuna"
 }

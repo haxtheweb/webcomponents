@@ -107,5 +107,8 @@
   "wcagChecksHint": "Ukuhlolwa kwamakhasi alondoloziwe nezilungiselelo zesayithi",
   "wcag22Caption": "Izindlela zempumelelo ze-WCAG 2.2 AA",
   "fileMissing": "Ifayela alikho",
-  "fileMissingReason": "Ifayela lesithombe alitholakalanga kuleli kheli. Lilayishe kokuthi Amafayela noma ulungise ikheli ekhasini."
+  "fileMissingReason": "Ifayela lesithombe alitholakalanga kuleli kheli. Lilayishe kokuthi Amafayela noma ulungise ikheli ekhasini.",
+  "captionsYoutubeNote": "amavidiyo anemibhalo engezansi; hlola ezenziwe ngokuzenzakalelayo",
+  "captionsNotAsked": "awakabhekwa",
+  "noYoutube": "awekho amavidiyo e-YouTube okufanele abhekwe"
 }

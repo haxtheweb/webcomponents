@@ -8,5 +8,18 @@
   "search": "ਖੋਜੋ",
   "toggleDarkMode": "ਡਾਰਕ ਮੋਡ ਬਦਲੋ",
   "pageNavigation": "ਪੰਨਾ ਨੈਵੀਗੇਸ਼ਨ",
-  "lastUpdated": "ਆਖਰੀ ਵਾਰ ਅੱਪਡੇਟ"
+  "lastUpdated": "ਆਖਰੀ ਵਾਰ ਅੱਪਡੇਟ",
+  "viewFullPhoto": "ਪੂਰੀ ਫੋਟੋ ਦੇਖੋ",
+  "moreFrom": "{title} ਤੋਂ ਹੋਰ",
+  "filterLinks": "ਲਿੰਕ ਫਿਲਟਰ ਕਰੋ",
+  "noMatches": "ਕੋਈ ਲਿੰਕ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।",
+  "slideLeft": "ਪਿਛਲੀ ਸਲਾਈਡ",
+  "slideRight": "ਅਗਲੀ ਸਲਾਈਡ",
+  "slideUp": "ਇੱਕ ਪੱਧਰ ਉੱਪਰ",
+  "slideDown": "ਇੱਕ ਪੱਧਰ ਹੇਠਾਂ",
+  "slideCount": "ਸਲਾਈਡ {at} / {of}",
+  "linkedFrom": "ਇੱਥੋਂ ਲਿੰਕ ਕੀਤਾ",
+  "linksTo": "ਇਨ੍ਹਾਂ ਨਾਲ ਲਿੰਕ ਕਰਦਾ ਹੈ",
+  "noLinks": "ਹਾਲੇ ਕੁਝ ਨਹੀਂ।",
+  "connections": "ਸੰਪਰਕ"
 }

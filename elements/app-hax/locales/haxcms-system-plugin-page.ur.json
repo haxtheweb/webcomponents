@@ -36,5 +36,9 @@
   "close": "بند کریں",
   "levelInfo": "معلومات",
   "levelWarn": "انتباہ",
-  "levelError": "خرابی"
+  "levelError": "خرابی",
+  "leaveTitle": "غیر محفوظ تبدیلیوں کے ساتھ جائیں؟",
+  "leaveText": "آپ نے اس اسکرین پر جو بدلا ہے وہ محفوظ نہیں ہوا۔",
+  "stay": "رکیں",
+  "discardAndLeave": "تبدیلیاں رد کریں"
 }

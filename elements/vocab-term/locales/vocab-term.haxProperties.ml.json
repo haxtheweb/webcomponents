@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "പദം",
-        "description": "നിർവചനം കാണാൻ വായനക്കാർ ക്ലിക്ക് ചെയ്യുന്ന വാക്ക് അല്ലെങ്കിൽ വാചകം."
+        "description": "നിർവചനം കാണാൻ വായനക്കാർ ക്ലിക്ക് ചെയ്യുന്ന വാക്ക് അല്ലെങ്കിൽ വാചകം.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "നിർവചനം",
-        "description": "പദത്തിൽ ക്ലിക്ക് ചെയ്യുമ്പോൾ കാണിക്കുന്ന നിർവചനം."
+        "description": "പദത്തിൽ ക്ലിക്ക് ചെയ്യുമ്പോൾ കാണിക്കുന്ന നിർവചനം.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "പോപ്പ്ഓവർ",
-        "description": "നിർവചനം ഇൻലൈനായല്ലാതെ ഒരു പോപ്പ്ഓവറിൽ പ്രദർശിപ്പിക്കുക."
+        "description": "നിർവചനം ഇൻലൈനായല്ലാതെ ഒരു പോപ്പ്ഓവറിൽ പ്രദർശിപ്പിക്കുക.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "ലിങ്കുകൾ",
-        "description": "ഈ പദവുമായി ബന്ധപ്പെട്ട അനുബന്ധ ലിങ്കുകളുടെ ലിസ്റ്റ്."
+        "description": "ഈ പദവുമായി ബന്ധപ്പെട്ട അനുബന്ധ ലിങ്കുകളുടെ ലിസ്റ്റ്.",
+        "properties": [
+          {
+            "title": "ലിങ്ക് ശീർഷകം",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

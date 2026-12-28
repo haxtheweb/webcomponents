@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Judul",
-        "description": "Apa yang diminta untuk ditemukan pelajar, ditampilkan di judul."
+        "description": "Apa yang diminta untuk ditemukan pelajar, ditampilkan di judul.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Kata",
-        "description": "Kata yang disembunyikan. Spasi dan tanda baca tidak dimasukkan ke kisi. Kata yang tidak muat dicantumkan saat Anda menyunting dan dilewati untuk pelajar."
+        "description": "Kata yang disembunyikan. Spasi dan tanda baca tidak dimasukkan ke kisi. Kata yang tidak muat dicantumkan saat Anda menyunting dan dilewati untuk pelajar.",
+        "properties": [
+          {
+            "title": "Kata",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Ukuran kisi",
-        "description": "Huruf per sisi, 4 sampai 16. Biarkan kosong agar sesuai dengan kata terpanjang (hingga 12). Lebih dari 12 akan bergulir ke samping di ponsel."
+        "description": "Huruf per sisi, 4 sampai 16. Biarkan kosong agar sesuai dengan kata terpanjang (hingga 12). Lebih dari 12 akan bergulir ke samping di ponsel.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Kata diagonal",
-        "description": "Sembunyikan juga kata secara diagonal. Lebih sulit."
+        "description": "Sembunyikan juga kata secara diagonal. Lebih sulit.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Kata terbalik",
-        "description": "Sembunyikan juga kata yang ditulis terbalik. Lebih sulit."
+        "description": "Sembunyikan juga kata yang ditulis terbalik. Lebih sulit.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Warna aksen",
-        "description": "Warna opsional untuk label judul, huruf pertama yang dipilih, dan tombol."
+        "description": "Warna opsional untuk label judul, huruf pertama yang dipilih, dan tombol.",
+        "property": "accentColor"
       }
     ]
   }

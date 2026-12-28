@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "මිල ලැයිස්තු අයිතමය",
+    "description": "එක් දෙයක් සහ එහි මිල."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "නම",
+        "description": "එය හඳුන්වන නම.",
+        "property": "name"
+      },
+      {
+        "title": "මිල",
+        "description": "එය කියවිය යුතු ආකාරය: $14, $30 සිට, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "සටහන",
+        "description": "නමට පසු කෙටි වචන, උදා: නිර්මාංශ හෝ සැර.",
+        "property": "note"
+      },
+      {
+        "title": "විකිණී අවසන්",
+        "description": "ලැයිස්තුවේ එහි ස්ථානයේම, කපා හැර පවතී.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

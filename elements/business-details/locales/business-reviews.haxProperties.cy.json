@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Adolygiadau busnes",
+    "description": "Beth ddywedodd cwsmeriaid, ochr yn ochr, gyda dolen at eich holl adolygiadau. Mae'n dilyn y bloc Manylion busnes."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pennawd",
+        "description": "Dangosir uwchben yr adolygiadau.",
+        "property": "heading"
+      }
+    ]
+  }
+}

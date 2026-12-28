@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "כותרת המשימה"
+        "title": "כותרת המשימה",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "משימה",
-        "description": "ההנחיה שמוצגת במסך הפתיחה. ספרו לשחקן לְמה מיועד המסע."
+        "description": "ההנחיה שמוצגת במסך הפתיחה. ספרו לשחקן לְמה מיועד המסע.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "מושגים",
-        "description": "כל מושג הוא בית עם מפלצת."
+        "description": "כל מושג הוא בית עם מפלצת.",
+        "properties": [
+          {
+            "title": "שם",
+            "property": "label"
+          },
+          {
+            "title": "ביטוי קצר שמוצג אחרי פתיחת הנעילה",
+            "property": "link"
+          },
+          {
+            "title": "מה זה",
+            "description": "מוצג כשהבית נפתח וברשימת החזרה.",
+            "property": "text"
+          },
+          {
+            "title": "שאלה",
+            "description": "נשאלת כשהמושג מוצא אתכם. השאירו ריק כדי לשאול איזה תיאור שייך לו.",
+            "property": "question"
+          },
+          {
+            "title": "אפשרויות, אחת בכל שורה",
+            "description": "כתבו את התשובה הנכונה בשורה הראשונה. המשחק מערבב אותן.",
+            "property": "choices"
+          },
+          {
+            "title": "רמז אחרי תשובה שגויה",
+            "property": "hint"
+          },
+          {
+            "title": "קישור למידע נוסף",
+            "description": "אופציונלי. מתחיל ב-https:// או ב-/",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "תווית מרכזית",
-        "description": "הרעיון שכל המושגים מרכיבים יחד."
+        "description": "הרעיון שכל המושגים מרכיבים יחד.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "אחרי המשחק",
-        "description": "אופציונלי. מחליף את תיבת העתקת ההנחיה בלוח הסיום בתוכן משלכם, כמו צעד הבא או קישור."
+        "description": "אופציונלי. מחליף את תיבת העתקת ההנחיה בלוח הסיום בתוכן משלכם, כמו צעד הבא או קישור.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "כפתורים נוספים אחרי המשחק",
-        "description": "אופציונלי. כפתורים או קישורים שמוצגים לצד לשחק שוב בלוח הסיום."
+        "description": "אופציונלי. כפתורים או קישורים שמוצגים לצד לשחק שוב בלוח הסיום.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "לבבות",
-        "description": "תשובות שגויות לפני שהמושג בורח."
+        "description": "תשובות שגויות לפני שהמושג בורח.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "זרע הדמות",
-        "description": "כל טקסט. אותו זרע תמיד יוצר את אותה דמות. זה אותו זרע שבו משתמש האווטאר של HAX."
+        "description": "כל טקסט. אותו זרע תמיד יוצר את אותה דמות. זה אותו זרע שבו משתמש האווטאר של HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "שימוש בדמות של האדם המחובר",
-        "description": "כשמישהו מחובר ל-HAX, הדמות נראית כמו האווטאר שלו. כל השאר רואים את הזרע שלמעלה."
+        "description": "כשמישהו מחובר ל-HAX, הדמות נראית כמו האווטאר שלו. כל השאר רואים את הזרע שלמעלה.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "כובע הדמות",
         "options": {
           "none": "ללא",
@@ -67,37 +100,38 @@
           "party": "מסיבה",
           "pirate": "פיראט",
           "watermelon": "אבטיח"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "כותרת הסיום"
+        "title": "כותרת הסיום",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "הודעת הסיום"
+        "title": "הודעת הסיום",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "שורה מעל ההנחיה",
-        "description": "השאירו ריק לשורת ברירת המחדל."
+        "description": "השאירו ריק לשורת ברירת המחדל.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "הנחיה להעתקה",
-        "description": "מוצגת בלוח הסיום עם כפתור העתקה. מחקו אותה כדי להסתיר את התיבה."
+        "description": "מוצגת בלוח הסיום עם כפתור העתקה. מחקו אותה כדי להסתיר את התיבה.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "שם המשחק",
-        "description": "נותן שם למשחק הזה באירועי התקדמות ובסימון OER Schema."
+        "description": "נותן שם למשחק הזה באירועי התקדמות ובסימון OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "מזהה המשחק",
-        "description": "אופציונלי. מבדיל בין המשחק הזה לאחרים בדף באירועי התקדמות."
+        "description": "אופציונלי. מבדיל בין המשחק הזה לאחרים בדף באירועי התקדמות.",
+        "property": "gameId"
       }
     ]
   }

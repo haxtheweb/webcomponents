@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Sayılacaq ədəd"
+        "title": "Sayılacaq ədəd",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Ədəddən əvvəl"
+        "title": "Ədəddən əvvəl",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Ədəddən sonra"
+        "title": "Ədəddən sonra",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Ədəd əvəzinə sözlər"
+        "title": "Minlik ayırıcı (məsələn, vergül)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Nəyi sayır"
+        "title": "Ədəd əvəzinə sözlər",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud-da hekayə ünvanı (stories/ee450a19)"
+        "title": "Nəyi sayır",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud-da hekayə ünvanı (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

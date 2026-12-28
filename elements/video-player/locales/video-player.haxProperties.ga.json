@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Foinse",
-        "description": "URL na meán seo."
+        "description": "URL na meán seo.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Teideal",
-        "description": "Teideal a thaispeántar faoin bhfíseán."
+        "description": "Teideal a thaispeántar faoin bhfíseán.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Íomhá phóstaeir",
-        "description": "URL na híomhá póstaeir."
+        "description": "URL na híomhá póstaeir.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Fotheidil dúnta",
+        "description": "An URL do chomhad na bhfotheideal. Chun tuilleadh teangacha a chur leis, glan é seo, roghnaigh an físeán arís agus liostaigh gach comhad i Rianta téacs.",
+        "property": "track"
+      },
+      {
         "title": "Rianta téacs",
-        "description": "Fotheidil dúnta, fotheidil, cur síos agus rianta téacs eile don fhíseán."
+        "description": "Fotheidil dúnta, fotheidil, cur síos agus rianta téacs eile don fhíseán.",
+        "properties": [
+          {
+            "title": "Comhad an riain",
+            "description": "URL do chomhad an riain (formáid WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Lipéad",
+            "description": "Lipéad don rian (m.sh., 'Béarla', 'Spáinnis', 'Closcur').",
+            "property": "label"
+          },
+          {
+            "title": "Cód teanga",
+            "description": "Cód teanga dhá litir (m.sh., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Cineál riain",
+            "description": "Cineál an riain téacs.",
+            "options": {
+              "subtitles": "Fotheidil",
+              "captions": "Fotheidil dúnta",
+              "descriptions": "Cur síos",
+              "chapters": "Caibidlí",
+              "metadata": "Meiteashonraí"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Am tosaigh",
-        "description": "Tosaigh an físeán ag am ar leith (soicindí)."
+        "description": "Tosaigh an físeán ag am ar leith (soicindí).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Am deiridh",
-        "description": "Críochnaigh an físeán ag am ar leith (soicindí), teastaíonn am tosaigh."
+        "description": "Críochnaigh an físeán ag am ar leith (soicindí), teastaíonn am tosaigh.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Cumasaigh an mód foghlama",
-        "description": "Díchumasaíonn sé luasbhrostú agus atochras."
+        "description": "Díchumasaíonn sé luasbhrostú agus atochras.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Bain an cnaipe oscail ar YouTube",
-        "description": "Baineann sé an cnaipe chun an físeán a oscailt ar YouTube."
+        "description": "Baineann sé an cnaipe chun an físeán a oscailt ar YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Cuir nasc comhroinnte san áireamh?",
-        "description": "Soláthraíonn sé nasc chun an físeán a chomhroinnt."
+        "description": "Soláthraíonn sé nasc chun an físeán a chomhroinnt.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Folaigh stampaí ama",
-        "description": "Folaigh na stampaí ama ar an tras-scríbhinn."
+        "description": "Folaigh na stampaí ama ar an tras-scríbhinn.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Folaigh an Tras-scríbhinn",
-        "description": "Folaigh an tras-scríbhinn de réir réamhshocraithe."
+        "description": "Folaigh an tras-scríbhinn de réir réamhshocraithe.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Rian closcuir",
-        "description": "URL chuig rian closcuir (comhad MP3) a thugann insint ar na gnéithe amhairc."
+        "description": "URL chuig rian closcuir (comhad MP3) a thugann insint ar na gnéithe amhairc.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Dath aibhsithe",
-        "description": "(dímholta) Roghnaigh an dath aiceanta don seinnteoir."
+        "description": "(dímholta) Roghnaigh an dath aiceanta don seinnteoir.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Léiríonn sé cé acu ar cheart CORS a úsáid.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Ceadaigh seinm sa chúlra",
-        "description": "Lean ar aghaidh ag seinm nuair a chailleann cluaisín an bhrabhsálaí fócas."
+        "description": "Lean ar aghaidh ag seinm nuair a chailleann cluaisín an bhrabhsálaí fócas.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Téama dorcha don tras-scríbhinn",
-        "description": "Cumasaigh an téama dorcha don tras-scríbhinn."
+        "description": "Cumasaigh an téama dorcha don tras-scríbhinn.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Díchumasaigh an Mód Idirghníomhach",
-        "description": "Díchumasaigh an mód idirghníomhach a fhágann gur féidir cliceáil ar an tras-scríbhinn."
+        "description": "Díchumasaigh an mód idirghníomhach a fhágann gur féidir cliceáil ar an tras-scríbhinn.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Teanga",
-        "description": "Teanga na meán."
+        "description": "Teanga na meán.",
+        "property": "lang"
       }
     ]
   }

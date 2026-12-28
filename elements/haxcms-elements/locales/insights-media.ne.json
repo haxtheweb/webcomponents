@@ -59,5 +59,13 @@
   "titleGeneric": "सामान्य",
   "titleOk": "ठीक देखिन्छ",
   "filesList": "साइटको फाइल सूची",
-  "inFilesList": "साइटको फाइल सूचीमा"
+  "inFilesList": "साइटको फाइल सूचीमा",
+  "rebuilding": "फेरि निर्माण गर्दै…",
+  "rebuildDone": "फेरि निर्माण गरियो। {n} पृष्ठ बदलिए।",
+  "rebuildDoneOne": "फेरि निर्माण गरियो। १ पृष्ठ बदलियो।",
+  "rebuildSame": "हरेक पृष्ठको सूची पहिले नै सही थियो।",
+  "rebuildFailed": "अनुक्रमणिका फेरि निर्माण गर्न सकिएन।",
+  "minutesNote": "{total} मध्ये {n} YouTube भिडियो",
+  "minutesNotAsked": "YouTube भिडियो अझै खोजिएका छैनन्",
+  "noYoutube": "खोज्नुपर्ने कुनै YouTube भिडियो छैन"
 }

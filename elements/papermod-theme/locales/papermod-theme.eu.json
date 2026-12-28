@@ -8,5 +8,18 @@
   "search": "Bilatu",
   "toggleDarkMode": "Aldatu modu iluna",
   "pageNavigation": "Orriaren nabigazioa",
-  "lastUpdated": "Azken eguneratzea"
+  "lastUpdated": "Azken eguneratzea",
+  "viewFullPhoto": "Ikusi argazki osoa",
+  "moreFrom": "{title}: gehiago",
+  "filterLinks": "Iragazi estekak",
+  "noMatches": "Ez dago bat datorren estekarik.",
+  "slideLeft": "Aurreko diapositiba",
+  "slideRight": "Hurrengo diapositiba",
+  "slideUp": "Maila bat gora",
+  "slideDown": "Maila bat behera",
+  "slideCount": "{at}/{of} diapositiba",
+  "linkedFrom": "Hemendik estekatua",
+  "linksTo": "Hauetara estekatzen du",
+  "noLinks": "Oraindik ezer ez.",
+  "connections": "Loturak"
 }

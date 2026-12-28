@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Mutu",
-        "description": "Mutu wowonetsedwa mu mawonekedwe ndi mutu woyamba."
+        "description": "Mutu wowonetsedwa mu mawonekedwe ndi mutu woyamba.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Mtundu",
         "description": "Dzina lowonetsa nkhani ya tsamba.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Fufuzani",
           "watch": "Onerani",
           "write": "Lembani"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Ma Tagi",
-        "description": "Mndandanda wa ma tagi olekanitsidwa ndi koma."
+        "description": "Mndandanda wa ma tagi olekanitsidwa ndi koma.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL ya Ulalo",
-        "description": "URL yopatutsira yowonetsedwa m'malo mwa zomwe zili patsamba."
+        "description": "URL yopatutsira yowonetsedwa m'malo mwa zomwe zili patsamba.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Komwe Ulalo Ukutsegukira",
         "description": "Tsegulani maulalo pazenera lomwelo kapena pazenera latsopano.",
         "options": {
           "_self": "Zenera lomwelo",
           "_blank": "Zenera latsopano"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Zosindikizidwa",
-        "description": "Alendo amaona masamba ofalitsidwa okha. Kuchotsa kufalitsidwa kumabisira alendo tsambali ndi masamba onse omwe ali pansi pake, kuphatikizapo m'ma menyu; osintha omwe alowa amalionabe."
+        "description": "Alendo amaona masamba ofalitsidwa okha. Kuchotsa kufalitsidwa kumabisira alendo tsambali ndi masamba onse omwe ali pansi pake, kuphatikizapo m'ma menyu; osintha omwe alowa amalionabe.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Bisani mu menyu",
-        "description": "Chotsani tsamba ili m'mamenyu ndi poyendera. Mosiyana ndi kuchotsa kufalitsa, tsambalo limakhalabe pagulu ndipo limatseguka kwa aliyense amene ali ndi URL yake."
+        "description": "Chotsani tsamba ili m'mamenyu ndi poyendera. Mosiyana ndi kuchotsa kufalitsa, tsambalo limakhalabe pagulu ndipo limatseguka kwa aliyense amene ali ndi URL yake.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Tsekani tsamba",
-        "description": "Letsani zosintha patsambali (zomwe zilimo, mkhalidwe wa kufalitsidwa, kuchotsa) mpaka litatsegulidwa. Sizisintha amene angalione."
+        "description": "Letsani zosintha patsambali (zomwe zilimo, mkhalidwe wa kufalitsidwa, kuchotsa) mpaka litatsegulidwa. Sizisintha amene angalione.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Pitirirani slug yokha",
-        "description": "Tsekani slug kuti isasinthidwe yokha potsatira mutu kapena kholo."
+        "description": "Tsekani slug kuti isasinthidwe yokha potsatira mutu kapena kholo.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Njira",
-        "description": "Slug ya URL ya tsamba ili."
+        "description": "Slug ya URL ya tsamba ili.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Kufotokozera",
-        "description": "Kufotokozera kogwiritsidwa ntchito m'magulu ndi pokonza injini zosakira."
+        "description": "Kufotokozera kogwiritsidwa ntchito m'magulu ndi pokonza injini zosakira.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Zofalitsa",
-        "description": "Zofalitsa zoyimira tsamba, zogwiritsidwa ntchito m'mawonekedwe ena."
+        "description": "Zofalitsa zoyimira tsamba, zogwiritsidwa ntchito m'mawonekedwe ena.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Bisani mutu wa tsamba",
-        "description": "Mutu wa tsamba umawonekera mwachisawawa. Ubiseni pamene tsamba limayamba ndi mutu wake, monga hero."
-      },
-      {
-        "property": "icon",
-        "title": "Chizindikiro",
-        "description": "Chizindikiro chogwirizana ndi tsamba ili pa webusayiti."
-      },
-      {
-        "property": "accentColor",
-        "title": "Mtundu wodziwika",
-        "description": "Mtundu wogwirizana ndi tsamba ili pa webusayiti."
-      },
-      {
-        "property": "noderefs",
-        "title": "Zogwirizana",
-        "description": "Masamba ogwirizana ndi tsamba ili."
-      },
-      {
-        "property": "parent",
-        "title": "Kholo",
-        "description": "Njira ya tsamba la kholo."
-      },
-      {
-        "property": "imageFraming",
         "title": "Kakonzedwe ka chikwangwani",
-        "description": "Momwe zofalitsa zimakhalira mu chikwangwani cha mutu pa kukula kulikonse kwa sikirini, m'mitu yomwe imaziwonetsa ngati chikwangwani."
+        "description": "Momwe zofalitsa zimakhalira mu chikwangwani cha mutu pa kukula kulikonse kwa sikirini, m'mitu yomwe imaziwonetsa ngati chikwangwani.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Bisani mutu wa tsamba",
+        "description": "Mutu wa tsamba umawonekera mwachisawawa. Ubiseni pamene tsamba limayamba ndi mutu wake, monga hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Chizindikiro",
+        "description": "Chizindikiro chogwirizana ndi tsamba ili pa webusayiti.",
+        "property": "icon"
+      },
+      {
+        "title": "Mtundu wodziwika",
+        "description": "Mtundu wogwirizana ndi tsamba ili pa webusayiti.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Zogwirizana",
+        "description": "Masamba ogwirizana ndi tsamba ili.",
+        "properties": [
+          {
+            "title": "Tsamba",
+            "description": "Tsamba logwirizana nalo.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Mtundu wa Chinthu",
         "description": "Mwachisawawa ndi tsamba pokhapokha mutasankha zina.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Kagawidwe",
           "taxonomyTerm": "Liwu la kagawidwe",
           "region": "Dera"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Mawonekedwe a tsamba",
-        "description": "Sinthani mawonekedwe a tsamba ili lokha."
+        "description": "Sinthani mawonekedwe a tsamba ili lokha.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Wolemba",
-        "description": "Dzina la wogwiritsa ntchito wa munthu womaliza kusintha tsamba ili."
-      },
-      {
-        "property": "description",
-        "title": "Kufotokoza",
-        "description": "Kufotokoza kogwiritsidwa ntchito m'magulu ndi pakukonza kusaka (SEO)."
-      },
-      {
-        "property": "icon",
-        "title": "Chizindikiro",
-        "description": "Chizindikiro chokhudzana ndi tsamba ili patsambalo."
-      },
-      {
-        "property": "accentColor",
-        "title": "Mtundu wowonjezera",
-        "description": "Mtundu wokhudzana ndi tsamba ili patsambalo."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Bisani mu menyu",
-        "description": "Bisani tsamba ili m'mamenyu koma sungani URL yake."
-      },
-      {
-        "property": "order",
-        "title": "Ndondomeko",
-        "description": "Ndondomeko poyerekeza ndi masamba ena a mlingo umodzi."
+        "description": "Dzina la wogwiritsa ntchito wa munthu womaliza kusintha tsamba ili.",
+        "property": "author"
       }
     ]
   }

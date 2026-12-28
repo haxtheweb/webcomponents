@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pyetja",
-        "description": "Pyetja të cilës përdoruesit duhet t'i përgjigjen."
+        "description": "Pyetja të cilës përdoruesit duhet t'i përgjigjen.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Pohimi",
-        "description": "Pohimi që do të shndërrohet në ndërveprimin e shënimit të fjalëve."
+        "description": "Pohimi që do të shndërrohet në ndërveprimin e shënimit të fjalëve.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Përgjigjet"
+        "title": "Përgjigjet",
+        "properties": [
+          {
+            "title": "E saktë",
+            "description": "A është e saktë kjo",
+            "property": "correct"
+          },
+          {
+            "title": "Përgjigjja",
+            "property": "label"
+          },
+          {
+            "title": "Reagimi, e përzgjedhur",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Reagimi, e papërzgjedhur",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "I palosshëm",
-        "description": "Shfaqe këtë pyetje si një rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj."
+        "description": "Shfaqe këtë pyetje si një rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Fillo e palosur",
-        "description": "Kur është i palosshëm, fillo si rresht i mbyllur që tregon vetëm pyetjen dhe statusin e saj."
+        "description": "Kur është i palosshëm, fillo si rresht i mbyllur që tregon vetëm pyetjen dhe statusin e saj.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formati i vlerësimit",
-        "description": "OER Schema: formati i vlerësimit për këtë test (p.sh. pikë, shkronjë, përqindje, përfundim)."
+        "description": "OER Schema: formati i vlerësimit për këtë test (p.sh. pikë, shkronjë, përqindje, përfundim).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objektivi mësimor",
-        "description": "OER Schema: objektivi mësimor i lidhur me këtë vlerësim."
+        "description": "OER Schema: objektivi mësimor i lidhur me këtë vlerësim.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Emri i kuizit",
-        "description": "Emri i kuizit që përcillet për përdorim në mjedise të drejtuara nga xAPI për identifikimin e këtij elementi"
+        "description": "Emri i kuizit që përcillet për përdorim në mjedise të drejtuara nga xAPI për identifikimin e këtij elementi",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursi",
-        "description": "OER Schema: kursi për të cilin është menduar ky vlerësim."
+        "description": "OER Schema: kursi për të cilin është menduar ky vlerësim.",
+        "property": "forCourse"
       }
     ]
   }

@@ -59,8 +59,20 @@
   "showFewer": "Prikaži manje",
   "comingSoon": "Uskoro",
   "thresholds": "Pragovi",
-  "thresholdsTitle": "Pragovi su zasad fiksni.",
+  "thresholdsTitle": "Što se računa kao predugo, pretanko ili prestaro",
   "thresholdsInUse": "Zid teksta ima više od {perHeading} odlomaka po naslovu; duga stranica ima {longPage} ili više odlomaka; oskudna stranica ima manje od {thinWords} riječi.",
   "thresholdsBody": "Moći će se prilagoditi za svako web-mjesto.",
-  "noWeeks": "Nijedan odjeljak nije nazvan tjednom."
+  "noWeeks": "Nijedan odjeljak nije nazvan tjednom.",
+  "needsServer": "Potreban je poslužitelj",
+  "changeThresholds": "Promijeni",
+  "perHeadingLabel": "Odlomaka po naslovu",
+  "perHeadingHelp": "Više od toga je zid teksta",
+  "longPageLabel": "Odlomaka na dugoj stranici",
+  "longPageHelp": "Ovoliko ili više",
+  "thinLabel": "Riječi na oskudnoj stranici",
+  "thinHelp": "Manje od ovoga",
+  "oldLabel": "Godina dok stranica ne postane stara",
+  "oldHelp": "Koristi se u Aktualnosti",
+  "veryOldLabel": "Godina dok stranica ne postane vrlo stara",
+  "veryOldHelp": "Ne prije nego što postane stara"
 }

@@ -59,8 +59,20 @@
   "showFewer": "Vís færri",
   "comingSoon": "Kemur skjótt",
   "thresholds": "Markvirðir",
-  "thresholdsTitle": "Markvirðini eru fast í løtuni.",
+  "thresholdsTitle": "Hvat telist sum ov langt, ov tunt ella ov gamalt",
   "thresholdsInUse": "Ein tekstmúrur hevur fleiri enn {perHeading} petti fyri hvørja yvirskrift; ein long síða hevur {longPage} ella fleiri petti; ein tunn síða hevur undir {thinWords} orð.",
   "thresholdsBody": "Tey verða seinni stillilig fyri hvørja heimasíðu.",
-  "noWeeks": "Eingir partar eru nevndir sum vikur."
+  "noWeeks": "Eingir partar eru nevndir sum vikur.",
+  "needsServer": "Hevur brúk fyri einum ambætara",
+  "changeThresholds": "Broyt",
+  "perHeadingLabel": "Petti fyri hvørja yvirskrift",
+  "perHeadingHelp": "Fleiri enn hetta er ein tekstveggur",
+  "longPageLabel": "Petti á eini langari síðu",
+  "longPageHelp": "So nógv ella fleiri",
+  "thinLabel": "Orð á eini tunnari síðu",
+  "thinHelp": "Færri enn hetta",
+  "oldLabel": "Ár, til ein síða er gomul",
+  "oldHelp": "Brúkt í Ferskleika",
+  "veryOldLabel": "Ár, til ein síða er sera gomul",
+  "veryOldHelp": "Ikki fyrr enn gomul"
 }

@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Name der Liste. Wird als Beschriftung der Kontrollkästchen-Gruppe vorgelesen."
+        "description": "Name der Liste. Wird als Beschriftung der Kontrollkästchen-Gruppe vorgelesen.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Einträge",
-        "description": "Jeder Eintrag ist ein Kontrollkästchen. Abgehakte oder deaktivierte Einträge können von Lesenden nicht geändert werden."
+        "description": "Jeder Eintrag ist ein Kontrollkästchen. Abgehakte oder deaktivierte Einträge können von Lesenden nicht geändert werden.",
+        "properties": [
+          {
+            "title": "Beschriftung",
+            "property": "label"
+          },
+          {
+            "title": "Bereits angehakt",
+            "description": "Wird als erledigt und gesperrt angezeigt.",
+            "property": "checked"
+          },
+          {
+            "title": "Deaktiviert",
+            "description": "Wird angezeigt, kann aber nicht geändert werden.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Nummeriert",
-        "description": "Eine nummerierte Liste statt einer Aufzählung anzeigen."
+        "description": "Eine nummerierte Liste statt einer Aufzählung anzeigen.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Passt die Farben an stop-note an.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Bestätigung",
           "warning": "Warnung",
           "stop": "Stopp"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Speicher-ID",
-        "description": "Eindeutige ID, mit der der Fortschritt auf dem Gerät der Lesenden gespeichert wird. Wird automatisch erzeugt; nur ändern, um Fortschritt zwischen Listen zu teilen oder neu zu beginnen."
+        "description": "Eindeutige ID, mit der der Fortschritt auf dem Gerät der Lesenden gespeichert wird. Wird automatisch erzeugt; nur ändern, um Fortschritt zwischen Listen zu teilen oder neu zu beginnen.",
+        "property": "storageId"
       }
     ]
   }

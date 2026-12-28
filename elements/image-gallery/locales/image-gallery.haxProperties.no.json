@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Bildegalleri",
-    "description": "Et galleri som viser bilder i rutenett, murverk eller lysbildefremvisning."
+    "description": "Et galleri som viser bilder i rutenett, masonry, hele rader eller lysbildefremvisning."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Visningsmodus",
         "description": "Hvordan bildene vises i galleriet.",
         "options": {
           "grid": "Rutenett",
           "masonry": "Murverk",
+          "rows": "Hele rader",
           "gallery": "Galleri"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktiv indeks",
-        "description": "Indeksen til det aktive bildet galerimodus starter på."
+        "description": "Indeksen til det aktive bildet galerimodus starter på.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Bilder",
-        "description": "Bildene i galleriet. Redigeres ikke her: sideoversikten bruker dette for å vite hvilke blokker som kan slippes inn."
+        "description": "Bildene i galleriet. Redigeres ikke her: sideoversikten bruker dette for å vite hvilke blokker som kan slippes inn.",
+        "slot": ""
       }
     ]
   }

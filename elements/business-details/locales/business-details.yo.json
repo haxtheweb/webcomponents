@@ -1,0 +1,15 @@
+{
+  "hours": "Àwọn wákàtí iṣẹ́",
+  "visit": "Ṣèbẹ̀wò sí wa",
+  "contact": "Kàn sí wa",
+  "openUntil": "Ó ṣí títí di {time}",
+  "opensToday": "Ó ti pa, yóò ṣí ní {time}",
+  "opensTomorrow": "Ó ti pa, yóò ṣí lọ́la ní {time}",
+  "opensOn": "Ó ti pa, yóò ṣí ní {day} ní {time}",
+  "closed": "Ó ti pa",
+  "getDirections": "Gba ìtọ́sọ́nà ọ̀nà",
+  "mapOf": "Máàpù {place}",
+  "nothingYet": "Fi búlọ́ọ̀kù Àlàyé ìṣòwò kún ojú-ìwé yìí tàbí sí ìsàlẹ̀ ojú-ìwé, àwọn àlàyé rẹ̀ yóò sì hàn níbí.",
+  "readReviews": "Ka àwọn àgbéyẹ̀wò wa",
+  "readReviewsOn": "Ka àwọn àgbéyẹ̀wò wa lórí {site}"
+}

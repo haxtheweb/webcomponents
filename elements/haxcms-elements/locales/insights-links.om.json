@@ -101,5 +101,14 @@
   "result": "Bu'aa",
   "noProblems": "Liinkiin alaa mirkanaa'e hundi deebiseera.",
   "noOutsideToCheck": "Liinkiiwwan alaa mirkanaa'an hin jiran.",
-  "linkFindingsHint": "Geessituuwwan fuula tokkoon tokkoo irra jiranii fi teessoo fuulota marsariitii irraa"
+  "linkFindingsHint": "Geessituuwwan fuula tokkoon tokkoo irra jiranii fi teessoo fuulota marsariitii irraa",
+  "needsServer": "Sarvarii barbaada",
+  "recheckLabel": "Geessituuwwan alaa irra deebi'ii mirkaneessi",
+  "recheckHelp": "Yeroo namni marsariitii kana gulaaluu danda'u banu duubaan hojjeta. Geessituuwwan hojjetaa turanii dhaaban bilbila daashboordii irratti mul'atu.",
+  "recheckOff": "Gonkumaa",
+  "recheck7": "Torban torbaniin",
+  "recheck30": "Ji'a ji'aan",
+  "recheck90": "Ji'a 3 3'n",
+  "lastChecked": "Yeroo dhumaaf {date} sakatta'ame",
+  "stoppedOn": "{date} hojjechuu dhaabe"
 }

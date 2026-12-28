@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Преземањето на сајтот запре",
   "jobProgress": "{title}: напредок",
   "nothingShownHidden": "Ништо не бара ваше внимание ({count} скриени)",
-  "onlyNews": "Ништо не бара ваше внимание. Ново во Што е ново: {count}"
+  "onlyNews": "Ништо не бара ваше внимание. Ново во Што е ново: {count}",
+  "stalePages": "{count} страници не се зачувани {days} дена",
+  "stalePagesOne": "1 страница не е зачувана {days} дена",
+  "brokenLinks": "{count} надворешни врски престанаа да работат",
+  "brokenLinksOne": "1 надворешна врска престана да работи"
 }

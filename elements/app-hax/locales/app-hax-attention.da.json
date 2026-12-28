@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Download af webstedet stoppede",
   "jobProgress": "{title}: fremskridt",
   "nothingShownHidden": "Intet kræver din opmærksomhed ({count} skjult)",
-  "onlyNews": "Intet kræver din opmærksomhed. Nyt i Nyheder: {count}"
+  "onlyNews": "Intet kræver din opmærksomhed. Nyt i Nyheder: {count}",
+  "stalePages": "{count} sider ikke gemt i {days} dage",
+  "stalePagesOne": "1 side ikke gemt i {days} dage",
+  "brokenLinks": "{count} eksterne links er holdt op med at virke",
+  "brokenLinksOne": "1 eksternt link er holdt op med at virke"
 }

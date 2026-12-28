@@ -63,5 +63,10 @@
   "comingSoon": "Enggal teka",
   "trendsTitle": "Tren",
   "trendsBody": "Tembung lan kaca saka wektu menyang wektu, lan apa sing owah wiwit pemindaian pungkasan.",
-  "byTopPageHint": "Kaca ing pucuk outline, karo kabèh sing ana ing ngisoré"
+  "byTopPageHint": "Kaca ing pucuk outline, karo kabèh sing ana ing ngisoré",
+  "needsServer": "Butuh server",
+  "trendsHint": "Owahan antarane pindaian sasitus, sedina sepisan",
+  "measurePages": "Kaca",
+  "measureWords": "Tembung",
+  "measureParagraphs": "Paragraf"
 }

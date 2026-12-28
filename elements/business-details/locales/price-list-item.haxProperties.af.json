@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Pryslysitem",
+    "description": "Een ding en wat dit kos."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naam",
+        "description": "Wat dit genoem word.",
+        "property": "name"
+      },
+      {
+        "title": "Prys",
+        "description": "Soos dit moet lees: $14, vanaf $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Nota",
+        "description": "Kort woorde ná die naam, soos vegetaries of pikant.",
+        "property": "note"
+      },
+      {
+        "title": "Uitverkoop",
+        "description": "Behou sy plek op die lys, doodgetrek.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

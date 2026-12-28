@@ -6,6 +6,9 @@
   "next": "Chotsatira",
   "nextSites": "Mawebusayiti otsatira",
   "viewNextSites": "Onani mawebusayiti otsatira m'zozungulira",
+  "sitesShown": "Mawebusayiti owonetsedwa: {count}",
+  "sitesFailed": "Mawebusayiti anu sanathe kutsegulidwa.",
+  "tryAgain": "Yesaninso",
   "noResults": "Palibe zotsatira",
   "noResultsCreateNewSite": "Palibe zotsatira, Pangani webusayiti yatsopano!",
   "noArchivedSites": "Palibe mawebusayiti osungidwa"

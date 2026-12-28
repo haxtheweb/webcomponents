@@ -8,5 +8,18 @@
   "search": "검색",
   "toggleDarkMode": "다크 모드 전환",
   "pageNavigation": "페이지 탐색",
-  "lastUpdated": "마지막 업데이트"
+  "lastUpdated": "마지막 업데이트",
+  "viewFullPhoto": "전체 사진 보기",
+  "moreFrom": "{title}의 다른 글",
+  "filterLinks": "링크 필터링",
+  "noMatches": "일치하는 링크가 없습니다.",
+  "slideLeft": "이전 슬라이드",
+  "slideRight": "다음 슬라이드",
+  "slideUp": "한 단계 위로",
+  "slideDown": "한 단계 아래로",
+  "slideCount": "슬라이드 {at}/{of}",
+  "linkedFrom": "이 페이지를 링크한 곳",
+  "linksTo": "링크하는 곳",
+  "noLinks": "아직 없습니다.",
+  "connections": "연결"
 }

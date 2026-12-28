@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titulu",
-        "description": "Titulu affissatu in u tema è cum'è prima intestatura."
+        "description": "Titulu affissatu in u tema è cum'è prima intestatura.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tipu",
         "description": "Etichetta visuale di u cuntestu di a pagina.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Circà",
           "watch": "Fighjà",
           "write": "Scrive"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Etichette",
-        "description": "Lista d'etichette spiccate da virgule."
+        "description": "Lista d'etichette spiccate da virgule.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL di u ligame",
-        "description": "URL di ridirezzione affissatu invece di u cuntenutu di a pagina."
+        "description": "URL di ridirezzione affissatu invece di u cuntenutu di a pagina.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Destinazione di u ligame",
         "description": "Apre i ligami in a listessa finestra o in una finestra nova.",
         "options": {
           "_self": "Listessa finestra",
           "_blank": "Finestra nova"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Publicata",
-        "description": "I visitatori vedenu solu e pagine publicate. S'è vo ne cacciate a publicazione, sta pagina è tutte quelle chì sò sottu sò piattate à i visitatori, ancu in i menu; l'editori cunnessi a vedenu sempre."
+        "description": "I visitatori vedenu solu e pagine publicate. S'è vo ne cacciate a publicazione, sta pagina è tutte quelle chì sò sottu sò piattate à i visitatori, ancu in i menu; l'editori cunnessi a vedenu sempre.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Piattà in u menu",
-        "description": "Lascià sta pagina fora di i menu è di a navigazione. À u cuntrariu di a disattivazione di a publicazione, a pagina ferma publica è s'apre per chiunque hà u so URL."
+        "description": "Lascià sta pagina fora di i menu è di a navigazione. À u cuntrariu di a disattivazione di a publicazione, a pagina ferma publica è s'apre per chiunque hà u so URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Bloccà a pagina",
-        "description": "Impedisce i cambiamenti à sta pagina (cuntenutu, statu di publicazione, sguassatura) finu à ch'ella sia sbluccata. Ùn cambia micca quale a pò vede."
+        "description": "Impedisce i cambiamenti à sta pagina (cuntenutu, statu di publicazione, sguassatura) finu à ch'ella sia sbluccata. Ùn cambia micca quale a pò vede.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Rimpiazzà u slug autumaticu",
-        "description": "Impedisce l'aghjurnamenti autumatichi di u slug secondu u titulu o a pagina parente."
+        "description": "Impedisce l'aghjurnamenti autumatichi di u slug secondu u titulu o a pagina parente.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Percorsu",
-        "description": "Slug di l'URL di sta pagina."
+        "description": "Slug di l'URL di sta pagina.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Descrizzione",
-        "description": "Descrizzione aduprata in e cullezzione è per l'ottimisazione per i mutori di ricerca."
+        "description": "Descrizzione aduprata in e cullezzione è per l'ottimisazione per i mutori di ricerca.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Media chì riprisenta a pagina, adupratu in certi temi è vedute."
+        "description": "Media chì riprisenta a pagina, adupratu in certi temi è vedute.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Piattà u titulu di a pagina",
-        "description": "U titulu di a pagina si vede per difettu. Piattatelu quandu a pagina principia cù u so propiu titulu, cum'è un bandera hero."
-      },
-      {
-        "property": "icon",
-        "title": "Icona",
-        "description": "Icona assuciata à sta pagina in u situ."
-      },
-      {
-        "property": "accentColor",
-        "title": "Culore d'accentu",
-        "description": "Culore assuciatu à sta pagina in u situ."
-      },
-      {
-        "property": "noderefs",
-        "title": "Cuntenutu ligatu",
-        "description": "Pagine ligate à sta pagina."
-      },
-      {
-        "property": "parent",
-        "title": "Parente",
-        "description": "Percorsu di a pagina parente."
-      },
-      {
-        "property": "imageFraming",
         "title": "Inquadratura di u banner",
-        "description": "Cumu u media si mette in u banner di u tema à ogni dimensione di screnu, in i temi chì u mostranu cum'è banner."
+        "description": "Cumu u media si mette in u banner di u tema à ogni dimensione di screnu, in i temi chì u mostranu cum'è banner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Piattà u titulu di a pagina",
+        "description": "U titulu di a pagina si vede per difettu. Piattatelu quandu a pagina principia cù u so propiu titulu, cum'è un bandera hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Icona",
+        "description": "Icona assuciata à sta pagina in u situ.",
+        "property": "icon"
+      },
+      {
+        "title": "Culore d'accentu",
+        "description": "Culore assuciatu à sta pagina in u situ.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Cuntenutu ligatu",
+        "description": "Pagine ligate à sta pagina.",
+        "properties": [
+          {
+            "title": "Pagina",
+            "description": "Pagina cullegata.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Tipu d'entità",
         "description": "Hè una pagina per difettu, s'ellu ùn hè micca definitu altrimente.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Tassunumia",
           "taxonomyTerm": "Termine di tassunumia",
           "region": "Regione"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Tema di a pagina",
-        "description": "Rimpiazzà u tema solu per sta pagina."
+        "description": "Rimpiazzà u tema solu per sta pagina.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autore",
-        "description": "Nome d'utilizatore di l'ultima persona chì hà mudificatu sta pagina."
-      },
-      {
-        "property": "description",
-        "title": "Discrizzione",
-        "description": "Discrizzione aduprata in e cullezzione è per l'ottimizazione per i mutori di ricerca."
-      },
-      {
-        "property": "icon",
-        "title": "Icona",
-        "description": "Icona assuciata à sta pagina in u situ."
-      },
-      {
-        "property": "accentColor",
-        "title": "Culore d'accentu",
-        "description": "Culore assuciatu à sta pagina in u situ."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Piattà in u menù",
-        "description": "Piattà sta pagina da i menù tenendu u so URL."
-      },
-      {
-        "property": "order",
-        "title": "Ordine",
-        "description": "Ordine rispettu à e pagine surelle."
+        "description": "Nome d'utilizatore di l'ultima persona chì hà mudificatu sta pagina.",
+        "property": "author"
       }
     ]
   }

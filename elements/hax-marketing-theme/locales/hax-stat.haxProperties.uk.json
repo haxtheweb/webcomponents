@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Число, до якого відлічувати"
+        "title": "Число, до якого відлічувати",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Перед числом"
+        "title": "Перед числом",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Після числа"
+        "title": "Після числа",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Слова замість числа"
+        "title": "Роздільник тисяч (наприклад, кома)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Що воно рахує"
+        "title": "Слова замість числа",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Адреса історії на hax.cloud (stories/ee450a19)"
+        "title": "Що воно рахує",
+        "property": "label"
+      },
+      {
+        "title": "Адреса історії на hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

@@ -8,5 +8,18 @@
   "search": "Haku",
   "toggleDarkMode": "Vaihda tumma tila",
   "pageNavigation": "Sivun navigaatio",
-  "lastUpdated": "Päivitetty viimeksi"
+  "lastUpdated": "Päivitetty viimeksi",
+  "viewFullPhoto": "Näytä koko kuva",
+  "moreFrom": "Lisää kohteesta {title}",
+  "filterLinks": "Suodata linkkejä",
+  "noMatches": "Ei vastaavia linkkejä.",
+  "slideLeft": "Edellinen dia",
+  "slideRight": "Seuraava dia",
+  "slideUp": "Taso ylöspäin",
+  "slideDown": "Taso alaspäin",
+  "slideCount": "Dia {at}/{of}",
+  "linkedFrom": "Linkitetty sivuilta",
+  "linksTo": "Linkittää sivuille",
+  "noLinks": "Ei vielä mitään.",
+  "connections": "Yhteydet"
 }

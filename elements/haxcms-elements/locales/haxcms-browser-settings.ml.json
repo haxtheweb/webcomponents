@@ -87,5 +87,11 @@
   "value_default": "സ്ഥിരസ്ഥിതി",
   "value_roomy": "വിശാലം",
   "value_html": "HTML",
-  "value_markdown": "Markdown"
+  "value_markdown": "Markdown",
+  "pref_app_hax_attention_hidden": "നിങ്ങൾ ഒഴിവാക്കിയ അറിയിപ്പുകൾ",
+  "pref_hax_language": "വർക്ക്‌ബെഞ്ച് ഭാഷ",
+  "pref_reading_bionic": "വാക്കുകളുടെ തുടക്കം ബോൾഡ്",
+  "pref_reading_voice": "ഉറക്കെ വായിക്കുന്ന ശബ്ദം",
+  "pref_reading_autoNext": "അടുത്ത പേജിലേക്കും വായന തുടരുക",
+  "pref_hax_upload_field_folders": "അപ്‌ലോഡുകൾക്ക് അവസാനം ഉപയോഗിച്ച ഫോൾഡർ"
 }

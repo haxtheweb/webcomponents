@@ -21,5 +21,6 @@
   "demoSaved": "I-{region} igcinwe kule demo. Akukho nto ithunyelwayo.",
   "saveFailed": "I-{region} ayigcinwanga: {reason}",
   "nameRequired": "Isiqwenga ngasinye somxholo sifuna igama.",
-  "hiddenUnreadable": "umxholo ongaboniswayo kweli phepha awukwazanga ukufundwa ukuze kugcinwe indawo yawo"
+  "hiddenUnreadable": "umxholo ongaboniswayo kweli phepha awukwazanga ukufundwa ukuze kugcinwe indawo yawo",
+  "noConnection": "iseva ayikwazanga ukufikelelwa. Jonga uqhagamshelo lwakho, uze ugcine kwakhona."
 }

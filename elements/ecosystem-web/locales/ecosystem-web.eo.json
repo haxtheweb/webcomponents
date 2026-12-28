@@ -37,6 +37,7 @@
   "schema": "Skemaj kontraktoj",
   "rel": "Rilatoj",
   "dragHint": "Trenu por movi · pinĉu aŭ Ctrl + rulumu por zomi",
+  "tileKeys": "Sagoklavoj iras de kahelo al kahelo",
   "prerelease": "Antaŭeldono",
   "planned": "Planita",
   "gap": "Breĉo",

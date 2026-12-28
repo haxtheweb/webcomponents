@@ -87,5 +87,13 @@
   "remindersText": "Atgādinājumi par lapām, kas nav aiztiktas {days} dienas.",
   "remindersTextYear": "Atgādinājumi par lapām, kas nav aiztiktas gadu.",
   "timelineDatesHint": "Pēc tā, kad katra lapa izveidota un pēdējo reizi mainīta",
-  "noDatedChanges": "Vēl nav datētu izmaiņu"
+  "noDatedChanges": "Vēl nav datētu izmaiņu",
+  "needsServer": "Nepieciešams serveris",
+  "remindersHelp": "Zvaniņš jūsu darbgaldā ziņo, kad publicētas lapas nav saglabātas tik ilgi.",
+  "remindLabel": "Atgādināt par lapām, kas nav saglabātas",
+  "remindOff": "Nekad",
+  "remind90": "3 mēnešus",
+  "remind180": "6 mēnešus",
+  "remind365": "Gadu",
+  "remind730": "2 gadus"
 }

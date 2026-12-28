@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Musoro",
-        "description": "Zita rerondedzero. Rinoverengwa zvinonzwika sezita reboka remabhokisi ekumaka."
+        "description": "Zita rerondedzero. Rinoverengwa zvinonzwika sezita reboka remabhokisi ekumaka.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Zvinhu",
-        "description": "Chinhu chimwe nechimwe ibhokisi rekumaka. Zvinhu zvakamakwa kana zvakadzimwa hazvigone kuchinjwa nevaverengi."
+        "description": "Chinhu chimwe nechimwe ibhokisi rekumaka. Zvinhu zvakamakwa kana zvakadzimwa hazvigone kuchinjwa nevaverengi.",
+        "properties": [
+          {
+            "title": "Zita",
+            "property": "label"
+          },
+          {
+            "title": "Yakatomakwa",
+            "description": "Inoratidzwa seyaitwa uye yakakiyiwa.",
+            "property": "checked"
+          },
+          {
+            "title": "Zvakadzimwa",
+            "description": "Inoratidzwa asi vaverengi havagoni kuichinja.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Zvine nhamba",
-        "description": "Ratidza rondedzero ine nhamba panzvimbo peine mabhureti."
+        "description": "Ratidza rondedzero ine nhamba panzvimbo peine mabhureti.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Mamiriro",
         "description": "Inochinja mavara kuti aenderane nestop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Kusimbisa",
           "warning": "Yambiro",
           "stop": "Mira"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID yekuchengetedza",
-        "description": "ID yakasiyana inoshandiswa kurangarira fambiro yemuverengi pamudziyo wavo. Inogadzirwa yega; ichinje chete kugovana fambiro pakati perondedzero kana kutanga patsva."
+        "description": "ID yakasiyana inoshandiswa kurangarira fambiro yemuverengi pamudziyo wavo. Inogadzirwa yega; ichinje chete kugovana fambiro pakati perondedzero kana kutanga patsva.",
+        "property": "storageId"
       }
     ]
   }

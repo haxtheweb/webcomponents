@@ -59,5 +59,13 @@
   "titleGeneric": "Vispārīgs",
   "titleOk": "Izskatās labi",
   "filesList": "Vietnes failu saraksts",
-  "inFilesList": "Vietnes failu sarakstā"
+  "inFilesList": "Vietnes failu sarakstā",
+  "rebuilding": "Pārveido…",
+  "rebuildDone": "Pārveidots. Mainītās lapas: {n}.",
+  "rebuildDoneOne": "Pārveidots. Mainīta 1 lapa.",
+  "rebuildSame": "Katras lapas saraksts jau bija pareizs.",
+  "rebuildFailed": "Rādītāju neizdevās pārveidot.",
+  "minutesNote": "{n} no {total} YouTube video",
+  "minutesNotAsked": "YouTube video vēl nav meklēti",
+  "noYoutube": "Nav YouTube video, ko meklēt"
 }

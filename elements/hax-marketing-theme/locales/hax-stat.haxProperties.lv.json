@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Skaitlis, līdz kuram skaitīt"
+        "title": "Skaitlis, līdz kuram skaitīt",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Pirms skaitļa"
+        "title": "Pirms skaitļa",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Pēc skaitļa"
+        "title": "Pēc skaitļa",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Vārdi skaitļa vietā"
+        "title": "Tūkstošu atdalītājs (piemēram, komats)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Ko tas skaita"
+        "title": "Vārdi skaitļa vietā",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Stāsta adrese hax.cloud (stories/ee450a19)"
+        "title": "Ko tas skaita",
+        "property": "label"
+      },
+      {
+        "title": "Stāsta adrese hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

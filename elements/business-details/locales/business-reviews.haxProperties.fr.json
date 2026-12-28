@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Avis sur l’entreprise",
+    "description": "Ce que les clients ont dit, côte à côte, avec un lien vers tous vos avis. Suit le bloc Informations sur l’entreprise."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titre",
+        "description": "Affiché au-dessus des avis.",
+        "property": "heading"
+      }
+    ]
+  }
+}

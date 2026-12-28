@@ -6,5 +6,7 @@
   "exitFullScreen": "Far úr fullskíggja",
   "notSupported": "Tað sær út til, at kagarin hjá tær ikki er stillaður til at vísa PDF-fílur. Eingin ræðsla, tú kanst bara",
   "notSupportedLink": "klikkja her fyri at taka PDF-fíluna niður.",
-  "download": "Tak niður"
+  "download": "Tak niður",
+  "opensOutside": "Henda PDF-fílan letur upp á egnari síðu.",
+  "openPdf": "Lat PDF-fíluna upp"
 }

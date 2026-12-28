@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Pavadinimas",
-        "description": "Sąrašo pavadinimas. Garsiai perskaitomas kaip žymimųjų langelių grupės etiketė."
+        "description": "Sąrašo pavadinimas. Garsiai perskaitomas kaip žymimųjų langelių grupės etiketė.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Punktai",
-        "description": "Kiekvienas punktas yra žymimasis langelis. Pažymėtų ar išjungtų punktų skaitytojai pakeisti negali."
+        "description": "Kiekvienas punktas yra žymimasis langelis. Pažymėtų ar išjungtų punktų skaitytojai pakeisti negali.",
+        "properties": [
+          {
+            "title": "Etiketė",
+            "property": "label"
+          },
+          {
+            "title": "Jau pažymėta",
+            "description": "Rodoma kaip atlikta ir užrakinta.",
+            "property": "checked"
+          },
+          {
+            "title": "Išjungta",
+            "description": "Rodoma, bet skaitytojai negali to pakeisti.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numeruotas",
-        "description": "Rodyti numeruotą sąrašą vietoj sąrašo su ženkleliais."
+        "description": "Rodyti numeruotą sąrašą vietoj sąrašo su ženkleliais.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Būsena",
         "description": "Pakeičia spalvas, kad atitiktų stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Patvirtinimas",
           "warning": "Įspėjimas",
           "stop": "Sustoti"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Saugojimo ID",
-        "description": "Unikalus ID, naudojamas skaitytojo pažangai jo įrenginyje įsiminti. Sugeneruojamas automatiškai; keiskite tik norėdami bendrinti pažangą tarp sąrašų arba pradėti iš naujo."
+        "description": "Unikalus ID, naudojamas skaitytojo pažangai jo įrenginyje įsiminti. Sugeneruojamas automatiškai; keiskite tik norėdami bendrinti pažangą tarp sąrašų arba pradėti iš naujo.",
+        "property": "storageId"
       }
     ]
   }

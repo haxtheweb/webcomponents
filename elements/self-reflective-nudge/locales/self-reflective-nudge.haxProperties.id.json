@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Jenis input",
         "description": "Cara siswa melaporkan kondisinya. Keduanya memakai skala 0 sampai 4 (nilai: F=0, D=1, C=2, B=3, A=4; suasana hati: sangat rendah=0 sampai luar biasa=4).",
         "options": {
           "grade": "Nilai huruf",
           "mood": "Suasana hati"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Pertanyaan",
-        "description": "Pertanyaan untuk siswa. Biarkan kosong untuk memakai bawaan sesuai jenis input."
+        "description": "Pertanyaan untuk siswa. Biarkan kosong untuk memakai bawaan sesuai jenis input.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Dorongan",
-        "description": "Umpan balik yang ditampilkan untuk rentang jawaban tertentu. Rentang pertama yang cocok akan digunakan."
+        "description": "Umpan balik yang ditampilkan untuk rentang jawaban tertentu. Rentang pertama yang cocok akan digunakan.",
+        "properties": [
+          {
+            "title": "Nilai minimum",
+            "description": "Respons terendah (0 sampai 4) yang terkena dorongan ini. Kosongkan jika tanpa batas bawah.",
+            "property": "minValue"
+          },
+          {
+            "title": "Nilai maksimum",
+            "description": "Respons tertinggi (0 sampai 4) yang terkena dorongan ini. Kosongkan jika tanpa batas atas.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Dorongan",
+            "description": "Umpan balik atau saran yang ditampilkan kepada siswa.",
+            "property": "nudge"
+          },
+          {
+            "title": "Tautan",
+            "description": "Halaman opsional untuk ditinjau, seperti node/15 atau URL lengkap.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Spørsmål",
-        "description": "Spørsmålsoverskrift."
+        "description": "Spørsmålsoverskrift.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Oppsett",
         "description": "Liste: svar stablet i rader. Bildekort: en rad med kort som brytes, hvert med sitt bilde og knapper for å flytte tidligere / senere.",
         "options": {
           "": "Liste",
           "cards": "Bildekort"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Svar",
-        "description": "Svarrekkefølgen definerer riktig sekvens."
+        "description": "Svarrekkefølgen definerer riktig sekvens.",
+        "properties": [
+          {
+            "title": "Svar",
+            "property": "label"
+          },
+          {
+            "title": "Bilde",
+            "description": "Bilde som vises med dette svaret.",
+            "property": "image"
+          },
+          {
+            "title": "Alternativtekst for bildet",
+            "description": "Alternativ tekst for bildet.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Sammenleggbar",
-        "description": "Vis dette spørsmålet som en rad som åpnes og lukkes. Når du åpner ett, lukkes de andre sammenleggbare spørsmålene ved siden av."
+        "description": "Vis dette spørsmålet som en rad som åpnes og lukkes. Når du åpner ett, lukkes de andre sammenleggbare spørsmålene ved siden av.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Start sammenfoldet",
-        "description": "Når det er sammenleggbart, start som en lukket rad som bare viser spørsmålet og statusen."
+        "description": "Når det er sammenleggbart, start som en lukket rad som bare viser spørsmålet og statusen.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vurderingsformat",
-        "description": "OER Schema: vurderingsformat for denne vurderingen (f.eks. poeng, bokstav, prosent, fullføring)."
+        "description": "OER Schema: vurderingsformat for denne vurderingen (f.eks. poeng, bokstav, prosent, fullføring).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Læringsmål",
-        "description": "OER Schema: læringsmål knyttet til denne vurderingen."
+        "description": "OER Schema: læringsmål knyttet til denne vurderingen.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navn på quizen",
-        "description": "Quiznavn brukt til xAPI-identifikasjon i analysesystemer."
+        "description": "Quiznavn brukt til xAPI-identifikasjon i analysesystemer.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Emne",
-        "description": "OER Schema: emnet denne vurderingen er beregnet for."
+        "description": "OER Schema: emnet denne vurderingen er beregnet for.",
+        "property": "forCourse"
       }
     ]
   }

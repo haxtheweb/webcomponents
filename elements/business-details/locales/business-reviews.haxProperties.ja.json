@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "お店のレビュー",
+    "description": "お客様の声を横に並べ、すべてのレビューへのリンクを添えます。「店舗情報」ブロックの内容を使います。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "見出し",
+        "description": "レビューの上に表示されます。",
+        "property": "heading"
+      }
+    ]
+  }
+}

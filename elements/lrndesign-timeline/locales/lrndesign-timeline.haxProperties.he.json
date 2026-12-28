@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "כותרת ציר הזמן",
-        "description": "כותרת לציר הזמן."
+        "description": "כותרת לציר הזמן.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "תיאור ציר הזמן",
-        "description": "טקסט אופציונלי המתאר את ציר הזמן."
+        "description": "טקסט אופציונלי המתאר את ציר הזמן.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "אירועי ציר הזמן",
-        "description": "האירועים בציר הזמן"
+        "description": "האירועים בציר הזמן",
+        "properties": [
+          {
+            "title": "כותרת האירוע",
+            "description": "הכותרת של האירוע.",
+            "property": "heading"
+          },
+          {
+            "title": "פרטי האירוע",
+            "description": "גוף הטקסט עם פרטי האירוע.",
+            "property": "details"
+          },
+          {
+            "title": "תמונת האירוע",
+            "description": "הנתיב של התמונה.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "טקסט חלופי לתמונת האירוע",
+            "description": "הטקסט החלופי של התמונה (לצורכי נגישות).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "צבע הדגשה",
-        "description": "צבע הדגשה אופציונלי."
+        "description": "צבע הדגשה אופציונלי.",
+        "property": "accentColor"
       }
     ]
   }

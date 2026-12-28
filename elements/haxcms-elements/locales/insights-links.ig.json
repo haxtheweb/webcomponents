@@ -101,5 +101,14 @@
   "result": "Nsonaazụ",
   "noProblems": "Njikọ n'èzí ọ bụla e lelere zara.",
   "noOutsideToCheck": "Ọ dịghị njikọ n'èzí a ga-elele.",
-  "linkFindingsHint": "Site na njikọ dị n'ibe ọ bụla na adreesị nke ibe saịtị ahụ"
+  "linkFindingsHint": "Site na njikọ dị n'ibe ọ bụla na adreesị nke ibe saịtị ahụ",
+  "needsServer": "Chọrọ sava",
+  "recheckLabel": "Lelee njikọ n'èzí ọzọ",
+  "recheckHelp": "Na-arụ n'azụ mgbe onye nwere ike idezi saịtị a mepere ya. Njikọ ndị rụburu ọrụ wee kwụsị na-apụta na mgbịrịgba dị na dashbọọdụ.",
+  "recheckOff": "Ọ dịghị mgbe",
+  "recheck7": "Kwa izu",
+  "recheck30": "Kwa ọnwa",
+  "recheck90": "Kwa ọnwa 3",
+  "lastChecked": "Nlele ikpeazụ {date}",
+  "stoppedOn": "Kwụsịrị ịrụ ọrụ {date}"
 }

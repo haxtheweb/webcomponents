@@ -107,5 +107,8 @@
   "wcagChecksHint": "Gwiriadau o'r tudalennau a gadwyd a gosodiadau'r wefan",
   "wcag22Caption": "Meini prawf llwyddiant WCAG 2.2 AA",
   "fileMissing": "Ffeil ar goll",
-  "fileMissingReason": "Ni chafwyd hyd i'r ffeil delwedd yn y cyfeiriad hwn. Uwchlwythwch hi yn Ffeiliau neu cywirwch y cyfeiriad ar y dudalen."
+  "fileMissingReason": "Ni chafwyd hyd i'r ffeil delwedd yn y cyfeiriad hwn. Uwchlwythwch hi yn Ffeiliau neu cywirwch y cyfeiriad ar y dudalen.",
+  "captionsYoutubeNote": "fideo gyda chapsiynau; gwiriwch y rhai awtomatig",
+  "captionsNotAsked": "heb eu chwilio eto",
+  "noYoutube": "dim fideos YouTube i'w chwilio"
 }

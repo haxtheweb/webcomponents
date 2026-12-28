@@ -13,5 +13,10 @@
   "sendHelpSite": "辣迭个站点个仓库里向新开一个问题。发出去之前侬可以先看一看。",
   "sendHelpHax": "辣 haxtheweb/issues 里向新开一个问题。发出去之前侬可以先看一看。",
   "already": "已经报告过了？",
-  "picked": "已选：{what}"
+  "picked": "已选：{what}",
+  "move": "移动搿块面板",
+  "moveHelp": "拖仔就好移动。方向键也好移；按 Home 键放回原处。",
+  "collapse": "收起搿块面板",
+  "expand": "展开搿块面板",
+  "lensesOff": "透镜关脱了，所以页面照常用。开仔透镜就好拣页面浪个部分。"
 }

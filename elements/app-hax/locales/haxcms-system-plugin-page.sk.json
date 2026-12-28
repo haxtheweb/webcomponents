@@ -36,5 +36,9 @@
   "close": "Zavrieť",
   "levelInfo": "Informácie",
   "levelWarn": "Varovanie",
-  "levelError": "Chyba"
+  "levelError": "Chyba",
+  "leaveTitle": "Odísť s neuloženými zmenami?",
+  "leaveText": "Zmeny na tejto obrazovke neboli uložené.",
+  "stay": "Zostať",
+  "discardAndLeave": "Zahodiť zmeny"
 }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termin",
-        "description": "Oxucuların tərifini görmək üçün kliklədiyi söz və ya ifadə."
+        "description": "Oxucuların tərifini görmək üçün kliklədiyi söz və ya ifadə.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Tərif",
-        "description": "Terminə kliklədikdə göstərilən tərif."
+        "description": "Terminə kliklədikdə göstərilən tərif.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Açılan pəncərə",
-        "description": "Tərifi sətirdaxili deyil, açılan pəncərədə göstər."
+        "description": "Tərifi sətirdaxili deyil, açılan pəncərədə göstər.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Keçidlər",
-        "description": "Bu terminlə əlaqəli əlavə keçidlərin siyahısı."
+        "description": "Bu terminlə əlaqəli əlavə keçidlərin siyahısı.",
+        "properties": [
+          {
+            "title": "Keçidin başlığı",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

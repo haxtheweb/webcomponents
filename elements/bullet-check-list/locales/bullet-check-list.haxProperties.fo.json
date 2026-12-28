@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Heiti",
-        "description": "Navnið á listanum. Lisið upphátt sum heitið á bólkinum av avkrossingarpuntum."
+        "description": "Navnið á listanum. Lisið upphátt sum heitið á bólkinum av avkrossingarpuntum.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Lutir",
-        "description": "Hvør lutur er ein avkrossingarpuntur. Avkrossaðir ella óvirknir lutir kunnu ikki broytast av lesarum."
+        "description": "Hvør lutur er ein avkrossingarpuntur. Avkrossaðir ella óvirknir lutir kunnu ikki broytast av lesarum.",
+        "properties": [
+          {
+            "title": "Heiti",
+            "property": "label"
+          },
+          {
+            "title": "Longu krossað av",
+            "description": "Víst sum liðugt og læst.",
+            "property": "checked"
+          },
+          {
+            "title": "Óvirkið",
+            "description": "Víst, men lesarar kunnu ikki broyta tað.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Talsettur",
-        "description": "Vís ein talsettan lista í staðin fyri ein punktlista."
+        "description": "Vís ein talsettan lista í staðin fyri ein punktlista.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Støða",
         "description": "Broytir litirnar, so teir passa til stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Váttan",
           "warning": "Ávaring",
           "stop": "Steðga"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Goymslu-id",
-        "description": "Eintýtt id, brúkt til at minnast framgongd lesarans á tóli teirra. Gjørt sjálvvirkið; broyt bert fyri at deila framgongd millum listar ella fyri at byrja av nýggjum."
+        "description": "Eintýtt id, brúkt til at minnast framgongd lesarans á tóli teirra. Gjørt sjálvvirkið; broyt bert fyri at deila framgongd millum listar ella fyri at byrja av nýggjum.",
+        "property": "storageId"
       }
     ]
   }

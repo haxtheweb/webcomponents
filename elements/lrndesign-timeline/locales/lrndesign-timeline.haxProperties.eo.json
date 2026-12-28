@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titolo de la templinio",
-        "description": "Titolo por la tempolinio."
+        "description": "Titolo por la tempolinio.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Priskribo de tempolinio",
-        "description": "Nedeviga teksto priskribanta la tempolinion."
+        "description": "Nedeviga teksto priskribanta la tempolinion.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Tempoliniaj eventoj",
-        "description": "La eventoj en la tempolinio"
+        "description": "La eventoj en la tempolinio",
+        "properties": [
+          {
+            "title": "Titolo de la evento",
+            "description": "La titolo de la evento.",
+            "property": "heading"
+          },
+          {
+            "title": "Detaloj de la evento",
+            "description": "La ĉefa teksto kun detaloj pri la evento.",
+            "property": "details"
+          },
+          {
+            "title": "Bildo de la evento",
+            "description": "La vojo al la bildo.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alternativa teksto de la eventa bildo",
+            "description": "La alternativa teksto de la bildo (por alirebleco).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Akcenta koloro",
-        "description": "Nedeviga akcenta koloro."
+        "description": "Nedeviga akcenta koloro.",
+        "property": "accentColor"
       }
     ]
   }

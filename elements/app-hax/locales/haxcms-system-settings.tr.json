@@ -89,7 +89,7 @@
   "info": "Bilgi",
   "comingSoon": "Çok yakında",
   "systemSettings": "Sistem ayarları",
-  "systemSettingsDescription": "Çalışma zamanı durumu, Kitler, temalar, izin verilen bloklar, entegrasyonlar, medya varsayılanları, yapılandırma varsayılanları ve genel özel kod için sistem düzeyinde denetimler.",
+  "systemSettingsDescription": "Çalışma durumu, Kitler, temalar, izin verilen bloklar, medya varsayılanları, yapılandırma varsayılanları ve genel özel kod için sistem düzeyinde denetimler.",
   "loadingSkeletonOptions": "Kit seçenekleri yükleniyor…",
   "dragDropSkeleton": "Kullanıcı Kitlerine eklemek için bir Kit JSON dosyasını sürükleyip bırakın.",
   "uploadEndpointUnavailable": "Bu arka uç için yükleme uç noktası kullanılamıyor.",

@@ -6,6 +6,9 @@
   "next": "Дараах",
   "nextSites": "Дараагийн сайтууд",
   "viewNextSites": "Карусель дахь дараагийн сайтуудыг харах",
+  "sitesShown": "Харуулсан сайт: {count}",
+  "sitesFailed": "Таны сайтуудыг ачаалж чадсангүй.",
+  "tryAgain": "Дахин оролдох",
   "noResults": "Үр дүн алга",
   "noResultsCreateNewSite": "Үр дүн алга, шинэ сайт үүсгээрэй!",
   "noArchivedSites": "Архивласан сайт алга"

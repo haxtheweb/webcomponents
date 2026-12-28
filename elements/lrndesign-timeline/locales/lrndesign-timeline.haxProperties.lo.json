@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "ຫົວຂໍ້ລຳດັບເວລາ",
-        "description": "ຫົວຂໍ້ສຳລັບເສັ້ນເວລາ."
+        "description": "ຫົວຂໍ້ສຳລັບເສັ້ນເວລາ.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "ຄຳອະທິບາຍເສັ້ນເວລາ",
-        "description": "ຂໍ້ຄວາມອະທິບາຍເສັ້ນເວລາ (ບໍ່ບັງຄັບ)."
+        "description": "ຂໍ້ຄວາມອະທິບາຍເສັ້ນເວລາ (ບໍ່ບັງຄັບ).",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "ເຫດການໃນເສັ້ນເວລາ",
-        "description": "ເຫດການໃນເສັ້ນເວລາ"
+        "description": "ເຫດການໃນເສັ້ນເວລາ",
+        "properties": [
+          {
+            "title": "ຫົວຂໍ້ເຫດການ",
+            "description": "ຫົວຂໍ້ຂອງເຫດການ.",
+            "property": "heading"
+          },
+          {
+            "title": "ລາຍລະອຽດເຫດການ",
+            "description": "ເນື້ອໃນທີ່ມີລາຍລະອຽດຂອງເຫດການ.",
+            "property": "details"
+          },
+          {
+            "title": "ຮູບພາບເຫດການ",
+            "description": "ເສັ້ນທາງຂອງຮູບພາບ.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "ຂໍ້ຄວາມ alt ຂອງຮູບເຫດການ",
+            "description": "ຂໍ້ຄວາມ alt ຂອງຮູບພາບ (ເພື່ອການເຂົ້າເຖິງ).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "ສີເນັ້ນ",
-        "description": "ສີເນັ້ນທາງເລືອກ."
+        "description": "ສີເນັ້ນທາງເລືອກ.",
+        "property": "accentColor"
       }
     ]
   }

@@ -59,5 +59,13 @@
   "titleGeneric": "عمومی",
   "titleOk": "ٹھیک لگتا ہے",
   "filesList": "سائٹ کی فائلوں کی فہرست",
-  "inFilesList": "سائٹ کی فائلوں کی فہرست میں"
+  "inFilesList": "سائٹ کی فائلوں کی فہرست میں",
+  "rebuilding": "دوبارہ بنایا جا رہا ہے…",
+  "rebuildDone": "دوبارہ بن گیا۔ {n} صفحات تبدیل ہوئے۔",
+  "rebuildDoneOne": "دوبارہ بن گیا۔ 1 صفحہ تبدیل ہوا۔",
+  "rebuildSame": "ہر صفحے کی فہرست پہلے ہی درست تھی۔",
+  "rebuildFailed": "انڈیکس دوبارہ نہیں بن سکا۔",
+  "minutesNote": "{total} میں سے {n} YouTube ویڈیوز",
+  "minutesNotAsked": "YouTube ویڈیوز ابھی تلاش نہیں کی گئیں",
+  "noYoutube": "تلاش کے لیے کوئی YouTube ویڈیو نہیں"
 }

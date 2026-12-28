@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Pavadinimas"
+        "title": "Pavadinimas",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Pradžios data"
+        "title": "Pradžios data",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Pabaigos data (neprivaloma)"
+        "title": "Pabaigos data (neprivaloma)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Susiję įgūdžiai",
-        "description": "Pasirinkite mygtuką +, kad pradėtumėte pridėti įgūdžius"
+        "description": "Pasirinkite mygtuką +, kad pradėtumėte pridėti įgūdžius",
+        "properties": [
+          {
+            "title": "Įgūdis",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

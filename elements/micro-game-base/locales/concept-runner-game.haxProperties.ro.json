@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Titlul misiunii"
+        "title": "Titlul misiunii",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Misiune",
-        "description": "Promptul de pe ecranul de start."
+        "description": "Promptul de pe ecranul de start.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Concepte",
-        "description": "Cele bune se prind, peste cele rele se sare."
+        "description": "Cele bune se prind, peste cele rele se sare.",
+        "properties": [
+          {
+            "title": "Nume",
+            "property": "label"
+          },
+          {
+            "title": "Bun sau rău",
+            "options": {
+              "good": "Bun",
+              "bad": "Rău"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "De ce este bun sau rău",
+            "description": "Afișat când personajul îl întâlnește și din nou în recapitulare.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Durata alergării în secunde",
-        "description": "Cam cât durează alergarea la viteză normală."
+        "description": "Cam cât durează alergarea la viteză normală.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "După joc",
-        "description": "Opțional. Înlocuiește caseta de copiere a promptului din panoul final cu propriul tău conținut, de exemplu un pas următor sau un link."
+        "description": "Opțional. Înlocuiește caseta de copiere a promptului din panoul final cu propriul tău conținut, de exemplu un pas următor sau un link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Butoane suplimentare după joc",
-        "description": "Opțional. Butoane sau linkuri afișate lângă Joacă din nou în panoul final."
+        "description": "Opțional. Butoane sau linkuri afișate lângă Joacă din nou în panoul final.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Sămânța personajului",
-        "description": "Orice text. Aceeași sămânță creează mereu același personaj. Este aceeași sămânță pe care o folosește avatarul HAX."
+        "description": "Orice text. Aceeași sămânță creează mereu același personaj. Este aceeași sămânță pe care o folosește avatarul HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Folosește personajul persoanei autentificate",
-        "description": "Când cineva este autentificat în HAX, personajul arată ca propriul avatar. Ceilalți văd sămânța de mai sus."
+        "description": "Când cineva este autentificat în HAX, personajul arată ca propriul avatar. Ceilalți văd sămânța de mai sus.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Pălăria personajului",
         "options": {
           "none": "Niciuna",
@@ -62,40 +80,41 @@
           "party": "Petrecere",
           "pirate": "Pirat",
           "watermelon": "Pepene verde"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Scor de trecere",
-        "description": "Un număr de la 0 la 1. Trimis cu evenimentul de progres finalizat ca prag de succes."
+        "description": "Un număr de la 0 la 1. Trimis cu evenimentul de progres finalizat ca prag de succes.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Titlul final"
+        "title": "Titlul final",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Mesajul final"
+        "title": "Mesajul final",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Rândul de deasupra promptului"
+        "title": "Rândul de deasupra promptului",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Prompt de copiat"
+        "title": "Prompt de copiat",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Numele jocului",
-        "description": "Denumește acest joc în evenimentele de progres și în marcajul OER Schema."
+        "description": "Denumește acest joc în evenimentele de progres și în marcajul OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID-ul jocului",
-        "description": "Opțional. Deosebește acest joc de altele din pagină în evenimentele de progres."
+        "description": "Opțional. Deosebește acest joc de altele din pagină în evenimentele de progres.",
+        "property": "gameId"
       }
     ]
   }

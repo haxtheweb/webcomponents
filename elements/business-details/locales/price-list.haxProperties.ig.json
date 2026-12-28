@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Ndepụta ọnụahịa",
+    "description": "Ihe na ego ole ha na-efu, ahaziri dịka menu e biri ebi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isiokwu",
+        "description": "Aha akụkụ ndepụta a, dịka Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Ahịrị n'okpuru isiokwu",
+        "description": "Ihe bụ eziokwu banyere ihe niile dị na ya, dịka Pizza niile dị inch 14.",
+        "property": "intro"
+      },
+      {
+        "title": "Kọlụm",
+        "description": "Kọlụm abụọ n'ihuenyo sara mbara.",
+        "options": {
+          "1": "Otu",
+          "2": "Abụọ"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

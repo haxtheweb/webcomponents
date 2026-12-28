@@ -138,5 +138,7 @@
   "undoAction": "ቀልብስ፦ {action}",
   "undone": "ተቀልብሷል፦ {action}",
   "unlockedPage": "{title} ተከፍቷል",
-  "withSubpages": "ከ{count} ንዑስ ገጾች ጋር"
+  "withSubpages": "ከ{count} ንዑስ ገጾች ጋር",
+  "pageCountOne": "1 ገጽ",
+  "unpublished": "ያልታተመ"
 }

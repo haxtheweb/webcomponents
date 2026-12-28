@@ -87,5 +87,13 @@
   "remindersText": "{days} p'unchaykunapi mana llamiykusqa panqakunapaq yuyarichiykuna.",
   "remindersTextYear": "Huk watapi mana llamiykusqa panqakunapaq yuyarichiykuna.",
   "timelineDatesHint": "Sapa p'anqa ruwasqa, qhipa kuti tikrasqa pachamanta",
-  "noDatedChanges": "Manaraq p'unchawniyuq tikraykuna kanchu"
+  "noDatedChanges": "Manaraq p'unchawniyuq tikraykuna kanchu",
+  "needsServer": "Huk servidorta munan",
+  "remindersHelp": "Llamk'anaykipi campanam willasunki rikuchisqa panqakuna kayhina unay mana waqaychasqa kaptin.",
+  "remindLabel": "Kayhina unay mana waqaychasqa panqakunamanta yuyarichiway",
+  "remindOff": "Mana hayk'aqpas",
+  "remind90": "3 killa",
+  "remind180": "6 killa",
+  "remind365": "Huk wata",
+  "remind730": "2 wata"
 }

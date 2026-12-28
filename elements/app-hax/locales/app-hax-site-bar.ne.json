@@ -56,5 +56,7 @@
   "siteArchived": "साइट अभिलेख गरियो: {title}",
   "restoreSiteTitle": "{title} पुनर्स्थापना गर्ने?",
   "restoreSiteMessage": "{title} तपाईंका सक्रिय साइटहरूमा फर्कन्छ।",
-  "restoreSiteConfirm": "साइट पुनर्स्थापना गर्नुहोस्"
+  "restoreSiteConfirm": "साइट पुनर्स्थापना गर्नुहोस्",
+  "changeAddress": "ठेगाना बदल्नुहोस्",
+  "siteAddressChanged": "ठेगाना बदलियो: {title}"
 }

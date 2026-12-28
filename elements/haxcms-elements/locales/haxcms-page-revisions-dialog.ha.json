@@ -149,5 +149,10 @@
   "yesterday": "Jiya",
   "restoreRecordedMessage": "An maido da bita na shafi: {title}, sigar {when}",
   "savedWithOtherPages": "An ajiye tare da canje-canje ga wasu shafuka",
-  "pageNotInSite": "Shafin da ba ya cikin shafin yanar gizo kuma"
+  "pageNotInSite": "Shafin da ba ya cikin shafin yanar gizo kuma",
+  "opFile": "Canjin fayil",
+  "addedWordsOne": "Kalma +1",
+  "removedWordsOne": "Kalma −1",
+  "addedLinesOne": "Layi +1",
+  "removedLinesOne": "Layi −1"
 }

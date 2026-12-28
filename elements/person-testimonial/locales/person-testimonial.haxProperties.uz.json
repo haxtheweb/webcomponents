@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Rasm",
-        "description": "Fikr-mulohazaga rasm qoʻshish."
+        "description": "Fikr-mulohazaga rasm qoʻshish.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Toʻliq ism",
-        "description": "Fikr-mulohaza bildirgan shaxsning ismi."
+        "description": "Fikr-mulohaza bildirgan shaxsning ismi.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Lavozim yoki kasb",
-        "description": "Shaxsning lavozimi yoki kasbi."
+        "description": "Shaxsning lavozimi yoki kasbi.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Iqtibos",
-        "description": "Fikr-mulohaza muallifidan iqtibos."
+        "description": "Fikr-mulohaza muallifidan iqtibos.",
+        "slot": ""
+      },
+      {
+        "title": "Yulduzlar",
+        "description": "Shaxs bergan yulduzlar, 1 dan 5 gacha. Yulduz boʻlmasa, boʻsh qoldiring.",
+        "property": "rating"
+      },
+      {
+        "title": "Qayerdan olingan",
+        "description": "Iqtibos olingan sayt yoki gazeta.",
+        "property": "source"
+      },
+      {
+        "title": "Asl manbaga havola",
+        "description": "Iqtibos birinchi eʼlon qilingan manzil.",
+        "property": "link"
       }
     ]
   }

@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Klausimas",
-        "description": "Ką besimokantieji turi rasti tekste."
+        "description": "Ką besimokantieji turi rasti tekste.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Veikla",
         "description": "Žymėti įrodymus: besimokantieji priklijuoja kiekvieną vėliavėlę šalia jos įrodymo. Pasirinkti vieną: besimokantieji pasirenka vienintelę ištrauką, kuri geriausiai atsako į klausimą.",
         "options": {
           "flag": "Pažymėti įrodymus",
           "one": "Pasirinkti vieną"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Besimokantieji pasirenka",
         "description": "Ką besimokantysis nurodo tekste. Paveikslus visada galima pasirinkti.",
         "options": {
           "sentence": "Sakiniai",
           "paragraph": "Pastraipos",
           "figure": "Tik paveikslai"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Vėliavėlės",
-        "description": "Etiketės, kurias deda besimokantieji. Bloko meniu naudokite „Pažymėti atsakymus“, kad pasirinktumėte, kur turi būti kiekviena."
+        "description": "Etiketės, kurias deda besimokantieji. Bloko meniu naudokite „Pažymėti atsakymus“, kad pasirinktumėte, kur turi būti kiekviena.",
+        "properties": [
+          {
+            "title": "Vėliava",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Tekstas",
-        "description": "Tekstas, su kuriuo dirba besimokantieji. Bet koks HTML: antraštės, pastraipos, sąrašai ir paveikslai."
+        "description": "Tekstas, su kuriuo dirba besimokantieji. Bet koks HTML: antraštės, pastraipos, sąrašai ir paveikslai.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Bandymai",
-        "description": "Kiek kartų besimokantysis gali tikrinti. 0 reiškia neribotai."
+        "description": "Kiek kartų besimokantysis gali tikrinti. 0 reiškia neribotai.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Sutraukiama",
-        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, greta esantys kiti sutraukiami klausimai užsidaro."
+        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, greta esantys kiti sutraukiami klausimai užsidaro.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pradėti sutrauktą",
-        "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną."
+        "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vertinimo formatas",
-        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, atlikimas)."
+        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, atlikimas).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mokymosi tikslas",
-        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas."
+        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testo pavadinimas",
-        "description": "Testo pavadinimas, perduodamas xAPI pagrįstoms aplinkoms šiam elementui identifikuoti"
+        "description": "Testo pavadinimas, perduodamas xAPI pagrįstoms aplinkoms šiam elementui identifikuoti",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursas",
-        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas."
+        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas.",
+        "property": "forCourse"
       }
     ]
   }

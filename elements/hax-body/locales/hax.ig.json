@@ -152,6 +152,8 @@
   "typeForQuickActions": "Pịnye '/' maka ihe ngwa ngwa",
   "addBlockHere": "Tinye ngọngọ ebe a (/)",
   "leaveEditingHint": "Na-edezi. Tab na-abanye ederede n'ime. Iji pụọ na mpaghara ndezi, pịa Esc, wee pịa Tab.",
+  "blockAdded": "Etinyere {block}",
+  "blocksAdded": "Ngọngọ etinyere: {count}",
   "uploadSuccessful": "Ibulite gara nke ọma!",
   "cantHandleLinkType": "Ndo, HAX amabeghị otu esi ejikwa ụdị njikọ ahụ.",
   "pickHowToPresent": "Họrọ otu esi egosi {type} a",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Echekwara ndebiri \"{title}\" na faịlụ 1 ({where})",
   "templateSavedInWithFiles": "Echekwara ndebiri \"{title}\" na faịlụ {count} ({where})",
   "templateSavedInWithoutFiles": "Echekwara ndebiri \"{title}\" ({where}), mana ọ bụghị faịlụ ya: {message}",
-  "uploadTooLarge": "faịlụ ahụ bụ {size} MB, saịtị a na-anabata faịlụ ruo {max} MB"
+  "uploadTooLarge": "faịlụ ahụ bụ {size} MB, saịtị a na-anabata faịlụ ruo {max} MB",
+  "whatShouldHappenWithImages": "Gịnị ka a ga-eme onyonyo ndị a?",
+  "imagesDropCancelled": "E bugoro onyonyo ndị ahụ na faịlụ saịtị gị mana etinyeghị ha n'ibe.",
+  "noBlocksMatch": "Ọ dịghị ngọngọ dabara na \"{text}\"",
+  "blocksShown": "Ngọngọ egosiri: {count}",
+  "openFolderTitle": "Mepee folda",
+  "openFolder": "Mepee folda {name}",
+  "folderEmpty": "Folda a tọgbọrọ chakoo. Dọba faịlụ n'elu iji bugoo ha ebe a.",
+  "folderFiles": "Faịlụ {n}",
+  "uploadToFolder": "Bugoo na folda"
 }

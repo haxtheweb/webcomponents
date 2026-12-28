@@ -56,5 +56,7 @@
   "siteArchived": "サイトをアーカイブしました: {title}",
   "restoreSiteTitle": "{title} を復元しますか?",
   "restoreSiteMessage": "{title} は有効なサイトに戻ります。",
-  "restoreSiteConfirm": "サイトを復元"
+  "restoreSiteConfirm": "サイトを復元",
+  "changeAddress": "アドレスを変更",
+  "siteAddressChanged": "アドレスを変更しました: {title}"
 }

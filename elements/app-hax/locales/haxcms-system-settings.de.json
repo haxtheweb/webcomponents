@@ -89,7 +89,7 @@
   "info": "Info",
   "comingSoon": "Demnächst verfügbar",
   "systemSettings": "Systemeinstellungen",
-  "systemSettingsDescription": "Systemweite Steuerung für Laufzeitstatus, Kits, Themes, erlaubte Blöcke, Integrationen, Medienvorgaben, Konfigurationsvorgaben und globalen benutzerdefinierten Code.",
+  "systemSettingsDescription": "Einstellungen auf Systemebene für Laufzeitstatus, Kits, Themes, erlaubte Blöcke, Medienstandards, Konfigurationsstandards und globalen eigenen Code.",
   "loadingSkeletonOptions": "Kit-Optionen werden geladen…",
   "dragDropSkeleton": "Ziehen Sie eine Kit-JSON-Datei hierher, um sie den Benutzer-Kits hinzuzufügen.",
   "uploadEndpointUnavailable": "Upload-Endpunkt für dieses Backend nicht verfügbar.",

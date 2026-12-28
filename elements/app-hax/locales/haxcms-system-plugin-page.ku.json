@@ -36,5 +36,9 @@
   "close": "Bigire",
   "levelInfo": "Agahî",
   "levelWarn": "Hişyarî",
-  "levelError": "Çewtî"
+  "levelError": "Çewtî",
+  "leaveTitle": "Bi guhertinên netomarkirî derkevî?",
+  "leaveText": "Guhertinên ku te li vê dîmenderê kirin nehatine tomarkirin.",
+  "stay": "Bimîne",
+  "discardAndLeave": "Guhertinan bavêje"
 }

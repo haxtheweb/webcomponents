@@ -89,7 +89,7 @@
   "info": "Informácia",
   "comingSoon": "Už čoskoro",
   "systemSettings": "Systémové nastavenia",
-  "systemSettingsDescription": "Systémové ovládacie prvky pre stav prostredia, sady, motívy, povolené bloky, integrácie, predvolené nastavenia médií, predvolené nastavenia konfigurácie a globálny vlastný kód.",
+  "systemSettingsDescription": "Ovládanie na úrovni systému pre stav behu, sady, témy, povolené bloky, predvolené nastavenia médií a konfigurácie a globálny vlastný kód.",
   "loadingSkeletonOptions": "Načítavajú sa možnosti sád…",
   "dragDropSkeleton": "Pretiahnite súbor JSON sady, aby ste ho pridali medzi používateľské sady.",
   "uploadEndpointUnavailable": "Koncový bod nahrávania nie je pre tento backend dostupný.",

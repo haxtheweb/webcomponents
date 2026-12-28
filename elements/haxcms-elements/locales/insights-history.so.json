@@ -1,0 +1,11 @@
+{
+  "noScans": "Weli ma jiraan baaritaanno la kaydiyay. Baar goobta oo dhan si aad u kaydiso kan koowaad.",
+  "oneScan": "Baaritaankii koowaad waxaa la kaydiyay {date}. Isbeddelladu waxay muuqdaan kadib baaritaan maalin kale.",
+  "since": "tan iyo {date}",
+  "noChange": "Isbeddel ma leh",
+  "better": "ka fiican",
+  "worse": "ka xun",
+  "table": "Baaritaan kasta oo la kaydiyay",
+  "tableRecent": "{n}-kii baaritaan ee ugu dambeeyay ee la kaydiyay",
+  "date": "Taariikh"
+}

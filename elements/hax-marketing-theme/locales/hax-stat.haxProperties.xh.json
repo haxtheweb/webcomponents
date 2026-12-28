@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Inani ekufuneka kubalwe kulo"
+        "title": "Inani ekufuneka kubalwe kulo",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Ngaphambi kwenani"
+        "title": "Ngaphambi kwenani",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Emva kwenani"
+        "title": "Emva kwenani",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Amagama endaweni yenani"
+        "title": "Isahluli samawaka (umzekelo ikoma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Oko likubalayo"
+        "title": "Amagama endaweni yenani",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Idilesi yebali ku-hax.cloud (stories/ee450a19)"
+        "title": "Oko likubalayo",
+        "property": "label"
+      },
+      {
+        "title": "Idilesi yebali ku-hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

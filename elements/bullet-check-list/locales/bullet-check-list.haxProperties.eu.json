@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Izenburua",
-        "description": "Zerrendaren izena. Kontrol-laukien taldearen etiketa gisa ozen irakurtzen da."
+        "description": "Zerrendaren izena. Kontrol-laukien taldearen etiketa gisa ozen irakurtzen da.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Elementuak",
-        "description": "Elementu bakoitza kontrol-lauki bat da. Irakurleek ezin dituzte markatutako edo desgaitutako elementuak aldatu."
+        "description": "Elementu bakoitza kontrol-lauki bat da. Irakurleek ezin dituzte markatutako edo desgaitutako elementuak aldatu.",
+        "properties": [
+          {
+            "title": "Etiketa",
+            "property": "label"
+          },
+          {
+            "title": "Aurrez markatuta",
+            "description": "Eginda eta blokeatuta bezala erakusten da.",
+            "property": "checked"
+          },
+          {
+            "title": "Desgaituta",
+            "description": "Erakutsi egiten da, baina irakurleek ezin dute aldatu.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Zenbakiduna",
-        "description": "Erakutsi zerrenda zenbakidun bat buletdun baten ordez."
+        "description": "Erakutsi zerrenda zenbakidun bat buletdun baten ordez.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Egoera",
         "description": "Koloreak stop-note-ekin bat etortzeko aldatzen ditu.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Berrespena",
           "warning": "Abisua",
           "stop": "Gelditu"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Biltegiratze-IDa",
-        "description": "Irakurlearen aurrerapena haren gailuan gogoratzeko erabiltzen den ID bakarra. Automatikoki sortua; aldatu soilik zerrenden artean aurrerapena partekatzeko edo hutsetik hasteko."
+        "description": "Irakurlearen aurrerapena haren gailuan gogoratzeko erabiltzen den ID bakarra. Automatikoki sortua; aldatu soilik zerrenden artean aurrerapena partekatzeko edo hutsetik hasteko.",
+        "property": "storageId"
       }
     ]
   }

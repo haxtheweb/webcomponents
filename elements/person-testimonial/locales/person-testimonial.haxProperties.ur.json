@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "تصویر",
-        "description": "تاثرات میں تصویر شامل کریں۔"
+        "description": "تاثرات میں تصویر شامل کریں۔",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "پورا نام",
-        "description": "تاثرات دینے والے شخص کا نام۔"
+        "description": "تاثرات دینے والے شخص کا نام۔",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "عہدہ یا ملازمت کا عنوان",
-        "description": "شخص کا عہدہ یا ملازمت کا عنوان۔"
+        "description": "شخص کا عہدہ یا ملازمت کا عنوان۔",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "اقتباس",
-        "description": "تاثرات کے مصنف کا اقتباس۔"
+        "description": "تاثرات کے مصنف کا اقتباس۔",
+        "slot": ""
+      },
+      {
+        "title": "ستارے",
+        "description": "اس شخص کے دیے ہوئے ستارے، 1 سے 5 تک۔ کوئی نہ دکھانے کے لیے خالی چھوڑیں۔",
+        "property": "rating"
+      },
+      {
+        "title": "یہ کہاں سے آیا",
+        "description": "وہ سائٹ یا اخبار جہاں سے اقتباس لیا گیا ہے۔",
+        "property": "source"
+      },
+      {
+        "title": "اصل کا لنک",
+        "description": "اقتباس کا وہ پتہ جہاں یہ پہلی بار شائع ہوا۔",
+        "property": "link"
       }
     ]
   }

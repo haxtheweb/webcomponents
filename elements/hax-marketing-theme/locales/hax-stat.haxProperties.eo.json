@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Nombro ĝis kiu kalkuli"
+        "title": "Nombro ĝis kiu kalkuli",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Antaŭ la nombro"
+        "title": "Antaŭ la nombro",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Post la nombro"
+        "title": "Post la nombro",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Vortoj anstataŭ nombro"
+        "title": "Apartigilo de miloj (ekzemple komo)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Kion ĝi kalkulas"
+        "title": "Vortoj anstataŭ nombro",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adreso de la rakonto ĉe hax.cloud (stories/ee450a19)"
+        "title": "Kion ĝi kalkulas",
+        "property": "label"
+      },
+      {
+        "title": "Adreso de la rakonto ĉe hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

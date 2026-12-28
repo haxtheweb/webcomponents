@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Otsikko",
-        "description": "Mitä oppijoita pyydetään löytämään, näytetään otsakkeessa."
+        "description": "Mitä oppijoita pyydetään löytämään, näytetään otsakkeessa.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Sanat",
-        "description": "Piilotettavat sanat. Välilyönnit ja välimerkit jätetään pois ruudukosta. Sanat, jotka eivät mahdu, luetellaan muokattaessa ja jätetään pois oppijoilta."
+        "description": "Piilotettavat sanat. Välilyönnit ja välimerkit jätetään pois ruudukosta. Sanat, jotka eivät mahdu, luetellaan muokattaessa ja jätetään pois oppijoilta.",
+        "properties": [
+          {
+            "title": "Sana",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Ruudukon koko",
-        "description": "Kirjaimia sivua kohden, 4–16. Jätä tyhjäksi sovittaaksesi pisimmän sanan mukaan (enintään 12). Yli 12 vierii puhelimessa sivusuunnassa."
+        "description": "Kirjaimia sivua kohden, 4–16. Jätä tyhjäksi sovittaaksesi pisimmän sanan mukaan (enintään 12). Yli 12 vierii puhelimessa sivusuunnassa.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Vinottaiset sanat",
-        "description": "Piilota sanoja myös vinottain. Vaikeampi."
+        "description": "Piilota sanoja myös vinottain. Vaikeampi.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Takaperin kirjoitetut sanat",
-        "description": "Piilota myös takaperin kirjoitettuja sanoja. Vaikeampi."
+        "description": "Piilota myös takaperin kirjoitettuja sanoja. Vaikeampi.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Korostusväri",
-        "description": "Valinnainen väri otsakemerkille, valitulle ensimmäiselle kirjaimelle ja painikkeelle."
+        "description": "Valinnainen väri otsakemerkille, valitulle ensimmäiselle kirjaimelle ja painikkeelle.",
+        "property": "accentColor"
       }
     ]
   }

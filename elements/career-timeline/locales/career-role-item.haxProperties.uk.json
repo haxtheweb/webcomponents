@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Назва"
+        "title": "Назва",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Дата початку"
+        "title": "Дата початку",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Дата завершення (необов'язково)"
+        "title": "Дата завершення (необов'язково)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Пов'язані навички",
-        "description": "Натисніть кнопку +, щоб почати додавати навички"
+        "description": "Натисніть кнопку +, щоб почати додавати навички",
+        "properties": [
+          {
+            "title": "Навичка",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

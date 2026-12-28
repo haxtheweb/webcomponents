@@ -8,5 +8,18 @@
   "search": "Golek",
   "toggleDarkMode": "Alihake mode peteng",
   "pageNavigation": "Navigasi kaca",
-  "lastUpdated": "Pungkasan dianyari"
+  "lastUpdated": "Pungkasan dianyari",
+  "viewFullPhoto": "Deleng foto wutuh",
+  "moreFrom": "Liyane saka {title}",
+  "filterLinks": "Saring pranala",
+  "noMatches": "Ora ana pranala sing cocog.",
+  "slideLeft": "Slide sadurungé",
+  "slideRight": "Slide sabanjuré",
+  "slideUp": "Munggah sak tingkat",
+  "slideDown": "Mudhun sak tingkat",
+  "slideCount": "Slide {at} saka {of}",
+  "linkedFrom": "Disambung saka",
+  "linksTo": "Nyambung menyang",
+  "noLinks": "Durung ana apa-apa.",
+  "connections": "Sesambungan"
 }

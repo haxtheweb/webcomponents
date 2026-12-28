@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "سوال",
-        "description": "سوال دی سرخی۔"
+        "description": "سوال دی سرخی۔",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "لے آؤٹ",
         "description": "لسٹ: جواب قطاراں وچ اک دوجے دے تھلے۔ تصویر کارڈ: کارڈاں دی اک قطار جیہڑی اگلی لائن تے جاندی اے، ہر اک نال اوہدی تصویر تے پہلاں / بعد وچ ہلان والے بٹن۔",
         "options": {
           "": "لسٹ",
           "cards": "تصویر کارڈ"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "جواب",
-        "description": "جواباں دی ترتیب صحیح تسلسل طے کردی اے۔"
+        "description": "جواباں دی ترتیب صحیح تسلسل طے کردی اے۔",
+        "properties": [
+          {
+            "title": "جواب",
+            "property": "label"
+          },
+          {
+            "title": "تصویر",
+            "description": "ایس جواب نال وکھائی تصویر۔",
+            "property": "image"
+          },
+          {
+            "title": "تصویر دا alt متن",
+            "description": "تصویر لئی متبادل متن۔",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "سمیٹن جوگا",
-        "description": "ایس سوال نوں اک قطار دے طور تے وکھاؤ جیہڑی کھلدی تے بند ہوندی اے۔ اک نوں کھولن نال اوہدے کول دے ہور سمیٹن جوگے سوال بند ہو جاندے نیں۔"
+        "description": "ایس سوال نوں اک قطار دے طور تے وکھاؤ جیہڑی کھلدی تے بند ہوندی اے۔ اک نوں کھولن نال اوہدے کول دے ہور سمیٹن جوگے سوال بند ہو جاندے نیں۔",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمٹیا ہویا شروع کرو",
-        "description": "جدوں سمیٹن جوگا ہووے، اک بند قطار دے طور تے شروع کرو جیہڑی صرف سوال تے اوہدی حالت وکھاوے۔"
+        "description": "جدوں سمیٹن جوگا ہووے، اک بند قطار دے طور تے شروع کرو جیہڑی صرف سوال تے اوہدی حالت وکھاوے۔",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "گریڈنگ فارمیٹ",
-        "description": "OER Schema: ایس جائزے دا گریڈنگ فارمیٹ (جیویں پوائنٹ، حرف، فیصد، تکمیل)۔"
+        "description": "OER Schema: ایس جائزے دا گریڈنگ فارمیٹ (جیویں پوائنٹ، حرف، فیصد، تکمیل)۔",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "سکھݨ دا مقصد",
-        "description": "OER Schema: ایس جائزے نال جڑیا سکھݨ دا مقصد۔"
+        "description": "OER Schema: ایس جائزے نال جڑیا سکھݨ دا مقصد۔",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "کوئز دا ناں",
-        "description": "تجزیاتی سسٹماں وچ xAPI شناخت لئی ورتیا جاوݨ والا کوئز دا ناں۔"
+        "description": "تجزیاتی سسٹماں وچ xAPI شناخت لئی ورتیا جاوݨ والا کوئز دا ناں۔",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: اوہ کورس جیہدے لئی ایہہ جائزہ اے۔"
+        "description": "OER Schema: اوہ کورس جیہدے لئی ایہہ جائزہ اے۔",
+        "property": "forCourse"
       }
     ]
   }

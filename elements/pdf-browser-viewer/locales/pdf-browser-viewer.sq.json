@@ -6,5 +6,7 @@
   "exitFullScreen": "Dil nga ekrani i plotë",
   "notSupported": "Duket se shfletuesi yt nuk është konfiguruar për të shfaqur skedarë PDF. Pa merak, thjesht",
   "notSupportedLink": "kliko këtu për të shkarkuar skedarin PDF.",
-  "download": "Shkarko"
+  "download": "Shkarko",
+  "opensOutside": "Ky PDF hapet në faqen e vet.",
+  "openPdf": "Hap PDF"
 }

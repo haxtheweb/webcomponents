@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Imagine",
-        "description": "Adaugă o imagine la mărturie."
+        "description": "Adaugă o imagine la mărturie.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Nume complet",
-        "description": "Numele persoanei care oferă mărturia."
+        "description": "Numele persoanei care oferă mărturia.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Funcție sau post",
-        "description": "Funcția sau postul persoanei."
+        "description": "Funcția sau postul persoanei.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citat",
-        "description": "Citat de la autorul mărturiei."
+        "description": "Citat de la autorul mărturiei.",
+        "slot": ""
+      },
+      {
+        "title": "Stele",
+        "description": "Stelele date de persoană, de la 1 la 5. Lasă gol pentru niciuna.",
+        "property": "rating"
+      },
+      {
+        "title": "De unde provine",
+        "description": "Site-ul sau ziarul din care este citatul.",
+        "property": "source"
+      },
+      {
+        "title": "Link către original",
+        "description": "Adresa citatului acolo unde a fost publicat prima dată.",
+        "property": "link"
       }
     ]
   }

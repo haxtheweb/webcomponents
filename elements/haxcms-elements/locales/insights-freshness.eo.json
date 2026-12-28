@@ -87,5 +87,13 @@
   "remindersText": "Memorigiloj por paĝoj ne tuŝitaj dum {days} tagoj.",
   "remindersTextYear": "Memorigiloj por paĝoj ne tuŝitaj dum unu jaro.",
   "timelineDatesHint": "Laŭ kiam ĉiu paĝo estis kreita kaj laste ŝanĝita",
-  "noDatedChanges": "Ankoraŭ neniuj datitaj ŝanĝoj"
+  "noDatedChanges": "Ankoraŭ neniuj datitaj ŝanĝoj",
+  "needsServer": "Bezonas servilon",
+  "remindersHelp": "La sonorilo en via laborbenko sciigas vin, kiam publikigitaj paĝoj ne estis konservitaj dum tiom da tempo.",
+  "remindLabel": "Memorigu min pri paĝoj ne konservitaj dum",
+  "remindOff": "Neniam",
+  "remind90": "3 monatoj",
+  "remind180": "6 monatoj",
+  "remind365": "Unu jaro",
+  "remind730": "2 jaroj"
 }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "የንግድ ሰዓታት",
+    "description": "አሁን ክፍት መሆኑና የሳምንቱ ሰዓታት። የንግድ ዝርዝሮች ብሎክን ይከተላል።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ርዕስ",
+        "description": "ከሰዓታቱ በላይ ይታያል።",
+        "property": "heading"
+      },
+      {
+        "title": "አሁን ክፍት ወይም ዝግ መሆኑ ብቻ",
+        "description": "የሳምንቱን ዝርዝር ተው።",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

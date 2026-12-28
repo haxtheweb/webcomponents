@@ -101,5 +101,14 @@
   "result": "Resultaat",
   "noProblems": "Elke gekontroleerde eksterne skakel het geantwoord.",
   "noOutsideToCheck": "Geen eksterne skakels om te kontroleer nie.",
-  "linkFindingsHint": "Uit die skakels op elke bladsy en die adresse van die werf se bladsye"
+  "linkFindingsHint": "Uit die skakels op elke bladsy en die adresse van die werf se bladsye",
+  "needsServer": "Benodig ’n bediener",
+  "recheckLabel": "Kontroleer eksterne skakels weer",
+  "recheckHelp": "Loop in die agtergrond wanneer iemand wat hierdie werf kan redigeer dit oopmaak. Skakels wat gewerk en opgehou het, wys in die klokkie op die paneelbord.",
+  "recheckOff": "Nooit",
+  "recheck7": "Elke week",
+  "recheck30": "Elke maand",
+  "recheck90": "Elke 3 maande",
+  "lastChecked": "Laas gekontroleer {date}",
+  "stoppedOn": "Het op {date} ophou werk"
 }

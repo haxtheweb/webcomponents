@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Funso",
-        "description": "Mutu wa funso."
+        "description": "Mutu wa funso.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Kakonzedwe",
         "description": "Mndandanda: mayankho oyikidwa m'mizere. Makadi azithunzi: mzere wa makadi omwe umapitilira pamzere wotsatira, lililonse ndi chithunzi chake ndi mabatani osunthira kale / pambuyo.",
         "options": {
           "": "Mndandanda",
           "cards": "Makadi azithunzi"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Mayankho",
-        "description": "Dongosolo la mayankho limatanthauza dongosolo lolondola."
+        "description": "Dongosolo la mayankho limatanthauza dongosolo lolondola.",
+        "properties": [
+          {
+            "title": "Yankho",
+            "property": "label"
+          },
+          {
+            "title": "Chithunzi",
+            "description": "Chithunzi choonetsedwa ndi yankho ili.",
+            "property": "image"
+          },
+          {
+            "title": "Mawu a alt a Chithunzi",
+            "description": "Mawu ena ofotokoza chithunzi.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Yopindika",
-        "description": "Onetsani funso ili ngati mzere womwe umatsegulidwa ndi kutsekedwa. Kutsegula limodzi kumatseka mafunso ena opindika oyandikana nalo."
+        "description": "Onetsani funso ili ngati mzere womwe umatsegulidwa ndi kutsekedwa. Kutsegula limodzi kumatseka mafunso ena opindika oyandikana nalo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Yambani yopindidwa",
-        "description": "Ikapindika, yambani ngati mzere wotsekedwa womwe umangowonetsa funso ndi momwe lilili."
+        "description": "Ikapindika, yambani ngati mzere wotsekedwa womwe umangowonetsa funso ndi momwe lilili.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Njira yopatsira maksi",
-        "description": "OER Schema: njira yopatsira maksi pa mayeso awa (mwachitsanzo mfundo, chilembo, peresenti, kumaliza)."
+        "description": "OER Schema: njira yopatsira maksi pa mayeso awa (mwachitsanzo mfundo, chilembo, peresenti, kumaliza).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cholinga cha maphunziro",
-        "description": "OER Schema: cholinga cha maphunziro chokhudzana ndi mayeso awa."
+        "description": "OER Schema: cholinga cha maphunziro chokhudzana ndi mayeso awa.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Dzina la mayeso",
-        "description": "Dzina la mayeso logwiritsidwa ntchito pozindikira mu xAPI m'machitidwe owunika."
+        "description": "Dzina la mayeso logwiritsidwa ntchito pozindikira mu xAPI m'machitidwe owunika.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Maphunziro",
-        "description": "OER Schema: maphunziro omwe mayeso awa akukonzedwera."
+        "description": "OER Schema: maphunziro omwe mayeso awa akukonzedwera.",
+        "property": "forCourse"
       }
     ]
   }

@@ -8,5 +8,18 @@
   "search": "Sykje",
   "toggleDarkMode": "Tsjustere modus wikselje",
   "pageNavigation": "Sidenavigaasje",
-  "lastUpdated": "Lêst bywurke"
+  "lastUpdated": "Lêst bywurke",
+  "viewFullPhoto": "Folsleine foto besjen",
+  "moreFrom": "Mear fan {title}",
+  "filterLinks": "Keppelings filterje",
+  "noMatches": "Gjin keppelings komme oerien.",
+  "slideLeft": "Foarige dia",
+  "slideRight": "Folgjende dia",
+  "slideUp": "In nivo omheech",
+  "slideDown": "In nivo omleech",
+  "slideCount": "Dia {at} fan {of}",
+  "linkedFrom": "Keppele fanút",
+  "linksTo": "Keppelet nei",
+  "noLinks": "Noch neat.",
+  "connections": "Ferbinings"
 }

@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Àkọlé",
-        "description": "Ìtọ́ni tí a fihàn nínú àkọlé, fún àpẹẹrẹ: So ọ̀rọ̀ náà pọ̀ mọ́ iṣẹ́ rẹ̀."
+        "description": "Ìtọ́ni tí a fihàn nínú àkọlé, fún àpẹẹrẹ: So ọ̀rọ̀ náà pọ̀ mọ́ iṣẹ́ rẹ̀.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Àwọn méjì-méjì",
-        "description": "Méjì kọ̀ọ̀kan jẹ́ káàdì méjì tó jẹ́ ti ara wọn, ní ọ̀pọ̀ ìgbà ọ̀rọ̀ kan àti ìtumọ̀ rẹ̀. Ẹ̀gbẹ́ kan nílò ọ̀rọ̀, àwòrán, tàbí méjèèjì."
+        "description": "Méjì kọ̀ọ̀kan jẹ́ káàdì méjì tó jẹ́ ti ara wọn, ní ọ̀pọ̀ ìgbà ọ̀rọ̀ kan àti ìtumọ̀ rẹ̀. Ẹ̀gbẹ́ kan nílò ọ̀rọ̀, àwòrán, tàbí méjèèjì.",
+        "properties": [
+          {
+            "title": "Ọ̀rọ̀ káàdì àkọ́kọ́",
+            "description": "Fún àpẹẹrẹ ọ̀rọ̀ náà.",
+            "property": "a"
+          },
+          {
+            "title": "Àwòrán káàdì àkọ́kọ́",
+            "description": "Àwòrán kékeré tí kò pọn dandan.",
+            "property": "aImage"
+          },
+          {
+            "title": "Àpèjúwe àwòrán káàdì àkọ́kọ́",
+            "description": "Ọ̀rọ̀ àfirọ́pò fún àwòrán náà. Ó pọn dandan nígbà tí káàdì kò bá ní ọ̀rọ̀.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Ọ̀rọ̀ káàdì kejì",
+            "description": "Fún àpẹẹrẹ ìtumọ̀ náà.",
+            "property": "b"
+          },
+          {
+            "title": "Àwòrán káàdì kejì",
+            "description": "Àwòrán kékeré tí kò pọn dandan.",
+            "property": "bImage"
+          },
+          {
+            "title": "Àpèjúwe àwòrán káàdì kejì",
+            "description": "Ọ̀rọ̀ àfirọ́pò fún àwòrán náà. Ó pọn dandan nígbà tí káàdì kò bá ní ọ̀rọ̀.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Àwọ̀ ìtẹnumọ́",
-        "description": "Àwọ̀ àṣàyàn fún chip àkọlé, ẹ̀yìn àwọn káàdì àti bọ́tìnnì."
+        "description": "Àwọ̀ àṣàyàn fún chip àkọlé, ẹ̀yìn àwọn káàdì àti bọ́tìnnì.",
+        "property": "accentColor"
       }
     ]
   }

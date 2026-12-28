@@ -1,0 +1,11 @@
+{
+  "noScans": "Durung ana pindaian sing disimpen. Pindai kabeh situs kanggo nyimpen sing kapisan.",
+  "oneScan": "Pindaian kapisan disimpen {date}. Owahan katon sawise mindai ing dina liya.",
+  "since": "wiwit {date}",
+  "noChange": "Ora ana owahan",
+  "better": "luwih apik",
+  "worse": "luwih elek",
+  "table": "Saben pindaian sing disimpen",
+  "tableRecent": "{n} pindaian pungkasan sing disimpen",
+  "date": "Tanggal"
+}

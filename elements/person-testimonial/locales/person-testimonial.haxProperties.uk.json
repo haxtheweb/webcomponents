@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Зображення",
-        "description": "Додати зображення до відгуку."
+        "description": "Додати зображення до відгуку.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Повне ім'я",
-        "description": "Ім'я людини, яка дає відгук."
+        "description": "Ім'я людини, яка дає відгук.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Посада",
-        "description": "Посада людини."
+        "description": "Посада людини.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Цитата",
-        "description": "Цитата автора відгуку."
+        "description": "Цитата автора відгуку.",
+        "slot": ""
+      },
+      {
+        "title": "Зірки",
+        "description": "Скільки зірок поставила людина, від 1 до 5. Залиште порожнім, щоб не показувати.",
+        "property": "rating"
+      },
+      {
+        "title": "Звідки це",
+        "description": "Сайт або видання, звідки взято цитату.",
+        "property": "source"
+      },
+      {
+        "title": "Посилання на оригінал",
+        "description": "Адреса, де цитату вперше опубліковано.",
+        "property": "link"
       }
     ]
   }

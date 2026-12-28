@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Oras ng negosyo",
+    "description": "Kung bukas ba ngayon, at ang buong linggo. Sumusunod sa bloke na Mga detalye ng negosyo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Heading",
+        "description": "Ipinapakita sa itaas ng mga oras.",
+        "property": "heading"
+      },
+      {
+        "title": "Bukas o sarado ngayon lang",
+        "description": "Huwag isama ang buong linggo.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

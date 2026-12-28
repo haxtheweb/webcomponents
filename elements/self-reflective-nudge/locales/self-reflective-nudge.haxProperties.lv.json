@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Ievades veids",
         "description": "Kā izglītojamais norāda, kā viņam iet. Abos gadījumos tiek izmantota skala no 0 līdz 4 (atzīme: F=0, D=1, C=2, B=3, A=4; garastāvoklis: ļoti slikti=0 līdz lieliski=4).",
         "options": {
           "grade": "Burtu atzīme",
           "mood": "Garastāvoklis"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Jautājums",
-        "description": "Jautājums izglītojamajam. Atstājiet tukšu, lai izmantotu ievades veida noklusējumu."
+        "description": "Jautājums izglītojamajam. Atstājiet tukšu, lai izmantotu ievades veida noklusējumu.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Mudinājumi",
-        "description": "Atsauksme, kas tiek rādīta atbilžu diapazonam. Tiek izmantots pirmais atbilstošais diapazons."
+        "description": "Atsauksme, kas tiek rādīta atbilžu diapazonam. Tiek izmantots pirmais atbilstošais diapazons.",
+        "properties": [
+          {
+            "title": "Mazākā vērtība",
+            "description": "Zemākā atbilde (no 0 līdz 4), uz kuru attiecas šis mudinājums. Atstājiet tukšu, ja apakšējās robežas nav.",
+            "property": "minValue"
+          },
+          {
+            "title": "Lielākā vērtība",
+            "description": "Augstākā atbilde (no 0 līdz 4), uz kuru attiecas šis mudinājums. Atstājiet tukšu, ja augšējās robežas nav.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Mudinājums",
+            "description": "Skolēnam rādīta atsauksme vai ieteikums.",
+            "property": "nudge"
+          },
+          {
+            "title": "Saite",
+            "description": "Neobligāta lapa atkārtošanai, piemēram, node/15 vai pilns URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

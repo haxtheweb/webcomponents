@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "سرناواں",
-        "description": "لسٹ دا ناں۔ چیک باکساں دے گروپ دے لیبل دے طور تے اچی پڑھیا جاندا اے۔"
+        "description": "لسٹ دا ناں۔ چیک باکساں دے گروپ دے لیبل دے طور تے اچی پڑھیا جاندا اے۔",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "آئٹم",
-        "description": "ہر آئٹم اک چیک باکس اے۔ نشان لگے یا بند آئٹم پڑھن والے نہیں بدل سکدے۔"
+        "description": "ہر آئٹم اک چیک باکس اے۔ نشان لگے یا بند آئٹم پڑھن والے نہیں بدل سکدے۔",
+        "properties": [
+          {
+            "title": "لیبل",
+            "property": "label"
+          },
+          {
+            "title": "پہلاں ای نشان لگیا",
+            "description": "مکمل تے تالا لگیا وکھایا جاندا اے۔",
+            "property": "checked"
+          },
+          {
+            "title": "غیر فعال",
+            "description": "وکھایا جاندا اے پر پڑھن والے ایہنوں بدل نہیں سکدے۔",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "نمبر والی",
-        "description": "بلٹ لسٹ دی تھاں نمبر والی لسٹ وکھاؤ۔"
+        "description": "بلٹ لسٹ دی تھاں نمبر والی لسٹ وکھاؤ۔",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "حالت",
         "description": "رنگاں نوں stop-note نال میل کھان لئی بدلدا اے۔",
         "options": {
@@ -29,14 +44,15 @@
           "success": "تصدیق",
           "warning": "چتاونی",
           "stop": "رکو"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "سٹوریج ID",
-        "description": "پڑھن والے دی پیش رفت اوہدے ڈیوائس تے یاد رکھن لئی ورتیا وکھرا ID۔ آپے بندا اے؛ صرف لسٹاں وچکار پیش رفت سانجھی کرن یا نویں سرے توں شروع کرن لئی بدلو۔"
+        "description": "پڑھن والے دی پیش رفت اوہدے ڈیوائس تے یاد رکھن لئی ورتیا وکھرا ID۔ آپے بندا اے؛ صرف لسٹاں وچکار پیش رفت سانجھی کرن یا نویں سرے توں شروع کرن لئی بدلو۔",
+        "property": "storageId"
       }
     ]
   }

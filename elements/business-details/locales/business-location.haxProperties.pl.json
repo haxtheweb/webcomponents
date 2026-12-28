@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Lokalizacja firmy",
+    "description": "Adres, link do trasy i mapa. Korzysta z bloku Dane firmy."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nagłówek",
+        "description": "Wyświetlany nad adresem.",
+        "property": "heading"
+      },
+      {
+        "title": "Pomiń mapę",
+        "description": "Pokaż tylko adres i trasę dojazdu.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

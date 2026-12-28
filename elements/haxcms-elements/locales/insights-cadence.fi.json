@@ -2,6 +2,7 @@
   "keyNumbers": "Tunnusluvut",
   "flow": "Kulku",
   "flowNote": "viidestä osasta, {n} oppitunnissa",
+  "flowNoteOne": "viidestä osasta, 1 oppitunnilla",
   "cadences": "Päättyvät oppitunnit",
   "cadencesNote": "päättyvät autenttiseen kadenssiin",
   "rests": "Tauot",

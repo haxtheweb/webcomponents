@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL tar-riżorsa",
-        "description": "L-indirizz tal-paġna web li trid tinkorpora."
+        "description": "L-indirizz tal-paġna web li trid tinkorpora.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Għoli",
-        "description": "L-għoli tal-paġna inkorporata."
+        "description": "L-għoli tal-paġna inkorporata.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Wisa'",
-        "description": "Il-wisa' tal-paġna inkorporata."
+        "description": "Il-wisa' tal-paġna inkorporata.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fajl tal-fornitur tal-labs",
+        "description": "Għal lab fil-brawżer: il-fajl tal-fornitur, indirizz li jintemm b’/.well-known/lab-supplier.json. Imbagħad uża Iċċekkja l-labs fil-blokk biex tagħżel wieħed. L-istudenti jaraw x’jeħtieġ il-lab u jibdewh huma stess.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Jimtela meta tagħżel lab fil-blokk.",
+        "property": "lab"
+      },
+      {
+        "title": "Verżjoni tal-lab",
+        "description": "Żomm il-lab f’verżjoni waħda, bħal 1.2.0. Ħalli vojt għall-verżjoni attwali tiegħu.",
+        "property": "version"
+      },
+      {
         "title": "Ippermetti formoli",
-        "description": "Ħalli l-paġna inkorporata tibgħat formoli."
+        "description": "Ħalli l-paġna inkorporata tibgħat formoli.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Ippermetti pop-ups",
-        "description": "Ħalli l-paġna inkorporata tiftaħ pop-ups u tabs ġodda."
+        "description": "Ħalli l-paġna inkorporata tiftaħ pop-ups u tabs ġodda.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Ippermetti djalogi",
-        "description": "Ħalli l-paġna inkorporata turi djalogi ta' twissija, konferma u stampar."
+        "description": "Ħalli l-paġna inkorporata turi djalogi ta' twissija, konferma u stampar.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Ippermetti t-tniżżil",
-        "description": "Ħalli l-paġna inkorporata tniżżel fajls."
+        "description": "Ħalli l-paġna inkorporata tniżżel fajls.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Ippermetti applikazzjonijiet fuq dan il-kompjuter",
-        "description": "Ħalli l-paġna inkorporata titlob li tilħaq applikazzjonijiet fuq il-kompjuter jew in-netwerk tal-viżitatur stess, bħal AI lokali. Il-browser l-ewwel jistaqsi lill-viżitatur."
+        "description": "Ħalli l-paġna inkorporata titlob li tilħaq applikazzjonijiet fuq il-kompjuter jew in-netwerk tal-viżitatur stess, bħal AI lokali. Il-browser l-ewwel jistaqsi lill-viżitatur.",
+        "property": "localNetwork"
       }
     ]
   }

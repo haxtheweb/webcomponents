@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Henda breytingum á persónunni þinni?",
   "discardCharacterMessage": "Persónan þín hefur óvistaðar breytingar. Ef þú lokar núna verður hún eins og hún var.",
   "discardChanges": "Henda breytingum",
-  "keepEditing": "Halda áfram að breyta"
+  "keepEditing": "Halda áfram að breyta",
+  "language": "Tungumál",
+  "workbenchLanguage": "Tungumál vinnubekkjar",
+  "languageHelp": "Vinnubekkurinn fylgir tungumáli vafrans nema þú veljir annað hér. Hver vefur heldur eigin tungumáli sem er stillt í SEO-stillingum hans.",
+  "languageFollowing": "Fylgir tungumáli vafrans.",
+  "useBrowserLanguage": "Nota tungumál vafrans míns"
 }

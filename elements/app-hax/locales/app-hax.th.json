@@ -188,5 +188,7 @@
   "selectedOnSave": "เลือกแล้ว มีผลเมื่อบันทึก",
   "nothingAtAddressBefore": "ไม่มีไซต์หรือหน้าที่",
   "nothingAtAddressAfter": ". อาจพิมพ์ผิด หรือไซต์อาจถูกเก็บถาวร ไซต์ของคุณอยู่ด้านล่าง",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "เปลี่ยนที่อยู่ของไซต์…",
+  "changeASiteAddressName": "เปลี่ยนที่อยู่ของไซต์"
 }

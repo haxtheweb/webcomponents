@@ -59,5 +59,13 @@
   "titleGeneric": "Obecný",
   "titleOk": "Vypadá v pořádku",
   "filesList": "Seznam souborů webu",
-  "inFilesList": "V seznamu souborů webu"
+  "inFilesList": "V seznamu souborů webu",
+  "rebuilding": "Přegenerování…",
+  "rebuildDone": "Přegenerováno. Změněné stránky: {n}.",
+  "rebuildDoneOne": "Přegenerováno. Změněna 1 stránka.",
+  "rebuildSame": "Seznamy na všech stránkách už byly správné.",
+  "rebuildFailed": "Index se nepodařilo přegenerovat.",
+  "minutesNote": "{n} z {total} videí na YouTube",
+  "minutesNotAsked": "Videa na YouTube zatím nezjištěna",
+  "noYoutube": "Žádná videa na YouTube ke zjištění"
 }

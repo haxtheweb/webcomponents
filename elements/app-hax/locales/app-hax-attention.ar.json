@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "توقف تنزيل الموقع",
   "jobProgress": "{title}: التقدم",
   "nothingShownHidden": "لا شيء يحتاج إلى انتباهك ({count} مخفي)",
-  "onlyNews": "لا شيء يحتاج إلى انتباهك. جديد في ما الجديد: {count}"
+  "onlyNews": "لا شيء يحتاج إلى انتباهك. جديد في ما الجديد: {count}",
+  "stalePages": "صفحات لم تُحفظ منذ {days} يومًا: {count}",
+  "stalePagesOne": "صفحة واحدة لم تُحفظ منذ {days} يومًا",
+  "brokenLinks": "روابط خارجية توقفت عن العمل: {count}",
+  "brokenLinksOne": "رابط خارجي واحد توقف عن العمل"
 }

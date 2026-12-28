@@ -19,5 +19,7 @@
   "noScreen": "Den här vyn är inte tillgänglig än.",
   "scannedKept": "Skannade {pages} sidor i din webbläsare {when}. Rapporten sparas inte; ditt webbplatskort behåller sin sidkontroll.",
   "scannedOneKept": "Skannade 1 sida i din webbläsare {when}. Rapporten sparas inte; ditt webbplatskort behåller sin sidkontroll.",
-  "pageCheckTotals": "Sidkontroll av dessa sidor, som ditt webbplatskort räknar: {fix} att åtgärda, {check} att granska"
+  "pageCheckTotals": "Sidkontroll av dessa sidor, som ditt webbplatskort räknar: {fix} att åtgärda, {check} att granska",
+  "scannedSaved": "Skannade {pages} sidor i din webbläsare {when}. Totalsummorna sparas bland webbplatsens tidigare skanningar.",
+  "scannedOneSaved": "Skannade 1 sida i din webbläsare {when}. Totalsummorna sparas bland webbplatsens tidigare skanningar."
 }

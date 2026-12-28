@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Các chỉnh sửa trình duyệt này giữ cho {title} sẽ bị xóa. Trang đã lưu vẫn giữ nguyên.",
   "keptEditsDiscarded": "Đã hủy các chỉnh sửa chưa lưu của {title}",
   "pageNotSaved": "Trang này chưa được lưu: máy chủ không lưu được. Các chỉnh sửa của bạn được giữ trong trình duyệt này.",
-  "pageNotSavedReason": "Trang này chưa được lưu: {reason} Các chỉnh sửa của bạn được giữ trong trình duyệt này."
+  "pageNotSavedReason": "Trang này chưa được lưu: {reason} Các chỉnh sửa của bạn được giữ trong trình duyệt này.",
+  "createdPages": "Đã tạo {count} trang",
+  "pageMovedUp": "Đã chuyển trang lên",
+  "pageMovedDown": "Đã chuyển trang xuống",
+  "pageMovedIn": "Đã đưa trang vào một cấp",
+  "pageMovedOut": "Đã đưa trang ra một cấp",
+  "pageMoved": "Đã di chuyển trang",
+  "regionsNotShown": "{theme} không hiển thị các vùng này: {regions}. Nội dung trong đó được giữ lại và sẽ hiện lại ở giao diện có các vùng đó.",
+  "seeRegions": "Xem các vùng"
 }

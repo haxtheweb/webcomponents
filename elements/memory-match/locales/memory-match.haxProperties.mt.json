@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titlu",
-        "description": "Il-prompt muri fl-intestatura, pereżempju: Qabbel it-terminu mal-funzjoni tiegħu."
+        "description": "Il-prompt muri fl-intestatura, pereżempju: Qabbel it-terminu mal-funzjoni tiegħu.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pari",
-        "description": "Kull par huwa żewġ karti li jmorru flimkien, normalment terminu u t-tifsira tiegħu. Naħa teħtieġ test, immaġni, jew it-tnejn."
+        "description": "Kull par huwa żewġ karti li jmorru flimkien, normalment terminu u t-tifsira tiegħu. Naħa teħtieġ test, immaġni, jew it-tnejn.",
+        "properties": [
+          {
+            "title": "Test tal-ewwel karta",
+            "description": "Pereżempju t-terminu.",
+            "property": "a"
+          },
+          {
+            "title": "Immaġni tal-ewwel karta",
+            "description": "Immaġni żgħira mhux obbligatorja.",
+            "property": "aImage"
+          },
+          {
+            "title": "Deskrizzjoni tal-immaġni tal-ewwel karta",
+            "description": "Test alternattiv għall-immaġni. Meħtieġ meta l-karta ma jkollhiex test.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Test tat-tieni karta",
+            "description": "Pereżempju t-tifsira.",
+            "property": "b"
+          },
+          {
+            "title": "Immaġni tat-tieni karta",
+            "description": "Immaġni żgħira mhux obbligatorja.",
+            "property": "bImage"
+          },
+          {
+            "title": "Deskrizzjoni tal-immaġni tat-tieni karta",
+            "description": "Test alternattiv għall-immaġni. Meħtieġ meta l-karta ma jkollhiex test.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Kulur tal-aċċent",
-        "description": "Kulur fakultattiv għaċ-ċippa tal-intestatura, wara l-karti u l-buttuna."
+        "description": "Kulur fakultattiv għaċ-ċippa tal-intestatura, wara l-karti u l-buttuna.",
+        "property": "accentColor"
       }
     ]
   }

@@ -1,0 +1,11 @@
+{
+  "noScans": "Wala pang naka-save na scan. I-scan ang buong site para ma-save ang una.",
+  "oneScan": "Na-save ang unang scan noong {date}. Lalabas ang mga pagbabago pagkatapos ng scan sa ibang araw.",
+  "since": "mula noong {date}",
+  "noChange": "Walang pagbabago",
+  "better": "mas mabuti",
+  "worse": "mas masama",
+  "table": "Bawat naka-save na scan",
+  "tableRecent": "Ang huling {n} naka-save na scan",
+  "date": "Petsa"
+}

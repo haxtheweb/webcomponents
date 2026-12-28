@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Dane firmy",
+    "description": "Godziny, adres, telefon i link do zamówień małej firmy. Umieść raz w stopce, a pojawi się na każdej stronie."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nazwa firmy",
+        "description": "Nazwa z szyldu.",
+        "property": "name"
+      },
+      {
+        "title": "Rodzaj działalności",
+        "description": "Informuje wyszukiwarki, czym jest ta firma.",
+        "options": {
+          "LocalBusiness": "Firma lokalna",
+          "Restaurant": "Restauracja",
+          "CafeOrCoffeeShop": "Kawiarnia",
+          "Bakery": "Piekarnia",
+          "BarOrPub": "Bar lub pub",
+          "Store": "Sklep",
+          "HairSalon": "Salon fryzjerski lub barber",
+          "AutoRepair": "Warsztat samochodowy",
+          "ExerciseGym": "Siłownia lub studio",
+          "HomeAndConstructionBusiness": "Usługi domowe",
+          "ProfessionalService": "Usługi profesjonalne"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Godziny otwarcia",
+        "description": "Dni, potem godziny, ze średnikiem między wpisami: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Dwa przedziały otwarcia w ciągu dnia oddziel przecinkiem.",
+        "property": "hours"
+      },
+      {
+        "title": "Strefa czasowa",
+        "description": "Strefa, według której podane są godziny, np. America/New_York. Służy do określenia, czy teraz jest otwarte.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Wyświetlany tak, jak wpisano; dotknięcie wybiera numer.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mail",
+        "description": "Adres, na który można pisać.",
+        "property": "email"
+      },
+      {
+        "title": "Ulica i numer",
+        "description": "Numer i ulica.",
+        "property": "street"
+      },
+      {
+        "title": "Miejscowość",
+        "description": "Miasto lub miejscowość.",
+        "property": "city"
+      },
+      {
+        "title": "Województwo, stan lub prowincja",
+        "description": "Tak, jak pisze się na przesyłkach.",
+        "property": "region"
+      },
+      {
+        "title": "Kod pocztowy",
+        "description": "Kod pocztowy (ZIP).",
+        "property": "postalCode"
+      },
+      {
+        "title": "Link do zamówień lub rezerwacji",
+        "description": "Gdzie można zamawiać lub rezerwować.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Tekst przycisku zamówienia",
+        "description": "Na przykład Zamów online lub Zarezerwuj stolik.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link do opinii",
+        "description": "Gdzie można czytać i wystawiać opinie o Tobie, np. Twoja strona w Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Serwis z opiniami",
+        "description": "Nazwa tego serwisu, np. Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

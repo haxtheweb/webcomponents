@@ -188,5 +188,7 @@
   "selectedOnSave": "Выбрана, прымяняецца пры захаванні",
   "nothingAtAddressBefore": "Няма сайта або старонкі па адрасе",
   "nothingAtAddressAfter": ". Магчыма, адрас набраны з памылкай або сайт архіваваны. Вашы сайты ніжэй.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Змяніць адрас сайта…",
+  "changeASiteAddressName": "Змяніць адрас сайта"
 }

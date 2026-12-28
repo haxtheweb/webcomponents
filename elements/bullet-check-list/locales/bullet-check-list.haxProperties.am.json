@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "ርዕስ",
-        "description": "የዝርዝሩ ስም። እንደ የአመልካች ሳጥኖች ቡድን መለያ ጮክ ብሎ ይነበባል።"
+        "description": "የዝርዝሩ ስም። እንደ የአመልካች ሳጥኖች ቡድን መለያ ጮክ ብሎ ይነበባል።",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "ንጥሎች",
-        "description": "እያንዳንዱ ንጥል አመልካች ሳጥን ነው። ምልክት የተደረገባቸው ወይም የተሰናከሉ ንጥሎች በአንባቢዎች ሊቀየሩ አይችሉም።"
+        "description": "እያንዳንዱ ንጥል አመልካች ሳጥን ነው። ምልክት የተደረገባቸው ወይም የተሰናከሉ ንጥሎች በአንባቢዎች ሊቀየሩ አይችሉም።",
+        "properties": [
+          {
+            "title": "መለያ",
+            "property": "label"
+          },
+          {
+            "title": "አስቀድሞ ምልክት የተደረገበት",
+            "description": "እንደተጠናቀቀ ይታያል እና ይቆለፋል።",
+            "property": "checked"
+          },
+          {
+            "title": "ተሰናክሏል",
+            "description": "ይታያል ግን አንባቢዎች ሊቀይሩት አይችሉም።",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "ቁጥር ያለው",
-        "description": "ከነጥብ ዝርዝር ይልቅ ቁጥር ያለው ዝርዝር አሳይ።"
+        "description": "ከነጥብ ዝርዝር ይልቅ ቁጥር ያለው ዝርዝር አሳይ።",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "ሁኔታ",
         "description": "ቀለሞቹን ከ stop-note ጋር እንዲዛመዱ ይቀይራል።",
         "options": {
@@ -29,14 +44,15 @@
           "success": "ማረጋገጫ",
           "warning": "ማስጠንቀቂያ",
           "stop": "አቁም"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "የማከማቻ ID",
-        "description": "የአንባቢን ሂደት በመሣሪያቸው ላይ ለማስታወስ የሚያገለግል ልዩ ID። በራስ-ሰር ይፈጠራል፤ ሂደትን በዝርዝሮች መካከል ለማጋራት ወይም እንደ አዲስ ለመጀመር ብቻ ይቀይሩት።"
+        "description": "የአንባቢን ሂደት በመሣሪያቸው ላይ ለማስታወስ የሚያገለግል ልዩ ID። በራስ-ሰር ይፈጠራል፤ ሂደትን በዝርዝሮች መካከል ለማጋራት ወይም እንደ አዲስ ለመጀመር ብቻ ይቀይሩት።",
+        "property": "storageId"
       }
     ]
   }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Mục trong bảng giá",
+    "description": "Một món và giá của nó."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Tên",
+        "description": "Tên gọi của món.",
+        "property": "name"
+      },
+      {
+        "title": "Giá",
+        "description": "Ghi đúng như cần hiển thị: $14, từ $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Ghi chú",
+        "description": "Vài chữ sau tên, ví dụ món chay hoặc món cay.",
+        "property": "note"
+      },
+      {
+        "title": "Đã bán hết",
+        "description": "Vẫn giữ trong danh sách, có gạch ngang.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

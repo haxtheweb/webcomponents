@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Tehtävän otsikko"
+        "title": "Tehtävän otsikko",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Tehtävä",
-        "description": "Aloitusnäytössä näkyvä kehote. Kerro pelaajalle, mitä matkalla tavoitellaan."
+        "description": "Aloitusnäytössä näkyvä kehote. Kerro pelaajalle, mitä matkalla tavoitellaan.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Käsitteet",
-        "description": "Jokainen käsite on ruutu kartalla."
+        "description": "Jokainen käsite on ruutu kartalla.",
+        "properties": [
+          {
+            "title": "Nimi",
+            "property": "label"
+          },
+          {
+            "title": "Laatan kirjaimet",
+            "description": "Enintään 3 merkkiä laatassa. Jätä tyhjäksi, niin käytetään ensimmäistä kirjainta.",
+            "property": "glyph"
+          },
+          {
+            "title": "Lyhyt lause, joka näytetään, kun se on löydetty",
+            "property": "link"
+          },
+          {
+            "title": "Mikä se on",
+            "description": "Yksi tai kaksi lausetta, jotka näytetään, kun hahmo koskettaa sitä.",
+            "property": "text"
+          },
+          {
+            "title": "Lue lisää -linkki",
+            "description": "Valinnainen. Verkko-osoite, joka alkaa https:// tai /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Keskiön nimi",
-        "description": "Idea, johon kaikki käsitteet johtavat."
+        "description": "Idea, johon kaikki käsitteet johtavat.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Pelin jälkeen",
-        "description": "Valinnainen. Korvaa lopetuspaneelin kopioitavan kehotteen laatikon omalla sisällölläsi, kuten seuraavalla askeleella tai linkillä."
+        "description": "Valinnainen. Korvaa lopetuspaneelin kopioitavan kehotteen laatikon omalla sisällölläsi, kuten seuraavalla askeleella tai linkillä.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Lisäpainikkeet pelin jälkeen",
-        "description": "Valinnainen. Lopetuspaneelissa Pelaa uudelleen -painikkeen vieressä näkyvät painikkeet tai linkit."
+        "description": "Valinnainen. Lopetuspaneelissa Pelaa uudelleen -painikkeen vieressä näkyvät painikkeet tai linkit.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Hahmon siemen",
-        "description": "Mikä tahansa teksti. Sama siemen tekee aina saman hahmon. Tämä on sama siemen, jota HAX-avatar käyttää."
+        "description": "Mikä tahansa teksti. Sama siemen tekee aina saman hahmon. Tämä on sama siemen, jota HAX-avatar käyttää.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Käytä kirjautuneen henkilön hahmoa",
-        "description": "Kun joku on kirjautunut HAXiin, hahmo näyttää hänen omalta avatariltaan. Kaikki muut näkevät yllä olevan siemenen."
+        "description": "Kun joku on kirjautunut HAXiin, hahmo näyttää hänen omalta avatariltaan. Kaikki muut näkevät yllä olevan siemenen.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hahmon hattu",
         "options": {
           "none": "Ei mitään",
@@ -62,37 +86,38 @@
           "party": "Juhla",
           "pirate": "Merirosvo",
           "watermelon": "Vesimeloni"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Lopetuksen otsikko"
+        "title": "Lopetuksen otsikko",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Lopetusviesti"
+        "title": "Lopetusviesti",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Kehotteen yläpuolinen rivi",
-        "description": "Jätä tyhjäksi, jos haluat oletusrivin."
+        "description": "Jätä tyhjäksi, jos haluat oletusrivin.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Kopioitava kehote",
-        "description": "Näkyy lopetuspaneelissa kopiointipainikkeen kanssa. Tyhjennä piilottaaksesi laatikon."
+        "description": "Näkyy lopetuspaneelissa kopiointipainikkeen kanssa. Tyhjennä piilottaaksesi laatikon.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Pelin nimi",
-        "description": "Nimeää tämän pelin edistymistapahtumissa ja OER Schema -merkinnöissä."
+        "description": "Nimeää tämän pelin edistymistapahtumissa ja OER Schema -merkinnöissä.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Pelin tunnus",
-        "description": "Valinnainen. Erottaa tämän pelin muista sivun peleistä edistymistapahtumissa."
+        "description": "Valinnainen. Erottaa tämän pelin muista sivun peleistä edistymistapahtumissa.",
+        "property": "gameId"
       }
     ]
   }

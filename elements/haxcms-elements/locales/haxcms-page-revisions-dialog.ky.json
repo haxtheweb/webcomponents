@@ -149,5 +149,10 @@
   "yesterday": "Кечээ",
   "restoreRecordedMessage": "Беттин версиясы калыбына келтирилди: {title}, {when} версиясы",
   "savedWithOtherPages": "Башка беттердеги өзгөртүүлөр менен бирге сакталды",
-  "pageNotInSite": "Мындан ары сайтта жок бет"
+  "pageNotInSite": "Мындан ары сайтта жок бет",
+  "opFile": "Файл өзгөртүүсү",
+  "addedWordsOne": "+1 сөз",
+  "removedWordsOne": "−1 сөз",
+  "addedLinesOne": "+1 сап",
+  "removedLinesOne": "−1 сап"
 }

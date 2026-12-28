@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontrolên rûpelên tomarkirî û mîhengên malperê",
   "wcag22Caption": "Pîvanên serkeftinê yên WCAG 2.2 AA",
   "fileMissing": "Pel tune ye",
-  "fileMissingReason": "Pelê wêneyê li vê navnîşanê nehat dîtin. Di Pelan de wî bar bike an navnîşana li ser rûpelê rast bike."
+  "fileMissingReason": "Pelê wêneyê li vê navnîşanê nehat dîtin. Di Pelan de wî bar bike an navnîşana li ser rûpelê rast bike.",
+  "captionsYoutubeNote": "vîdyo bi binnivîsan; yên otomatîk kontrol bike",
+  "captionsNotAsked": "hîn nehatine lêgerîn",
+  "noYoutube": "tu vîdyoyên YouTube ji bo lêgerînê tune"
 }

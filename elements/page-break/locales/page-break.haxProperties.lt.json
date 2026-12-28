@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Pavadinimas",
-        "description": "Temoje ir pirmojoje antraštėje rodomas pavadinimas."
+        "description": "Temoje ir pirmojoje antraštėje rodomas pavadinimas.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tipas",
         "description": "Vizuali puslapio konteksto etiketė.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Tyrinėkite",
           "watch": "Žiūrėkite",
           "write": "Rašykite"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Žymės",
-        "description": "Kableliais atskirtas žymių sąrašas."
+        "description": "Kableliais atskirtas žymių sąrašas.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Nuorodos URL",
-        "description": "Peradresavimo URL, rodomas vietoj puslapio turinio."
+        "description": "Peradresavimo URL, rodomas vietoj puslapio turinio.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Nuorodos paskirtis",
         "description": "Atverti nuorodas tame pačiame arba naujame lange.",
         "options": {
           "_self": "Tas pats langas",
           "_blank": "Naujas langas"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Paskelbta",
-        "description": "Lankytojai mato tik paskelbtus puslapius. Atšaukus paskelbimą, šis puslapis ir visi po juo esantys puslapiai paslepiami nuo lankytojų, taip pat ir meniu; prisijungę redaktoriai jį vis tiek mato."
+        "description": "Lankytojai mato tik paskelbtus puslapius. Atšaukus paskelbimą, šis puslapis ir visi po juo esantys puslapiai paslepiami nuo lankytojų, taip pat ir meniu; prisijungę redaktoriai jį vis tiek mato.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Slėpti meniu",
-        "description": "Neįtraukti šio puslapio į meniu ir naršymą. Kitaip nei atšaukus paskelbimą, puslapis lieka viešas ir atsidaro kiekvienam, turinčiam jo URL."
+        "description": "Neįtraukti šio puslapio į meniu ir naršymą. Kitaip nei atšaukus paskelbimą, puslapis lieka viešas ir atsidaro kiekvienam, turinčiam jo URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Užrakinti puslapį",
-        "description": "Neleisti keisti šio puslapio (turinio, paskelbimo būsenos, trinti), kol jis nebus atrakintas. Tai nekeičia, kas gali jį matyti."
+        "description": "Neleisti keisti šio puslapio (turinio, paskelbimo būsenos, trinti), kol jis nebus atrakintas. Tai nekeičia, kas gali jį matyti.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Nepaisyti automatinio adreso",
-        "description": "Neleisti automatiškai atnaujinti adreso pagal pavadinimą ar tėvinį puslapį."
+        "description": "Neleisti automatiškai atnaujinti adreso pagal pavadinimą ar tėvinį puslapį.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Kelias",
-        "description": "Šio puslapio URL adresas (slug)."
+        "description": "Šio puslapio URL adresas (slug).",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Aprašas",
-        "description": "Aprašas, naudojamas rinkiniuose ir paieškos sistemų optimizavimui."
+        "description": "Aprašas, naudojamas rinkiniuose ir paieškos sistemų optimizavimui.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Medija",
-        "description": "Puslapį atspindinti medija, naudojama kai kuriose temose ir rodiniuose."
+        "description": "Puslapį atspindinti medija, naudojama kai kuriose temose ir rodiniuose.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Slėpti puslapio pavadinimą",
-        "description": "Puslapio pavadinimas rodomas pagal numatymą. Paslėpkite jį, kai puslapis prasideda savo antrašte, pvz., herojaus bloku."
-      },
-      {
-        "property": "icon",
-        "title": "Piktograma",
-        "description": "Su šiuo puslapiu svetainėje susieta piktograma."
-      },
-      {
-        "property": "accentColor",
-        "title": "Akcento spalva",
-        "description": "Su šiuo puslapiu svetainėje susieta spalva."
-      },
-      {
-        "property": "noderefs",
-        "title": "Susijęs turinys",
-        "description": "Su šiuo puslapiu susiję puslapiai."
-      },
-      {
-        "property": "parent",
-        "title": "Tėvinis",
-        "description": "Tėvinio puslapio kelias."
-      },
-      {
-        "property": "imageFraming",
         "title": "Banerio kadravimas",
-        "description": "Kaip medija išsidėsto temos baneryje kiekvieno dydžio ekrane, temose, kurios ją rodo kaip banerį."
+        "description": "Kaip medija išsidėsto temos baneryje kiekvieno dydžio ekrane, temose, kurios ją rodo kaip banerį.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Slėpti puslapio pavadinimą",
+        "description": "Puslapio pavadinimas rodomas pagal numatymą. Paslėpkite jį, kai puslapis prasideda savo antrašte, pvz., herojaus bloku.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Piktograma",
+        "description": "Su šiuo puslapiu svetainėje susieta piktograma.",
+        "property": "icon"
+      },
+      {
+        "title": "Akcento spalva",
+        "description": "Su šiuo puslapiu svetainėje susieta spalva.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Susijęs turinys",
+        "description": "Su šiuo puslapiu susiję puslapiai.",
+        "properties": [
+          {
+            "title": "Puslapis",
+            "description": "Susijęs puslapis.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Objekto tipas",
         "description": "Numatytasis – puslapis, jei nenustatyta kitaip.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomija",
           "taxonomyTerm": "Taksonomijos terminas",
           "region": "Regionas"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Puslapio tema",
-        "description": "Pakeisti temą tik šiam puslapiui."
+        "description": "Pakeisti temą tik šiam puslapiui.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autorius",
-        "description": "Paskutinio šį puslapį keitusio asmens naudotojo vardas."
-      },
-      {
-        "property": "description",
-        "title": "Aprašymas",
-        "description": "Aprašymas, naudojamas kolekcijose ir optimizuojant paieškos sistemoms."
-      },
-      {
-        "property": "icon",
-        "title": "Piktograma",
-        "description": "Su šiuo puslapiu svetainėje susieta piktograma."
-      },
-      {
-        "property": "accentColor",
-        "title": "Akcento spalva",
-        "description": "Su šiuo puslapiu svetainėje susieta spalva."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Slėpti meniu",
-        "description": "Slėpti šį puslapį meniu, išsaugant jo URL."
-      },
-      {
-        "property": "order",
-        "title": "Tvarka",
-        "description": "Tvarka gretimų puslapių atžvilgiu."
+        "description": "Paskutinio šį puslapį keitusio asmens naudotojo vardas.",
+        "property": "author"
       }
     ]
   }

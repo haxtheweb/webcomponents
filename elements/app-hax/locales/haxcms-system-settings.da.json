@@ -89,7 +89,7 @@
   "info": "Info",
   "comingSoon": "Kommer snart",
   "systemSettings": "Systemindstillinger",
-  "systemSettingsDescription": "Kontroller på systemniveau for kørselsstatus, kits, temaer, tilladte blokke, integrationer, mediestandarder, konfigurationsstandarder og global brugerdefineret kode.",
+  "systemSettingsDescription": "Styring på systemniveau af driftsstatus, kits, temaer, tilladte blokke, standarder for medier, standardkonfiguration og global brugerdefineret kode.",
   "loadingSkeletonOptions": "Indlæser kitindstillinger…",
   "dragDropSkeleton": "Træk og slip en JSON-fil med et kit for at føje det til brugerkits.",
   "uploadEndpointUnavailable": "Upload-endpoint er ikke tilgængeligt for denne backend.",

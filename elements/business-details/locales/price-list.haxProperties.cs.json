@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Ceník",
+    "description": "Věci a jejich ceny, vysázené jako tištěný jídelní lístek."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nadpis",
+        "description": "Název této části seznamu, například Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Řádek pod nadpisem",
+        "description": "Něco, co platí pro všechny položky, například Všechny pizzy mají 14 palců.",
+        "property": "intro"
+      },
+      {
+        "title": "Sloupce",
+        "description": "Dva sloupce na širokých obrazovkách.",
+        "options": {
+          "1": "Jeden",
+          "2": "Dva"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

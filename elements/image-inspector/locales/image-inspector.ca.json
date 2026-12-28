@@ -4,5 +4,6 @@
   "rotateRight": "Gira a la dreta",
   "mirrorImage": "Imatge en mirall",
   "openInNewWindow": "Obre en una finestra nova",
-  "imageTools": "Eines d'imatge"
+  "imageTools": "Eines d'imatge",
+  "imageViewer": "Imatge: les fletxes la mouen, més i menys canvien el zoom"
 }

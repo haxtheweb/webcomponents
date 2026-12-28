@@ -1,0 +1,9 @@
+{
+  "save": "Salvesta",
+  "saving": "Salvestamine…",
+  "useDefaults": "Kasuta vaikeväärtusi",
+  "saved": "Salvestatud",
+  "saveFailed": "Neid seadeid ei õnnestunud salvestada.",
+  "wholeNumber": "{label}: täisarv vahemikus {min} kuni {max}",
+  "daysOption": "{n} päeva"
+}

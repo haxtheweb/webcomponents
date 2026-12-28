@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Lokacija firme",
+    "description": "Adresa, link za upute za dolazak i mapa. Prati blok Podaci o firmi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naslov",
+        "description": "Prikazuje se iznad adrese.",
+        "property": "heading"
+      },
+      {
+        "title": "Izostavi mapu",
+        "description": "Prikaži samo adresu i upute za dolazak.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

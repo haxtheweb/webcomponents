@@ -56,5 +56,7 @@
   "siteArchived": "سایت بایگانی شد: {title}",
   "restoreSiteTitle": "{title} بازیابی شود؟",
   "restoreSiteMessage": "{title} به سایت‌های فعال شما برمی‌گردد.",
-  "restoreSiteConfirm": "بازیابی سایت"
+  "restoreSiteConfirm": "بازیابی سایت",
+  "changeAddress": "تغییر نشانی",
+  "siteAddressChanged": "نشانی تغییر کرد: {title}"
 }

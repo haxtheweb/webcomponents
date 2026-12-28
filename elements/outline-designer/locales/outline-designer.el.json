@@ -138,5 +138,7 @@
   "undoAction": "Αναίρεση: {action}",
   "undone": "Αναιρέθηκε: {action}",
   "unlockedPage": "Ξεκλειδώθηκε το {title}",
-  "withSubpages": "με {count} υποσελίδες"
+  "withSubpages": "με {count} υποσελίδες",
+  "pageCountOne": "1 σελίδα",
+  "unpublished": "Μη δημοσιευμένο"
 }

@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Bildergalerie",
-    "description": "Eng Galerie, déi Biller als Gitter, Mauerwierk oder Diashow weist."
+    "description": "Eng Galerie, déi Biller als Gitter, Masonry, voll Reien oder Diaporama weist."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Uweisungsmodus",
         "description": "Wéi d'Biller an der Galerie presentéiert ginn.",
         "options": {
           "grid": "Gitter",
           "masonry": "Mauerwierk",
+          "rows": "Voll Reien",
           "gallery": "Galerie"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktiven Index",
-        "description": "Index vum aktive Bild, mat deem am Galeriemodus ugefaange gëtt."
+        "description": "Index vum aktive Bild, mat deem am Galeriemodus ugefaange gëtt.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Biller",
-        "description": "D'Biller an der Galerie. Gëtt hei net geännert: d'Säiteniwwersiicht benotzt et fir ze wëssen, wéi eng Blocken do kënnen erafale gelooss ginn."
+        "description": "D'Biller an der Galerie. Gëtt hei net geännert: d'Säiteniwwersiicht benotzt et fir ze wëssen, wéi eng Blocken do kënnen erafale gelooss ginn.",
+        "slot": ""
       }
     ]
   }

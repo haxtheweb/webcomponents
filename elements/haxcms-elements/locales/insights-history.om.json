@@ -1,0 +1,11 @@
+{
+  "noScans": "Ammatti sakatta'iinsi olkaa'ame hin jiru. Isa jalqabaa olkaa'uuf marsariitii guutuu sakatta'i.",
+  "oneScan": "Sakatta'iinsi jalqabaa {date} olkaa'ame. Jijjiiramoonni sakatta'iinsa guyyaa biraa booda mul'atu.",
+  "since": "{date} irraa eegalee",
+  "noChange": "Jijjiirama hin qabu",
+  "better": "fooyya'aa",
+  "worse": "hammaataa",
+  "table": "Sakatta'iinsa olkaa'ame hunda",
+  "tableRecent": "Sakatta'iinsa {n} dhumaa olkaa'aman",
+  "date": "Guyyaa"
+}

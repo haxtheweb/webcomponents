@@ -138,5 +138,7 @@
   "undoAction": "Fortryd: {action}",
   "undone": "Fortrudt: {action}",
   "unlockedPage": "Låste {title} op",
-  "withSubpages": "med {count} undersider"
+  "withSubpages": "med {count} undersider",
+  "pageCountOne": "1 side",
+  "unpublished": "Ikke publiceret"
 }

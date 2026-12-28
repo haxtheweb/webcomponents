@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Igama",
-        "description": "Igama noma umusho abafundi abawuchofozayo ukuze babone incazelo yawo."
+        "description": "Igama noma umusho abafundi abawuchofozayo ukuze babone incazelo yawo.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Incazelo",
-        "description": "Incazelo eboniswa lapho igama lichofozwa."
+        "description": "Incazelo eboniswa lapho igama lichofozwa.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Iwindi elivelayo",
-        "description": "Bonisa incazelo ewindini elivelayo esikhundleni sokuba phakathi nombhalo."
+        "description": "Bonisa incazelo ewindini elivelayo esikhundleni sokuba phakathi nombhalo.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Izixhumanisi",
-        "description": "Uhlu lwezixhumanisi ezengeziwe ezihlobene naleli gama."
+        "description": "Uhlu lwezixhumanisi ezengeziwe ezihlobene naleli gama.",
+        "properties": [
+          {
+            "title": "Isihloko sesixhumanisi",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

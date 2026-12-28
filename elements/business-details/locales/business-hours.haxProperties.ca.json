@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Horari comercial",
+    "description": "Si és obert ara, i la setmana. Segueix el bloc de dades del negoci."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Encapçalament",
+        "description": "Es mostra sobre l'horari.",
+        "property": "heading"
+      },
+      {
+        "title": "Només obert o tancat ara",
+        "description": "No mostris la setmana.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

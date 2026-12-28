@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Amahora ebhizinisi",
+    "description": "Ukuthi kuvuliwe yini manje, neviki. Ilandela ibhulokhi yemininingwane yebhizinisi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isihloko",
+        "description": "Kuboniswa ngaphezu kwamahora.",
+        "property": "heading"
+      },
+      {
+        "title": "Kuvuliwe noma kuvaliwe manje kuphela",
+        "description": "Shiya iviki ngaphandle.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

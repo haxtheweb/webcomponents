@@ -36,5 +36,9 @@
   "close": "Funga",
   "levelInfo": "Taarifa",
   "levelWarn": "Onyo",
-  "levelError": "Hitilafu"
+  "levelError": "Hitilafu",
+  "leaveTitle": "Uondoke na mabadiliko ambayo hayajahifadhiwa?",
+  "leaveText": "Ulichobadilisha kwenye skrini hii hakijahifadhiwa.",
+  "stay": "Baki",
+  "discardAndLeave": "Tupa mabadiliko"
 }

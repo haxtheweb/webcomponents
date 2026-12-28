@@ -4,5 +4,6 @@
   "rotateRight": "Forgatás jobbra",
   "mirrorImage": "Kép tükrözése",
   "openInNewWindow": "Megnyitás új ablakban",
-  "imageTools": "Képeszközök"
+  "imageTools": "Képeszközök",
+  "imageViewer": "Kép: a nyílbillentyűk mozgatnak, a plusz és mínusz nagyít és kicsinyít"
 }

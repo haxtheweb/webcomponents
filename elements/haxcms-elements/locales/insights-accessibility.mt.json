@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontrolli tal-paġni ssejvjati u s-settings tas-sit",
   "wcag22Caption": "Kriterji ta' suċċess WCAG 2.2 AA",
   "fileMissing": "Fajl nieqes",
-  "fileMissingReason": "Il-fajl tal-istampa ma nstabx f'dan l-indirizz. Tellgħu f'Fajls jew irranġa l-indirizz fuq il-paġna."
+  "fileMissingReason": "Il-fajl tal-istampa ma nstabx f'dan l-indirizz. Tellgħu f'Fajls jew irranġa l-indirizz fuq il-paġna.",
+  "captionsYoutubeNote": "vidjows b’kapsjonijiet; iċċekkja dawk awtomatiċi",
+  "captionsNotAsked": "għadhom ma ġewx imfittxa",
+  "noYoutube": "l-ebda vidjo ta’ YouTube x’tfittex"
 }

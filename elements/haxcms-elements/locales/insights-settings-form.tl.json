@@ -1,0 +1,9 @@
+{
+  "save": "I-save",
+  "saving": "Sine-save…",
+  "useDefaults": "Gamitin ang mga default",
+  "saved": "Na-save",
+  "saveFailed": "Hindi ma-save ang mga setting na ito.",
+  "wholeNumber": "{label}: buong numero mula {min} hanggang {max}",
+  "daysOption": "{n} araw"
+}

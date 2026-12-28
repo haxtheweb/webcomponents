@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Iiyure zeshishini",
+    "description": "Ukuba kuvuliwe ngoku, neveki. Ilandela ibhloko yeenkcukacha zeshishini."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isihloko",
+        "description": "Siboniswa ngaphezu kweeyure.",
+        "property": "heading"
+      },
+      {
+        "title": "Kuvuliwe okanye kuvaliwe ngoku kuphela",
+        "description": "Ishiye ngaphandle iveki.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

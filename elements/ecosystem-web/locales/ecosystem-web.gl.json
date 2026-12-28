@@ -37,6 +37,7 @@
   "schema": "Contratos de esquema",
   "rel": "Relacións",
   "dragHint": "Arrastra para desprazar · belisca ou Ctrl + roda para facer zoom",
+  "tileKeys": "As teclas de frecha pasan de ficha en ficha",
   "prerelease": "Versión previa",
   "planned": "Planificado",
   "gap": "Oco",

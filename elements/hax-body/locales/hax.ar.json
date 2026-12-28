@@ -152,6 +152,8 @@
   "typeForQuickActions": "اكتب '/' للإجراءات السريعة",
   "addBlockHere": "أضف كتلة هنا (/)",
   "leaveEditingHint": "قيد التحرير. يضيف Tab مسافة بادئة للنص. لمغادرة منطقة التحرير، اضغط Escape ثم Tab.",
+  "blockAdded": "تمت إضافة {block}",
+  "blocksAdded": "الكتل المضافة: {count}",
   "uploadSuccessful": "تم الرفع بنجاح!",
   "cantHandleLinkType": "عذرًا، لا يعرف HAX كيفية التعامل مع هذا النوع من الروابط بعد.",
   "pickHowToPresent": "اختر طريقة عرض {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "حُفظ القالب \"{title}\" مع ملف واحد ({where})",
   "templateSavedInWithFiles": "حُفظ القالب \"{title}\"، عدد الملفات: {count} ({where})",
   "templateSavedInWithoutFiles": "حُفظ القالب \"{title}\" ({where})، لكن دون ملفاته: {message}",
-  "uploadTooLarge": "حجم الملف {size} MB، وهذا الموقع يقبل ملفات حتى {max} MB"
+  "uploadTooLarge": "حجم الملف {size} MB، وهذا الموقع يقبل ملفات حتى {max} MB",
+  "whatShouldHappenWithImages": "ماذا تريد أن تفعل بهذه الصور؟",
+  "imagesDropCancelled": "رُفعت الصور إلى ملفات موقعك لكنها لم توضع في الصفحة.",
+  "noBlocksMatch": "لا توجد كتل تطابق «{text}»",
+  "blocksShown": "الكتل المعروضة: {count}",
+  "openFolderTitle": "فتح المجلد",
+  "openFolder": "فتح المجلد {name}",
+  "folderEmpty": "هذا المجلد فارغ. أفلت الملفات أعلاه لرفعها هنا.",
+  "folderFiles": "{n} ملفات",
+  "uploadToFolder": "رفع إلى المجلد"
 }

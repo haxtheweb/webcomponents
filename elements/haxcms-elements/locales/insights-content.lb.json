@@ -63,5 +63,10 @@
   "comingSoon": "Kënnt geschwënn",
   "trendsTitle": "Tendenzen",
   "trendsBody": "Wierder a Säite mat der Zäit, a wat sech zënter dem leschte Scan geännert huet.",
-  "byTopPageHint": "Säiten uewen an der Gliederung, mat allem drënner"
+  "byTopPageHint": "Säiten uewen an der Gliederung, mat allem drënner",
+  "needsServer": "Brauch e Server",
+  "trendsHint": "Ännerungen tëscht de Scanne vum ganze Site, een den Dag",
+  "measurePages": "Säiten",
+  "measureWords": "Wierder",
+  "measureParagraphs": "Paragraphen"
 }

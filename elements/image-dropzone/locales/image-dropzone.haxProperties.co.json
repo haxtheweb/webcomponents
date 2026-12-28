@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Maghjina",
-        "description": "A maghjina nant'à a quale i studienti piazzanu etichette."
+        "description": "A maghjina nant'à a quale i studienti piazzanu etichette.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Testu alternativu",
-        "description": "Discrive a maghjina per e persone chì ùn a ponu vede. Ùn palisate micca induve vanu l'etichette."
+        "description": "Discrive a maghjina per e persone chì ùn a ponu vede. Ùn palisate micca induve vanu l'etichette.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Titulu di a maghjina",
-        "description": "Un titulu cortu visibile per a maghjina, mustratu sopra."
+        "description": "Un titulu cortu visibile per a maghjina, mustratu sopra.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Quistione",
-        "description": "Ciò chì si dumanda à i studienti di fà cù l'etichette."
+        "description": "Ciò chì si dumanda à i studienti di fà cù l'etichette.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etichette è zone",
-        "description": "Ogni elementu hè un'etichetta chì i studienti ponu piazzà. Date un nome di zona à un'etichetta per mette a so zona nant'à a maghjina; un'etichetta senza nome di zona hè in più è ùn và in nisun locu. I numeri di zona sò percentuali di a maghjina."
+        "description": "Ogni elementu hè un'etichetta chì i studienti ponu piazzà. Date un nome di zona à un'etichetta per mette a so zona nant'à a maghjina; un'etichetta senza nome di zona hè in più è ùn và in nisun locu. I numeri di zona sò percentuali di a maghjina.",
+        "properties": [
+          {
+            "title": "Etichetta",
+            "description": "U testu chì i sculari piazzanu.",
+            "property": "label"
+          },
+          {
+            "title": "Nome di a zona",
+            "description": "Cumu i lettori di screnu chjamanu a zona di st’etichetta, per esempiu Striscia suprana. Discrivite induve hè, micca ciò chì ci và. Lasciate viotu per un’etichetta in più.",
+            "property": "zone"
+          },
+          {
+            "title": "Manca (%)",
+            "description": "Distanza di a zona da u bordu mancu di l’imagine.",
+            "property": "x"
+          },
+          {
+            "title": "Sopra (%)",
+            "description": "Distanza di a zona da u bordu supranu di l’imagine.",
+            "property": "y"
+          },
+          {
+            "title": "Larghezza (%)",
+            "description": "Larghezza di a zona.",
+            "property": "width"
+          },
+          {
+            "title": "Altezza (%)",
+            "description": "Altezza di a zona.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Legenda",
-        "description": "Legenda facultativa mustrata sottu à a maghjina."
+        "description": "Legenda facultativa mustrata sottu à a maghjina.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Tentativi",
-        "description": "Quante volte un studiente pò verificà. 0 vole dì senza limitu."
+        "description": "Quante volte un studiente pò verificà. 0 vole dì senza limitu.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Mischjà l'etichette",
-        "description": "Mustrà l'etichette in un ordine sfarente à ogni visita."
+        "description": "Mustrà l'etichette in un ordine sfarente à ogni visita.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Pieghevule",
-        "description": "Mustrà sta quistione cum'è una linea chì s'apre è si chjode. Apre ne una chjode l'altre quistioni pieghevule vicinu."
+        "description": "Mustrà sta quistione cum'è una linea chì s'apre è si chjode. Apre ne una chjode l'altre quistioni pieghevule vicinu.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Principià piegatu",
-        "description": "Quand'ellu hè pieghevule, principià cum'è una linea chjosa chì mostra solu a quistione è u so statu."
+        "description": "Quand'ellu hè pieghevule, principià cum'è una linea chjosa chì mostra solu a quistione è u so statu.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Furmatu di valutazione",
-        "description": "OER Schema: furmatu di valutazione per sta prova (per esempiu punti, lettera, percentuale, cumpiimentu)."
+        "description": "OER Schema: furmatu di valutazione per sta prova (per esempiu punti, lettera, percentuale, cumpiimentu).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ugettivu d'amparera",
-        "description": "OER Schema: ugettivu d'amparera assuciatu à sta prova."
+        "description": "OER Schema: ugettivu d'amparera assuciatu à sta prova.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome di u quiz",
-        "description": "Nome di u quiz adupratu per l'identificazione xAPI in i sistemi d'analisi."
+        "description": "Nome di u quiz adupratu per l'identificazione xAPI in i sistemi d'analisi.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Corsu",
-        "description": "OER Schema: corsu per u quale hè destinata sta prova."
+        "description": "OER Schema: corsu per u quale hè destinata sta prova.",
+        "property": "forCourse"
       }
     ]
   }

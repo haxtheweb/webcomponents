@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Título",
-        "description": "Nome da lista. Lido em voz alta como rótulo do grupo de caixas de seleção."
+        "description": "Nome da lista. Lido em voz alta como rótulo do grupo de caixas de seleção.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Itens",
-        "description": "Cada item é uma caixa de seleção. Itens marcados ou desativados não podem ser alterados pelos leitores."
+        "description": "Cada item é uma caixa de seleção. Itens marcados ou desativados não podem ser alterados pelos leitores.",
+        "properties": [
+          {
+            "title": "Rótulo",
+            "property": "label"
+          },
+          {
+            "title": "Já marcado",
+            "description": "Aparece como concluído e bloqueado.",
+            "property": "checked"
+          },
+          {
+            "title": "Desativado",
+            "description": "Aparece, mas os leitores não podem alterar.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numerada",
-        "description": "Mostrar uma lista numerada em vez de uma com marcadores."
+        "description": "Mostrar uma lista numerada em vez de uma com marcadores.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Muda as cores para combinar com stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Confirmação",
           "warning": "Alerta",
           "stop": "Pare"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Id de armazenamento",
-        "description": "Id único usado para lembrar o progresso do leitor no dispositivo dele. Gerado automaticamente; altere apenas para compartilhar o progresso entre listas ou para recomeçar do zero."
+        "description": "Id único usado para lembrar o progresso do leitor no dispositivo dele. Gerado automaticamente; altere apenas para compartilhar o progresso entre listas ou para recomeçar do zero.",
+        "property": "storageId"
       }
     ]
   }

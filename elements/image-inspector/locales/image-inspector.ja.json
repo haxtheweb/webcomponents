@@ -4,5 +4,6 @@
   "rotateRight": "右に回転",
   "mirrorImage": "画像を反転",
   "openInNewWindow": "新しいウィンドウで開く",
-  "imageTools": "画像ツール"
+  "imageTools": "画像ツール",
+  "imageViewer": "画像: 矢印キーで移動、プラスとマイナスで拡大・縮小"
 }

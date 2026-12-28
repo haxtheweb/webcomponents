@@ -149,5 +149,10 @@
   "yesterday": "Кичә",
   "restoreRecordedMessage": "Бит версиясе торгызылды: {title}, {when} версиясе",
   "savedWithOtherPages": "Башка битләрдәге үзгәрешләр белән бергә сакланды",
-  "pageNotInSite": "Сайтта инде булмаган бит"
+  "pageNotInSite": "Сайтта инде булмаган бит",
+  "opFile": "Файл үзгәреше",
+  "addedWordsOne": "+1 сүз",
+  "removedWordsOne": "−1 сүз",
+  "addedLinesOne": "+1 юл",
+  "removedLinesOne": "−1 юл"
 }

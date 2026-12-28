@@ -89,7 +89,7 @@
   "info": "Upplýsingar",
   "comingSoon": "Væntanlegt",
   "systemSettings": "Kerfisstillingar",
-  "systemSettingsDescription": "Kerfisstýringar fyrir keyrslustöðu, pakka, þemu, leyfða kubba, samþættingar, sjálfgildi miðla, sjálfgildi stillinga og altækan sérsniðinn kóða.",
+  "systemSettingsDescription": "Kerfisstillingar fyrir keyrslustöðu, pakka, þemu, leyfða kubba, sjálfgildi miðla, sjálfgildi grunnstillinga og altækan sérsniðinn kóða.",
   "loadingSkeletonOptions": "Hleður pakkavalkostum…",
   "dragDropSkeleton": "Dragðu og slepptu JSON-skrá pakka til að bæta honum við pakka notanda.",
   "uploadEndpointUnavailable": "Upphleðsluendapunktur ekki tiltækur fyrir þennan bakenda.",

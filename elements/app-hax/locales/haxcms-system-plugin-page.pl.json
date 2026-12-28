@@ -36,5 +36,9 @@
   "close": "Zamknij",
   "levelInfo": "Informacja",
   "levelWarn": "Ostrzeżenie",
-  "levelError": "Błąd"
+  "levelError": "Błąd",
+  "leaveTitle": "Wyjść z niezapisanymi zmianami?",
+  "leaveText": "Zmiany wprowadzone na tym ekranie nie zostały zapisane.",
+  "stay": "Zostań",
+  "discardAndLeave": "Odrzuć zmiany"
 }

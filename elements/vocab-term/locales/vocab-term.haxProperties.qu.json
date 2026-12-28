@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Simi",
-        "description": "Ñawinchaqkuna ñit'isqanku simi utaq rimay sut'inchayninta rikunankupaq."
+        "description": "Ñawinchaqkuna ñit'isqanku simi utaq rimay sut'inchayninta rikunankupaq.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Sut'ichay",
-        "description": "Simita ñit'iqtin rikukuq sut'ichay."
+        "description": "Simita ñit'iqtin rikukuq sut'ichay.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Pop-over",
-        "description": "Sut'ichayta siqi ukhupi rantinpi pop-overpi rikuchiy."
+        "description": "Sut'ichayta siqi ukhupi rantinpi pop-overpi rikuchiy.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "T'inkikuna",
-        "description": "Kay simiwan t'inkisqa yapa t'inkikunapa listan."
+        "description": "Kay simiwan t'inkisqa yapa t'inkikunapa listan.",
+        "properties": [
+          {
+            "title": "T'inkipa sutin",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

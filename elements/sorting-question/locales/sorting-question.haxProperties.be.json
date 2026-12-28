@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Пытанне",
-        "description": "Загаловак пытання."
+        "description": "Загаловак пытання.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Макет",
         "description": "Спіс: адказы складзены ў радкі. Карткі з выявамі: шэраг картак з пераносам, кожная са сваёй выявай і кнопкамі перамяшчэння раней / пазней.",
         "options": {
           "": "Спіс",
           "cards": "Карткі з выявамі"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Адказы",
-        "description": "Парадак адказаў вызначае правільную паслядоўнасць."
+        "description": "Парадак адказаў вызначае правільную паслядоўнасць.",
+        "properties": [
+          {
+            "title": "Адказ",
+            "property": "label"
+          },
+          {
+            "title": "Выява",
+            "description": "Выява, якая паказваецца з гэтым адказам.",
+            "property": "image"
+          },
+          {
+            "title": "Альтэрнатыўны тэкст выявы",
+            "description": "Альтэрнатыўны тэкст для выявы.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Складаны",
-        "description": "Паказаць гэтае пытанне як радок, які адкрываецца і закрываецца. Адкрыццё аднаго закрывае іншыя складаныя пытанні побач."
+        "description": "Паказаць гэтае пытанне як радок, які адкрываецца і закрываецца. Адкрыццё аднаго закрывае іншыя складаныя пытанні побач.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Пачынаць згорнутым",
-        "description": "Калі пытанне складанае, яно пачынаецца як закрыты радок, што паказвае толькі пытанне і яго статус."
+        "description": "Калі пытанне складанае, яно пачынаецца як закрыты радок, што паказвае толькі пытанне і яго статус.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Фармат ацэньвання",
-        "description": "OER Schema: фармат ацэньвання для гэтага задання (напр. балы, літара, працэнт, выкананне)."
+        "description": "OER Schema: фармат ацэньвання для гэтага задання (напр. балы, літара, працэнт, выкананне).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Вучэбная мэта",
-        "description": "OER Schema: вучэбная мэта, звязаная з гэтым заданнем."
+        "description": "OER Schema: вучэбная мэта, звязаная з гэтым заданнем.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Назва тэста",
-        "description": "Назва тэста для ідэнтыфікацыі xAPI у сістэмах аналітыкі."
+        "description": "Назва тэста для ідэнтыфікацыі xAPI у сістэмах аналітыкі.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: курс, для якога прызначана гэта заданне."
+        "description": "OER Schema: курс, для якога прызначана гэта заданне.",
+        "property": "forCourse"
       }
     ]
   }

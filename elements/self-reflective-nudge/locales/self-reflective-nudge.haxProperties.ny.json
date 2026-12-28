@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Mtundu wolowetsa",
         "description": "Momwe wophunzira amanenera zomwe akuchita. Zonse zimagwiritsa ntchito sikelo ya 0 mpaka 4 (giredi: F=0, D=1, C=2, B=3, A=4; momwe akumvera: pansi kwambiri=0 mpaka zabwino kwambiri=4).",
         "options": {
           "grade": "Giredi ya zilembo",
           "mood": "Momwe akumvera"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Funso",
-        "description": "Funso la wophunzira. Siyani opanda kanthu kuti mugwiritse ntchito lokhazikika la mtundu wolowetsa."
+        "description": "Funso la wophunzira. Siyani opanda kanthu kuti mugwiritse ntchito lokhazikika la mtundu wolowetsa.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Zilimbikitso",
-        "description": "Mayankho owonetsedwa pa mayankho osiyanasiyana. Gawo loyamba lofanana ndilo limagwiritsidwa ntchito."
+        "description": "Mayankho owonetsedwa pa mayankho osiyanasiyana. Gawo loyamba lofanana ndilo limagwiritsidwa ntchito.",
+        "properties": [
+          {
+            "title": "Mtengo wotsikitsitsa",
+            "description": "Yankho lotsikitsitsa (0 mpaka 4) limene chikumbutsochi chimagwirako ntchito. Siyani popanda kanthu ngati palibe malire a pansi.",
+            "property": "minValue"
+          },
+          {
+            "title": "Mtengo waukulu kwambiri",
+            "description": "Yankho lokwera kwambiri (0 mpaka 4) limene chikumbutsochi chimagwirako ntchito. Siyani popanda kanthu ngati palibe malire a pamwamba.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Chikumbutso",
+            "description": "Ndemanga kapena lingaliro loonetsedwa kwa wophunzira.",
+            "property": "nudge"
+          },
+          {
+            "title": "Ulalo",
+            "description": "Tsamba loti abwereze, mwakufuna, monga node/15 kapena URL yathunthu.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Zambiri za bizinesi",
+    "description": "Maola, adiresi, foni ndi ulalo woodera wa bizinesi yaing'ono. Ikani pansi pa tsamba kamodzi ndipo zimaonekera pa tsamba lililonse."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Dzina la bizinesi",
+        "description": "Dzina limene lili pa chikwangwani.",
+        "property": "name"
+      },
+      {
+        "title": "Mtundu wa bizinesi",
+        "description": "Imauza makina osakira kuti ndi chiyani.",
+        "options": {
+          "LocalBusiness": "Bizinesi ya m'dera",
+          "Restaurant": "Malo odyera",
+          "CafeOrCoffeeShop": "Kafe kapena shopu ya khofi",
+          "Bakery": "Bekale",
+          "BarOrPub": "Bala",
+          "Store": "Sitolo",
+          "HairSalon": "Saluni kapena wometa",
+          "AutoRepair": "Kukonza magalimoto",
+          "ExerciseGym": "Jimu kapena situdiyo",
+          "HomeAndConstructionBusiness": "Ntchito za pakhomo",
+          "ProfessionalService": "Ntchito yaukatswiri"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Maola otsegula",
+        "description": "Masiku, kenako nthawi, ndi semicolon pakati pa zolembedwa: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Gwiritsani ntchito koma ngati mumatsegula kawiri pa tsiku.",
+        "property": "hours"
+      },
+      {
+        "title": "Dera la nthawi",
+        "description": "Malo amene maolawo amawerengedwera, monga America/New_York. Imagwiritsidwa ntchito ponena ngati mwatsegula pakali pano.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Foni",
+        "description": "Imaonetsedwa monga yalembedwera, ndipo imaimba ikakhudzidwa.",
+        "property": "phone"
+      },
+      {
+        "title": "Imelo",
+        "description": "Adiresi imene anthu angalemberako.",
+        "property": "email"
+      },
+      {
+        "title": "Adiresi ya mumsewu",
+        "description": "Nambala ndi msewu.",
+        "property": "street"
+      },
+      {
+        "title": "Mzinda",
+        "description": "Tawuni kapena mzinda.",
+        "property": "city"
+      },
+      {
+        "title": "Boma kapena chigawo",
+        "description": "Monga zimalembedwera pa makalata.",
+        "property": "region"
+      },
+      {
+        "title": "Khodi ya positi",
+        "description": "ZIP kapena khodi ya positi.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Ulalo woodera kapena wosungitsa malo",
+        "description": "Komwe anthu amaoda, kusunga malo kapena kubukitsa.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Mawu a batani loodera",
+        "description": "Monga Odani pa intaneti kapena Sungitsani tebulo.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Ulalo wa ndemanga",
+        "description": "Komwe anthu amawerenga ndi kusiya ndemanga za inu, monga tsamba lanu pa Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Webusayiti ya ndemanga",
+        "description": "Dzina la webusayitiyo, monga Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

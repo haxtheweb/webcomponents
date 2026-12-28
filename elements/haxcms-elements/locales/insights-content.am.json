@@ -63,5 +63,10 @@
   "comingSoon": "በቅርቡ ይመጣል",
   "trendsTitle": "አዝማሚያዎች",
   "trendsBody": "በጊዜ ሂደት ያሉ ቃላትና ገጾች፣ እና ከመጨረሻው ቅኝት ወዲህ የተቀየረው።",
-  "byTopPageHint": "በዝርዝሩ አናት ላይ ያሉ ገጾች፣ ከስራቸው ካለው ሁሉ ጋር"
+  "byTopPageHint": "በዝርዝሩ አናት ላይ ያሉ ገጾች፣ ከስራቸው ካለው ሁሉ ጋር",
+  "needsServer": "አገልጋይ ያስፈልገዋል",
+  "trendsHint": "በመላው ድረ-ገጽ ቅኝቶች መካከል ያሉ ለውጦች፣ በቀን አንድ",
+  "measurePages": "ገጾች",
+  "measureWords": "ቃላት",
+  "measureParagraphs": "አንቀጾች"
 }

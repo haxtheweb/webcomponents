@@ -1,0 +1,9 @@
+{
+  "save": "حفظ",
+  "saving": "جارٍ الحفظ…",
+  "useDefaults": "استخدام الافتراضيات",
+  "saved": "محفوظ",
+  "saveFailed": "تعذّر حفظ هذه الإعدادات.",
+  "wholeNumber": "{label}: عدد صحيح من {min} إلى {max}",
+  "daysOption": "{n} يومًا"
+}

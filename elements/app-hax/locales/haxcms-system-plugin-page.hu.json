@@ -36,5 +36,9 @@
   "close": "Bezárás",
   "levelInfo": "Információ",
   "levelWarn": "Figyelmeztetés",
-  "levelError": "Hiba"
+  "levelError": "Hiba",
+  "leaveTitle": "Kilép a nem mentett módosításokkal?",
+  "leaveText": "A képernyőn végzett módosításai nincsenek elmentve.",
+  "stay": "Maradás",
+  "discardAndLeave": "Módosítások elvetése"
 }

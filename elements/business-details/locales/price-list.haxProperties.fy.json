@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Priislist",
+    "description": "Dingen en wat se kostje, opmakke as in printe menukaart."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kop",
+        "description": "De namme fan dit diel fan de list, lykas Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Rigel ûnder de kop",
+        "description": "Wat dat foar alles deryn jildt, lykas Alle pizza's binne 14 inch.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolommen",
+        "description": "Twa kolommen op brede skermen.",
+        "options": {
+          "1": "Ien",
+          "2": "Twa"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

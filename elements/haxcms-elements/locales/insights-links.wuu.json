@@ -101,5 +101,14 @@
   "result": "结果",
   "noProblems": "每个检查过个外部链接侪有回应。",
   "noOutsideToCheck": "呒没外部链接好检查。",
-  "linkFindingsHint": "根据每只页面浪个链接搭网站页面个地址"
+  "linkFindingsHint": "根据每只页面浪个链接搭网站页面个地址",
+  "needsServer": "需要服务器",
+  "recheckLabel": "再检查外部链接",
+  "recheckHelp": "有编辑权限个人打开搿个网站个辰光辣后台运行。原来好用、后来勿好用个链接会显示辣仪表板个铃里。",
+  "recheckOff": "从来勿要",
+  "recheck7": "每个礼拜",
+  "recheck30": "每个月",
+  "recheck90": "每 3 个月",
+  "lastChecked": "上趟检查：{date}",
+  "stoppedOn": "{date} 起勿好用了"
 }

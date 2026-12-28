@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Whakaahua",
-        "description": "Tāpiritia he whakaahua ki te kōrero taunaki."
+        "description": "Tāpiritia he whakaahua ki te kōrero taunaki.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Ingoa Katoa",
-        "description": "Ingoa o te tangata nāna te kōrero taunaki."
+        "description": "Ingoa o te tangata nāna te kōrero taunaki.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Tūranga, Taitara Mahi rānei",
-        "description": "Te tūranga, te taitara mahi rānei o te tangata."
+        "description": "Te tūranga, te taitara mahi rānei o te tangata.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Whakahua",
-        "description": "Whakahua mai i te kaituhi o te kōrero taunaki."
+        "description": "Whakahua mai i te kaituhi o te kōrero taunaki.",
+        "slot": ""
+      },
+      {
+        "title": "Ngā whetū",
+        "description": "Ngā whetū i hoatu e te tangata, mai i te 1 ki te 5. Waiho kia piako mēnā kāore he whetū.",
+        "property": "rating"
+      },
+      {
+        "title": "I ahu mai i hea",
+        "description": "Te pae, te niupepa rānei i ahu mai ai te kōrero.",
+        "property": "source"
+      },
+      {
+        "title": "Hono ki te mea taketake",
+        "description": "Wāhitau o te kōrero i te wāhi i whakaputaina tuatahitia ai.",
+        "property": "link"
       }
     ]
   }

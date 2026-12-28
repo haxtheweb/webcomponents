@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Wêne",
-        "description": "Wêneyê ku fêrxwaz etîketan li ser bicih dikin."
+        "description": "Wêneyê ku fêrxwaz etîketan li ser bicih dikin.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Nivîsa alternatîf",
-        "description": "Wêneyê ji bo kesên ku nikarin wê bibînin rave dike. Eşkere neke ka etîket diçin ku derê."
+        "description": "Wêneyê ji bo kesên ku nikarin wê bibînin rave dike. Eşkere neke ka etîket diçin ku derê.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Sernavê wêneyê",
-        "description": "Sernavekî kurt ê xuya ji bo wêneyê, li jora wê tê nîşandan."
+        "description": "Sernavekî kurt ê xuya ji bo wêneyê, li jora wê tê nîşandan.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pirs",
-        "description": "Ji fêrxwazan tê xwestin ku bi etîketan çi bikin."
+        "description": "Ji fêrxwazan tê xwestin ku bi etîketan çi bikin.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etîket û qad",
-        "description": "Her hêman etîketek e ku fêrxwaz dikarin bicih bikin. Navê qadekê bide etîketekê da ku qada wê li ser wêneyê bê danîn; etîketa bê navê qadê zêde ye û aîdê tu derê nîne. Hejmarên qadan ji sedî yên wêneyê ne."
+        "description": "Her hêman etîketek e ku fêrxwaz dikarin bicih bikin. Navê qadekê bide etîketekê da ku qada wê li ser wêneyê bê danîn; etîketa bê navê qadê zêde ye û aîdê tu derê nîne. Hejmarên qadan ji sedî yên wêneyê ne.",
+        "properties": [
+          {
+            "title": "Etîket",
+            "description": "Nivîsa ku xwendekar bi cih dikin.",
+            "property": "label"
+          },
+          {
+            "title": "Navê qadê",
+            "description": "Navê ku xwînerên dîmenderê li qada vê etîketê dikin, wek Banda jorîn. Bibêje li ku ye, ne çi diçe wir. Ji bo etîketeke zêde vala bihêle.",
+            "property": "zone"
+          },
+          {
+            "title": "Çep (%)",
+            "description": "Dûrahiya qadê ji qiraxa çepê ya wêneyê.",
+            "property": "x"
+          },
+          {
+            "title": "Jor (%)",
+            "description": "Dûrahiya qadê ji qiraxa jorîn a wêneyê.",
+            "property": "y"
+          },
+          {
+            "title": "Firehî (%)",
+            "description": "Firehiya qadê.",
+            "property": "width"
+          },
+          {
+            "title": "Bilindahî (%)",
+            "description": "Bilindahiya qadê.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Binnivîs",
-        "description": "Binnivîsa vebijarkî ku di bin wêneyê de tê nîşandan."
+        "description": "Binnivîsa vebijarkî ku di bin wêneyê de tê nîşandan.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Hewl",
-        "description": "Fêrxwazek çend caran dikare kontrol bike. 0 tê wateya bêsînor."
+        "description": "Fêrxwazek çend caran dikare kontrol bike. 0 tê wateya bêsînor.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Etîketan tevlihev bike",
-        "description": "Her serdanê etîketan bi rêzeke cuda nîşan bide."
+        "description": "Her serdanê etîketan bi rêzeke cuda nîşan bide.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Qatbar",
-        "description": "Vê pirsê wekî rêzeke ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên qatbar ên li kêleka wê digire."
+        "description": "Vê pirsê wekî rêzeke ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên qatbar ên li kêleka wê digire.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qatkirî dest pê bike",
-        "description": "Dema qatbar be, wekî rêzeke girtî dest pê bike ku tenê pirs û rewşa wê nîşan dide."
+        "description": "Dema qatbar be, wekî rêzeke girtî dest pê bike ku tenê pirs û rewşa wê nîşan dide.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formata notkirinê",
-        "description": "OER Schema: formata notkirinê ji bo vê nirxandinê (wek puan, tîp, ji sedî, temamkirin)."
+        "description": "OER Schema: formata notkirinê ji bo vê nirxandinê (wek puan, tîp, ji sedî, temamkirin).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Armanca fêrbûnê",
-        "description": "OER Schema: armanca fêrbûnê ya bi vê nirxandinê ve girêdayî."
+        "description": "OER Schema: armanca fêrbûnê ya bi vê nirxandinê ve girêdayî.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navê quizê",
-        "description": "Navê quizê ji bo naskirina xAPI di pergalên analîtîkê de."
+        "description": "Navê quizê ji bo naskirina xAPI di pergalên analîtîkê de.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ders",
-        "description": "OER Schema: dersa ku ev nirxandin jê re ye."
+        "description": "OER Schema: dersa ku ev nirxandin jê re ye.",
+        "property": "forCourse"
       }
     ]
   }

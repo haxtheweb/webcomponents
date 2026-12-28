@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Descartar os cambios da túa personaxe?",
   "discardCharacterMessage": "A túa personaxe ten cambios sen gardar. Se pechas agora, quedará como estaba.",
   "discardChanges": "Descartar os cambios",
-  "keepEditing": "Seguir editando"
+  "keepEditing": "Seguir editando",
+  "language": "Idioma",
+  "workbenchLanguage": "Idioma do banco de traballo",
+  "languageHelp": "O banco de traballo segue o idioma do teu navegador a menos que escollas un aquí. Cada sitio conserva o seu propio idioma, definido nos seus axustes de SEO.",
+  "languageFollowing": "Seguindo o idioma do teu navegador.",
+  "useBrowserLanguage": "Usar o idioma do meu navegador"
 }

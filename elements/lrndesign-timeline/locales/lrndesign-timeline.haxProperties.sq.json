@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titulli i kronologjisë",
-        "description": "Një titull për vijën kohore."
+        "description": "Një titull për vijën kohore.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Përshkrimi i vijës kohore",
-        "description": "Tekst opsional që përshkruan vijën kohore."
+        "description": "Tekst opsional që përshkruan vijën kohore.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Ngjarjet e vijës kohore",
-        "description": "Ngjarjet në vijën kohore"
+        "description": "Ngjarjet në vijën kohore",
+        "properties": [
+          {
+            "title": "Titulli i ngjarjes",
+            "description": "Titulli për ngjarjen.",
+            "property": "heading"
+          },
+          {
+            "title": "Hollësitë e ngjarjes",
+            "description": "Teksti kryesor me hollësi për ngjarjen.",
+            "property": "details"
+          },
+          {
+            "title": "Imazhi i ngjarjes",
+            "description": "Shtegu i imazhit.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Teksti alternativ i imazhit të ngjarjes",
+            "description": "Teksti alternativ i imazhit (për aksesueshmëri).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Ngjyra theksuese",
-        "description": "Një ngjyrë theksuese opsionale."
+        "description": "Një ngjyrë theksuese opsionale.",
+        "property": "accentColor"
       }
     ]
   }

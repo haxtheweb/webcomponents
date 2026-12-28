@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Hejmara ku heta wê bijmêre"
+        "title": "Hejmara ku heta wê bijmêre",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Berî hejmarê"
+        "title": "Berî hejmarê",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Piştî hejmarê"
+        "title": "Piştî hejmarê",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Peyv li şûna hejmarê"
+        "title": "Veqetankera hezaran (mînak bêhnok)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Çi dijmêre"
+        "title": "Peyv li şûna hejmarê",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Navnîşana çîrokê li ser hax.cloud (stories/ee450a19)"
+        "title": "Çi dijmêre",
+        "property": "label"
+      },
+      {
+        "title": "Navnîşana çîrokê li ser hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

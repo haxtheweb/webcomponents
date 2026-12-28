@@ -1,0 +1,15 @@
+{
+  "hours": "Demjimêrên vekirinê",
+  "visit": "Serdana me bikin",
+  "contact": "Têkilî",
+  "openUntil": "Heta {time} vekirî ye",
+  "opensToday": "Girtî ye, saet {time} vedibe",
+  "opensTomorrow": "Girtî ye, sibê saet {time} vedibe",
+  "opensOn": "Girtî ye, {day} saet {time} vedibe",
+  "closed": "Girtî",
+  "getDirections": "Rêwerziyên rê bistîne",
+  "mapOf": "Nexşeya {place}",
+  "nothingYet": "Blokeke Hûrgiliyên karsaziyê li vê rûpelê an binnivîsê zêde bike, û hûrgiliyên wê li vir xuya dibin.",
+  "readReviews": "Nirxandinên me bixwîne",
+  "readReviewsOn": "Nirxandinên me li {site} bixwîne"
+}

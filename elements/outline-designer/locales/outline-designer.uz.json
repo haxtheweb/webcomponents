@@ -138,5 +138,7 @@
   "undoAction": "Bekor qilish: {action}",
   "undone": "Bekor qilindi: {action}",
   "unlockedPage": "{title} qulfi ochildi",
-  "withSubpages": "{count} ta ichki sahifa bilan"
+  "withSubpages": "{count} ta ichki sahifa bilan",
+  "pageCountOne": "1 ta sahifa",
+  "unpublished": "Nashr etilmagan"
 }

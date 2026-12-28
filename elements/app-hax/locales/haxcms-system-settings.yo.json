@@ -89,7 +89,7 @@
   "info": "Ìfitónilétí",
   "comingSoon": "Ó ń bọ̀ láìpẹ́",
   "systemSettings": "Àwọn ètò ẹ̀rọ",
-  "systemSettingsDescription": "Àwọn ìdarí ìpele ètò fún ipò ìṣiṣẹ́, àwọn àkójọ, àkòrí, àwọn búlọ́ọ̀kù tí a gbà láàyè, ìsopọ̀, àwọn ìlànà àkọ́kọ́ mídíà, àwọn ìlànà àkọ́kọ́ ìṣètò, àti kóòdù àdáni gbogbogbòò.",
+  "systemSettingsDescription": "Àwọn ìṣàkóso ìpele ètò fún ipò ìṣiṣẹ́, àwọn àkójọ, àwọn àkòrí, àwọn búlọ́ọ̀kù tí a gbà, àwọn ètò àìyípadà mídíà, ètò ìṣàtò àìyípadà, àti kóòdù àdáni gbogbogbò.",
   "loadingSkeletonOptions": "Ń gbé àwọn àṣàyàn àkójọ wọlé…",
   "dragDropSkeleton": "Fà kí o sì ju fáìlì JSON àkójọ kan sílẹ̀ láti fi kún àwọn àkójọ olùlò.",
   "uploadEndpointUnavailable": "Ibi ìgbéjáde kò sí fún backend yìí.",

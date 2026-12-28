@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Klausimas",
-        "description": "Ko klausiama besimokančiųjų. Parašykite kintamojo pavadinimą riestiniuose skliaustuose, pvz., {d}, kad būtų parodyta jo reikšmė."
+        "description": "Ko klausiama besimokančiųjų. Parašykite kintamojo pavadinimą riestiniuose skliaustuose, pvz., {d}, kad būtų parodyta jo reikšmė.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Matavimo vienetas",
-        "description": "Rodomas kaip tekstas šalia atsakymo laukelio, pavyzdžiui, km/h."
+        "description": "Rodomas kaip tekstas šalia atsakymo laukelio, pavyzdžiui, km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Atsakymas",
-        "description": "Teisingas skaičius. Palikite tuščią, kai atsakymą apskaičiuoja formulė."
+        "description": "Teisingas skaičius. Palikite tuščią, kai atsakymą apskaičiuoja formulė.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formulė",
-        "description": "Apskaičiuoja atsakymą iš kintamųjų, pavyzdžiui, d / (t / 60). Galima naudoti + - * / ^, skliaustus, sqrt() ir abs(). Nustatyta naudojama vietoj atsakymo."
+        "description": "Apskaičiuoja atsakymą iš kintamųjų, pavyzdžiui, d / (t / 60). Galima naudoti + - * / ^, skliaustus, sqrt() ir abs(). Nustatyta naudojama vietoj atsakymo.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Kintamieji",
-        "description": "Skaičiai, kuriuos naudoja formulė ir klausimas. Kiekvienas įgyja reikšmę tarp mažiausios ir didžiausios, žingsniais."
+        "description": "Skaičiai, kuriuos naudoja formulė ir klausimas. Kiekvienas įgyja reikšmę tarp mažiausios ir didžiausios, žingsniais.",
+        "properties": [
+          {
+            "title": "Pavadinimas",
+            "description": "Raidės, skaitmenys ir pabraukimo ženklai, pradedant raide.",
+            "property": "name"
+          },
+          {
+            "title": "Mažiausia",
+            "property": "min"
+          },
+          {
+            "title": "Didžiausia",
+            "property": "max"
+          },
+          {
+            "title": "Žingsnis",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Leistina paklaida",
-        "description": "Kiek nuo tikslaus atsakymo dar įskaitoma. 0 reiškia tiksliai arba suapvalinus iki toliau nurodytų skaitmenų po kablelio."
+        "description": "Kiek nuo tikslaus atsakymo dar įskaitoma. 0 reiškia tiksliai arba suapvalinus iki toliau nurodytų skaitmenų po kablelio.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Paklaidos tipas",
         "description": "Absoliuti: plius minus paklaida. Procentinė: plius minus tiek procentų nuo tikslaus atsakymo.",
         "options": {
           "absolute": "Absoliuti",
           "percent": "Procentinė"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Skaitmenys po kablelio",
-        "description": "Besimokančiųjų prašoma suapvalinti iki tiek skaitmenų, o atsakymas rodomas suapvalintas. Palikite tuščią, jei apvalinti nereikia."
+        "description": "Besimokančiųjų prašoma suapvalinti iki tiek skaitmenų, o atsakymas rodomas suapvalintas. Palikite tuščią, jei apvalinti nereikia.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Bandymai",
-        "description": "Kiek kartų besimokantysis gali tikrinti. 0 reiškia neribotai."
+        "description": "Kiek kartų besimokantysis gali tikrinti. 0 reiškia neribotai.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nauji skaičiai kiekvieno bandymo metu",
-        "description": "Generuoti naujas kintamųjų reikšmes kaskart, kai besimokantysis bando dar kartą. Grįžus ankstesnis atsakymas tada nerodomas, tik tai, ar jis buvo teisingas."
+        "description": "Generuoti naujas kintamųjų reikšmes kaskart, kai besimokantysis bando dar kartą. Grįžus ankstesnis atsakymas tada nerodomas, tik tai, ar jis buvo teisingas.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Suskleidžiamas",
-        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, užsidaro kiti šalia esantys suskleidžiami klausimai."
+        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, užsidaro kiti šalia esantys suskleidžiami klausimai.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pradėti suskleistą",
-        "description": "Jei suskleidžiamas, pradėti kaip uždarą eilutę, rodančią tik klausimą ir jo būseną."
+        "description": "Jei suskleidžiamas, pradėti kaip uždarą eilutę, rodančią tik klausimą ir jo būseną.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testo pavadinimas",
-        "description": "Testo pavadinimas, naudojamas xAPI identifikavimui analitikos sistemose."
+        "description": "Testo pavadinimas, naudojamas xAPI identifikavimui analitikos sistemose.",
+        "property": "quizName"
       }
     ]
   }

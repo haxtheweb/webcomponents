@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Uhlobo lokufaka",
         "description": "Indlela umfundi axela ngayo ukuba wenza njani. Zombini zisebenzisa isikali esingu-0 ukuya ku-4 (ibakala: F=0, D=1, C=2, B=3, A=4; imvakalelo: phantsi kakhulu=0 ukuya kuhle kakhulu=4).",
         "options": {
           "grade": "Ibakala leleta",
           "mood": "Imvakalelo"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Umbuzo",
-        "description": "Umbuzo kumfundi. Shiya engenanto ukusebenzisa oqhelekileyo woluhlobo lokufaka."
+        "description": "Umbuzo kumfundi. Shiya engenanto ukusebenzisa oqhelekileyo woluhlobo lokufaka.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Izikhumbuzo",
-        "description": "Impendulo ebonisiweyo kuluhlu lweempendulo. Kusetyenziswa uluhlu lokuqala olufanayo."
+        "description": "Impendulo ebonisiweyo kuluhlu lweempendulo. Kusetyenziswa uluhlu lokuqala olufanayo.",
+        "properties": [
+          {
+            "title": "Ixabiso elincinane",
+            "description": "Eyona mpendulo iphantsi (0 ukuya ku-4) esebenza kuyo esi sikhumbuzo. Shiya kungenanto ukuba akukho mda uphantsi.",
+            "property": "minValue"
+          },
+          {
+            "title": "Ixabiso elikhulu",
+            "description": "Eyona mpendulo iphezulu (0 ukuya ku-4) esebenza kuyo esi sikhumbuzo. Shiya kungenanto ukuba akukho mda uphezulu.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Isikhumbuzo",
+            "description": "Ingxelo okanye icebiso eliboniswa umfundi.",
+            "property": "nudge"
+          },
+          {
+            "title": "Ikhonkco",
+            "description": "Iphepha lokuphonononga, ukuba uyathanda, njenge-node/15 okanye i-URL epheleleyo.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

@@ -1,0 +1,11 @@
+{
+  "noScans": "Skannimisi pole veel salvestatud. Esimese salvestamiseks skanni kogu sait.",
+  "oneScan": "Esimene skannimine salvestatud {date}. Muutused kuvatakse pärast mõnel teisel päeval tehtud skannimist.",
+  "since": "alates {date}",
+  "noChange": "Muutust pole",
+  "better": "parem",
+  "worse": "halvem",
+  "table": "Kõik salvestatud skannimised",
+  "tableRecent": "Viimased {n} salvestatud skannimist",
+  "date": "Kuupäev"
+}

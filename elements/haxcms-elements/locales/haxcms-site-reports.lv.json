@@ -19,5 +19,7 @@
   "noScreen": "Šis ekrāns vēl nav pieejams.",
   "scannedKept": "{when} jūsu pārlūkā skenētas {pages} lapas. Šis pārskats netiek saglabāts; jūsu vietnes kartīte patur savu lapu pārbaudi.",
   "scannedOneKept": "{when} jūsu pārlūkā skenēta 1 lapa. Šis pārskats netiek saglabāts; jūsu vietnes kartīte patur savu lapu pārbaudi.",
-  "pageCheckTotals": "Šo lapu pārbaude, ko skaita jūsu vietnes kartīte: {fix} jālabo, {check} jāpārskata"
+  "pageCheckTotals": "Šo lapu pārbaude, ko skaita jūsu vietnes kartīte: {fix} jālabo, {check} jāpārskata",
+  "scannedSaved": "Jūsu pārlūkā skenētās lapas: {pages} ({when}). Kopsummas tiek saglabātas šīs vietnes iepriekšējos skenējumos.",
+  "scannedOneSaved": "Jūsu pārlūkā skenēta 1 lapa ({when}). Kopsummas tiek saglabātas šīs vietnes iepriekšējos skenējumos."
 }

@@ -1,0 +1,15 @@
+{
+  "hours": "Darbo laikas",
+  "visit": "Aplankykite",
+  "contact": "Susisiekite",
+  "openUntil": "Atidaryta iki {time}",
+  "opensToday": "Uždaryta, atsidarys {time}",
+  "opensTomorrow": "Uždaryta, atsidarys rytoj {time}",
+  "opensOn": "Uždaryta, atsidarys: {day}, {time}",
+  "closed": "Uždaryta",
+  "getDirections": "Gauti maršrutą",
+  "mapOf": "Žemėlapis: {place}",
+  "nothingYet": "Pridėkite bloką „Verslo informacija“ šiame puslapyje ar poraštėje, ir jo duomenys bus rodomi čia.",
+  "readReviews": "Skaitykite mūsų atsiliepimus",
+  "readReviewsOn": "Skaitykite mūsų atsiliepimus: {site}"
+}

@@ -6,6 +6,9 @@
   "next": "Panuku",
   "nextSites": "Ngā pae e whai ake nei",
   "viewNextSites": "Tirohia ngā pae e whai ake nei i te kōrari",
+  "sitesShown": "Ngā pae e whakaaturia ana: {count}",
+  "sitesFailed": "Kāore i taea te uta i ō pae.",
+  "tryAgain": "Whakamātau anō",
   "noResults": "Kāore he hua",
   "noResultsCreateNewSite": "Kāore he hua, Waihangatia he pae hou!",
   "noArchivedSites": "Kāore he pae kua pūrangatia"

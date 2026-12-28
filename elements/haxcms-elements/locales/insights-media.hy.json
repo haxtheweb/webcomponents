@@ -59,5 +59,13 @@
   "titleGeneric": "Ընդհանուր",
   "titleOk": "Կարգին է",
   "filesList": "Կայքի ֆայլերի ցանկը",
-  "inFilesList": "Կայքի ֆայլերի ցանկում"
+  "inFilesList": "Կայքի ֆայլերի ցանկում",
+  "rebuilding": "Վերակառուցվում է…",
+  "rebuildDone": "Վերակառուցվեց։ Փոխվել է {n} էջ։",
+  "rebuildDoneOne": "Վերակառուցվեց։ Փոխվել է 1 էջ։",
+  "rebuildSame": "Բոլոր էջերի ցանկն արդեն ճիշտ էր։",
+  "rebuildFailed": "Ինդեքսը չհաջողվեց վերակառուցել։",
+  "minutesNote": "{n}՝ {total} YouTube տեսանյութից",
+  "minutesNotAsked": "Դեռ չորոնված YouTube տեսանյութեր",
+  "noYoutube": "Որոնելու YouTube տեսանյութեր չկան"
 }

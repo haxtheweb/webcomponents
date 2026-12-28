@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tajuk",
-        "description": "Apa yang pelajar diminta cari, dipaparkan dalam pengepala."
+        "description": "Apa yang pelajar diminta cari, dipaparkan dalam pengepala.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Perkataan",
-        "description": "Perkataan untuk disembunyikan. Ruang dan tanda baca dikecualikan daripada grid. Perkataan yang tidak muat disenaraikan semasa anda menyunting dan dikecualikan untuk pelajar."
+        "description": "Perkataan untuk disembunyikan. Ruang dan tanda baca dikecualikan daripada grid. Perkataan yang tidak muat disenaraikan semasa anda menyunting dan dikecualikan untuk pelajar.",
+        "properties": [
+          {
+            "title": "Perkataan",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Saiz grid",
-        "description": "Huruf setiap sisi, 4 hingga 16. Biarkan kosong untuk memuatkan perkataan terpanjang (sehingga 12). Lebih daripada 12 akan menatal ke sisi pada telefon."
+        "description": "Huruf setiap sisi, 4 hingga 16. Biarkan kosong untuk memuatkan perkataan terpanjang (sehingga 12). Lebih daripada 12 akan menatal ke sisi pada telefon.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Perkataan menyerong",
-        "description": "Juga sembunyikan perkataan secara menyerong. Lebih sukar."
+        "description": "Juga sembunyikan perkataan secara menyerong. Lebih sukar.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Perkataan terbalik",
-        "description": "Juga sembunyikan perkataan yang ditulis terbalik. Lebih sukar."
+        "description": "Juga sembunyikan perkataan yang ditulis terbalik. Lebih sukar.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Warna aksen",
-        "description": "Warna pilihan untuk cip pengepala, huruf pertama yang dipilih dan butang."
+        "description": "Warna pilihan untuk cip pengepala, huruf pertama yang dipilih dan butang.",
+        "property": "accentColor"
       }
     ]
   }

@@ -21,5 +21,6 @@
   "demoSaved": "{region} disimpan di demo ini. Tidak ada yang dikirim.",
   "saveFailed": "{region} tidak disimpan: {reason}",
   "nameRequired": "Setiap konten memerlukan nama.",
-  "hiddenUnreadable": "konten yang tidak ditampilkan halaman ini tidak dapat dibaca untuk mempertahankan posisinya"
+  "hiddenUnreadable": "konten yang tidak ditampilkan halaman ini tidak dapat dibaca untuk mempertahankan posisinya",
+  "noConnection": "server tidak dapat dijangkau. Periksa koneksi Anda, lalu simpan lagi."
 }

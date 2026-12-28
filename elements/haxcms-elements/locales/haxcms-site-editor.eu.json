@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Nabigatzaile honek {title} orrirako gorde dituen edizioak kenduko dira. Gordetako orria dagoen bezala geratuko da.",
   "keptEditsDiscarded": "Baztertu dira gorde gabeko edizioak: {title}",
   "pageNotSaved": "Orri hau ez da gorde: zerbitzariak ezin izan du gorde. Zure edizioak nabigatzaile honetan gordeta daude.",
-  "pageNotSavedReason": "Orri hau ez da gorde: {reason} Zure edizioak nabigatzaile honetan gordeta daude."
+  "pageNotSavedReason": "Orri hau ez da gorde: {reason} Zure edizioak nabigatzaile honetan gordeta daude.",
+  "createdPages": "{count} orri sortu dira",
+  "pageMovedUp": "Orria gora mugitu da",
+  "pageMovedDown": "Orria behera mugitu da",
+  "pageMovedIn": "Orria maila bat barrura mugitu da",
+  "pageMovedOut": "Orria maila bat kanpora mugitu da",
+  "pageMoved": "Orria mugitu da",
+  "regionsNotShown": "{theme} gaiak ez ditu eskualde hauek erakusten: {regions}. Haietan dagoena gorde egiten da, eta berriro agertzen da eskualde horiek dituen gai batean.",
+  "seeRegions": "Ikusi eskualdeak"
 }

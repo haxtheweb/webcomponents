@@ -56,8 +56,19 @@
   "folderFlagged": "Tjek",
   "folderFlaggedLabel": "sider, der ikke ligger i en navngivet mappe",
   "noFolders": "Ingen sider at gruppere endnu.",
-  "laterTitle": "Senere, med en insights-udbyder på serveren",
-  "laterHistory": "Gemte resultater og historik",
-  "laterSchedule": "Planlagte genscanninger",
-  "laterCli": "Den samme rapport fra kommandolinjen"
+  "laterTitle": "Senere",
+  "laterHistory": "Tidligere scanninger",
+  "laterSchedule": "Automatisk ny scanning",
+  "laterCli": "Den samme rapport fra kommandolinjen",
+  "needsServer": "Kræver en server",
+  "pastScans": "Tidligere scanninger",
+  "pastScansHint": "Totalerne for hver scanning af hele webstedet, én om dagen",
+  "measureScore": "Webstedets sundhed",
+  "measureFix": "Sidetjek: skal rettes",
+  "rescanLabel": "Scan igen",
+  "rescanHelp": "Kører i baggrunden, når nogen åbner webstedet for at redigere det, og den seneste scanning er så gammel.",
+  "rescanOff": "Kun når jeg beder om det",
+  "rescanDay": "Efter en dag",
+  "rescanWeek": "Efter en uge",
+  "rescanMonth": "Efter 30 dage"
 }

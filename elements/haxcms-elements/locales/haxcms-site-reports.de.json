@@ -19,5 +19,7 @@
   "noScreen": "Diese Ansicht ist noch nicht verfügbar.",
   "scannedKept": "{pages} Seiten {when} in deinem Browser gescannt. Dieser Bericht wird nicht gespeichert; deine Website-Karte behält ihre Seitenprüfung.",
   "scannedOneKept": "1 Seite {when} in deinem Browser gescannt. Dieser Bericht wird nicht gespeichert; deine Website-Karte behält ihre Seitenprüfung.",
-  "pageCheckTotals": "Seitenprüfung dieser Seiten, die deine Website-Karte zählt: {fix} zu beheben, {check} zu überprüfen"
+  "pageCheckTotals": "Seitenprüfung dieser Seiten, die deine Website-Karte zählt: {fix} zu beheben, {check} zu überprüfen",
+  "scannedSaved": "{pages} Seiten in deinem Browser gescannt {when}. Die Summen wurden bei den früheren Scans dieser Website gespeichert.",
+  "scannedOneSaved": "1 Seite in deinem Browser gescannt {when}. Die Summen wurden bei den früheren Scans dieser Website gespeichert."
 }

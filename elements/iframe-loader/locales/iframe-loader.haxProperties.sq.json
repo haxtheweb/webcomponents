@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL-ja e burimit",
-        "description": "Adresa e faqes së internetit që do të përfshihet."
+        "description": "Adresa e faqes së internetit që do të përfshihet.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Lartësia",
-        "description": "Lartësia e faqes së përfshirë."
+        "description": "Lartësia e faqes së përfshirë.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Gjerësia",
-        "description": "Gjerësia e faqes së përfshirë."
+        "description": "Gjerësia e faqes së përfshirë.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Skedari i furnizuesit të laboratorëve",
+        "description": "Për një laborator në shfletues: skedari i furnizuesit, një adresë që përfundon me /.well-known/lab-supplier.json. Pastaj përdorni Kontrollo laboratorët te blloku për të zgjedhur një. Nxënësit shohin çfarë i duhet laboratorit dhe e nisin vetë.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laborator",
+        "description": "Plotësohet kur zgjidhni një laborator te blloku.",
+        "property": "lab"
+      },
+      {
+        "title": "Versioni i laboratorit",
+        "description": "Mbajeni laboratorin në një version, si 1.2.0. Lëreni bosh për versionin aktual.",
+        "property": "version"
+      },
+      {
         "title": "Lejo formularët",
-        "description": "Lejoje faqen e ngulitur të dërgojë formularë."
+        "description": "Lejoje faqen e ngulitur të dërgojë formularë.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Lejo dritaret kërcyese",
-        "description": "Lejoje faqen e ngulitur të hapë dritare kërcyese dhe skeda të reja."
+        "description": "Lejoje faqen e ngulitur të hapë dritare kërcyese dhe skeda të reja.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Lejo dialogët",
-        "description": "Lejoje faqen e ngulitur të shfaqë dialogë paralajmërimi, konfirmimi dhe printimi."
+        "description": "Lejoje faqen e ngulitur të shfaqë dialogë paralajmërimi, konfirmimi dhe printimi.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Lejo shkarkimet",
-        "description": "Lejoje faqen e ngulitur të shkarkojë skedarë."
+        "description": "Lejoje faqen e ngulitur të shkarkojë skedarë.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Lejo aplikacionet në këtë kompjuter",
-        "description": "Lejoje faqen e ngulitur të kërkojë qasje te aplikacionet në kompjuterin ose rrjetin e vetë vizitorit, si një AI lokale. Shfletuesi e pyet fillimisht vizitorin."
+        "description": "Lejoje faqen e ngulitur të kërkojë qasje te aplikacionet në kompjuterin ose rrjetin e vetë vizitorit, si një AI lokale. Shfletuesi e pyet fillimisht vizitorin.",
+        "property": "localNetwork"
       }
     ]
   }

@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Erőforrás URL-je",
-        "description": "A beágyazandó weboldal címe."
+        "description": "A beágyazandó weboldal címe.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Magasság",
-        "description": "A beágyazott oldal magassága."
+        "description": "A beágyazott oldal magassága.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Szélesség",
-        "description": "A beágyazott oldal szélessége."
+        "description": "A beágyazott oldal szélessége.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Laborszállítói fájl",
+        "description": "Böngészős laborhoz: a szállító fájlja, egy cím, amely így végződik: /.well-known/lab-supplier.json. Ezután a blokkban a Laborok ellenőrzése gombbal válasszon egyet. A tanulók látják, mire van szüksége a labornak, és maguk indítják el.",
+        "property": "manifest"
+      },
+      {
+        "title": "Labor",
+        "description": "Akkor töltődik ki, amikor labort választ a blokkban.",
+        "property": "lab"
+      },
+      {
+        "title": "Labor verziója",
+        "description": "Tartsa a labort egy verzión, például 1.2.0. Hagyja üresen az aktuális verzióhoz.",
+        "property": "version"
+      },
+      {
         "title": "Űrlapok engedélyezése",
-        "description": "A beágyazott oldal elküldhet űrlapokat."
+        "description": "A beágyazott oldal elküldhet űrlapokat.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Felugró ablakok engedélyezése",
-        "description": "A beágyazott oldal megnyithat felugró ablakokat és új lapokat."
+        "description": "A beágyazott oldal megnyithat felugró ablakokat és új lapokat.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Párbeszédablakok engedélyezése",
-        "description": "A beágyazott oldal megjeleníthet figyelmeztető, megerősítő és nyomtatási párbeszédablakokat."
+        "description": "A beágyazott oldal megjeleníthet figyelmeztető, megerősítő és nyomtatási párbeszédablakokat.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Letöltések engedélyezése",
-        "description": "A beágyazott oldal letölthet fájlokat."
+        "description": "A beágyazott oldal letölthet fájlokat.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Alkalmazások engedélyezése ezen a számítógépen",
-        "description": "A beágyazott oldal hozzáférést kérhet a látogató saját számítógépén vagy hálózatán futó alkalmazásokhoz, például egy helyi AI-hoz. A böngésző előbb megkérdezi a látogatót."
+        "description": "A beágyazott oldal hozzáférést kérhet a látogató saját számítógépén vagy hálózatán futó alkalmazásokhoz, például egy helyi AI-hoz. A böngésző előbb megkérdezi a látogatót.",
+        "property": "localNetwork"
       }
     ]
   }

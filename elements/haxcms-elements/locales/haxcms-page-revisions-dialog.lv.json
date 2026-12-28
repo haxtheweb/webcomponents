@@ -149,5 +149,10 @@
   "yesterday": "Vakar",
   "restoreRecordedMessage": "Lapas redakcija atjaunota: {title}, versija no {when}",
   "savedWithOtherPages": "Saglabāts kopā ar izmaiņām citās lapās",
-  "pageNotInSite": "Lapa, kuras vairs nav vietnē"
+  "pageNotInSite": "Lapa, kuras vairs nav vietnē",
+  "opFile": "Faila izmaiņa",
+  "addedWordsOne": "+1 vārds",
+  "removedWordsOne": "−1 vārds",
+  "addedLinesOne": "+1 rinda",
+  "removedLinesOne": "−1 rinda"
 }

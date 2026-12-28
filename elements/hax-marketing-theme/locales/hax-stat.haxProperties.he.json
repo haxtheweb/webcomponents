@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "המספר שאליו סופרים"
+        "title": "המספר שאליו סופרים",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "לפני המספר"
+        "title": "לפני המספר",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "אחרי המספר"
+        "title": "אחרי המספר",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "מילים במקום מספר"
+        "title": "מפריד אלפים (לדוגמה, פסיק)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "מה הוא סופר"
+        "title": "מילים במקום מספר",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "כתובת הסיפור ב־hax.cloud (stories/ee450a19)"
+        "title": "מה הוא סופר",
+        "property": "label"
+      },
+      {
+        "title": "כתובת הסיפור ב־hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

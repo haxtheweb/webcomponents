@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL del recurs",
-        "description": "Adreça de la pàgina web que vols incrustar."
+        "description": "Adreça de la pàgina web que vols incrustar.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Alçada",
-        "description": "Alçada de la pàgina incrustada."
+        "description": "Alçada de la pàgina incrustada.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Amplada",
-        "description": "Amplada de la pàgina incrustada."
+        "description": "Amplada de la pàgina incrustada.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fitxer del proveïdor de laboratoris",
+        "description": "Per a un laboratori de navegador: el fitxer del proveïdor, una adreça que acaba en /.well-known/lab-supplier.json. Després fes servir Consulta els laboratoris al bloc per triar-ne un. L'alumnat veu què necessita el laboratori i l'inicia pel seu compte.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laboratori",
+        "description": "S'omple quan tries un laboratori al bloc.",
+        "property": "lab"
+      },
+      {
+        "title": "Versió del laboratori",
+        "description": "Mantén el laboratori en una sola versió, com ara 1.2.0. Deixa-ho buit per fer servir la versió actual.",
+        "property": "version"
+      },
+      {
         "title": "Permet formularis",
-        "description": "Deixa que la pàgina incrustada enviï formularis."
+        "description": "Deixa que la pàgina incrustada enviï formularis.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Permet finestres emergents",
-        "description": "Deixa que la pàgina incrustada obri finestres emergents i pestanyes noves."
+        "description": "Deixa que la pàgina incrustada obri finestres emergents i pestanyes noves.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Permet diàlegs",
-        "description": "Deixa que la pàgina incrustada mostri diàlegs d'alerta, confirmació i impressió."
+        "description": "Deixa que la pàgina incrustada mostri diàlegs d'alerta, confirmació i impressió.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Permet baixades",
-        "description": "Deixa que la pàgina incrustada baixi fitxers."
+        "description": "Deixa que la pàgina incrustada baixi fitxers.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Permet aplicacions d'aquest ordinador",
-        "description": "Deixa que la pàgina incrustada demani accedir a aplicacions de l'ordinador o la xarxa del visitant, com ara una IA local. El navegador ho pregunta primer al visitant."
+        "description": "Deixa que la pàgina incrustada demani accedir a aplicacions de l'ordinador o la xarxa del visitant, com ara una IA local. El navegador ho pregunta primer al visitant.",
+        "property": "localNetwork"
       }
     ]
   }

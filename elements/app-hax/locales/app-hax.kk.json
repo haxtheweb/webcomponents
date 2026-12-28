@@ -188,5 +188,7 @@
   "selectedOnSave": "Таңдалған, сақтаған кезде қолданылады",
   "nothingAtAddressBefore": "Мына мекенжайда сайт немесе бет жоқ:",
   "nothingAtAddressAfter": ". Қате терілген болуы немесе сайт мұрағатталған болуы мүмкін. Сайттарыңыз төменде.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Сайт мекенжайын өзгерту…",
+  "changeASiteAddressName": "Сайт мекенжайын өзгерту"
 }

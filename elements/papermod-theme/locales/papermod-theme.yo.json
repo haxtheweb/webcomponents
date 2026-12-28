@@ -8,5 +8,18 @@
   "search": "Wá",
   "toggleDarkMode": "Yí ipò òkùnkùn padà",
   "pageNavigation": "Ìlọ kiri ojú-ìwé",
-  "lastUpdated": "Ìmúdójúìwọ̀n tó kẹ́yìn"
+  "lastUpdated": "Ìmúdójúìwọ̀n tó kẹ́yìn",
+  "viewFullPhoto": "Wo fótò ní kíkún",
+  "moreFrom": "Sí i láti {title}",
+  "filterLinks": "Ṣẹ́ àwọn ìjápọ̀",
+  "noMatches": "Kò sí ìjápọ̀ tó bá a mu.",
+  "slideLeft": "Àwòrán-ìfihàn tó ṣáájú",
+  "slideRight": "Àwòrán-ìfihàn tó kàn",
+  "slideUp": "Gòkè ìpele kan",
+  "slideDown": "Sọ̀kalẹ̀ ìpele kan",
+  "slideCount": "Sílàìdì {at} nínú {of}",
+  "linkedFrom": "A so mọ́ ọn láti",
+  "linksTo": "Ó so mọ́",
+  "noLinks": "Kò tíì sí nǹkan.",
+  "connections": "Àwọn ìsopọ̀"
 }

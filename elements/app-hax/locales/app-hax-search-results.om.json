@@ -6,6 +6,9 @@
   "next": "Itti aanu",
   "nextSites": "Marsariitiiwwan itti aanan",
   "viewNextSites": "Marsariitiiwwan itti aanan kaaruuselii keessatti ilaali",
+  "sitesShown": "Marsariitiiwwan agarsiifaman: {count}",
+  "sitesFailed": "Marsariitiiwwan kee fe'amuu hin dandeenye.",
+  "tryAgain": "Irra deebi'ii yaali",
   "noResults": "Bu'aan hin jiru",
   "noResultsCreateNewSite": "Bu'aan hin jiru, Marsariitii haaraa uumi!",
   "noArchivedSites": "Marsariitiiwwan kuufaman hin jiran"

@@ -152,6 +152,8 @@
   "typeForQuickActions": "Napíšte „/“ pre rýchle akcie",
   "addBlockHere": "Pridať sem blok (/)",
   "leaveEditingHint": "Úprava. Tab odsadí text. Ak chcete opustiť oblasť úprav, stlačte Escape a potom Tab.",
+  "blockAdded": "Pridané: {block}",
+  "blocksAdded": "Pridané bloky: {count}",
   "uploadSuccessful": "Nahrávanie bolo úspešné!",
   "cantHandleLinkType": "Ľutujeme, HAX zatiaľ nevie, ako spracovať tento typ odkazu.",
   "pickHowToPresent": "Vyberte, ako zobraziť tento {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Šablóna „{title}“ uložená s 1 súborom ({where})",
   "templateSavedInWithFiles": "Šablóna „{title}“ uložená, počet súborov: {count} ({where})",
   "templateSavedInWithoutFiles": "Šablóna „{title}“ uložená ({where}), ale bez súborov: {message}",
-  "uploadTooLarge": "súbor má {size} MB a táto stránka prijíma súbory do {max} MB"
+  "uploadTooLarge": "súbor má {size} MB a táto stránka prijíma súbory do {max} MB",
+  "whatShouldHappenWithImages": "Čo sa má stať s týmito obrázkami?",
+  "imagesDropCancelled": "Obrázky sa nahrali do súborov webu, ale neumiestnili sa na stránku.",
+  "noBlocksMatch": "Textu „{text}“ nezodpovedajú žiadne bloky",
+  "blocksShown": "Zobrazené bloky: {count}",
+  "openFolderTitle": "Otvoriť priečinok",
+  "openFolder": "Otvoriť priečinok {name}",
+  "folderEmpty": "Tento priečinok je prázdny. Pretiahnite súbory vyššie a nahrajte ich sem.",
+  "folderFiles": "Súbory: {n}",
+  "uploadToFolder": "Nahrať do priečinka"
 }

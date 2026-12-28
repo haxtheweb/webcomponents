@@ -36,5 +36,9 @@
   "close": "Xir",
   "levelInfo": "Macluumaad",
   "levelWarn": "Digniin",
-  "levelError": "Khalad"
+  "levelError": "Khalad",
+  "leaveTitle": "Ma baxaysaa iyadoo isbeddello aan la kaydin?",
+  "leaveText": "Waxa aad shaashaddan ka beddeshay lama kaydin.",
+  "stay": "Joog",
+  "discardAndLeave": "Iska tuur isbeddellada"
 }

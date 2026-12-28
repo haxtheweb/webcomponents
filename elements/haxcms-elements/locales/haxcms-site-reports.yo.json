@@ -19,5 +19,7 @@
   "noScreen": "Ojú-ìbojú yìí kò tíì wà.",
   "scannedKept": "A ṣàyẹ̀wò ojú-ìwé {pages} nínú aṣàwákiri rẹ {when}. A kò fi ìròyìn yìí pamọ́; káàdì ojú-òpó rẹ ń pa àyẹ̀wò ojú-ìwé rẹ̀ mọ́.",
   "scannedOneKept": "A ṣàyẹ̀wò ojú-ìwé 1 nínú aṣàwákiri rẹ {when}. A kò fi ìròyìn yìí pamọ́; káàdì ojú-òpó rẹ ń pa àyẹ̀wò ojú-ìwé rẹ̀ mọ́.",
-  "pageCheckTotals": "Àyẹ̀wò àwọn ojú-ìwé wọ̀nyí, tí káàdì ojú-òpó rẹ ń kà: {fix} láti ṣàtúnṣe, {check} láti ṣàyẹ̀wò"
+  "pageCheckTotals": "Àyẹ̀wò àwọn ojú-ìwé wọ̀nyí, tí káàdì ojú-òpó rẹ ń kà: {fix} láti ṣàtúnṣe, {check} láti ṣàyẹ̀wò",
+  "scannedSaved": "A ṣàyẹ̀wò ojú-ìwé {pages} nínú aṣàwákiri rẹ {when}. A fi àpapọ̀ pamọ́ sínú àwọn àyẹ̀wò àtẹ̀yìnwá ojú-òpó yìí.",
+  "scannedOneSaved": "A ṣàyẹ̀wò ojú-ìwé 1 nínú aṣàwákiri rẹ {when}. A fi àpapọ̀ pamọ́ sínú àwọn àyẹ̀wò àtẹ̀yìnwá ojú-òpó yìí."
 }

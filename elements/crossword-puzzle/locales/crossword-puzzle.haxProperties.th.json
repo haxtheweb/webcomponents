@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "ชื่อเรื่อง",
-        "description": "ชื่อเรื่องหรือคำถามที่แสดงเหนืออักษรไขว้"
+        "description": "ชื่อเรื่องหรือคำถามที่แสดงเหนืออักษรไขว้",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "คำ",
-        "description": "แต่ละคำและคำใบ้ ตารางสร้างจากรายการนี้: คำที่ยาวที่สุดวางก่อน และคำอื่นตัดผ่านที่ตัวอักษรร่วมกัน"
+        "description": "แต่ละคำและคำใบ้ ตารางสร้างจากรายการนี้: คำที่ยาวที่สุดวางก่อน และคำอื่นตัดผ่านที่ตัวอักษรร่วมกัน",
+        "properties": [
+          {
+            "title": "คำ",
+            "description": "คำตอบ ช่องว่างและเครื่องหมายวรรคตอนจะไม่อยู่ในตาราง",
+            "property": "label"
+          },
+          {
+            "title": "คำใบ้",
+            "description": "ข้อความที่ผู้เรียนอ่านเพื่อคิดหาคำตอบ",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "จำนวนครั้งที่พยายาม",
-        "description": "จำนวนครั้งที่ผู้เรียนตรวจคำตอบได้ 0 หมายถึงไม่จำกัด"
+        "description": "จำนวนครั้งที่ผู้เรียนตรวจคำตอบได้ 0 หมายถึงไม่จำกัด",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "สีเน้น",
-        "description": "สีเสริมสำหรับชิปส่วนหัว คำที่ใช้งานอยู่ และปุ่มดำเนินการ"
+        "description": "สีเสริมสำหรับชิปส่วนหัว คำที่ใช้งานอยู่ และปุ่มดำเนินการ",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "ยุบได้",
-        "description": "แสดงอักษรไขว้นี้เป็นแถวที่เปิดและปิดได้ การเปิดหนึ่งข้อจะปิดคำถามแบบยุบได้อื่นที่อยู่ข้างกัน"
+        "description": "แสดงอักษรไขว้นี้เป็นแถวที่เปิดและปิดได้ การเปิดหนึ่งข้อจะปิดคำถามแบบยุบได้อื่นที่อยู่ข้างกัน",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "เริ่มแบบยุบ",
-        "description": "เมื่อยุบได้ ให้เริ่มเป็นแถวปิดที่แสดงเฉพาะชื่อเรื่องและสถานะ"
+        "description": "เมื่อยุบได้ ให้เริ่มเป็นแถวปิดที่แสดงเฉพาะชื่อเรื่องและสถานะ",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "รูปแบบการให้คะแนน",
-        "description": "OER Schema: รูปแบบการให้คะแนนสำหรับการประเมินนี้ (เช่น คะแนน เกรดตัวอักษร เปอร์เซ็นต์ การทำเสร็จ)"
+        "description": "OER Schema: รูปแบบการให้คะแนนสำหรับการประเมินนี้ (เช่น คะแนน เกรดตัวอักษร เปอร์เซ็นต์ การทำเสร็จ)",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "วัตถุประสงค์การเรียนรู้",
-        "description": "OER Schema: วัตถุประสงค์การเรียนรู้ที่เกี่ยวข้องกับการประเมินนี้"
+        "description": "OER Schema: วัตถุประสงค์การเรียนรู้ที่เกี่ยวข้องกับการประเมินนี้",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ชื่อแบบทดสอบ",
-        "description": "ชื่อแบบทดสอบที่ใช้ระบุตัวตนแบบ xAPI ในระบบวิเคราะห์ข้อมูล"
+        "description": "ชื่อแบบทดสอบที่ใช้ระบุตัวตนแบบ xAPI ในระบบวิเคราะห์ข้อมูล",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "รายวิชา",
-        "description": "OER Schema: รายวิชาที่การประเมินนี้มุ่งหมาย"
+        "description": "OER Schema: รายวิชาที่การประเมินนี้มุ่งหมาย",
+        "property": "forCourse"
       }
     ]
   }

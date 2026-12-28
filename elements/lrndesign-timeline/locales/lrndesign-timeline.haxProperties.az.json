@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Xronologiya başlığı",
-        "description": "Zaman xətti üçün başlıq."
+        "description": "Zaman xətti üçün başlıq.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Zaman xəttinin təsviri",
-        "description": "Zaman xəttini təsvir edən istəyə bağlı mətn."
+        "description": "Zaman xəttini təsvir edən istəyə bağlı mətn.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Zaman xəttinin hadisələri",
-        "description": "Zaman xəttindəki hadisələr"
+        "description": "Zaman xəttindəki hadisələr",
+        "properties": [
+          {
+            "title": "Hadisənin başlığı",
+            "description": "Hadisə üçün başlıq.",
+            "property": "heading"
+          },
+          {
+            "title": "Hadisənin təfərrüatları",
+            "description": "Hadisə barədə təfərrüatları olan əsas mətn.",
+            "property": "details"
+          },
+          {
+            "title": "Hadisənin şəkli",
+            "description": "Şəklin yolu.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Hadisə şəklinin alt mətni",
+            "description": "Şəklin alt mətni (əlçatanlıq üçün).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Vurğu rəngi",
-        "description": "İxtiyari vurğu rəngi."
+        "description": "İxtiyari vurğu rəngi.",
+        "property": "accentColor"
       }
     ]
   }

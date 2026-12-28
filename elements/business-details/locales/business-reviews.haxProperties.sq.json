@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Vlerësimet e biznesit",
+    "description": "Çfarë thanë klientët, krah për krah, me një lidhje te të gjitha vlerësimet tuaja. Ndjek bllokun Të dhënat e biznesit."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titulli",
+        "description": "Shfaqet mbi vlerësimet.",
+        "property": "heading"
+      }
+    ]
+  }
+}

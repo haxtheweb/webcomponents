@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Lucalità di l’impresa",
+    "description": "L’indirizzu, un ligame d’itinerariu è una carta. Seguita u bloccu Dettagli di l’impresa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titulu",
+        "description": "Mustratu sopra à l’indirizzu.",
+        "property": "heading"
+      },
+      {
+        "title": "Ùn mustrà micca a carta",
+        "description": "Mustrà solu l’indirizzu è l’itinerariu.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

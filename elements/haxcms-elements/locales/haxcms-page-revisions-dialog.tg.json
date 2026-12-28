@@ -149,5 +149,10 @@
   "yesterday": "Дирӯз",
   "restoreRecordedMessage": "Таҳрири саҳифа барқарор шуд: {title}, версияи {when}",
   "savedWithOtherPages": "Якҷоя бо тағйироти саҳифаҳои дигар захира шуд",
-  "pageNotInSite": "Саҳифае, ки дигар дар сомона нест"
+  "pageNotInSite": "Саҳифае, ки дигар дар сомона нест",
+  "opFile": "Тағйири файл",
+  "addedWordsOne": "+1 калима",
+  "removedWordsOne": "−1 калима",
+  "addedLinesOne": "+1 сатр",
+  "removedLinesOne": "−1 сатр"
 }

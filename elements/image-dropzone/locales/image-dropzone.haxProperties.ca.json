@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imatge",
-        "description": "La imatge on els alumnes col·loquen les etiquetes."
+        "description": "La imatge on els alumnes col·loquen les etiquetes.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Text alternatiu",
-        "description": "Descriu la imatge per a les persones que no la poden veure. No reveleu on van les etiquetes."
+        "description": "Descriu la imatge per a les persones que no la poden veure. No reveleu on van les etiquetes.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Títol de la imatge",
-        "description": "Un títol breu visible per a la imatge, que es mostra a sobre."
+        "description": "Un títol breu visible per a la imatge, que es mostra a sobre.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pregunta",
-        "description": "Què se'ls demana als alumnes que facin amb les etiquetes."
+        "description": "Què se'ls demana als alumnes que facin amb les etiquetes.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etiquetes i zones",
-        "description": "Cada element és una etiqueta que els alumnes poden col·locar. Dona un nom de zona a una etiqueta per posar-ne la zona a la imatge; una etiqueta sense nom de zona és una sobrant que no va enlloc. Els nombres de zona són percentatges de la imatge."
+        "description": "Cada element és una etiqueta que els alumnes poden col·locar. Dona un nom de zona a una etiqueta per posar-ne la zona a la imatge; una etiqueta sense nom de zona és una sobrant que no va enlloc. Els nombres de zona són percentatges de la imatge.",
+        "properties": [
+          {
+            "title": "Etiqueta",
+            "description": "El text que col·loca l'alumnat.",
+            "property": "label"
+          },
+          {
+            "title": "Nom de la zona",
+            "description": "Com anomenen els lectors de pantalla la zona d'aquesta etiqueta, per exemple Franja superior. Descriu on és, no què hi va. Deixa-ho buit per a una etiqueta extra.",
+            "property": "zone"
+          },
+          {
+            "title": "Esquerra (%)",
+            "description": "Distància de la zona des de la vora esquerra de la imatge.",
+            "property": "x"
+          },
+          {
+            "title": "Part superior (%)",
+            "description": "Distància de la zona des de la vora superior de la imatge.",
+            "property": "y"
+          },
+          {
+            "title": "Amplada (%)",
+            "description": "Amplada de la zona.",
+            "property": "width"
+          },
+          {
+            "title": "Alçada (%)",
+            "description": "Alçada de la zona.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Peu",
-        "description": "Peu opcional que es mostra sota la imatge."
+        "description": "Peu opcional que es mostra sota la imatge.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Intents",
-        "description": "Quantes vegades pot comprovar un alumne. 0 vol dir il·limitades."
+        "description": "Quantes vegades pot comprovar un alumne. 0 vol dir il·limitades.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Barreja les etiquetes",
-        "description": "Mostra les etiquetes en un ordre diferent a cada visita."
+        "description": "Mostra les etiquetes en un ordre diferent a cada visita.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Plegable",
-        "description": "Mostra aquesta pregunta com una fila que s'obre i es tanca. En obrir-ne una es tanquen les altres preguntes plegables del costat."
+        "description": "Mostra aquesta pregunta com una fila que s'obre i es tanca. En obrir-ne una es tanquen les altres preguntes plegables del costat.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Comença plegat",
-        "description": "Si és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat."
+        "description": "Si és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de qualificació",
-        "description": "OER Schema: format de qualificació d'aquesta avaluació (p. ex. punts, lletra, percentatge, compleció)."
+        "description": "OER Schema: format de qualificació d'aquesta avaluació (p. ex. punts, lletra, percentatge, compleció).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objectiu d'aprenentatge",
-        "description": "OER Schema: objectiu d'aprenentatge associat a aquesta avaluació."
+        "description": "OER Schema: objectiu d'aprenentatge associat a aquesta avaluació.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nom del qüestionari",
-        "description": "Nom del qüestionari utilitzat per a la identificació xAPI en sistemes d'analítica."
+        "description": "Nom del qüestionari utilitzat per a la identificació xAPI en sistemes d'analítica.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curs",
-        "description": "OER Schema: curs al qual està destinada aquesta avaluació."
+        "description": "OER Schema: curs al qual està destinada aquesta avaluació.",
+        "property": "forCourse"
       }
     ]
   }

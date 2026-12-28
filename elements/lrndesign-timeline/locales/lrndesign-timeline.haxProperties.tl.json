@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Pamagat ng timeline",
-        "description": "Isang pamagat para sa timeline."
+        "description": "Isang pamagat para sa timeline.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Paglalarawan ng Timeline",
-        "description": "Opsyonal na tekstong naglalarawan sa timeline."
+        "description": "Opsyonal na tekstong naglalarawan sa timeline.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Mga Pangyayari sa Timeline",
-        "description": "Ang mga kaganapan sa timeline"
+        "description": "Ang mga kaganapan sa timeline",
+        "properties": [
+          {
+            "title": "Heading ng kaganapan",
+            "description": "Ang heading para sa kaganapan.",
+            "property": "heading"
+          },
+          {
+            "title": "Mga detalye ng kaganapan",
+            "description": "Ang pangunahing teksto na may mga detalye ng kaganapan.",
+            "property": "details"
+          },
+          {
+            "title": "Larawan ng kaganapan",
+            "description": "Ang path ng larawan.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alt text ng larawan ng kaganapan",
+            "description": "Ang alt text ng larawan (para sa pagiging naa-access).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Accent na Kulay",
-        "description": "Opsyonal na accent na kulay."
+        "description": "Opsyonal na accent na kulay.",
+        "property": "accentColor"
       }
     ]
   }

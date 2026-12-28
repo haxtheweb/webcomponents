@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Bu brauzeriň {title} üçin saklan düzedişleri aýrylar. Ýatda saklanan sahypa öňküsi ýaly galýar.",
   "keptEditsDiscarded": "{title} üçin ýatda saklanmadyk düzedişler taşlandy",
   "pageNotSaved": "Bu sahypa ýatda saklanmady: serwer ony ýatda saklap bilmedi. Düzedişleriňiz bu brauzerde saklanýar.",
-  "pageNotSavedReason": "Bu sahypa ýatda saklanmady: {reason} Düzedişleriňiz bu brauzerde saklanýar."
+  "pageNotSavedReason": "Bu sahypa ýatda saklanmady: {reason} Düzedişleriňiz bu brauzerde saklanýar.",
+  "createdPages": "{count} sahypa döredildi",
+  "pageMovedUp": "Sahypa ýokary geçirildi",
+  "pageMovedDown": "Sahypa aşak geçirildi",
+  "pageMovedIn": "Sahypa bir dereje içerik geçirildi",
+  "pageMovedOut": "Sahypa bir dereje daşyna geçirildi",
+  "pageMoved": "Sahypa geçirildi",
+  "regionsNotShown": "{theme} şu sebitleri görkezmeýär: {regions}. Olardaky zatlar saklanýar we şol sebitleri bar temada ýene görünýär.",
+  "seeRegions": "Sebitleri gör"
 }

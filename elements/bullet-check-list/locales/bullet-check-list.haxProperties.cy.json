@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Teitl",
-        "description": "Enw'r rhestr. Fe'i darllenir yn uchel fel label y grŵp o flychau ticio."
+        "description": "Enw'r rhestr. Fe'i darllenir yn uchel fel label y grŵp o flychau ticio.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Eitemau",
-        "description": "Mae pob eitem yn flwch ticio. Ni all darllenwyr newid eitemau sydd wedi'u ticio neu eu hanalluogi."
+        "description": "Mae pob eitem yn flwch ticio. Ni all darllenwyr newid eitemau sydd wedi'u ticio neu eu hanalluogi.",
+        "properties": [
+          {
+            "title": "Label",
+            "property": "label"
+          },
+          {
+            "title": "Wedi'i dicio eisoes",
+            "description": "Dangosir fel wedi'i gwblhau ac wedi'i gloi.",
+            "property": "checked"
+          },
+          {
+            "title": "Wedi'i analluogi",
+            "description": "Dangosir ond does dim modd i ddarllenwyr ei newid.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Wedi'i rhifo",
-        "description": "Dangos rhestr wedi'i rhifo yn lle rhestr bwledi."
+        "description": "Dangos rhestr wedi'i rhifo yn lle rhestr bwledi.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Statws",
         "description": "Yn newid y lliwiau i gyd-fynd â stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Cadarnhad",
           "warning": "Rhybudd",
           "stop": "Stop"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID storio",
-        "description": "ID unigryw a ddefnyddir i gofio cynnydd darllenwyr ar eu dyfais. Caiff ei gynhyrchu'n awtomatig; newidiwch ef dim ond i rannu cynnydd rhwng rhestrau neu i ddechrau o'r newydd."
+        "description": "ID unigryw a ddefnyddir i gofio cynnydd darllenwyr ar eu dyfais. Caiff ei gynhyrchu'n awtomatig; newidiwch ef dim ond i rannu cynnydd rhwng rhestrau neu i ddechrau o'r newydd.",
+        "property": "storageId"
       }
     ]
   }

@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "A ga-ewepụ ndezi ihe nchọgharị a debere maka {title}. Ibe echekwara na-anọgide ka ọ dị.",
   "keptEditsDiscarded": "Atụfuola ndezi echekwaghị nke {title}",
   "pageNotSaved": "Echekwaghị ibe a: sava enweghị ike ichekwa ya. A na-edebe ndezi gị n'ihe nchọgharị a.",
-  "pageNotSavedReason": "Echekwaghị ibe a: {reason} A na-edebe ndezi gị n'ihe nchọgharị a."
+  "pageNotSavedReason": "Echekwaghị ibe a: {reason} A na-edebe ndezi gị n'ihe nchọgharị a.",
+  "createdPages": "Emepụtara ibe {count}",
+  "pageMovedUp": "Ebugoro ibe elu",
+  "pageMovedDown": "Ebudara ibe ala",
+  "pageMovedIn": "Ebubara ibe n'ime otu ọkwa",
+  "pageMovedOut": "Ebupụtara ibe otu ọkwa",
+  "pageMoved": "Ebugharịrị ibe",
+  "regionsNotShown": "{theme} anaghị egosi mpaghara ndị a: {regions}. Edebere ihe dị n'ime ha, ọ ga-apụtakwa ọzọ n'isiokwu nwere ha.",
+  "seeRegions": "Hụ mpaghara"
 }

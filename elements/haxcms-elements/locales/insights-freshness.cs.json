@@ -87,5 +87,13 @@
   "remindersText": "Připomínky pro stránky, na které se nesáhlo {days} dní.",
   "remindersTextYear": "Připomínky pro stránky, na které se nesáhlo rok.",
   "timelineDatesHint": "Podle data vytvoření a poslední změny každé stránky",
-  "noDatedChanges": "Zatím žádné datované změny"
+  "noDatedChanges": "Zatím žádné datované změny",
+  "needsServer": "Vyžaduje server",
+  "remindersHelp": "Zvonek na pracovní ploše vás upozorní, když publikované stránky nebyly takto dlouho uloženy.",
+  "remindLabel": "Připomínat stránky neuložené po dobu",
+  "remindOff": "Nikdy",
+  "remind90": "3 měsíce",
+  "remind180": "6 měsíců",
+  "remind365": "Jeden rok",
+  "remind730": "2 roky"
 }

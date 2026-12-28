@@ -188,5 +188,7 @@
   "selectedOnSave": "انتخاب‌شده، هنگام ذخیره اعمال می‌شود",
   "nothingAtAddressBefore": "هیچ سایت یا صفحه‌ای وجود ندارد در",
   "nothingAtAddressAfter": ". ممکن است اشتباه تایپ شده باشد یا سایت بایگانی شده باشد. سایت‌های شما در زیر هستند.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "تغییر نشانی یک سایت…",
+  "changeASiteAddressName": "تغییر نشانی یک سایت"
 }

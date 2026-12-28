@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ngā hāora pakihi",
+    "description": "Mēnā kei te tuwhera ināianei, me te wiki. E whai ana i te paraka Taipitopito pakihi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Upoko",
+        "description": "Ka whakaaturia i runga ake i ngā hāora.",
+        "property": "heading"
+      },
+      {
+        "title": "Ko te tuwhera, te kati rānei ināianei anake",
+        "description": "Waiho te wiki ki waho.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

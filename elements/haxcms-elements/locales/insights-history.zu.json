@@ -1,0 +1,11 @@
+{
+  "noScans": "Azikho izikena ezilondoloziwe okwamanje. Skena isayithi lonke ukuze ulondoloze esokuqala.",
+  "oneScan": "Isikena sokuqala silondolozwe {date}. Izinguquko zivela ngemva kwesikena sangolunye usuku.",
+  "since": "kusukela {date}",
+  "noChange": "Alukho ushintsho",
+  "better": "kungcono",
+  "worse": "kubi kakhudlwana",
+  "table": "Zonke izikena ezilondoloziwe",
+  "tableRecent": "Izikena ezilondoloziwe zokugcina ezingu-{n}",
+  "date": "Usuku"
+}

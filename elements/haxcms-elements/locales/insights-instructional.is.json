@@ -59,8 +59,20 @@
   "showFewer": "Sýna færri",
   "comingSoon": "Væntanlegt",
   "thresholds": "Viðmiðunarmörk",
-  "thresholdsTitle": "Viðmiðunarmörk eru föst í bili.",
+  "thresholdsTitle": "Hvað telst of langt, of rýrt eða of gamalt",
   "thresholdsInUse": "Textaveggur hefur fleiri en {perHeading} málsgreinar á hverja fyrirsögn; löng síða hefur {longPage} eða fleiri málsgreinar; rýr síða hefur færri en {thinWords} orð.",
   "thresholdsBody": "Hægt verður að stilla þau fyrir hvern vef.",
-  "noWeeks": "Engir hlutar eru nefndir sem vikur."
+  "noWeeks": "Engir hlutar eru nefndir sem vikur.",
+  "needsServer": "Þarfnast þjóns",
+  "changeThresholds": "Breyta",
+  "perHeadingLabel": "Málsgreinar á hverja fyrirsögn",
+  "perHeadingHelp": "Fleiri en þetta er textaveggur",
+  "longPageLabel": "Málsgreinar á langri síðu",
+  "longPageHelp": "Þetta margar eða fleiri",
+  "thinLabel": "Orð á rýrri síðu",
+  "thinHelp": "Færri en þetta",
+  "oldLabel": "Ár þar til síða telst gömul",
+  "oldHelp": "Notað í Ferskleika",
+  "veryOldLabel": "Ár þar til síða telst mjög gömul",
+  "veryOldHelp": "Ekki fyrr en gömul"
 }

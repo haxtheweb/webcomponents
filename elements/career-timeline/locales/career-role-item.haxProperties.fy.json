@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Titel"
+        "title": "Titel",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Begjindatum"
+        "title": "Begjindatum",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Eindatum (opsjoneel)"
+        "title": "Eindatum (opsjoneel)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Byhearrende feardichheden",
-        "description": "Selektearje de knop + om feardichheden ta te foegjen"
+        "description": "Selektearje de knop + om feardichheden ta te foegjen",
+        "properties": [
+          {
+            "title": "Feardichheid",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

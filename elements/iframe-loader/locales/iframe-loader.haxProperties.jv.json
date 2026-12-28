@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL Sumber Daya",
-        "description": "Alamat kaca web sing arep disematake."
+        "description": "Alamat kaca web sing arep disematake.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Dhuwur",
-        "description": "Dhuwure kaca sing disematake."
+        "description": "Dhuwure kaca sing disematake.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Amba",
-        "description": "Ambane kaca sing disematake."
+        "description": "Ambane kaca sing disematake.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Berkas pemasok lab",
+        "description": "Kanggo lab browser: berkas pemasok, yaiku alamat sing dipungkasi /.well-known/lab-supplier.json. Banjur gunakake Priksa lab ing blok kanggo milih siji. Murid ndeleng apa sing dibutuhake lab lan miwiti dhewe.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Diisi nalika sampeyan milih lab ing blok.",
+        "property": "lab"
+      },
+      {
+        "title": "Versi lab",
+        "description": "Tetepake lab ing siji versi, kayata 1.2.0. Kosongake kanggo versi saiki.",
+        "property": "version"
+      },
+      {
         "title": "Idini formulir",
-        "description": "Idini kaca sing ditempelake ngirim formulir."
+        "description": "Idini kaca sing ditempelake ngirim formulir.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Idini pop-up",
-        "description": "Idini kaca sing ditempelake mbukak pop-up lan tab anyar."
+        "description": "Idini kaca sing ditempelake mbukak pop-up lan tab anyar.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Idini dialog",
-        "description": "Idini kaca sing ditempelake nampilake dialog peringatan, konfirmasi lan cetak."
+        "description": "Idini kaca sing ditempelake nampilake dialog peringatan, konfirmasi lan cetak.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Idini undhuhan",
-        "description": "Idini kaca sing ditempelake ngundhuh berkas."
+        "description": "Idini kaca sing ditempelake ngundhuh berkas.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Idini aplikasi ing komputer iki",
-        "description": "Idini kaca sing ditempelake njaluk akses menyang aplikasi ing komputer utawa jaringan pengunjung dhewe, kayata AI lokal. Browser takon marang pengunjung dhisik."
+        "description": "Idini kaca sing ditempelake njaluk akses menyang aplikasi ing komputer utawa jaringan pengunjung dhewe, kayata AI lokal. Browser takon marang pengunjung dhisik.",
+        "property": "localNetwork"
       }
     ]
   }

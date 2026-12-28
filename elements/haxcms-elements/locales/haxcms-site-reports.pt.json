@@ -19,5 +19,7 @@
   "noScreen": "Esta tela ainda não está disponível.",
   "scannedKept": "{pages} páginas verificadas no seu navegador {when}. Este relatório não é guardado; o cartão do seu site mantém a verificação de páginas.",
   "scannedOneKept": "1 página verificada no seu navegador {when}. Este relatório não é guardado; o cartão do seu site mantém a verificação de páginas.",
-  "pageCheckTotals": "Verificação destas páginas, contada no cartão do seu site: {fix} para corrigir, {check} para revisar"
+  "pageCheckTotals": "Verificação destas páginas, contada no cartão do seu site: {fix} para corrigir, {check} para revisar",
+  "scannedSaved": "{pages} páginas analisadas no seu navegador {when}. Os totais são salvos nas análises anteriores deste site.",
+  "scannedOneSaved": "1 página analisada no seu navegador {when}. Os totais são salvos nas análises anteriores deste site."
 }

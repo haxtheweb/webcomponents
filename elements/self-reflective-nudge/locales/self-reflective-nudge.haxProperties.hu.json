@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Beviteli típus",
         "description": "Hogyan jelzi a tanuló, hogy áll. Mindkettő 0–4 skálát használ (jegy: F=0, D=1, C=2, B=3, A=4; hangulat: nagyon rossz=0 – nagyszerű=4).",
         "options": {
           "grade": "Betűjegy",
           "mood": "Hangulat"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Kérdés",
-        "description": "A tanulónak szánt kérdés. Hagyja üresen a beviteli típus alapértelmezett kérdésének használatához."
+        "description": "A tanulónak szánt kérdés. Hagyja üresen a beviteli típus alapértelmezett kérdésének használatához.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Buzdítások",
-        "description": "A válaszok egy tartományához megjelenő visszajelzés. Az első egyező tartományt használja a rendszer."
+        "description": "A válaszok egy tartományához megjelenő visszajelzés. Az első egyező tartományt használja a rendszer.",
+        "properties": [
+          {
+            "title": "Minimális érték",
+            "description": "A legalacsonyabb válasz (0 és 4 között), amelyre ez az ösztönzés vonatkozik. Ha nincs alsó határ, hagyja üresen.",
+            "property": "minValue"
+          },
+          {
+            "title": "Maximális érték",
+            "description": "A legmagasabb válasz (0 és 4 között), amelyre ez az ösztönzés vonatkozik. Ha nincs felső határ, hagyja üresen.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Ösztönzés",
+            "description": "A tanulónak megjelenő visszajelzés vagy javaslat.",
+            "property": "nudge"
+          },
+          {
+            "title": "Hivatkozás",
+            "description": "Nem kötelező átnézendő oldal, például node/15 vagy teljes URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

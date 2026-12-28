@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Fyrirsögn leiðangurs"
+        "title": "Fyrirsögn leiðangurs",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Leiðangur",
-        "description": "Textinn á upphafsskjánum. Segðu leikmanninum til hvers ferðin er."
+        "description": "Textinn á upphafsskjánum. Segðu leikmanninum til hvers ferðin er.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Hugtök",
-        "description": "Hvert hugtak er reitur á kortinu."
+        "description": "Hvert hugtak er reitur á kortinu.",
+        "properties": [
+          {
+            "title": "Nafn",
+            "property": "label"
+          },
+          {
+            "title": "Stafir á reit",
+            "description": "Allt að 3 stafir á reitnum. Skildu eftir autt til að nota fyrsta stafinn.",
+            "property": "glyph"
+          },
+          {
+            "title": "Stutt setning sem birtist eftir að það finnst",
+            "property": "link"
+          },
+          {
+            "title": "Hvað það er",
+            "description": "Ein eða tvær setningar sem birtast þegar persónan snertir það.",
+            "property": "text"
+          },
+          {
+            "title": "Tengill til að fræðast meira",
+            "description": "Valfrjálst. Veffang sem byrjar á https:// eða /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Miðjuheiti",
-        "description": "Hugmyndin sem öll hugtökin mynda saman."
+        "description": "Hugmyndin sem öll hugtökin mynda saman.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Eftir leikinn",
-        "description": "Valfrjálst. Skiptir út reitnum til að afrita fyrirmæli á lokaspjaldinu fyrir þitt eigið efni, til dæmis næsta skref eða tengil."
+        "description": "Valfrjálst. Skiptir út reitnum til að afrita fyrirmæli á lokaspjaldinu fyrir þitt eigið efni, til dæmis næsta skref eða tengil.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Aukahnappar eftir leikinn",
-        "description": "Valfrjálst. Hnappar eða tenglar sem birtast við hlið Spila aftur á lokaspjaldinu."
+        "description": "Valfrjálst. Hnappar eða tenglar sem birtast við hlið Spila aftur á lokaspjaldinu.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Fræ persónu",
-        "description": "Hvaða texti sem er. Sama fræ býr alltaf til sömu persónu. Þetta er sama fræ og HAX-avatarinn notar."
+        "description": "Hvaða texti sem er. Sama fræ býr alltaf til sömu persónu. Þetta er sama fræ og HAX-avatarinn notar.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Nota persónu innskráðs notanda",
-        "description": "Þegar einhver er skráður inn í HAX lítur persónan út eins og hans eigin avatar. Allir aðrir sjá fræið hér að ofan."
+        "description": "Þegar einhver er skráður inn í HAX lítur persónan út eins og hans eigin avatar. Allir aðrir sjá fræið hér að ofan.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hattur persónu",
         "options": {
           "none": "Enginn",
@@ -62,37 +86,38 @@
           "party": "Partý",
           "pirate": "Sjóræningi",
           "watermelon": "Vatnsmelóna"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Lokafyrirsögn"
+        "title": "Lokafyrirsögn",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Lokaskilaboð"
+        "title": "Lokaskilaboð",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Lína fyrir ofan fyrirmælin",
-        "description": "Hafðu tómt til að nota sjálfgefna línu."
+        "description": "Hafðu tómt til að nota sjálfgefna línu.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Fyrirmæli til að afrita",
-        "description": "Birtist á lokaspjaldinu með afritunarhnappi. Hreinsaðu til að fela reitinn."
+        "description": "Birtist á lokaspjaldinu með afritunarhnappi. Hreinsaðu til að fela reitinn.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Heiti leiks",
-        "description": "Nefnir þennan leik í framvinduatburðum og OER Schema-merkingu."
+        "description": "Nefnir þennan leik í framvinduatburðum og OER Schema-merkingu.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Auðkenni leiks",
-        "description": "Valfrjálst. Aðgreinir þennan leik frá öðrum á síðunni í framvinduatburðum."
+        "description": "Valfrjálst. Aðgreinir þennan leik frá öðrum á síðunni í framvinduatburðum.",
+        "property": "gameId"
       }
     ]
   }

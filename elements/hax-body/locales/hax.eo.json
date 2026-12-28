@@ -152,6 +152,8 @@
   "typeForQuickActions": "Tajpu '/' por rapidaj agoj",
   "addBlockHere": "Aldoni blokon ĉi tie (/)",
   "leaveEditingHint": "Redaktado. Tab krommarĝenigas tekston. Por forlasi la redaktan areon, premu Esc, poste Tab.",
+  "blockAdded": "{block} aldonita",
+  "blocksAdded": "Aldonitaj blokoj: {count}",
   "uploadSuccessful": "Alŝuto sukcesis!",
   "cantHandleLinkType": "Bedaŭrinde, HAX ankoraŭ ne scias kiel trakti tiun tipon de ligilo.",
   "pickHowToPresent": "Elektu kiel prezenti ĉi tiun {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Ŝablono \"{title}\" konservita kun 1 dosiero ({where})",
   "templateSavedInWithFiles": "Ŝablono \"{title}\" konservita kun {count} dosieroj ({where})",
   "templateSavedInWithoutFiles": "Ŝablono \"{title}\" konservita ({where}), sed ne ĝiaj dosieroj: {message}",
-  "uploadTooLarge": "la dosiero estas {size} MB, kaj ĉi tiu retejo akceptas dosierojn ĝis {max} MB"
+  "uploadTooLarge": "la dosiero estas {size} MB, kaj ĉi tiu retejo akceptas dosierojn ĝis {max} MB",
+  "whatShouldHappenWithImages": "Kio okazu al ĉi tiuj bildoj?",
+  "imagesDropCancelled": "La bildoj estis alŝutitaj al viaj retejaj dosieroj, sed ne metitaj sur la paĝon.",
+  "noBlocksMatch": "Neniuj blokoj kongruas kun \"{text}\"",
+  "blocksShown": "Montrataj blokoj: {count}",
+  "openFolderTitle": "Malfermi dosierujon",
+  "openFolder": "Malfermi dosierujon {name}",
+  "folderEmpty": "Ĉi tiu dosierujo estas malplena. Faligu dosierojn supre por alŝuti ilin ĉi tien.",
+  "folderFiles": "{n} dosieroj",
+  "uploadToFolder": "Alŝuti al dosierujo"
 }

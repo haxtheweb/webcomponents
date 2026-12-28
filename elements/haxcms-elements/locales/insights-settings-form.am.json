@@ -1,0 +1,9 @@
+{
+  "save": "አስቀምጥ",
+  "saving": "በማስቀመጥ ላይ…",
+  "useDefaults": "ነባሪዎችን ተጠቀም",
+  "saved": "ተቀምጧል",
+  "saveFailed": "እነዚህ ቅንብሮች ሊቀመጡ አልቻሉም።",
+  "wholeNumber": "{label}፦ ከ{min} እስከ {max} ያለ ሙሉ ቁጥር",
+  "daysOption": "{n} ቀናት"
+}

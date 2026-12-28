@@ -6,5 +6,7 @@
   "exitFullScreen": "Esẽ ta'ãnga tuichaveha rehegua",
   "notSupported": "Ojehecha ne navegador ndojejapói ohechauka hag̃ua marandurenda PDF. Ndaipóri problema, ha'e añoite",
   "notSupportedLink": "eikutu ápe emboguejy hag̃ua marandurenda PDF.",
-  "download": "Emboguejy"
+  "download": "Emboguejy",
+  "opensOutside": "Ko PDF ojepe'a ikuatiarogue teépe.",
+  "openPdf": "Eipe'a PDF"
 }

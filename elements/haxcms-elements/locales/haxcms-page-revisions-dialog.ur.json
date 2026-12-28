@@ -149,5 +149,10 @@
   "yesterday": "کل",
   "restoreRecordedMessage": "صفحے کا ورژن بحال ہوا: {title}، {when} والا ورژن",
   "savedWithOtherPages": "دوسرے صفحات کی تبدیلیوں کے ساتھ محفوظ کیا گیا",
-  "pageNotInSite": "ایک صفحہ جو اب سائٹ میں نہیں"
+  "pageNotInSite": "ایک صفحہ جو اب سائٹ میں نہیں",
+  "opFile": "فائل میں تبدیلی",
+  "addedWordsOne": "+1 لفظ",
+  "removedWordsOne": "−1 لفظ",
+  "addedLinesOne": "+1 سطر",
+  "removedLinesOne": "−1 سطر"
 }

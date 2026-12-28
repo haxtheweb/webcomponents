@@ -149,5 +149,10 @@
   "yesterday": "Dün",
   "restoreRecordedMessage": "Sayfa sürümü geri yüklendi: {title}, {when} tarihli sürüm",
   "savedWithOtherPages": "Diğer sayfalardaki değişikliklerle birlikte kaydedildi",
-  "pageNotInSite": "Artık sitede olmayan bir sayfa"
+  "pageNotInSite": "Artık sitede olmayan bir sayfa",
+  "opFile": "Dosya değişikliği",
+  "addedWordsOne": "+1 kelime",
+  "removedWordsOne": "−1 kelime",
+  "addedLinesOne": "+1 satır",
+  "removedLinesOne": "−1 satır"
 }

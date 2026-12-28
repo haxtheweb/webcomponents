@@ -59,5 +59,13 @@
   "titleGeneric": "Pangkalahatan",
   "titleOk": "Mukhang maayos",
   "filesList": "Listahan ng mga file ng site",
-  "inFilesList": "Nasa listahan ng mga file ng site"
+  "inFilesList": "Nasa listahan ng mga file ng site",
+  "rebuilding": "Binubuo muli…",
+  "rebuildDone": "Nabuo muli. {n} pahina ang nagbago.",
+  "rebuildDoneOne": "Nabuo muli. 1 pahina ang nagbago.",
+  "rebuildSame": "Tama na ang listahan ng bawat pahina.",
+  "rebuildFailed": "Hindi mabuo muli ang index.",
+  "minutesNote": "{n} sa {total} video sa YouTube",
+  "minutesNotAsked": "Mga video sa YouTube na hindi pa nahahanap",
+  "noYoutube": "Walang video sa YouTube na hahanapin"
 }

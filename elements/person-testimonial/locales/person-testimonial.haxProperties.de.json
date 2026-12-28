@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Bild",
-        "description": "Ein Bild zum Erfahrungsbericht hinzufügen."
+        "description": "Ein Bild zum Erfahrungsbericht hinzufügen.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Vollständiger Name",
-        "description": "Name der Person, die den Erfahrungsbericht abgibt."
+        "description": "Name der Person, die den Erfahrungsbericht abgibt.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Position oder Berufsbezeichnung",
-        "description": "Position oder Berufsbezeichnung der Person."
+        "description": "Position oder Berufsbezeichnung der Person.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Zitat",
-        "description": "Zitat der Person, die den Erfahrungsbericht verfasst hat."
+        "description": "Zitat der Person, die den Erfahrungsbericht verfasst hat.",
+        "slot": ""
+      },
+      {
+        "title": "Sterne",
+        "description": "Vergebene Sterne der Person, von 1 bis 5. Leer lassen für keine.",
+        "property": "rating"
+      },
+      {
+        "title": "Woher es stammt",
+        "description": "Die Website oder Zeitung, aus der das Zitat stammt.",
+        "property": "source"
+      },
+      {
+        "title": "Link zum Original",
+        "description": "Adresse, unter der das Zitat zuerst veröffentlicht wurde.",
+        "property": "link"
       }
     ]
   }

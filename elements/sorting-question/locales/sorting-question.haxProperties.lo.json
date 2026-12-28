@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "ຄຳຖາມ",
-        "description": "ຫົວຂໍ້ຄຳຖາມ."
+        "description": "ຫົວຂໍ້ຄຳຖາມ.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "ການຈັດວາງ",
         "description": "ລາຍການ: ຄຳຕອບຊ້ອນກັນເປັນແຖວ. ບັດຮູບພາບ: ແຖວບັດທີ່ຂຶ້ນແຖວໃໝ່ໄດ້, ແຕ່ລະບັດມີຮູບພາບຂອງມັນ ແລະ ປຸ່ມຍ້າຍໄປກ່ອນ / ຫຼັງ.",
         "options": {
           "": "ລາຍການ",
           "cards": "ບັດຮູບພາບ"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "ຄຳຕອບ",
-        "description": "ລຳດັບຄຳຕອບກຳນົດລຳດັບທີ່ຖືກຕ້ອງ."
+        "description": "ລຳດັບຄຳຕອບກຳນົດລຳດັບທີ່ຖືກຕ້ອງ.",
+        "properties": [
+          {
+            "title": "ຄຳຕອບ",
+            "property": "label"
+          },
+          {
+            "title": "ຮູບພາບ",
+            "description": "ຮູບພາບທີ່ສະແດງພ້ອມກັບຄຳຕອບນີ້.",
+            "property": "image"
+          },
+          {
+            "title": "ຂໍ້ຄວາມ alt ຂອງຮູບພາບ",
+            "description": "ຂໍ້ຄວາມທົດແທນສຳລັບຮູບພາບ.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ພັບໄດ້",
-        "description": "ສະແດງຄຳຖາມນີ້ເປັນແຖວທີ່ເປີດແລະປິດໄດ້. ການເປີດໜຶ່ງຄຳຖາມຈະປິດຄຳຖາມທີ່ພັບໄດ້ອື່ນໆທີ່ຢູ່ຂ້າງກັນ."
+        "description": "ສະແດງຄຳຖາມນີ້ເປັນແຖວທີ່ເປີດແລະປິດໄດ້. ການເປີດໜຶ່ງຄຳຖາມຈະປິດຄຳຖາມທີ່ພັບໄດ້ອື່ນໆທີ່ຢູ່ຂ້າງກັນ.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ເລີ່ມແບບພັບໄວ້",
-        "description": "ເມື່ອພັບໄດ້, ຈະເລີ່ມເປັນແຖວທີ່ປິດ ເຊິ່ງສະແດງສະເພາະຄຳຖາມແລະສະຖານະຂອງມັນ."
+        "description": "ເມື່ອພັບໄດ້, ຈະເລີ່ມເປັນແຖວທີ່ປິດ ເຊິ່ງສະແດງສະເພາະຄຳຖາມແລະສະຖານະຂອງມັນ.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "ຮູບແບບການໃຫ້ຄະແນນ",
-        "description": "OER Schema: ຮູບແບບການໃຫ້ຄະແນນສຳລັບການປະເມີນນີ້ (ເຊັ່ນ: ຄະແນນ, ເກຣດຕົວອັກສອນ, ເປີເຊັນ, ການສຳເລັດ)."
+        "description": "OER Schema: ຮູບແບບການໃຫ້ຄະແນນສຳລັບການປະເມີນນີ້ (ເຊັ່ນ: ຄະແນນ, ເກຣດຕົວອັກສອນ, ເປີເຊັນ, ການສຳເລັດ).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "ຈຸດປະສົງການຮຽນຮູ້",
-        "description": "OER Schema: ຈຸດປະສົງການຮຽນຮູ້ທີ່ກ່ຽວຂ້ອງກັບການປະເມີນນີ້."
+        "description": "OER Schema: ຈຸດປະສົງການຮຽນຮູ້ທີ່ກ່ຽວຂ້ອງກັບການປະເມີນນີ້.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ຊື່ແບບທົດສອບ",
-        "description": "ຊື່ແບບທົດສອບທີ່ໃຊ້ລະບຸ xAPI ໃນລະບົບວິເຄາະ."
+        "description": "ຊື່ແບບທົດສອບທີ່ໃຊ້ລະບຸ xAPI ໃນລະບົບວິເຄາະ.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ວິຊາຮຽນ",
-        "description": "OER Schema: ວິຊາຮຽນທີ່ການປະເມີນນີ້ມີໄວ້ສຳລັບ."
+        "description": "OER Schema: ວິຊາຮຽນທີ່ການປະເມີນນີ້ມີໄວ້ສຳລັບ.",
+        "property": "forCourse"
       }
     ]
   }

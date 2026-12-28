@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Vraag vir gebruikers. Merk losteikens en lys dan antwoorde tot by die volgende teiken."
+        "description": "Vraag vir gebruikers. Merk losteikens en lys dan antwoorde tot by die volgende teiken.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Antwoorde"
+        "title": "Antwoorde",
+        "properties": [
+          {
+            "title": "Teiken",
+            "property": "correct"
+          },
+          {
+            "title": "Etiket",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Opvoubaar",
-        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. As een oopgemaak word, word die ander opvoubare vrae daarnaas toegemaak."
+        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. As een oopgemaak word, word die ander opvoubare vrae daarnaas toegemaak.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Begin ingevou",
-        "description": "Wanneer opvouubaar, begin as 'n toe ry wat net die vraag en sy status wys."
+        "description": "Wanneer opvouubaar, begin as 'n toe ry wat net die vraag en sy status wys.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Nasienformaat",
-        "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persentasie, voltooiing)."
+        "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persentasie, voltooiing).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leeruitkoms",
-        "description": "OER Schema: leeruitkoms wat met hierdie assessering verband hou."
+        "description": "OER Schema: leeruitkoms wat met hierdie assessering verband hou.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van die vasvra",
-        "description": "Vasvranaam gebruik vir xAPI-identifikasie in analitiese stelsels."
+        "description": "Vasvranaam gebruik vir xAPI-identifikasie in analitiese stelsels.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is."
+        "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is.",
+        "property": "forCourse"
       }
     ]
   }

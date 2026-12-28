@@ -6,6 +6,9 @@
   "next": "Sonraki",
   "nextSites": "Sonraki siteler",
   "viewNextSites": "Karuselde sonraki siteleri görüntüle",
+  "sitesShown": "Gösterilen site: {count}",
+  "sitesFailed": "Siteleriniz yüklenemedi.",
+  "tryAgain": "Tekrar dene",
   "noResults": "Sonuç yok",
   "noResultsCreateNewSite": "Sonuç yok, yeni bir site oluşturun!",
   "noArchivedSites": "Arşivlenmiş site yok"

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Kīanga",
-        "description": "Te kupu, te kīanga rānei ka pāwhiritia e ngā kaipānui kia kite i tōna tikanga."
+        "description": "Te kupu, te kīanga rānei ka pāwhiritia e ngā kaipānui kia kite i tōna tikanga.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Tikanga",
-        "description": "Tikanga ka whakaaturia ina pāwhiritia te kīanga."
+        "description": "Tikanga ka whakaaturia ina pāwhiritia te kīanga.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Matapihi puta ake",
-        "description": "Whakaaturia te tikanga ki tētahi matapihi puta ake, kaua i roto i te kōrero."
+        "description": "Whakaaturia te tikanga ki tētahi matapihi puta ake, kaua i roto i te kōrero.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Ngā Hono",
-        "description": "Rārangi hono tāpiri e hono ana ki tēnei kīanga."
+        "description": "Rārangi hono tāpiri e hono ana ki tēnei kīanga.",
+        "properties": [
+          {
+            "title": "Taitara hono",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pertanyaan",
-        "description": "Apa yang ditanyakan kepada pelajar. Tulis nama variabel dalam kurung kurawal, seperti {d}, untuk menampilkan nilainya."
+        "description": "Apa yang ditanyakan kepada pelajar. Tulis nama variabel dalam kurung kurawal, seperti {d}, untuk menampilkan nilainya.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Satuan",
-        "description": "Ditampilkan sebagai teks di samping kolom jawaban, misalnya km/jam."
+        "description": "Ditampilkan sebagai teks di samping kolom jawaban, misalnya km/jam.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Jawaban",
-        "description": "Angka yang benar. Biarkan kosong jika rumus yang menghitung jawabannya."
+        "description": "Angka yang benar. Biarkan kosong jika rumus yang menghitung jawabannya.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Rumus",
-        "description": "Menghitung jawaban dari variabel, misalnya d / (t / 60). Dapat menggunakan + - * / ^, tanda kurung, sqrt(), dan abs(). Digunakan alih-alih jawaban jika diisi."
+        "description": "Menghitung jawaban dari variabel, misalnya d / (t / 60). Dapat menggunakan + - * / ^, tanda kurung, sqrt(), dan abs(). Digunakan alih-alih jawaban jika diisi.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Variabel",
-        "description": "Angka yang digunakan rumus dan pertanyaan. Masing-masing mengambil nilai antara nilai terendah dan tertingginya, dengan langkah tertentu."
+        "description": "Angka yang digunakan rumus dan pertanyaan. Masing-masing mengambil nilai antara nilai terendah dan tertingginya, dengan langkah tertentu.",
+        "properties": [
+          {
+            "title": "Nama",
+            "description": "Huruf, angka, dan garis bawah, diawali huruf.",
+            "property": "name"
+          },
+          {
+            "title": "Terendah",
+            "property": "min"
+          },
+          {
+            "title": "Tertinggi",
+            "property": "max"
+          },
+          {
+            "title": "Langkah",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Toleransi",
-        "description": "Seberapa jauh dari jawaban pasti yang masih dianggap benar. 0 berarti tepat, atau dibulatkan ke angka desimal di bawah."
+        "description": "Seberapa jauh dari jawaban pasti yang masih dianggap benar. 0 berarti tepat, atau dibulatkan ke angka desimal di bawah.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Jenis toleransi",
         "description": "Absolut: plus atau minus toleransi. Persen: plus atau minus persentase tersebut dari jawaban pasti.",
         "options": {
           "absolute": "Absolut",
           "percent": "Persen"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Angka desimal",
-        "description": "Pelajar diminta membulatkan ke jumlah angka desimal ini, dan jawaban ditampilkan dengan pembulatan tersebut. Biarkan kosong untuk tanpa pembulatan."
+        "description": "Pelajar diminta membulatkan ke jumlah angka desimal ini, dan jawaban ditampilkan dengan pembulatan tersebut. Biarkan kosong untuk tanpa pembulatan.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Percobaan",
-        "description": "Berapa kali pelajar dapat memeriksa. 0 berarti tidak terbatas."
+        "description": "Berapa kali pelajar dapat memeriksa. 0 berarti tidak terbatas.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Angka baru di setiap percobaan",
-        "description": "Munculkan nilai variabel baru setiap kali pelajar mencoba lagi. Jawaban sebelumnya tidak ditampilkan saat mereka kembali, hanya apakah jawabannya benar."
+        "description": "Munculkan nilai variabel baru setiap kali pelajar mencoba lagi. Jawaban sebelumnya tidak ditampilkan saat mereka kembali, hanya apakah jawabannya benar.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Dapat diciutkan",
-        "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya."
+        "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Mulai dalam keadaan tertutup",
-        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya."
+        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nama kuis",
-        "description": "Nama kuis yang digunakan untuk identifikasi xAPI dalam sistem analitik."
+        "description": "Nama kuis yang digunakan untuk identifikasi xAPI dalam sistem analitik.",
+        "property": "quizName"
       }
     ]
   }

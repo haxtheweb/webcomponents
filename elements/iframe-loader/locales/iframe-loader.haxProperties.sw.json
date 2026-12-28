@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL ya Rasilimali",
-        "description": "Anwani ya ukurasa wa wavuti wa kupachika."
+        "description": "Anwani ya ukurasa wa wavuti wa kupachika.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Urefu",
-        "description": "Urefu wa ukurasa uliopachikwa."
+        "description": "Urefu wa ukurasa uliopachikwa.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Upana",
-        "description": "Upana wa ukurasa uliopachikwa."
+        "description": "Upana wa ukurasa uliopachikwa.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Faili ya msambazaji wa maabara",
+        "description": "Kwa maabara ya kivinjari: faili ya msambazaji, anwani inayoishia na /.well-known/lab-supplier.json. Kisha tumia Kagua maabara katika kizuizi ili kuchagua moja. Wanafunzi wanaona maabara inachohitaji na kuianzisha wenyewe.",
+        "property": "manifest"
+      },
+      {
+        "title": "Maabara",
+        "description": "Hujazwa unapochagua maabara katika kizuizi.",
+        "property": "lab"
+      },
+      {
+        "title": "Toleo la maabara",
+        "description": "Bakiza maabara kwenye toleo moja, kama vile 1.2.0. Acha wazi ili kutumia toleo lake la sasa.",
+        "property": "version"
+      },
+      {
         "title": "Ruhusu fomu",
-        "description": "Ruhusu ukurasa uliopachikwa kuwasilisha fomu."
+        "description": "Ruhusu ukurasa uliopachikwa kuwasilisha fomu.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Ruhusu madirisha ibukizi",
-        "description": "Ruhusu ukurasa uliopachikwa kufungua madirisha ibukizi na vichupo vipya."
+        "description": "Ruhusu ukurasa uliopachikwa kufungua madirisha ibukizi na vichupo vipya.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Ruhusu visanduku vya mazungumzo",
-        "description": "Ruhusu ukurasa uliopachikwa kuonyesha visanduku vya tahadhari, uthibitisho na uchapishaji."
+        "description": "Ruhusu ukurasa uliopachikwa kuonyesha visanduku vya tahadhari, uthibitisho na uchapishaji.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Ruhusu upakuaji",
-        "description": "Ruhusu ukurasa uliopachikwa kupakua faili."
+        "description": "Ruhusu ukurasa uliopachikwa kupakua faili.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Ruhusu programu kwenye kompyuta hii",
-        "description": "Ruhusu ukurasa uliopachikwa kuomba kufikia programu kwenye kompyuta au mtandao wa mgeni mwenyewe, kama vile AI ya ndani. Kivinjari kinamuuliza mgeni kwanza."
+        "description": "Ruhusu ukurasa uliopachikwa kuomba kufikia programu kwenye kompyuta au mtandao wa mgeni mwenyewe, kama vile AI ya ndani. Kivinjari kinamuuliza mgeni kwanza.",
+        "property": "localNetwork"
       }
     ]
   }

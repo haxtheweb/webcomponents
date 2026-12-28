@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Jecha",
-        "description": "Jecha ykn gaalee dubbistoonni hiika isaa arguuf cuqaasan."
+        "description": "Jecha ykn gaalee dubbistoonni hiika isaa arguuf cuqaasan.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Hiika",
-        "description": "Hiika yeroo jechi tuqamu mul'atu."
+        "description": "Hiika yeroo jechi tuqamu mul'atu.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Foddaa ol ka'u",
-        "description": "Hiika barreeffama keessatti osoo hin taane foddaa ol ka'u keessatti agarsiisi."
+        "description": "Hiika barreeffama keessatti osoo hin taane foddaa ol ka'u keessatti agarsiisi.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Hidhoowwan",
-        "description": "Tarree hidhoowwan dabalataa jecha kana wajjin walqabatan."
+        "description": "Tarree hidhoowwan dabalataa jecha kana wajjin walqabatan.",
+        "properties": [
+          {
+            "title": "Mata duree geessituu",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

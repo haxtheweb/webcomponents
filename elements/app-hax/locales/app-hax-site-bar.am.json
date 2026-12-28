@@ -56,5 +56,7 @@
   "siteArchived": "ድረ ገጽ በማህደር ተቀምጧል፦ {title}",
   "restoreSiteTitle": "{title} ይመልሱ?",
   "restoreSiteMessage": "{title} ወደ ንቁ ድረ ገጾችዎ ይመለሳል።",
-  "restoreSiteConfirm": "ድረ ገጽ መልስ"
+  "restoreSiteConfirm": "ድረ ገጽ መልስ",
+  "changeAddress": "አድራሻ ቀይር",
+  "siteAddressChanged": "አድራሻ ተቀይሯል፦ {title}"
 }

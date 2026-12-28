@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Spørgsmål",
-        "description": "Hvad eleverne skal finde i teksten."
+        "description": "Hvad eleverne skal finde i teksten.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Aktivitet",
         "description": "Flag belæg: eleverne sætter hvert flag ved belægget for det. Vælg én: eleverne vælger den ene passage, der bedst besvarer spørgsmålet.",
         "options": {
           "flag": "Markér belæg",
           "one": "Vælg én"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Elever vælger",
         "description": "Hvad en elev peger på i teksten. Figurer kan altid vælges.",
         "options": {
           "sentence": "Sætninger",
           "paragraph": "Afsnit",
           "figure": "Kun figurer"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Flag",
-        "description": "De etiketter, eleverne placerer. Brug Markér svar i blokmenuen til at vælge, hvor hver enkelt hører hjemme."
+        "description": "De etiketter, eleverne placerer. Brug Markér svar i blokmenuen til at vælge, hvor hver enkelt hører hjemme.",
+        "properties": [
+          {
+            "title": "Flag",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Tekst",
-        "description": "Teksten, eleverne arbejder i. Enhver HTML: overskrifter, afsnit, lister og figurer."
+        "description": "Teksten, eleverne arbejder i. Enhver HTML: overskrifter, afsnit, lister og figurer.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Forsøg",
-        "description": "Hvor mange gange en elev kan tjekke. 0 betyder ubegrænset."
+        "description": "Hvor mange gange en elev kan tjekke. 0 betyder ubegrænset.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Sammenfoldelig",
-        "description": "Vis dette spørgsmål som en række, der kan åbnes og lukkes. Når du åbner en, lukkes de andre sammenfoldelige spørgsmål ved siden af."
+        "description": "Vis dette spørgsmål som en række, der kan åbnes og lukkes. Når du åbner en, lukkes de andre sammenfoldelige spørgsmål ved siden af.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Start sammenfoldet",
-        "description": "Når det er sammenfoldeligt, starter det som en lukket række, der kun viser spørgsmålet og dets status."
+        "description": "Når det er sammenfoldeligt, starter det som en lukket række, der kun viser spørgsmålet og dets status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bedømmelsesformat",
-        "description": "OER Schema: bedømmelsesformat for denne vurdering (f.eks. point, bogstav, procent, gennemførelse)."
+        "description": "OER Schema: bedømmelsesformat for denne vurdering (f.eks. point, bogstav, procent, gennemførelse).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Læringsmål",
-        "description": "OER Schema: læringsmål knyttet til denne vurdering."
+        "description": "OER Schema: læringsmål knyttet til denne vurdering.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Quizzens navn",
-        "description": "Quiznavn, der videregives til brug i xAPI-drevne miljøer til identifikation af dette element"
+        "description": "Quiznavn, der videregives til brug i xAPI-drevne miljøer til identifikation af dette element",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus, som denne vurdering er beregnet til."
+        "description": "OER Schema: kursus, som denne vurdering er beregnet til.",
+        "property": "forCourse"
       }
     ]
   }

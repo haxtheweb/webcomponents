@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Tytuł",
-        "description": "Tytuł lub pytanie wyświetlane nad krzyżówką."
+        "description": "Tytuł lub pytanie wyświetlane nad krzyżówką.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Słowa",
-        "description": "Każde słowo i jego hasło. Siatka jest generowana z tej listy: najdłuższe słowo umieszczane jest jako pierwsze, a pozostałe krzyżują je na wspólnych literach."
+        "description": "Każde słowo i jego hasło. Siatka jest generowana z tej listy: najdłuższe słowo umieszczane jest jako pierwsze, a pozostałe krzyżują je na wspólnych literach.",
+        "properties": [
+          {
+            "title": "Słowo",
+            "description": "Odpowiedź. Spacje i znaki interpunkcyjne są pomijane w siatce.",
+            "property": "label"
+          },
+          {
+            "title": "Hasło",
+            "description": "To, co czytają uczniowie, aby odgadnąć słowo.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Próby",
-        "description": "Ile razy uczący się może sprawdzić. 0 oznacza bez limitu."
+        "description": "Ile razy uczący się może sprawdzić. 0 oznacza bez limitu.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Kolor akcentu",
-        "description": "Opcjonalny kolor etykiety nagłówka, aktywnego słowa i przycisków akcji."
+        "description": "Opcjonalny kolor etykiety nagłówka, aktywnego słowa i przycisków akcji.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Zwijana",
-        "description": "Pokaż tę krzyżówkę jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka inne zwijane pytania obok."
+        "description": "Pokaż tę krzyżówkę jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka inne zwijane pytania obok.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Zacznij zwinięte",
-        "description": "Gdy jest zwijana, zacznij od zamkniętego wiersza pokazującego tylko tytuł i stan."
+        "description": "Gdy jest zwijana, zacznij od zamkniętego wiersza pokazującego tylko tytuł i stan.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format oceniania",
-        "description": "OER Schema: format oceniania tej oceny (np. punkty, litera, procent, ukończenie)."
+        "description": "OER Schema: format oceniania tej oceny (np. punkty, litera, procent, ukończenie).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cel kształcenia",
-        "description": "OER Schema: cel kształcenia powiązany z tą oceną."
+        "description": "OER Schema: cel kształcenia powiązany z tą oceną.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nazwa quizu",
-        "description": "Nazwa quizu używana do identyfikacji xAPI w systemach analitycznych."
+        "description": "Nazwa quizu używana do identyfikacji xAPI w systemach analitycznych.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs, dla którego przeznaczona jest ta ocena."
+        "description": "OER Schema: kurs, dla którego przeznaczona jest ta ocena.",
+        "property": "forCourse"
       }
     ]
   }

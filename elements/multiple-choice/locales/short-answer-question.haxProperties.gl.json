@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pregunta",
-        "description": "Pregunta á que deben responder os usuarios."
+        "description": "Pregunta á que deben responder os usuarios.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Respostas posibles"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Nome do cuestionario",
-        "description": "Nome do cuestionario que se pasa para usar en contornos baseados en xAPI e identificar este elemento"
+        "title": "Respostas posibles",
+        "properties": [
+          {
+            "title": "Resposta",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Despregable",
-        "description": "Amosa esta pregunta como unha fila que se abre e se pecha. Ao abrir unha, péchanse as outras preguntas despregables que ten ao lado."
-      },
-      {
-        "property": "collapsed",
-        "title": "Comezar pregado",
-        "description": "Cando é despregable, comeza como unha fila pechada que só amosa a pregunta e o seu estado."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Ocultar respostas na páxina",
-        "description": "Só para práctica. Garda cada resposta como un hash para que non estea no código fonte da páxina. O alumnado aínda pode adiviñar respostas dun conxunto pequeno, así que nunca o uses para traballos avaliados. As respostas gardadas móstranse como puntos no editor; escribe unha resposta nova para substituír unha."
+        "description": "Só para práctica. Garda cada resposta como un hash para que non estea no código fonte da páxina. O alumnado aínda pode adiviñar respostas dun conxunto pequeno, así que nunca o uses para traballos avaliados. As respostas gardadas móstranse como puntos no editor; escribe unha resposta nova para substituír unha.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Despregable",
+        "description": "Amosa esta pregunta como unha fila que se abre e se pecha. Ao abrir unha, péchanse as outras preguntas despregables que ten ao lado.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Comezar pregado",
+        "description": "Cando é despregable, comeza como unha fila pechada que só amosa a pregunta e o seu estado.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Nome do cuestionario",
+        "description": "Nome do cuestionario que se pasa para usar en contornos baseados en xAPI e identificar este elemento",
+        "property": "quizName"
       }
     ]
   }

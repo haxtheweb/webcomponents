@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Dumanda",
-        "description": "Dumanda per l'utilizatori. Marcà e zone di destinazione, po listà e risposte finu à a destinazione dopu."
+        "description": "Dumanda per l'utilizatori. Marcà e zone di destinazione, po listà e risposte finu à a destinazione dopu.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Risposte"
+        "title": "Risposte",
+        "properties": [
+          {
+            "title": "Destinazione",
+            "property": "correct"
+          },
+          {
+            "title": "Etichetta",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Pieghevule",
-        "description": "Mostra sta dumanda cum'è una riga chì s'apre è si chjude. Apre una chjude l'altre dumande pieghevuli vicine."
+        "description": "Mostra sta dumanda cum'è una riga chì s'apre è si chjude. Apre una chjude l'altre dumande pieghevuli vicine.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Principià piegatu",
-        "description": "Quandu hè pieghevule, principia cum'è una riga chjusa chì mostra solu a dumanda è u so statu."
+        "description": "Quandu hè pieghevule, principia cum'è una riga chjusa chì mostra solu a dumanda è u so statu.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Furmatu di nutazione",
-        "description": "OER Schema: furmatu di nutazione di sta valutazione (per esempiu punti, lettera, percentuale, cumpimentu)."
+        "description": "OER Schema: furmatu di nutazione di sta valutazione (per esempiu punti, lettera, percentuale, cumpimentu).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ughjettivu d'amparera",
-        "description": "OER Schema: ughjettivu d'amparera assuciatu à sta valutazione."
+        "description": "OER Schema: ughjettivu d'amparera assuciatu à sta valutazione.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome di u quiz",
-        "description": "Nome di u quiz adupratu per l'identificazione xAPI in i sistemi d'analitica."
+        "description": "Nome di u quiz adupratu per l'identificazione xAPI in i sistemi d'analitica.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Corsu",
-        "description": "OER Schema: corsu per u quale hè destinata sta valutazione."
+        "description": "OER Schema: corsu per u quale hè destinata sta valutazione.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,6 +6,9 @@
   "next": "اڳيون",
   "nextSites": "ايندڙ سائيٽون",
   "viewNextSites": "ڪيروسل ۾ ايندڙ سائيٽون ڏسو",
+  "sitesShown": "ڏيکاريل سائيٽون: {count}",
+  "sitesFailed": "توهان جون سائيٽون لوڊ نه ٿي سگهيون.",
+  "tryAgain": "ٻيهر ڪوشش ڪريو",
   "noResults": "ڪو نتيجو ناهي",
   "noResultsCreateNewSite": "ڪو نتيجو ناهي، نئين سائيٽ ٺاهيو!",
   "noArchivedSites": "ڪا آرڪائيو ٿيل سائيٽ ناهي"

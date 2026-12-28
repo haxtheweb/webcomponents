@@ -152,6 +152,8 @@
   "typeForQuickActions": "Тез аракеттер үчүн '/' териңиз",
   "addBlockHere": "Бул жерге блок кошуу (/)",
   "leaveEditingHint": "Түзөтүү. Tab текстти чегинет. Түзөтүү аймагынан чыгуу үчүн Escape, андан кийин Tab басыңыз.",
+  "blockAdded": "{block} кошулду",
+  "blocksAdded": "Кошулган блоктор: {count}",
   "uploadSuccessful": "Жүктөө ийгиликтүү болду!",
   "cantHandleLinkType": "Кечиресиз, HAX мындай шилтемени азырынча иштете албайт.",
   "pickHowToPresent": "Бул {type} кантип көрсөтүлөрүн тандаңыз",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "«{title}» шаблону 1 файл менен сакталды ({where})",
   "templateSavedInWithFiles": "«{title}» шаблону {count} файл менен сакталды ({where})",
   "templateSavedInWithoutFiles": "«{title}» шаблону сакталды ({where}), бирок файлдары сакталган жок: {message}",
-  "uploadTooLarge": "файл {size} МБ, ал эми бул сайт {max} МБ чейинки файлдарды кабыл алат"
+  "uploadTooLarge": "файл {size} МБ, ал эми бул сайт {max} МБ чейинки файлдарды кабыл алат",
+  "whatShouldHappenWithImages": "Бул сүрөттөр менен эмне кылуу керек?",
+  "imagesDropCancelled": "Сүрөттөр сайттын файлдарына жүктөлдү, бирок баракка жайгаштырылган жок.",
+  "noBlocksMatch": "«{text}» боюнча блок табылган жок",
+  "blocksShown": "Көрсөтүлгөн блоктор: {count}",
+  "openFolderTitle": "Папканы ачуу",
+  "openFolder": "{name} папкасын ачуу",
+  "folderEmpty": "Бул папка бош. Бул жерге жүктөө үчүн файлдарды жогоруга сүйрөп таштаңыз.",
+  "folderFiles": "{n} файл",
+  "uploadToFolder": "Папкага жүктөө"
 }

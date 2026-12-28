@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "営業時間",
+    "description": "現在営業中かどうかと1週間の営業時間を表示します。「店舗情報」ブロックの内容を使います。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "見出し",
+        "description": "営業時間の上に表示されます。",
+        "property": "heading"
+      },
+      {
+        "title": "営業中・閉店中のみ表示",
+        "description": "1週間の一覧を表示しません。",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

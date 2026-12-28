@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Otázka",
-        "description": "Čo majú študenti v texte nájsť."
+        "description": "Čo majú študenti v texte nájsť.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Aktivita",
         "description": "Označiť dôkazy: študenti umiestnia každú záložku k dôkazu, ktorý ju podporuje. Vybrať jednu: študenti zvolia jedinú pasáž, ktorá najlepšie odpovedá na otázku.",
         "options": {
           "flag": "Označiť dôkazy",
           "one": "Vybrať jedno"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Študenti vyberajú",
         "description": "Na čo študent v texte ukazuje. Obrázky sa dajú vybrať vždy.",
         "options": {
           "sentence": "Vety",
           "paragraph": "Odseky",
           "figure": "Iba obrázky"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Záložky",
-        "description": "Označenia, ktoré študenti umiestňujú. Pomocou Označiť odpovede v ponuke bloku vyberte, kam patrí každé z nich."
+        "description": "Označenia, ktoré študenti umiestňujú. Pomocou Označiť odpovede v ponuke bloku vyberte, kam patrí každé z nich.",
+        "properties": [
+          {
+            "title": "Príznak",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Text",
-        "description": "Text, s ktorým študenti pracujú. Akékoľvek HTML: nadpisy, odseky, zoznamy a obrázky."
+        "description": "Text, s ktorým študenti pracujú. Akékoľvek HTML: nadpisy, odseky, zoznamy a obrázky.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pokusy",
-        "description": "Koľkokrát môže študent overiť odpoveď. 0 znamená neobmedzene."
+        "description": "Koľkokrát môže študent overiť odpoveď. 0 znamená neobmedzene.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Zbaliteľné",
-        "description": "Zobraziť túto otázku ako riadok, ktorý sa otvára a zatvára. Otvorením jednej sa zatvoria ostatné zbaliteľné otázky vedľa nej."
+        "description": "Zobraziť túto otázku ako riadok, ktorý sa otvára a zatvára. Otvorením jednej sa zatvoria ostatné zbaliteľné otázky vedľa nej.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Začať zbalené",
-        "description": "Ak je zbaliteľné, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav."
+        "description": "Ak je zbaliteľné, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formát hodnotenia",
-        "description": "OER Schema: formát hodnotenia tohto testu (napr. body, známka, percentá, splnenie)."
+        "description": "OER Schema: formát hodnotenia tohto testu (napr. body, známka, percentá, splnenie).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Vzdelávací cieľ",
-        "description": "OER Schema: vzdelávací cieľ spojený s týmto testom."
+        "description": "OER Schema: vzdelávací cieľ spojený s týmto testom.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Názov kvízu",
-        "description": "Názov kvízu odovzdaný na identifikáciu tejto položky v prostrediach riadených xAPI"
+        "description": "Názov kvízu odovzdaný na identifikáciu tejto položky v prostrediach riadených xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurz",
-        "description": "OER Schema: kurz, pre ktorý je tento test určený."
+        "description": "OER Schema: kurz, pre ktorý je tento test určený.",
+        "property": "forCourse"
       }
     ]
   }

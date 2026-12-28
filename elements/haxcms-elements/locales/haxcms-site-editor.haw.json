@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "E wehe ʻia nā hoʻoponopono i mālama ʻia e kēia polokalamu kele no {title}. Noho ka ʻaoʻao i mālama ʻia e like me ia.",
   "keptEditsDiscarded": "Ua kiola ʻia nā hoʻoponopono ʻaʻole i mālama ʻia o {title}",
   "pageNotSaved": "ʻAʻole i mālama ʻia kēia ʻaoʻao: ʻaʻole hiki i ke kikowaena ke mālama iā ia. Mālama ʻia kāu mau hoʻoponopono ma kēia polokalamu kele.",
-  "pageNotSavedReason": "ʻAʻole i mālama ʻia kēia ʻaoʻao: {reason} Mālama ʻia kāu mau hoʻoponopono ma kēia polokalamu kele."
+  "pageNotSavedReason": "ʻAʻole i mālama ʻia kēia ʻaoʻao: {reason} Mālama ʻia kāu mau hoʻoponopono ma kēia polokalamu kele.",
+  "createdPages": "Ua hana ʻia nā ʻaoʻao {count}",
+  "pageMovedUp": "Ua neʻe ka ʻaoʻao i luna",
+  "pageMovedDown": "Ua neʻe ka ʻaoʻao i lalo",
+  "pageMovedIn": "Ua neʻe ka ʻaoʻao i loko i hoʻokahi pae",
+  "pageMovedOut": "Ua neʻe ka ʻaoʻao i waho i hoʻokahi pae",
+  "pageMoved": "Ua neʻe ka ʻaoʻao",
+  "regionsNotShown": "ʻAʻole hōʻike ʻo {theme} i kēia mau ʻāpana: {regions}. Mālama ʻia nā mea i loko, a hōʻike hou ʻia i loko o kahi kumuhana i loaʻa iā lākou.",
+  "seeRegions": "E ʻike i nā ʻāpana"
 }

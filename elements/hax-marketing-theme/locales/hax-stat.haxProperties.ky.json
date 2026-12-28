@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Эсептеле турган сан"
+        "title": "Эсептеле турган сан",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Сандан мурун"
+        "title": "Сандан мурун",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Сандан кийин"
+        "title": "Сандан кийин",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Сандын ордуна сөздөр"
+        "title": "Миңдиктерди бөлгүч (мисалы, үтүр)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Эмнени эсептейт"
+        "title": "Сандын ордуна сөздөр",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud'догу окуянын дареги (stories/ee450a19)"
+        "title": "Эмнени эсептейт",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud'догу окуянын дареги (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

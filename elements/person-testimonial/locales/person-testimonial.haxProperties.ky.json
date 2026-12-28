@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Сүрөт",
-        "description": "Сын-пикирге сүрөт кошуу."
+        "description": "Сын-пикирге сүрөт кошуу.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Толук аты",
-        "description": "Сын-пикир берген адамдын аты."
+        "description": "Сын-пикир берген адамдын аты.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Кызмат орду же наамы",
-        "description": "Адамдын кызмат орду же наамы."
+        "description": "Адамдын кызмат орду же наамы.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Цитата",
-        "description": "Сын-пикир авторунун цитатасы."
+        "description": "Сын-пикир авторунун цитатасы.",
+        "slot": ""
+      },
+      {
+        "title": "Жылдыздар",
+        "description": "Адам берген жылдыздар, 1ден 5ке чейин. Жылдыз жок болсо, бош калтырыңыз.",
+        "property": "rating"
+      },
+      {
+        "title": "Кайдан алынган",
+        "description": "Цитата алынган сайт же басылма.",
+        "property": "source"
+      },
+      {
+        "title": "Түп нускага шилтеме",
+        "description": "Цитата биринчи жарыяланган дарек.",
+        "property": "link"
       }
     ]
   }

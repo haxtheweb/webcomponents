@@ -89,7 +89,7 @@
   "info": "Info",
   "comingSoon": "Geschwë verfügbar",
   "systemSettings": "Systemastellungen",
-  "systemSettingsDescription": "Kontrollen um Systemniveau fir Runtime-Status, Kits, Themen, erlaabt Bléck, Integratiounen, Medien-Standardwäerter, Konfiguratiouns-Standardwäerter a globale personaliséierte Code.",
+  "systemSettingsDescription": "Kontrollen um Niveau vum System fir de Laafzäitstatus, Kits, Themen, erlaabt Blocken, Standardastellunge fir Medien a Konfiguratioun an de globalen eegene Code.",
   "loadingSkeletonOptions": "Kit-Optioune gi gelueden…",
   "dragDropSkeleton": "Zitt e Kit-JSON-Fichier heihinner, fir en bei d'Benotzer-Kits derbäizesetzen.",
   "uploadEndpointUnavailable": "Upload-Endpunkt fir dëst Backend net disponibel.",

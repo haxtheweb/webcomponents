@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tajuk",
-        "description": "Tajuk yang dipaparkan dalam tema dan tajuk pertama."
+        "description": "Tajuk yang dipaparkan dalam tema dan tajuk pertama.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Jenis",
         "description": "Label konteks visual halaman.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Penyelidikan",
           "watch": "Tonton",
           "write": "Tulis"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tag",
-        "description": "Senarai tag dipisahkan koma."
+        "description": "Senarai tag dipisahkan koma.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL Pautan",
-        "description": "URL ubah hala yang dipaparkan dan bukannya kandungan halaman."
+        "description": "URL ubah hala yang dipaparkan dan bukannya kandungan halaman.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Sasaran Pautan",
         "description": "Buka pautan dalam tetingkap yang sama atau tetingkap baharu.",
         "options": {
           "_self": "Tetingkap yang sama",
           "_blank": "Tetingkap baharu"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Diterbitkan",
-        "description": "Pelawat hanya melihat halaman yang diterbitkan. Menyahterbitkan akan menyembunyikan halaman ini dan setiap halaman di bawahnya daripada pelawat, termasuk dalam menu; editor yang log masuk masih melihatnya."
+        "description": "Pelawat hanya melihat halaman yang diterbitkan. Menyahterbitkan akan menyembunyikan halaman ini dan setiap halaman di bawahnya daripada pelawat, termasuk dalam menu; editor yang log masuk masih melihatnya.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Sembunyikan dalam menu",
-        "description": "Kecualikan halaman ini daripada menu dan navigasi. Tidak seperti nyahterbit, halaman kekal awam dan boleh dibuka oleh sesiapa yang mempunyai URLnya."
+        "description": "Kecualikan halaman ini daripada menu dan navigasi. Tidak seperti nyahterbit, halaman kekal awam dan boleh dibuka oleh sesiapa yang mempunyai URLnya.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Kunci halaman",
-        "description": "Hentikan perubahan pada halaman ini (kandungan, status penerbitan, pemadaman) sehingga kuncinya dibuka. Tidak mengubah siapa yang boleh melihatnya."
+        "description": "Hentikan perubahan pada halaman ini (kandungan, status penerbitan, pemadaman) sehingga kuncinya dibuka. Tidak mengubah siapa yang boleh melihatnya.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Atasi slug automatik",
-        "description": "Kunci slug daripada kemas kini automatik berdasarkan tajuk atau induk."
+        "description": "Kunci slug daripada kemas kini automatik berdasarkan tajuk atau induk.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Laluan",
-        "description": "Slug URL untuk halaman ini."
+        "description": "Slug URL untuk halaman ini.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Penerangan",
-        "description": "Penerangan yang digunakan dalam koleksi dan pengoptimuman enjin carian."
+        "description": "Penerangan yang digunakan dalam koleksi dan pengoptimuman enjin carian.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Media yang mewakili halaman, digunakan dalam sesetengah tema dan paparan."
+        "description": "Media yang mewakili halaman, digunakan dalam sesetengah tema dan paparan.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Sembunyikan tajuk halaman",
-        "description": "Tajuk halaman dipaparkan secara lalai. Sembunyikannya apabila halaman bermula dengan tajuknya sendiri, seperti hero."
-      },
-      {
-        "property": "icon",
-        "title": "Ikon",
-        "description": "Ikon yang dikaitkan dengan halaman ini dalam laman."
-      },
-      {
-        "property": "accentColor",
-        "title": "Warna aksen",
-        "description": "Warna yang dikaitkan dengan halaman ini dalam laman."
-      },
-      {
-        "property": "noderefs",
-        "title": "Kandungan berkaitan",
-        "description": "Halaman yang berkaitan dengan halaman ini."
-      },
-      {
-        "property": "parent",
-        "title": "Induk",
-        "description": "Laluan halaman induk."
-      },
-      {
-        "property": "imageFraming",
         "title": "Pembingkaian sepanduk",
-        "description": "Cara media diletakkan dalam sepanduk tema pada setiap saiz skrin, dalam tema yang memaparkannya sebagai sepanduk."
+        "description": "Cara media diletakkan dalam sepanduk tema pada setiap saiz skrin, dalam tema yang memaparkannya sebagai sepanduk.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Sembunyikan tajuk halaman",
+        "description": "Tajuk halaman dipaparkan secara lalai. Sembunyikannya apabila halaman bermula dengan tajuknya sendiri, seperti hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikon",
+        "description": "Ikon yang dikaitkan dengan halaman ini dalam laman.",
+        "property": "icon"
+      },
+      {
+        "title": "Warna aksen",
+        "description": "Warna yang dikaitkan dengan halaman ini dalam laman.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Kandungan berkaitan",
+        "description": "Halaman yang berkaitan dengan halaman ini.",
+        "properties": [
+          {
+            "title": "Halaman",
+            "description": "Halaman berkaitan.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Jenis Entiti",
         "description": "Lalai kepada halaman melainkan ditetapkan sebaliknya.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomi",
           "taxonomyTerm": "Istilah taksonomi",
           "region": "Kawasan"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Tema halaman",
-        "description": "Atasi tema untuk halaman ini sahaja."
+        "description": "Atasi tema untuk halaman ini sahaja.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Pengarang",
-        "description": "Nama pengguna orang terakhir yang mengubah suai halaman ini."
-      },
-      {
-        "property": "description",
-        "title": "Penerangan",
-        "description": "Penerangan yang digunakan dalam koleksi dan pengoptimuman enjin carian."
-      },
-      {
-        "property": "icon",
-        "title": "Ikon",
-        "description": "Ikon yang dikaitkan dengan halaman ini dalam laman."
-      },
-      {
-        "property": "accentColor",
-        "title": "Warna aksen",
-        "description": "Warna yang dikaitkan dengan halaman ini dalam laman."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Sembunyikan dalam menu",
-        "description": "Sembunyikan halaman ini daripada menu sambil mengekalkan URLnya."
-      },
-      {
-        "property": "order",
-        "title": "Susunan",
-        "description": "Susunan berbanding halaman sejajar."
+        "description": "Nama pengguna orang terakhir yang mengubah suai halaman ini.",
+        "property": "author"
       }
     ]
   }

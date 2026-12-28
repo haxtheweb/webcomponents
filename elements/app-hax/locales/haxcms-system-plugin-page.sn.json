@@ -36,5 +36,9 @@
   "close": "Vhara",
   "levelInfo": "Ruzivo",
   "levelWarn": "Yambiro",
-  "levelError": "Kukanganisa"
+  "levelError": "Kukanganisa",
+  "leaveTitle": "Kusiya uine shanduko dzisina kuchengetwa?",
+  "leaveText": "Zvawachinja pachidziro chino hazvina kuchengetwa.",
+  "stay": "Gara",
+  "discardAndLeave": "Rasa shanduko"
 }

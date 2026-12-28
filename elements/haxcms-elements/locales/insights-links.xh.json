@@ -101,5 +101,14 @@
   "result": "Isiphumo",
   "noProblems": "Ikhonkco langaphandle ngalinye elijongiweyo liphendule.",
   "noOutsideToCheck": "Akukho makhonkco angaphandle okujongwa.",
-  "linkFindingsHint": "Ukusuka kumakhonkco akwiphepha ngalinye nakwiidilesi zamaphepha esayithi"
+  "linkFindingsHint": "Ukusuka kumakhonkco akwiphepha ngalinye nakwiidilesi zamaphepha esayithi",
+  "needsServer": "Ifuna iseva",
+  "recheckLabel": "Jonga amakhonkco angaphandle kwakhona",
+  "recheckHelp": "Isebenza ngasemva xa umntu onokuhlela le sayithi eyivula. Amakhonkco abesebenza aze ayeka avela kwintsimbi ekwideshibhodi.",
+  "recheckOff": "Soze",
+  "recheck7": "Veki nganye",
+  "recheck30": "Nyanga nganye",
+  "recheck90": "Rhoqo ngeenyanga ezi-3",
+  "lastChecked": "Kugqibele ukujongwa {date}",
+  "stoppedOn": "Liyeke ukusebenza {date}"
 }

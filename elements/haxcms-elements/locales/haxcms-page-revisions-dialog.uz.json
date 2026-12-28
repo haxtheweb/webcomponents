@@ -149,5 +149,10 @@
   "yesterday": "Kecha",
   "restoreRecordedMessage": "Sahifa versiyasi tiklandi: {title}, {when} dagi versiya",
   "savedWithOtherPages": "Boshqa sahifalardagi oʻzgarishlar bilan birga saqlangan",
-  "pageNotInSite": "Endi saytda boʻlmagan sahifa"
+  "pageNotInSite": "Endi saytda boʻlmagan sahifa",
+  "opFile": "Fayl oʻzgarishi",
+  "addedWordsOne": "+1 ta soʻz",
+  "removedWordsOne": "−1 ta soʻz",
+  "addedLinesOne": "+1 ta qator",
+  "removedLinesOne": "−1 ta qator"
 }

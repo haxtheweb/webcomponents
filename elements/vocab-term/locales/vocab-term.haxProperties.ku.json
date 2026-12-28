@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Têgeh",
-        "description": "Peyv an hevoka ku xwîner lê dikin da ku pênaseya wê bibînin."
+        "description": "Peyv an hevoka ku xwîner lê dikin da ku pênaseya wê bibînin.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Pênase",
-        "description": "Pênaseya ku dema li têgehê tê tikandin tê nîşandan."
+        "description": "Pênaseya ku dema li têgehê tê tikandin tê nîşandan.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Pencereya derketî",
-        "description": "Pênaseyê li şûna di nav rêzê de, di pencereyeke derketî de nîşan bide."
+        "description": "Pênaseyê li şûna di nav rêzê de, di pencereyeke derketî de nîşan bide.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Girêdan",
-        "description": "Lîsteya girêdanên zêde yên bi vê têgehê ve girêdayî."
+        "description": "Lîsteya girêdanên zêde yên bi vê têgehê ve girêdayî.",
+        "properties": [
+          {
+            "title": "Sernavê girêdanê",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Ta'ãnga ñembyaty",
-    "description": "Ta'ãnga ñembyaty ohechaukáva ta'ãnga kora, ita'ỹi térã jehechauka ñembohasa rekópe."
+    "description": "Ta'ãnga rechaukaha ohechaukáva ta'ãnga cuadrícula, masonry, fila henyhẽ térã diapositiva ramo."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Jehechauka reko",
         "description": "Mba'éichapa ojehechaukáta ta'ãnga ñembyatýpe.",
         "options": {
           "grid": "Kora",
           "masonry": "Ita'ỹi",
+          "rows": "Fila henyhẽ",
           "gallery": "Ñembyaty"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Papapy hendýva",
-        "description": "Ta'ãnga hendýva papapy oñepyrũ hag̃ua ñembyaty rekópe."
+        "description": "Ta'ãnga hendýva papapy oñepyrũ hag̃ua ñembyaty rekópe.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Ta'anga",
-        "description": "Ta'anga galería-pegua. Ndojehaíri ko'ápe: kuatiarogue ñemohenda oipuru oikuaa hag̃ua mba'e bloque ikatu oñemoĩ ipype."
+        "description": "Ta'anga galería-pegua. Ndojehaíri ko'ápe: kuatiarogue ñemohenda oipuru oikuaa hag̃ua mba'e bloque ikatu oñemoĩ ipype.",
+        "slot": ""
       }
     ]
   }

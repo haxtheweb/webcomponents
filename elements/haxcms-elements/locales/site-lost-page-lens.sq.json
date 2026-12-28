@@ -13,5 +13,10 @@
   "sendHelpSite": "Hap një çështje të re në depon e këtij sajti. Mund ta rishikoni përpara se të dërgohet.",
   "sendHelpHax": "Hap një çështje të re në haxtheweb/issues. Mund ta rishikoni përpara se të dërgohet.",
   "already": "Raportuar tashmë?",
-  "picked": "Zgjedhur: {what}"
+  "picked": "Zgjedhur: {what}",
+  "move": "Lëviz këtë panel",
+  "moveHelp": "Tërhiqeni për ta lëvizur. Edhe tastet me shigjeta e lëvizin; Home e kthen në vend.",
+  "collapse": "Palos këtë panel",
+  "expand": "Zgjero këtë panel",
+  "lensesOff": "Lentet janë fikur, ndaj faqja punon si zakonisht. Ndizni lentet për të zgjedhur pjesë të faqes."
 }

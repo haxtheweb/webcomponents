@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "اصطلاح",
-        "description": "وہ لفظ یا جملہ جس پر قارئین اس کی تعریف دیکھنے کے لیے کلک کرتے ہیں۔"
+        "description": "وہ لفظ یا جملہ جس پر قارئین اس کی تعریف دیکھنے کے لیے کلک کرتے ہیں۔",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "تعریف",
-        "description": "اصطلاح پر کلک کرنے پر دکھائی جانے والی تعریف۔"
+        "description": "اصطلاح پر کلک کرنے پر دکھائی جانے والی تعریف۔",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "پاپ اوور",
-        "description": "تعریف کو ان لائن کے بجائے پاپ اوور میں دکھائیں۔"
+        "description": "تعریف کو ان لائن کے بجائے پاپ اوور میں دکھائیں۔",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "لنکس",
-        "description": "اس اصطلاح سے وابستہ اضافی لنکس کی فہرست۔"
+        "description": "اس اصطلاح سے وابستہ اضافی لنکس کی فہرست۔",
+        "properties": [
+          {
+            "title": "لنک کا عنوان",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

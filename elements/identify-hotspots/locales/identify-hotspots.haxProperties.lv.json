@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Attēls",
-        "description": "Attēls, kurā izglītojamie meklē."
+        "description": "Attēls, kurā izglītojamie meklē.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatīvais teksts",
-        "description": "Apraksta attēlu cilvēkiem, kuri to nevar redzēt. Tas nekad netiek rādīts kā virsraksts."
+        "description": "Apraksta attēlu cilvēkiem, kuri to nevar redzēt. Tas nekad netiek rādīts kā virsraksts.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Virsraksts",
-        "description": "Īss redzams virsraksts, kas tiek rādīts virs attēla."
+        "description": "Īss redzams virsraksts, kas tiek rādīts virs attēla.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Jautājums",
-        "description": "Kas izglītojamajiem jāatrod attēlā."
+        "description": "Kas izglītojamajiem jāatrod attēlā.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Atbildes",
-        "description": "Katra atbilde ir nosaukts ovāls attēlā. Novietojums un izmērs ir procentos no attēla, mērot no tā augšējā kreisā stūra. Rediģējot katra atbilde attēlā ir apvilkta."
+        "description": "Katra atbilde ir nosaukts ovāls attēlā. Novietojums un izmērs ir procentos no attēla, mērot no tā augšējā kreisā stūra. Rediģējot katra atbilde attēlā ir apvilkta.",
+        "properties": [
+          {
+            "title": "Nosaukums",
+            "description": "Tiek paziņots, kad izglītojamais atrod vai atlasa šo apgabalu.",
+            "property": "label"
+          },
+          {
+            "title": "No kreisās (%)",
+            "description": "Apgabala kreisā mala.",
+            "property": "x"
+          },
+          {
+            "title": "No augšas (%)",
+            "description": "Apgabala augšējā mala.",
+            "property": "y"
+          },
+          {
+            "title": "Platums (%)",
+            "description": "Cik plats ir apgabals.",
+            "property": "width"
+          },
+          {
+            "title": "Augstums (%)",
+            "description": "Cik augsts ir apgabals.",
+            "property": "height"
+          },
+          {
+            "title": "Atrodamais karstais punkts",
+            "description": "Ieslēgts: izglītojamajiem šis apgabals jāatrod. Izslēgts: nosaukts maldinošs apgabals, kas tiek skaitīts kā kļūda.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Mēģinājumi",
-        "description": "Cik reižu izglītojamais var mēģināt. 0 nozīmē neierobežoti."
+        "description": "Cik reižu izglītojamais var mēģināt. 0 nozīmē neierobežoti.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Atļautās kļūdas",
-        "description": "Cik kļūdas beidz mēģinājumu. 0 nozīmē neierobežoti, un izglītojamie saņem pogu “Pabeigt”."
+        "description": "Cik kļūdas beidz mēģinājumu. 0 nozīmē neierobežoti, un izglītojamie saņem pogu “Pabeigt”.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Sakļaujams",
-        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi."
+        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Sākt sakļautu",
-        "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai jautājumu un tā statusu."
+        "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai jautājumu un tā statusu.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vērtēšanas formāts",
-        "description": "OER Schema: šī vērtējuma vērtēšanas formāts (piemēram, punkti, atzīme ar burtu, procenti, izpilde)."
+        "description": "OER Schema: šī vērtējuma vērtēšanas formāts (piemēram, punkti, atzīme ar burtu, procenti, izpilde).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mācību mērķis",
-        "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis."
+        "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testa nosaukums",
-        "description": "Testa nosaukums, ko nodod izmantošanai xAPI vidēs šī vienuma identificēšanai"
+        "description": "Testa nosaukums, ko nodod izmantošanai xAPI vidēs šī vienuma identificēšanai",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurss",
-        "description": "OER Schema: kurss, kuram šis vērtējums paredzēts."
+        "description": "OER Schema: kurss, kuram šis vērtējums paredzēts.",
+        "property": "forCourse"
       }
     ]
   }

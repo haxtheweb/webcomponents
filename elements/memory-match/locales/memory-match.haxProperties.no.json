@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tittel",
-        "description": "Ledeteksten som vises i overskriften, for eksempel: Koble begrepet til oppgaven det har."
+        "description": "Ledeteksten som vises i overskriften, for eksempel: Koble begrepet til oppgaven det har.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Par",
-        "description": "Hvert par er to kort som hører sammen, vanligvis et begrep og betydningen. En side trenger tekst, et bilde eller begge."
+        "description": "Hvert par er to kort som hører sammen, vanligvis et begrep og betydningen. En side trenger tekst, et bilde eller begge.",
+        "properties": [
+          {
+            "title": "Tekst på første kort",
+            "description": "For eksempel begrepet.",
+            "property": "a"
+          },
+          {
+            "title": "Bilde på første kort",
+            "description": "Valgfritt lite bilde.",
+            "property": "aImage"
+          },
+          {
+            "title": "Beskrivelse av bildet på første kort",
+            "description": "Alternativ tekst for bildet. Trengs når kortet ikke har tekst.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Tekst på andre kort",
+            "description": "For eksempel betydningen.",
+            "property": "b"
+          },
+          {
+            "title": "Bilde på andre kort",
+            "description": "Valgfritt lite bilde.",
+            "property": "bImage"
+          },
+          {
+            "title": "Beskrivelse av bildet på andre kort",
+            "description": "Alternativ tekst for bildet. Trengs når kortet ikke har tekst.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Aksentfarge",
-        "description": "Valgfri farge for overskriftsbrikken, kortbaksidene og knappen."
+        "description": "Valgfri farge for overskriftsbrikken, kortbaksidene og knappen.",
+        "property": "accentColor"
       }
     ]
   }

@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Soektogopskrif"
+        "title": "Soektogopskrif",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Soektog",
-        "description": "Die opdrag wat op die beginskerm gewys word. Sê vir die speler waarvoor die reis is."
+        "description": "Die opdrag wat op die beginskerm gewys word. Sê vir die speler waarvoor die reis is.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Konsepte",
-        "description": "Elke konsep is 'n huis met 'n monster."
+        "description": "Elke konsep is 'n huis met 'n monster.",
+        "properties": [
+          {
+            "title": "Naam",
+            "property": "label"
+          },
+          {
+            "title": "Kort frase wat gewys word nadat dit ontsluit is",
+            "property": "link"
+          },
+          {
+            "title": "Wat dit is",
+            "description": "Word gewys wanneer die huis ontsluit word en in die hersieningslys.",
+            "property": "text"
+          },
+          {
+            "title": "Vraag",
+            "description": "Word gevra wanneer die konsep jou kry. Laat leeg om te vra watter beskrywing daarby hoort.",
+            "property": "question"
+          },
+          {
+            "title": "Keuses, een per reël",
+            "description": "Sit die REGTE antwoord op die eerste reël. Die speletjie skommel hulle.",
+            "property": "choices"
+          },
+          {
+            "title": "Wenk na ’n verkeerde antwoord",
+            "property": "hint"
+          },
+          {
+            "title": "Skakel om meer te leer",
+            "description": "Opsioneel. Begin met https:// of /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Middelste etiket",
-        "description": "Die idee waartoe al die konsepte optel."
+        "description": "Die idee waartoe al die konsepte optel.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Na die speletjie",
-        "description": "Opsioneel. Vervang die kopieer-'n-opdrag-blokkie op die eindpaneel met jou eie inhoud, soos 'n volgende stap of 'n skakel."
+        "description": "Opsioneel. Vervang die kopieer-'n-opdrag-blokkie op die eindpaneel met jou eie inhoud, soos 'n volgende stap of 'n skakel.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Ekstra knoppies na die speletjie",
-        "description": "Opsioneel. Knoppies of skakels wat langs Speel weer op die eindpaneel gewys word."
+        "description": "Opsioneel. Knoppies of skakels wat langs Speel weer op die eindpaneel gewys word.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Harte",
-        "description": "Verkeerde antwoorde voordat die konsep wegkom."
+        "description": "Verkeerde antwoorde voordat die konsep wegkom.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Karakter-saad",
-        "description": "Enige teks. Dieselfde saad maak altyd dieselfde karakter. Dit is dieselfde saad wat die HAX-avatar gebruik."
+        "description": "Enige teks. Dieselfde saad maak altyd dieselfde karakter. Dit is dieselfde saad wat die HAX-avatar gebruik.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Gebruik die ingetekende persoon se karakter",
-        "description": "Wanneer iemand by HAX ingeteken is, lyk die karakter soos hul eie avatar. Almal anders sien die saad hierbo."
+        "description": "Wanneer iemand by HAX ingeteken is, lyk die karakter soos hul eie avatar. Almal anders sien die saad hierbo.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Karakter-hoed",
         "options": {
           "none": "Geen",
@@ -67,37 +100,38 @@
           "party": "Partytjie",
           "pirate": "Seerower",
           "watermelon": "Waatlemoen"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Eindopskrif"
+        "title": "Eindopskrif",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Eindboodskap"
+        "title": "Eindboodskap",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Reël bo die opdrag",
-        "description": "Los leeg vir die verstekreël."
+        "description": "Los leeg vir die verstekreël.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Opdrag om te kopieer",
-        "description": "Word op die eindpaneel met 'n kopieerknoppie gewys. Maak dit leeg om die blokkie te versteek."
+        "description": "Word op die eindpaneel met 'n kopieerknoppie gewys. Maak dit leeg om die blokkie te versteek.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Speletjienaam",
-        "description": "Noem hierdie speletjie in vorderingsgebeure en OER Schema-opmerking."
+        "description": "Noem hierdie speletjie in vorderingsgebeure en OER Schema-opmerking.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Speletjie-ID",
-        "description": "Opsioneel. Onderskei hierdie speletjie van ander op die bladsy in vorderingsgebeure."
+        "description": "Opsioneel. Onderskei hierdie speletjie van ander op die bladsy in vorderingsgebeure.",
+        "property": "gameId"
       }
     ]
   }

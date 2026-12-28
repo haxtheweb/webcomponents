@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "जिस संख्या तक गिनना है"
+        "title": "जिस संख्या तक गिनना है",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "संख्या से पहले"
+        "title": "संख्या से पहले",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "संख्या के बाद"
+        "title": "संख्या के बाद",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "संख्या के बजाय शब्द"
+        "title": "हज़ार का विभाजक (जैसे अल्पविराम)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "यह क्या गिनता है"
+        "title": "संख्या के बजाय शब्द",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud पर कहानी का पता (stories/ee450a19)"
+        "title": "यह क्या गिनता है",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud पर कहानी का पता (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

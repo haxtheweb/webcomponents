@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Sawir",
-        "description": "Ku dar sawir markhaatiga."
+        "description": "Ku dar sawir markhaatiga.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Magaca Buuxa",
-        "description": "Magaca qofka bixinaya markhaatiga."
+        "description": "Magaca qofka bixinaya markhaatiga.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Jago ama Magaca Shaqada",
-        "description": "Jagada ama magaca shaqada qofka."
+        "description": "Jagada ama magaca shaqada qofka.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Xigasho",
-        "description": "Xigasho ka timid qoraaga markhaatiga."
+        "description": "Xigasho ka timid qoraaga markhaatiga.",
+        "slot": ""
+      },
+      {
+        "title": "Xiddigo",
+        "description": "Xiddigaha qofku bixiyay, 1 ilaa 5. Banaan ka tag haddii aysan jirin.",
+        "property": "rating"
+      },
+      {
+        "title": "Meesha ay ka timid",
+        "description": "Goobta ama wargeyska xigashada laga soo qaatay.",
+        "property": "source"
+      },
+      {
+        "title": "Xiriiriyaha asalka",
+        "description": "Cinwaanka xigashada meeshii markii ugu horreysay lagu daabacay.",
+        "property": "link"
       }
     ]
   }

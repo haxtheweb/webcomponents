@@ -36,5 +36,9 @@
   "close": "Închide",
   "levelInfo": "Informații",
   "levelWarn": "Avertisment",
-  "levelError": "Eroare"
+  "levelError": "Eroare",
+  "leaveTitle": "Ieși cu modificări nesalvate?",
+  "leaveText": "Ce ai modificat pe acest ecran nu a fost salvat.",
+  "stay": "Rămâi",
+  "discardAndLeave": "Renunță la modificări"
 }

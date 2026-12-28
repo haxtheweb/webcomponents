@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "ਜਿਸ ਸੰਖਿਆ ਤੱਕ ਗਿਣਨਾ ਹੈ"
+        "title": "ਜਿਸ ਸੰਖਿਆ ਤੱਕ ਗਿਣਨਾ ਹੈ",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "ਸੰਖਿਆ ਤੋਂ ਪਹਿਲਾਂ"
+        "title": "ਸੰਖਿਆ ਤੋਂ ਪਹਿਲਾਂ",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "ਸੰਖਿਆ ਤੋਂ ਬਾਅਦ"
+        "title": "ਸੰਖਿਆ ਤੋਂ ਬਾਅਦ",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "ਸੰਖਿਆ ਦੀ ਥਾਂ ਸ਼ਬਦ"
+        "title": "ਹਜ਼ਾਰਾਂ ਦਾ ਵੱਖਰਾ ਚਿੰਨ੍ਹ (ਜਿਵੇਂ ਕਾਮਾ)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "ਇਹ ਕੀ ਗਿਣਦਾ ਹੈ"
+        "title": "ਸੰਖਿਆ ਦੀ ਥਾਂ ਸ਼ਬਦ",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud 'ਤੇ ਕਹਾਣੀ ਦਾ ਪਤਾ (stories/ee450a19)"
+        "title": "ਇਹ ਕੀ ਗਿਣਦਾ ਹੈ",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud 'ਤੇ ਕਹਾਣੀ ਦਾ ਪਤਾ (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

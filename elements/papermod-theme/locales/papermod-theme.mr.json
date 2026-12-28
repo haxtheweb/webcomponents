@@ -8,5 +8,18 @@
   "search": "शोधा",
   "toggleDarkMode": "डार्क मोड टॉगल करा",
   "pageNavigation": "पान नेव्हिगेशन",
-  "lastUpdated": "शेवटचे अपडेट"
+  "lastUpdated": "शेवटचे अपडेट",
+  "viewFullPhoto": "पूर्ण फोटो पाहा",
+  "moreFrom": "{title} कडून आणखी",
+  "filterLinks": "दुवे फिल्टर करा",
+  "noMatches": "एकही दुवा जुळत नाही.",
+  "slideLeft": "मागील स्लाइड",
+  "slideRight": "पुढील स्लाइड",
+  "slideUp": "एक स्तर वर",
+  "slideDown": "एक स्तर खाली",
+  "slideCount": "{of} पैकी स्लाइड {at}",
+  "linkedFrom": "येथून दुवा दिलेला",
+  "linksTo": "यांना दुवा देते",
+  "noLinks": "अद्याप काहीही नाही.",
+  "connections": "संबंध"
 }

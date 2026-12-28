@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "שאלה",
-        "description": "מה הלומדים מתבקשים למצוא בקטע."
+        "description": "מה הלומדים מתבקשים למצוא בקטע.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "פעילות",
         "description": "סימון ראיות: הלומדים מצמידים כל דגלון ליד הראיה עבורו. בחירה אחת: הלומדים בוחרים את הקטע היחיד שעונה בצורה הטובה ביותר על השאלה.",
         "options": {
           "flag": "סמן ראיות",
           "one": "בחר אחד"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "הלומדים בוחרים",
         "description": "מה שהלומד מצביע עליו בקטע. תמיד ניתן לבחור איורים.",
         "options": {
           "sentence": "משפטים",
           "paragraph": "פסקאות",
           "figure": "איורים בלבד"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "דגלונים",
-        "description": "התוויות שהלומדים מציבים. השתמשו בסימון תשובות בתפריט הבלוק כדי לבחור לאן שייכת כל אחת."
+        "description": "התוויות שהלומדים מציבים. השתמשו בסימון תשובות בתפריט הבלוק כדי לבחור לאן שייכת כל אחת.",
+        "properties": [
+          {
+            "title": "סימון",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "קטע קריאה",
-        "description": "הקטע שבו הלומדים עובדים. כל HTML: כותרות, פסקאות, רשימות ואיורים."
+        "description": "הקטע שבו הלומדים עובדים. כל HTML: כותרות, פסקאות, רשימות ואיורים.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "ניסיונות",
-        "description": "כמה פעמים לומד יכול לבדוק. 0 פירושו ללא הגבלה."
+        "description": "כמה פעמים לומד יכול לבדוק. 0 פירושו ללא הגבלה.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "ניתן לכיווץ",
-        "description": "הצג שאלה זו כשורה שנפתחת ונסגרת. פתיחת שאלה אחת סוגרת את שאר השאלות הניתנות לכיווץ שלצדה."
+        "description": "הצג שאלה זו כשורה שנפתחת ונסגרת. פתיחת שאלה אחת סוגרת את שאר השאלות הניתנות לכיווץ שלצדה.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "התחל מכווץ",
-        "description": "כשניתן לכיווץ, השאלה תתחיל כשורה סגורה שמציגה רק את השאלה ואת הסטטוס שלה."
+        "description": "כשניתן לכיווץ, השאלה תתחיל כשורה סגורה שמציגה רק את השאלה ואת הסטטוס שלה.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "פורמט ציון",
-        "description": "OER Schema: פורמט הציון להערכה זו (למשל נקודות, אות, אחוז, השלמה)."
+        "description": "OER Schema: פורמט הציון להערכה זו (למשל נקודות, אות, אחוז, השלמה).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "מטרת למידה",
-        "description": "OER Schema: מטרת הלמידה המשויכת להערכה זו."
+        "description": "OER Schema: מטרת הלמידה המשויכת להערכה זו.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "שם הבוחן",
-        "description": "שם הבוחן המועבר לשימוש בסביבות מבוססות xAPI לצורך זיהוי פריט זה"
+        "description": "שם הבוחן המועבר לשימוש בסביבות מבוססות xAPI לצורך זיהוי פריט זה",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "קורס",
-        "description": "OER Schema: הקורס שעבורו מיועדת הערכה זו."
+        "description": "OER Schema: הקורס שעבורו מיועדת הערכה זו.",
+        "property": "forCourse"
       }
     ]
   }

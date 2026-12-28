@@ -188,5 +188,7 @@
   "selectedOnSave": "Koho ʻia, e hoʻohana ʻia ke mālama ʻoe",
   "nothingAtAddressBefore": "ʻAʻohe kahua a ʻaoʻao paha ma",
   "nothingAtAddressAfter": ". Ua hewa paha ke kikokiko ʻana, a i ʻole ua waihona ʻia paha ke kahua. Aia kou mau kahua ma lalo.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Hoʻololi i ka helu wahi o kekahi kahua…",
+  "changeASiteAddressName": "Hoʻololi i ka helu wahi o kekahi kahua"
 }

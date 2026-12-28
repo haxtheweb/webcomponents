@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Negozioaren xehetasunak",
+    "description": "Negozio txiki baten ordutegia, helbidea, telefonoa eta eskaera-esteka. Jarri orri-oinean behin, eta orri guztietan agertuko da."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Negozioaren izena",
+        "description": "Errotuluko izena.",
+        "property": "name"
+      },
+      {
+        "title": "Negozio mota",
+        "description": "Bilatzaileei zer den esaten die.",
+        "options": {
+          "LocalBusiness": "Tokiko negozioa",
+          "Restaurant": "Jatetxea",
+          "CafeOrCoffeeShop": "Kafetegia",
+          "Bakery": "Okindegia",
+          "BarOrPub": "Taberna edo puba",
+          "Store": "Denda",
+          "HairSalon": "Ile-apaindegia edo bizartegia",
+          "AutoRepair": "Auto-tailerra",
+          "ExerciseGym": "Gimnasioa edo estudioa",
+          "HomeAndConstructionBusiness": "Etxeko zerbitzuak",
+          "ProfessionalService": "Zerbitzu profesionala"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Ordutegia",
+        "description": "Egunak eta gero orduak, sarreren artean puntu eta koma jarrita: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Erabili koma egun bereko bi irekialdietarako.",
+        "property": "hours"
+      },
+      {
+        "title": "Ordu-zona",
+        "description": "Ordutegia zein lekutakoa den, adibidez America/New_York. Orain irekita dagoen esateko erabiltzen da.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefonoa",
+        "description": "Idatzi bezala erakusten da, eta sakatzean deitu egiten du.",
+        "property": "phone"
+      },
+      {
+        "title": "Helbide elektronikoa",
+        "description": "Jendeak idazteko helbidea.",
+        "property": "email"
+      },
+      {
+        "title": "Kalearen helbidea",
+        "description": "Zenbakia eta kalea.",
+        "property": "street"
+      },
+      {
+        "title": "Hiria",
+        "description": "Herria edo hiria.",
+        "property": "city"
+      },
+      {
+        "title": "Estatua edo probintzia",
+        "description": "Postan idazten den bezala.",
+        "property": "region"
+      },
+      {
+        "title": "Posta-kodea",
+        "description": "ZIP edo posta-kodea.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Eskaera- edo erreserba-esteka",
+        "description": "Jendeak eskaerak edo erreserbak egiten dituen lekua.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Eskaera-botoiaren testua",
+        "description": "Adibidez, Eskatu linean edo Erreserbatu mahaia.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Iritzien esteka",
+        "description": "Jendeak zuri buruzko iritziak irakurri eta uzten dituen lekua, adibidez zure Google orria.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Iritzien gunea",
+        "description": "Gune horren izena, adibidez Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

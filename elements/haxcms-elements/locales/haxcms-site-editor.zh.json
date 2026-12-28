@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "此浏览器为 {title} 保留的编辑将被删除。已保存的页面保持不变。",
   "keptEditsDiscarded": "已放弃对 {title} 的未保存编辑",
   "pageNotSaved": "此页面未保存：服务器无法保存它。你的编辑已保留在此浏览器中。",
-  "pageNotSavedReason": "此页面未保存：{reason} 你的编辑已保留在此浏览器中。"
+  "pageNotSavedReason": "此页面未保存：{reason} 你的编辑已保留在此浏览器中。",
+  "createdPages": "已创建 {count} 个页面",
+  "pageMovedUp": "页面已上移",
+  "pageMovedDown": "页面已下移",
+  "pageMovedIn": "页面已降低一级",
+  "pageMovedOut": "页面已提升一级",
+  "pageMoved": "页面已移动",
+  "regionsNotShown": "{theme} 不显示以下区域：{regions}。其中的内容会保留，并在包含这些区域的主题中重新显示。",
+  "seeRegions": "查看区域"
 }

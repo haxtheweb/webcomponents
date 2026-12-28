@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Paveikslėlis",
-        "description": "Paveikslėlis, ant kurio besimokantieji deda etiketes."
+        "description": "Paveikslėlis, ant kurio besimokantieji deda etiketes.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatyvusis tekstas",
-        "description": "Aprašo paveikslėlį tiems, kurie jo nemato. Neišduokite, kur turi būti etiketės."
+        "description": "Aprašo paveikslėlį tiems, kurie jo nemato. Neišduokite, kur turi būti etiketės.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Paveikslėlio pavadinimas",
-        "description": "Trumpas matomas paveikslėlio pavadinimas, rodomas virš jo."
+        "description": "Trumpas matomas paveikslėlio pavadinimas, rodomas virš jo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Klausimas",
-        "description": "Ką besimokantieji turi padaryti su etiketėmis."
+        "description": "Ką besimokantieji turi padaryti su etiketėmis.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etiketės ir zonos",
-        "description": "Kiekvienas punktas yra etiketė, kurią besimokantieji gali padėti. Suteikite etiketei zonos pavadinimą, kad jos zona atsirastų paveikslėlyje; etiketė be zonos pavadinimo yra papildoma ir niekur nepriklauso. Zonų skaičiai yra paveikslėlio procentai."
+        "description": "Kiekvienas punktas yra etiketė, kurią besimokantieji gali padėti. Suteikite etiketei zonos pavadinimą, kad jos zona atsirastų paveikslėlyje; etiketė be zonos pavadinimo yra papildoma ir niekur nepriklauso. Zonų skaičiai yra paveikslėlio procentai.",
+        "properties": [
+          {
+            "title": "Etiketė",
+            "description": "Tekstas, kurį mokiniai padeda į vietą.",
+            "property": "label"
+          },
+          {
+            "title": "Zonos pavadinimas",
+            "description": "Kaip ekrano skaitytuvai vadina šios etiketės zoną, pvz., „Viršutinė juosta“. Aprašykite, kur ji yra, o ne kas ten dedama. Palikite tuščią, jei etiketė papildoma.",
+            "property": "zone"
+          },
+          {
+            "title": "Iš kairės (%)",
+            "description": "Zonos atstumas nuo kairiojo vaizdo krašto.",
+            "property": "x"
+          },
+          {
+            "title": "Iš viršaus (%)",
+            "description": "Zonos atstumas nuo viršutinio vaizdo krašto.",
+            "property": "y"
+          },
+          {
+            "title": "Plotis (%)",
+            "description": "Zonos plotis.",
+            "property": "width"
+          },
+          {
+            "title": "Aukštis (%)",
+            "description": "Zonos aukštis.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Paaiškinimas",
-        "description": "Pasirinktinis paaiškinimas, rodomas po paveikslėliu."
+        "description": "Pasirinktinis paaiškinimas, rodomas po paveikslėliu.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Bandymai",
-        "description": "Kiek kartų besimokantysis gali tikrinti. 0 reiškia neribotai."
+        "description": "Kiek kartų besimokantysis gali tikrinti. 0 reiškia neribotai.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Maišyti etiketes",
-        "description": "Rodyti etiketes kita tvarka kiekvieno apsilankymo metu."
+        "description": "Rodyti etiketes kita tvarka kiekvieno apsilankymo metu.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Suskleidžiamas",
-        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, užsidaro kiti šalia esantys suskleidžiami klausimai."
+        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, užsidaro kiti šalia esantys suskleidžiami klausimai.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pradėti suskleistą",
-        "description": "Jei suskleidžiamas, pradėti kaip uždarą eilutę, rodančią tik klausimą ir jo būseną."
+        "description": "Jei suskleidžiamas, pradėti kaip uždarą eilutę, rodančią tik klausimą ir jo būseną.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vertinimo formatas",
-        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, užbaigimas)."
+        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, užbaigimas).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mokymosi tikslas",
-        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas."
+        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testo pavadinimas",
-        "description": "Testo pavadinimas, naudojamas xAPI identifikavimui analitikos sistemose."
+        "description": "Testo pavadinimas, naudojamas xAPI identifikavimui analitikos sistemose.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursas",
-        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas."
+        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas.",
+        "property": "forCourse"
       }
     ]
   }

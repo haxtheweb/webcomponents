@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Cinwaanka taariikhda",
-        "description": "Cinwaan jadwalka waqtiga."
+        "description": "Cinwaan jadwalka waqtiga.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Sharraxaadda Jadwalka Waqtiga",
-        "description": "Qoraal ikhtiyaari ah oo sharraxaya jadwalka waqtiga."
+        "description": "Qoraal ikhtiyaari ah oo sharraxaya jadwalka waqtiga.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Dhacdooyinka Jadwalka Waqtiga",
-        "description": "Dhacdooyinka jadwalka waqtiga"
+        "description": "Dhacdooyinka jadwalka waqtiga",
+        "properties": [
+          {
+            "title": "Cinwaanka dhacdada",
+            "description": "Cinwaanka dhacdada.",
+            "property": "heading"
+          },
+          {
+            "title": "Faahfaahinta dhacdada",
+            "description": "Qoraalka guud oo leh faahfaahinta dhacdada.",
+            "property": "details"
+          },
+          {
+            "title": "Sawirka dhacdada",
+            "description": "Waddada sawirka.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Qoraalka alt ee sawirka dhacdada",
+            "description": "Qoraalka alt ee sawirka (helitaanka awgiis).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Midabka Xoojinta",
-        "description": "Midab xoojin oo ikhtiyaari ah."
+        "description": "Midab xoojin oo ikhtiyaari ah.",
+        "property": "accentColor"
       }
     ]
   }

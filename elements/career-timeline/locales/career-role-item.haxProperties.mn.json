@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Гарчиг"
+        "title": "Гарчиг",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Эхэлсэн огноо"
+        "title": "Эхэлсэн огноо",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Дууссан огноо (заавал биш)"
+        "title": "Дууссан огноо (заавал биш)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Холбогдох ур чадварууд",
-        "description": "Ур чадвар нэмж эхлэхийн тулд + товчийг сонгоно уу"
+        "description": "Ур чадвар нэмж эхлэхийн тулд + товчийг сонгоно уу",
+        "properties": [
+          {
+            "title": "Ур чадвар",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

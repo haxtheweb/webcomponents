@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Sernav"
+        "title": "Sernav",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Dîroka Destpêkê"
+        "title": "Dîroka Destpêkê",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Dîroka Dawiyê (Vebijarkî)"
+        "title": "Dîroka Dawiyê (Vebijarkî)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Jêhatîbûnên Têkildar",
-        "description": "Ji bo destpêkirina zêdekirina jêhatîbûnan bişkoka + hilbijêre"
+        "description": "Ji bo destpêkirina zêdekirina jêhatîbûnan bişkoka + hilbijêre",
+        "properties": [
+          {
+            "title": "Jêhatîbûn",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

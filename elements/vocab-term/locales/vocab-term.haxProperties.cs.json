@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Pojem",
-        "description": "Slovo nebo fráze, na kterou čtenáři kliknou, aby viděli její definici."
+        "description": "Slovo nebo fráze, na kterou čtenáři kliknou, aby viděli její definici.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definice",
-        "description": "Definice zobrazená po kliknutí na pojem."
+        "description": "Definice zobrazená po kliknutí na pojem.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Vyskakovací okno",
-        "description": "Zobrazit definici ve vyskakovacím okně místo v textu."
+        "description": "Zobrazit definici ve vyskakovacím okně místo v textu.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Odkazy",
-        "description": "Seznam doplňujících odkazů souvisejících s tímto pojmem."
+        "description": "Seznam doplňujících odkazů souvisejících s tímto pojmem.",
+        "properties": [
+          {
+            "title": "Název odkazu",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

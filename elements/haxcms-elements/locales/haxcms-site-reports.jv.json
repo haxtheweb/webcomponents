@@ -19,5 +19,7 @@
   "noScreen": "Layar iki durung kasedhiya.",
   "scannedKept": "{pages} kaca dipindai ing browser sampéyan {when}. Laporan iki ora disimpen; kertu situs sampéyan tetep nyimpen pamriksan kacané.",
   "scannedOneKept": "1 kaca dipindai ing browser sampéyan {when}. Laporan iki ora disimpen; kertu situs sampéyan tetep nyimpen pamriksan kacané.",
-  "pageCheckTotals": "Pamriksan kaca-kaca iki, sing diétung kertu situs sampéyan: {fix} kudu dibenakaké, {check} kudu ditinjau"
+  "pageCheckTotals": "Pamriksan kaca-kaca iki, sing diétung kertu situs sampéyan: {fix} kudu dibenakaké, {check} kudu ditinjau",
+  "scannedSaved": "{pages} kaca dipindai ing browser sampeyan {when}. Gunggunge disimpen ing pindaian lawas situs iki.",
+  "scannedOneSaved": "1 kaca dipindai ing browser sampeyan {when}. Gunggunge disimpen ing pindaian lawas situs iki."
 }

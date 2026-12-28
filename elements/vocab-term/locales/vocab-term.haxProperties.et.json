@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termin",
-        "description": "Sõna või fraas, millel lugejad klõpsavad, et näha selle definitsiooni."
+        "description": "Sõna või fraas, millel lugejad klõpsavad, et näha selle definitsiooni.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definitsioon",
-        "description": "Terminil klõpsamisel kuvatav definitsioon."
+        "description": "Terminil klõpsamisel kuvatav definitsioon.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Hüpikaken",
-        "description": "Kuva definitsioon tekstisisese asemel hüpikaknas."
+        "description": "Kuva definitsioon tekstisisese asemel hüpikaknas.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Lingid",
-        "description": "Selle terminiga seotud täiendavate linkide loend."
+        "description": "Selle terminiga seotud täiendavate linkide loend.",
+        "properties": [
+          {
+            "title": "Lingi pealkiri",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

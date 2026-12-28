@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "商家信息",
+    "description": "小店个营业时间、地址、电话搭订购链接。辣页脚放一趟，每只页面浪侪会显示。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "店名",
+        "description": "招牌浪个名字。",
+        "property": "name"
+      },
+      {
+        "title": "啥个生意",
+        "description": "告诉搜索引擎搿是啥店。",
+        "options": {
+          "LocalBusiness": "本地商家",
+          "Restaurant": "饭店",
+          "CafeOrCoffeeShop": "咖啡馆",
+          "Bakery": "面包房",
+          "BarOrPub": "酒吧",
+          "Store": "商店",
+          "HairSalon": "理发店或者美发店",
+          "AutoRepair": "汽车修理",
+          "ExerciseGym": "健身房或者工作室",
+          "HomeAndConstructionBusiness": "家居服务",
+          "ProfessionalService": "专业服务"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "营业时间",
+        "description": "先写星期几，再写时间，每项当中用分号隔开：Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed。一天开两趟个，用逗号。",
+        "property": "hours"
+      },
+      {
+        "title": "时区",
+        "description": "营业时间按啥个时区算，比方讲 America/New_York。用来判断现在开勿开。",
+        "property": "timeZone"
+      },
+      {
+        "title": "电话",
+        "description": "照写个样子显示，点一记就打电话。",
+        "property": "phone"
+      },
+      {
+        "title": "电子邮件",
+        "description": "人家好写信拨侬个邮箱地址。",
+        "property": "email"
+      },
+      {
+        "title": "街道地址",
+        "description": "门牌号搭路名。",
+        "property": "street"
+      },
+      {
+        "title": "城市",
+        "description": "城镇或者城市。",
+        "property": "city"
+      },
+      {
+        "title": "省或者州",
+        "description": "照信封浪个写法写。",
+        "property": "region"
+      },
+      {
+        "title": "邮政编码",
+        "description": "邮政编码。",
+        "property": "postalCode"
+      },
+      {
+        "title": "订购或者预订链接",
+        "description": "人家下单、订位子或者预约个地方。",
+        "property": "orderLink"
+      },
+      {
+        "title": "订购按钮浪个字",
+        "description": "比方讲“网浪下单”或者“订位子”。",
+        "property": "orderLabel"
+      },
+      {
+        "title": "评价链接",
+        "description": "人家看搭写侬个评价个地方，比方讲侬辣 Google 浪个页面。",
+        "property": "reviewLink"
+      },
+      {
+        "title": "评价网站",
+        "description": "搿个网站叫啥，比方讲 Google。",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -6,6 +6,9 @@
   "next": "다음",
   "nextSites": "다음 사이트",
   "viewNextSites": "캐러셀에서 다음 사이트 보기",
+  "sitesShown": "표시된 사이트: {count}",
+  "sitesFailed": "사이트를 불러오지 못했습니다.",
+  "tryAgain": "다시 시도",
   "noResults": "결과 없음",
   "noResultsCreateNewSite": "결과가 없습니다. 새 사이트를 만드세요!",
   "noArchivedSites": "보관된 사이트가 없습니다"

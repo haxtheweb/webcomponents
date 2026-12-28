@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Kuva",
-        "description": "Lisää suositteluun kuva."
+        "description": "Lisää suositteluun kuva.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Koko nimi",
-        "description": "Suosittelun antavan henkilön nimi."
+        "description": "Suosittelun antavan henkilön nimi.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Asema tai ammattinimike",
-        "description": "Henkilön asema tai ammattinimike."
+        "description": "Henkilön asema tai ammattinimike.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Lainaus",
-        "description": "Lainaus suosittelun antajalta."
+        "description": "Lainaus suosittelun antajalta.",
+        "slot": ""
+      },
+      {
+        "title": "Tähdet",
+        "description": "Henkilön antamat tähdet, 1–5. Jätä tyhjäksi, jos ei tähtiä.",
+        "property": "rating"
+      },
+      {
+        "title": "Mistä se on peräisin",
+        "description": "Sivusto tai lehti, josta lainaus on.",
+        "property": "source"
+      },
+      {
+        "title": "Linkki alkuperäiseen",
+        "description": "Osoite, jossa lainaus julkaistiin ensimmäisen kerran.",
+        "property": "link"
       }
     ]
   }

@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Vrsta vnosa",
         "description": "Kako učenec sporoči, kako mu gre. Oba uporabljata lestvico od 0 do 4 (ocena: F=0, D=1, C=2, B=3, A=4; počutje: zelo slabo=0 do odlično=4).",
         "options": {
           "grade": "Črkovna ocena",
           "mood": "Počutje"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Vprašanje",
-        "description": "Vprašanje za učenca. Pustite prazno za privzeto vrednost glede na vrsto vnosa."
+        "description": "Vprašanje za učenca. Pustite prazno za privzeto vrednost glede na vrsto vnosa.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Spodbude",
-        "description": "Povratna informacija, prikazana za razpon odgovorov. Uporabljen je prvi ustrezen razpon."
+        "description": "Povratna informacija, prikazana za razpon odgovorov. Uporabljen je prvi ustrezen razpon.",
+        "properties": [
+          {
+            "title": "Najmanjša vrednost",
+            "description": "Najnižji odgovor (od 0 do 4), za katerega velja ta namig. Pustite prazno, če spodnje meje ni.",
+            "property": "minValue"
+          },
+          {
+            "title": "Največja vrednost",
+            "description": "Najvišji odgovor (od 0 do 4), za katerega velja ta namig. Pustite prazno, če zgornje meje ni.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Namig",
+            "description": "Povratna informacija ali predlog, prikazan študentu.",
+            "property": "nudge"
+          },
+          {
+            "title": "Povezava",
+            "description": "Neobvezna stran za ponovitev, na primer node/15 ali celoten URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

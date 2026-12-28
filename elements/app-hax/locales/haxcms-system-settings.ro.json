@@ -89,7 +89,7 @@
   "info": "Informații",
   "comingSoon": "În curând",
   "systemSettings": "Setări de sistem",
-  "systemSettingsDescription": "Controale la nivel de sistem pentru starea mediului de execuție, kituri, teme, blocuri permise, integrări, valori implicite media, valori implicite de configurare și cod personalizat global.",
+  "systemSettingsDescription": "Controale la nivel de sistem pentru starea de rulare, Kituri, teme, blocuri permise, valori implicite pentru media și configurare și cod personalizat global.",
   "loadingSkeletonOptions": "Se încarcă opțiunile kiturilor…",
   "dragDropSkeleton": "Trage și plasează un fișier JSON de kit pentru a-l adăuga la kiturile utilizatorului.",
   "uploadEndpointUnavailable": "Endpointul de încărcare nu este disponibil pentru acest backend.",

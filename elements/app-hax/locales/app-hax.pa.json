@@ -188,5 +188,7 @@
   "selectedOnSave": "ਚੁਣਿਆ ਗਿਆ, ਸੰਭਾਲਣ ਉੱਤੇ ਲਾਗੂ ਹੋਵੇਗਾ",
   "nothingAtAddressBefore": "ਇਸ ਪਤੇ ਉੱਤੇ ਕੋਈ ਸਾਈਟ ਜਾਂ ਪੰਨਾ ਨਹੀਂ ਹੈ:",
   "nothingAtAddressAfter": "। ਹੋ ਸਕਦਾ ਹੈ ਇਹ ਗਲਤ ਟਾਈਪ ਹੋਇਆ ਹੋਵੇ, ਜਾਂ ਸਾਈਟ ਪੁਰਾਲੇਖ ਕੀਤੀ ਗਈ ਹੋਵੇ। ਤੁਹਾਡੀਆਂ ਸਾਈਟਾਂ ਹੇਠਾਂ ਹਨ।",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "ਸਾਈਟ ਦਾ ਪਤਾ ਬਦਲੋ…",
+  "changeASiteAddressName": "ਸਾਈਟ ਦਾ ਪਤਾ ਬਦਲੋ"
 }

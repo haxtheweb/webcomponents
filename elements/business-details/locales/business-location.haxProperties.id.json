@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Lokasi usaha",
+    "description": "Alamat, tautan petunjuk arah, dan peta. Mengikuti blok Detail usaha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Judul",
+        "description": "Ditampilkan di atas alamat.",
+        "property": "heading"
+      },
+      {
+        "title": "Jangan tampilkan peta",
+        "description": "Tampilkan hanya alamat dan petunjuk arah.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

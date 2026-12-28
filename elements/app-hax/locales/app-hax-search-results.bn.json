@@ -6,6 +6,9 @@
   "next": "পরবর্তী",
   "nextSites": "পরের সাইটগুলো",
   "viewNextSites": "ক্যারোসেলে পরের সাইটগুলো দেখুন",
+  "sitesShown": "দেখানো সাইট: {count}",
+  "sitesFailed": "আপনার সাইটগুলো লোড করা যায়নি।",
+  "tryAgain": "আবার চেষ্টা করুন",
   "noResults": "কোনো ফলাফল নেই",
   "noResultsCreateNewSite": "কোনো ফলাফল নেই, একটি নতুন সাইট তৈরি করুন!",
   "noArchivedSites": "কোনো আর্কাইভ করা সাইট নেই"

@@ -1,0 +1,9 @@
+{
+  "save": "Zapisz",
+  "saving": "Zapisywanie…",
+  "useDefaults": "Użyj domyślnych",
+  "saved": "Zapisano",
+  "saveFailed": "Nie udało się zapisać tych ustawień.",
+  "wholeNumber": "{label}: liczba całkowita od {min} do {max}",
+  "daysOption": "{n} dni"
+}

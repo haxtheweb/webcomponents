@@ -59,5 +59,13 @@
   "titleGeneric": "عام",
   "titleOk": "ٹھیک لگدا اے",
   "filesList": "سائٹ دیاں فائلاں دی لسٹ",
-  "inFilesList": "سائٹ دیاں فائلاں دی لسٹ وچ"
+  "inFilesList": "سائٹ دیاں فائلاں دی لسٹ وچ",
+  "rebuilding": "دوبارہ بن رہیا اے…",
+  "rebuildDone": "دوبارہ بن گیا۔ {n} صفحے بدلے۔",
+  "rebuildDoneOne": "دوبارہ بن گیا۔ 1 صفحہ بدلیا۔",
+  "rebuildSame": "ہر صفحے دی لسٹ پہلاں ای ٹھیک سی۔",
+  "rebuildFailed": "انڈیکس دوبارہ نہیں بن سکیا۔",
+  "minutesNote": "{total} وچوں {n} YouTube ویڈیو",
+  "minutesNotAsked": "YouTube ویڈیو حالے نہیں لبھیاں",
+  "noYoutube": "لبھن لئی کوئی YouTube ویڈیو نہیں"
 }

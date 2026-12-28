@@ -101,5 +101,14 @@
   "result": "Matokeo",
   "noProblems": "Kila kiungo cha nje kilichokaguliwa kilijibu.",
   "noOutsideToCheck": "Hakuna viungo vya nje vya kukagua.",
-  "linkFindingsHint": "Kutoka kwa viungo kwenye kila ukurasa na anwani za kurasa za tovuti"
+  "linkFindingsHint": "Kutoka kwa viungo kwenye kila ukurasa na anwani za kurasa za tovuti",
+  "needsServer": "Inahitaji seva",
+  "recheckLabel": "Kagua viungo vya nje tena",
+  "recheckHelp": "Hufanya kazi chinichini mtu anayeweza kuhariri tovuti hii anapoifungua. Viungo vilivyokuwa vinafanya kazi vikaacha vinaonekana kwenye kengele katika dashibodi.",
+  "recheckOff": "Kamwe",
+  "recheck7": "Kila wiki",
+  "recheck30": "Kila mwezi",
+  "recheck90": "Kila baada ya miezi 3",
+  "lastChecked": "Ilikaguliwa mwisho {date}",
+  "stoppedOn": "Iliacha kufanya kazi {date}"
 }

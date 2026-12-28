@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Upakuaji wa tovuti umesimama",
   "jobProgress": "{title}: maendeleo",
   "nothingShownHidden": "Hakuna kinachohitaji umakini wako ({count} zimefichwa)",
-  "onlyNews": "Hakuna kinachohitaji umakini wako. Mapya katika Kipya: {count}"
+  "onlyNews": "Hakuna kinachohitaji umakini wako. Mapya katika Kipya: {count}",
+  "stalePages": "Kurasa {count} hazijahifadhiwa kwa siku {days}",
+  "stalePagesOne": "Ukurasa 1 haujahifadhiwa kwa siku {days}",
+  "brokenLinks": "Viungo {count} vya nje viliacha kufanya kazi",
+  "brokenLinksOne": "Kiungo 1 cha nje kiliacha kufanya kazi"
 }

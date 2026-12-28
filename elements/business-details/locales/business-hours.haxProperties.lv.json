@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Uzņēmuma darba laiks",
+    "description": "Vai pašlaik ir atvērts, un nedēļas grafiks. Seko blokam „Uzņēmuma informācija”."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Virsraksts",
+        "description": "Tiek rādīts virs darba laika.",
+        "property": "heading"
+      },
+      {
+        "title": "Tikai vai pašlaik atvērts vai slēgts",
+        "description": "Nerādīt nedēļu.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

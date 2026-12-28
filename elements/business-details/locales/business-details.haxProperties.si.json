@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "ව්‍යාපාර විස්තර",
+    "description": "කුඩා ව්‍යාපාරයක වේලාවන්, ලිපිනය, දුරකථනය සහ ඇණවුම් සබැඳිය. එය වරක් පාදකයේ තැබූ විට සෑම පිටුවකම පෙන්වයි."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ව්‍යාපාරයේ නම",
+        "description": "නාම පුවරුවේ ඇති නම.",
+        "property": "name"
+      },
+      {
+        "title": "ව්‍යාපාර වර්ගය",
+        "description": "එය කුමක්දැයි සෙවුම් යන්ත්‍රවලට කියයි.",
+        "options": {
+          "LocalBusiness": "දේශීය ව්‍යාපාරය",
+          "Restaurant": "අවන්හල",
+          "CafeOrCoffeeShop": "කැෆේ හෝ කෝපි හල",
+          "Bakery": "බේකරිය",
+          "BarOrPub": "මත්පැන් හල හෝ පබ් එක",
+          "Store": "වෙළඳසැල",
+          "HairSalon": "රූපලාවන්‍යාගාරය හෝ බාබර් සාප්පුව",
+          "AutoRepair": "වාහන අලුත්වැඩියාව",
+          "ExerciseGym": "ව්‍යායාම ශාලාව හෝ ස්ටුඩියෝව",
+          "HomeAndConstructionBusiness": "නිවාස සේවා",
+          "ProfessionalService": "වෘත්තීය සේවාව"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "විවෘත වේලාවන්",
+        "description": "දින, පසුව වේලාවන්, ඇතුළත් කිරීම් අතර තිත්කොමාවක් සමඟ: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. දිනකට දෙවරක් විවෘත වන්නේ නම් කොමාවක් භාවිත කරන්න.",
+        "property": "hours"
+      },
+      {
+        "title": "වේලා කලාපය",
+        "description": "වේලාවන් අයත් ස්ථානය, උදා: America/New_York. දැන් විවෘතදැයි කීමට භාවිත කෙරේ.",
+        "property": "timeZone"
+      },
+      {
+        "title": "දුරකථනය",
+        "description": "ලියා ඇති ලෙසම පෙන්වන අතර, තට්ටු කළ විට ඇමතුම ගනී.",
+        "property": "phone"
+      },
+      {
+        "title": "ඊමේල්",
+        "description": "මිනිසුන්ට ලිවිය හැකි ලිපිනයක්.",
+        "property": "email"
+      },
+      {
+        "title": "වීදි ලිපිනය",
+        "description": "අංකය සහ වීදිය.",
+        "property": "street"
+      },
+      {
+        "title": "නගරය",
+        "description": "නගරය හෝ කුඩා නගරය.",
+        "property": "city"
+      },
+      {
+        "title": "ප්‍රාන්තය හෝ පළාත",
+        "description": "තැපැල් ලිපිවල ලියන ආකාරයට.",
+        "property": "region"
+      },
+      {
+        "title": "තැපැල් කේතය",
+        "description": "ZIP හෝ තැපැල් කේතය.",
+        "property": "postalCode"
+      },
+      {
+        "title": "ඇණවුම් හෝ වෙන්කිරීම් සබැඳිය",
+        "description": "මිනිසුන් ඇණවුම් කරන හෝ වෙන් කරවා ගන්නා තැන.",
+        "property": "orderLink"
+      },
+      {
+        "title": "ඇණවුම් බොත්තමේ පෙළ",
+        "description": "උදා: මාර්ගගතව ඇණවුම් කරන්න හෝ මේසයක් වෙන් කරන්න.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "සමාලෝචන සබැඳිය",
+        "description": "මිනිසුන් ඔබ ගැන සමාලෝචන කියවන සහ ලියන තැන, උදා: Google හි ඔබේ පිටුව.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "සමාලෝචන අඩවිය",
+        "description": "එම අඩවිය හඳුන්වන නම, උදා: Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -21,5 +21,6 @@
   "demoSaved": "{region} yachengetwa mumuenzaniso uyu. Hapana chinotumirwa.",
   "saveFailed": "{region} haina kuchengetwa: {reason}",
   "nameRequired": "Chikamu chimwe nechimwe chezviri mukati chinoda zita.",
-  "hiddenUnreadable": "zviri mukati zvisingaratidzwi nepeji iyi hazvina kukwanisa kuverengwa kuti zvichengete nzvimbo yazvo"
+  "hiddenUnreadable": "zviri mukati zvisingaratidzwi nepeji iyi hazvina kukwanisa kuverengwa kuti zvichengete nzvimbo yazvo",
+  "noConnection": "seva haina kukwanisa kusvikwa. Tarisa kubatana kwako, wozochengeta zvakare."
 }

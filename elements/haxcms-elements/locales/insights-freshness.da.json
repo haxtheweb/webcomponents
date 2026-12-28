@@ -87,5 +87,13 @@
   "remindersText": "Påmindelser om sider, der ikke er rørt i {days} dage.",
   "remindersTextYear": "Påmindelser om sider, der ikke er rørt i et år.",
   "timelineDatesHint": "Ud fra hvornår hver side blev oprettet og sidst ændret",
-  "noDatedChanges": "Ingen daterede ændringer endnu"
+  "noDatedChanges": "Ingen daterede ændringer endnu",
+  "needsServer": "Kræver en server",
+  "remindersHelp": "Klokken på dit arbejdsbord fortæller dig, når udgivne sider ikke er blevet gemt så længe.",
+  "remindLabel": "Påmind mig om sider, der ikke er gemt i",
+  "remindOff": "Aldrig",
+  "remind90": "3 måneder",
+  "remind180": "6 måneder",
+  "remind365": "Et år",
+  "remind730": "2 år"
 }

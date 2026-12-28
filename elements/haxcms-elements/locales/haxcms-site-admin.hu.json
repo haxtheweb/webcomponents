@@ -108,5 +108,6 @@
   "stay": "Maradás",
   "discardAndLeave": "Elvetés és kilépés",
   "saveAndLeave": "Mentés és kilépés",
-  "toolbar": "Eszköztár"
+  "toolbar": "Eszköztár",
+  "pluginScreenDescription": "Egy bővítmény adta hozzá ezen a webhelyen"
 }

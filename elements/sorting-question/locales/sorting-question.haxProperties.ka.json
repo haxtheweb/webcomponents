@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "კითხვა",
-        "description": "კითხვის სათაური."
+        "description": "კითხვის სათაური.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "განლაგება",
         "description": "სია: პასუხები მწკრივებად დალაგებული. სურათის ბარათები: ბარათების მწკრივი, რომელიც ახალ ხაზზე გადადის, თითოეული თავისი სურათით და ადრე / გვიან გადატანის ღილაკებით.",
         "options": {
           "": "სია",
           "cards": "სურათის ბარათები"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "პასუხები",
-        "description": "პასუხების რიგი განსაზღვრავს სწორ თანმიმდევრობას."
+        "description": "პასუხების რიგი განსაზღვრავს სწორ თანმიმდევრობას.",
+        "properties": [
+          {
+            "title": "პასუხი",
+            "property": "label"
+          },
+          {
+            "title": "სურათი",
+            "description": "სურათი, რომელიც ამ პასუხთან ერთად ჩანს.",
+            "property": "image"
+          },
+          {
+            "title": "სურათის alt ტექსტი",
+            "description": "სურათის ალტერნატიული ტექსტი.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ჩაკეცვადი",
-        "description": "აჩვენეთ ეს კითხვა, როგორც იხსნება და იკეტება მწკრივი. ერთის გახსნა მის გვერდით სხვა ჩაკეცვად კითხვებს ხურავს."
+        "description": "აჩვენეთ ეს კითხვა, როგორც იხსნება და იკეტება მწკრივი. ერთის გახსნა მის გვერდით სხვა ჩაკეცვად კითხვებს ხურავს.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "დაწყება ჩაკეცილად",
-        "description": "ჩაკეცვადობისას იწყება როგორც დახურული მწკრივი, რომელიც მხოლოდ კითხვას და მის სტატუსს აჩვენებს."
+        "description": "ჩაკეცვადობისას იწყება როგორც დახურული მწკრივი, რომელიც მხოლოდ კითხვას და მის სტატუსს აჩვენებს.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "შეფასების ფორმატი",
-        "description": "OER Schema: ამ შეფასების ფორმატი (მაგ. ქულები, ასო, პროცენტი, შესრულება)."
+        "description": "OER Schema: ამ შეფასების ფორმატი (მაგ. ქულები, ასო, პროცენტი, შესრულება).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "სასწავლო მიზანი",
-        "description": "OER Schema: ამ შეფასებასთან დაკავშირებული სასწავლო მიზანი."
+        "description": "OER Schema: ამ შეფასებასთან დაკავშირებული სასწავლო მიზანი.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "ქვიზის სახელი",
-        "description": "ქვიზის სახელი, რომელიც ანალიტიკურ სისტემებში xAPI იდენტიფიკაციისთვის გამოიყენება."
+        "description": "ქვიზის სახელი, რომელიც ანალიტიკურ სისტემებში xAPI იდენტიფიკაციისთვის გამოიყენება.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "კურსი",
-        "description": "OER Schema: კურსი, რომლისთვისაც ეს შეფასებაა განკუთვნილი."
+        "description": "OER Schema: კურსი, რომლისთვისაც ეს შეფასებაა განკუთვნილი.",
+        "property": "forCourse"
       }
     ]
   }

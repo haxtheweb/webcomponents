@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Naslov odprave"
+        "title": "Naslov odprave",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Odprava",
-        "description": "Poziv na začetnem zaslonu."
+        "description": "Poziv na začetnem zaslonu.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Pojmi",
-        "description": "Dobre ujameš, slabe preskočiš."
+        "description": "Dobre ujameš, slabe preskočiš.",
+        "properties": [
+          {
+            "title": "Ime",
+            "property": "label"
+          },
+          {
+            "title": "Dobro ali slabo",
+            "options": {
+              "good": "Dobro",
+              "bad": "Slabo"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Zakaj je to dobro ali slabo",
+            "description": "Prikazano, ko lik na to naleti, in znova v povzetku.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Dolžina teka v sekundah",
-        "description": "Približno, kako dolgo traja tek pri običajni hitrosti."
+        "description": "Približno, kako dolgo traja tek pri običajni hitrosti.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Po igri",
-        "description": "Neobvezno. Polje za kopiranje poziva na končni plošči zamenja z lastno vsebino, na primer naslednjim korakom ali povezavo."
+        "description": "Neobvezno. Polje za kopiranje poziva na končni plošči zamenja z lastno vsebino, na primer naslednjim korakom ali povezavo.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Dodatni gumbi po igri",
-        "description": "Neobvezno. Gumbi ali povezave ob gumbu Igraj znova na končni plošči."
+        "description": "Neobvezno. Gumbi ali povezave ob gumbu Igraj znova na končni plošči.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Seme lika",
-        "description": "Poljubno besedilo. Isto seme vedno ustvari istega lika. To je isto seme, ki ga uporablja avatar HAX."
+        "description": "Poljubno besedilo. Isto seme vedno ustvari istega lika. To je isto seme, ki ga uporablja avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Uporabi lik prijavljene osebe",
-        "description": "Ko je nekdo prijavljen v HAX, lik izgleda kot njegov avatar. Vsi drugi vidijo zgornje seme."
+        "description": "Ko je nekdo prijavljen v HAX, lik izgleda kot njegov avatar. Vsi drugi vidijo zgornje seme.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Klobuk lika",
         "options": {
           "none": "Brez",
@@ -62,40 +80,41 @@
           "party": "Zabava",
           "pirate": "Pirat",
           "watermelon": "Lubenica"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Mejna ocena",
-        "description": "Število od 0 do 1. Pošlje se z dogodkom dokončanega napredka kot prag uspeha."
+        "description": "Število od 0 do 1. Pošlje se z dogodkom dokončanega napredka kot prag uspeha.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Naslov ob koncu"
+        "title": "Naslov ob koncu",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Sporočilo ob koncu"
+        "title": "Sporočilo ob koncu",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Vrstica nad pozivom"
+        "title": "Vrstica nad pozivom",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Poziv za kopiranje"
+        "title": "Poziv za kopiranje",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Ime igre",
-        "description": "Poimenuje to igro v dogodkih napredka in oznakah OER Schema."
+        "description": "Poimenuje to igro v dogodkih napredka in oznakah OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID igre",
-        "description": "Neobvezno. V dogodkih napredka loči to igro od drugih na strani."
+        "description": "Neobvezno. V dogodkih napredka loči to igro od drugih na strani.",
+        "property": "gameId"
       }
     ]
   }

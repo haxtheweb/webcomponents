@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "छवि",
-        "description": "प्रशंसापत्र में छवि जोड़ें।"
+        "description": "प्रशंसापत्र में छवि जोड़ें।",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "पूरा नाम",
-        "description": "प्रशंसापत्र देने वाले व्यक्ति का नाम।"
+        "description": "प्रशंसापत्र देने वाले व्यक्ति का नाम।",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "पद या नौकरी का शीर्षक",
-        "description": "व्यक्ति का पद या नौकरी का शीर्षक।"
+        "description": "व्यक्ति का पद या नौकरी का शीर्षक।",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "उद्धरण",
-        "description": "प्रशंसापत्र लेखक का उद्धरण।"
+        "description": "प्रशंसापत्र लेखक का उद्धरण।",
+        "slot": ""
+      },
+      {
+        "title": "सितारे",
+        "description": "व्यक्ति के दिए सितारे, 1 से 5 तक। कोई न हो तो खाली छोड़ें।",
+        "property": "rating"
+      },
+      {
+        "title": "यह कहाँ से आया",
+        "description": "वह साइट या अख़बार जिससे उद्धरण लिया गया है।",
+        "property": "source"
+      },
+      {
+        "title": "मूल का लिंक",
+        "description": "उद्धरण का वह पता जहाँ उसे पहली बार पोस्ट किया गया था।",
+        "property": "link"
       }
     ]
   }

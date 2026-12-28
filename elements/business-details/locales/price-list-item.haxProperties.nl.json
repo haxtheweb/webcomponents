@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Item op de prijslijst",
+    "description": "Eén ding en wat het kost."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naam",
+        "description": "Hoe het heet.",
+        "property": "name"
+      },
+      {
+        "title": "Prijs",
+        "description": "Zoals het moet worden gelezen: $14, vanaf $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Notitie",
+        "description": "Korte woorden na de naam, zoals vegetarisch of pittig.",
+        "property": "note"
+      },
+      {
+        "title": "Uitverkocht",
+        "description": "Houdt zijn plek op de lijst, doorgestreept.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Çavkanî",
-        "description": "URL ji bo vê medyayê."
+        "description": "URL ji bo vê medyayê.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Sernav",
-        "description": "Sernavê ku li binê vîdyoyê tê nîşandan."
+        "description": "Sernavê ku li binê vîdyoyê tê nîşandan.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Wêneyê posterê",
-        "description": "URLa wêneyê posterê."
+        "description": "URLa wêneyê posterê.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Binnivîsên girtî",
+        "description": "URL ji bo pelê binnivîsan. Ji bo zêdekirina zimanên din, vê paqij bike, vîdyoyê dîsa hilbijêre û her pelî di Rêçên nivîsê de lîste bike.",
+        "property": "track"
+      },
+      {
         "title": "Rêçên nivîsê",
-        "description": "Binnivîsên girtî, binnivîs, danasîn û rêçên din ên nivîsê ji bo vîdyoyê."
+        "description": "Binnivîsên girtî, binnivîs, danasîn û rêçên din ên nivîsê ji bo vîdyoyê.",
+        "properties": [
+          {
+            "title": "Pelê rêçê",
+            "description": "URL ji bo pelê rêçê (formata WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Etîket",
+            "description": "Etîketa rêçê (mînak: 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Koda zimanî",
+            "description": "Koda zimanî ya du tîpî (mînak: 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Cureyê rêçê",
+            "description": "Cureyê rêça nivîsê.",
+            "options": {
+              "subtitles": "Binnivîs",
+              "captions": "Binnivîsên girtî",
+              "descriptions": "Danasîn",
+              "chapters": "Beş",
+              "metadata": "Metadane"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Dema destpêkê",
-        "description": "Vîdyoyê di demeke taybet de dest pê bike (çirke)."
+        "description": "Vîdyoyê di demeke taybet de dest pê bike (çirke).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Dema dawiyê",
-        "description": "Vîdyoyê di demeke taybet de biqedîne (çirke), dema destpêkê pêwîst e."
+        "description": "Vîdyoyê di demeke taybet de biqedîne (çirke), dema destpêkê pêwîst e.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Moda fêrbûnê çalak bike",
-        "description": "Pêşveçûna bilez û paşvegerandinê neçalak dike."
+        "description": "Pêşveçûna bilez û paşvegerandinê neçalak dike.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Bişkoka vekirina li YouTube rake",
-        "description": "Bişkoka vekirina vîdyoyê li YouTube radike."
+        "description": "Bişkoka vekirina vîdyoyê li YouTube radike.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Girêdaneke parvekirinê tê de be?",
-        "description": "Girêdanekê ji bo parvekirina vîdyoyê peyda dike."
+        "description": "Girêdanekê ji bo parvekirina vîdyoyê peyda dike.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Mohrên demê veşêre",
-        "description": "Mohrên demê yên li ser transkrîptê veşêre."
+        "description": "Mohrên demê yên li ser transkrîptê veşêre.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Transkrîptê Veşêre",
-        "description": "Transkrîptê bi xwerû veşêre."
+        "description": "Transkrîptê bi xwerû veşêre.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Rêça danasîna dengî",
-        "description": "URL ji bo rêça danasîna dengî (pelê MP3) ku hêmanên dîtbarî vedibêje."
+        "description": "URL ji bo rêça danasîna dengî (pelê MP3) ku hêmanên dîtbarî vedibêje.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Rengê balkêş",
-        "description": "(kevnbûyî) Rengê aksentê ji bo lêdêrê hilbijêre."
+        "description": "(kevnbûyî) Rengê aksentê ji bo lêdêrê hilbijêre.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Nîşan dide ka CORS were bikaranîn an na.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Destûrê bide lêdana li paşxaneyê",
-        "description": "Dema tabloya gerokê fokûsê winda dike lêdanê bidomîne."
+        "description": "Dema tabloya gerokê fokûsê winda dike lêdanê bidomîne.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Temaya tarî ji bo transkrîptê",
-        "description": "Temaya tarî ji bo transkrîptê çalak bike."
+        "description": "Temaya tarî ji bo transkrîptê çalak bike.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Înteraktîfê Neçalak Bike",
-        "description": "Moda înteraktîf a ku transkrîptê tikandbar dike neçalak bike."
+        "description": "Moda înteraktîf a ku transkrîptê tikandbar dike neçalak bike.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Ziman",
-        "description": "Zimanê medyayê."
+        "description": "Zimanê medyayê.",
+        "property": "lang"
       }
     ]
   }

@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Resurssin URL",
-        "description": "Upotettavan verkkosivun osoite."
+        "description": "Upotettavan verkkosivun osoite.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Korkeus",
-        "description": "Upotetun sivun korkeus."
+        "description": "Upotetun sivun korkeus.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Leveys",
-        "description": "Upotetun sivun leveys."
+        "description": "Upotetun sivun leveys.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Labin toimittajan tiedosto",
+        "description": "Selaimessa toimivalle labille: toimittajan tiedosto, osoite, joka päättyy /.well-known/lab-supplier.json. Valitse sitten lab lohkon Tarkista labit -toiminnolla. Oppijat näkevät, mitä lab tarvitsee, ja käynnistävät sen itse.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Täytetään, kun valitset labin lohkossa.",
+        "property": "lab"
+      },
+      {
+        "title": "Labin versio",
+        "description": "Pidä lab tietyssä versiossa, esim. 1.2.0. Jätä tyhjäksi, niin käytetään nykyistä versiota.",
+        "property": "version"
+      },
+      {
         "title": "Salli lomakkeet",
-        "description": "Anna upotetun sivun lähettää lomakkeita."
+        "description": "Anna upotetun sivun lähettää lomakkeita.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Salli ponnahdusikkunat",
-        "description": "Anna upotetun sivun avata ponnahdusikkunoita ja uusia välilehtiä."
+        "description": "Anna upotetun sivun avata ponnahdusikkunoita ja uusia välilehtiä.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Salli valintaikkunat",
-        "description": "Anna upotetun sivun näyttää hälytys-, vahvistus- ja tulostusikkunoita."
+        "description": "Anna upotetun sivun näyttää hälytys-, vahvistus- ja tulostusikkunoita.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Salli lataukset",
-        "description": "Anna upotetun sivun ladata tiedostoja."
+        "description": "Anna upotetun sivun ladata tiedostoja.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Salli tämän tietokoneen sovellukset",
-        "description": "Anna upotetun sivun pyytää pääsyä vierailijan oman tietokoneen tai verkon sovelluksiin, kuten paikalliseen tekoälyyn. Selain kysyy ensin vierailijalta."
+        "description": "Anna upotetun sivun pyytää pääsyä vierailijan oman tietokoneen tai verkon sovelluksiin, kuten paikalliseen tekoälyyn. Selain kysyy ensin vierailijalta.",
+        "property": "localNetwork"
       }
     ]
   }

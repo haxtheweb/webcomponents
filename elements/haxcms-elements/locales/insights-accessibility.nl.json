@@ -107,5 +107,8 @@
   "wcagChecksHint": "Controles van de opgeslagen pagina's en site-instellingen",
   "wcag22Caption": "WCAG 2.2 AA-succescriteria",
   "fileMissing": "Bestand ontbreekt",
-  "fileMissingReason": "Het afbeeldingsbestand is niet gevonden op dit adres. Upload het in Bestanden of corrigeer het adres op de pagina."
+  "fileMissingReason": "Het afbeeldingsbestand is niet gevonden op dit adres. Upload het in Bestanden of corrigeer het adres op de pagina.",
+  "captionsYoutubeNote": "video's met ondertiteling; controleer de automatische",
+  "captionsNotAsked": "nog niet opgezocht",
+  "noYoutube": "geen YouTube-video's om op te zoeken"
 }

@@ -6,6 +6,9 @@
   "next": "Nke ọzọ",
   "nextSites": "Saịtị ndị na-esote",
   "viewNextSites": "Lee saịtị ndị na-esote na karusel",
+  "sitesShown": "Saịtị egosiri: {count}",
+  "sitesFailed": "Enweghị ike ibunye saịtị gị.",
+  "tryAgain": "Nwaa ọzọ",
   "noResults": "Enweghị nsonaazụ",
   "noResultsCreateNewSite": "Enweghị nsonaazụ, Mepụta saịtị ọhụrụ!",
   "noArchivedSites": "Enweghị saịtị edobere n'ebe nchekwa"

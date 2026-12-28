@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galeria d'imatges",
-    "description": "Una galeria que presenta les imatges en quadrícula, mosaic o presentació de diapositives."
+    "description": "Una galeria que presenta imatges en quadrícula, mosaic, files completes o passi de diapositives."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Mode de visualització",
         "description": "Com es presenten les imatges a la galeria.",
         "options": {
           "grid": "Quadrícula",
           "masonry": "Mosaic",
+          "rows": "Files completes",
           "gallery": "Galeria"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Índex actiu",
-        "description": "Índex de la imatge activa amb què comença el mode galeria."
+        "description": "Índex de la imatge activa amb què comença el mode galeria.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Imatges",
-        "description": "Les imatges de la galeria. No s'editen aquí: l'esquema de la pàgina les fa servir per saber quins blocs s'hi poden deixar anar."
+        "description": "Les imatges de la galeria. No s'editen aquí: l'esquema de la pàgina les fa servir per saber quins blocs s'hi poden deixar anar.",
+        "slot": ""
       }
     ]
   }

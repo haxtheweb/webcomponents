@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Tittel på tidslinje",
-        "description": "En tittel for tidslinjen."
+        "description": "En tittel for tidslinjen.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Beskrivelse av tidslinjen",
-        "description": "Valgfri tekst som beskriver tidslinjen."
+        "description": "Valgfri tekst som beskriver tidslinjen.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Hendelser i tidslinjen",
-        "description": "Hendelsene i tidslinjen"
+        "description": "Hendelsene i tidslinjen",
+        "properties": [
+          {
+            "title": "Overskrift for hendelsen",
+            "description": "Overskriften til hendelsen.",
+            "property": "heading"
+          },
+          {
+            "title": "Detaljer om hendelsen",
+            "description": "Brødteksten med detaljer om hendelsen.",
+            "property": "details"
+          },
+          {
+            "title": "Bilde for hendelsen",
+            "description": "Banen til bildet.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alternativtekst for hendelsesbildet",
+            "description": "Alternativteksten til bildet (for tilgjengelighet).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Aksentfarge",
-        "description": "En valgfri aksentfarge."
+        "description": "En valgfri aksentfarge.",
+        "property": "accentColor"
       }
     ]
   }

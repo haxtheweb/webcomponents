@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Hugtak",
-        "description": "Orðið eða orðasambandið sem lesendur smella á til að sjá skilgreiningu þess."
+        "description": "Orðið eða orðasambandið sem lesendur smella á til að sjá skilgreiningu þess.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Skilgreining",
-        "description": "Skilgreining sem birtist þegar smellt er á hugtakið."
+        "description": "Skilgreining sem birtist þegar smellt er á hugtakið.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Sprettigluggi",
-        "description": "Birta skilgreininguna í sprettiglugga í stað þess að hafa hana innfellda."
+        "description": "Birta skilgreininguna í sprettiglugga í stað þess að hafa hana innfellda.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Tenglar",
-        "description": "Listi yfir viðbótartengla tengda þessu hugtaki."
+        "description": "Listi yfir viðbótartengla tengda þessu hugtaki.",
+        "properties": [
+          {
+            "title": "Heiti tengils",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

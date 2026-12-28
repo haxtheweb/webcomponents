@@ -59,5 +59,13 @@
   "titleGeneric": "Hatunlla",
   "titleOk": "Allin rikch'akun",
   "filesList": "Kitipa willañiqi sinrin",
-  "inFilesList": "Kitipa willañiqi sinrinpi"
+  "inFilesList": "Kitipa willañiqi sinrinpi",
+  "rebuilding": "Musuqmanta ruwachkan…",
+  "rebuildDone": "Musuqmanta ruwasqa. {n} panqakuna tikrasqa.",
+  "rebuildDoneOne": "Musuqmanta ruwasqa. 1 panqa tikrasqa.",
+  "rebuildSame": "Sapa panqapa listanqa allinñam karqan.",
+  "rebuildFailed": "Indiceta mana musuqmanta ruwayta atikurqanchu.",
+  "minutesNote": "{total}-manta {n} YouTube videokuna",
+  "minutesNotAsked": "YouTube videokuna manaraq maskasqachu",
+  "noYoutube": "Mana YouTube videokuna maskanapaq"
 }

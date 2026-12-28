@@ -101,5 +101,14 @@
   "result": "Resultat",
   "noProblems": "Alle tjekkede eksterne links svarede.",
   "noOutsideToCheck": "Ingen eksterne links at tjekke.",
-  "linkFindingsHint": "Ud fra linkene på hver side og adresserne på webstedets sider"
+  "linkFindingsHint": "Ud fra linkene på hver side og adresserne på webstedets sider",
+  "needsServer": "Kræver en server",
+  "recheckLabel": "Tjek eksterne links igen",
+  "recheckHelp": "Kører i baggrunden, når en, der kan redigere dette websted, åbner det. Links, der virkede og holdt op, vises i klokken på kontrolpanelet.",
+  "recheckOff": "Aldrig",
+  "recheck7": "Hver uge",
+  "recheck30": "Hver måned",
+  "recheck90": "Hver 3. måned",
+  "lastChecked": "Sidst tjekket {date}",
+  "stoppedOn": "Holdt op med at virke {date}"
 }

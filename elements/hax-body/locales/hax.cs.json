@@ -152,6 +152,8 @@
   "typeForQuickActions": "Napište „/“ pro rychlé akce",
   "addBlockHere": "Přidat sem blok (/)",
   "leaveEditingHint": "Úpravy. Tab odsadí text. Oblast úprav opustíte stiskem Escape a pak Tab.",
+  "blockAdded": "Přidáno: {block}",
+  "blocksAdded": "Přidané bloky: {count}",
   "uploadSuccessful": "Nahrání proběhlo úspěšně!",
   "cantHandleLinkType": "Je nám líto, HAX zatím neví, jak zpracovat tento typ odkazu.",
   "pickHowToPresent": "Zvolte, jak prezentovat {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Šablona „{title}“ uložena s 1 souborem ({where})",
   "templateSavedInWithFiles": "Šablona „{title}“ uložena, počet souborů: {count} ({where})",
   "templateSavedInWithoutFiles": "Šablona „{title}“ uložena ({where}), ale bez souborů: {message}",
-  "uploadTooLarge": "soubor má {size} MB a tento web přijímá soubory do {max} MB"
+  "uploadTooLarge": "soubor má {size} MB a tento web přijímá soubory do {max} MB",
+  "whatShouldHappenWithImages": "Co se má stát s těmito obrázky?",
+  "imagesDropCancelled": "Obrázky byly nahrány do souborů webu, ale nebyly umístěny na stránku.",
+  "noBlocksMatch": "Textu „{text}“ neodpovídají žádné bloky",
+  "blocksShown": "Zobrazené bloky: {count}",
+  "openFolderTitle": "Otevřít složku",
+  "openFolder": "Otevřít složku {name}",
+  "folderEmpty": "Tato složka je prázdná. Přetáhněte soubory výše a nahrajte je sem.",
+  "folderFiles": "Souborů: {n}",
+  "uploadToFolder": "Nahrát do složky"
 }

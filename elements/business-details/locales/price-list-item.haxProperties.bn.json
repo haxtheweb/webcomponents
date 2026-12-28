@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "মূল্যতালিকার আইটেম",
+    "description": "একটি জিনিস ও তার দাম।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "নাম",
+        "description": "এটি যে নামে পরিচিত।",
+        "property": "name"
+      },
+      {
+        "title": "দাম",
+        "description": "যেভাবে পড়া হবে: $14, $30 থেকে, $4 / $6।",
+        "property": "price"
+      },
+      {
+        "title": "নোট",
+        "description": "নামের পরে ছোট কিছু শব্দ, যেমন নিরামিষ বা ঝাল।",
+        "property": "note"
+      },
+      {
+        "title": "বিক্রি শেষ",
+        "description": "তালিকায় জায়গায় থাকে, তবে কেটে দেওয়া।",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -36,5 +36,9 @@
   "close": "Dún",
   "levelInfo": "Eolas",
   "levelWarn": "Rabhadh",
-  "levelError": "Earráid"
+  "levelError": "Earráid",
+  "leaveTitle": "Fág agus athruithe gan sábháil?",
+  "leaveText": "Níor sábháladh an méid a d'athraigh tú ar an scáileán seo.",
+  "stay": "Fan",
+  "discardAndLeave": "Cuileáil athruithe"
 }

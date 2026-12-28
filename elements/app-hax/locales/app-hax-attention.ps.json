@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "د سایټ ښکته کول ودرېدل",
   "jobProgress": "{title}: پرمختګ",
   "nothingShownHidden": "هېڅ شی ستاسو پاملرنې ته اړتیا نه لري ({count} پټ)",
-  "onlyNews": "هېڅ شی ستاسو پاملرنې ته اړتیا نه لري. په نوي څه کې نوي: {count}"
+  "onlyNews": "هېڅ شی ستاسو پاملرنې ته اړتیا نه لري. په نوي څه کې نوي: {count}",
+  "stalePages": "{count} پاڼې په {days} ورځو کې نه دي خوندي شوې",
+  "stalePagesOne": "۱ پاڼه په {days} ورځو کې نه ده خوندي شوې",
+  "brokenLinks": "{count} بهرني لینکونو کار پرېښی دی",
+  "brokenLinksOne": "۱ بهرني لینک کار پرېښی دی"
 }

@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Gambar",
-        "description": "Gambar papan siswa mapanake label."
+        "description": "Gambar papan siswa mapanake label.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Teks alternatif",
-        "description": "Nggambarake gambar kanggo wong sing ora bisa ndeleng. Aja nuduhake panggonan label."
+        "description": "Nggambarake gambar kanggo wong sing ora bisa ndeleng. Aja nuduhake panggonan label.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Judhul gambar",
-        "description": "Judhul cendhak sing katon kanggo gambar, ditampilake ing ndhuwure."
+        "description": "Judhul cendhak sing katon kanggo gambar, ditampilake ing ndhuwure.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pitakon",
-        "description": "Apa sing kudu ditindakake siswa karo label."
+        "description": "Apa sing kudu ditindakake siswa karo label.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Label lan zona",
-        "description": "Saben item yaiku label sing bisa dipapanake siswa. Wenehi label jeneng zona kanggo mapanake zonane ing gambar; label tanpa jeneng zona yaiku luwihan sing ora duwe panggonan. Angka zona yaiku persen saka gambar."
+        "description": "Saben item yaiku label sing bisa dipapanake siswa. Wenehi label jeneng zona kanggo mapanake zonane ing gambar; label tanpa jeneng zona yaiku luwihan sing ora duwe panggonan. Angka zona yaiku persen saka gambar.",
+        "properties": [
+          {
+            "title": "Label",
+            "description": "Teks sing diselehake murid.",
+            "property": "label"
+          },
+          {
+            "title": "Jeneng zona",
+            "description": "Sebutan sing diucapake pamaca layar kanggo zona label iki, kayata Pita ndhuwur. Jlentrehna panggonane, dudu apa sing kudu diselehake. Kosongake kanggo label tambahan.",
+            "property": "zone"
+          },
+          {
+            "title": "Kiwa (%)",
+            "description": "Adohe zona saka pinggir kiwa gambar.",
+            "property": "x"
+          },
+          {
+            "title": "Ndhuwur (%)",
+            "description": "Adohe zona saka pinggir ndhuwur gambar.",
+            "property": "y"
+          },
+          {
+            "title": "Amba (%)",
+            "description": "Ambane zona.",
+            "property": "width"
+          },
+          {
+            "title": "Dhuwur (%)",
+            "description": "Dhuwure zona.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Katrangan",
-        "description": "Katrangan pilihan sing ditampilake ing sangisore gambar."
+        "description": "Katrangan pilihan sing ditampilake ing sangisore gambar.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Upaya",
-        "description": "Kaping pira siswa bisa mriksa. 0 tegese tanpa wates."
+        "description": "Kaping pira siswa bisa mriksa. 0 tegese tanpa wates.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Acak label",
-        "description": "Tampilake label ing urutan sing beda saben ngunjungi."
+        "description": "Tampilake label ing urutan sing beda saben ngunjungi.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Bisa dilempit",
-        "description": "Tampilake pitakon iki minangka baris sing bisa dibukak lan ditutup. Mbukak siji nutup pitakon lempitan liyane ing sandhinge."
+        "description": "Tampilake pitakon iki minangka baris sing bisa dibukak lan ditutup. Mbukak siji nutup pitakon lempitan liyane ing sandhinge.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Wiwiti kalempit",
-        "description": "Yen bisa dilempit, wiwiti minangka baris ketutup sing mung nampilake pitakon lan statuse."
+        "description": "Yen bisa dilempit, wiwiti minangka baris ketutup sing mung nampilake pitakon lan statuse.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format biji",
-        "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung)."
+        "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tujuan sinau",
-        "description": "OER Schema: tujuan sinau sing gegandhengan karo penilaian iki."
+        "description": "OER Schema: tujuan sinau sing gegandhengan karo penilaian iki.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jeneng kuis",
-        "description": "Jeneng kuis sing dienggo kanggo identifikasi xAPI ing sistem analitik."
+        "description": "Jeneng kuis sing dienggo kanggo identifikasi xAPI ing sistem analitik.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus sing dituju penilaian iki."
+        "description": "OER Schema: kursus sing dituju penilaian iki.",
+        "property": "forCourse"
       }
     ]
   }

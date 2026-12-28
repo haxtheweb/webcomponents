@@ -1,0 +1,11 @@
+{
+  "noScans": "Bado hakuna changanuzi zilizohifadhiwa. Changanua tovuti nzima ili kuhifadhi ya kwanza.",
+  "oneScan": "Uchanganuzi wa kwanza ulihifadhiwa {date}. Mabadiliko yanaonekana baada ya kuchanganua siku nyingine.",
+  "since": "tangu {date}",
+  "noChange": "Hakuna badiliko",
+  "better": "bora zaidi",
+  "worse": "mbaya zaidi",
+  "table": "Kila uchanganuzi uliohifadhiwa",
+  "tableRecent": "Changanuzi {n} za mwisho zilizohifadhiwa",
+  "date": "Tarehe"
+}

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Kudhaunirodha saiti kwamira",
   "jobProgress": "{title}: kufambira mberi",
   "nothingShownHidden": "Hapana chinoda kutarisa kwako ({count} zvakavanzwa)",
-  "onlyNews": "Hapana chinoda kutarisa kwako. Zvitsva muZvitsva: {count}"
+  "onlyNews": "Hapana chinoda kutarisa kwako. Zvitsva muZvitsva: {count}",
+  "stalePages": "Mapeji {count} haana kuchengetwa mumazuva {days}",
+  "stalePagesOne": "Peji 1 harina kuchengetwa mumazuva {days}",
+  "brokenLinks": "Zvinongedzo zvekunze {count} zvakamira kushanda",
+  "brokenLinksOne": "Chinongedzo chekunze 1 chakamira kushanda"
 }

@@ -152,6 +152,8 @@
   "typeForQuickActions": "Ketik '/' kanggo tindakan cepet",
   "addBlockHere": "Tambah blok ing kene (/)",
   "leaveEditingHint": "Nyunting. Tab nggawe inden teks. Kanggo metu saka area nyunting, pencet Esc, banjur Tab.",
+  "blockAdded": "{block} ditambahake",
+  "blocksAdded": "Blok sing ditambahake: {count}",
   "uploadSuccessful": "Unggahan kasil!",
   "cantHandleLinkType": "Nyuwun pangapura, HAX durung ngerti carane nangani jinis link kuwi.",
   "pickHowToPresent": "Pilih carane nampilake {type} iki",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Cithakan \"{title}\" disimpen nganggo 1 file ({where})",
   "templateSavedInWithFiles": "Cithakan \"{title}\" disimpen nganggo {count} file ({where})",
   "templateSavedInWithoutFiles": "Cithakan \"{title}\" disimpen ({where}), nanging file-e ora: {message}",
-  "uploadTooLarge": "berkasé {size} MB, lan situs iki nampa berkas nganti {max} MB"
+  "uploadTooLarge": "berkasé {size} MB, lan situs iki nampa berkas nganti {max} MB",
+  "whatShouldHappenWithImages": "Gambar iki arep dikapakake?",
+  "imagesDropCancelled": "Gambar wis diunggah menyang berkas situs nanging ora dipasang ing kaca.",
+  "noBlocksMatch": "Ora ana blok sing cocog karo \"{text}\"",
+  "blocksShown": "Blok sing ditampilake: {count}",
+  "openFolderTitle": "Bukak folder",
+  "openFolder": "Bukak folder {name}",
+  "folderEmpty": "Folder iki kosong. Selehake berkas ing ndhuwur kanggo ngunggah mrene.",
+  "folderFiles": "{n} berkas",
+  "uploadToFolder": "Unggah menyang folder"
 }

@@ -138,5 +138,7 @@
   "undoAction": "Angre: {action}",
   "undone": "Angret: {action}",
   "unlockedPage": "Låste opp {title}",
-  "withSubpages": "med {count} undersider"
+  "withSubpages": "med {count} undersider",
+  "pageCountOne": "1 side",
+  "unpublished": "Upublisert"
 }

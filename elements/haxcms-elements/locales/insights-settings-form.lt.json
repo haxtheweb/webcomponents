@@ -1,0 +1,9 @@
+{
+  "save": "Išsaugoti",
+  "saving": "Išsaugoma…",
+  "useDefaults": "Naudoti numatytuosius",
+  "saved": "Išsaugota",
+  "saveFailed": "Nepavyko išsaugoti šių nustatymų.",
+  "wholeNumber": "{label}: sveikasis skaičius nuo {min} iki {max}",
+  "daysOption": "Dienų: {n}"
+}

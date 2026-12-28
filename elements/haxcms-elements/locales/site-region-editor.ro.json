@@ -21,5 +21,6 @@
   "demoSaved": "{region} salvat în această demonstrație. Nu se trimite nimic.",
   "saveFailed": "{region} nu a fost salvat: {reason}",
   "nameRequired": "Fiecare bucată de conținut are nevoie de un nume.",
-  "hiddenUnreadable": "conținutul pe care această pagină nu îl afișează nu a putut fi citit pentru a-și păstra locul"
+  "hiddenUnreadable": "conținutul pe care această pagină nu îl afișează nu a putut fi citit pentru a-și păstra locul",
+  "noConnection": "serverul nu a putut fi contactat. Verifică conexiunea, apoi salvează din nou."
 }

@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "כותרת",
-        "description": "שם הרשימה. מוקרא כתווית של קבוצת תיבות הסימון."
+        "description": "שם הרשימה. מוקרא כתווית של קבוצת תיבות הסימון.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "פריטים",
-        "description": "כל פריט הוא תיבת סימון. פריטים מסומנים או מושבתים לא ניתנים לשינוי על ידי הקוראים."
+        "description": "כל פריט הוא תיבת סימון. פריטים מסומנים או מושבתים לא ניתנים לשינוי על ידי הקוראים.",
+        "properties": [
+          {
+            "title": "תווית",
+            "property": "label"
+          },
+          {
+            "title": "מסומן מראש",
+            "description": "מוצג כבוצע ונעול.",
+            "property": "checked"
+          },
+          {
+            "title": "מושבת",
+            "description": "מוצג, אבל הקוראים לא יכולים לשנות אותו.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "ממוספרת",
-        "description": "הצגת רשימה ממוספרת במקום רשימת תבליטים."
+        "description": "הצגת רשימה ממוספרת במקום רשימת תבליטים.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "מצב",
         "description": "משנה את הצבעים כך שיתאימו ל־stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "אישור",
           "warning": "אזהרה",
           "stop": "עצירה"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "מזהה אחסון",
-        "description": "מזהה ייחודי שמשמש לזכירת ההתקדמות של הקורא במכשיר שלו. נוצר אוטומטית; שנו רק כדי לשתף התקדמות בין רשימות או כדי להתחיל מחדש."
+        "description": "מזהה ייחודי שמשמש לזכירת ההתקדמות של הקורא במכשיר שלו. נוצר אוטומטית; שנו רק כדי לשתף התקדמות בין רשימות או כדי להתחיל מחדש.",
+        "property": "storageId"
       }
     ]
   }

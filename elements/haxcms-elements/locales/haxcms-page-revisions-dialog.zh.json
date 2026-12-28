@@ -149,5 +149,10 @@
   "yesterday": "昨天",
   "restoreRecordedMessage": "页面修订已恢复：{title}，{when}的版本",
   "savedWithOtherPages": "与其他页面的更改一起保存",
-  "pageNotInSite": "已不在站点中的页面"
+  "pageNotInSite": "已不在站点中的页面",
+  "opFile": "文件更改",
+  "addedWordsOne": "+1 个词",
+  "removedWordsOne": "−1 个词",
+  "addedLinesOne": "+1 行",
+  "removedLinesOne": "−1 行"
 }

@@ -152,6 +152,8 @@
   "typeForQuickActions": "ദ്രുത പ്രവർത്തനങ്ങൾക്ക് '/' ടൈപ്പ് ചെയ്യുക",
   "addBlockHere": "ഇവിടെ ഒരു ബ്ലോക്ക് ചേർക്കുക (/)",
   "leaveEditingHint": "എഡിറ്റ് ചെയ്യുന്നു. Tab ടെക്സ്റ്റ് ഇൻഡന്റ് ചെയ്യുന്നു. എഡിറ്റിംഗ് ഭാഗത്ത് നിന്ന് പുറത്തുകടക്കാൻ Escape അമർത്തി, തുടർന്ന് Tab അമർത്തുക.",
+  "blockAdded": "{block} ചേർത്തു",
+  "blocksAdded": "ചേർത്ത ബ്ലോക്കുകൾ: {count}",
   "uploadSuccessful": "അപ്‌ലോഡ് വിജയിച്ചു!",
   "cantHandleLinkType": "ക്ഷമിക്കണം, ആ തരം ലിങ്ക് എങ്ങനെ കൈകാര്യം ചെയ്യണമെന്ന് HAX-ന് ഇതുവരെ അറിയില്ല.",
   "pickHowToPresent": "ഈ {type} എങ്ങനെ അവതരിപ്പിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "\"{title}\" ടെംപ്ലേറ്റ് 1 ഫയലോടെ സംരക്ഷിച്ചു ({where})",
   "templateSavedInWithFiles": "\"{title}\" ടെംപ്ലേറ്റ് {count} ഫയലുകളോടെ സംരക്ഷിച്ചു ({where})",
   "templateSavedInWithoutFiles": "\"{title}\" ടെംപ്ലേറ്റ് സംരക്ഷിച്ചു ({where}), പക്ഷേ അതിന്റെ ഫയലുകൾ സംരക്ഷിച്ചില്ല: {message}",
-  "uploadTooLarge": "ഫയൽ {size} MB ആണ്, ഈ സൈറ്റ് {max} MB വരെയുള്ള ഫയലുകൾ മാത്രമേ സ്വീകരിക്കൂ"
+  "uploadTooLarge": "ഫയൽ {size} MB ആണ്, ഈ സൈറ്റ് {max} MB വരെയുള്ള ഫയലുകൾ മാത്രമേ സ്വീകരിക്കൂ",
+  "whatShouldHappenWithImages": "ഈ ചിത്രങ്ങൾ എന്തു ചെയ്യണം?",
+  "imagesDropCancelled": "ചിത്രങ്ങൾ നിങ്ങളുടെ സൈറ്റ് ഫയലുകളിലേക്ക് അപ്‌ലോഡ് ചെയ്തു, പക്ഷേ പേജിൽ വച്ചിട്ടില്ല.",
+  "noBlocksMatch": "\"{text}\" എന്നതുമായി ഒരു ബ്ലോക്കും പൊരുത്തപ്പെടുന്നില്ല",
+  "blocksShown": "കാണിക്കുന്ന ബ്ലോക്കുകൾ: {count}",
+  "openFolderTitle": "ഫോൾഡർ തുറക്കുക",
+  "openFolder": "{name} ഫോൾഡർ തുറക്കുക",
+  "folderEmpty": "ഈ ഫോൾഡർ ശൂന്യമാണ്. ഇവിടേക്ക് അപ്‌ലോഡ് ചെയ്യാൻ ഫയലുകൾ മുകളിൽ ഇടുക.",
+  "folderFiles": "{n} ഫയലുകൾ",
+  "uploadToFolder": "ഫോൾഡറിലേക്ക് അപ്‌ലോഡ് ചെയ്യുക"
 }

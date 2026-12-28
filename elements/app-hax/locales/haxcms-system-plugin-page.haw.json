@@ -36,5 +36,9 @@
   "close": "Pani",
   "levelInfo": "ʻIke",
   "levelWarn": "Ao",
-  "levelError": "Hewa"
+  "levelError": "Hewa",
+  "leaveTitle": "Haʻalele me nā loli i mālama ʻole ʻia?",
+  "leaveText": "ʻAʻole i mālama ʻia nā mea āu i hoʻololi ai ma kēia pale.",
+  "stay": "E noho",
+  "discardAndLeave": "Hoʻokuʻu i nā loli"
 }

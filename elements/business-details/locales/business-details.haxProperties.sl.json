@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Podatki o podjetju",
+    "description": "Delovni čas, naslov, telefon in povezava za naročanje malega podjetja. Enkrat ga postavite v nogo in prikaže se na vsaki strani."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ime podjetja",
+        "description": "Ime na izvesku.",
+        "property": "name"
+      },
+      {
+        "title": "Vrsta podjetja",
+        "description": "Iskalnikom pove, za kaj gre.",
+        "options": {
+          "LocalBusiness": "Lokalno podjetje",
+          "Restaurant": "Restavracija",
+          "CafeOrCoffeeShop": "Kavarna",
+          "Bakery": "Pekarna",
+          "BarOrPub": "Bar ali pivnica",
+          "Store": "Trgovina",
+          "HairSalon": "Frizerski salon ali brivnica",
+          "AutoRepair": "Avtomehanična delavnica",
+          "ExerciseGym": "Telovadnica ali studio",
+          "HomeAndConstructionBusiness": "Storitve za dom",
+          "ProfessionalService": "Strokovne storitve"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Delovni čas",
+        "description": "Dnevi, nato ure, med vnosi podpičje: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Za dva termina odprtja v enem dnevu uporabite vejico.",
+        "property": "hours"
+      },
+      {
+        "title": "Časovni pas",
+        "description": "Pas, v katerem so navedene ure, na primer America/New_York. Uporablja se za ugotavljanje, ali je zdaj odprto.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Prikazan, kot je zapisan, ob dotiku pa pokliče.",
+        "property": "phone"
+      },
+      {
+        "title": "E-pošta",
+        "description": "Naslov, na katerega lahko ljudje pišejo.",
+        "property": "email"
+      },
+      {
+        "title": "Ulični naslov",
+        "description": "Hišna številka in ulica.",
+        "property": "street"
+      },
+      {
+        "title": "Mesto",
+        "description": "Mesto ali kraj.",
+        "property": "city"
+      },
+      {
+        "title": "Zvezna država ali pokrajina",
+        "description": "Kot se piše na pošti.",
+        "property": "region"
+      },
+      {
+        "title": "Poštna številka",
+        "description": "Poštna številka (ZIP).",
+        "property": "postalCode"
+      },
+      {
+        "title": "Povezava za naročilo ali rezervacijo",
+        "description": "Kjer ljudje naročajo ali rezervirajo.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Besedilo gumba za naročilo",
+        "description": "Na primer Naroči prek spleta ali Rezerviraj mizo.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Povezava do ocen",
+        "description": "Kjer ljudje berejo in pišejo ocene o vas, na primer vaša stran na Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Spletišče z ocenami",
+        "description": "Kako se to spletišče imenuje, na primer Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Recensións do negocio",
+    "description": "O que dixeron os clientes, en paralelo, cunha ligazón a todas as túas recensións. Segue o bloque de datos do negocio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Título",
+        "description": "Móstrase enriba das recensións.",
+        "property": "heading"
+      }
+    ]
+  }
+}

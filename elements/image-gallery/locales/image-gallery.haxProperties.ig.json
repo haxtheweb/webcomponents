@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Ụlọ Ngosi Onyonyo",
-    "description": "Ụlọ ngosi na-egosi onyonyo na nhazi grid, masonry, ma ọ bụ slideshow."
+    "description": "Ebe ngosi foto na-egosi onyonyo na grid, masonry, ahịrị zuru ezu, ma ọ bụ ngosi slaịdị."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Ọnọdụ ngosi",
         "description": "Otu a ga-esi gosi onyonyo n'ụlọ ngosi ahụ.",
         "options": {
           "grid": "Grid",
           "masonry": "Masonry",
+          "rows": "Ahịrị zuru ezu",
           "gallery": "Ụlọ ngosi"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Ndekọ nọ n'ọrụ",
-        "description": "Ndekọ onyonyo a ga-amalite na ya n'ọnọdụ ụlọ ngosi."
+        "description": "Ndekọ onyonyo a ga-amalite na ya n'ọnọdụ ụlọ ngosi.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Onyonyo",
-        "description": "Onyonyo dị na gallery. A naghị edezi ya ebe a: nhazi peeji na-eji ya mara ngọngọ ndị enwere ike ịtụnye n'ime ya."
+        "description": "Onyonyo dị na gallery. A naghị edezi ya ebe a: nhazi peeji na-eji ya mara ngọngọ ndị enwere ike ịtụnye n'ime ya.",
+        "slot": ""
       }
     ]
   }

@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Bahalar sanawy",
+    "description": "Zatlar we olaryň bahalary, çap edilen menýu ýaly düzülen."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sözbaşy",
+        "description": "Sanawyň bu böleginiň ady, meselem Pissa.",
+        "property": "heading"
+      },
+      {
+        "title": "Sözbaşynyň aşagyndaky setir",
+        "description": "Içindäki ähli zada degişli maglumat, meselem Ähli pissalar 14 dýuým.",
+        "property": "intro"
+      },
+      {
+        "title": "Sütünler",
+        "description": "Giň ekranlarda iki sütün.",
+        "options": {
+          "1": "Bir",
+          "2": "Iki"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

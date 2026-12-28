@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Företagsuppgifter",
+    "description": "Ett litet företags öppettider, adress, telefon och beställningslänk. Placera det i sidfoten en gång så visas det på alla sidor."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Företagets namn",
+        "description": "Namnet på skylten.",
+        "property": "name"
+      },
+      {
+        "title": "Typ av företag",
+        "description": "Talar om för sökmotorer vad det är.",
+        "options": {
+          "LocalBusiness": "Lokalt företag",
+          "Restaurant": "Restaurang",
+          "CafeOrCoffeeShop": "Kafé",
+          "Bakery": "Bageri",
+          "BarOrPub": "Bar eller pub",
+          "Store": "Butik",
+          "HairSalon": "Frisörsalong eller barberare",
+          "AutoRepair": "Bilverkstad",
+          "ExerciseGym": "Gym eller studio",
+          "HomeAndConstructionBusiness": "Hemtjänster och hantverk",
+          "ProfessionalService": "Professionella tjänster"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Öppettider",
+        "description": "Dagar och sedan tider, med semikolon mellan posterna: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Använd komma för två öppettider samma dag.",
+        "property": "hours"
+      },
+      {
+        "title": "Tidszon",
+        "description": "Tidszonen för öppettiderna, t.ex. America/New_York. Används för att visa om det är öppet nu.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Visas som det skrivits och ringer upp när man trycker.",
+        "property": "phone"
+      },
+      {
+        "title": "E-post",
+        "description": "En adress som folk kan skriva till.",
+        "property": "email"
+      },
+      {
+        "title": "Gatuadress",
+        "description": "Gata och nummer.",
+        "property": "street"
+      },
+      {
+        "title": "Ort",
+        "description": "Stad eller ort.",
+        "property": "city"
+      },
+      {
+        "title": "Delstat eller provins",
+        "description": "Så som det skrivs på post.",
+        "property": "region"
+      },
+      {
+        "title": "Postnummer",
+        "description": "ZIP eller postnummer.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Länk för beställning eller bokning",
+        "description": "Där folk beställer, reserverar eller bokar.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Text på beställningsknappen",
+        "description": "T.ex. Beställ online eller Boka bord.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Länk till omdömen",
+        "description": "Där folk läser och lämnar omdömen om dig, t.ex. din sida på Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Omdömeswebbplats",
+        "description": "Vad den webbplatsen heter, t.ex. Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

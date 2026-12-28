@@ -13,5 +13,10 @@
   "sendHelpSite": "Ivula umba omtsha kwindawo yokugcina yale sayithi. Ungawuphonononga phambi kokuba uthunyelwe.",
   "sendHelpHax": "Ivula umba omtsha kwi-haxtheweb/issues. Ungawuphonononga phambi kokuba uthunyelwe.",
   "already": "Sele kuxeliwe?",
-  "picked": "Okukhethiweyo: {what}"
+  "picked": "Okukhethiweyo: {what}",
+  "move": "Hambisa le phaneli",
+  "moveHelp": "Tsala ukuze uhambise. Amaqhosha eentolo ayayihambisa nawo; u-Home uyibuyisela.",
+  "collapse": "Songa le phaneli",
+  "expand": "Yandisa le phaneli",
+  "lensesOff": "Iilensi zivaliwe, ngoko iphepha lisebenza njengesiqhelo. Vula iilensi ukuze ukhethe iinxalenye zephepha."
 }

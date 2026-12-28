@@ -6,6 +6,9 @@
   "next": "Sekva",
   "nextSites": "Sekvaj retejoj",
   "viewNextSites": "Vidi sekvajn retejojn en la karuselo",
+  "sitesShown": "Montrataj retejoj: {count}",
+  "sitesFailed": "Viaj retejoj ne povis esti ŝargitaj.",
+  "tryAgain": "Provi denove",
   "noResults": "Neniuj rezultoj",
   "noResultsCreateNewSite": "Neniuj rezultoj, kreu novan retejon!",
   "noArchivedSites": "Neniuj arkivitaj retejoj"

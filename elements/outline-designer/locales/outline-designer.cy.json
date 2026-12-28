@@ -138,5 +138,7 @@
   "undoAction": "Dadwneud: {action}",
   "undone": "Wedi dadwneud: {action}",
   "unlockedPage": "Wedi datgloi {title}",
-  "withSubpages": "gyda {count} is-dudalen"
+  "withSubpages": "gyda {count} is-dudalen",
+  "pageCountOne": "1 dudalen",
+  "unpublished": "Heb ei chyhoeddi"
 }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Malfermhoroj de la entrepreno",
+    "description": "Ĉu estas malfermite nun, kaj la semajno. Sekvas la blokon Entreprenaj detaloj."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titolo",
+        "description": "Montrata super la horoj.",
+        "property": "heading"
+      },
+      {
+        "title": "Nur malfermita aŭ fermita nun",
+        "description": "Ellasi la semajnon.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Görsel",
-        "description": "Öğrenenlerin aradığı resim."
+        "description": "Öğrenenlerin aradığı resim.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatif metin",
-        "description": "Resmi göremeyen kişiler için açıklar. Asla başlık olarak gösterilmez."
+        "description": "Resmi göremeyen kişiler için açıklar. Asla başlık olarak gösterilmez.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Başlık",
-        "description": "Resmin üstünde gösterilen kısa, görünür bir başlık."
+        "description": "Resmin üstünde gösterilen kısa, görünür bir başlık.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Soru",
-        "description": "Öğrenenlerden resimde ne bulmalarının istendiği."
+        "description": "Öğrenenlerden resimde ne bulmalarının istendiği.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Yanıtlar",
-        "description": "Her yanıt resim üzerinde adlandırılmış bir ovaldir. Konum ve boyut, resmin sol üst köşesinden ölçülen resim yüzdeleridir. Düzenlerken her yanıtın çevresi resim üzerinde çizilir."
+        "description": "Her yanıt resim üzerinde adlandırılmış bir ovaldir. Konum ve boyut, resmin sol üst köşesinden ölçülen resim yüzdeleridir. Düzenlerken her yanıtın çevresi resim üzerinde çizilir.",
+        "properties": [
+          {
+            "title": "Ad",
+            "description": "Öğrenen bu alanı bulduğunda veya seçtiğinde duyurulur.",
+            "property": "label"
+          },
+          {
+            "title": "Sol (%)",
+            "description": "Alanın sol kenarı.",
+            "property": "x"
+          },
+          {
+            "title": "Üst (%)",
+            "description": "Alanın üst kenarı.",
+            "property": "y"
+          },
+          {
+            "title": "Genişlik (%)",
+            "description": "Alanın genişliği.",
+            "property": "width"
+          },
+          {
+            "title": "Yükseklik (%)",
+            "description": "Alanın yüksekliği.",
+            "property": "height"
+          },
+          {
+            "title": "Bulunacak etkin nokta",
+            "description": "Açık: öğrenenler bu alanı bulmalıdır. Kapalı: ıska sayılan, adı olan bir şaşırtmaca.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Denemeler",
-        "description": "Bir öğrenenin kaç kez deneyebileceği. 0 sınırsız demektir."
+        "description": "Bir öğrenenin kaç kez deneyebileceği. 0 sınırsız demektir.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "İzin verilen ıskalar",
-        "description": "Kaç ıskanın denemeyi bitireceği. 0 sınırsız demektir ve öğrenenler bir Bitir düğmesi alır."
+        "description": "Kaç ıskanın denemeyi bitireceği. 0 sınırsız demektir ve öğrenenler bir Bitir düğmesi alır.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Daraltılabilir",
-        "description": "Bu soruyu açılıp kapanan bir satır olarak göster. Birini açmak yanındaki diğer daraltılabilir soruları kapatır."
+        "description": "Bu soruyu açılıp kapanan bir satır olarak göster. Birini açmak yanındaki diğer daraltılabilir soruları kapatır.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Daraltılmış başla",
-        "description": "Daraltılabilir olduğunda yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla."
+        "description": "Daraltılabilir olduğunda yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Notlandırma biçimi",
-        "description": "OER Schema: bu değerlendirmenin notlandırma biçimi (ör. puan, harf, yüzde, tamamlama)."
+        "description": "OER Schema: bu değerlendirmenin notlandırma biçimi (ör. puan, harf, yüzde, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Öğrenme hedefi",
-        "description": "OER Schema: bu değerlendirmeyle ilişkili öğrenme hedefi."
+        "description": "OER Schema: bu değerlendirmeyle ilişkili öğrenme hedefi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testin adı",
-        "description": "Bu öğenin tanımlanması için xAPI tabanlı ortamlarda kullanılmak üzere iletilen test adı"
+        "description": "Bu öğenin tanımlanması için xAPI tabanlı ortamlarda kullanılmak üzere iletilen test adı",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ders",
-        "description": "OER Schema: bu değerlendirmenin amaçlandığı ders."
+        "description": "OER Schema: bu değerlendirmenin amaçlandığı ders.",
+        "property": "forCourse"
       }
     ]
   }

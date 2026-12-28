@@ -138,5 +138,7 @@
   "undoAction": "צוריקמאַכן: {action}",
   "undone": "צוריקגעמאַכט: {action}",
   "unlockedPage": "אויפֿגעשלאָסן {title}",
-  "withSubpages": "מיט {count} אונטערבלעטער"
+  "withSubpages": "מיט {count} אונטערבלעטער",
+  "pageCountOne": "1 בלאַט",
+  "unpublished": "נישט פֿאַרעפֿנטלעכט"
 }

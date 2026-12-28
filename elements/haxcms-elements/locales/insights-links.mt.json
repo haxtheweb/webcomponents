@@ -101,5 +101,14 @@
   "result": "Riżultat",
   "noProblems": "Kull link estern iċċekkjat wieġeb.",
   "noOutsideToCheck": "L-ebda link estern x'jiġi ċċekkjat.",
-  "linkFindingsHint": "Mill-links f'kull paġna u l-indirizzi tal-paġni tas-sit"
+  "linkFindingsHint": "Mill-links f'kull paġna u l-indirizzi tal-paġni tas-sit",
+  "needsServer": "Jeħtieġ server",
+  "recheckLabel": "Erġa’ ċċekkja l-links esterni",
+  "recheckHelp": "Jaħdem fl-isfond meta xi ħadd li jista’ jeditja dan is-sit jiftħu. Il-links li kienu jaħdmu u waqfu jidhru fil-qanpiena fuq il-pannell.",
+  "recheckOff": "Qatt",
+  "recheck7": "Kull ġimgħa",
+  "recheck30": "Kull xahar",
+  "recheck90": "Kull 3 xhur",
+  "lastChecked": "L-aħħar iċċekkjar {date}",
+  "stoppedOn": "Waqaf jaħdem {date}"
 }

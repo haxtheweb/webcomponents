@@ -149,5 +149,10 @@
   "yesterday": "Juster",
   "restoreRecordedMessage": "Sideferzje weromset: {title}, de ferzje fan {when}",
   "savedWithOtherPages": "Bewarre tegearre mei feroarings oan oare siden",
-  "pageNotInSite": "In side dy't net mear yn de side stiet"
+  "pageNotInSite": "In side dy't net mear yn de side stiet",
+  "opFile": "Bestânswiziging",
+  "addedWordsOne": "+1 wurd",
+  "removedWordsOne": "−1 wurd",
+  "addedLinesOne": "+1 rigel",
+  "removedLinesOne": "−1 rigel"
 }

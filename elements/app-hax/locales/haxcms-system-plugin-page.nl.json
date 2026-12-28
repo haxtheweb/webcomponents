@@ -36,5 +36,9 @@
   "close": "Sluiten",
   "levelInfo": "Info",
   "levelWarn": "Waarschuwing",
-  "levelError": "Fout"
+  "levelError": "Fout",
+  "leaveTitle": "Weggaan met niet-opgeslagen wijzigingen?",
+  "leaveText": "Wat je op dit scherm hebt gewijzigd, is niet opgeslagen.",
+  "stay": "Blijven",
+  "discardAndLeave": "Wijzigingen negeren"
 }

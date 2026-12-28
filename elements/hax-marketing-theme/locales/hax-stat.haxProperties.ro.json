@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Numărul până la care se numără"
+        "title": "Numărul până la care se numără",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Înainte de număr"
+        "title": "Înainte de număr",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "După număr"
+        "title": "După număr",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Cuvinte în locul unui număr"
+        "title": "Separator de mii (de exemplu, o virgulă)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Ce numără"
+        "title": "Cuvinte în locul unui număr",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adresa poveștii pe hax.cloud (stories/ee450a19)"
+        "title": "Ce numără",
+        "property": "label"
+      },
+      {
+        "title": "Adresa poveștii pe hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

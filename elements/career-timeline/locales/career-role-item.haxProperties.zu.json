@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Isihloko"
+        "title": "Isihloko",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Usuku Lokuqala"
+        "title": "Usuku Lokuqala",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Usuku Lokuphela (Akuphoqelekile)"
+        "title": "Usuku Lokuphela (Akuphoqelekile)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Amakhono Ahlobene",
-        "description": "Khetha inkinobho ethi + ukuze uqale ukwengeza amakhono"
+        "description": "Khetha inkinobho ethi + ukuze uqale ukwengeza amakhono",
+        "properties": [
+          {
+            "title": "Ikhono",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

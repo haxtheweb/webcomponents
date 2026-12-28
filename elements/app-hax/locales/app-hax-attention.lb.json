@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Den Erofluede vum Site ass gestoppt",
   "jobProgress": "{title}: Fortschrëtt",
   "nothingShownHidden": "Näischt brauch Är Opmierksamkeet ({count} verstoppt)",
-  "onlyNews": "Näischt brauch Är Opmierksamkeet. Nei an Neiegkeeten: {count}"
+  "onlyNews": "Näischt brauch Är Opmierksamkeet. Nei an Neiegkeeten: {count}",
+  "stalePages": "{count} Säite säit {days} Deeg net gespäichert",
+  "stalePagesOne": "1 Säit säit {days} Deeg net gespäichert",
+  "brokenLinks": "{count} extern Linke funktionéieren net méi",
+  "brokenLinksOne": "1 externe Link funktionéiert net méi"
 }

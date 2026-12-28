@@ -1,0 +1,15 @@
+{
+  "hours": "Godziny otwarcia",
+  "visit": "Odwiedź nas",
+  "contact": "Kontakt",
+  "openUntil": "Otwarte do {time}",
+  "opensToday": "Zamknięte, otwieramy o {time}",
+  "opensTomorrow": "Zamknięte, otwieramy jutro o {time}",
+  "opensOn": "Zamknięte, otwieramy: {day} o {time}",
+  "closed": "Zamknięte",
+  "getDirections": "Wyznacz trasę",
+  "mapOf": "Mapa: {place}",
+  "nothingYet": "Dodaj blok Dane firmy do tej strony lub do stopki, a tutaj pojawią się te dane.",
+  "readReviews": "Przeczytaj nasze opinie",
+  "readReviewsOn": "Przeczytaj nasze opinie w serwisie {site}"
+}

@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Cinwaanka hadafka"
+        "title": "Cinwaanka hadafka",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Hadaf",
-        "description": "Tilmaanta shaashadda bilowga."
+        "description": "Tilmaanta shaashadda bilowga.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Fikrado",
-        "description": "Kuwa wanaagsan waa la qabtaa, kuwa xunna waa laga boodaa."
+        "description": "Kuwa wanaagsan waa la qabtaa, kuwa xunna waa laga boodaa.",
+        "properties": [
+          {
+            "title": "Magac",
+            "property": "label"
+          },
+          {
+            "title": "Fiican ama xun",
+            "options": {
+              "good": "Fiican",
+              "bad": "Xun"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Sababta uu u fiican yahay ama u xun yahay",
+            "description": "Waxaa la muujiyaa marka jilaagu la kulmo iyo mar kale soo koobidda.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Dhererka orodka ilbiriqsiyada",
-        "description": "Ilaa intee in le'eg ayuu orodku socdaa xawaaraha caadiga ah."
+        "description": "Ilaa intee in le'eg ayuu orodku socdaa xawaaraha caadiga ah.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Ka dib ciyaarta",
-        "description": "Ikhtiyaari. Waxay sanduuqa koobiyaynta tilmaanta ee guddiga dhammaadka ku beddelaysaa nuxur adiga kuu gaar ah, sida tallaabo xigta ama xiriir."
+        "description": "Ikhtiyaari. Waxay sanduuqa koobiyaynta tilmaanta ee guddiga dhammaadka ku beddelaysaa nuxur adiga kuu gaar ah, sida tallaabo xigta ama xiriir.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Badhamo dheeraad ah ka dib ciyaarta",
-        "description": "Ikhtiyaari. Badhamo ama xiriiryo lagu muujiyo agteeda Mar kale ciyaar ee guddiga dhammaadka."
+        "description": "Ikhtiyaari. Badhamo ama xiriiryo lagu muujiyo agteeda Mar kale ciyaar ee guddiga dhammaadka.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Abuurka jilaha",
-        "description": "Qoraal kasta. Abuurka isku mid ah had iyo jeer wuxuu sameeyaa jilaha isku mid ah. Kan waa abuurka isku mid ah ee avatar-ka HAX isticmaalo."
+        "description": "Qoraal kasta. Abuurka isku mid ah had iyo jeer wuxuu sameeyaa jilaha isku mid ah. Kan waa abuurka isku mid ah ee avatar-ka HAX isticmaalo.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Isticmaal jilaha qofka soo galay",
-        "description": "Marka qof ku soo galo HAX, jilaha wuxuu u eg yahay avatar-kiisa. Dadka kale waxay arkaan abuurka kor ku xusan."
+        "description": "Marka qof ku soo galo HAX, jilaha wuxuu u eg yahay avatar-kiisa. Dadka kale waxay arkaan abuurka kor ku xusan.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Koofiyadda jilaha",
         "options": {
           "none": "Midna",
@@ -62,40 +80,41 @@
           "party": "Xaflad",
           "pirate": "Budhcad badeed",
           "watermelon": "Cabdelaawi"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Dhibcaha guusha",
-        "description": "Lambar 0 ilaa 1 ah. Waxaa lagu soo diraa dhacdada horumarka la dhammeeyay oo ah heerka guusha."
+        "description": "Lambar 0 ilaa 1 ah. Waxaa lagu soo diraa dhacdada horumarka la dhammeeyay oo ah heerka guusha.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Cinwaanka dhammaadka"
+        "title": "Cinwaanka dhammaadka",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Fariinta dhammaadka"
+        "title": "Fariinta dhammaadka",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Safka tilmaanta dusheeda"
+        "title": "Safka tilmaanta dusheeda",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Tilmaanta la koobiyeeyo"
+        "title": "Tilmaanta la koobiyeeyo",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Magaca ciyaarta",
-        "description": "Wuxuu magac u bixiyaa ciyaartan dhacdooyinka horumarka iyo calaamadaynta OER Schema."
+        "description": "Wuxuu magac u bixiyaa ciyaartan dhacdooyinka horumarka iyo calaamadaynta OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Aqoonsiga ciyaarta",
-        "description": "Ikhtiyaari. Wuxuu ciyaartan ka soocaa kuwa kale ee boggaga ku jira dhacdooyinka horumarka."
+        "description": "Ikhtiyaari. Wuxuu ciyaartan ka soocaa kuwa kale ee boggaga ku jira dhacdooyinka horumarka.",
+        "property": "gameId"
       }
     ]
   }

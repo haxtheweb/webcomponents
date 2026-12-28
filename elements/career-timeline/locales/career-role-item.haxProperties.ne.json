@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "शीर्षक"
+        "title": "शीर्षक",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "सुरु मिति"
+        "title": "सुरु मिति",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "अन्त्य मिति (वैकल्पिक)"
+        "title": "अन्त्य मिति (वैकल्पिक)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "सम्बद्ध सीपहरू",
-        "description": "सीपहरू थप्न सुरु गर्न + बटन चयन गर्नुहोस्"
+        "description": "सीपहरू थप्न सुरु गर्न + बटन चयन गर्नुहोस्",
+        "properties": [
+          {
+            "title": "सीप",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -8,5 +8,18 @@
   "search": "Chọọ",
   "toggleDarkMode": "Gbanwee ọnọdụ ọchịchịrị",
   "pageNavigation": "Ntụgharị peeji",
-  "lastUpdated": "Emelitere ikpeazụ"
+  "lastUpdated": "Emelitere ikpeazụ",
+  "viewFullPhoto": "Lee foto zuru ezu",
+  "moreFrom": "Ndị ọzọ sitere na {title}",
+  "filterLinks": "Họpụta njikọ",
+  "noMatches": "Ọ dịghị njikọ dabara.",
+  "slideLeft": "Slide gara aga",
+  "slideRight": "Slide ọzọ",
+  "slideUp": "Rigoo otu ọkwa",
+  "slideDown": "Rịdata otu ọkwa",
+  "slideCount": "Slide {at} n'ime {of}",
+  "linkedFrom": "Ejikọtara site na",
+  "linksTo": "Njikọ gaa na",
+  "noLinks": "Ọ dịbeghị ihe.",
+  "connections": "Njikọ"
 }

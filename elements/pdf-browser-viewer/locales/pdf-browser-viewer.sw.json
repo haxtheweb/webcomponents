@@ -6,5 +6,7 @@
   "exitFullScreen": "Ondoka kwenye skrini nzima",
   "notSupported": "Inaonekana kivinjari chako hakijawekwa kuonyesha faili za PDF. Usijali, tu",
   "notSupportedLink": "bofya hapa kupakua faili ya PDF.",
-  "download": "Pakua"
+  "download": "Pakua",
+  "opensOutside": "PDF hii inafunguka kwenye ukurasa wake yenyewe.",
+  "openPdf": "Fungua PDF"
 }

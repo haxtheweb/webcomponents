@@ -1,0 +1,9 @@
+{
+  "save": "Goym",
+  "saving": "Goymir…",
+  "useDefaults": "Nýt forsetingar",
+  "saved": "Goymt",
+  "saveFailed": "Hesar stillingar kundu ikki goymast.",
+  "wholeNumber": "{label}: eitt heiltal frá {min} til {max}",
+  "daysOption": "{n} dagar"
+}

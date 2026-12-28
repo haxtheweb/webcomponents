@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Αριθμός μέχρι τον οποίο μετρά"
+        "title": "Αριθμός μέχρι τον οποίο μετρά",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Πριν από τον αριθμό"
+        "title": "Πριν από τον αριθμό",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Μετά τον αριθμό"
+        "title": "Μετά τον αριθμό",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Λέξεις αντί για αριθμό"
+        "title": "Διαχωριστικό χιλιάδων (π.χ. κόμμα)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Τι μετρά"
+        "title": "Λέξεις αντί για αριθμό",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Διεύθυνση ιστορίας στο hax.cloud (stories/ee450a19)"
+        "title": "Τι μετρά",
+        "property": "label"
+      },
+      {
+        "title": "Διεύθυνση ιστορίας στο hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

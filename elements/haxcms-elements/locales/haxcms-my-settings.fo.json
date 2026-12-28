@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Kasta broytingarnar á tínum persóni?",
   "discardCharacterMessage": "Persónurin hjá tær hevur broytingar, sum ikki eru goymdar. Um tú latur aftur nú, verður hann sum hann var.",
   "discardChanges": "Kasta broytingar",
-  "keepEditing": "Halt fram at broyta"
+  "keepEditing": "Halt fram at broyta",
+  "language": "Mál",
+  "workbenchLanguage": "Málið á arbeiðsborðinum",
+  "languageHelp": "Arbeiðsborðið fylgir málinum í kaganum, um tú ikki velur eitt her. Hvør heimasíða hevur sítt egna mál, sum verður ásett í SEO-stillingunum hjá henni.",
+  "languageFollowing": "Fylgir málinum í kaganum.",
+  "useBrowserLanguage": "Nýt málið í mínum kaga"
 }

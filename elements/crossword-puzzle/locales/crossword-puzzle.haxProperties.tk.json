@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Sözbaşy",
-        "description": "Krosswordyň üstünde görkezilýän at ýa-da sorag."
+        "description": "Krosswordyň üstünde görkezilýän at ýa-da sorag.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Sözler",
-        "description": "Her söz we onuň ugry. Gözenek şu sanawdan döredilýär: iň uzyn söz ilki ýerleşdirilýär, beýlekiler umumy harplarda ony kesip geçýär."
+        "description": "Her söz we onuň ugry. Gözenek şu sanawdan döredilýär: iň uzyn söz ilki ýerleşdirilýär, beýlekiler umumy harplarda ony kesip geçýär.",
+        "properties": [
+          {
+            "title": "Söz",
+            "description": "Jogap. Boşluklar we dyngy belgileri gözeneklere girizilmeýär.",
+            "property": "label"
+          },
+          {
+            "title": "Yşarat",
+            "description": "Öwrenýänleriň sözi tapmak üçin okaýan teksti.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Synanyşyklar",
-        "description": "Öwreniji näçe gezek barlap biler. 0 çäksiz diýmegi aňladýar."
+        "description": "Öwreniji näçe gezek barlap biler. 0 çäksiz diýmegi aňladýar.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Aksent reňki",
-        "description": "Sözbaşy nyşany, işjeň söz we hereket düwmeleri üçin goşmaça reňk."
+        "description": "Sözbaşy nyşany, işjeň söz we hereket düwmeleri üçin goşmaça reňk.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Ýygnalýan",
-        "description": "Bu krosswordy açylýan we ýapylýan setir hökmünde görkez. Birini açmak onuň ýanyndaky beýleki ýygnalýan soraglary ýapýar."
+        "description": "Bu krosswordy açylýan we ýapylýan setir hökmünde görkez. Birini açmak onuň ýanyndaky beýleki ýygnalýan soraglary ýapýar.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ýygnalan görnüşde başla",
-        "description": "Ýygnalýan bolanda, diňe ady we ýagdaýy görkezilýän ýapyk setir hökmünde başla."
+        "description": "Ýygnalýan bolanda, diňe ady we ýagdaýy görkezilýän ýapyk setir hökmünde başla.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bahalandyryş formaty",
-        "description": "OER Schema: bu baha bermek üçin bahalandyryş formaty (meselem ballar, harp, göterim, tamamlama)."
+        "description": "OER Schema: bu baha bermek üçin bahalandyryş formaty (meselem ballar, harp, göterim, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Okuw maksady",
-        "description": "OER Schema: bu baha bermek bilen baglanyşykly okuw maksady."
+        "description": "OER Schema: bu baha bermek bilen baglanyşykly okuw maksady.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testiň ady",
-        "description": "Analitika ulgamlarynda xAPI kesgitlemesi üçin ulanylýan testiň ady."
+        "description": "Analitika ulgamlarynda xAPI kesgitlemesi üçin ulanylýan testiň ady.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: bu baha bermegiň niýetlenen kursy."
+        "description": "OER Schema: bu baha bermegiň niýetlenen kursy.",
+        "property": "forCourse"
       }
     ]
   }

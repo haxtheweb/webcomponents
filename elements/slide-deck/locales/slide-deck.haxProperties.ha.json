@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Bayanin rukuni",
-        "description": "Jefa fayil ɗin .pptx kuma za a mayar da shi rukunin silaidodi kai tsaye. Za a saita filin zuwa hanyar deck.json da aka samu."
+        "description": "Jefa fayil ɗin .pptx kuma za a mayar da shi rukunin silaidodi kai tsaye. Za a saita filin zuwa hanyar deck.json da aka samu.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Labartawa",
-        "description": "Naɗa ko ɗora abin da kake faɗi a kan kowane silaid, tare da fayil na taken WebVTT na zaɓi. Bar silaid babu komai idan yana bayyana kansa."
+        "description": "Naɗa ko ɗora abin da kake faɗi a kan kowane silaid, tare da fayil na taken WebVTT na zaɓi. Bar silaid babu komai idan yana bayyana kansa.",
+        "properties": [
+          {
+            "title": "Silaidi",
+            "property": "title"
+          },
+          {
+            "title": "Sauti",
+            "description": "Naɗa shi a nan ko ɗora mp3.",
+            "property": "audio"
+          },
+          {
+            "title": "Fayil ɗin rubutun ƙasa (WebVTT)",
+            "description": "Na zaɓi: rubutun ƙasa masu lokaci daga fayil .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Daƙiƙu a kan silaidi marasa bayani",
-        "description": "Tsawon lokacin da silaidi ba tare da wani abin da aka naɗa ba yake tsayawa yayin da lacca ke kunne. 10 idan an bar shi babu komai."
+        "description": "Tsawon lokacin da silaidi ba tare da wani abin da aka naɗa ba yake tsayawa yayin da lacca ke kunne. 10 idan an bar shi babu komai.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Tsarin bayani",
         "description": "Inda mai kunna bayani yake: ƙasan silaidi, ko a gefensa a manyan allo da cikakken allo. Ɗalibai za su iya canza shi daga Tsari.",
         "options": {
           "below": "Ƙasan silaidi",
           "side": "Gefen silaidi"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "ID na tarin silaidi",
-        "description": "Ana buƙata ne kawai idan shafi yana da tarin silaidi fiye da ɗaya, don hanyoyin haɗin silaidi su kasance daban-daban"
+        "description": "Ana buƙata ne kawai idan shafi yana da tarin silaidi fiye da ɗaya, don hanyoyin haɗin silaidi su kasance daban-daban",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Ba da izinin saukewa",
-        "description": "Nuna maɓallin saukewa don ainihin fayil ɗin PowerPoint a cikin sarrafawar mai kunnawa"
+        "description": "Nuna maɓallin saukewa don ainihin fayil ɗin PowerPoint a cikin sarrafawar mai kunnawa",
+        "property": "downloadable"
       }
     ]
   }

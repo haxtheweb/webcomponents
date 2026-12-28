@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "الصورة",
-        "description": "إضافة صورة إلى الشهادة."
+        "description": "إضافة صورة إلى الشهادة.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "الاسم الكامل",
-        "description": "اسم الشخص صاحب الشهادة."
+        "description": "اسم الشخص صاحب الشهادة.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "المنصب أو المسمى الوظيفي",
-        "description": "منصب الشخص أو مسماه الوظيفي."
+        "description": "منصب الشخص أو مسماه الوظيفي.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "الاقتباس",
-        "description": "اقتباس من صاحب الشهادة."
+        "description": "اقتباس من صاحب الشهادة.",
+        "slot": ""
+      },
+      {
+        "title": "النجوم",
+        "description": "النجوم التي منحها الشخص، من 1 إلى 5. اتركه فارغًا لعدم إظهار أي منها.",
+        "property": "rating"
+      },
+      {
+        "title": "مصدره",
+        "description": "الموقع أو الصحيفة التي أُخذ منها الاقتباس.",
+        "property": "source"
+      },
+      {
+        "title": "رابط الأصل",
+        "description": "عنوان الاقتباس حيث نُشر أول مرة.",
+        "property": "link"
       }
     ]
   }

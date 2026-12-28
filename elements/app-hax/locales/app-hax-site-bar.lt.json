@@ -56,5 +56,7 @@
   "siteArchived": "Svetainė archyvuota: {title}",
   "restoreSiteTitle": "Atkurti {title}?",
   "restoreSiteMessage": "{title} grįš į jūsų aktyvias svetaines.",
-  "restoreSiteConfirm": "Atkurti svetainę"
+  "restoreSiteConfirm": "Atkurti svetainę",
+  "changeAddress": "Keisti adresą",
+  "siteAddressChanged": "Adresas pakeistas: {title}"
 }

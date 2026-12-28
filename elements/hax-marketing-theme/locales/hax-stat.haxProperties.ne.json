@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "गन्ने लक्ष्य सङ्ख्या"
+        "title": "गन्ने लक्ष्य सङ्ख्या",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "सङ्ख्याअघि"
+        "title": "सङ्ख्याअघि",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "सङ्ख्यापछि"
+        "title": "सङ्ख्यापछि",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "सङ्ख्याको सट्टा शब्दहरू"
+        "title": "हजार छुट्याउने चिह्न (जस्तै अल्पविराम)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "यसले के गन्छ"
+        "title": "सङ्ख्याको सट्टा शब्दहरू",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud मा कथाको ठेगाना (stories/ee450a19)"
+        "title": "यसले के गन्छ",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud मा कथाको ठेगाना (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

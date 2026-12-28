@@ -19,5 +19,7 @@
   "noScreen": "Kāore anō tēnei mata kia wātea.",
   "scannedKept": "I matawaihia ngā whārangi {pages} i tō pūtirotiro {when}. Kāore tēnei pūrongo e puritia; ka puritia e tō kāri pae tōna arowhai whārangi.",
   "scannedOneKept": "I matawaihia te whārangi 1 i tō pūtirotiro {when}. Kāore tēnei pūrongo e puritia; ka puritia e tō kāri pae tōna arowhai whārangi.",
-  "pageCheckTotals": "Arowhai whārangi o ēnei whārangi, ka tatauria e tō kāri pae: {fix} hei whakatika, {check} hei arotake"
+  "pageCheckTotals": "Arowhai whārangi o ēnei whārangi, ka tatauria e tō kāri pae: {fix} hei whakatika, {check} hei arotake",
+  "scannedSaved": "I matawaitia ngā whārangi {pages} i tō pūtirotiro {when}. Ka tiakina ngā tapeke ki ngā matawai o mua o tēnei pae.",
+  "scannedOneSaved": "I matawaitia 1 whārangi i tō pūtirotiro {when}. Ka tiakina ngā tapeke ki ngā matawai o mua o tēnei pae."
 }

@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Nadpis výpravy"
+        "title": "Nadpis výpravy",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Výprava",
-        "description": "Text zobrazený na úvodní obrazovce. Řekni hráči, k čemu cesta slouží."
+        "description": "Text zobrazený na úvodní obrazovce. Řekni hráči, k čemu cesta slouží.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Pojmy",
-        "description": "Každý pojem je políčko na mapě."
+        "description": "Každý pojem je políčko na mapě.",
+        "properties": [
+          {
+            "title": "Název",
+            "property": "label"
+          },
+          {
+            "title": "Písmena na dlaždici",
+            "description": "Až 3 znaky na dlaždici. Ponechte prázdné, chcete-li použít první písmeno.",
+            "property": "glyph"
+          },
+          {
+            "title": "Krátká věta zobrazená po nalezení",
+            "property": "link"
+          },
+          {
+            "title": "Co to je",
+            "description": "Jedna nebo dvě věty zobrazené, když se toho postava dotkne.",
+            "property": "text"
+          },
+          {
+            "title": "Odkaz „Zjistit více“",
+            "description": "Nepovinné. Webová adresa začínající na https:// nebo /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Popisek středu",
-        "description": "Myšlenka, ke které všechny pojmy vedou."
+        "description": "Myšlenka, ke které všechny pojmy vedou.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Po hře",
-        "description": "Volitelné. Nahradí na závěrečném panelu pole pro kopírování zadání tvým vlastním obsahem, například dalším krokem nebo odkazem."
+        "description": "Volitelné. Nahradí na závěrečném panelu pole pro kopírování zadání tvým vlastním obsahem, například dalším krokem nebo odkazem.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Další tlačítka po hře",
-        "description": "Volitelné. Tlačítka nebo odkazy zobrazené vedle tlačítka Hrát znovu na závěrečném panelu."
+        "description": "Volitelné. Tlačítka nebo odkazy zobrazené vedle tlačítka Hrát znovu na závěrečném panelu.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Základ postavy",
-        "description": "Libovolný text. Stejný základ vždy vytvoří stejnou postavu. Je to stejný základ, jaký používá avatar HAX."
+        "description": "Libovolný text. Stejný základ vždy vytvoří stejnou postavu. Je to stejný základ, jaký používá avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Použít postavu přihlášené osoby",
-        "description": "Když je někdo přihlášený v HAX, postava vypadá jako jeho vlastní avatar. Ostatní uvidí výše uvedený základ."
+        "description": "Když je někdo přihlášený v HAX, postava vypadá jako jeho vlastní avatar. Ostatní uvidí výše uvedený základ.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Čepice postavy",
         "options": {
           "none": "Žádná",
@@ -62,37 +86,38 @@
           "party": "Párty",
           "pirate": "Pirát",
           "watermelon": "Meloun"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Nadpis závěru"
+        "title": "Nadpis závěru",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Závěrečná zpráva"
+        "title": "Závěrečná zpráva",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Řádek nad zadáním",
-        "description": "Nech prázdné pro výchozí řádek."
+        "description": "Nech prázdné pro výchozí řádek.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Zadání ke zkopírování",
-        "description": "Zobrazí se na závěrečném panelu s tlačítkem kopírování. Vymaž ho a pole se skryje."
+        "description": "Zobrazí se na závěrečném panelu s tlačítkem kopírování. Vymaž ho a pole se skryje.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Název hry",
-        "description": "Pojmenuje tuto hru v událostech průběhu a ve značkování OER Schema."
+        "description": "Pojmenuje tuto hru v událostech průběhu a ve značkování OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID hry",
-        "description": "Volitelné. Odliší tuto hru od ostatních na stránce v událostech průběhu."
+        "description": "Volitelné. Odliší tuto hru od ostatních na stránce v událostech průběhu.",
+        "property": "gameId"
       }
     ]
   }

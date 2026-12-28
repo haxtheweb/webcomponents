@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "标题"
+        "title": "标题",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "开始日期"
+        "title": "开始日期",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "结束日期（可选）"
+        "title": "结束日期（可选）",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "相关技能",
-        "description": "选择 + 按钮开始添加技能"
+        "description": "选择 + 按钮开始添加技能",
+        "properties": [
+          {
+            "title": "技能",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

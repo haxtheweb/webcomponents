@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "سرلیک"
+        "title": "سرلیک",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "د پیل نېټه"
+        "title": "د پیل نېټه",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "د پای نېټه (اختیاري)"
+        "title": "د پای نېټه (اختیاري)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "اړوند مهارتونه",
-        "description": "د مهارتونو د ورزیاتولو د پیل لپاره + تڼۍ وټاکئ"
+        "description": "د مهارتونو د ورزیاتولو د پیل لپاره + تڼۍ وټاکئ",
+        "properties": [
+          {
+            "title": "مهارت",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

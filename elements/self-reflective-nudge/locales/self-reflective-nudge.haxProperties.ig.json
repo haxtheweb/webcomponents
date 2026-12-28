@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Ụdị ntinye",
         "description": "Otú nwa akwụkwọ si ekwu ka o si eme. Ha abụọ na-eji ọkwa 0 ruo 4 (akara: F=0, D=1, C=2, B=3, A=4; ọnọdụ obi: dị ala nke ukwuu=0 ruo ọ magburu onwe ya=4).",
         "options": {
           "grade": "Akara mkpụrụedemede",
           "mood": "Ọnọdụ obi"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Ajụjụ",
-        "description": "Ajụjụ maka nwa akwụkwọ. Hapụ ya efu iji jiri ihe ndabara maka ụdị ntinye."
+        "description": "Ajụjụ maka nwa akwụkwọ. Hapụ ya efu iji jiri ihe ndabara maka ụdị ntinye.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Ndụmọdụ",
-        "description": "Nzaghachi a na-egosi maka ọnụọgụ azịza. A na-eji ọnụọgụ mbụ kwekọrọ."
+        "description": "Nzaghachi a na-egosi maka ọnụọgụ azịza. A na-eji ọnụọgụ mbụ kwekọrọ.",
+        "properties": [
+          {
+            "title": "Uru kacha nta",
+            "description": "Nzaghachi kacha ala (0 ruo 4) ndọrọ ntị a metụtara. Hapụ ya efu ka ọ ghara inwe oke ala.",
+            "property": "minValue"
+          },
+          {
+            "title": "Uru kacha ukwuu",
+            "description": "Nzaghachi kacha elu (0 ruo 4) ndọrọ ntị a metụtara. Hapụ ya efu ka ọ ghara inwe oke elu.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Ndọrọ ntị",
+            "description": "Nzaghachi ma ọ bụ aro egosiri nwata akwụkwọ.",
+            "property": "nudge"
+          },
+          {
+            "title": "Njikọ",
+            "description": "Ibe nhọrọ ị ga-eleghachi anya, dịka node/15 ma ọ bụ URL zuru ezu.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

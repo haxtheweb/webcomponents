@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Immagine",
-        "description": "Aggiungi un'immagine alla testimonianza."
+        "description": "Aggiungi un'immagine alla testimonianza.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Nome completo",
-        "description": "Nome della persona che rilascia la testimonianza."
+        "description": "Nome della persona che rilascia la testimonianza.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Ruolo o qualifica",
-        "description": "Ruolo o qualifica della persona."
+        "description": "Ruolo o qualifica della persona.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citazione",
-        "description": "Citazione dell'autore della testimonianza."
+        "description": "Citazione dell'autore della testimonianza.",
+        "slot": ""
+      },
+      {
+        "title": "Stelle",
+        "description": "Stelle date dalla persona, da 1 a 5. Lascia vuoto per nessuna.",
+        "property": "rating"
+      },
+      {
+        "title": "Da dove viene",
+        "description": "Il sito o il giornale da cui è tratta la citazione.",
+        "property": "source"
+      },
+      {
+        "title": "Link all’originale",
+        "description": "Indirizzo della citazione dove è stata pubblicata per la prima volta.",
+        "property": "link"
       }
     ]
   }

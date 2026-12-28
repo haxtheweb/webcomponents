@@ -36,5 +36,9 @@
   "close": "Uždaryti",
   "levelInfo": "Informacija",
   "levelWarn": "Įspėjimas",
-  "levelError": "Klaida"
+  "levelError": "Klaida",
+  "leaveTitle": "Išeiti neišsaugojus pakeitimų?",
+  "leaveText": "Tai, ką pakeitėte šiame ekrane, neišsaugota.",
+  "stay": "Pasilikti",
+  "discardAndLeave": "Atmesti pakeitimus"
 }

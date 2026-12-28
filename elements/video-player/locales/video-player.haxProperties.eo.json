@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Fonto",
-        "description": "URL por ĉi tiu aŭdvidaĵo."
+        "description": "URL por ĉi tiu aŭdvidaĵo.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titolo",
-        "description": "Titolo montrata sub la video."
+        "description": "Titolo montrata sub la video.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Afiŝa bildo",
-        "description": "URL de la afiŝa bildo."
+        "description": "URL de la afiŝa bildo.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Subtekstoj",
+        "description": "La URL de la subteksta dosiero. Por aldoni pliajn lingvojn, malplenigu ĉi tion, elektu la videon denove kaj listigu ĉiun dosieron en Tekstaj trakoj.",
+        "property": "track"
+      },
+      {
         "title": "Tekstaj trakoj",
-        "description": "Subtekstoj, tradukaj subtekstoj, priskriboj kaj aliaj tekstaj trakoj por la video."
+        "description": "Subtekstoj, tradukaj subtekstoj, priskriboj kaj aliaj tekstaj trakoj por la video.",
+        "properties": [
+          {
+            "title": "Traka dosiero",
+            "description": "URL de la traka dosiero (WebVTT-formato).",
+            "property": "src"
+          },
+          {
+            "title": "Etikedo",
+            "description": "Etikedo por la trako (ekz. 'Angla', 'Hispana', 'Aŭda priskribo').",
+            "property": "label"
+          },
+          {
+            "title": "Lingvokodo",
+            "description": "Dulitera lingvokodo (ekz. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Traktipo",
+            "description": "La tipo de teksta trako.",
+            "options": {
+              "subtitles": "Tradukaj subtekstoj",
+              "captions": "Subtekstoj",
+              "descriptions": "Priskriboj",
+              "chapters": "Ĉapitroj",
+              "metadata": "Metadatumoj"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Komenca tempo",
-        "description": "Komenci la videon je specifa tempo (sekundoj)."
+        "description": "Komenci la videon je specifa tempo (sekundoj).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Fina tempo",
-        "description": "Fini la videon je specifa tempo (sekundoj), postulas komencan tempon."
+        "description": "Fini la videon je specifa tempo (sekundoj), postulas komencan tempon.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Ŝalti lernan reĝimon",
-        "description": "Malŝaltas rapidan antaŭenigon kaj reenigon."
+        "description": "Malŝaltas rapidan antaŭenigon kaj reenigon.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Forigi la butonon Malfermi ĉe YouTube",
-        "description": "Forigas la butonon por malfermi la videon ĉe YouTube."
+        "description": "Forigas la butonon por malfermi la videon ĉe YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Ĉu inkluzivi kunhavigan ligilon?",
-        "description": "Provizas ligilon por kunhavigi la videon."
+        "description": "Provizas ligilon por kunhavigi la videon.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Kaŝi tempomarkojn",
-        "description": "Kaŝi la tempomarkojn en la transskribo."
+        "description": "Kaŝi la tempomarkojn en la transskribo.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Kaŝi transskribon",
-        "description": "Kaŝi la transskribon defaŭlte."
+        "description": "Kaŝi la transskribon defaŭlte.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Trako de aŭda priskribo",
-        "description": "URL al trako de aŭda priskribo (MP3-dosiero), kiu rakontas la vidajn elementojn."
+        "description": "URL al trako de aŭda priskribo (MP3-dosiero), kiu rakontas la vidajn elementojn.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Akcenta koloro",
-        "description": "(malrekomendita) Elektu la akcentan koloron por la ludilo."
+        "description": "(malrekomendita) Elektu la akcentan koloron por la ludilo.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Indikas ĉu uzi CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Permesi fonan ludadon",
-        "description": "Daŭrigi ludadon kiam la retumila langeto perdas fokuson."
+        "description": "Daŭrigi ludadon kiam la retumila langeto perdas fokuson.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Malhela etoso por transskribo",
-        "description": "Ŝalti malhelan etoson por la transskribo."
+        "description": "Ŝalti malhelan etoson por la transskribo.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Malŝalti interagecon",
-        "description": "Malŝalti interagan reĝimon, kiu igas la transskribon alklakebla."
+        "description": "Malŝalti interagan reĝimon, kiu igas la transskribon alklakebla.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Lingvo",
-        "description": "Lingvo de la aŭdvidaĵo."
+        "description": "Lingvo de la aŭdvidaĵo.",
+        "property": "lang"
       }
     ]
   }

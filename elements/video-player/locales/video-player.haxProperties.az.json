@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Mənbə",
-        "description": "Bu medianın URL-i."
+        "description": "Bu medianın URL-i.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Başlıq",
-        "description": "Videonun altında göstərilən başlıq."
+        "description": "Videonun altında göstərilən başlıq.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Poster şəkli",
-        "description": "Poster şəklinin URL-i."
+        "description": "Poster şəklinin URL-i.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Subtitrlər",
+        "description": "Altyazı faylının URL-i. Daha çox dil əlavə etmək üçün bunu təmizləyin, videonu yenidən seçin və Mətn trekləri bölməsində bütün faylları göstərin.",
+        "property": "track"
+      },
+      {
         "title": "Mətn trekləri",
-        "description": "Video üçün altyazılar, tərcümə altyazıları, təsvirlər və digər mətn trekləri."
+        "description": "Video üçün altyazılar, tərcümə altyazıları, təsvirlər və digər mətn trekləri.",
+        "properties": [
+          {
+            "title": "Trek faylı",
+            "description": "Trek faylının URL-i (WebVTT formatı).",
+            "property": "src"
+          },
+          {
+            "title": "Etiket",
+            "description": "Trekin etiketi (məs., 'İngiliscə', 'İspanca', 'Səsli təsvir').",
+            "property": "label"
+          },
+          {
+            "title": "Dil kodu",
+            "description": "İki hərfli dil kodu (məs., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Trek növü",
+            "description": "Mətn trekinin növü.",
+            "options": {
+              "subtitles": "Tərcümə altyazıları",
+              "captions": "Altyazılar",
+              "descriptions": "Təsvirlər",
+              "chapters": "Fəsillər",
+              "metadata": "Metaməlumatlar"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Başlama vaxtı",
-        "description": "Videonu müəyyən vaxtdan başlat (saniyə)."
+        "description": "Videonu müəyyən vaxtdan başlat (saniyə).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Bitmə vaxtı",
-        "description": "Videonu müəyyən vaxtda bitir (saniyə), başlama vaxtı tələb olunur."
+        "description": "Videonu müəyyən vaxtda bitir (saniyə), başlama vaxtı tələb olunur.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Təlim rejimini aktivləşdir",
-        "description": "İrəli və geri çəkməni deaktiv edir."
+        "description": "İrəli və geri çəkməni deaktiv edir.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube-da aç düyməsini sil",
-        "description": "Videonu YouTube-da açmaq üçün düyməni silir."
+        "description": "Videonu YouTube-da açmaq üçün düyməni silir.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Paylaşım keçidi əlavə edilsin?",
-        "description": "Videonu paylaşmaq üçün keçid təqdim edir."
+        "description": "Videonu paylaşmaq üçün keçid təqdim edir.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Vaxt nişanlarını gizlət",
-        "description": "Transkriptdəki vaxt nişanlarını gizlədin."
+        "description": "Transkriptdəki vaxt nişanlarını gizlədin.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Transkripti gizlət",
-        "description": "Transkripti standart olaraq gizlədin."
+        "description": "Transkripti standart olaraq gizlədin.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Səsli təsvir treki",
-        "description": "Vizual elementləri nəql edən səsli təsvir trekinin (MP3 faylı) URL-i."
+        "description": "Vizual elementləri nəql edən səsli təsvir trekinin (MP3 faylı) URL-i.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Vurğu rəngi",
-        "description": "(köhnəlmiş) Pleyer üçün vurğu rəngini seçin."
+        "description": "(köhnəlmiş) Pleyer üçün vurğu rəngini seçin.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS-dan istifadə edilib-edilməyəcəyini göstərir.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Fonda oynatmaya icazə ver",
-        "description": "Brauzer tabı fokusu itirdikdə oynatmağa davam et."
+        "description": "Brauzer tabı fokusu itirdikdə oynatmağa davam et.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Transkript üçün qaranlıq mövzu",
-        "description": "Transkript üçün qaranlıq mövzunu aktivləşdirin."
+        "description": "Transkript üçün qaranlıq mövzunu aktivləşdirin.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "İnteraktivliyi deaktiv et",
-        "description": "Transkripti kliklənə bilən edən interaktiv rejimi deaktiv edin."
+        "description": "Transkripti kliklənə bilən edən interaktiv rejimi deaktiv edin.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Dil",
-        "description": "Medianın dili."
+        "description": "Medianın dili.",
+        "property": "lang"
       }
     ]
   }

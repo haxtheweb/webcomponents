@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Biznesiň iş wagty",
+    "description": "Häzir açykdygy we hepdelik tertip. Biznes maglumatlary blogyna eýerýär."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sözbaşy",
+        "description": "Iş wagtynyň ýokarsynda görkezilýär.",
+        "property": "heading"
+      },
+      {
+        "title": "Diňe häzir açyk ýa-da ýapyk",
+        "description": "Hepdäni görkezme.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

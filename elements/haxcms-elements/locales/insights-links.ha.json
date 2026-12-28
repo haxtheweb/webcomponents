@@ -101,5 +101,14 @@
   "result": "Sakamako",
   "noProblems": "Kowace hanyar haɗi ta waje da aka duba ta amsa.",
   "noOutsideToCheck": "Babu hanyoyin haɗi na waje da za a duba.",
-  "linkFindingsHint": "Daga hanyoyin haɗi a kowane shafi da adireshin shafukan shafin"
+  "linkFindingsHint": "Daga hanyoyin haɗi a kowane shafi da adireshin shafukan shafin",
+  "needsServer": "Yana buƙatar sabar",
+  "recheckLabel": "Sake duba hanyoyin haɗi na waje",
+  "recheckHelp": "Yana aiki a bayan fage idan wanda zai iya gyara wannan gidan yanar gizo ya buɗe shi. Hanyoyin haɗi da suka yi aiki sannan suka daina suna bayyana a ƙararrawar allon sarrafawa.",
+  "recheckOff": "Kada a taɓa",
+  "recheck7": "Kowane mako",
+  "recheck30": "Kowane wata",
+  "recheck90": "Kowane watanni 3",
+  "lastChecked": "Dubawar ƙarshe {date}",
+  "stoppedOn": "Ya daina aiki {date}"
 }

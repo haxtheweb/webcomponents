@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Çeşmäniň URL-i",
-        "description": "Ýerleşdiriljek web sahypasynyň salgysy."
+        "description": "Ýerleşdiriljek web sahypasynyň salgysy.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Beýiklik",
-        "description": "Ýerleşdirilen sahypanyň beýikligi."
+        "description": "Ýerleşdirilen sahypanyň beýikligi.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Giňlik",
-        "description": "Ýerleşdirilen sahypanyň giňligi."
+        "description": "Ýerleşdirilen sahypanyň giňligi.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Laboratoriýa üpjünçisiniň faýly",
+        "description": "Brauzer laboratoriýasy üçin: üpjünçiniň faýly, /.well-known/lab-supplier.json bilen gutarýan salgy. Soň birini saýlamak üçin blokdaky Laboratoriýalary barla düwmesini ulanyň. Öwrenýänler laboratoriýa nämäniň gerekdigini görýär we ony özleri başladýar.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laboratoriýa",
+        "description": "Blokda laboratoriýa saýlanyňyzda doldurylýar.",
+        "property": "lab"
+      },
+      {
+        "title": "Laboratoriýa wersiýasy",
+        "description": "Laboratoriýany bir wersiýada saklaň, meselem 1.2.0. Häzirki wersiýasy üçin boş goýuň.",
+        "property": "version"
+      },
+      {
         "title": "Formalara rugsat ber",
-        "description": "Goşulan sahypa formalary ibermäge rugsat berýär."
+        "description": "Goşulan sahypa formalary ibermäge rugsat berýär.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Açylýan penjirelere rugsat ber",
-        "description": "Goşulan sahypa açylýan penjireleri we täze goýmalary açmaga rugsat berýär."
+        "description": "Goşulan sahypa açylýan penjireleri we täze goýmalary açmaga rugsat berýär.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Dialoglara rugsat ber",
-        "description": "Goşulan sahypa duýduryş, tassyklama we çap dialoglaryny görkezmäge rugsat berýär."
+        "description": "Goşulan sahypa duýduryş, tassyklama we çap dialoglaryny görkezmäge rugsat berýär.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Göçürip almaga rugsat ber",
-        "description": "Goşulan sahypa faýllary göçürip almaga rugsat berýär."
+        "description": "Goşulan sahypa faýllary göçürip almaga rugsat berýär.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Bu kompýuterdäki programmalara rugsat ber",
-        "description": "Goşulan sahypa myhmanyň öz kompýuterindäki ýa-da torundaky ýerli AI ýaly programmalara ýetmek üçin sorag bermäge rugsat berýär. Brauzer ilki myhmandan soraýar."
+        "description": "Goşulan sahypa myhmanyň öz kompýuterindäki ýa-da torundaky ýerli AI ýaly programmalara ýetmek üçin sorag bermäge rugsat berýär. Brauzer ilki myhmandan soraýar.",
+        "property": "localNetwork"
       }
     ]
   }

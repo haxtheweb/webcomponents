@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL tài nguyên",
-        "description": "Địa chỉ của trang web cần nhúng."
+        "description": "Địa chỉ của trang web cần nhúng.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Chiều cao",
-        "description": "Chiều cao của trang được nhúng."
+        "description": "Chiều cao của trang được nhúng.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Chiều rộng",
-        "description": "Chiều rộng của trang được nhúng."
+        "description": "Chiều rộng của trang được nhúng.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Tệp của nhà cung cấp phòng thí nghiệm",
+        "description": "Dành cho phòng thí nghiệm trên trình duyệt: tệp của nhà cung cấp, là địa chỉ kết thúc bằng /.well-known/lab-supplier.json. Sau đó dùng Kiểm tra các phòng thí nghiệm trong khối để chọn một phòng. Người học xem phòng đó cần gì và tự bắt đầu.",
+        "property": "manifest"
+      },
+      {
+        "title": "Phòng thí nghiệm",
+        "description": "Được điền khi bạn chọn phòng thí nghiệm trong khối.",
+        "property": "lab"
+      },
+      {
+        "title": "Phiên bản phòng thí nghiệm",
+        "description": "Giữ phòng thí nghiệm ở một phiên bản, ví dụ 1.2.0. Để trống để dùng phiên bản hiện tại.",
+        "property": "version"
+      },
+      {
         "title": "Cho phép biểu mẫu",
-        "description": "Cho phép trang nhúng gửi biểu mẫu."
+        "description": "Cho phép trang nhúng gửi biểu mẫu.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Cho phép cửa sổ bật lên",
-        "description": "Cho phép trang nhúng mở cửa sổ bật lên và thẻ mới."
+        "description": "Cho phép trang nhúng mở cửa sổ bật lên và thẻ mới.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Cho phép hộp thoại",
-        "description": "Cho phép trang nhúng hiển thị hộp thoại cảnh báo, xác nhận và in."
+        "description": "Cho phép trang nhúng hiển thị hộp thoại cảnh báo, xác nhận và in.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Cho phép tải xuống",
-        "description": "Cho phép trang nhúng tải tệp xuống."
+        "description": "Cho phép trang nhúng tải tệp xuống.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Cho phép ứng dụng trên máy tính này",
-        "description": "Cho phép trang nhúng yêu cầu truy cập các ứng dụng trên máy tính hoặc mạng của chính khách truy cập, chẳng hạn AI cục bộ. Trình duyệt sẽ hỏi khách truy cập trước."
+        "description": "Cho phép trang nhúng yêu cầu truy cập các ứng dụng trên máy tính hoặc mạng của chính khách truy cập, chẳng hạn AI cục bộ. Trình duyệt sẽ hỏi khách truy cập trước.",
+        "property": "localNetwork"
       }
     ]
   }

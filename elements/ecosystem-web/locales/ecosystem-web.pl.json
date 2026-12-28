@@ -37,6 +37,7 @@
   "schema": "Kontrakty schematów",
   "rel": "Relacje",
   "dragHint": "Przeciągnij, aby przesunąć · uszczypnij lub Ctrl + przewijanie, aby powiększyć",
+  "tileKeys": "Klawisze strzałek przenoszą między kafelkami",
   "prerelease": "Wersja przedpremierowa",
   "planned": "Planowane",
   "gap": "Luka",

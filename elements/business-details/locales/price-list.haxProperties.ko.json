@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "가격표",
+    "description": "항목과 가격을 인쇄된 메뉴처럼 보여 줍니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "제목",
+        "description": "목록의 이 부분 이름입니다(예: 피자).",
+        "property": "heading"
+      },
+      {
+        "title": "제목 아래 문구",
+        "description": "이 안의 모든 항목에 해당하는 내용입니다(예: 모든 피자는 14인치입니다).",
+        "property": "intro"
+      },
+      {
+        "title": "열",
+        "description": "넓은 화면에서는 두 열로 표시합니다.",
+        "options": {
+          "1": "1개",
+          "2": "2개"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

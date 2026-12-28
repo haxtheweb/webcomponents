@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titel der Zeitleiste",
-        "description": "Ein Titel für die Zeitleiste."
+        "description": "Ein Titel für die Zeitleiste.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Beschreibung der Zeitleiste",
-        "description": "Optionaler Text, der die Zeitleiste beschreibt."
+        "description": "Optionaler Text, der die Zeitleiste beschreibt.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Ereignisse der Zeitleiste",
-        "description": "Die Ereignisse in der Zeitleiste"
+        "description": "Die Ereignisse in der Zeitleiste",
+        "properties": [
+          {
+            "title": "Überschrift des Ereignisses",
+            "description": "Die Überschrift für das Ereignis.",
+            "property": "heading"
+          },
+          {
+            "title": "Details zum Ereignis",
+            "description": "Der Haupttext mit Details zum Ereignis.",
+            "property": "details"
+          },
+          {
+            "title": "Bild zum Ereignis",
+            "description": "Der Pfad des Bildes.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alt-Text des Ereignisbildes",
+            "description": "Der Alt-Text des Bildes (für die Barrierefreiheit).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Akzentfarbe",
-        "description": "Eine optionale Akzentfarbe."
+        "description": "Eine optionale Akzentfarbe.",
+        "property": "accentColor"
       }
     ]
   }

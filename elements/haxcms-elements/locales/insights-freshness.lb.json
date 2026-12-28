@@ -87,5 +87,13 @@
   "remindersText": "Erënnerunge fir Säiten, déi zënter {days} Deeg net beréiert goufen.",
   "remindersTextYear": "Erënnerunge fir Säiten, déi zënter engem Joer net beréiert goufen.",
   "timelineDatesHint": "Vun deem Moment, wou all Säit gemaach a fir d'lescht geännert gouf",
-  "noDatedChanges": "Nach keng datéiert Ännerungen"
+  "noDatedChanges": "Nach keng datéiert Ännerungen",
+  "needsServer": "Brauch e Server",
+  "remindersHelp": "D'Klack op Ärer Wierkbänk seet Iech, wann publizéiert Säiten esou laang net gespäichert goufen.",
+  "remindLabel": "Un net gespäichert Säiten erënneren no",
+  "remindOff": "Ni",
+  "remind90": "3 Méint",
+  "remind180": "6 Méint",
+  "remind365": "Engem Joer",
+  "remind730": "2 Joer"
 }

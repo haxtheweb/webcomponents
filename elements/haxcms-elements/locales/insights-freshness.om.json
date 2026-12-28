@@ -87,5 +87,13 @@
   "remindersText": "Yaadachiisota fuulota guyyoota {days} keessatti hin tuqamneef.",
   "remindersTextYear": "Yaadachiisota fuulota waggaa tokko keessatti hin tuqamneef.",
   "timelineDatesHint": "Yeroo fuulli tokkoon tokkoon uumamee fi dhuma irratti jijjiiramee irraa",
-  "noDatedChanges": "Ammallee jijjiiramni guyyaa qabu hin jiru"
+  "noDatedChanges": "Ammallee jijjiiramni guyyaa qabu hin jiru",
+  "needsServer": "Sarvarii barbaada",
+  "remindersHelp": "Bilbilli bakka hojii kee irra jiru yeroo fuulonni maxxanfaman yeroo dheeraa kanaaf hin olkaa'amne sitti hima.",
+  "remindLabel": "Waa'ee fuulota hin olkaa'amnee na yaadachiisi erga",
+  "remindOff": "Gonkumaa",
+  "remind90": "Ji'a 3",
+  "remind180": "Ji'a 6",
+  "remind365": "Waggaa tokko",
+  "remind730": "Waggaa 2"
 }

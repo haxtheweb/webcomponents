@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Atmest tēla izmaiņas?",
   "discardCharacterMessage": "Jūsu tēlam ir nesaglabātas izmaiņas. Aizverot tagad, tas paliks tāds, kāds bija.",
   "discardChanges": "Atmest izmaiņas",
-  "keepEditing": "Turpināt rediģēt"
+  "keepEditing": "Turpināt rediģēt",
+  "language": "Valoda",
+  "workbenchLanguage": "Darbgalda valoda",
+  "languageHelp": "Darbgalds izmanto jūsu pārlūka valodu, ja vien šeit neizvēlaties citu. Katra vietne saglabā savu valodu, kas iestatīta tās SEO iestatījumos.",
+  "languageFollowing": "Izmanto jūsu pārlūka valodu.",
+  "useBrowserLanguage": "Izmantot mana pārlūka valodu"
 }

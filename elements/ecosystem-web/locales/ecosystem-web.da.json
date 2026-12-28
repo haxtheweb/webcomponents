@@ -37,6 +37,7 @@
   "schema": "Skemakontrakter",
   "rel": "Relationer",
   "dragHint": "Træk for at panorere · knib eller Ctrl + rul for at zoome",
+  "tileKeys": "Piletasterne går fra brik til brik",
   "prerelease": "Forhåndsudgivelse",
   "planned": "Planlagt",
   "gap": "Hul",

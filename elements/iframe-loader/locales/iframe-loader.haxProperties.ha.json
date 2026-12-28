@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL na Albarkatu",
-        "description": "Adireshin shafin yanar gizo da za a saka."
+        "description": "Adireshin shafin yanar gizo da za a saka.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Tsawo",
-        "description": "Tsayin shafin da aka saka."
+        "description": "Tsayin shafin da aka saka.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Faɗi",
-        "description": "Faɗin shafin da aka saka."
+        "description": "Faɗin shafin da aka saka.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Fayil ɗin mai samar da ɗakin gwaji",
+        "description": "Don ɗakin gwajin burauza: fayil ɗin mai samarwa, adireshi mai ƙarewa da /.well-known/lab-supplier.json. Sannan yi amfani da Duba ɗakunan gwaji a cikin tubalin don zaɓar ɗaya. Ɗalibai suna ganin abin da ɗakin gwajin yake buƙata kuma suna fara shi da kansu.",
+        "property": "manifest"
+      },
+      {
+        "title": "Ɗakin gwaji",
+        "description": "Ana cika shi idan ka zaɓi ɗakin gwaji a cikin tubalin.",
+        "property": "lab"
+      },
+      {
+        "title": "Sigar ɗakin gwaji",
+        "description": "Riƙe ɗakin gwajin a sigar guda ɗaya, kamar 1.2.0. Bar shi fanko don sigarsa ta yanzu.",
+        "property": "version"
+      },
+      {
         "title": "Bada izinin fom",
-        "description": "Bari shafin da aka saka ya aika fom."
+        "description": "Bari shafin da aka saka ya aika fom.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Bada izinin tagogi masu bayyana",
-        "description": "Bari shafin da aka saka ya buɗe tagogi masu bayyana da sababbin shafuka."
+        "description": "Bari shafin da aka saka ya buɗe tagogi masu bayyana da sababbin shafuka.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Bada izinin akwatunan magana",
-        "description": "Bari shafin da aka saka ya nuna akwatunan faɗakarwa, tabbatarwa da bugawa."
+        "description": "Bari shafin da aka saka ya nuna akwatunan faɗakarwa, tabbatarwa da bugawa.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Bada izinin saukewa",
-        "description": "Bari shafin da aka saka ya sauke fayiloli."
+        "description": "Bari shafin da aka saka ya sauke fayiloli.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Bada izinin manhajoji a wannan kwamfuta",
-        "description": "Bari shafin da aka saka ya nemi isa ga manhajoji a kwamfutar ko hanyar sadarwar baƙon, kamar AI na gida. Burauza za ta fara tambayar baƙon."
+        "description": "Bari shafin da aka saka ya nemi isa ga manhajoji a kwamfutar ko hanyar sadarwar baƙon, kamar AI na gida. Burauza za ta fara tambayar baƙon.",
+        "property": "localNetwork"
       }
     ]
   }

@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL-ka Kheyraadka",
-        "description": "Ciwaanka bogga shabakadda ee la dhex gelinayo."
+        "description": "Ciwaanka bogga shabakadda ee la dhex gelinayo.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Dherer",
-        "description": "Dhererka bogga la dhex geliyay."
+        "description": "Dhererka bogga la dhex geliyay.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Ballac",
-        "description": "Ballaca bogga la dhex geliyay."
+        "description": "Ballaca bogga la dhex geliyay.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Faylka alaab-qeybiyaha shaybaarka",
+        "description": "Shaybaarka biraawsarka: faylka alaab-qeybiyaha, oo ah cinwaan ku dhammaada /.well-known/lab-supplier.json. Kadib baloogga ka isticmaal Hubi shaybaarrada si aad mid u doorato. Ardaydu waxay arkaan waxa shaybaarku u baahan yahay, iyaga ayaana bilaaba.",
+        "property": "manifest"
+      },
+      {
+        "title": "Shaybaar",
+        "description": "Wuxuu buuxsamaa marka aad shaybaar ka doorato baloogga.",
+        "property": "lab"
+      },
+      {
+        "title": "Nooca shaybaarka",
+        "description": "Shaybaarka ku hay hal nooc, sida 1.2.0. Banaan ka tag si loo isticmaalo noocisa hadda.",
+        "property": "version"
+      },
+      {
         "title": "Oggolow foomamka",
-        "description": "U oggolow bogga ku dhex jira inuu diro foomam."
+        "description": "U oggolow bogga ku dhex jira inuu diro foomam.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Oggolow daaqadaha soo booda",
-        "description": "U oggolow bogga ku dhex jira inuu furo daaqado soo booda iyo tabbo cusub."
+        "description": "U oggolow bogga ku dhex jira inuu furo daaqado soo booda iyo tabbo cusub.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Oggolow wada-hadallada",
-        "description": "U oggolow bogga ku dhex jira inuu muujiyo wada-hadallada digniinta, xaqiijinta iyo daabacaadda."
+        "description": "U oggolow bogga ku dhex jira inuu muujiyo wada-hadallada digniinta, xaqiijinta iyo daabacaadda.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Oggolow soo dejinta",
-        "description": "U oggolow bogga ku dhex jira inuu soo dejiyo faylal."
+        "description": "U oggolow bogga ku dhex jira inuu soo dejiyo faylal.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Oggolow barnaamijyada kombiyuutarkan",
-        "description": "U oggolow bogga ku dhex jira inuu codsado gaaritaanka barnaamijyada ku jira kombiyuutarka ama shabakadda booqdaha, sida AI maxalli ah. Biraawsarku wuxuu marka hore weydiinayaa booqdaha."
+        "description": "U oggolow bogga ku dhex jira inuu codsado gaaritaanka barnaamijyada ku jira kombiyuutarka ama shabakadda booqdaha, sida AI maxalli ah. Biraawsarku wuxuu marka hore weydiinayaa booqdaha.",
+        "property": "localNetwork"
       }
     ]
   }

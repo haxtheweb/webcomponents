@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Isihloko somugqa wesikhathi",
-        "description": "Isihloko somugqa wesikhathi."
+        "description": "Isihloko somugqa wesikhathi.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Incazelo Yomugqa Wesikhathi",
-        "description": "Umbhalo ongaphoqelekile ochaza umugqa wesikhathi."
+        "description": "Umbhalo ongaphoqelekile ochaza umugqa wesikhathi.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Imicimbi Yomugqa Wesikhathi",
-        "description": "Imicimbi esemugqeni wesikhathi"
+        "description": "Imicimbi esemugqeni wesikhathi",
+        "properties": [
+          {
+            "title": "Isihloko Somcimbi",
+            "description": "Isihloko somcimbi.",
+            "property": "heading"
+          },
+          {
+            "title": "Imininingwane Yomcimbi",
+            "description": "Umbhalo oyindikimba onemininingwane yomcimbi.",
+            "property": "details"
+          },
+          {
+            "title": "Isithombe Somcimbi",
+            "description": "Indlela yesithombe.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Umbhalo Ongenye Indlela Wesithombe Somcimbi",
+            "description": "Umbhalo ongenye indlela wesithombe (ukuze kufinyeleleke).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Umbala Wokugcizelela",
-        "description": "Umbala wokugcizelela ongawukhetha."
+        "description": "Umbala wokugcizelela ongawukhetha.",
+        "property": "accentColor"
       }
     ]
   }

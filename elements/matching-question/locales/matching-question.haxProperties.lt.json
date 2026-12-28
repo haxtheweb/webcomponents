@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Klausimas",
-        "description": "Klausimas naudotojams. Pažymėkite numetimo vietas, tada išvardykite atsakymus iki kitos vietos."
+        "description": "Klausimas naudotojams. Pažymėkite numetimo vietas, tada išvardykite atsakymus iki kitos vietos.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Atsakymai"
+        "title": "Atsakymai",
+        "properties": [
+          {
+            "title": "Paskirtis",
+            "property": "correct"
+          },
+          {
+            "title": "Etiketė",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Sutraukiama",
-        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, greta esantys kiti sutraukiami klausimai užsidaro."
+        "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, greta esantys kiti sutraukiami klausimai užsidaro.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Pradėti sutrauktą",
-        "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną."
+        "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vertinimo formatas",
-        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, atlikimas)."
+        "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, atlikimas).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mokymosi tikslas",
-        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas."
+        "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testo pavadinimas",
-        "description": "Testo pavadinimas, naudojamas xAPI identifikavimui analitikos sistemose."
+        "description": "Testo pavadinimas, naudojamas xAPI identifikavimui analitikos sistemose.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursas",
-        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas."
+        "description": "OER Schema: kursas, kuriam skirtas šis vertinimas.",
+        "property": "forCourse"
       }
     ]
   }

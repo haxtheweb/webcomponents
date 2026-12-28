@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Verslo atsiliepimai",
+    "description": "Ką sakė klientai, greta vienas kito, su nuoroda į visus jūsų atsiliepimus. Remiasi bloku „Verslo informacija“."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Antraštė",
+        "description": "Rodoma virš atsiliepimų.",
+        "property": "heading"
+      }
+    ]
+  }
+}

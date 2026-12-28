@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Im Theme und als erste Überschrift angezeigter Titel."
+        "description": "Im Theme und als erste Überschrift angezeigter Titel.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Typ",
         "description": "Visuelle Kontextbezeichnung der Seite.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Recherchieren",
           "watch": "Ansehen",
           "write": "Schreiben"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tags",
-        "description": "Kommagetrennte Liste von Tags."
+        "description": "Kommagetrennte Liste von Tags.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Link-URL",
-        "description": "Weiterleitungs-URL, die statt des Seiteninhalts angezeigt wird."
+        "description": "Weiterleitungs-URL, die statt des Seiteninhalts angezeigt wird.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Link-Ziel",
         "description": "Links im selben oder in einem neuen Fenster öffnen.",
         "options": {
           "_self": "Gleiches Fenster",
           "_blank": "Neues Fenster"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Veröffentlicht",
-        "description": "Besucher sehen nur veröffentlichte Seiten. Wird die Veröffentlichung aufgehoben, sind diese Seite und alle Seiten darunter für Besucher ausgeblendet, auch in Menüs; angemeldete Bearbeiter sehen sie weiterhin."
+        "description": "Besucher sehen nur veröffentlichte Seiten. Wird die Veröffentlichung aufgehoben, sind diese Seite und alle Seiten darunter für Besucher ausgeblendet, auch in Menüs; angemeldete Bearbeiter sehen sie weiterhin.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Im Menü ausblenden",
-        "description": "Diese Seite aus Menüs und Navigation herauslassen. Anders als beim Zurückziehen der Veröffentlichung bleibt die Seite öffentlich und lässt sich von allen mit ihrer URL öffnen."
+        "description": "Diese Seite aus Menüs und Navigation herauslassen. Anders als beim Zurückziehen der Veröffentlichung bleibt die Seite öffentlich und lässt sich von allen mit ihrer URL öffnen.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Seite sperren",
-        "description": "Verhindert Änderungen an dieser Seite (Inhalt, Veröffentlichungsstatus, Löschen), bis sie entsperrt wird. Ändert nicht, wer sie sehen kann."
+        "description": "Verhindert Änderungen an dieser Seite (Inhalt, Veröffentlichungsstatus, Löschen), bis sie entsperrt wird. Ändert nicht, wer sie sehen kann.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Automatischen Slug überschreiben",
-        "description": "Slug vor automatischen Aktualisierungen anhand von Titel oder übergeordneter Seite schützen."
+        "description": "Slug vor automatischen Aktualisierungen anhand von Titel oder übergeordneter Seite schützen.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Pfad",
-        "description": "URL-Slug für diese Seite."
+        "description": "URL-Slug für diese Seite.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Beschreibung",
-        "description": "Beschreibung für Sammlungen und Suchmaschinenoptimierung."
+        "description": "Beschreibung für Sammlungen und Suchmaschinenoptimierung.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Medien",
-        "description": "Medien, die die Seite repräsentieren und in einigen Themes und Ansichten verwendet werden."
+        "description": "Medien, die die Seite repräsentieren und in einigen Themes und Ansichten verwendet werden.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Seitentitel ausblenden",
-        "description": "Der Seitentitel wird standardmäßig angezeigt. Blende ihn aus, wenn die Seite mit einer eigenen Überschrift beginnt, etwa einem Hero."
-      },
-      {
-        "property": "icon",
-        "title": "Symbol",
-        "description": "Symbol, das dieser Seite auf der Website zugeordnet ist."
-      },
-      {
-        "property": "accentColor",
-        "title": "Akzentfarbe",
-        "description": "Farbe, die dieser Seite auf der Website zugeordnet ist."
-      },
-      {
-        "property": "noderefs",
-        "title": "Verwandte Inhalte",
-        "description": "Seiten, die mit dieser Seite verwandt sind."
-      },
-      {
-        "property": "parent",
-        "title": "Übergeordnet",
-        "description": "Pfad der übergeordneten Seite."
-      },
-      {
-        "property": "imageFraming",
         "title": "Bannerausschnitt",
-        "description": "Wie das Medium im Banner des Themes bei jeder Bildschirmgröße sitzt, in Themes, die es als Banner zeigen."
+        "description": "Wie das Medium im Banner des Themes bei jeder Bildschirmgröße sitzt, in Themes, die es als Banner zeigen.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Seitentitel ausblenden",
+        "description": "Der Seitentitel wird standardmäßig angezeigt. Blende ihn aus, wenn die Seite mit einer eigenen Überschrift beginnt, etwa einem Hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Symbol",
+        "description": "Symbol, das dieser Seite auf der Website zugeordnet ist.",
+        "property": "icon"
+      },
+      {
+        "title": "Akzentfarbe",
+        "description": "Farbe, die dieser Seite auf der Website zugeordnet ist.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Verwandte Inhalte",
+        "description": "Seiten, die mit dieser Seite verwandt sind.",
+        "properties": [
+          {
+            "title": "Seite",
+            "description": "Verwandte Seite.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Entitätstyp",
         "description": "Standardmäßig Seite, sofern nicht anders festgelegt.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taxonomie",
           "taxonomyTerm": "Taxonomiebegriff",
           "region": "Bereich"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Seiten-Theme",
-        "description": "Theme nur für diese Seite überschreiben."
+        "description": "Theme nur für diese Seite überschreiben.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autor",
-        "description": "Benutzername der Person, die diese Seite zuletzt geändert hat."
-      },
-      {
-        "property": "description",
-        "title": "Beschreibung",
-        "description": "Beschreibung für Sammlungen und Suchmaschinenoptimierung."
-      },
-      {
-        "property": "icon",
-        "title": "Symbol",
-        "description": "Mit dieser Seite auf der Website verknüpftes Symbol."
-      },
-      {
-        "property": "accentColor",
-        "title": "Akzentfarbe",
-        "description": "Mit dieser Seite auf der Website verknüpfte Farbe."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Im Menü ausblenden",
-        "description": "Diese Seite in Menüs ausblenden, die URL aber beibehalten."
-      },
-      {
-        "property": "order",
-        "title": "Reihenfolge",
-        "description": "Reihenfolge relativ zu Geschwisterseiten."
+        "description": "Benutzername der Person, die diese Seite zuletzt geändert hat.",
+        "property": "author"
       }
     ]
   }

@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Präislëscht",
+    "description": "Saachen a wat se kaschten, gesat wéi eng gedréckte Menükaart."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Iwwerschrëft",
+        "description": "Den Numm vun dësem Deel vun der Lëscht, zum Beispill Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Zeil ënner der Iwwerschrëft",
+        "description": "Eppes, wat fir alles dran gëllt, zum Beispill „All Pizzae si 14 Zoll grouss“.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolonnen",
+        "description": "Zwou Kolonnen op breeden Ecranen.",
+        "options": {
+          "1": "Eng",
+          "2": "Zwou"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

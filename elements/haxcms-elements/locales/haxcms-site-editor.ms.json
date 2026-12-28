@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Suntingan yang disimpan pelayar ini untuk {title} akan dibuang. Halaman yang disimpan kekal seperti sedia ada.",
   "keptEditsDiscarded": "Suntingan yang belum disimpan pada {title} telah dibuang",
   "pageNotSaved": "Halaman ini tidak disimpan: pelayan tidak dapat menyimpannya. Suntingan anda disimpan dalam pelayar ini.",
-  "pageNotSavedReason": "Halaman ini tidak disimpan: {reason} Suntingan anda disimpan dalam pelayar ini."
+  "pageNotSavedReason": "Halaman ini tidak disimpan: {reason} Suntingan anda disimpan dalam pelayar ini.",
+  "createdPages": "{count} halaman dicipta",
+  "pageMovedUp": "Halaman dialih ke atas",
+  "pageMovedDown": "Halaman dialih ke bawah",
+  "pageMovedIn": "Halaman dialih masuk satu peringkat",
+  "pageMovedOut": "Halaman dialih keluar satu peringkat",
+  "pageMoved": "Halaman dialihkan",
+  "regionsNotShown": "{theme} tidak memaparkan kawasan ini: {regions}. Isinya disimpan, dan dipaparkan semula dalam tema yang mempunyainya.",
+  "seeRegions": "Lihat kawasan"
 }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Pozycja cennika",
+    "description": "Jedna rzecz i jej cena."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nazwa",
+        "description": "Jak się nazywa.",
+        "property": "name"
+      },
+      {
+        "title": "Cena",
+        "description": "Tak, jak ma być wyświetlana: $14, od $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Notatka",
+        "description": "Krótki dopisek po nazwie, np. wegetariańska lub ostra.",
+        "property": "note"
+      },
+      {
+        "title": "Wyprzedane",
+        "description": "Pozostaje na liście, przekreślona.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

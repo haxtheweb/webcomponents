@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Besigheidsure",
+    "description": "Of dit nou oop is, en die week. Volg die Besigheidsbesonderhede-blok."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Opskrif",
+        "description": "Word bo die ure gewys.",
+        "property": "heading"
+      },
+      {
+        "title": "Net nou oop of gesluit",
+        "description": "Laat die week weg.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

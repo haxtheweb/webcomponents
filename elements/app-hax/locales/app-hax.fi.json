@@ -188,5 +188,7 @@
   "selectedOnSave": "Valittu, tulee voimaan tallennettaessa",
   "nothingAtAddressBefore": "Sivustoa tai sivua ei ole osoitteessa",
   "nothingAtAddressAfter": ". Se voi olla kirjoitettu väärin, tai sivusto voi olla arkistoitu. Sivustosi ovat alla.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Muuta sivuston osoite…",
+  "changeASiteAddressName": "Muuta sivuston osoite"
 }

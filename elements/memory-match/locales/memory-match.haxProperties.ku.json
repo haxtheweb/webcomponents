@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Sernav",
-        "description": "Daxwaza ku di serî de tê nîşandan, wek: Têgehê bi karê wê re li hev bîne."
+        "description": "Daxwaza ku di serî de tê nîşandan, wek: Têgehê bi karê wê re li hev bîne.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Cot",
-        "description": "Her cot du kart in ku bi hev re ne, bi gelemperî têgehek û wateya wê. Aliyek nivîs, wêne an herduyan hewce dike."
+        "description": "Her cot du kart in ku bi hev re ne, bi gelemperî têgehek û wateya wê. Aliyek nivîs, wêne an herduyan hewce dike.",
+        "properties": [
+          {
+            "title": "Nivîsa karta yekem",
+            "description": "Mînak têgeh.",
+            "property": "a"
+          },
+          {
+            "title": "Wêneyê karta yekem",
+            "description": "Wêneyekî biçûk ê vebijarkî.",
+            "property": "aImage"
+          },
+          {
+            "title": "Danasîna wêneyê karta yekem",
+            "description": "Nivîsa alternatîf ji bo wêneyê. Dema kart bê nivîs be pêwîst e.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Nivîsa karta duyem",
+            "description": "Mînak wate.",
+            "property": "b"
+          },
+          {
+            "title": "Wêneyê karta duyem",
+            "description": "Wêneyekî biçûk ê vebijarkî.",
+            "property": "bImage"
+          },
+          {
+            "title": "Danasîna wêneyê karta duyem",
+            "description": "Nivîsa alternatîf ji bo wêneyê. Dema kart bê nivîs be pêwîst e.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Rengê balkêş",
-        "description": "Rengê vebijarkî ji bo çîpa serî, pişta kartan û bişkokê."
+        "description": "Rengê vebijarkî ji bo çîpa serî, pişta kartan û bişkokê.",
+        "property": "accentColor"
       }
     ]
   }

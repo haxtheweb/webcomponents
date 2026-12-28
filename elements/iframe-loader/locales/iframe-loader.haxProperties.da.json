@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Ressource-URL",
-        "description": "Adressen på den webside, der skal indlejres."
+        "description": "Adressen på den webside, der skal indlejres.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Højde",
-        "description": "Højden på den indlejrede side."
+        "description": "Højden på den indlejrede side.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Bredde",
-        "description": "Bredden på den indlejrede side."
+        "description": "Bredden på den indlejrede side.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Lableverandørens fil",
+        "description": "Til et lab i browseren: leverandørens fil, en adresse, der slutter på /.well-known/lab-supplier.json. Brug derefter Tjek labbene i blokken til at vælge et. De lærende ser, hvad labbet kræver, og starter det selv.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Udfyldes, når du vælger et lab i blokken.",
+        "property": "lab"
+      },
+      {
+        "title": "Labversion",
+        "description": "Fasthold labbet på én version, f.eks. 1.2.0. Lad feltet stå tomt for den nuværende version.",
+        "property": "version"
+      },
+      {
         "title": "Tillad formularer",
-        "description": "Lad den indlejrede side indsende formularer."
+        "description": "Lad den indlejrede side indsende formularer.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Tillad pop op-vinduer",
-        "description": "Lad den indlejrede side åbne pop op-vinduer og nye faner."
+        "description": "Lad den indlejrede side åbne pop op-vinduer og nye faner.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Tillad dialoger",
-        "description": "Lad den indlejrede side vise advarsels-, bekræftelses- og udskriftsdialoger."
+        "description": "Lad den indlejrede side vise advarsels-, bekræftelses- og udskriftsdialoger.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Tillad downloads",
-        "description": "Lad den indlejrede side downloade filer."
+        "description": "Lad den indlejrede side downloade filer.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Tillad apps på denne computer",
-        "description": "Lad den indlejrede side bede om adgang til apps på den besøgendes egen computer eller netværk, såsom en lokal AI. Browseren spørger den besøgende først."
+        "description": "Lad den indlejrede side bede om adgang til apps på den besøgendes egen computer eller netværk, såsom en lokal AI. Browseren spørger den besøgende først.",
+        "property": "localNetwork"
       }
     ]
   }

@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Wat d'Léierender solle fannen, am Kapp gewisen."
+        "description": "Wat d'Léierender solle fannen, am Kapp gewisen.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Wierder",
-        "description": "D'Wierder, déi verstoppt ginn. Espacen a Punktuatioun ginn aus dem Gitter erausgelooss. Wierder, déi net passen, ginn opgelëscht, während Dir beaarbecht, a fir d'Léierender ausgelooss."
+        "description": "D'Wierder, déi verstoppt ginn. Espacen a Punktuatioun ginn aus dem Gitter erausgelooss. Wierder, déi net passen, ginn opgelëscht, während Dir beaarbecht, a fir d'Léierender ausgelooss.",
+        "properties": [
+          {
+            "title": "Wuert",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Gréisst vum Gitter",
-        "description": "Buschtawen pro Säit, 4 bis 16. Eidel loossen, fir dat längste Wuert ze fassen (bis zu 12). Méi wéi 12 scrollt op engem Handy sälwärts."
+        "description": "Buschtawen pro Säit, 4 bis 16. Eidel loossen, fir dat längste Wuert ze fassen (bis zu 12). Méi wéi 12 scrollt op engem Handy sälwärts.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Diagonal Wierder",
-        "description": "Wierder och diagonal verstoppen. Méi schwéier."
+        "description": "Wierder och diagonal verstoppen. Méi schwéier.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Réckwäerts Wierder",
-        "description": "Och Wierder verstoppen, déi réckwäerts geschriwwe sinn. Méi schwéier."
+        "description": "Och Wierder verstoppen, déi réckwäerts geschriwwe sinn. Méi schwéier.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Akzentfaarf",
-        "description": "Optional Faarf fir de Kapp-Chip, den éischte gewielte Buschtaf an de Knäppchen."
+        "description": "Optional Faarf fir de Kapp-Chip, den éischte gewielte Buschtaf an de Knäppchen.",
+        "property": "accentColor"
       }
     ]
   }

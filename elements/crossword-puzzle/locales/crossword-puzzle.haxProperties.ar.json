@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "العنوان",
-        "description": "العنوان أو السؤال الذي يظهر فوق الكلمات المتقاطعة."
+        "description": "العنوان أو السؤال الذي يظهر فوق الكلمات المتقاطعة.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "الكلمات",
-        "description": "كل كلمة وتلميحها. تُولَّد الشبكة من هذه القائمة: توضع أطول كلمة أولًا وتتقاطع معها الكلمات الأخرى في الحروف المشتركة."
+        "description": "كل كلمة وتلميحها. تُولَّد الشبكة من هذه القائمة: توضع أطول كلمة أولًا وتتقاطع معها الكلمات الأخرى في الحروف المشتركة.",
+        "properties": [
+          {
+            "title": "الكلمة",
+            "description": "الإجابة. تُستبعد المسافات وعلامات الترقيم من الشبكة.",
+            "property": "label"
+          },
+          {
+            "title": "التلميح",
+            "description": "ما يقرؤه المتعلمون لاستنتاج الكلمة.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "المحاولات",
-        "description": "عدد المرات التي يمكن للمتعلم التحقق فيها. يعني 0 عددًا غير محدود."
+        "description": "عدد المرات التي يمكن للمتعلم التحقق فيها. يعني 0 عددًا غير محدود.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "لون التمييز",
-        "description": "لون اختياري لشارة الترويسة والكلمة النشطة وأزرار الإجراءات."
+        "description": "لون اختياري لشارة الترويسة والكلمة النشطة وأزرار الإجراءات.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "قابل للطي",
-        "description": "اعرض هذه الكلمات المتقاطعة كصف يُفتح ويُغلق. فتح أحدها يغلق الأسئلة القابلة للطي الأخرى بجانبه."
+        "description": "اعرض هذه الكلمات المتقاطعة كصف يُفتح ويُغلق. فتح أحدها يغلق الأسئلة القابلة للطي الأخرى بجانبه.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "البدء مطويًا",
-        "description": "عند تفعيل الطي، ابدأ كصف مغلق لا يُظهر سوى العنوان وحالته."
+        "description": "عند تفعيل الطي، ابدأ كصف مغلق لا يُظهر سوى العنوان وحالته.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "صيغة التقييم",
-        "description": "OER Schema: صيغة التقييم لهذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال)."
+        "description": "OER Schema: صيغة التقييم لهذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "هدف التعلّم",
-        "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم."
+        "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "اسم الاختبار",
-        "description": "اسم الاختبار المستخدم لتعريف xAPI في أنظمة التحليلات."
+        "description": "اسم الاختبار المستخدم لتعريف xAPI في أنظمة التحليلات.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "المقرر",
-        "description": "OER Schema: المقرر المقصود بهذا التقييم."
+        "description": "OER Schema: المقرر المقصود بهذا التقييم.",
+        "property": "forCourse"
       }
     ]
   }

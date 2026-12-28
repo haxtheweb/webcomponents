@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Cjenik",
+    "description": "Stvari i njihove cijene, složene kao tiskani jelovnik."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naslov",
+        "description": "Naziv ovog dijela cjenika, npr. Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Redak ispod naslova",
+        "description": "Nešto što vrijedi za sve u njemu, npr. Sve pizze imaju 14 inča.",
+        "property": "intro"
+      },
+      {
+        "title": "Stupci",
+        "description": "Dva stupca na širokim zaslonima.",
+        "options": {
+          "1": "Jedan",
+          "2": "Dva"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

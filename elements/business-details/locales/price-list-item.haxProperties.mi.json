@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Tūemi rārangi utu",
+    "description": "Kotahi te mea me tōna utu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ingoa",
+        "description": "Tōna ingoa.",
+        "property": "name"
+      },
+      {
+        "title": "Utu",
+        "description": "Pērā i tōna pānuitanga: $14, mai i te $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Tuhipoka",
+        "description": "Ētahi kupu poto whai muri i te ingoa, pēnei i te huawhenua, te kawa rānei.",
+        "property": "note"
+      },
+      {
+        "title": "Kua pau te hoko",
+        "description": "Ka pupuri i tōna wāhi i te rārangi, kua tuhia he rārangi mā waenga.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

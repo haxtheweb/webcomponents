@@ -2,6 +2,7 @@
   "keyNumbers": "Temel sayılar",
   "flow": "Akış",
   "flowNote": "beş bölümden, {n} ders boyunca",
+  "flowNoteOne": "/ 5 bölüm, 1 derste",
   "cadences": "Kapanan dersler",
   "cadencesNote": "tam kadansla biter",
   "rests": "Suslar",

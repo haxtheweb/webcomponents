@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "ແຫຼ່ງທີ່ມາ",
-        "description": "URL ສຳລັບສື່ນີ້."
+        "description": "URL ສຳລັບສື່ນີ້.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "ຫົວຂໍ້",
-        "description": "ຫົວຂໍ້ທີ່ສະແດງໃຕ້ວິດີໂອ."
+        "description": "ຫົວຂໍ້ທີ່ສະແດງໃຕ້ວິດີໂອ.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "ຮູບໂປສເຕີ",
-        "description": "URL ຮູບໂປສເຕີ."
+        "description": "URL ຮູບໂປສເຕີ.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "ຄຳບັນຍາຍປິດ",
+        "description": "URL ຂອງໄຟລ໌ຄຳບັນຍາຍ. ເພື່ອເພີ່ມພາສາອື່ນ, ໃຫ້ລຶບອັນນີ້, ເລືອກວິດີໂອອີກຄັ້ງ ແລະ ໃສ່ທຸກໄຟລ໌ໃນ ແທຣັກຂໍ້ຄວາມ.",
+        "property": "track"
+      },
+      {
         "title": "ແທຣັກຂໍ້ຄວາມ",
-        "description": "ຄຳບັນຍາຍ, ຄຳແປບັນຍາຍ, ຄຳອະທິບາຍ ແລະ ແທຣັກຂໍ້ຄວາມອື່ນໆສຳລັບວິດີໂອ."
+        "description": "ຄຳບັນຍາຍ, ຄຳແປບັນຍາຍ, ຄຳອະທິບາຍ ແລະ ແທຣັກຂໍ້ຄວາມອື່ນໆສຳລັບວິດີໂອ.",
+        "properties": [
+          {
+            "title": "ໄຟລ໌ແທຣັກ",
+            "description": "URL ຂອງໄຟລ໌ແທຣັກ (ຮູບແບບ WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "ປ້າຍ",
+            "description": "ປ້າຍຊື່ຂອງແທຣັກ (ເຊັ່ນ: 'ອັງກິດ', 'ສະເປນ', 'ຄຳອະທິບາຍດ້ວຍສຽງ').",
+            "property": "label"
+          },
+          {
+            "title": "ລະຫັດພາສາ",
+            "description": "ລະຫັດພາສາສອງຕົວອັກສອນ (ເຊັ່ນ: 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "ປະເພດແທຣັກ",
+            "description": "ປະເພດຂອງແທຣັກຂໍ້ຄວາມ.",
+            "options": {
+              "subtitles": "ຄຳແປບັນຍາຍ",
+              "captions": "ຄຳບັນຍາຍ",
+              "descriptions": "ຄຳອະທິບາຍ",
+              "chapters": "ບົດ",
+              "metadata": "ເມຕາເດຕາ"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "ເວລາເລີ່ມຕົ້ນ",
-        "description": "ເລີ່ມວິດີໂອທີ່ເວລາສະເພາະ (ວິນາທີ)."
+        "description": "ເລີ່ມວິດີໂອທີ່ເວລາສະເພາະ (ວິນາທີ).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "ເວລາສິ້ນສຸດ",
-        "description": "ສິ້ນສຸດວິດີໂອທີ່ເວລາສະເພາະ (ວິນາທີ), ຕ້ອງມີເວລາເລີ່ມຕົ້ນ."
+        "description": "ສິ້ນສຸດວິດີໂອທີ່ເວລາສະເພາະ (ວິນາທີ), ຕ້ອງມີເວລາເລີ່ມຕົ້ນ.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "ເປີດໃຊ້ໂໝດການຮຽນ",
-        "description": "ປິດການເລື່ອນໄປໜ້າ ແລະ ຍ້ອນກັບ."
+        "description": "ປິດການເລື່ອນໄປໜ້າ ແລະ ຍ້ອນກັບ.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "ລຶບປຸ່ມເປີດໃນ YouTube",
-        "description": "ລຶບປຸ່ມສຳລັບເປີດວິດີໂອໃນ YouTube."
+        "description": "ລຶບປຸ່ມສຳລັບເປີດວິດີໂອໃນ YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "ລວມລິ້ງແບ່ງປັນບໍ?",
-        "description": "ໃຫ້ລິ້ງເພື່ອແບ່ງປັນວິດີໂອ."
+        "description": "ໃຫ້ລິ້ງເພື່ອແບ່ງປັນວິດີໂອ.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "ເຊື່ອງເວລາ",
-        "description": "ເຊື່ອງເວລາໃນບົດຖອດຄວາມ."
+        "description": "ເຊື່ອງເວລາໃນບົດຖອດຄວາມ.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "ເຊື່ອງບົດຖອດຄວາມ",
-        "description": "ເຊື່ອງບົດຖອດຄວາມເປັນຄ່າເລີ່ມຕົ້ນ."
+        "description": "ເຊື່ອງບົດຖອດຄວາມເປັນຄ່າເລີ່ມຕົ້ນ.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "ແທຣັກຄຳອະທິບາຍດ້ວຍສຽງ",
-        "description": "URL ຂອງແທຣັກຄຳອະທິບາຍດ້ວຍສຽງ (ໄຟລ໌ MP3) ທີ່ບັນຍາຍອົງປະກອບທາງພາບ."
+        "description": "URL ຂອງແທຣັກຄຳອະທິບາຍດ້ວຍສຽງ (ໄຟລ໌ MP3) ທີ່ບັນຍາຍອົງປະກອບທາງພາບ.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "ສີເນັ້ນ",
-        "description": "(ເຊົາໃຊ້ແລ້ວ) ເລືອກສີເນັ້ນສຳລັບເຄື່ອງຫຼິ້ນ."
+        "description": "(ເຊົາໃຊ້ແລ້ວ) ເລືອກສີເນັ້ນສຳລັບເຄື່ອງຫຼິ້ນ.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "ລະບຸວ່າຈະໃຊ້ CORS ຫຼືບໍ່.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "ອະນຸຍາດການຫຼິ້ນໃນພື້ນຫຼັງ",
-        "description": "ຫຼິ້ນຕໍ່ເມື່ອແຖບບຣາວເຊີເສຍໂຟກັສ."
+        "description": "ຫຼິ້ນຕໍ່ເມື່ອແຖບບຣາວເຊີເສຍໂຟກັສ.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "ທີມມືດສຳລັບບົດຖອດຄວາມ",
-        "description": "ເປີດໃຊ້ທີມມືດສຳລັບບົດຖອດຄວາມ."
+        "description": "ເປີດໃຊ້ທີມມືດສຳລັບບົດຖອດຄວາມ.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "ປິດການໂຕ້ຕອບ",
-        "description": "ປິດໂໝດໂຕ້ຕອບທີ່ເຮັດໃຫ້ບົດຖອດຄວາມຄລິກໄດ້."
+        "description": "ປິດໂໝດໂຕ້ຕອບທີ່ເຮັດໃຫ້ບົດຖອດຄວາມຄລິກໄດ້.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "ພາສາ",
-        "description": "ພາສາຂອງສື່."
+        "description": "ພາສາຂອງສື່.",
+        "property": "lang"
       }
     ]
   }

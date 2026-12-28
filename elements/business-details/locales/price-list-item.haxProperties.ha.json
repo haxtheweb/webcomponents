@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Abu a jerin farashi",
+    "description": "Abu ɗaya da kuɗinsa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Suna",
+        "description": "Yadda ake kiransa.",
+        "property": "name"
+      },
+      {
+        "title": "Farashi",
+        "description": "Yadda ya kamata a karanta shi: $14, daga $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Bayani",
+        "description": "Gajerun kalmomi bayan sunan, kamar babu nama ko mai yaji.",
+        "property": "note"
+      },
+      {
+        "title": "Ya ƙare",
+        "description": "Yana riƙe wurinsa a jerin, an goge shi da layi.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -56,8 +56,19 @@
   "folderFlagged": "Controleren",
   "folderFlaggedLabel": "pagina's niet in een benoemde map",
   "noFolders": "Nog geen pagina's om te groeperen.",
-  "laterTitle": "Later, met een server-side provider voor inzichten",
-  "laterHistory": "Opgeslagen resultaten en geschiedenis",
-  "laterSchedule": "Geplande herscans",
-  "laterCli": "Hetzelfde rapport vanaf de opdrachtregel"
+  "laterTitle": "Later",
+  "laterHistory": "Eerdere scans",
+  "laterSchedule": "Uit zichzelf opnieuw scannen",
+  "laterCli": "Hetzelfde rapport vanaf de opdrachtregel",
+  "needsServer": "Heeft een server nodig",
+  "pastScans": "Eerdere scans",
+  "pastScansHint": "De totalen van elke scan van de hele site, één per dag",
+  "measureScore": "Gezondheid van de site",
+  "measureFix": "Paginacontrole: te verbeteren",
+  "rescanLabel": "Opnieuw scannen",
+  "rescanHelp": "Draait op de achtergrond wanneer iemand deze site opent om te bewerken en de laatste scan zo oud is.",
+  "rescanOff": "Alleen wanneer ik het vraag",
+  "rescanDay": "Na een dag",
+  "rescanWeek": "Na een week",
+  "rescanMonth": "Na 30 dagen"
 }

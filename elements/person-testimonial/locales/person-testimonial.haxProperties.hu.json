@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Kép",
-        "description": "Kép hozzáadása a véleményhez."
+        "description": "Kép hozzáadása a véleményhez.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Teljes név",
-        "description": "A véleményt adó személy neve."
+        "description": "A véleményt adó személy neve.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Beosztás vagy munkakör",
-        "description": "A személy beosztása vagy munkaköre."
+        "description": "A személy beosztása vagy munkaköre.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Idézet",
-        "description": "A vélemény szerzőjének idézete."
+        "description": "A vélemény szerzőjének idézete.",
+        "slot": ""
+      },
+      {
+        "title": "Csillagok",
+        "description": "A személy által adott csillagok, 1-től 5-ig. Hagyja üresen, ha nincs.",
+        "property": "rating"
+      },
+      {
+        "title": "Honnan származik",
+        "description": "A webhely vagy lap, ahonnan az idézet való.",
+        "property": "source"
+      },
+      {
+        "title": "Hivatkozás az eredetire",
+        "description": "Az idézet címe, ahol először megjelent.",
+        "property": "link"
       }
     ]
   }

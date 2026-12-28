@@ -152,6 +152,8 @@
   "typeForQuickActions": "Внесете „/“ за брзи дејства",
   "addBlockHere": "Додај блок тука (/)",
   "leaveEditingHint": "Уредување. Tab го вовлекува текстот. За да излезете од областа за уредување, притиснете Escape, па Tab.",
+  "blockAdded": "Додаден блок: {block}",
+  "blocksAdded": "Додадени блокови: {count}",
   "uploadSuccessful": "Прикачувањето е успешно!",
   "cantHandleLinkType": "За жал, HAX сѐ уште не знае како да постапи со тој тип на врска.",
   "pickHowToPresent": "Изберете како да се прикаже овој {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Шаблонот „{title}“ е зачуван со 1 датотека ({where})",
   "templateSavedInWithFiles": "Шаблонот „{title}“ е зачуван со {count} датотеки ({where})",
   "templateSavedInWithoutFiles": "Шаблонот „{title}“ е зачуван ({where}), но не и неговите датотеки: {message}",
-  "uploadTooLarge": "датотеката е {size} MB, а овој сајт прима датотеки до {max} MB"
+  "uploadTooLarge": "датотеката е {size} MB, а овој сајт прима датотеки до {max} MB",
+  "whatShouldHappenWithImages": "Што да се направи со овие слики?",
+  "imagesDropCancelled": "Сликите се прикачени меѓу датотеките на сајтот, но не се поставени на страницата.",
+  "noBlocksMatch": "Нема блокови што одговараат на „{text}“",
+  "blocksShown": "Прикажани блокови: {count}",
+  "openFolderTitle": "Отвори папка",
+  "openFolder": "Отвори ја папката {name}",
+  "folderEmpty": "Оваа папка е празна. Пуштете датотеки горе за да ги прикачите тука.",
+  "folderFiles": "{n} датотеки",
+  "uploadToFolder": "Прикачи во папка"
 }

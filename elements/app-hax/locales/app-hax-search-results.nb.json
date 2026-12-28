@@ -6,6 +6,9 @@
   "next": "Neste",
   "nextSites": "Neste nettsteder",
   "viewNextSites": "Vis neste nettsteder i karusellen",
+  "sitesShown": "Nettsteder vist: {count}",
+  "sitesFailed": "Nettstedene dine kunne ikke lastes inn.",
+  "tryAgain": "Prøv igjen",
   "noResults": "Ingen resultater",
   "noResultsCreateNewSite": "Ingen resultater. Opprett et nytt nettsted!",
   "noArchivedSites": "Ingen arkiverte nettsteder"

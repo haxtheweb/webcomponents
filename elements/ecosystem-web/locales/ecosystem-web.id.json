@@ -37,6 +37,7 @@
   "schema": "Kontrak skema",
   "rel": "Hubungan",
   "dragHint": "Seret untuk menggeser · cubit atau Ctrl + gulir untuk zoom",
+  "tileKeys": "Tombol panah berpindah dari ubin ke ubin",
   "prerelease": "Pra-rilis",
   "planned": "Direncanakan",
   "gap": "Celah",

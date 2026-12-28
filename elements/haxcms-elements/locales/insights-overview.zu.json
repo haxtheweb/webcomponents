@@ -56,8 +56,19 @@
   "folderFlagged": "Hlola",
   "folderFlaggedLabel": "amakhasi angekho efoldeni eqanjwe igama",
   "noFolders": "Awekho amakhasi angaqoqwa okwamanje.",
-  "laterTitle": "Kamuva, ngomhlinzeki wemininingwane ohlangothini lweseva",
-  "laterHistory": "Imiphumela elondoloziwe nomlando",
-  "laterSchedule": "Ukuskena kabusha okuhleliwe",
-  "laterCli": "Umbiko ofanayo kusuka kulayini womyalo"
+  "laterTitle": "Kamuva",
+  "laterHistory": "Izikena ezedlule",
+  "laterSchedule": "Ukuskena futhi ngokwakho",
+  "laterCli": "Umbiko ofanayo kusuka kulayini womyalo",
+  "needsServer": "Idinga iseva",
+  "pastScans": "Izikena ezedlule",
+  "pastScansHint": "Izamba zesikena ngasinye sesayithi lonke, kanye ngosuku",
+  "measureScore": "Impilo yesayithi",
+  "measureFix": "Ukuhlolwa kwekhasi: okudinga ukulungiswa",
+  "rescanLabel": "Skena futhi",
+  "rescanHelp": "Isebenza ngemuva lapho umuntu evula leli sayithi ukuze alihlele futhi isikena sokugcina sesindala kangaka.",
+  "rescanOff": "Kuphela uma ngicela",
+  "rescanDay": "Ngemva kosuku",
+  "rescanWeek": "Ngemva kweviki",
+  "rescanMonth": "Ngemva kwezinsuku ezingu-30"
 }

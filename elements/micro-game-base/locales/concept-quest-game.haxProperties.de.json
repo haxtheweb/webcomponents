@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Überschrift der Quest"
+        "title": "Überschrift der Quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Quest",
-        "description": "Der Text auf dem Startbildschirm. Sag den Spielenden, wofür die Reise gut ist."
+        "description": "Der Text auf dem Startbildschirm. Sag den Spielenden, wofür die Reise gut ist.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Konzepte",
-        "description": "Jedes Konzept ist ein Haus mit einem Monster."
+        "description": "Jedes Konzept ist ein Haus mit einem Monster.",
+        "properties": [
+          {
+            "title": "Name",
+            "property": "label"
+          },
+          {
+            "title": "Kurzer Satz, der nach dem Freischalten angezeigt wird",
+            "property": "link"
+          },
+          {
+            "title": "Was es ist",
+            "description": "Wird angezeigt, wenn das Haus freigeschaltet wird, und in der Wiederholungsliste.",
+            "property": "text"
+          },
+          {
+            "title": "Frage",
+            "description": "Wird gestellt, wenn der Begriff dich findet. Leer lassen, um zu fragen, welche Beschreibung dazu gehört.",
+            "property": "question"
+          },
+          {
+            "title": "Auswahlmöglichkeiten, eine pro Zeile",
+            "description": "Schreibe die RICHTIGE Antwort in die erste Zeile. Das Spiel mischt sie.",
+            "property": "choices"
+          },
+          {
+            "title": "Hinweis nach einer falschen Antwort",
+            "property": "hint"
+          },
+          {
+            "title": "Link für mehr Informationen",
+            "description": "Optional. Beginnt mit https:// oder /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Beschriftung in der Mitte",
-        "description": "Die Idee, auf die alle Konzepte hinauslaufen."
+        "description": "Die Idee, auf die alle Konzepte hinauslaufen.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Nach dem Spiel",
-        "description": "Optional. Ersetzt das Feld zum Kopieren des Prompts im Abschlussfenster durch eigene Inhalte, etwa einen nächsten Schritt oder einen Link."
+        "description": "Optional. Ersetzt das Feld zum Kopieren des Prompts im Abschlussfenster durch eigene Inhalte, etwa einen nächsten Schritt oder einen Link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Zusätzliche Schaltflächen nach dem Spiel",
-        "description": "Optional. Schaltflächen oder Links, die im Abschlussfenster neben Nochmal spielen angezeigt werden."
+        "description": "Optional. Schaltflächen oder Links, die im Abschlussfenster neben Nochmal spielen angezeigt werden.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Herzen",
-        "description": "Falsche Antworten, bevor das Konzept entkommt."
+        "description": "Falsche Antworten, bevor das Konzept entkommt.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Figuren-Seed",
-        "description": "Beliebiger Text. Derselbe Seed ergibt immer dieselbe Figur. Es ist derselbe Seed, den der HAX-Avatar verwendet."
+        "description": "Beliebiger Text. Derselbe Seed ergibt immer dieselbe Figur. Es ist derselbe Seed, den der HAX-Avatar verwendet.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Figur der angemeldeten Person verwenden",
-        "description": "Wenn jemand bei HAX angemeldet ist, sieht die Figur wie der eigene Avatar aus. Alle anderen sehen den Seed von oben."
+        "description": "Wenn jemand bei HAX angemeldet ist, sieht die Figur wie der eigene Avatar aus. Alle anderen sehen den Seed von oben.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hut der Figur",
         "options": {
           "none": "Keiner",
@@ -67,37 +100,38 @@
           "party": "Party",
           "pirate": "Pirat",
           "watermelon": "Wassermelone"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Überschrift zum Abschluss"
+        "title": "Überschrift zum Abschluss",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Abschlussnachricht"
+        "title": "Abschlussnachricht",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Zeile über dem Prompt",
-        "description": "Leer lassen für die Standardzeile."
+        "description": "Leer lassen für die Standardzeile.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt zum Kopieren",
-        "description": "Wird im Abschlussfenster mit einer Kopieren-Schaltfläche angezeigt. Leere es, um das Feld auszublenden."
+        "description": "Wird im Abschlussfenster mit einer Kopieren-Schaltfläche angezeigt. Leere es, um das Feld auszublenden.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spielname",
-        "description": "Benennt dieses Spiel in Fortschrittsereignissen und im OER Schema-Markup."
+        "description": "Benennt dieses Spiel in Fortschrittsereignissen und im OER Schema-Markup.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spiel-ID",
-        "description": "Optional. Unterscheidet dieses Spiel von anderen auf der Seite in Fortschrittsereignissen."
+        "description": "Optional. Unterscheidet dieses Spiel von anderen auf der Seite in Fortschrittsereignissen.",
+        "property": "gameId"
       }
     ]
   }

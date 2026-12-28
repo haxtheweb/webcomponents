@@ -59,5 +59,13 @@
   "titleGeneric": "Generic",
   "titleOk": "Pare în regulă",
   "filesList": "Lista de fișiere a site-ului",
-  "inFilesList": "În lista de fișiere a site-ului"
+  "inFilesList": "În lista de fișiere a site-ului",
+  "rebuilding": "Se reconstruiește…",
+  "rebuildDone": "Reconstruit. {n} pagini modificate.",
+  "rebuildDoneOne": "Reconstruit. 1 pagină modificată.",
+  "rebuildSame": "Lista fiecărei pagini era deja corectă.",
+  "rebuildFailed": "Indexul nu a putut fi reconstruit.",
+  "minutesNote": "{n} din {total} videoclipuri YouTube",
+  "minutesNotAsked": "Videoclipuri YouTube încă necăutate",
+  "noYoutube": "Niciun videoclip YouTube de căutat"
 }

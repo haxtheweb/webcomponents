@@ -138,5 +138,7 @@
   "undoAction": "પૂર્વવત્ કરો: {action}",
   "undone": "પૂર્વવત્ કર્યું: {action}",
   "unlockedPage": "{title} અનલૉક કર્યું",
-  "withSubpages": "{count} ઉપ-પાનાં સાથે"
+  "withSubpages": "{count} ઉપ-પાનાં સાથે",
+  "pageCountOne": "1 પાનું",
+  "unpublished": "અપ્રકાશિત"
 }

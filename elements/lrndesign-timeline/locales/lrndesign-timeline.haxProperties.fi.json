@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Aikajanan otsikko",
-        "description": "Aikajanan otsikko."
+        "description": "Aikajanan otsikko.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Aikajanan kuvaus",
-        "description": "Valinnainen aikajanaa kuvaileva teksti."
+        "description": "Valinnainen aikajanaa kuvaileva teksti.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Aikajanan tapahtumat",
-        "description": "Aikajanan tapahtumat"
+        "description": "Aikajanan tapahtumat",
+        "properties": [
+          {
+            "title": "Tapahtuman otsikko",
+            "description": "Tapahtuman otsikko.",
+            "property": "heading"
+          },
+          {
+            "title": "Tapahtuman tiedot",
+            "description": "Leipäteksti, jossa on tapahtuman tiedot.",
+            "property": "details"
+          },
+          {
+            "title": "Tapahtuman kuva",
+            "description": "Kuvan polku.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Tapahtuman kuvan alt-teksti",
+            "description": "Kuvan alt-teksti (saavutettavuutta varten).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Korostusväri",
-        "description": "Valinnainen korostusväri."
+        "description": "Valinnainen korostusväri.",
+        "property": "accentColor"
       }
     ]
   }

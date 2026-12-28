@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Soalan",
-        "description": "Soalan untuk dijawab oleh pengguna."
+        "description": "Soalan untuk dijawab oleh pengguna.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Rawakkan",
-        "description": "Rawakkan jawapan secara dinamik."
+        "description": "Rawakkan jawapan secara dinamik.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Jawapan tunggal",
-        "description": "Benarkan satu jawapan sahaja."
+        "description": "Benarkan satu jawapan sahaja.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Jawapan"
+        "title": "Jawapan",
+        "properties": [
+          {
+            "title": "Jawapan",
+            "property": "label"
+          },
+          {
+            "title": "Betul",
+            "description": "Sama ada jawapan ini betul.",
+            "property": "correct"
+          },
+          {
+            "title": "Imej",
+            "description": "Imej ditunjukkan bersama jawapan ini.",
+            "property": "image"
+          },
+          {
+            "title": "Teks alt imej",
+            "description": "Teks alternatif untuk imej.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Boleh dilipat",
-        "description": "Paparkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya."
+        "description": "Paparkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Mula dalam keadaan dilipat",
-        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya."
+        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format penggredan",
-        "description": "OER Schema: format penggredan untuk pentaksiran ini (cth. mata, huruf, peratus, penyiapan)."
+        "description": "OER Schema: format penggredan untuk pentaksiran ini (cth. mata, huruf, peratus, penyiapan).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objektif pembelajaran",
-        "description": "OER Schema: objektif pembelajaran yang berkaitan dengan pentaksiran ini."
+        "description": "OER Schema: objektif pembelajaran yang berkaitan dengan pentaksiran ini.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nama kuiz",
-        "description": "Nama kuiz yang digunakan untuk pengenalan xAPI dalam sistem analitik."
+        "description": "Nama kuiz yang digunakan untuk pengenalan xAPI dalam sistem analitik.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus yang dimaksudkan untuk pentaksiran ini."
+        "description": "OER Schema: kursus yang dimaksudkan untuk pentaksiran ini.",
+        "property": "forCourse"
       }
     ]
   }

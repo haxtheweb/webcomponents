@@ -56,5 +56,7 @@
   "siteArchived": "ເກັບເວັບໄຊໄວ້ແລ້ວ: {title}",
   "restoreSiteTitle": "ກູ້ຄືນ {title} ບໍ?",
   "restoreSiteMessage": "{title} ຈະກັບໄປຢູ່ໃນເວັບໄຊທີ່ໃຊ້ງານຂອງທ່ານ.",
-  "restoreSiteConfirm": "ກູ້ຄືນເວັບໄຊ"
+  "restoreSiteConfirm": "ກູ້ຄືນເວັບໄຊ",
+  "changeAddress": "ປ່ຽນທີ່ຢູ່",
+  "siteAddressChanged": "ປ່ຽນທີ່ຢູ່ແລ້ວ: {title}"
 }

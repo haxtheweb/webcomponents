@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Hinnakirja rida",
+    "description": "Üks asi ja selle hind."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nimi",
+        "description": "Kuidas seda nimetatakse.",
+        "property": "name"
+      },
+      {
+        "title": "Hind",
+        "description": "Nii, nagu peab paistma: $14, alates $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Märkus",
+        "description": "Lühikesed sõnad nime järel, näiteks taimetoit või vürtsikas.",
+        "property": "note"
+      },
+      {
+        "title": "Välja müüdud",
+        "description": "Säilitab oma koha loendis, läbikriipsutatuna.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

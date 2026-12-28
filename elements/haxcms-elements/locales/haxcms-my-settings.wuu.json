@@ -15,5 +15,10 @@
   "discardCharacterTitle": "放弃侬个角色改动？",
   "discardCharacterMessage": "侬个角色有还呒没保存个改动。现在关脱，伊就保持原来个样子。",
   "discardChanges": "放弃改动",
-  "keepEditing": "继续编辑"
+  "keepEditing": "继续编辑",
+  "language": "语言",
+  "workbenchLanguage": "工作台语言",
+  "languageHelp": "侬勿辣搿搭拣个说话，工作台就跟侬浏览器个语言。每个网站保留自家个语言，辣伊个 SEO 设置里设。",
+  "languageFollowing": "正辣跟浏览器个语言。",
+  "useBrowserLanguage": "用我浏览器个语言"
 }

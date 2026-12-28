@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Kichwa",
-        "description": "Kile wanafunzi wanachoombwa kupata, kinachoonyeshwa kwenye kichwa."
+        "description": "Kile wanafunzi wanachoombwa kupata, kinachoonyeshwa kwenye kichwa.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Maneno",
-        "description": "Maneno ya kuficha. Nafasi na alama za uakifishaji zinaachwa nje ya gridi. Maneno yasiyotosha yanaorodheshwa unapohariri na kuachwa nje kwa wanafunzi."
+        "description": "Maneno ya kuficha. Nafasi na alama za uakifishaji zinaachwa nje ya gridi. Maneno yasiyotosha yanaorodheshwa unapohariri na kuachwa nje kwa wanafunzi.",
+        "properties": [
+          {
+            "title": "Neno",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Ukubwa wa gridi",
-        "description": "Herufi kwa kila upande, 4 hadi 16. Acha tupu ili kutosha neno refu zaidi (hadi 12). Zaidi ya 12 husogea kando kwenye simu."
+        "description": "Herufi kwa kila upande, 4 hadi 16. Acha tupu ili kutosha neno refu zaidi (hadi 12). Zaidi ya 12 husogea kando kwenye simu.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Maneno ya mshazari",
-        "description": "Ficha maneno kwa mshazari pia. Ngumu zaidi."
+        "description": "Ficha maneno kwa mshazari pia. Ngumu zaidi.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Maneno ya kinyumenyume",
-        "description": "Ficha pia maneno yaliyoandikwa kinyumenyume. Ngumu zaidi."
+        "description": "Ficha pia maneno yaliyoandikwa kinyumenyume. Ngumu zaidi.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Rangi ya msisitizo",
-        "description": "Rangi ya hiari ya kibandiko cha kichwa, herufi ya kwanza iliyochaguliwa na kitufe."
+        "description": "Rangi ya hiari ya kibandiko cha kichwa, herufi ya kwanza iliyochaguliwa na kitufe.",
+        "property": "accentColor"
       }
     ]
   }

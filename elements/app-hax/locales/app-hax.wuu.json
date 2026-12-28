@@ -188,5 +188,7 @@
   "selectedOnSave": "已选，保存辰光生效",
   "nothingAtAddressBefore": "搿只地址浪呒没网站或者页面：",
   "nothingAtAddressAfter": "。可能敲错了，或者网站已经归档。侬个网站辣下头。",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "改网站地址…",
+  "changeASiteAddressName": "改网站地址"
 }

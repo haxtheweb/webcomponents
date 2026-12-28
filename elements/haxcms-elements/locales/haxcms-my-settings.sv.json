@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Kasta ändringarna av din karaktär?",
   "discardCharacterMessage": "Din karaktär har ändringar som inte har sparats. Om du stänger nu förblir den som den var.",
   "discardChanges": "Kasta ändringar",
-  "keepEditing": "Fortsätt redigera"
+  "keepEditing": "Fortsätt redigera",
+  "language": "Språk",
+  "workbenchLanguage": "Arbetsbänkens språk",
+  "languageHelp": "Arbetsbänken följer webbläsarens språk om du inte väljer ett här. Varje webbplats behåller sitt eget språk, som anges i dess SEO-inställningar.",
+  "languageFollowing": "Följer webbläsarens språk.",
+  "useBrowserLanguage": "Använd webbläsarens språk"
 }

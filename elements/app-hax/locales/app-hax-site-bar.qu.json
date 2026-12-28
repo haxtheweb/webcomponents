@@ -56,5 +56,7 @@
   "siteArchived": "Kiti waqaychasqa: {title}",
   "restoreSiteTitle": "{title}-ta kutichiychu?",
   "restoreSiteMessage": "{title} kawsaq kitiykikunaman kutin.",
-  "restoreSiteConfirm": "Kitita kutichiy"
+  "restoreSiteConfirm": "Kitita kutichiy",
+  "changeAddress": "Tiyanata tikray",
+  "siteAddressChanged": "Tiyana tikrasqa: {title}"
 }

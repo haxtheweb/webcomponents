@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "このタブのエージェントが、あなたのサイトでこの操作をする許可を求めています。",
+  "webmcpDelete": "コンテンツの削除や再構成が行われる可能性があります。",
+  "webmcpAllow": "今回のみ許可",
+  "webmcpRefuse": "許可しない",
+  "webmcpMore": "ほか {count} 件"
+}

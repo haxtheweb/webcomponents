@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Nosaukums",
-        "description": "Motīvā un pirmajā virsrakstā rādītais nosaukums."
+        "description": "Motīvā un pirmajā virsrakstā rādītais nosaukums.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Veids",
         "description": "Vizuāla lapas konteksta etiķete.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Pētiet",
           "watch": "Skatieties",
           "write": "Rakstiet"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Birkas",
-        "description": "Ar komatiem atdalīts birku saraksts."
+        "description": "Ar komatiem atdalīts birku saraksts.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Saites URL",
-        "description": "Novirzīšanas URL, kas tiek rādīts lapas satura vietā."
+        "description": "Novirzīšanas URL, kas tiek rādīts lapas satura vietā.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Saites mērķis",
         "description": "Atvērt saites tajā pašā vai jaunā logā.",
         "options": {
           "_self": "Tas pats logs",
           "_blank": "Jauns logs"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Publicēts",
-        "description": "Apmeklētāji redz tikai publicētās lapas. Atceļot publicēšanu, šī lapa un visas zem tās esošās lapas tiek paslēptas no apmeklētājiem, arī izvēlnēs; redaktori, kas ir pieteikušies, to joprojām redz."
+        "description": "Apmeklētāji redz tikai publicētās lapas. Atceļot publicēšanu, šī lapa un visas zem tās esošās lapas tiek paslēptas no apmeklētājiem, arī izvēlnēs; redaktori, kas ir pieteikušies, to joprojām redz.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Paslēpt izvēlnē",
-        "description": "Neiekļaut šo lapu izvēlnēs un navigācijā. Atšķirībā no publicēšanas atcelšanas lapa paliek publiska un atveras ikvienam, kam ir tās URL."
+        "description": "Neiekļaut šo lapu izvēlnēs un navigācijā. Atšķirībā no publicēšanas atcelšanas lapa paliek publiska un atveras ikvienam, kam ir tās URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Bloķēt lapu",
-        "description": "Neļaut mainīt šo lapu (saturu, publicēšanas statusu, dzēšanu), līdz tā tiek atbloķēta. Tas nemaina to, kas lapu var redzēt."
+        "description": "Neļaut mainīt šo lapu (saturu, publicēšanas statusu, dzēšanu), līdz tā tiek atbloķēta. Tas nemaina to, kas lapu var redzēt.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Ignorēt automātisko slug",
-        "description": "Neļaut automātiski atjaunināt slug, pamatojoties uz nosaukumu vai vecāklapu."
+        "description": "Neļaut automātiski atjaunināt slug, pamatojoties uz nosaukumu vai vecāklapu.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Ceļš",
-        "description": "Šīs lapas URL slug."
+        "description": "Šīs lapas URL slug.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Apraksts",
-        "description": "Apraksts, ko izmanto kolekcijās un meklētājprogrammu optimizācijā."
+        "description": "Apraksts, ko izmanto kolekcijās un meklētājprogrammu optimizācijā.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Multivide",
-        "description": "Lapu raksturojoša multivide, ko izmanto dažos motīvos un skatos."
+        "description": "Lapu raksturojoša multivide, ko izmanto dažos motīvos un skatos.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Slēpt lapas virsrakstu",
-        "description": "Lapas virsraksts pēc noklusējuma tiek rādīts. Paslēpiet to, ja lapa sākas ar savu virsrakstu, piemēram, galveno baneri."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ar šo lapu vietnē saistītā ikona."
-      },
-      {
-        "property": "accentColor",
-        "title": "Akcenta krāsa",
-        "description": "Ar šo lapu vietnē saistītā krāsa."
-      },
-      {
-        "property": "noderefs",
-        "title": "Saistītais saturs",
-        "description": "Ar šo lapu saistītās lapas."
-      },
-      {
-        "property": "parent",
-        "title": "Vecāklapa",
-        "description": "Vecāklapas ceļš."
-      },
-      {
-        "property": "imageFraming",
         "title": "Banera kadrējums",
-        "description": "Kā multivide izvietojas motīva banerī katrā ekrāna izmērā motīvos, kas to rāda kā baneri."
+        "description": "Kā multivide izvietojas motīva banerī katrā ekrāna izmērā motīvos, kas to rāda kā baneri.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Slēpt lapas virsrakstu",
+        "description": "Lapas virsraksts pēc noklusējuma tiek rādīts. Paslēpiet to, ja lapa sākas ar savu virsrakstu, piemēram, galveno baneri.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikona",
+        "description": "Ar šo lapu vietnē saistītā ikona.",
+        "property": "icon"
+      },
+      {
+        "title": "Akcenta krāsa",
+        "description": "Ar šo lapu vietnē saistītā krāsa.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Saistītais saturs",
+        "description": "Ar šo lapu saistītās lapas.",
+        "properties": [
+          {
+            "title": "Lapa",
+            "description": "Saistītā lapa.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Entītijas veids",
         "description": "Noklusējums ir lapa, ja nav iestatīts citādi.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomija",
           "taxonomyTerm": "Taksonomijas termins",
           "region": "Reģions"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Lapas motīvs",
-        "description": "Mainīt motīvu tikai šai lapai."
+        "description": "Mainīt motīvu tikai šai lapai.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autors",
-        "description": "Tās personas lietotājvārds, kas pēdējā mainīja šo lapu."
-      },
-      {
-        "property": "description",
-        "title": "Apraksts",
-        "description": "Apraksts, ko izmanto kolekcijās un meklētājprogrammu optimizācijai."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ar šo lapu vietnē saistītā ikona."
-      },
-      {
-        "property": "accentColor",
-        "title": "Akcenta krāsa",
-        "description": "Ar šo lapu vietnē saistītā krāsa."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Paslēpt izvēlnē",
-        "description": "Paslēpt šo lapu izvēlnēs, saglabājot tās URL."
-      },
-      {
-        "property": "order",
-        "title": "Secība",
-        "description": "Secība attiecībā pret blakus esošajām lapām."
+        "description": "Tās personas lietotājvārds, kas pēdējā mainīja šo lapu.",
+        "property": "author"
       }
     ]
   }

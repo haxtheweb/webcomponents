@@ -1,0 +1,9 @@
+{
+  "save": "Guardar",
+  "saving": "Guardando…",
+  "useDefaults": "Usar valores predeterminados",
+  "saved": "Guardado",
+  "saveFailed": "No se pudieron guardar estos ajustes.",
+  "wholeNumber": "{label}: un número entero de {min} a {max}",
+  "daysOption": "{n} días"
+}

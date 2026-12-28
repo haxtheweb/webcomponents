@@ -59,8 +59,20 @@
   "showFewer": "Nuna kaɗan",
   "comingSoon": "Yana zuwa nan ba da jimawa ba",
   "thresholds": "Iyakoki",
-  "thresholdsTitle": "An ƙayyade iyakoki a yanzu.",
+  "thresholdsTitle": "Abin da ake ɗauka ya yi tsawo da yawa, ya yi siriri da yawa ko ya tsufa da yawa",
   "thresholdsInUse": "Bangon rubutu yana da fiye da sakin layi {perHeading} kowane kanun labari; dogon shafi yana da sakin layi {longPage} ko fiye; siraran shafi yana da ƙasa da kalmomi {thinWords}.",
   "thresholdsBody": "Za a iya daidaita su kowane gidan yanar gizo.",
-  "noWeeks": "Babu sashen da aka sanya wa suna a matsayin mako."
+  "noWeeks": "Babu sashen da aka sanya wa suna a matsayin mako.",
+  "needsServer": "Yana buƙatar sabar",
+  "changeThresholds": "Canza",
+  "perHeadingLabel": "Sakin layi a kowane kanun labari",
+  "perHeadingHelp": "Fiye da haka bangon rubutu ne",
+  "longPageLabel": "Sakin layi a shafi mai tsawo",
+  "longPageHelp": "Wannan adadi ko fiye",
+  "thinLabel": "Kalmomi a shafi mai ƙarancin abun ciki",
+  "thinHelp": "Ƙasa da wannan",
+  "oldLabel": "Shekaru kafin shafi ya zama tsoho",
+  "oldHelp": "Ana amfani da shi a Sabuntawa",
+  "veryOldLabel": "Shekaru kafin shafi ya zama tsoho sosai",
+  "veryOldHelp": "Ba kafin tsoho ba"
 }

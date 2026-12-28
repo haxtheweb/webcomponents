@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Term",
-        "description": "Y gair neu'r ymadrodd y mae darllenwyr yn ei glicio i weld ei ddiffiniad."
+        "description": "Y gair neu'r ymadrodd y mae darllenwyr yn ei glicio i weld ei ddiffiniad.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Diffiniad",
-        "description": "Diffiniad a ddangosir pan gaiff y term ei glicio."
+        "description": "Diffiniad a ddangosir pan gaiff y term ei glicio.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Naidlen",
-        "description": "Dangos y diffiniad mewn naidlen yn hytrach nag o fewn y testun."
+        "description": "Dangos y diffiniad mewn naidlen yn hytrach nag o fewn y testun.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Dolenni",
-        "description": "Rhestr o ddolenni atodol sy'n gysylltiedig â'r term hwn."
+        "description": "Rhestr o ddolenni atodol sy'n gysylltiedig â'r term hwn.",
+        "properties": [
+          {
+            "title": "Teitl y ddolen",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

@@ -1,0 +1,11 @@
+{
+  "noScans": "Ancu nisuna analisi arregistrata. Analizate u situ sanu per arregistrà a prima.",
+  "oneScan": "Prima analisi arregistrata u {date}. I cambiamenti si mostranu dopu à un’analisi in un altru ghjornu.",
+  "since": "dapoi u {date}",
+  "noChange": "Nisunu cambiamentu",
+  "better": "megliu",
+  "worse": "peghju",
+  "table": "Tutte l’analisi arregistrate",
+  "tableRecent": "L’ultime {n} analisi arregistrate",
+  "date": "Data"
+}

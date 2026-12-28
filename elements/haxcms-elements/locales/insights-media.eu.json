@@ -59,5 +59,13 @@
   "titleGeneric": "Orokorra",
   "titleOk": "Ondo dirudi",
   "filesList": "Gunearen fitxategi-zerrenda",
-  "inFilesList": "Gunearen fitxategi-zerrendan"
+  "inFilesList": "Gunearen fitxategi-zerrendan",
+  "rebuilding": "Berreraikitzen…",
+  "rebuildDone": "Berreraikita. {n} orri aldatu dira.",
+  "rebuildDoneOne": "Berreraikita. Orri 1 aldatu da.",
+  "rebuildSame": "Orri guztien zerrenda zuzen zegoen jada.",
+  "rebuildFailed": "Ezin izan da indizea berreraiki.",
+  "minutesNote": "{n} / {total} YouTube bideo",
+  "minutesNotAsked": "Oraindik kontsultatu gabeko YouTube bideoak",
+  "noYoutube": "Ez dago kontsultatzeko YouTube bideorik"
 }

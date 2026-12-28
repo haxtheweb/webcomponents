@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imej",
-        "description": "Imej tempat pelajar meletakkan label."
+        "description": "Imej tempat pelajar meletakkan label.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Teks alternatif",
-        "description": "Menghuraikan imej untuk orang yang tidak dapat melihatnya. Jangan dedahkan tempat label diletakkan."
+        "description": "Menghuraikan imej untuk orang yang tidak dapat melihatnya. Jangan dedahkan tempat label diletakkan.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Tajuk imej",
-        "description": "Tajuk pendek yang kelihatan untuk imej, dipaparkan di atasnya."
+        "description": "Tajuk pendek yang kelihatan untuk imej, dipaparkan di atasnya.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Soalan",
-        "description": "Apa yang pelajar diminta lakukan dengan label."
+        "description": "Apa yang pelajar diminta lakukan dengan label.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Label dan zon",
-        "description": "Setiap item ialah label yang boleh diletakkan oleh pelajar. Berikan label nama zon untuk meletakkan zonnya pada imej; label tanpa nama zon ialah lebihan yang tidak berada di mana-mana. Nombor zon ialah peratusan imej."
+        "description": "Setiap item ialah label yang boleh diletakkan oleh pelajar. Berikan label nama zon untuk meletakkan zonnya pada imej; label tanpa nama zon ialah lebihan yang tidak berada di mana-mana. Nombor zon ialah peratusan imej.",
+        "properties": [
+          {
+            "title": "Label",
+            "description": "Teks yang diletakkan pelajar.",
+            "property": "label"
+          },
+          {
+            "title": "Nama zon",
+            "description": "Sebutan pembaca skrin untuk zon label ini, seperti Jalur atas. Terangkan kedudukannya, bukan apa yang patut diletakkan di situ. Biarkan kosong untuk label tambahan.",
+            "property": "zone"
+          },
+          {
+            "title": "Kiri (%)",
+            "description": "Jarak zon dari tepi kiri imej.",
+            "property": "x"
+          },
+          {
+            "title": "Atas (%)",
+            "description": "Jarak zon dari tepi atas imej.",
+            "property": "y"
+          },
+          {
+            "title": "Lebar (%)",
+            "description": "Lebar zon.",
+            "property": "width"
+          },
+          {
+            "title": "Tinggi (%)",
+            "description": "Tinggi zon.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Kapsyen",
-        "description": "Kapsyen pilihan yang dipaparkan di bawah imej."
+        "description": "Kapsyen pilihan yang dipaparkan di bawah imej.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Cubaan",
-        "description": "Berapa kali pelajar boleh menyemak. 0 bermaksud tanpa had."
+        "description": "Berapa kali pelajar boleh menyemak. 0 bermaksud tanpa had.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Kocok label",
-        "description": "Tunjukkan label dalam susunan berbeza setiap lawatan."
+        "description": "Tunjukkan label dalam susunan berbeza setiap lawatan.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Boleh dilipat",
-        "description": "Tunjukkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya."
+        "description": "Tunjukkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Mula dalam keadaan dilipat",
-        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya."
+        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format penggredan",
-        "description": "OER Schema: format penggredan untuk penilaian ini (cth. mata, huruf, peratus, penyiapan)."
+        "description": "OER Schema: format penggredan untuk penilaian ini (cth. mata, huruf, peratus, penyiapan).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objektif pembelajaran",
-        "description": "OER Schema: objektif pembelajaran yang dikaitkan dengan penilaian ini."
+        "description": "OER Schema: objektif pembelajaran yang dikaitkan dengan penilaian ini.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nama kuiz",
-        "description": "Nama kuiz yang digunakan untuk pengenalan xAPI dalam sistem analitik."
+        "description": "Nama kuiz yang digunakan untuk pengenalan xAPI dalam sistem analitik.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus yang dimaksudkan untuk penilaian ini."
+        "description": "OER Schema: kursus yang dimaksudkan untuk penilaian ini.",
+        "property": "forCourse"
       }
     ]
   }

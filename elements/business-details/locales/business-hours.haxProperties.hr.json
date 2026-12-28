@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Radno vrijeme tvrtke",
+    "description": "Je li trenutačno otvoreno i tjedni raspored. Prati blok Podaci o tvrtki."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naslov",
+        "description": "Prikazuje se iznad radnog vremena.",
+        "property": "heading"
+      },
+      {
+        "title": "Samo je li sada otvoreno ili zatvoreno",
+        "description": "Izostavi tjedni raspored.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

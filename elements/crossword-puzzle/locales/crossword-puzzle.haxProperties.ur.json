@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "عنوان",
-        "description": "معمے کے اوپر دکھایا جانے والا عنوان یا سوال۔"
+        "description": "معمے کے اوپر دکھایا جانے والا عنوان یا سوال۔",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "الفاظ",
-        "description": "ہر لفظ اور اس کا سراغ۔ جال اسی فہرست سے بنتا ہے: سب سے لمبا لفظ پہلے رکھا جاتا ہے اور باقی مشترک حروف پر اسے کاٹتے ہیں۔"
+        "description": "ہر لفظ اور اس کا سراغ۔ جال اسی فہرست سے بنتا ہے: سب سے لمبا لفظ پہلے رکھا جاتا ہے اور باقی مشترک حروف پر اسے کاٹتے ہیں۔",
+        "properties": [
+          {
+            "title": "لفظ",
+            "description": "جواب۔ خالی جگہیں اور رموزِ اوقاف گرڈ میں شامل نہیں ہوتے۔",
+            "property": "label"
+          },
+          {
+            "title": "اشارہ",
+            "description": "جسے پڑھ کر سیکھنے والے لفظ معلوم کرتے ہیں۔",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "کوششیں",
-        "description": "سیکھنے والا کتنی بار جانچ سکتا ہے۔ 0 کا مطلب لامحدود ہے۔"
+        "description": "سیکھنے والا کتنی بار جانچ سکتا ہے۔ 0 کا مطلب لامحدود ہے۔",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "نمایاں رنگ",
-        "description": "ہیڈر چِپ، فعال لفظ اور عمل کے بٹنوں کا اختیاری رنگ۔"
+        "description": "ہیڈر چِپ، فعال لفظ اور عمل کے بٹنوں کا اختیاری رنگ۔",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "سمٹنے والا",
-        "description": "اس معمے کو کھلنے اور بند ہونے والی قطار کے طور پر دکھائیں۔ ایک کھولنے سے اس کے ساتھ والے دوسرے سمٹنے والے سوالات بند ہو جاتے ہیں۔"
+        "description": "اس معمے کو کھلنے اور بند ہونے والی قطار کے طور پر دکھائیں۔ ایک کھولنے سے اس کے ساتھ والے دوسرے سمٹنے والے سوالات بند ہو جاتے ہیں۔",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمٹا ہوا شروع کریں",
-        "description": "سمٹنے والا ہونے پر، بند قطار کے طور پر شروع ہو جو صرف عنوان اور اس کی حالت دکھائے۔"
+        "description": "سمٹنے والا ہونے پر، بند قطار کے طور پر شروع ہو جو صرف عنوان اور اس کی حالت دکھائے۔",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "درجہ بندی کا فارمیٹ",
-        "description": "OER Schema: اس جائزے کے لیے درجہ بندی کا فارمیٹ (مثلاً پوائنٹس، حرفی گریڈ، فیصد، تکمیل)۔"
+        "description": "OER Schema: اس جائزے کے لیے درجہ بندی کا فارمیٹ (مثلاً پوائنٹس، حرفی گریڈ، فیصد، تکمیل)۔",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "تعلیمی مقصد",
-        "description": "OER Schema: اس جائزے سے وابستہ تعلیمی مقصد۔"
+        "description": "OER Schema: اس جائزے سے وابستہ تعلیمی مقصد۔",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "کوئز کا نام",
-        "description": "تجزیاتی نظاموں میں xAPI شناخت کے لیے استعمال ہونے والا کوئز کا نام۔"
+        "description": "تجزیاتی نظاموں میں xAPI شناخت کے لیے استعمال ہونے والا کوئز کا نام۔",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: وہ کورس جس کے لیے یہ جائزہ ہے۔"
+        "description": "OER Schema: وہ کورس جس کے لیے یہ جائزہ ہے۔",
+        "property": "forCourse"
       }
     ]
   }

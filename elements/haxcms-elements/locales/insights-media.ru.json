@@ -59,5 +59,13 @@
   "titleGeneric": "Слишком общее",
   "titleOk": "Выглядит нормально",
   "filesList": "Список файлов сайта",
-  "inFilesList": "В списке файлов сайта"
+  "inFilesList": "В списке файлов сайта",
+  "rebuilding": "Перестроение…",
+  "rebuildDone": "Перестроено. Изменено страниц: {n}.",
+  "rebuildDoneOne": "Перестроено. Изменена 1 страница.",
+  "rebuildSame": "Списки на всех страницах уже были верными.",
+  "rebuildFailed": "Не удалось перестроить указатель.",
+  "minutesNote": "Видео на YouTube: {n} из {total}",
+  "minutesNotAsked": "Видео YouTube ещё не проверены",
+  "noYoutube": "Нет видео YouTube для проверки"
 }

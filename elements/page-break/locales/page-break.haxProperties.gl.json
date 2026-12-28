@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Título",
-        "description": "Título que se mostra no tema e no primeiro título."
+        "description": "Título que se mostra no tema e no primeiro título.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tipo",
         "description": "Etiqueta visual do contexto da páxina.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Investigar",
           "watch": "Ver",
           "write": "Escribir"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Etiquetas",
-        "description": "Lista de etiquetas separadas por comas."
+        "description": "Lista de etiquetas separadas por comas.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL da ligazón",
-        "description": "URL de redirección que se mostra en lugar do contido da páxina."
+        "description": "URL de redirección que se mostra en lugar do contido da páxina.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Destino da ligazón",
         "description": "Abrir as ligazóns na mesma xanela ou nunha nova.",
         "options": {
           "_self": "Mesma xanela",
           "_blank": "Nova xanela"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Publicada",
-        "description": "Os visitantes só ven as páxinas publicadas. Ao retirar a publicación, esta páxina e todas as que están baixo ela ocúltanse aos visitantes, tamén nos menús; os editores con sesión iniciada seguen véndoa."
+        "description": "Os visitantes só ven as páxinas publicadas. Ao retirar a publicación, esta páxina e todas as que están baixo ela ocúltanse aos visitantes, tamén nos menús; os editores con sesión iniciada seguen véndoa.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Ocultar no menú",
-        "description": "Deixa esta páxina fóra dos menús e da navegación. A diferenza de despublicala, a páxina segue sendo pública e ábrese para calquera persoa co seu URL."
+        "description": "Deixa esta páxina fóra dos menús e da navegación. A diferenza de despublicala, a páxina segue sendo pública e ábrese para calquera persoa co seu URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Bloquear a páxina",
-        "description": "Impide os cambios nesta páxina (contido, estado de publicación, eliminación) ata que se desbloquee. Non cambia quen pode vela."
+        "description": "Impide os cambios nesta páxina (contido, estado de publicación, eliminación) ata que se desbloquee. Non cambia quen pode vela.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Substituír o slug automático",
-        "description": "Bloquear o slug para que non se actualice automaticamente a partir do título ou da páxina nai."
+        "description": "Bloquear o slug para que non se actualice automaticamente a partir do título ou da páxina nai.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Ruta",
-        "description": "Slug do URL desta páxina."
+        "description": "Slug do URL desta páxina.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Descrición",
-        "description": "Descrición usada nas coleccións e na optimización para motores de busca."
+        "description": "Descrición usada nas coleccións e na optimización para motores de busca.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Multimedia",
-        "description": "Contido multimedia que representa a páxina, usado nalgúns temas e vistas."
+        "description": "Contido multimedia que representa a páxina, usado nalgúns temas e vistas.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Ocultar o título da páxina",
-        "description": "O título da páxina móstrase de forma predeterminada. Ocúltao cando a páxina comeza co seu propio encabezado, como unha portada destacada."
-      },
-      {
-        "property": "icon",
-        "title": "Icona",
-        "description": "Icona asociada a esta páxina no sitio."
-      },
-      {
-        "property": "accentColor",
-        "title": "Cor de acento",
-        "description": "Cor asociada a esta páxina no sitio."
-      },
-      {
-        "property": "noderefs",
-        "title": "Contido relacionado",
-        "description": "Páxinas relacionadas con esta páxina."
-      },
-      {
-        "property": "parent",
-        "title": "Páxina nai",
-        "description": "Ruta da páxina nai."
-      },
-      {
-        "property": "imageFraming",
         "title": "Encadre do báner",
-        "description": "Como se sitúa o contido multimedia no báner do tema en cada tamaño de pantalla, nos temas que o amosan como báner."
+        "description": "Como se sitúa o contido multimedia no báner do tema en cada tamaño de pantalla, nos temas que o amosan como báner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Ocultar o título da páxina",
+        "description": "O título da páxina móstrase de forma predeterminada. Ocúltao cando a páxina comeza co seu propio encabezado, como unha portada destacada.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Icona",
+        "description": "Icona asociada a esta páxina no sitio.",
+        "property": "icon"
+      },
+      {
+        "title": "Cor de acento",
+        "description": "Cor asociada a esta páxina no sitio.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Contido relacionado",
+        "description": "Páxinas relacionadas con esta páxina.",
+        "properties": [
+          {
+            "title": "Páxina",
+            "description": "Páxina relacionada.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Tipo de entidade",
         "description": "Por defecto é páxina, salvo que se indique outra cousa.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taxonomía",
           "taxonomyTerm": "Termo de taxonomía",
           "region": "Rexión"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Tema da páxina",
-        "description": "Substituír o tema só para esta páxina."
+        "description": "Substituír o tema só para esta páxina.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autor",
-        "description": "Nome de usuario da última persoa que modificou esta páxina."
-      },
-      {
-        "property": "description",
-        "title": "Descrición",
-        "description": "Descrición usada en coleccións e na optimización para motores de busca."
-      },
-      {
-        "property": "icon",
-        "title": "Icona",
-        "description": "Icona asociada a esta páxina no sitio."
-      },
-      {
-        "property": "accentColor",
-        "title": "Cor de realce",
-        "description": "Cor asociada a esta páxina no sitio."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Ocultar no menú",
-        "description": "Ocultar esta páxina dos menús mantendo o seu URL."
-      },
-      {
-        "property": "order",
-        "title": "Orde",
-        "description": "Orde con respecto ás páxinas irmás."
+        "description": "Nome de usuario da última persoa que modificou esta páxina.",
+        "property": "author"
       }
     ]
   }

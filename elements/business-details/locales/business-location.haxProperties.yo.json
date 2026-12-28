@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ibi tí ìṣòwò wà",
+    "description": "Àdírẹ́sì, ìjápọ̀ ìtọ́sọ́nà àti máàpù. Ó tẹ̀lé búlọ́ọ̀kù Àlàyé ìṣòwò."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Àkọlé",
+        "description": "A fi hàn lókè àdírẹ́sì.",
+        "property": "heading"
+      },
+      {
+        "title": "Yọ máàpù sílẹ̀",
+        "description": "Fi àdírẹ́sì àti ìtọ́sọ́nà nìkan hàn.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

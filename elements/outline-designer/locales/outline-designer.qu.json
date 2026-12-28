@@ -138,5 +138,7 @@
   "undoAction": "Kutichiy: {action}",
   "undone": "Kutichisqa: {action}",
   "unlockedPage": "{title} kichasqa",
-  "withSubpages": "{count} uran panqakunawan"
+  "withSubpages": "{count} uran panqakunawan",
+  "pageCountOne": "1 panqa",
+  "unpublished": "Mana uyarichisqa"
 }

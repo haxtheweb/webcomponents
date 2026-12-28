@@ -59,8 +59,20 @@
   "showFewer": "ያነሱ አሳይ",
   "comingSoon": "በቅርቡ ይመጣል",
   "thresholds": "ገደቦች",
-  "thresholdsTitle": "ገደቦቹ ለጊዜው ቋሚ ናቸው።",
+  "thresholdsTitle": "በጣም ረጅም፣ በጣም ስስ ወይም በጣም አሮጌ ተብሎ የሚቆጠረው",
   "thresholdsInUse": "የጽሑፍ ግድግዳ በአንድ አርዕስት ከ{perHeading} በላይ አንቀጾች አሉት፤ ረጅም ገጽ {longPage} ወይም ከዚያ በላይ አንቀጾች አሉት፤ ቀጭን ገጽ ከ{thinWords} ቃላት በታች አለው።",
   "thresholdsBody": "ለእያንዳንዱ ጣቢያ የሚስተካከሉ ይሆናሉ።",
-  "noWeeks": "እንደ ሳምንት የተሰየመ ክፍል የለም።"
+  "noWeeks": "እንደ ሳምንት የተሰየመ ክፍል የለም።",
+  "needsServer": "አገልጋይ ያስፈልገዋል",
+  "changeThresholds": "ቀይር",
+  "perHeadingLabel": "በአንድ ርዕስ ሥር ያሉ አንቀጾች",
+  "perHeadingHelp": "ከዚህ የበለጠ የጽሑፍ ግድግዳ ነው",
+  "longPageLabel": "በረጅም ገጽ ላይ ያሉ አንቀጾች",
+  "longPageHelp": "ይህን ያህል ወይም ከዚያ በላይ",
+  "thinLabel": "በስስ ገጽ ላይ ያሉ ቃላት",
+  "thinHelp": "ከዚህ ያነሰ",
+  "oldLabel": "ገጽ አሮጌ እስኪሆን ድረስ ያሉ ዓመታት",
+  "oldHelp": "በአዲስነት ውስጥ ጥቅም ላይ ይውላል",
+  "veryOldLabel": "ገጽ በጣም አሮጌ እስኪሆን ድረስ ያሉ ዓመታት",
+  "veryOldHelp": "ከ\"አሮጌ\" ቀደም ብሎ አይደለም"
 }

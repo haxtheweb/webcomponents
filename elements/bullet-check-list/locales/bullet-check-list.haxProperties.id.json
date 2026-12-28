@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Judul",
-        "description": "Nama daftar. Dibacakan sebagai label grup kotak centang."
+        "description": "Nama daftar. Dibacakan sebagai label grup kotak centang.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Item",
-        "description": "Setiap item adalah kotak centang. Item yang dicentang atau dinonaktifkan tidak dapat diubah oleh pembaca."
+        "description": "Setiap item adalah kotak centang. Item yang dicentang atau dinonaktifkan tidak dapat diubah oleh pembaca.",
+        "properties": [
+          {
+            "title": "Label",
+            "property": "label"
+          },
+          {
+            "title": "Sudah dicentang",
+            "description": "Ditampilkan sebagai selesai dan terkunci.",
+            "property": "checked"
+          },
+          {
+            "title": "Nonaktif",
+            "description": "Ditampilkan tetapi pembaca tidak dapat mengubahnya.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Bernomor",
-        "description": "Tampilkan daftar bernomor alih-alih berpoin."
+        "description": "Tampilkan daftar bernomor alih-alih berpoin.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Mengubah warna agar sesuai dengan stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Konfirmasi",
           "warning": "Peringatan",
           "stop": "Berhenti"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID penyimpanan",
-        "description": "ID unik untuk mengingat kemajuan pembaca di perangkatnya. Dibuat otomatis; ubah hanya untuk berbagi kemajuan antardaftar atau untuk memulai dari awal."
+        "description": "ID unik untuk mengingat kemajuan pembaca di perangkatnya. Dibuat otomatis; ubah hanya untuk berbagi kemajuan antardaftar atau untuk memulai dari awal.",
+        "property": "storageId"
       }
     ]
   }

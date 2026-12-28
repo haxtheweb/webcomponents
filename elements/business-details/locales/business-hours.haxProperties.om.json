@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Sa'aatii hojii daldalaa",
+    "description": "Amma banaa ta'uu isaa fi torbee. Kutaa Bal'ina daldalaa hordofa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Mata duree",
+        "description": "Sa'aatiiwwan gubbaatti agarsiifama.",
+        "property": "heading"
+      },
+      {
+        "title": "Amma banaa ykn cufaa ta'uu qofa",
+        "description": "Torbee hin galchin.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "La baixada del lloc s'ha aturat",
   "jobProgress": "{title}: progrés",
   "nothingShownHidden": "Res no requereix la vostra atenció ({count} amagats)",
-  "onlyNews": "Res no requereix la vostra atenció. Nou a Novetats: {count}"
+  "onlyNews": "Res no requereix la vostra atenció. Nou a Novetats: {count}",
+  "stalePages": "{count} pàgines sense desar des de fa {days} dies",
+  "stalePagesOne": "1 pàgina sense desar des de fa {days} dies",
+  "brokenLinks": "{count} enllaços externs han deixat de funcionar",
+  "brokenLinksOne": "1 enllaç extern ha deixat de funcionar"
 }

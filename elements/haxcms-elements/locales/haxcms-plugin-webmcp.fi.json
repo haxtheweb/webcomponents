@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "Tämän välilehden tekoälyagentti pyytää lupaa tehdä tämän sivustollasi.",
+  "webmcpDelete": "Tämä voi poistaa sisältöä tai järjestää sitä uudelleen.",
+  "webmcpAllow": "Salli kerran",
+  "webmcpRefuse": "Älä salli",
+  "webmcpMore": "ja {count} muuta"
+}

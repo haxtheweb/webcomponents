@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "අඩවිය බාගැනීම නැවතුණි",
   "jobProgress": "{title}: ප්‍රගතිය",
   "nothingShownHidden": "ඔබේ අවධානය අවශ්‍ය කිසිවක් නැත ({count} සඟවා ඇත)",
-  "onlyNews": "ඔබේ අවධානය අවශ්‍ය කිසිවක් නැත. අලුත් දේ තුළ නව: {count}"
+  "onlyNews": "ඔබේ අවධානය අවශ්‍ය කිසිවක් නැත. අලුත් දේ තුළ නව: {count}",
+  "stalePages": "පිටු {count}ක් දින {days}කින් සුරැක නැත",
+  "stalePagesOne": "පිටු 1ක් දින {days}කින් සුරැක නැත",
+  "brokenLinks": "බාහිර සබැඳි {count}ක් ක්‍රියා කිරීම නතර විය",
+  "brokenLinksOne": "බාහිර සබැඳි 1ක් ක්‍රියා කිරීම නතර විය"
 }

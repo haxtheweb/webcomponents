@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Pamagat",
-        "description": "Pangalan ng listahan. Binabasa nang malakas bilang label ng grupo ng mga checkbox."
+        "description": "Pangalan ng listahan. Binabasa nang malakas bilang label ng grupo ng mga checkbox.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Mga item",
-        "description": "Bawat item ay isang checkbox. Hindi mababago ng mga mambabasa ang mga naka-check o naka-disable na item."
+        "description": "Bawat item ay isang checkbox. Hindi mababago ng mga mambabasa ang mga naka-check o naka-disable na item.",
+        "properties": [
+          {
+            "title": "Label",
+            "property": "label"
+          },
+          {
+            "title": "Naka-tsek na",
+            "description": "Ipinapakitang tapos na at naka-lock.",
+            "property": "checked"
+          },
+          {
+            "title": "Naka-disable",
+            "description": "Ipinapakita pero hindi ito mababago ng mga mambabasa.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "May numero",
-        "description": "Magpakita ng listahang may numero sa halip na may bullet."
+        "description": "Magpakita ng listahang may numero sa halip na may bullet.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Binabago ang mga kulay para tumugma sa stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Kumpirmasyon",
           "warning": "Babala",
           "stop": "Huminto"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Storage id",
-        "description": "Natatanging id na ginagamit para alalahanin ang progreso ng mambabasa sa kanilang device. Awtomatikong ginagawa; baguhin lang para magbahagi ng progreso sa pagitan ng mga listahan o para magsimulang muli."
+        "description": "Natatanging id na ginagamit para alalahanin ang progreso ng mambabasa sa kanilang device. Awtomatikong ginagawa; baguhin lang para magbahagi ng progreso sa pagitan ng mga listahan o para magsimulang muli.",
+        "property": "storageId"
       }
     ]
   }

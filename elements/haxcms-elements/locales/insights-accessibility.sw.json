@@ -107,5 +107,8 @@
   "wcagChecksHint": "Ukaguzi wa kurasa zilizohifadhiwa na mipangilio ya tovuti",
   "wcag22Caption": "Vigezo vya mafanikio vya WCAG 2.2 AA",
   "fileMissing": "Faili halipo",
-  "fileMissingReason": "Faili la picha halikupatikana kwenye anwani hii. Lipakie katika Faili au rekebisha anwani kwenye ukurasa."
+  "fileMissingReason": "Faili la picha halikupatikana kwenye anwani hii. Lipakie katika Faili au rekebisha anwani kwenye ukurasa.",
+  "captionsYoutubeNote": "video zenye manukuu; kagua yale ya kiotomatiki",
+  "captionsNotAsked": "bado hazijatafutwa",
+  "noYoutube": "hakuna video za YouTube za kutafuta"
 }

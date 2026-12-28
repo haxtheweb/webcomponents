@@ -1,0 +1,9 @@
+{
+  "save": "שמירה",
+  "saving": "שומר…",
+  "useDefaults": "שימוש בברירות המחדל",
+  "saved": "נשמר",
+  "saveFailed": "לא ניתן היה לשמור את ההגדרות האלה.",
+  "wholeNumber": "{label}: מספר שלם מ-{min} עד {max}",
+  "daysOption": "{n} ימים"
+}

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Vállalkozás helyszíne",
+    "description": "A cím, egy útvonaltervezési hivatkozás és egy térkép. A Vállalkozás adatai blokkot követi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Címsor",
+        "description": "A cím fölött jelenik meg.",
+        "property": "heading"
+      },
+      {
+        "title": "Térkép elhagyása",
+        "description": "Csak a cím és az útvonal megjelenítése.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

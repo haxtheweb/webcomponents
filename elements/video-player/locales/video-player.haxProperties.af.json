@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Bron",
-        "description": "URL vir hierdie media."
+        "description": "URL vir hierdie media.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titel",
-        "description": "Titel wat onder die video gewys word."
+        "description": "Titel wat onder die video gewys word.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Plakkaatprent",
-        "description": "Plakkaatprent-URL."
+        "description": "Plakkaatprent-URL.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Onderskrifte",
+        "description": "Die URL vir die onderskriflêer. Om meer tale by te voeg, maak dit skoon, kies die video weer en lys elke lêer in Teksspore.",
+        "property": "track"
+      },
+      {
         "title": "Teksspore",
-        "description": "Onderskrifte, ondertitels, beskrywings en ander teksspore vir die video."
+        "description": "Onderskrifte, ondertitels, beskrywings en ander teksspore vir die video.",
+        "properties": [
+          {
+            "title": "Spoorlêer",
+            "description": "URL vir die spoorlêer (WebVTT-formaat).",
+            "property": "src"
+          },
+          {
+            "title": "Etiket",
+            "description": "Etiket vir die spoor (bv. 'Engels', 'Spaans', 'Oudiobeskrywing').",
+            "property": "label"
+          },
+          {
+            "title": "Taalkode",
+            "description": "Tweeletter-taalkode (bv. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Spoortipe",
+            "description": "Die tipe teksspoor.",
+            "options": {
+              "subtitles": "Ondertitels",
+              "captions": "Onderskrifte",
+              "descriptions": "Beskrywings",
+              "chapters": "Hoofstukke",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Begintyd",
-        "description": "Begin video op 'n spesifieke tyd (sekondes)."
+        "description": "Begin video op 'n spesifieke tyd (sekondes).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Eindtyd",
-        "description": "Eindig video op 'n spesifieke tyd (sekondes), vereis 'n begintyd."
+        "description": "Eindig video op 'n spesifieke tyd (sekondes), vereis 'n begintyd.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Aktiveer leermodus",
-        "description": "Deaktiveer vinnig vorentoe en terugspoel."
+        "description": "Deaktiveer vinnig vorentoe en terugspoel.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Verwyder 'open op YouTube'-knoppie",
-        "description": "Verwyder die knoppie om die video op YouTube oop te maak."
+        "description": "Verwyder die knoppie om die video op YouTube oop te maak.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Sluit 'n deelskakel in?",
-        "description": "Verskaf 'n skakel om die video te deel."
+        "description": "Verskaf 'n skakel om die video te deel.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Versteek tydstempels",
-        "description": "Versteek die tydstempels op die transkripsie."
+        "description": "Versteek die tydstempels op die transkripsie.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Versteek transkripsie",
-        "description": "Versteek transkripsie by verstek."
+        "description": "Versteek transkripsie by verstek.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Oudiobeskrywingspoor",
-        "description": "URL na 'n oudiobeskrywingspoor (MP3-lêer) wat visuele elemente vertel."
+        "description": "URL na 'n oudiobeskrywingspoor (MP3-lêer) wat visuele elemente vertel.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Aksentkleur",
-        "description": "(verouderd) Kies die aksentkleur vir die speler."
+        "description": "(verouderd) Kies die aksentkleur vir die speler.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Dui aan of CORS gebruik moet word.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Laat agtergrondafspeel toe",
-        "description": "Hou aan speel wanneer die blaaieroortjie fokus verloor."
+        "description": "Hou aan speel wanneer die blaaieroortjie fokus verloor.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Donker tema vir transkripsie",
-        "description": "Aktiveer donker tema vir die transkripsie."
+        "description": "Aktiveer donker tema vir die transkripsie.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Deaktiveer interaktief",
-        "description": "Deaktiveer interaktiewe modus wat die transkripsie klikbaar maak."
+        "description": "Deaktiveer interaktiewe modus wat die transkripsie klikbaar maak.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Taal",
-        "description": "Taal van die media."
+        "description": "Taal van die media.",
+        "property": "lang"
       }
     ]
   }

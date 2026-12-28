@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Bron",
-        "description": "URL van deze media."
+        "description": "URL van deze media.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titel",
-        "description": "Titel die onder de video wordt getoond."
+        "description": "Titel die onder de video wordt getoond.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Posterafbeelding",
-        "description": "URL van posterafbeelding."
+        "description": "URL van posterafbeelding.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Ondertiteling",
+        "description": "De URL van het ondertitelbestand. Om meer talen toe te voegen, wis je dit, selecteer je de video opnieuw en zet je elk bestand bij Tekstsporen.",
+        "property": "track"
+      },
+      {
         "title": "Tekstsporen",
-        "description": "Ondertiteling, beschrijvingen en andere tekstsporen voor de video."
+        "description": "Ondertiteling, beschrijvingen en andere tekstsporen voor de video.",
+        "properties": [
+          {
+            "title": "Spoorbestand",
+            "description": "URL van het spoorbestand (WebVTT-formaat).",
+            "property": "src"
+          },
+          {
+            "title": "Label",
+            "description": "Label voor het spoor (bijv. 'Engels', 'Spaans', 'Audiodescriptie').",
+            "property": "label"
+          },
+          {
+            "title": "Taalcode",
+            "description": "Taalcode van twee letters (bijv. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Type spoor",
+            "description": "Het type tekstspoor.",
+            "options": {
+              "subtitles": "Ondertitels",
+              "captions": "Ondertiteling",
+              "descriptions": "Beschrijvingen",
+              "chapters": "Hoofdstukken",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Starttijd",
-        "description": "Video starten op een specifiek tijdstip (seconden)."
+        "description": "Video starten op een specifiek tijdstip (seconden).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Eindtijd",
-        "description": "Video stoppen op een specifiek tijdstip (seconden); vereist een starttijd."
+        "description": "Video stoppen op een specifiek tijdstip (seconden); vereist een starttijd.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Leermodus inschakelen",
-        "description": "Schakelt vooruit- en terugspoelen uit."
+        "description": "Schakelt vooruit- en terugspoelen uit.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Knop Openen op YouTube verwijderen",
-        "description": "Verwijdert de knop om de video op YouTube te openen."
+        "description": "Verwijdert de knop om de video op YouTube te openen.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Een deellink toevoegen?",
-        "description": "Biedt een link om de video te delen."
+        "description": "Biedt een link om de video te delen.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Tijdstempels verbergen",
-        "description": "De tijdstempels in het transcript verbergen."
+        "description": "De tijdstempels in het transcript verbergen.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Transcript verbergen",
-        "description": "Transcript standaard verbergen."
+        "description": "Transcript standaard verbergen.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Audiodescriptiespoor",
-        "description": "URL naar een audiodescriptiespoor (MP3-bestand) dat visuele elementen beschrijft."
+        "description": "URL naar een audiodescriptiespoor (MP3-bestand) dat visuele elementen beschrijft.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Accentkleur",
-        "description": "(verouderd) Selecteer de accentkleur van de speler."
+        "description": "(verouderd) Selecteer de accentkleur van de speler.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Geeft aan of CORS moet worden gebruikt.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Afspelen op de achtergrond toestaan",
-        "description": "Blijven afspelen wanneer het browsertabblad de focus verliest."
+        "description": "Blijven afspelen wanneer het browsertabblad de focus verliest.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Donker thema voor transcript",
-        "description": "Donker thema inschakelen voor het transcript."
+        "description": "Donker thema inschakelen voor het transcript.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Interactief uitschakelen",
-        "description": "Interactieve modus uitschakelen die het transcript klikbaar maakt."
+        "description": "Interactieve modus uitschakelen die het transcript klikbaar maakt.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Taal",
-        "description": "Taal van de media."
+        "description": "Taal van de media.",
+        "property": "lang"
       }
     ]
   }

@@ -36,5 +36,9 @@
   "close": "Lat aftur",
   "levelInfo": "Upplýsing",
   "levelWarn": "Ávaring",
-  "levelError": "Villa"
+  "levelError": "Villa",
+  "leaveTitle": "Far hóast ógoymdar broytingar?",
+  "leaveText": "Tað, tú broytti á hesum skíggja, er ikki goymt.",
+  "stay": "Verð verandi",
+  "discardAndLeave": "Kasta broytingar burtur"
 }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Term",
-        "description": "Ordet eller frasen som läsarna klickar på för att se dess definition."
+        "description": "Ordet eller frasen som läsarna klickar på för att se dess definition.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definition",
-        "description": "Definition som visas när man klickar på termen."
+        "description": "Definition som visas när man klickar på termen.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Popover",
-        "description": "Visa definitionen i en popover i stället för i texten."
+        "description": "Visa definitionen i en popover i stället för i texten.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Länkar",
-        "description": "Lista över kompletterande länkar som hör till termen."
+        "description": "Lista över kompletterande länkar som hör till termen.",
+        "properties": [
+          {
+            "title": "Länktitel",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Tiêu đề nhiệm vụ"
+        "title": "Tiêu đề nhiệm vụ",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Nhiệm vụ",
-        "description": "Lời nhắc ở màn hình bắt đầu."
+        "description": "Lời nhắc ở màn hình bắt đầu.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Khái niệm",
-        "description": "Thứ tốt thì nhặt, thứ xấu thì nhảy qua."
+        "description": "Thứ tốt thì nhặt, thứ xấu thì nhảy qua.",
+        "properties": [
+          {
+            "title": "Tên",
+            "property": "label"
+          },
+          {
+            "title": "Tốt hay xấu",
+            "options": {
+              "good": "Tốt",
+              "bad": "Xấu"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Vì sao tốt hoặc xấu",
+            "description": "Hiển thị khi nhân vật gặp phải và lặp lại trong phần tổng kết.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Thời lượng chạy tính bằng giây",
-        "description": "Khoảng thời gian lượt chạy kéo dài ở tốc độ bình thường."
+        "description": "Khoảng thời gian lượt chạy kéo dài ở tốc độ bình thường.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Sau trò chơi",
-        "description": "Tùy chọn. Thay hộp sao chép lời nhắc trên bảng kết thúc bằng nội dung của bạn, chẳng hạn bước tiếp theo hoặc một liên kết."
+        "description": "Tùy chọn. Thay hộp sao chép lời nhắc trên bảng kết thúc bằng nội dung của bạn, chẳng hạn bước tiếp theo hoặc một liên kết.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Nút bổ sung sau trò chơi",
-        "description": "Tùy chọn. Các nút hoặc liên kết hiển thị bên cạnh Chơi lại trên bảng kết thúc."
+        "description": "Tùy chọn. Các nút hoặc liên kết hiển thị bên cạnh Chơi lại trên bảng kết thúc.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Hạt giống nhân vật",
-        "description": "Văn bản bất kỳ. Cùng một hạt giống luôn tạo ra cùng một nhân vật. Đây là hạt giống mà ảnh đại diện HAX sử dụng."
+        "description": "Văn bản bất kỳ. Cùng một hạt giống luôn tạo ra cùng một nhân vật. Đây là hạt giống mà ảnh đại diện HAX sử dụng.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Dùng nhân vật của người đang đăng nhập",
-        "description": "Khi ai đó đăng nhập vào HAX, nhân vật trông giống ảnh đại diện của họ. Những người khác thấy hạt giống ở trên."
+        "description": "Khi ai đó đăng nhập vào HAX, nhân vật trông giống ảnh đại diện của họ. Những người khác thấy hạt giống ở trên.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Mũ nhân vật",
         "options": {
           "none": "Không có",
@@ -62,40 +80,41 @@
           "party": "Tiệc",
           "pirate": "Cướp biển",
           "watermelon": "Dưa hấu"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Điểm đạt",
-        "description": "Một số từ 0 đến 1. Được gửi cùng sự kiện tiến độ hoàn thành làm ngưỡng thành công."
+        "description": "Một số từ 0 đến 1. Được gửi cùng sự kiện tiến độ hoàn thành làm ngưỡng thành công.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Tiêu đề kết thúc"
+        "title": "Tiêu đề kết thúc",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Thông điệp kết thúc"
+        "title": "Thông điệp kết thúc",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Dòng phía trên lời nhắc"
+        "title": "Dòng phía trên lời nhắc",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Lời nhắc để sao chép"
+        "title": "Lời nhắc để sao chép",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Tên trò chơi",
-        "description": "Đặt tên cho trò chơi này trong các sự kiện tiến độ và đánh dấu OER Schema."
+        "description": "Đặt tên cho trò chơi này trong các sự kiện tiến độ và đánh dấu OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Mã trò chơi",
-        "description": "Tùy chọn. Phân biệt trò chơi này với các trò khác trên trang trong các sự kiện tiến độ."
+        "description": "Tùy chọn. Phân biệt trò chơi này với các trò khác trên trang trong các sự kiện tiến độ.",
+        "property": "gameId"
       }
     ]
   }

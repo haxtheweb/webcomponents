@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Görsel",
-        "description": "Öğrenenlerin etiket koyduğu görsel."
+        "description": "Öğrenenlerin etiket koyduğu görsel.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternatif metin",
-        "description": "Görseli göremeyen kişiler için açıklar. Etiketlerin nereye gittiğini ele vermeyin."
+        "description": "Görseli göremeyen kişiler için açıklar. Etiketlerin nereye gittiğini ele vermeyin.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Görsel başlığı",
-        "description": "Görselin üstünde gösterilen kısa, görünür bir başlık."
+        "description": "Görselin üstünde gösterilen kısa, görünür bir başlık.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Soru",
-        "description": "Öğrenenlerden etiketlerle ne yapmalarının istendiği."
+        "description": "Öğrenenlerden etiketlerle ne yapmalarının istendiği.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etiketler ve bölgeler",
-        "description": "Her öğe, öğrenenlerin yerleştirebileceği bir etikettir. Bölgesini görsele koymak için etikete bir bölge adı verin; bölge adı olmayan etiket hiçbir yere ait olmayan fazladan bir etikettir. Bölge sayıları görselin yüzdeleridir."
+        "description": "Her öğe, öğrenenlerin yerleştirebileceği bir etikettir. Bölgesini görsele koymak için etikete bir bölge adı verin; bölge adı olmayan etiket hiçbir yere ait olmayan fazladan bir etikettir. Bölge sayıları görselin yüzdeleridir.",
+        "properties": [
+          {
+            "title": "Etiket",
+            "description": "Öğrenenlerin yerleştirdiği metin.",
+            "property": "label"
+          },
+          {
+            "title": "Bölge adı",
+            "description": "Ekran okuyucuların bu etiketin alanı için söylediği ad, örneğin Üst şerit. Oraya ne konacağını değil, nerede olduğunu anlatın. Fazladan bir etiket için boş bırakın.",
+            "property": "zone"
+          },
+          {
+            "title": "Sol (%)",
+            "description": "Alanın görselin sol kenarına uzaklığı.",
+            "property": "x"
+          },
+          {
+            "title": "Üst (%)",
+            "description": "Alanın görselin üst kenarına uzaklığı.",
+            "property": "y"
+          },
+          {
+            "title": "Genişlik (%)",
+            "description": "Alanın genişliği.",
+            "property": "width"
+          },
+          {
+            "title": "Yükseklik (%)",
+            "description": "Alanın yüksekliği.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Altyazı",
-        "description": "Görselin altında gösterilen isteğe bağlı altyazı."
+        "description": "Görselin altında gösterilen isteğe bağlı altyazı.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Denemeler",
-        "description": "Bir öğrenenin kaç kez denetleyebileceği. 0 sınırsız demektir."
+        "description": "Bir öğrenenin kaç kez denetleyebileceği. 0 sınırsız demektir.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Etiketleri karıştır",
-        "description": "Etiketleri her ziyarette farklı sırada göster."
+        "description": "Etiketleri her ziyarette farklı sırada göster.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Daraltılabilir",
-        "description": "Bu soruyu açılıp kapanan bir satır olarak göster. Birini açmak yanındaki diğer daraltılabilir soruları kapatır."
+        "description": "Bu soruyu açılıp kapanan bir satır olarak göster. Birini açmak yanındaki diğer daraltılabilir soruları kapatır.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Daraltılmış başla",
-        "description": "Daraltılabilir olduğunda yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla."
+        "description": "Daraltılabilir olduğunda yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Notlandırma biçimi",
-        "description": "OER Schema: bu değerlendirmenin notlandırma biçimi (ör. puan, harf, yüzde, tamamlama)."
+        "description": "OER Schema: bu değerlendirmenin notlandırma biçimi (ör. puan, harf, yüzde, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Öğrenme hedefi",
-        "description": "OER Schema: bu değerlendirmeyle ilişkili öğrenme hedefi."
+        "description": "OER Schema: bu değerlendirmeyle ilişkili öğrenme hedefi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testin adı",
-        "description": "Analiz sistemlerinde xAPI tanımlaması için kullanılan test adı."
+        "description": "Analiz sistemlerinde xAPI tanımlaması için kullanılan test adı.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ders",
-        "description": "OER Schema: bu değerlendirmenin amaçlandığı ders."
+        "description": "OER Schema: bu değerlendirmenin amaçlandığı ders.",
+        "property": "forCourse"
       }
     ]
   }

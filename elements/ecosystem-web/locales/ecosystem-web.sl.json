@@ -37,6 +37,7 @@
   "schema": "Pogodbe shem",
   "rel": "Odnosi",
   "dragHint": "Vlecite za premikanje · razprite prste ali Ctrl + drsenje za povečavo",
+  "tileKeys": "S puščičnimi tipkami se premikate med ploščicami",
   "prerelease": "Predizdaja",
   "planned": "Načrtovano",
   "gap": "Vrzel",

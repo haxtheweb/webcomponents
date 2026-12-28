@@ -13,5 +13,10 @@
   "sendHelpSite": "Yn agor mater newydd yn ystorfa'r wefan hon. Gallwch ei adolygu cyn iddo gael ei anfon.",
   "sendHelpHax": "Yn agor mater newydd yn haxtheweb/issues. Gallwch ei adolygu cyn iddo gael ei anfon.",
   "already": "Wedi rhoi gwybod yn barod?",
-  "picked": "Wedi dewis: {what}"
+  "picked": "Wedi dewis: {what}",
+  "move": "Symud y panel hwn",
+  "moveHelp": "Llusgwch i symud. Mae'r bysellau saeth yn ei symud hefyd; mae Home yn ei roi'n ôl.",
+  "collapse": "Crebachu'r panel hwn",
+  "expand": "Ehangu'r panel hwn",
+  "lensesOff": "Mae'r lensys wedi'u diffodd, felly mae'r dudalen yn gweithio fel arfer. Trowch y lensys ymlaen i ddewis rhannau o'r dudalen."
 }

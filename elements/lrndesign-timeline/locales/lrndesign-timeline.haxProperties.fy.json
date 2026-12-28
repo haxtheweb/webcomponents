@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Titel fan de tiidline",
-        "description": "In titel foar de tiidline."
+        "description": "In titel foar de tiidline.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Beskriuwing fan tiidline",
-        "description": "Opsjonele tekst dy't de tiidline beskriuwt."
+        "description": "Opsjonele tekst dy't de tiidline beskriuwt.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Barrens yn tiidline",
-        "description": "De barrens yn de tiidline"
+        "description": "De barrens yn de tiidline",
+        "properties": [
+          {
+            "title": "Kop fan barren",
+            "description": "De kop foar it barren.",
+            "property": "heading"
+          },
+          {
+            "title": "Details fan barren",
+            "description": "De haadtekst mei details oer it barren.",
+            "property": "details"
+          },
+          {
+            "title": "Ofbylding fan barren",
+            "description": "It paad fan de ôfbylding.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alt-tekst fan de ôfbylding by it barren",
+            "description": "De alt-tekst fan de ôfbylding (foar tagonklikheid).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Aksintkleur",
-        "description": "In opsjonele aksintkleur."
+        "description": "In opsjonele aksintkleur.",
+        "property": "accentColor"
       }
     ]
   }

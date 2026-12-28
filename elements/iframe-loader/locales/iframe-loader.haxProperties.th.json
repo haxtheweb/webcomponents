@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL ทรัพยากร",
-        "description": "ที่อยู่ของหน้าเว็บที่จะฝัง"
+        "description": "ที่อยู่ของหน้าเว็บที่จะฝัง",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "ความสูง",
-        "description": "ความสูงของหน้าที่ฝัง"
+        "description": "ความสูงของหน้าที่ฝัง",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "ความกว้าง",
-        "description": "ความกว้างของหน้าที่ฝัง"
+        "description": "ความกว้างของหน้าที่ฝัง",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "ไฟล์ผู้จัดหาแล็บ",
+        "description": "สำหรับแล็บบนเบราว์เซอร์: ไฟล์ของผู้จัดหา ซึ่งเป็นที่อยู่ที่ลงท้ายด้วย /.well-known/lab-supplier.json จากนั้นใช้ปุ่มตรวจหาแล็บในบล็อกเพื่อเลือกแล็บ ผู้เรียนจะเห็นว่าแล็บต้องใช้อะไรและเริ่มเอง",
+        "property": "manifest"
+      },
+      {
+        "title": "แล็บ",
+        "description": "จะกรอกให้เมื่อคุณเลือกแล็บในบล็อก",
+        "property": "lab"
+      },
+      {
+        "title": "เวอร์ชันแล็บ",
+        "description": "กำหนดให้แล็บใช้เวอร์ชันเดียว เช่น 1.2.0 เว้นว่างไว้เพื่อใช้เวอร์ชันปัจจุบัน",
+        "property": "version"
+      },
+      {
         "title": "อนุญาตฟอร์ม",
-        "description": "ให้หน้าที่ฝังส่งฟอร์มได้"
+        "description": "ให้หน้าที่ฝังส่งฟอร์มได้",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "อนุญาตป๊อปอัป",
-        "description": "ให้หน้าที่ฝังเปิดป๊อปอัปและแท็บใหม่ได้"
+        "description": "ให้หน้าที่ฝังเปิดป๊อปอัปและแท็บใหม่ได้",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "อนุญาตกล่องโต้ตอบ",
-        "description": "ให้หน้าที่ฝังแสดงกล่องโต้ตอบแจ้งเตือน ยืนยัน และพิมพ์ได้"
+        "description": "ให้หน้าที่ฝังแสดงกล่องโต้ตอบแจ้งเตือน ยืนยัน และพิมพ์ได้",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "อนุญาตการดาวน์โหลด",
-        "description": "ให้หน้าที่ฝังดาวน์โหลดไฟล์ได้"
+        "description": "ให้หน้าที่ฝังดาวน์โหลดไฟล์ได้",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "อนุญาตแอปบนคอมพิวเตอร์นี้",
-        "description": "ให้หน้าที่ฝังขอเข้าถึงแอปบนคอมพิวเตอร์หรือเครือข่ายของผู้เยี่ยมชมเอง เช่น AI ในเครื่อง เบราว์เซอร์จะถามผู้เยี่ยมชมก่อน"
+        "description": "ให้หน้าที่ฝังขอเข้าถึงแอปบนคอมพิวเตอร์หรือเครือข่ายของผู้เยี่ยมชมเอง เช่น AI ในเครื่อง เบราว์เซอร์จะถามผู้เยี่ยมชมก่อน",
+        "property": "localNetwork"
       }
     ]
   }

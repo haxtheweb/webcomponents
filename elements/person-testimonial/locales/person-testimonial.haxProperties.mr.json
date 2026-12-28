@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "प्रतिमा",
-        "description": "अभिप्रायामध्ये प्रतिमा जोडा."
+        "description": "अभिप्रायामध्ये प्रतिमा जोडा.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "पूर्ण नाव",
-        "description": "अभिप्राय देणाऱ्या व्यक्तीचे नाव."
+        "description": "अभिप्राय देणाऱ्या व्यक्तीचे नाव.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "पद किंवा नोकरीचे पदनाम",
-        "description": "व्यक्तीचे पद किंवा नोकरीचे पदनाम."
+        "description": "व्यक्तीचे पद किंवा नोकरीचे पदनाम.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "अवतरण",
-        "description": "अभिप्राय देणाऱ्याचे अवतरण."
+        "description": "अभिप्राय देणाऱ्याचे अवतरण.",
+        "slot": ""
+      },
+      {
+        "title": "तारे",
+        "description": "त्या व्यक्तीने दिलेले तारे, 1 ते 5. नसल्यास रिकामे ठेवा.",
+        "property": "rating"
+      },
+      {
+        "title": "ते कुठून आले",
+        "description": "ज्या साइट किंवा वृत्तपत्रातून अवतरण घेतले आहे ते.",
+        "property": "source"
+      },
+      {
+        "title": "मूळ स्रोताचा दुवा",
+        "description": "अवतरण जिथे प्रथम पोस्ट केले होते तो पत्ता.",
+        "property": "link"
       }
     ]
   }

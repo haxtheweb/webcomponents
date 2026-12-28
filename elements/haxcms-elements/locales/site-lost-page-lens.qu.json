@@ -13,5 +13,10 @@
   "sendHelpSite": "Kay sitiopa repositorionpi musuq sasachakuyta kichan. Manaraq kachaspa qhawayta atinki.",
   "sendHelpHax": "haxtheweb/issuespi musuq sasachakuyta kichan. Manaraq kachaspa qhawayta atinki.",
   "already": "Ñachu willasqa?",
-  "picked": "Akllasqa: {what}"
+  "picked": "Akllasqa: {what}",
+  "move": "Kay panelta astay",
+  "moveHelp": "Astanapaq aysay. Flecha teclakunapas astanmi; Home kutichin.",
+  "collapse": "Kay panelta huñuy",
+  "expand": "Kay panelta mast'ariy",
+  "lensesOff": "Lentekuna wañusqam, chayrayku panqa sapa kuti hinam llamk'an. Panqapa phatminkunata akllanapaq lentekunata hap'ichiy."
 }

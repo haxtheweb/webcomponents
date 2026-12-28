@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Kuusaa Suuraalee",
-    "description": "Kuusaa suuraalee akkaataa giriidii, dhagaa ykn agarsiisa saliidiitiin dhiyeessu."
+    "description": "Gaalerii fakkiiwwan saaphana, masonry, tarree guutuu ykn agarsiisa islaayidiitiin dhiyeessu."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Haala agarsiisaa",
         "description": "Akkaataa suuraaleen kuusaa keessatti dhiyaatan.",
         "options": {
           "grid": "Giriidii",
           "masonry": "Dhagaa",
+          "rows": "Tarreewwan guutuu",
           "gallery": "Kuusaa suuraalee"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Lakkoofsa hojii irra jiru",
-        "description": "Lakkoofsa suuraa haala kuusaa suuraalee keessatti ittiin jalqabamu."
+        "description": "Lakkoofsa suuraa haala kuusaa suuraalee keessatti ittiin jalqabamu.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Suuraalee",
-        "description": "Suuraalee gaalarii keessa jiran. Asitti hin gulaalamu: qindaa'inni fuulaa bulookota keessa buusuun danda'aman beekuuf itti fayyadama."
+        "description": "Suuraalee gaalarii keessa jiran. Asitti hin gulaalamu: qindaa'inni fuulaa bulookota keessa buusuun danda'aman beekuuf itti fayyadama.",
+        "slot": ""
       }
     ]
   }

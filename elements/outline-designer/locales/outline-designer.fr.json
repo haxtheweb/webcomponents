@@ -138,5 +138,7 @@
   "undoAction": "Annuler : {action}",
   "undone": "Annulé : {action}",
   "unlockedPage": "{title} déverrouillé",
-  "withSubpages": "avec {count} sous-pages"
+  "withSubpages": "avec {count} sous-pages",
+  "pageCountOne": "1 page",
+  "unpublished": "Non publiée"
 }

@@ -8,5 +8,18 @@
   "search": "Bincika",
   "toggleDarkMode": "Sauya yanayin duhu",
   "pageNavigation": "Kewayawar shafi",
-  "lastUpdated": "An sabunta ƙarshe"
+  "lastUpdated": "An sabunta ƙarshe",
+  "viewFullPhoto": "Duba cikakken hoto",
+  "moreFrom": "Ƙari daga {title}",
+  "filterLinks": "Tace hanyoyin haɗi",
+  "noMatches": "Babu hanyoyin haɗi da suka dace.",
+  "slideLeft": "Faifan baya",
+  "slideRight": "Faifan gaba",
+  "slideUp": "Hau mataki ɗaya",
+  "slideDown": "Sauka mataki ɗaya",
+  "slideCount": "Silaidi {at} cikin {of}",
+  "linkedFrom": "An haɗa daga",
+  "linksTo": "Yana haɗawa zuwa",
+  "noLinks": "Babu komai tukuna.",
+  "connections": "Alaƙoƙi"
 }

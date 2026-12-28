@@ -56,5 +56,7 @@
   "siteArchived": "ಸೈಟ್ ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ: {title}",
   "restoreSiteTitle": "{title} ಮರುಸ್ಥಾಪಿಸಬೇಕೇ?",
   "restoreSiteMessage": "{title} ನಿಮ್ಮ ಸಕ್ರಿಯ ಸೈಟ್‌ಗಳಿಗೆ ಮರಳುತ್ತದೆ.",
-  "restoreSiteConfirm": "ಸೈಟ್ ಮರುಸ್ಥಾಪಿಸಿ"
+  "restoreSiteConfirm": "ಸೈಟ್ ಮರುಸ್ಥಾಪಿಸಿ",
+  "changeAddress": "ವಿಳಾಸ ಬದಲಾಯಿಸಿ",
+  "siteAddressChanged": "ವಿಳಾಸ ಬದಲಾಗಿದೆ: {title}"
 }

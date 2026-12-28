@@ -1,0 +1,11 @@
+{
+  "noScans": "Hapana ongororo dzakachengetwa parizvino. Ongorora saiti yose kuti uchengete yekutanga.",
+  "oneScan": "Ongororo yekutanga yakachengetwa {date}. Shanduko dzinooneka mushure mekuongorora pane rimwe zuva.",
+  "since": "kubvira {date}",
+  "noChange": "Hapana shanduko",
+  "better": "zvirinani",
+  "worse": "zvanyanya kuipa",
+  "table": "Ongororo yese yakachengetwa",
+  "tableRecent": "Ongororo {n} dzekupedzisira dzakachengetwa",
+  "date": "Zuva"
+}

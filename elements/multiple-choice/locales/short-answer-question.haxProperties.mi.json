@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pātai",
-        "description": "Pātai hei whakautu mā ngā kaiwhakamahi."
+        "description": "Pātai hei whakautu mā ngā kaiwhakamahi.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Ngā Whakautu Pea"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Ingoa o te pātaitai",
-        "description": "Ingoa pātaitai ka tukuna atu hei whakamahi i ngā taiao e ārahina ana e xAPI, hei tautuhi i tēnei tūemi"
+        "title": "Ngā Whakautu Pea",
+        "properties": [
+          {
+            "title": "Whakautu",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Ka taea te hinga",
-        "description": "Whakaatu i tēnei pātai hei rarangi ka whakatuwhera ka katia. Ka katia ētahi atu pātai ka taea te hinga e tata ana ina whakatuwheratia tētahi."
-      },
-      {
-        "property": "collapsed",
-        "title": "Tīmata ka hinga",
-        "description": "Ina taea te hinga, tīmata hei rarangi kati e whakaatu ana i te pātai me tōna āhua anake."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Hunaia ngā whakautu i te whārangi",
-        "description": "Mō te whakaharatau anake. Ka tiakina ia whakautu hei hash kia kore ai e kitea i te pūtake o te whārangi. Ka taea tonu e ngā ākonga te matapae i ngā whakautu i tētahi huinga iti, nō reira kaua rawa e whakamahia mō ngā mahi ka mākahia. Ka whakaaturia ngā whakautu kua tiakina hei ira i te ētita; patohia he whakautu hou hei whakakapi i tētahi."
+        "description": "Mō te whakaharatau anake. Ka tiakina ia whakautu hei hash kia kore ai e kitea i te pūtake o te whārangi. Ka taea tonu e ngā ākonga te matapae i ngā whakautu i tētahi huinga iti, nō reira kaua rawa e whakamahia mō ngā mahi ka mākahia. Ka whakaaturia ngā whakautu kua tiakina hei ira i te ētita; patohia he whakautu hou hei whakakapi i tētahi.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Ka taea te hinga",
+        "description": "Whakaatu i tēnei pātai hei rarangi ka whakatuwhera ka katia. Ka katia ētahi atu pātai ka taea te hinga e tata ana ina whakatuwheratia tētahi.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Tīmata ka hinga",
+        "description": "Ina taea te hinga, tīmata hei rarangi kati e whakaatu ana i te pātai me tōna āhua anake.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Ingoa o te pātaitai",
+        "description": "Ingoa pātaitai ka tukuna atu hei whakamahi i ngā taiao e ārahina ana e xAPI, hei tautuhi i tēnei tūemi",
+        "property": "quizName"
       }
     ]
   }

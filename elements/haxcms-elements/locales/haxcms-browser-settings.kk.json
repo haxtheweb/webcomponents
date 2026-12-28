@@ -87,5 +87,11 @@
   "value_default": "Әдепкі",
   "value_roomy": "Кеңістікті",
   "value_html": "HTML",
-  "value_markdown": "Markdown"
+  "value_markdown": "Markdown",
+  "pref_app_hax_attention_hidden": "Сіз жапқан хабарландырулар",
+  "pref_hax_language": "Жұмыс үстелінің тілі",
+  "pref_reading_bionic": "Сөз басын қалың ету",
+  "pref_reading_voice": "Дауыстап оқу дауысы",
+  "pref_reading_autoNext": "Келесі бетке дейін оқи беру",
+  "pref_hax_upload_field_folders": "Жүктеуге соңғы пайдаланылған қалта"
 }

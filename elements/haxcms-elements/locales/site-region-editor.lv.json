@@ -21,5 +21,6 @@
   "demoSaved": "{region} saglabāts šajā demonstrācijā. Nekas netiek nosūtīts.",
   "saveFailed": "{region} netika saglabāts: {reason}",
   "nameRequired": "Katram satura elementam ir nepieciešams nosaukums.",
-  "hiddenUnreadable": "saturu, ko šī lapa nerāda, nevarēja nolasīt, lai saglabātu tā vietu"
+  "hiddenUnreadable": "saturu, ko šī lapa nerāda, nevarēja nolasīt, lai saglabātu tā vietu",
+  "noConnection": "neizdevās sazināties ar serveri. Pārbaudiet savienojumu un saglabājiet vēlreiz."
 }

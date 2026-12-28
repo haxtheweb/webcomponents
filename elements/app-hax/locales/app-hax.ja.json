@@ -188,5 +188,7 @@
   "selectedOnSave": "選択中、保存時に適用",
   "nothingAtAddressBefore": "次の場所にサイトやページはありません:",
   "nothingAtAddressAfter": "。入力ミスか、サイトがアーカイブされている可能性があります。あなたのサイトは下にあります。",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "サイトのアドレスを変更…",
+  "changeASiteAddressName": "サイトのアドレスを変更"
 }

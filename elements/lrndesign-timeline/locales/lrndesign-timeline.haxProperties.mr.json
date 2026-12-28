@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "कालरेषा शीर्षक",
-        "description": "टाइमलाइनसाठी शीर्षक."
+        "description": "टाइमलाइनसाठी शीर्षक.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "टाइमलाइन वर्णन",
-        "description": "टाइमलाइनचे वर्णन करणारा पर्यायी मजकूर."
+        "description": "टाइमलाइनचे वर्णन करणारा पर्यायी मजकूर.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "टाइमलाइन घटना",
-        "description": "टाइमलाइनमधील घटना"
+        "description": "टाइमलाइनमधील घटना",
+        "properties": [
+          {
+            "title": "घटनेचे शीर्षक",
+            "description": "घटनेचे शीर्षक.",
+            "property": "heading"
+          },
+          {
+            "title": "घटनेचे तपशील",
+            "description": "घटनेच्या तपशीलांचा मुख्य मजकूर.",
+            "property": "details"
+          },
+          {
+            "title": "घटनेची प्रतिमा",
+            "description": "प्रतिमेचा पाथ.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "घटनेच्या प्रतिमेचा alt text",
+            "description": "प्रतिमेचा alt text (सुलभतेसाठी).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "उठाव रंग",
-        "description": "पर्यायी उठाव रंग."
+        "description": "पर्यायी उठाव रंग.",
+        "property": "accentColor"
       }
     ]
   }

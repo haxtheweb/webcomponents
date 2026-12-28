@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "قلم فهرست قیمت",
+    "description": "یک چیز و قیمت آن."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "نام",
+        "description": "نام آن.",
+        "property": "name"
+      },
+      {
+        "title": "قیمت",
+        "description": "همان‌طور که باید خوانده شود: $14، از $30، $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "یادداشت",
+        "description": "چند کلمهٔ کوتاه پس از نام، مانند «گیاهی» یا «تند».",
+        "property": "note"
+      },
+      {
+        "title": "تمام شد",
+        "description": "جایش در فهرست می‌ماند، با خط‌خوردگی.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

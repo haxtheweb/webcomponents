@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ñemuha renda",
+    "description": "Kundaharape, tape rechaukaha joaju ha mapa. Osegui bloque Ñemuha mba'emimi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Moakãha",
+        "description": "Ojehechauka kundaharape ári.",
+        "property": "heading"
+      },
+      {
+        "title": "Eheja mapa okápe",
+        "description": "Ehechauka kundaharape ha tape rechaukaha añoite.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

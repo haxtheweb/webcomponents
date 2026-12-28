@@ -101,5 +101,14 @@
   "result": "Resultat",
   "noProblems": "Alla kontrollerade externa länkar svarade.",
   "noOutsideToCheck": "Inga externa länkar att kontrollera.",
-  "linkFindingsHint": "Utifrån länkarna på varje sida och adresserna till webbplatsens sidor"
+  "linkFindingsHint": "Utifrån länkarna på varje sida och adresserna till webbplatsens sidor",
+  "needsServer": "Kräver en server",
+  "recheckLabel": "Kontrollera externa länkar igen",
+  "recheckHelp": "Körs i bakgrunden när någon som kan redigera webbplatsen öppnar den. Länkar som har fungerat och slutat göra det visas i klockan på instrumentpanelen.",
+  "recheckOff": "Aldrig",
+  "recheck7": "Varje vecka",
+  "recheck30": "Varje månad",
+  "recheck90": "Var 3:e månad",
+  "lastChecked": "Senast kontrollerad {date}",
+  "stoppedOn": "Slutade fungera {date}"
 }

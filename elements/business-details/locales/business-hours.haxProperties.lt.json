@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Verslo darbo laikas",
+    "description": "Ar dabar atidaryta, ir savaitės tvarkaraštis. Remiasi bloku „Verslo informacija“."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Antraštė",
+        "description": "Rodoma virš darbo laiko.",
+        "property": "heading"
+      },
+      {
+        "title": "Tik ar dabar atidaryta, ar uždaryta",
+        "description": "Nerodyti savaitės.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

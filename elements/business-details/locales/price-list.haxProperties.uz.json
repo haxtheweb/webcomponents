@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Narxlar roʻyxati",
+    "description": "Narsalar va ularning narxi, bosma menyu kabi terilgan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sarlavha",
+        "description": "Roʻyxatning bu qismi nomi, masalan Pitsa.",
+        "property": "heading"
+      },
+      {
+        "title": "Sarlavha ostidagi qator",
+        "description": "Undagi hamma narsaga tegishli maʼlumot, masalan Barcha pitsalar 14 dyuym.",
+        "property": "intro"
+      },
+      {
+        "title": "Ustunlar",
+        "description": "Keng ekranlarda ikki ustun.",
+        "options": {
+          "1": "Bitta",
+          "2": "Ikkita"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

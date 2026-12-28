@@ -87,5 +87,13 @@
   "remindersText": "Izikhumbuzo zamakhasi angathintwanga ezinsukwini ezingu-{days}.",
   "remindersTextYear": "Izikhumbuzo zamakhasi angathintwanga onyakeni.",
   "timelineDatesHint": "Kusukela lapho ikhasi ngalinye lenziwa nalapho lagcina ukushintshwa",
-  "noDatedChanges": "Azikabikho izinguquko ezinosuku"
+  "noDatedChanges": "Azikabikho izinguquko ezinosuku",
+  "needsServer": "Idinga iseva",
+  "remindersHelp": "Insimbi endaweni yakho yokusebenzela iyakutshela lapho amakhasi ashicilelwe engalondolozwanga isikhathi eside kangaka.",
+  "remindLabel": "Ngikhumbuze ngamakhasi angalondolozwanga",
+  "remindOff": "Nanini",
+  "remind90": "Izinyanga ezi-3",
+  "remind180": "Izinyanga ezi-6",
+  "remind365": "Unyaka",
+  "remind730": "Iminyaka emi-2"
 }

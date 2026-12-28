@@ -188,5 +188,7 @@
   "selectedOnSave": "Kua kōwhiria, ka whai mana ina tiaki koe",
   "nothingAtAddressBefore": "Kāore he pae, he whārangi rānei kei",
   "nothingAtAddressAfter": ". Tērā pea kua hē te pato, kua pūrangatia rānei te pae. Kei raro iho ō pae.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Hurihia te wāhitau o tētahi pae…",
+  "changeASiteAddressName": "Hurihia te wāhitau o tētahi pae"
 }

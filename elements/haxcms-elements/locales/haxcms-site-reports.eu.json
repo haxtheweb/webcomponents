@@ -19,5 +19,7 @@
   "noScreen": "Pantaila hau ez dago erabilgarri oraindik.",
   "scannedKept": "{pages} orri eskaneatu dira zure nabigatzailean ({when}). Txosten hau ez da gordetzen; zure gunearen txartelak bere orri-egiaztapena gordetzen du.",
   "scannedOneKept": "Orri 1 eskaneatu da zure nabigatzailean ({when}). Txosten hau ez da gordetzen; zure gunearen txartelak bere orri-egiaztapena gordetzen du.",
-  "pageCheckTotals": "Orri hauen orri-egiaztapena, zure gunearen txartelak zenbatzen duena: {fix} konpontzeko, {check} berrikusteko"
+  "pageCheckTotals": "Orri hauen orri-egiaztapena, zure gunearen txartelak zenbatzen duena: {fix} konpontzeko, {check} berrikusteko",
+  "scannedSaved": "{pages} orri eskaneatu dira zure nabigatzailean ({when}). Guztizkoak gune honen aurreko eskaneatzeetan gorde dira.",
+  "scannedOneSaved": "Orri 1 eskaneatu da zure nabigatzailean ({when}). Guztizkoak gune honen aurreko eskaneatzeetan gorde dira."
 }

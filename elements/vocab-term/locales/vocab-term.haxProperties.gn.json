@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Ñe'ẽ",
-        "description": "Ñe'ẽ térã ñe'ẽjoapy moñe'ẽhára oikutúva ohecha hag̃ua he'iséva."
+        "description": "Ñe'ẽ térã ñe'ẽjoapy moñe'ẽhára oikutúva ohecha hag̃ua he'iséva.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Ñemyesakã",
-        "description": "Ñemyesakã ojehechaukáva ojejopy jave ñe'ẽ."
+        "description": "Ñemyesakã ojehechaukáva ojejopy jave ñe'ẽ.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Ovetã'i",
-        "description": "Ehechauka ñemyesakã ovetã'ípe tysýipe rangue."
+        "description": "Ehechauka ñemyesakã ovetã'ípe tysýipe rangue.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Joajuha",
-        "description": "Joajuha ojoapýva rysýi ojoajúva ko ñe'ẽ ndive."
+        "description": "Joajuha ojoapýva rysýi ojoajúva ko ñe'ẽ ndive.",
+        "properties": [
+          {
+            "title": "Joaju teramoĩ",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

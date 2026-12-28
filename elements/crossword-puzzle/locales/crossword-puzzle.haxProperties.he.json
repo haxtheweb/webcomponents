@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "כותרת",
-        "description": "הכותרת או השאלה שמוצגת מעל התשבץ."
+        "description": "הכותרת או השאלה שמוצגת מעל התשבץ.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "מילים",
-        "description": "כל מילה וההגדרה שלה. הרשת נבנית מהרשימה הזו: המילה הארוכה ביותר ממוקמת ראשונה והאחרות חוצות אותה באותיות משותפות."
+        "description": "כל מילה וההגדרה שלה. הרשת נבנית מהרשימה הזו: המילה הארוכה ביותר ממוקמת ראשונה והאחרות חוצות אותה באותיות משותפות.",
+        "properties": [
+          {
+            "title": "מילה",
+            "description": "התשובה. רווחים וסימני פיסוק אינם נכללים בתשבץ.",
+            "property": "label"
+          },
+          {
+            "title": "הגדרה",
+            "description": "מה שהלומדים קוראים כדי לפענח את המילה.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "ניסיונות",
-        "description": "כמה פעמים לומד יכול לבדוק. 0 פירושו ללא הגבלה."
+        "description": "כמה פעמים לומד יכול לבדוק. 0 פירושו ללא הגבלה.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "צבע הדגשה",
-        "description": "צבע אופציונלי לתג הכותרת, למילה הפעילה ולכפתורי הפעולה."
+        "description": "צבע אופציונלי לתג הכותרת, למילה הפעילה ולכפתורי הפעולה.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "מתקפל",
-        "description": "הצגת התשבץ כשורה שנפתחת ונסגרת. פתיחת אחת סוגרת את השאלות המתקפלות האחרות לידה."
+        "description": "הצגת התשבץ כשורה שנפתחת ונסגרת. פתיחת אחת סוגרת את השאלות המתקפלות האחרות לידה.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "להתחיל מקופל",
-        "description": "כשמתקפל, להתחיל כשורה סגורה שמציגה רק את הכותרת ואת המצב שלה."
+        "description": "כשמתקפל, להתחיל כשורה סגורה שמציגה רק את הכותרת ואת המצב שלה.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "שיטת ציון",
-        "description": "OER Schema: שיטת הציון של ההערכה הזו (למשל נקודות, אות, אחוז, השלמה)."
+        "description": "OER Schema: שיטת הציון של ההערכה הזו (למשל נקודות, אות, אחוז, השלמה).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "מטרת למידה",
-        "description": "OER Schema: מטרת הלמידה הקשורה להערכה הזו."
+        "description": "OER Schema: מטרת הלמידה הקשורה להערכה הזו.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "שם הבוחן",
-        "description": "שם הבוחן שמשמש לזיהוי xAPI במערכות ניתוח נתונים."
+        "description": "שם הבוחן שמשמש לזיהוי xAPI במערכות ניתוח נתונים.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "קורס",
-        "description": "OER Schema: הקורס שעבורו מיועדת ההערכה הזו."
+        "description": "OER Schema: הקורס שעבורו מיועדת ההערכה הזו.",
+        "property": "forCourse"
       }
     ]
   }

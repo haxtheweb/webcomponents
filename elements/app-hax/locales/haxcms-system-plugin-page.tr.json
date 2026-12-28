@@ -36,5 +36,9 @@
   "close": "Kapat",
   "levelInfo": "Bilgi",
   "levelWarn": "Uyarı",
-  "levelError": "Hata"
+  "levelError": "Hata",
+  "leaveTitle": "Kaydedilmemiş değişikliklerle çıkılsın mı?",
+  "leaveText": "Bu ekranda yaptığınız değişiklikler kaydedilmedi.",
+  "stay": "Kal",
+  "discardAndLeave": "Değişiklikleri at"
 }

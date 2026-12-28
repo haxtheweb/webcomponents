@@ -138,5 +138,7 @@
   "undoAction": "撤销：{action}",
   "undone": "撤销了：{action}",
   "unlockedPage": "解锁了 {title}",
-  "withSubpages": "连 {count} 只子页面"
+  "withSubpages": "连 {count} 只子页面",
+  "pageCountOne": "1 只页面",
+  "unpublished": "未发布"
 }

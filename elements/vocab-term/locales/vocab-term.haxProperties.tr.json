@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Terim",
-        "description": "Okuyucuların tanımını görmek için tıkladığı kelime veya ifade."
+        "description": "Okuyucuların tanımını görmek için tıkladığı kelime veya ifade.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Tanım",
-        "description": "Terime tıklandığında gösterilen tanım."
+        "description": "Terime tıklandığında gösterilen tanım.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Açılır kutu",
-        "description": "Tanımı satır içi yerine açılır kutuda göster."
+        "description": "Tanımı satır içi yerine açılır kutuda göster.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Bağlantılar",
-        "description": "Bu terimle ilişkili ek bağlantıların listesi."
+        "description": "Bu terimle ilişkili ek bağlantıların listesi.",
+        "properties": [
+          {
+            "title": "Bağlantı başlığı",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

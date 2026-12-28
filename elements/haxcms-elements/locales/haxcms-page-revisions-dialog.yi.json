@@ -149,5 +149,10 @@
   "yesterday": "נעכטן",
   "restoreRecordedMessage": "בלאַט־רעוויזיע צוריקגעשטעלט: {title}, די ווערסיע פֿון {when}",
   "savedWithOtherPages": "געהיט צוזאַמען מיט ענדערונגען אין אַנדערע בלעטער",
-  "pageNotInSite": "אַ בלאַט וואָס איז מער נישט אינעם וועבזײַטל"
+  "pageNotInSite": "אַ בלאַט וואָס איז מער נישט אינעם וועבזײַטל",
+  "opFile": "ענדערונג אין טעקע",
+  "addedWordsOne": "+1 וואָרט",
+  "removedWordsOne": "−1 וואָרט",
+  "addedLinesOne": "+1 שורה",
+  "removedLinesOne": "−1 שורה"
 }

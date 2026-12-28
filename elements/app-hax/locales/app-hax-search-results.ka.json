@@ -6,6 +6,9 @@
   "next": "შემდეგი",
   "nextSites": "შემდეგი საიტები",
   "viewNextSites": "შემდეგი საიტების ნახვა კარუსელში",
+  "sitesShown": "ნაჩვენები საიტები: {count}",
+  "sitesFailed": "თქვენი საიტები ვერ ჩაიტვირთა.",
+  "tryAgain": "ხელახლა ცდა",
   "noResults": "შედეგები არ არის",
   "noResultsCreateNewSite": "შედეგები არ არის, შექმენით ახალი საიტი!",
   "noArchivedSites": "დაარქივებული საიტები არ არის"

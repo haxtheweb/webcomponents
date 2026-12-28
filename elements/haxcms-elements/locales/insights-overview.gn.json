@@ -56,8 +56,19 @@
   "folderFlagged": "Hechajey",
   "folderFlaggedLabel": "kuatiarogue ndaipóriva carpeta hérava ryepýpe",
   "noFolders": "Ndaipóri gueteri kuatiarogue oñembyaty hag̃ua.",
-  "laterTitle": "Upéi, peteĩ servidor-gua insights me'ẽhára ndive",
-  "laterHistory": "Tembiapokue oñeñongatúva ha tembiasakue",
-  "laterSchedule": "Jehechajey oñembosako'íva",
-  "laterCli": "Pe marandu peteĩchagua ñe'ẽpoapy línea-gui"
+  "laterTitle": "Upéi",
+  "laterHistory": "Jehechapa ymaguare",
+  "laterSchedule": "Ijeheguiete ohechapa jey",
+  "laterCli": "Pe marandu peteĩchagua ñe'ẽpoapy línea-gui",
+  "needsServer": "Oikotevẽ peteĩ servidor",
+  "pastScans": "Jehechapa ymaguare",
+  "pastScansHint": "Peteĩteĩ tenda tuichakue jehechapa papapypaha, peteĩ peteĩ árape",
+  "measureScore": "Tenda resãi",
+  "measureFix": "Kuatiarogue jehechajey: ñemyatyrõrã",
+  "rescanLabel": "Ehechapa jey",
+  "rescanHelp": "Omba'apo kupépe peteĩ tapicha oipe'a jave ko tenda ombosako'i hag̃ua ha jehechapa pahague kóicha tuja.",
+  "rescanOff": "Ajerure jave añoite",
+  "rescanDay": "Peteĩ ára rire",
+  "rescanWeek": "Peteĩ arapokõindy rire",
+  "rescanMonth": "30 ára rire"
 }

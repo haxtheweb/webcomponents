@@ -6,6 +6,9 @@
   "next": "Nästa",
   "nextSites": "Nästa webbplatser",
   "viewNextSites": "Visa nästa webbplatser i karusellen",
+  "sitesShown": "Visade webbplatser: {count}",
+  "sitesFailed": "Det gick inte att läsa in dina webbplatser.",
+  "tryAgain": "Försök igen",
   "noResults": "Inga resultat",
   "noResultsCreateNewSite": "Inga resultat, skapa en ny webbplats!",
   "noArchivedSites": "Inga arkiverade webbplatser"

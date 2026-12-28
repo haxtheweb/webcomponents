@@ -63,5 +63,10 @@
   "comingSoon": "Dalwaqt",
   "trendsTitle": "Xejriet",
   "trendsBody": "Kliem u paġni maż-żmien, u x'inbidel mill-aħħar skennjar.",
-  "byTopPageHint": "Paġni fil-quċċata tal-outline, b'kull ma hemm taħthom"
+  "byTopPageHint": "Paġni fil-quċċata tal-outline, b'kull ma hemm taħthom",
+  "needsServer": "Jeħtieġ server",
+  "trendsHint": "Bidliet bejn skans tas-sit kollu, wieħed kuljum",
+  "measurePages": "Paġni",
+  "measureWords": "Kliem",
+  "measureParagraphs": "Paragrafi"
 }

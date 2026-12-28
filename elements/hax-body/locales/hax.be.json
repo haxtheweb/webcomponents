@@ -152,6 +152,8 @@
   "typeForQuickActions": "Увядзіце '/' для хуткіх дзеянняў",
   "addBlockHere": "Дадаць блок сюды (/)",
   "leaveEditingHint": "Рэдагаванне. Tab робіць водступ тэксту. Каб выйсці з вобласці рэдагавання, націсніце Escape, потым Tab.",
+  "blockAdded": "Дададзена: {block}",
+  "blocksAdded": "Дададзена блокаў: {count}",
   "uploadSuccessful": "Загрузка паспяховая!",
   "cantHandleLinkType": "Прабачце, HAX пакуль не ведае, як апрацоўваць такі тып спасылкі.",
   "pickHowToPresent": "Выберыце, як прадставіць гэты {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Шаблон «{title}» захаваны з 1 файлам ({where})",
   "templateSavedInWithFiles": "Шаблон «{title}» захаваны, файлаў: {count} ({where})",
   "templateSavedInWithoutFiles": "Шаблон «{title}» захаваны ({where}), але без файлаў: {message}",
-  "uploadTooLarge": "памер файла {size} МБ, а гэты сайт прымае файлы да {max} МБ"
+  "uploadTooLarge": "памер файла {size} МБ, а гэты сайт прымае файлы да {max} МБ",
+  "whatShouldHappenWithImages": "Што зрабіць з гэтымі выявамі?",
+  "imagesDropCancelled": "Выявы загружаны ў файлы сайта, але не размешчаны на старонцы.",
+  "noBlocksMatch": "Няма блокаў па запыце «{text}»",
+  "blocksShown": "Паказана блокаў: {count}",
+  "openFolderTitle": "Адкрыць папку",
+  "openFolder": "Адкрыць папку {name}",
+  "folderEmpty": "Гэтая папка пустая. Перацягніце файлы вышэй, каб загрузіць іх сюды.",
+  "folderFiles": "Файлаў: {n}",
+  "uploadToFolder": "Загрузіць у папку"
 }

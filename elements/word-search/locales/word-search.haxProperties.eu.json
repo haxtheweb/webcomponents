@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Izenburua",
-        "description": "Ikasleei aurkitzeko eskatzen zaiena, goiburuan erakutsia."
+        "description": "Ikasleei aurkitzeko eskatzen zaiena, goiburuan erakutsia.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Hitzak",
-        "description": "Ezkutatu beharreko hitzak. Zuriuneak eta puntuazioa saretatik kanpo uzten dira. Sartzen ez diren hitzak editatzean zerrendatzen dira eta ikasleentzat kanpoan geratzen dira."
+        "description": "Ezkutatu beharreko hitzak. Zuriuneak eta puntuazioa saretatik kanpo uzten dira. Sartzen ez diren hitzak editatzean zerrendatzen dira eta ikasleentzat kanpoan geratzen dira.",
+        "properties": [
+          {
+            "title": "Hitza",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Saretaren tamaina",
-        "description": "Letrak alde bakoitzeko, 4tik 16ra. Utzi hutsik hitzik luzeenera egokitzeko (gehienez 12). 12tik gora telefonoan alboetara korritzen da."
+        "description": "Letrak alde bakoitzeko, 4tik 16ra. Utzi hutsik hitzik luzeenera egokitzeko (gehienez 12). 12tik gora telefonoan alboetara korritzen da.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Hitz diagonalak",
-        "description": "Ezkutatu hitzak diagonalean ere. Zailagoa."
+        "description": "Ezkutatu hitzak diagonalean ere. Zailagoa.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Atzekoz aurrerako hitzak",
-        "description": "Ezkutatu atzekoz aurrera idatzitako hitzak ere. Zailagoa."
+        "description": "Ezkutatu atzekoz aurrera idatzitako hitzak ere. Zailagoa.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Azentu-kolorea",
-        "description": "Aukerako kolorea goiburuko txartelerako, aukeratutako lehen letrarako eta botoirako."
+        "description": "Aukerako kolorea goiburuko txartelerako, aukeratutako lehen letrarako eta botoirako.",
+        "property": "accentColor"
       }
     ]
   }

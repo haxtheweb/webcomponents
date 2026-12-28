@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "የጉዞው ርዕስ"
+        "title": "የጉዞው ርዕስ",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "ጉዞ",
-        "description": "በመነሻ ማያ ላይ የሚታየው ጥያቄ። ጉዞው ለምን እንደሆነ ለተጫዋቹ ንገረው።"
+        "description": "በመነሻ ማያ ላይ የሚታየው ጥያቄ። ጉዞው ለምን እንደሆነ ለተጫዋቹ ንገረው።",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "ጽንሰ-ሐሳቦች",
-        "description": "እያንዳንዱ ጽንሰ-ሐሳብ ጭራቅ ያለበት ቤት ነው።"
+        "description": "እያንዳንዱ ጽንሰ-ሐሳብ ጭራቅ ያለበት ቤት ነው።",
+        "properties": [
+          {
+            "title": "ስም",
+            "property": "label"
+          },
+          {
+            "title": "ከተከፈተ በኋላ የሚታይ አጭር ሐረግ",
+            "property": "link"
+          },
+          {
+            "title": "ምን እንደሆነ",
+            "description": "ቤቱ ሲከፈትና በክለሳ ዝርዝሩ ውስጥ ይታያል።",
+            "property": "text"
+          },
+          {
+            "title": "ጥያቄ",
+            "description": "ፅንሰ-ሐሳቡ ሲያገኝዎ የሚጠየቅ። የትኛው መግለጫ የእሱ እንደሆነ ለመጠየቅ ባዶ ይተዉት።",
+            "property": "question"
+          },
+          {
+            "title": "ምርጫዎች፣ በአንድ መስመር አንድ",
+            "description": "ትክክለኛውን መልስ በመጀመሪያው መስመር ላይ ያስቀምጡ። ጨዋታው ያዘበራርቃቸዋል።",
+            "property": "choices"
+          },
+          {
+            "title": "ከተሳሳተ መልስ በኋላ ፍንጭ",
+            "property": "hint"
+          },
+          {
+            "title": "ተጨማሪ ለመማር አገናኝ",
+            "description": "አማራጭ። በ https:// ወይም / ይጀምራል",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "የመሃል መለያ",
-        "description": "ሁሉም ጽንሰ-ሐሳቦች አንድ ላይ የሚያመለክቱት ሐሳብ።"
+        "description": "ሁሉም ጽንሰ-ሐሳቦች አንድ ላይ የሚያመለክቱት ሐሳብ።",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "ከጨዋታው በኋላ",
-        "description": "አማራጭ። በማጠናቀቂያ ፓነል ላይ ያለውን ጥያቄ የመቅዳት ሳጥን በራስዎ ይዘት ይተካል፣ ለምሳሌ ቀጣይ እርምጃ ወይም አገናኝ።"
+        "description": "አማራጭ። በማጠናቀቂያ ፓነል ላይ ያለውን ጥያቄ የመቅዳት ሳጥን በራስዎ ይዘት ይተካል፣ ለምሳሌ ቀጣይ እርምጃ ወይም አገናኝ።",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "ከጨዋታው በኋላ ተጨማሪ አዝራሮች",
-        "description": "አማራጭ። በማጠናቀቂያ ፓነል ላይ ከእንደገና ተጫወት አጠገብ የሚታዩ አዝራሮች ወይም አገናኞች።"
+        "description": "አማራጭ። በማጠናቀቂያ ፓነል ላይ ከእንደገና ተጫወት አጠገብ የሚታዩ አዝራሮች ወይም አገናኞች።",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "ልቦች",
-        "description": "ጽንሰ-ሐሳቡ ከማምለጡ በፊት የተሳሳቱ መልሶች።"
+        "description": "ጽንሰ-ሐሳቡ ከማምለጡ በፊት የተሳሳቱ መልሶች።",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "የገጸ-ባህሪ ዘር",
-        "description": "ማንኛውም ጽሑፍ። ተመሳሳይ ዘር ሁልጊዜ ተመሳሳይ ገጸ-ባህሪ ይሠራል። የ HAX አምሳያ የሚጠቀመው ዘር ይህ ነው።"
+        "description": "ማንኛውም ጽሑፍ። ተመሳሳይ ዘር ሁልጊዜ ተመሳሳይ ገጸ-ባህሪ ይሠራል። የ HAX አምሳያ የሚጠቀመው ዘር ይህ ነው።",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "የገባውን ሰው ገጸ-ባህሪ ተጠቀም",
-        "description": "አንድ ሰው በ HAX ሲገባ ገጸ-ባህሪው እንደ ራሱ አምሳያ ይመስላል። ሌሎች ሁሉ ከላይ ያለውን ዘር ያያሉ።"
+        "description": "አንድ ሰው በ HAX ሲገባ ገጸ-ባህሪው እንደ ራሱ አምሳያ ይመስላል። ሌሎች ሁሉ ከላይ ያለውን ዘር ያያሉ።",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "የገጸ-ባህሪ ኮፍያ",
         "options": {
           "none": "ምንም",
@@ -67,37 +100,38 @@
           "party": "ድግስ",
           "pirate": "የባህር ወንበዴ",
           "watermelon": "ሀብሀብ"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "የማጠናቀቂያ ርዕስ"
+        "title": "የማጠናቀቂያ ርዕስ",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "የማጠናቀቂያ መልዕክት"
+        "title": "የማጠናቀቂያ መልዕክት",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "ከጥያቄው በላይ ያለ መስመር",
-        "description": "ለነባሪው መስመር ባዶ ይተዉት።"
+        "description": "ለነባሪው መስመር ባዶ ይተዉት።",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "የሚቀዳ ጥያቄ",
-        "description": "በማጠናቀቂያ ፓነል ላይ ከመቅዳት አዝራር ጋር ይታያል። ሳጥኑን ለመደበቅ ያጽዱት።"
+        "description": "በማጠናቀቂያ ፓነል ላይ ከመቅዳት አዝራር ጋር ይታያል። ሳጥኑን ለመደበቅ ያጽዱት።",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "የጨዋታ ስም",
-        "description": "በሂደት ክስተቶች እና በ OER Schema ምልክት ማድረጊያ ውስጥ ይህን ጨዋታ ይሰይማል።"
+        "description": "በሂደት ክስተቶች እና በ OER Schema ምልክት ማድረጊያ ውስጥ ይህን ጨዋታ ይሰይማል።",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "የጨዋታ መለያ",
-        "description": "አማራጭ። በሂደት ክስተቶች ውስጥ ይህን ጨዋታ በገጹ ላይ ካሉ ሌሎች ይለያል።"
+        "description": "አማራጭ። በሂደት ክስተቶች ውስጥ ይህን ጨዋታ በገጹ ላይ ካሉ ሌሎች ይለያል።",
+        "property": "gameId"
       }
     ]
   }

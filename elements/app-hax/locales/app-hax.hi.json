@@ -188,5 +188,7 @@
   "selectedOnSave": "चयनित, सहेजने पर लागू होगा",
   "nothingAtAddressBefore": "इस पते पर कोई साइट या पेज नहीं है:",
   "nothingAtAddressAfter": "। हो सकता है यह गलत टाइप हुआ हो, या साइट संग्रहीत हो। आपकी साइटें नीचे हैं।",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "साइट का पता बदलें…",
+  "changeASiteAddressName": "साइट का पता बदलें"
 }

@@ -101,5 +101,14 @@
   "result": "Tulemus",
   "noProblems": "Iga kontrollitud välislink vastas.",
   "noOutsideToCheck": "Pole välislinke, mida kontrollida.",
-  "linkFindingsHint": "Iga lehe linkide ja saidi lehtede aadresside põhjal"
+  "linkFindingsHint": "Iga lehe linkide ja saidi lehtede aadresside põhjal",
+  "needsServer": "Vajab serverit",
+  "recheckLabel": "Kontrolli välislinke uuesti",
+  "recheckHelp": "Käivitub taustal, kui keegi, kes saab seda saiti muuta, selle avab. Lingid, mis töötasid ja enam ei tööta, kuvatakse juhtpaneeli kellukeses.",
+  "recheckOff": "Mitte kunagi",
+  "recheck7": "Kord nädalas",
+  "recheck30": "Kord kuus",
+  "recheck90": "Iga 3 kuu järel",
+  "lastChecked": "Viimati kontrollitud {date}",
+  "stoppedOn": "Lakkas töötamast {date}"
 }

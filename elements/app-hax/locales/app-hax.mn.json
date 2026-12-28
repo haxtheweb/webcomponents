@@ -188,5 +188,7 @@
   "selectedOnSave": "Сонгосон, хадгалахад хэрэгжинэ",
   "nothingAtAddressBefore": "Энд сайт эсвэл хуудас алга:",
   "nothingAtAddressAfter": ". Буруу бичигдсэн эсвэл сайт архивлагдсан байж магадгүй. Таны сайтууд доор байна.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Сайтын хаягийг өөрчлөх…",
+  "changeASiteAddressName": "Сайтын хаягийг өөрчлөх"
 }

@@ -6,53 +6,86 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Bilaketaren izenburua"
+        "title": "Bilaketaren izenburua",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Bilaketa",
-        "description": "Hasierako pantailan erakusten den prompta. Esan jokalariari zertarako den bidaia."
+        "description": "Hasierako pantailan erakusten den prompta. Esan jokalariari zertarako den bidaia.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Kontzeptuak",
-        "description": "Kontzeptu bakoitza munstro bat duen etxe bat da."
+        "description": "Kontzeptu bakoitza munstro bat duen etxe bat da.",
+        "properties": [
+          {
+            "title": "Izena",
+            "property": "label"
+          },
+          {
+            "title": "Desblokeatu ondoren erakusten den esaldi laburra",
+            "property": "link"
+          },
+          {
+            "title": "Zer den",
+            "description": "Etxea desblokeatzean eta berrikusteko zerrendan erakusten da.",
+            "property": "text"
+          },
+          {
+            "title": "Galdera",
+            "description": "Kontzeptuak aurkitzen zaituenean egiten da. Utzi hutsik zein deskribapen dagokion galdetzeko.",
+            "property": "question"
+          },
+          {
+            "title": "Aukerak, bat lerroko",
+            "description": "Jarri erantzun ZUZENA lehen lerroan. Jokoak nahastu egiten ditu.",
+            "property": "choices"
+          },
+          {
+            "title": "Erantzun oker baten ondorengo argibidea",
+            "property": "hint"
+          },
+          {
+            "title": "Informazio gehiagorako esteka",
+            "description": "Aukerakoa. https:// edo / bidez hasten da",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Erdiko etiketa",
-        "description": "Kontzeptu guztiek osatzen duten ideia."
+        "description": "Kontzeptu guztiek osatzen duten ideia.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Jokoaren ondoren",
-        "description": "Aukerakoa. Amaierako panelean prompta kopiatzeko koadroa ordezkatzen du zure edukiarekin, adibidez hurrengo urratsarekin edo esteka batekin."
+        "description": "Aukerakoa. Amaierako panelean prompta kopiatzeko koadroa ordezkatzen du zure edukiarekin, adibidez hurrengo urratsarekin edo esteka batekin.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Jokoaren ondoko botoi gehigarriak",
-        "description": "Aukerakoa. Amaierako panelean Jokatu berriro botoiaren ondoan erakusten diren botoiak edo estekak."
+        "description": "Aukerakoa. Amaierako panelean Jokatu berriro botoiaren ondoan erakusten diren botoiak edo estekak.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "hearts",
         "title": "Bihotzak",
-        "description": "Kontzeptua ihes egin baino lehenagoko erantzun okerrak."
+        "description": "Kontzeptua ihes egin baino lehenagoko erantzun okerrak.",
+        "property": "hearts"
       },
       {
-        "property": "seed",
         "title": "Pertsonaiaren hazia",
-        "description": "Edozein testu. Hazi berak beti pertsonaia bera sortzen du. HAX avatarrak erabiltzen duen hazi bera da."
+        "description": "Edozein testu. Hazi berak beti pertsonaia bera sortzen du. HAX avatarrak erabiltzen duen hazi bera da.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Erabili saioa hasita duen pertsonaren pertsonaia",
-        "description": "Norbait HAX-en saioa hasita dagoenean, pertsonaiak bere avatarraren itxura du. Gainerakoek goiko hazia ikusten dute."
+        "description": "Norbait HAX-en saioa hasita dagoenean, pertsonaiak bere avatarraren itxura du. Gainerakoek goiko hazia ikusten dute.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Pertsonaiaren txapela",
         "options": {
           "none": "Bat ere ez",
@@ -67,37 +100,38 @@
           "party": "Festa",
           "pirate": "Piratea",
           "watermelon": "Sandia"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Amaierako izenburua"
+        "title": "Amaierako izenburua",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Amaierako mezua"
+        "title": "Amaierako mezua",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Promptaren gaineko lerroa",
-        "description": "Utzi hutsik lehenetsitako lerrorako."
+        "description": "Utzi hutsik lehenetsitako lerrorako.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Kopiatzeko prompta",
-        "description": "Amaierako panelean kopiatzeko botoiarekin erakusten da. Garbitu koadroa ezkutatzeko."
+        "description": "Amaierako panelean kopiatzeko botoiarekin erakusten da. Garbitu koadroa ezkutatzeko.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Jokoaren izena",
-        "description": "Joko honi izena ematen dio aurrerapen-gertaeretan eta OER Schema markaketan."
+        "description": "Joko honi izena ematen dio aurrerapen-gertaeretan eta OER Schema markaketan.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Jokoaren IDa",
-        "description": "Aukerakoa. Orrialdeko beste jokoetatik bereizten du joko hau aurrerapen-gertaeretan."
+        "description": "Aukerakoa. Orrialdeko beste jokoetatik bereizten du joko hau aurrerapen-gertaeretan.",
+        "property": "gameId"
       }
     ]
   }

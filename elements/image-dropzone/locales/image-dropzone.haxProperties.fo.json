@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Mynd",
-        "description": "Myndin, sum lesandi seta merkir á."
+        "description": "Myndin, sum lesandi seta merkir á.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Annar tekstur",
-        "description": "Lýsir myndina fyri fólki, sum ikki kunnu síggja hana. Avdúka ikki, hvar merkini skulu."
+        "description": "Lýsir myndina fyri fólki, sum ikki kunnu síggja hana. Avdúka ikki, hvar merkini skulu.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Myndaheiti",
-        "description": "Eitt stutt sjónligt heiti á myndini, víst omanfyri."
+        "description": "Eitt stutt sjónligt heiti á myndini, víst omanfyri.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Spurningur",
-        "description": "Hvat lesandi verða biðin um at gera við merkini."
+        "description": "Hvat lesandi verða biðin um at gera við merkini.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Merkir og øki",
-        "description": "Hvør lutur er eitt merki, sum lesandi kunnu seta. Gev einum merki eitt økisnavn fyri at seta økið á myndina; eitt merki uttan økisnavn er eyka og hoyrir ongastaðni heima. Økistøl eru prosent av myndini."
+        "description": "Hvør lutur er eitt merki, sum lesandi kunnu seta. Gev einum merki eitt økisnavn fyri at seta økið á myndina; eitt merki uttan økisnavn er eyka og hoyrir ongastaðni heima. Økistøl eru prosent av myndini.",
+        "properties": [
+          {
+            "title": "Heiti",
+            "description": "Teksturin, næmingar seta á pláss.",
+            "property": "label"
+          },
+          {
+            "title": "Navn á økinum",
+            "description": "Tað, skíggjalesarar kalla økið hjá hesum merkinum, t.d. Ovasta rondin. Lýs, hvar tað er, ikki hvat skal har. Lat standa tómt fyri eitt eyka merki.",
+            "property": "zone"
+          },
+          {
+            "title": "Vinstru (%)",
+            "description": "Frástøðan hjá økinum frá vinstra kanti á myndini.",
+            "property": "x"
+          },
+          {
+            "title": "Ovast (%)",
+            "description": "Frástøðan hjá økinum frá ovara kanti á myndini.",
+            "property": "y"
+          },
+          {
+            "title": "Breidd (%)",
+            "description": "Breiddin á økinum.",
+            "property": "width"
+          },
+          {
+            "title": "Hædd (%)",
+            "description": "Hæddin á økinum.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Myndatekstur",
-        "description": "Valfrír myndatekstur víst undir myndini."
+        "description": "Valfrír myndatekstur víst undir myndini.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Royndir",
-        "description": "Hvussu nógvar ferðir ein lesandi kann kanna. 0 merkir óavmarkað."
+        "description": "Hvussu nógvar ferðir ein lesandi kann kanna. 0 merkir óavmarkað.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Blanda merkir",
-        "description": "Vís merkini í aðrari røð við hvørja vitjan."
+        "description": "Vís merkini í aðrari røð við hvørja vitjan.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Kann leggjast saman",
-        "description": "Vís henda spurningin sum eina røð, ið letst upp og aftur. At lata ein upp letur hinar samanleggjandi spurningarnar við síðuna av aftur."
+        "description": "Vís henda spurningin sum eina røð, ið letst upp og aftur. At lata ein upp letur hinar samanleggjandi spurningarnar við síðuna av aftur.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Byrja samanlagt",
-        "description": "Tá ið hann kann leggjast saman, byrja sum ein afturlatin røð, ið bert vísir spurningin og støðuna."
+        "description": "Tá ið hann kann leggjast saman, byrja sum ein afturlatin røð, ið bert vísir spurningin og støðuna.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Metingarsnið",
-        "description": "OER Schema: metingarsnið fyri hesa meting (t.d. stig, bókstavur, prosent, liðugt)."
+        "description": "OER Schema: metingarsnið fyri hesa meting (t.d. stig, bókstavur, prosent, liðugt).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lærumál",
-        "description": "OER Schema: lærumál, sum hoyrir til hesa meting."
+        "description": "OER Schema: lærumál, sum hoyrir til hesa meting.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navn á spurnarkappingini",
-        "description": "Navn á spurnarkapping, brúkt til xAPI-eyðmerking í greiningarkervum."
+        "description": "Navn á spurnarkapping, brúkt til xAPI-eyðmerking í greiningarkervum.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Skeið",
-        "description": "OER Schema: skeiðið, sum henda metingin er ætlað til."
+        "description": "OER Schema: skeiðið, sum henda metingin er ætlað til.",
+        "property": "forCourse"
       }
     ]
   }

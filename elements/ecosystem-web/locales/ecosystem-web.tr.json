@@ -37,6 +37,7 @@
   "schema": "Şema sözleşmeleri",
   "rel": "İlişkiler",
   "dragHint": "Kaydırmak için sürükleyin · yakınlaştırmak için iki parmakla sıkıştırın veya Ctrl + kaydırma",
+  "tileKeys": "Ok tuşlarıyla karodan karoya geçilir",
   "prerelease": "Ön sürüm",
   "planned": "Planlandı",
   "gap": "Eksik",

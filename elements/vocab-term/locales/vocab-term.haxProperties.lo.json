@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "ຄຳສັບ",
-        "description": "ຄຳ ຫຼື ວະລີທີ່ຜູ້ອ່ານຄລິກເພື່ອເບິ່ງຄວາມໝາຍຂອງມັນ."
+        "description": "ຄຳ ຫຼື ວະລີທີ່ຜູ້ອ່ານຄລິກເພື່ອເບິ່ງຄວາມໝາຍຂອງມັນ.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "ຄຳນິຍາມ",
-        "description": "ຄຳນິຍາມທີ່ສະແດງເມື່ອຄລິກຄຳສັບ."
+        "description": "ຄຳນິຍາມທີ່ສະແດງເມື່ອຄລິກຄຳສັບ.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "ປັອບໂອເວີ",
-        "description": "ສະແດງຄຳນິຍາມໃນປັອບໂອເວີ ແທນທີ່ຈະສະແດງໃນແຖວ."
+        "description": "ສະແດງຄຳນິຍາມໃນປັອບໂອເວີ ແທນທີ່ຈະສະແດງໃນແຖວ.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "ລິ້ງ",
-        "description": "ລາຍການລິ້ງເສີມທີ່ກ່ຽວຂ້ອງກັບຄຳສັບນີ້."
+        "description": "ລາຍການລິ້ງເສີມທີ່ກ່ຽວຂ້ອງກັບຄຳສັບນີ້.",
+        "properties": [
+          {
+            "title": "ຊື່ລິ້ງ",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

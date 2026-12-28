@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Teideal",
-        "description": "Teideal a thaispeántar sa téama agus sa chéad cheannteideal."
+        "description": "Teideal a thaispeántar sa téama agus sa chéad cheannteideal.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Cineál",
         "description": "Lipéad comhthéacs amhairc an leathanaigh.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Taighde",
           "watch": "Féach",
           "write": "Scríobh"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Clibeanna",
-        "description": "Liosta clibeanna scartha le camóga."
+        "description": "Liosta clibeanna scartha le camóga.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL an naisc",
-        "description": "URL atreoraithe a thaispeántar in ionad ábhar an leathanaigh."
+        "description": "URL atreoraithe a thaispeántar in ionad ábhar an leathanaigh.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Sprioc an Naisc",
         "description": "Oscail naisc san fhuinneog chéanna nó i bhfuinneog nua.",
         "options": {
           "_self": "An fhuinneog chéanna",
           "_blank": "Fuinneog nua"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Foilsithe",
-        "description": "Ní fheiceann cuairteoirí ach leathanaigh fhoilsithe. Má dhífhoilsítear an leathanach seo, ceiltear é féin agus gach leathanach faoi ar chuairteoirí, sna roghchláir san áireamh; feiceann eagarthóirí atá logáilte isteach fós é."
+        "description": "Ní fheiceann cuairteoirí ach leathanaigh fhoilsithe. Má dhífhoilsítear an leathanach seo, ceiltear é féin agus gach leathanach faoi ar chuairteoirí, sna roghchláir san áireamh; feiceann eagarthóirí atá logáilte isteach fós é.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Folaigh sa roghchlár",
-        "description": "Fág an leathanach seo as roghchláir agus as an nascleanúint. Murab ionann agus dífhoilsiú, fanann an leathanach poiblí agus osclaíonn sé d'aon duine a bhfuil a URL aige."
+        "description": "Fág an leathanach seo as roghchláir agus as an nascleanúint. Murab ionann agus dífhoilsiú, fanann an leathanach poiblí agus osclaíonn sé d'aon duine a bhfuil a URL aige.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Cuir glas ar an leathanach",
-        "description": "Cuir cosc ar athruithe ar an leathanach seo (ábhar, stádas foilsithe, scriosadh) go dtí go mbainfear an glas de. Ní athraíonn sé cé atá in ann é a fheiceáil."
+        "description": "Cuir cosc ar athruithe ar an leathanach seo (ábhar, stádas foilsithe, scriosadh) go dtí go mbainfear an glas de. Ní athraíonn sé cé atá in ann é a fheiceáil.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Sáraigh an sluga uathoibríoch",
-        "description": "Cuir glas ar an sluga ionas nach nuashonrófar go huathoibríoch é bunaithe ar an teideal nó ar an tuismitheoir."
+        "description": "Cuir glas ar an sluga ionas nach nuashonrófar go huathoibríoch é bunaithe ar an teideal nó ar an tuismitheoir.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Cosán",
-        "description": "Sluga URL don leathanach seo."
+        "description": "Sluga URL don leathanach seo.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Cur síos",
-        "description": "Cur síos a úsáidtear i mbailiúcháin agus in optamú inneall cuardaigh."
+        "description": "Cur síos a úsáidtear i mbailiúcháin agus in optamú inneall cuardaigh.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Meáin",
-        "description": "Meáin a léiríonn an leathanach, a úsáidtear i roinnt téamaí agus amharc."
+        "description": "Meáin a léiríonn an leathanach, a úsáidtear i roinnt téamaí agus amharc.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Folaigh teideal an leathanaigh",
-        "description": "Taispeántar teideal an leathanaigh de réir réamhshocraithe. Folaigh é nuair a thosaíonn an leathanach lena cheannteideal féin, mar mheirge mór."
-      },
-      {
-        "property": "icon",
-        "title": "Deilbhín",
-        "description": "Deilbhín a bhaineann leis an leathanach seo sa suíomh."
-      },
-      {
-        "property": "accentColor",
-        "title": "Dath aiceanta",
-        "description": "Dath a bhaineann leis an leathanach seo sa suíomh."
-      },
-      {
-        "property": "noderefs",
-        "title": "Ábhar gaolmhar",
-        "description": "Leathanaigh a bhaineann leis an leathanach seo."
-      },
-      {
-        "property": "parent",
-        "title": "Tuismitheoir",
-        "description": "Cosán an leathanaigh tuismitheora."
-      },
-      {
-        "property": "imageFraming",
         "title": "Frámaíocht na meirge",
-        "description": "Conas a shuíonn na meáin i meirge an téama ag gach méid scáileáin, i dtéamaí a thaispeánann iad mar mheirge."
+        "description": "Conas a shuíonn na meáin i meirge an téama ag gach méid scáileáin, i dtéamaí a thaispeánann iad mar mheirge.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Folaigh teideal an leathanaigh",
+        "description": "Taispeántar teideal an leathanaigh de réir réamhshocraithe. Folaigh é nuair a thosaíonn an leathanach lena cheannteideal féin, mar mheirge mór.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Deilbhín",
+        "description": "Deilbhín a bhaineann leis an leathanach seo sa suíomh.",
+        "property": "icon"
+      },
+      {
+        "title": "Dath aiceanta",
+        "description": "Dath a bhaineann leis an leathanach seo sa suíomh.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Ábhar gaolmhar",
+        "description": "Leathanaigh a bhaineann leis an leathanach seo.",
+        "properties": [
+          {
+            "title": "Leathanach",
+            "description": "Leathanach gaolmhar.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Cineál Aonáin",
         "description": "Leathanach is réamhshocrú ann mura socraítear a mhalairt.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Tacsanomaíocht",
           "taxonomyTerm": "Téarma tacsanomaíochta",
           "region": "Réigiún"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Téama an leathanaigh",
-        "description": "Sáraigh an téama don leathanach seo amháin."
+        "description": "Sáraigh an téama don leathanach seo amháin.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Údar",
-        "description": "Ainm úsáideora an duine deireanaigh a d'athraigh an leathanach seo."
-      },
-      {
-        "property": "description",
-        "title": "Cur síos",
-        "description": "Cur síos a úsáidtear i mbailiúcháin agus d'optamú inneall cuardaigh."
-      },
-      {
-        "property": "icon",
-        "title": "Deilbhín",
-        "description": "Deilbhín a bhaineann leis an leathanach seo sa suíomh."
-      },
-      {
-        "property": "accentColor",
-        "title": "Dath aibhsithe",
-        "description": "Dath a bhaineann leis an leathanach seo sa suíomh."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Folaigh sa roghchlár",
-        "description": "Folaigh an leathanach seo ó roghchláir agus a URL á choinneáil."
-      },
-      {
-        "property": "order",
-        "title": "Ord",
-        "description": "Ord i gcoibhneas le leathanaigh deirfiúracha."
+        "description": "Ainm úsáideora an duine deireanaigh a d'athraigh an leathanach seo.",
+        "property": "author"
       }
     ]
   }

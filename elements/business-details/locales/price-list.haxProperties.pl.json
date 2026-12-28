@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Cennik",
+    "description": "Rzeczy i ich ceny, ułożone jak w drukowanym menu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nagłówek",
+        "description": "Nazwa tej części listy, np. Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Wiersz pod nagłówkiem",
+        "description": "Coś wspólnego dla wszystkich pozycji, np. Wszystkie pizze mają 14 cali.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolumny",
+        "description": "Dwie kolumny na szerokich ekranach.",
+        "options": {
+          "1": "Jedna",
+          "2": "Dwie"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

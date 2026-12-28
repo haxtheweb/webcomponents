@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Angka tujuan itungan"
+        "title": "Angka tujuan itungan",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Sadurunge angka"
+        "title": "Sadurunge angka",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Sawise angka"
+        "title": "Sawise angka",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Tembung tinimbang angka"
+        "title": "Pamisah ewonan (contone koma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Apa sing diitung"
+        "title": "Tembung tinimbang angka",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Alamat crita ing hax.cloud (stories/ee450a19)"
+        "title": "Apa sing diitung",
+        "property": "label"
+      },
+      {
+        "title": "Alamat crita ing hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

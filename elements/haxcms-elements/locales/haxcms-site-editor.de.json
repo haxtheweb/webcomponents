@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Die Änderungen, die dieser Browser für {title} aufbewahrt hat, werden entfernt. Die gespeicherte Seite bleibt unverändert.",
   "keptEditsDiscarded": "Ungespeicherte Änderungen an {title} verworfen",
   "pageNotSaved": "Diese Seite wurde nicht gespeichert: Der Server konnte sie nicht speichern. Deine Änderungen bleiben in diesem Browser erhalten.",
-  "pageNotSavedReason": "Diese Seite wurde nicht gespeichert: {reason} Deine Änderungen bleiben in diesem Browser erhalten."
+  "pageNotSavedReason": "Diese Seite wurde nicht gespeichert: {reason} Deine Änderungen bleiben in diesem Browser erhalten.",
+  "createdPages": "{count} Seiten erstellt",
+  "pageMovedUp": "Seite nach oben verschoben",
+  "pageMovedDown": "Seite nach unten verschoben",
+  "pageMovedIn": "Seite eine Ebene tiefer verschoben",
+  "pageMovedOut": "Seite eine Ebene höher verschoben",
+  "pageMoved": "Seite verschoben",
+  "regionsNotShown": "{theme} zeigt diese Bereiche nicht an: {regions}. Ihr Inhalt bleibt erhalten und erscheint wieder in einem Theme, das sie hat.",
+  "seeRegions": "Bereiche ansehen"
 }

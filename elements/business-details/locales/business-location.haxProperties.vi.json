@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Vị trí doanh nghiệp",
+    "description": "Địa chỉ, liên kết chỉ đường và bản đồ. Lấy theo khối Thông tin doanh nghiệp."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Tiêu đề",
+        "description": "Hiển thị phía trên địa chỉ.",
+        "property": "heading"
+      },
+      {
+        "title": "Không hiện bản đồ",
+        "description": "Chỉ hiện địa chỉ và chỉ đường.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

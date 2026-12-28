@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Položka ceníku",
+    "description": "Jedna věc a kolik stojí."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Název",
+        "description": "Jak se jmenuje.",
+        "property": "name"
+      },
+      {
+        "title": "Cena",
+        "description": "Jak se má zobrazit: $14, od $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Poznámka",
+        "description": "Krátký dovětek za názvem, například vegetariánské nebo pálivé.",
+        "property": "note"
+      },
+      {
+        "title": "Vyprodáno",
+        "description": "Zůstane v seznamu na svém místě, přeškrtnuté.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

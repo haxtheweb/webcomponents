@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Geschäftsdetailer",
+    "description": "Ëffnungszäiten, Adress, Telefon a Bestelllink vun engem klenge Betrib. Setzt en eemol an de Fouss, an e gëtt op all Säit ugewisen."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Numm vum Geschäft",
+        "description": "Den Numm um Schëld.",
+        "property": "name"
+      },
+      {
+        "title": "Aart vu Geschäft",
+        "description": "Seet de Sichmaschinnen, wat et ass.",
+        "options": {
+          "LocalBusiness": "Lokale Betrib",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Café",
+          "Bakery": "Bäckerei",
+          "BarOrPub": "Bar oder Bistro",
+          "Store": "Buttek",
+          "HairSalon": "Coiffer oder Barbier",
+          "AutoRepair": "Autosgarage",
+          "ExerciseGym": "Fitness oder Studio",
+          "HomeAndConstructionBusiness": "Servicer fir d'Doheem",
+          "ProfessionalService": "Professionellen Service"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Ëffnungszäiten",
+        "description": "Deeg, dann Zäiten, mat engem Stréchpunkt tëscht den Entréeën: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Benotzt e Komma fir zwou Ëffnungszäiten um selwechten Dag.",
+        "property": "hours"
+      },
+      {
+        "title": "Zäitzon",
+        "description": "D'Zäitzon vun den Ëffnungszäiten, zum Beispill America/New_York. Domat gëtt gesot, ob elo op ass.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Gëtt wéi geschriwwen ugewisen a rifft beim Untippen un.",
+        "property": "phone"
+      },
+      {
+        "title": "E-Mail",
+        "description": "Eng Adress, un déi d'Leit schreiwe kënnen.",
+        "property": "email"
+      },
+      {
+        "title": "Strooss an Nummer",
+        "description": "Hausnummer a Strooss.",
+        "property": "street"
+      },
+      {
+        "title": "Uertschaft",
+        "description": "Stad oder Duerf.",
+        "property": "city"
+      },
+      {
+        "title": "Staat oder Provënz",
+        "description": "Sou wéi et op der Post steet.",
+        "property": "region"
+      },
+      {
+        "title": "Postleetzuel",
+        "description": "ZIP oder Postleetzuel.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Link fir ze bestellen oder ze reservéieren",
+        "description": "Wou d'Leit bestellen, reservéieren oder buchen.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Text vum Bestellknäppchen",
+        "description": "Zum Beispill „Online bestellen“ oder „Dësch reservéieren“.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link op d'Bewäertungen",
+        "description": "Wou d'Leit Bewäertungen iwwer Iech liesen a schreiwen, zum Beispill Är Säit op Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Säit mat de Bewäertungen",
+        "description": "Wéi déi Säit heescht, zum Beispill Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

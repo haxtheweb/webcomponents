@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "时间线标题",
-        "description": "时间线的标题。"
+        "description": "时间线的标题。",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "时间线描述",
-        "description": "描述时间线的可选文字。"
+        "description": "描述时间线的可选文字。",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "时间线事件",
-        "description": "时间线中的事件"
+        "description": "时间线中的事件",
+        "properties": [
+          {
+            "title": "事件标题",
+            "description": "事件的标题。",
+            "property": "heading"
+          },
+          {
+            "title": "事件详情",
+            "description": "包含事件详细信息的正文。",
+            "property": "details"
+          },
+          {
+            "title": "事件图片",
+            "description": "图片的路径。",
+            "property": "imagesrc"
+          },
+          {
+            "title": "事件图片替代文本",
+            "description": "图片的替代文本（用于无障碍）。",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "强调色",
-        "description": "可选的强调色。"
+        "description": "可选的强调色。",
+        "property": "accentColor"
       }
     ]
   }

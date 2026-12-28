@@ -188,5 +188,7 @@
   "selectedOnSave": "Tanlangan, saqlaganingizda qoʻllaniladi",
   "nothingAtAddressBefore": "Bu manzilda sayt yoki sahifa yoʻq:",
   "nothingAtAddressAfter": ". U notoʻgʻri yozilgan yoki sayt arxivlangan boʻlishi mumkin. Saytlaringiz quyida.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Sayt manzilini oʻzgartirish…",
+  "changeASiteAddressName": "Sayt manzilini oʻzgartirish"
 }

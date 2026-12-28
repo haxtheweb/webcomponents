@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Naslov",
-        "description": "Navodilo, prikazano v glavi, na primer: Poveži pojem z njegovo nalogo."
+        "description": "Navodilo, prikazano v glavi, na primer: Poveži pojem z njegovo nalogo.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pari",
-        "description": "Vsak par sta dve karti, ki spadata skupaj, običajno pojem in njegov pomen. Stran potrebuje besedilo, sliko ali oboje."
+        "description": "Vsak par sta dve karti, ki spadata skupaj, običajno pojem in njegov pomen. Stran potrebuje besedilo, sliko ali oboje.",
+        "properties": [
+          {
+            "title": "Besedilo prve kartice",
+            "description": "Na primer izraz.",
+            "property": "a"
+          },
+          {
+            "title": "Slika prve kartice",
+            "description": "Neobvezna majhna slika.",
+            "property": "aImage"
+          },
+          {
+            "title": "Opis slike prve kartice",
+            "description": "Nadomestno besedilo slike. Potrebno, ko kartica nima besedila.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Besedilo druge kartice",
+            "description": "Na primer pomen.",
+            "property": "b"
+          },
+          {
+            "title": "Slika druge kartice",
+            "description": "Neobvezna majhna slika.",
+            "property": "bImage"
+          },
+          {
+            "title": "Opis slike druge kartice",
+            "description": "Nadomestno besedilo slike. Potrebno, ko kartica nima besedila.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Poudarjalna barva",
-        "description": "Izbirna barva za značko v glavi, hrbte kart in gumb."
+        "description": "Izbirna barva za značko v glavi, hrbte kart in gumb.",
+        "property": "accentColor"
       }
     ]
   }

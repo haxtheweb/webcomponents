@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "مشخصات کسب‌وکار",
+    "description": "ساعات کاری، نشانی، تلفن و پیوند سفارش یک کسب‌وکار کوچک. یک بار آن را در پانویس بگذارید تا در همهٔ صفحه‌ها نمایش داده شود."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "نام کسب‌وکار",
+        "description": "نامی که روی تابلو است.",
+        "property": "name"
+      },
+      {
+        "title": "نوع کسب‌وکار",
+        "description": "به موتورهای جست‌وجو می‌گوید این چیست.",
+        "options": {
+          "LocalBusiness": "کسب‌وکار محلی",
+          "Restaurant": "رستوران",
+          "CafeOrCoffeeShop": "کافه یا قهوه‌خانه",
+          "Bakery": "نانوایی و شیرینی‌پزی",
+          "BarOrPub": "بار یا میخانه",
+          "Store": "فروشگاه",
+          "HairSalon": "آرایشگاه",
+          "AutoRepair": "تعمیرگاه خودرو",
+          "ExerciseGym": "باشگاه ورزشی یا استودیو",
+          "HomeAndConstructionBusiness": "خدمات منزل",
+          "ProfessionalService": "خدمات حرفه‌ای"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "ساعات کاری",
+        "description": "روزها، سپس ساعت‌ها، با نقطه‌ویرگول میان موارد: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. برای دو نوبت کاری در یک روز از ویرگول استفاده کنید.",
+        "property": "hours"
+      },
+      {
+        "title": "منطقهٔ زمانی",
+        "description": "منطقه‌ای که ساعات بر اساس آن است، مانند America/New_York. برای تعیین باز بودن در حال حاضر استفاده می‌شود.",
+        "property": "timeZone"
+      },
+      {
+        "title": "تلفن",
+        "description": "همان‌طور که نوشته شده نمایش داده می‌شود و با لمس آن تماس گرفته می‌شود.",
+        "property": "phone"
+      },
+      {
+        "title": "ایمیل",
+        "description": "نشانی‌ای که مردم بتوانند به آن نامه بفرستند.",
+        "property": "email"
+      },
+      {
+        "title": "نشانی خیابان",
+        "description": "پلاک و خیابان.",
+        "property": "street"
+      },
+      {
+        "title": "شهر",
+        "description": "شهر یا شهرک.",
+        "property": "city"
+      },
+      {
+        "title": "استان یا ایالت",
+        "description": "همان‌طور که روی مرسوله نوشته می‌شود.",
+        "property": "region"
+      },
+      {
+        "title": "کد پستی",
+        "description": "کد ZIP یا کد پستی.",
+        "property": "postalCode"
+      },
+      {
+        "title": "پیوند سفارش یا رزرو",
+        "description": "جایی که مردم سفارش می‌دهند یا رزرو می‌کنند.",
+        "property": "orderLink"
+      },
+      {
+        "title": "متن دکمهٔ سفارش",
+        "description": "مانند «سفارش آنلاین» یا «رزرو میز».",
+        "property": "orderLabel"
+      },
+      {
+        "title": "پیوند نظرها",
+        "description": "جایی که مردم نظرها دربارهٔ شما را می‌خوانند و می‌نویسند، مانند صفحهٔ شما در Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "سایت نظرها",
+        "description": "نام آن سایت، مانند Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

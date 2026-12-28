@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Titlu"
+        "title": "Titlu",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Data tal-Bidu"
+        "title": "Data tal-Bidu",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Data tat-Tmiem (Opzjonali)"
+        "title": "Data tat-Tmiem (Opzjonali)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Ħiliet Assoċjati",
-        "description": "Agħżel il-buttuna + biex tibda żżid il-ħiliet"
+        "description": "Agħżel il-buttuna + biex tibda żżid il-ħiliet",
+        "properties": [
+          {
+            "title": "Ħila",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

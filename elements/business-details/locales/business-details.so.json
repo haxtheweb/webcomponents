@@ -1,0 +1,15 @@
+{
+  "hours": "Saacadaha shaqada",
+  "visit": "Na soo booqo",
+  "contact": "Nala soo xiriir",
+  "openUntil": "Furan ilaa {time}",
+  "opensToday": "Xiran, wuxuu furmaa {time}",
+  "opensTomorrow": "Xiran, berri ayuu furmaa {time}",
+  "opensOn": "Xiran, wuxuu furmaa {day} {time}",
+  "closed": "Xiran",
+  "getDirections": "Hel jihooyinka",
+  "mapOf": "Khariidadda {place}",
+  "nothingYet": "Ku dar baloog Faahfaahinta ganacsiga boggan ama cagta, faahfaahintiisuna halkan ayay ka muuqan doontaa.",
+  "readReviews": "Akhri faallooyinka naga hadlaya",
+  "readReviewsOn": "Ka akhri {site} faallooyinka naga hadlaya"
+}

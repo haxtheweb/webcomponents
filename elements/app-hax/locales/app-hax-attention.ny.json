@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Kutsitsa webusayiti kwayima",
   "jobProgress": "{title}: kupita patsogolo",
   "nothingShownHidden": "Palibe chofuna chidwi chanu ({count} zabisika)",
-  "onlyNews": "Palibe chofuna chidwi chanu. Zatsopano mu Zatsopano: {count}"
+  "onlyNews": "Palibe chofuna chidwi chanu. Zatsopano mu Zatsopano: {count}",
+  "stalePages": "Masamba {count} sanasungidwe m'masiku {days}",
+  "stalePagesOne": "Tsamba 1 silinasungidwe m'masiku {days}",
+  "brokenLinks": "Maulalo akunja {count} asiya kugwira ntchito",
+  "brokenLinksOne": "Ulalo wakunja 1 wasiya kugwira ntchito"
 }

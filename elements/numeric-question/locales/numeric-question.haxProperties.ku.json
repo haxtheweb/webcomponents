@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pirs",
-        "description": "Ji fêrxwazan çi tê pirsîn. Navê guherbarekê di nav kevanên kulîlkî de binivîse, wek {d}, da ku nirxa wê nîşan bide."
+        "description": "Ji fêrxwazan çi tê pirsîn. Navê guherbarekê di nav kevanên kulîlkî de binivîse, wek {d}, da ku nirxa wê nîşan bide.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Yekîne",
-        "description": "Wekî nivîs li kêleka qada bersivê tê nîşandan, wek km/h."
+        "description": "Wekî nivîs li kêleka qada bersivê tê nîşandan, wek km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Bersiv",
-        "description": "Hejmara rast. Dema formulek bersivê hesab dike vala bihêle."
+        "description": "Hejmara rast. Dema formulek bersivê hesab dike vala bihêle.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formul",
-        "description": "Bersivê ji guherbaran hesab dike, wek d / (t / 60). Dikare + - * / ^, kevan, sqrt() û abs() bi kar bîne. Dema hatibe diyarkirin li şûna bersivê tê bikaranîn."
+        "description": "Bersivê ji guherbaran hesab dike, wek d / (t / 60). Dikare + - * / ^, kevan, sqrt() û abs() bi kar bîne. Dema hatibe diyarkirin li şûna bersivê tê bikaranîn.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Guherbar",
-        "description": "Hejmarên ku formul û pirs bi kar tînin. Her yek nirxekê di navbera ya herî nizm û herî bilind de, bi gavan, digire."
+        "description": "Hejmarên ku formul û pirs bi kar tînin. Her yek nirxekê di navbera ya herî nizm û herî bilind de, bi gavan, digire.",
+        "properties": [
+          {
+            "title": "Nav",
+            "description": "Tîp, reqem û binxêz, ku bi tîpekê dest pê dike.",
+            "property": "name"
+          },
+          {
+            "title": "Herî nizm",
+            "property": "min"
+          },
+          {
+            "title": "Herî bilind",
+            "property": "max"
+          },
+          {
+            "title": "Gav",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolerans",
-        "description": "Çiqas dûrî bersiva tam hêj tê hesibandin. 0 tê wateya tam, an bi reqemên piştî xalê yên li jêr gerandî."
+        "description": "Çiqas dûrî bersiva tam hêj tê hesibandin. 0 tê wateya tam, an bi reqemên piştî xalê yên li jêr gerandî.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Celebê toleransê",
         "description": "Mutleq: zêde an kêm tolerans. Ji sedî: zêde an kêm ew ji sedî ya bersiva tam.",
         "options": {
           "absolute": "Mutleq",
           "percent": "Ji sedî"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Reqemên piştî xalê",
-        "description": "Ji fêrxwazan tê xwestin ku bo ewqas reqeman bigerînin, û bersiv bi wê gerandî tê nîşandan. Ji bo bê gerandin vala bihêle."
+        "description": "Ji fêrxwazan tê xwestin ku bo ewqas reqeman bigerînin, û bersiv bi wê gerandî tê nîşandan. Ji bo bê gerandin vala bihêle.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Hewl",
-        "description": "Fêrxwazek çend caran dikare kontrol bike. 0 tê wateya bêsînor."
+        "description": "Fêrxwazek çend caran dikare kontrol bike. 0 tê wateya bêsînor.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Her hewlê hejmarên nû",
-        "description": "Her car ku fêrxwazek dîsa diceribîne nirxên nû yên guherbaran derxîne. Wê demê bersiva wan a berê dema vegerin nayê nîşandan, tenê ka rast bû an na."
+        "description": "Her car ku fêrxwazek dîsa diceribîne nirxên nû yên guherbaran derxîne. Wê demê bersiva wan a berê dema vegerin nayê nîşandan, tenê ka rast bû an na.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Qatbar",
-        "description": "Vê pirsê wekî rêzeke ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên qatbar ên li kêleka wê digire."
+        "description": "Vê pirsê wekî rêzeke ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên qatbar ên li kêleka wê digire.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qatkirî dest pê bike",
-        "description": "Dema qatbar be, wekî rêzeke girtî dest pê bike ku tenê pirs û rewşa wê nîşan dide."
+        "description": "Dema qatbar be, wekî rêzeke girtî dest pê bike ku tenê pirs û rewşa wê nîşan dide.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navê quizê",
-        "description": "Navê quizê ji bo naskirina xAPI di pergalên analîtîkê de."
+        "description": "Navê quizê ji bo naskirina xAPI di pergalên analîtîkê de.",
+        "property": "quizName"
       }
     ]
   }

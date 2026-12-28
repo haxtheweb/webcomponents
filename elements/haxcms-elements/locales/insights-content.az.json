@@ -63,5 +63,10 @@
   "comingSoon": "Tezliklə",
   "trendsTitle": "Tendensiyalar",
   "trendsBody": "Zamanla sözlər və səhifələr, həmçinin son skandan bəri nə dəyişib.",
-  "byTopPageHint": "Strukturun yuxarısındakı səhifələr, altındakı hər şeylə birlikdə"
+  "byTopPageHint": "Strukturun yuxarısındakı səhifələr, altındakı hər şeylə birlikdə",
+  "needsServer": "Server tələb edir",
+  "trendsHint": "Bütün sayt skanları arasındakı dəyişikliklər, gündə bir",
+  "measurePages": "Səhifələr",
+  "measureWords": "Sözlər",
+  "measureParagraphs": "Abzaslar"
 }

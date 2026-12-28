@@ -1,0 +1,9 @@
+{
+  "save": "Gardar",
+  "saving": "Gardando…",
+  "useDefaults": "Usar os valores predeterminados",
+  "saved": "Gardado",
+  "saveFailed": "Non se puideron gardar estes axustes.",
+  "wholeNumber": "{label}: un número enteiro de {min} a {max}",
+  "daysOption": "{n} días"
+}

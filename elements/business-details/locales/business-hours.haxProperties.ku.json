@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Demjimêrên karsaziyê",
+    "description": "Ka niha vekirî ye, û hefte. Li pey bloka Hûrgiliyên karsaziyê diçe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Sernav",
+        "description": "Li jor demjimêran tê nîşandan.",
+        "property": "heading"
+      },
+      {
+        "title": "Tenê niha vekirî an girtî",
+        "description": "Hefteyê nîşan nede.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

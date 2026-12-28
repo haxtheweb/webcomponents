@@ -59,5 +59,13 @@
   "titleGeneric": "Ĝenerala",
   "titleOk": "Aspektas en ordo",
   "filesList": "La dosierlisto de la retejo",
-  "inFilesList": "En la dosierlisto de la retejo"
+  "inFilesList": "En la dosierlisto de la retejo",
+  "rebuilding": "Rekonstruante…",
+  "rebuildDone": "Rekonstruita. {n} paĝoj ŝanĝiĝis.",
+  "rebuildDoneOne": "Rekonstruita. 1 paĝo ŝanĝiĝis.",
+  "rebuildSame": "La listo de ĉiu paĝo jam estis ĝusta.",
+  "rebuildFailed": "La indekso ne povis esti rekonstruita.",
+  "minutesNote": "{n} el {total} YouTube-videoj",
+  "minutesNotAsked": "YouTube-videoj ankoraŭ ne serĉitaj",
+  "noYoutube": "Neniuj YouTube-videoj serĉendaj"
 }

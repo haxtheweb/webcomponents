@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Mynd",
-        "description": "Bæta mynd við umsögnina."
+        "description": "Bæta mynd við umsögnina.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Fullt nafn",
-        "description": "Nafn þess sem gefur umsögnina."
+        "description": "Nafn þess sem gefur umsögnina.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Staða eða starfsheiti",
-        "description": "Staða eða starfsheiti viðkomandi."
+        "description": "Staða eða starfsheiti viðkomandi.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Tilvitnun",
-        "description": "Tilvitnun frá höfundi umsagnarinnar."
+        "description": "Tilvitnun frá höfundi umsagnarinnar.",
+        "slot": ""
+      },
+      {
+        "title": "Stjörnur",
+        "description": "Stjörnur sem viðkomandi gaf, frá 1 upp í 5. Skildu eftir autt fyrir engar.",
+        "property": "rating"
+      },
+      {
+        "title": "Hvaðan það kom",
+        "description": "Vefurinn eða blaðið sem tilvitnunin er úr.",
+        "property": "source"
+      },
+      {
+        "title": "Tengill á frumheimild",
+        "description": "Vistfang tilvitnunarinnar þar sem hún birtist fyrst.",
+        "property": "link"
       }
     ]
   }

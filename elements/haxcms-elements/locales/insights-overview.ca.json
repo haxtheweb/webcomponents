@@ -56,8 +56,19 @@
   "folderFlagged": "Comprova",
   "folderFlaggedLabel": "pàgines que no són en una carpeta amb nom",
   "noFolders": "Encara no hi ha pàgines per agrupar.",
-  "laterTitle": "Més endavant, amb un proveïdor d'estadístiques al servidor",
-  "laterHistory": "Resultats desats i historial",
-  "laterSchedule": "Anàlisis programades",
-  "laterCli": "El mateix informe des de la línia d'ordres"
+  "laterTitle": "Més endavant",
+  "laterHistory": "Anàlisis anteriors",
+  "laterSchedule": "Tornar a analitzar automàticament",
+  "laterCli": "El mateix informe des de la línia d'ordres",
+  "needsServer": "Cal un servidor",
+  "pastScans": "Anàlisis anteriors",
+  "pastScansHint": "Els totals de cada anàlisi de tot el lloc, una al dia",
+  "measureScore": "Salut del lloc",
+  "measureFix": "Revisió de pàgines: per corregir",
+  "rescanLabel": "Torna a analitzar",
+  "rescanHelp": "S'executa en segon pla quan algú obre aquest lloc per editar-lo i la darrera anàlisi té aquesta antiguitat.",
+  "rescanOff": "Només quan ho demani",
+  "rescanDay": "Al cap d'un dia",
+  "rescanWeek": "Al cap d'una setmana",
+  "rescanMonth": "Al cap de 30 dies"
 }

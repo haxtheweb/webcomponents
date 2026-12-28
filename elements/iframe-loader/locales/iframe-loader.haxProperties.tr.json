@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Kaynak URL'si",
-        "description": "Gömülecek web sayfasının adresi."
+        "description": "Gömülecek web sayfasının adresi.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Yükseklik",
-        "description": "Gömülü sayfanın yüksekliği."
+        "description": "Gömülü sayfanın yüksekliği.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Genişlik",
-        "description": "Gömülü sayfanın genişliği."
+        "description": "Gömülü sayfanın genişliği.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Laboratuvar sağlayıcı dosyası",
+        "description": "Tarayıcı laboratuvarı için: sağlayıcının dosyası, /.well-known/lab-supplier.json ile biten bir adres. Ardından birini seçmek için bloktaki Laboratuvarları denetle'yi kullanın. Öğrenenler laboratuvarın nelere ihtiyaç duyduğunu görür ve kendileri başlatır.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laboratuvar",
+        "description": "Blokta bir laboratuvar seçtiğinizde doldurulur.",
+        "property": "lab"
+      },
+      {
+        "title": "Laboratuvar sürümü",
+        "description": "Laboratuvarı 1.2.0 gibi tek bir sürümde tutun. Güncel sürüm için boş bırakın.",
+        "property": "version"
+      },
+      {
         "title": "Formlara izin ver",
-        "description": "Gömülü sayfanın form göndermesine izin ver."
+        "description": "Gömülü sayfanın form göndermesine izin ver.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Açılır pencerelere izin ver",
-        "description": "Gömülü sayfanın açılır pencere ve yeni sekme açmasına izin ver."
+        "description": "Gömülü sayfanın açılır pencere ve yeni sekme açmasına izin ver.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "İletişim kutularına izin ver",
-        "description": "Gömülü sayfanın uyarı, onay ve yazdırma iletişim kutuları göstermesine izin ver."
+        "description": "Gömülü sayfanın uyarı, onay ve yazdırma iletişim kutuları göstermesine izin ver.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "İndirmelere izin ver",
-        "description": "Gömülü sayfanın dosya indirmesine izin ver."
+        "description": "Gömülü sayfanın dosya indirmesine izin ver.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Bu bilgisayardaki uygulamalara izin ver",
-        "description": "Gömülü sayfanın, yerel bir yapay zekâ gibi ziyaretçinin kendi bilgisayarındaki veya ağındaki uygulamalara erişmek için izin istemesine olanak ver. Tarayıcı önce ziyaretçiye sorar."
+        "description": "Gömülü sayfanın, yerel bir yapay zekâ gibi ziyaretçinin kendi bilgisayarındaki veya ağındaki uygulamalara erişmek için izin istemesine olanak ver. Tarayıcı önce ziyaretçiye sorar.",
+        "property": "localNetwork"
       }
     ]
   }

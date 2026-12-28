@@ -6,6 +6,9 @@
   "next": "Següent",
   "nextSites": "Llocs següents",
   "viewNextSites": "Mostra els llocs següents del carrusel",
+  "sitesShown": "Llocs mostrats: {count}",
+  "sitesFailed": "No s'han pogut carregar els teus llocs.",
+  "tryAgain": "Torna-ho a provar",
   "noResults": "No hi ha resultats",
   "noResultsCreateNewSite": "No hi ha resultats. Crea un lloc nou!",
   "noArchivedSites": "No hi ha llocs arxivats"

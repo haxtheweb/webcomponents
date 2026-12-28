@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Into yohlu lwamanani",
+    "description": "Into eyodwa nenani layo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Igama",
+        "description": "Ibizwa ngokuthini.",
+        "property": "name"
+      },
+      {
+        "title": "Intengo",
+        "description": "Njengoba kufanele ifundeke: $14, kusuka ku-$30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Inothi",
+        "description": "Amagama amafushane ngemva kwegama, njengokuthi ayinanyama noma iyababa.",
+        "property": "note"
+      },
+      {
+        "title": "Kuthengisiwe konke",
+        "description": "Igcina indawo yayo ohlwini, idwetshwe phakathi.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

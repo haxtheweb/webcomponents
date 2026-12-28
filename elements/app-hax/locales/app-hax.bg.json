@@ -188,5 +188,7 @@
   "selectedOnSave": "Избрана, прилага се при запазване",
   "nothingAtAddressBefore": "Няма сайт или страница на",
   "nothingAtAddressAfter": ". Възможно е адресът да е сгрешен или сайтът да е архивиран. Вашите сайтове са по-долу.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Промяна на адреса на сайт…",
+  "changeASiteAddressName": "Промяна на адреса на сайт"
 }

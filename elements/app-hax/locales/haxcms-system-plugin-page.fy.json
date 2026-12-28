@@ -36,5 +36,9 @@
   "close": "Slute",
   "levelInfo": "Ynfo",
   "levelWarn": "Warskôging",
-  "levelError": "Flater"
+  "levelError": "Flater",
+  "leaveTitle": "Fuortgean mei net bewarre wizigingen?",
+  "leaveText": "Wat jo op dit skerm feroare hawwe, is net bewarre.",
+  "stay": "Bliuwe",
+  "discardAndLeave": "Wizigingen ferwerpe"
 }

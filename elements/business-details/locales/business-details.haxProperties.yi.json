@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "געשעפֿט־פּרטים",
+    "description": "שעהען, אַדרעס, טעלעפֿאָן און באַשטעל־לינק פֿון אַ קליין געשעפֿט. שטעלט עס איין מאָל אין פֿוס און עס ווײַזט זיך אויף יעדן בלאַט."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "נאָמען פֿון געשעפֿט",
+        "description": "דער נאָמען אויפֿן שילד.",
+        "property": "name"
+      },
+      {
+        "title": "סאָרט געשעפֿט",
+        "description": "זאָגט זוכמאַשינען וואָס עס איז.",
+        "options": {
+          "LocalBusiness": "אָרטיק געשעפֿט",
+          "Restaurant": "רעסטאָראַן",
+          "CafeOrCoffeeShop": "קאַפֿע אָדער קאַווע־הויז",
+          "Bakery": "בעקערײַ",
+          "BarOrPub": "באַר אָדער שענק",
+          "Store": "קראָם",
+          "HairSalon": "האָר־סאַלאָן אָדער שערער",
+          "AutoRepair": "אויטאָ־פֿאַרריכטונג",
+          "ExerciseGym": "גימנאַסטיק־זאַל אָדער סטודיע",
+          "HomeAndConstructionBusiness": "הויז־באַדינונגען",
+          "ProfessionalService": "פּראָפֿעסיאָנעלע באַדינונג"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "שעהען",
+        "description": "טעג, דערנאָך צײַטן, מיט אַ פּינטל־קאָמע צווישן די אײַנסן: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. ניצט אַ קאָמע פֿאַר צוויי עפֿענונגען אין איין טאָג.",
+        "property": "hours"
+      },
+      {
+        "title": "צײַט־זאָנע",
+        "description": "לויט וועלכן אָרט די שעהען ווערן געהאַלטן, למשל America/New_York. ווערט געניצט צו זאָגן צי עס איז איצט אָפֿן.",
+        "property": "timeZone"
+      },
+      {
+        "title": "טעלעפֿאָן",
+        "description": "געוויזן ווי געשריבן, און קלינגט אָן ווען מע דריקט.",
+        "property": "phone"
+      },
+      {
+        "title": "בליצפּאָסט",
+        "description": "אַן אַדרעס וווּהין מענטשן קענען שרײַבן.",
+        "property": "email"
+      },
+      {
+        "title": "גאַס־אַדרעס",
+        "description": "נומער און גאַס.",
+        "property": "street"
+      },
+      {
+        "title": "שטאָט",
+        "description": "שטעטל אָדער שטאָט.",
+        "property": "city"
+      },
+      {
+        "title": "שטאַט אָדער פּראָווינץ",
+        "description": "ווי מע שרײַבט עס אויף פּאָסט.",
+        "property": "region"
+      },
+      {
+        "title": "פּאָסטקאָד",
+        "description": "ZIP אָדער פּאָסטקאָד.",
+        "property": "postalCode"
+      },
+      {
+        "title": "לינק צו באַשטעלן אָדער רעזערווירן",
+        "description": "וווּ מענטשן באַשטעלן אָדער רעזערווירן.",
+        "property": "orderLink"
+      },
+      {
+        "title": "טעקסט אויפֿן באַשטעל־קנעפּל",
+        "description": "למשל „באַשטעלן אָנלײַן“ אָדער „רעזערווירן אַ טיש“.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "לינק צו רעצענזיעס",
+        "description": "וווּ מענטשן לייענען און לאָזן רעצענזיעס וועגן אײַך, למשל אײַער בלאַט אויף Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "רעצענזיעס־וועבזײַטל",
+        "description": "ווי מע רופֿט דאָס וועבזײַטל, למשל Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

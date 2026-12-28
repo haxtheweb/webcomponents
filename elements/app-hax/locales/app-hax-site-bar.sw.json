@@ -56,5 +56,7 @@
   "siteArchived": "Tovuti imehifadhiwa kwenye kumbukumbu: {title}",
   "restoreSiteTitle": "Rejesha {title}?",
   "restoreSiteMessage": "{title} inarudi kwenye tovuti zako hai.",
-  "restoreSiteConfirm": "Rejesha tovuti"
+  "restoreSiteConfirm": "Rejesha tovuti",
+  "changeAddress": "Badilisha anwani",
+  "siteAddressChanged": "Anwani imebadilishwa: {title}"
 }

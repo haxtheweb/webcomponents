@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Dettagli di l’impresa",
+    "description": "Orarii, indirizzu, telefonu è ligame di cumanda d’una piccula impresa. Mettitelu una volta in u pede di pagina è compare in tutte e pagine."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nome di l’impresa",
+        "description": "U nome nant’à l’insegna.",
+        "property": "name"
+      },
+      {
+        "title": "Tipu d’impresa",
+        "description": "Dice à i mutori di ricerca ciò chì hè.",
+        "options": {
+          "LocalBusiness": "Impresa lucale",
+          "Restaurant": "Risturante",
+          "CafeOrCoffeeShop": "Caffè",
+          "Bakery": "Panatteria",
+          "BarOrPub": "Bar o pub",
+          "Store": "Magazinu",
+          "HairSalon": "Perruccheru o barbieru",
+          "AutoRepair": "Garage",
+          "ExerciseGym": "Palestra o studiu",
+          "HomeAndConstructionBusiness": "Servizii per a casa",
+          "ProfessionalService": "Serviziu prufessiunale"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Orarii",
+        "description": "I ghjorni, po l’ore, cù un puntu è virgula trà l’entrate: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Aduprate una virgula per duie aperture in u listessu ghjornu.",
+        "property": "hours"
+      },
+      {
+        "title": "Fusu orariu",
+        "description": "U fusu di l’orarii, per esempiu America/New_York. Serve à dì s’è hè apertu avà.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefonu",
+        "description": "Mustratu cum’è scrittu, è chjama quandu si tocca.",
+        "property": "phone"
+      },
+      {
+        "title": "E-mail",
+        "description": "Un indirizzu induve a ghjente pò scrive.",
+        "property": "email"
+      },
+      {
+        "title": "Indirizzu",
+        "description": "Numeru è carrughju.",
+        "property": "street"
+      },
+      {
+        "title": "Cità",
+        "description": "Paese o cità.",
+        "property": "city"
+      },
+      {
+        "title": "Statu o pruvincia",
+        "description": "Cum’è si scrive nant’à a posta.",
+        "property": "region"
+      },
+      {
+        "title": "Codice pustale",
+        "description": "Codice ZIP o pustale.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Ligame di cumanda o di riservazione",
+        "description": "Induve si cumanda o si riserva.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Testu di u buttone di cumanda",
+        "description": "Per esempiu Cumandà in linea o Riservà una tavula.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Ligame di i pareri",
+        "description": "Induve a ghjente leghje è lascia pareri nant’à voi, cum’è a vostra pagina nant’à Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Situ di i pareri",
+        "description": "Cumu si chjama stu situ, per esempiu Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

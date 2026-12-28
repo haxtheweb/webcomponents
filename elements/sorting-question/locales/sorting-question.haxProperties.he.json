@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "שאלה",
-        "description": "כותרת השאלה."
+        "description": "כותרת השאלה.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "פריסה",
         "description": "רשימה: תשובות מוערמות בשורות. כרטיסי תמונה: שורת כרטיסים שגולשת לשורה הבאה, כל אחד עם התמונה שלו וכפתורי הזזה מוקדם יותר / מאוחר יותר.",
         "options": {
           "": "רשימה",
           "cards": "כרטיסי תמונה"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "תשובות",
-        "description": "סדר התשובות קובע את הרצף הנכון."
+        "description": "סדר התשובות קובע את הרצף הנכון.",
+        "properties": [
+          {
+            "title": "תשובה",
+            "property": "label"
+          },
+          {
+            "title": "תמונה",
+            "description": "תמונה שמוצגת עם התשובה הזו.",
+            "property": "image"
+          },
+          {
+            "title": "טקסט חלופי לתמונה",
+            "description": "טקסט חלופי לתמונה.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ניתן לכיווץ",
-        "description": "הצג שאלה זו כשורה שנפתחת ונסגרת. פתיחת שאלה אחת סוגרת את שאר השאלות הניתנות לכיווץ שלצדה."
+        "description": "הצג שאלה זו כשורה שנפתחת ונסגרת. פתיחת שאלה אחת סוגרת את שאר השאלות הניתנות לכיווץ שלצדה.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "התחל מכווץ",
-        "description": "כשניתן לכיווץ, השאלה תתחיל כשורה סגורה שמציגה רק את השאלה ואת הסטטוס שלה."
+        "description": "כשניתן לכיווץ, השאלה תתחיל כשורה סגורה שמציגה רק את השאלה ואת הסטטוס שלה.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "פורמט ציון",
-        "description": "OER Schema: פורמט הציון להערכה זו (למשל נקודות, אות, אחוז, השלמה)."
+        "description": "OER Schema: פורמט הציון להערכה זו (למשל נקודות, אות, אחוז, השלמה).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "מטרת למידה",
-        "description": "OER Schema: מטרת הלמידה המשויכת להערכה זו."
+        "description": "OER Schema: מטרת הלמידה המשויכת להערכה זו.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "שם הבוחן",
-        "description": "שם הבוחן המשמש לזיהוי ב-xAPI במערכות אנליטיקה."
+        "description": "שם הבוחן המשמש לזיהוי ב-xAPI במערכות אנליטיקה.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "קורס",
-        "description": "OER Schema: הקורס שעבורו מיועדת הערכה זו."
+        "description": "OER Schema: הקורס שעבורו מיועדת הערכה זו.",
+        "property": "forCourse"
       }
     ]
   }

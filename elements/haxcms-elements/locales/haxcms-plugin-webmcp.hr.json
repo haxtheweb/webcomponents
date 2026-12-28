@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "Agent na ovoj kartici traži da ovo učini na vašem web-mjestu.",
+  "webmcpDelete": "Ovo može izbrisati ili preurediti sadržaj.",
+  "webmcpAllow": "Dopusti jednom",
+  "webmcpRefuse": "Ne dopusti",
+  "webmcpMore": "i još {count}"
+}

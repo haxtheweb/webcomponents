@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Крыніца",
-        "description": "URL гэтага медыя."
+        "description": "URL гэтага медыя.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Загаловак",
-        "description": "Назва, што паказваецца пад відэа."
+        "description": "Назва, што паказваецца пад відэа.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Вокладка",
-        "description": "URL выявы вокладкі."
+        "description": "URL выявы вокладкі.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Схаваныя субтытры",
+        "description": "URL файла субтытраў. Каб дадаць іншыя мовы, ачысціце гэтае поле, выберыце відэа зноў і пералічыце ўсе файлы ў тэкставых дарожках.",
+        "property": "track"
+      },
+      {
         "title": "Тэкставыя дарожкі",
-        "description": "Субтытры, пераклад, апісанні і іншыя тэкставыя дарожкі для відэа."
+        "description": "Субтытры, пераклад, апісанні і іншыя тэкставыя дарожкі для відэа.",
+        "properties": [
+          {
+            "title": "Файл дарожкі",
+            "description": "URL файла дарожкі (фармат WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Метка",
+            "description": "Метка дарожкі (напр., 'Англійская', 'Іспанская', 'Аўдыяапісанне').",
+            "property": "label"
+          },
+          {
+            "title": "Код мовы",
+            "description": "Двухлітарны код мовы (напр., 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Тып дарожкі",
+            "description": "Тып тэкставай дарожкі.",
+            "options": {
+              "subtitles": "Субтытры (пераклад)",
+              "captions": "Субтытры",
+              "descriptions": "Апісанні",
+              "chapters": "Раздзелы",
+              "metadata": "Метаданыя"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Час пачатку",
-        "description": "Пачаць відэа з пэўнага моманту (у секундах)."
+        "description": "Пачаць відэа з пэўнага моманту (у секундах).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Час заканчэння",
-        "description": "Скончыць відэа ў пэўны момант (у секундах); патрабуе часу пачатку."
+        "description": "Скончыць відэа ў пэўны момант (у секундах); патрабуе часу пачатку.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Уключыць навучальны рэжым",
-        "description": "Адключае перамотку наперад і назад."
+        "description": "Адключае перамотку наперад і назад.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Прыбраць кнопку «Адкрыць на YouTube»",
-        "description": "Прыбірае кнопку для адкрыцця відэа на YouTube."
+        "description": "Прыбірае кнопку для адкрыцця відэа на YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Дадаць спасылку для абмену?",
-        "description": "Дае спасылку, каб падзяліцца відэа."
+        "description": "Дае спасылку, каб падзяліцца відэа.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Схаваць пазнакі часу",
-        "description": "Схаваць пазнакі часу ў транскрыпцыі."
+        "description": "Схаваць пазнакі часу ў транскрыпцыі.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Схаваць транскрыпцыю",
-        "description": "Хаваць транскрыпцыю па змаўчанні."
+        "description": "Хаваць транскрыпцыю па змаўчанні.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Дарожка аўдыяапісання",
-        "description": "URL дарожкі аўдыяапісання (файл MP3), якая агучвае візуальныя элементы."
+        "description": "URL дарожкі аўдыяапісання (файл MP3), якая агучвае візуальныя элементы.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Акцэнтны колер",
-        "description": "(састарэла) Выберыце акцэнтны колер прайгравальніка."
+        "description": "(састарэла) Выберыце акцэнтны колер прайгравальніка.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Паказвае, ці выкарыстоўваць CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Дазволіць фонавае прайграванне",
-        "description": "Працягваць прайграванне, калі ўкладка браўзера губляе фокус."
+        "description": "Працягваць прайграванне, калі ўкладка браўзера губляе фокус.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Цёмная тэма для транскрыпцыі",
-        "description": "Уключыць цёмную тэму для транскрыпцыі."
+        "description": "Уключыць цёмную тэму для транскрыпцыі.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Адключыць інтэрактыўнасць",
-        "description": "Адключыць інтэрактыўны рэжым, у якім транскрыпцыя клікабельная."
+        "description": "Адключыць інтэрактыўны рэжым, у якім транскрыпцыя клікабельная.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Мова",
-        "description": "Мова медыя."
+        "description": "Мова медыя.",
+        "property": "lang"
       }
     ]
   }

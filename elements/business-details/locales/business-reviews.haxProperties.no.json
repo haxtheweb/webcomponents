@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Omtaler av bedriften",
+    "description": "Hva kundene har sagt, side om side, med en lenke til alle omtalene dine. Følger blokken med bedriftsopplysninger."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Overskrift",
+        "description": "Vises over omtalene.",
+        "property": "heading"
+      }
+    ]
+  }
+}

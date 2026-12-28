@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Billede",
-        "description": "Billedet, deltagerne placerer etiketter på."
+        "description": "Billedet, deltagerne placerer etiketter på.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternativ tekst",
-        "description": "Beskriver billedet for personer, der ikke kan se det. Afslør ikke, hvor etiketterne skal placeres."
+        "description": "Beskriver billedet for personer, der ikke kan se det. Afslør ikke, hvor etiketterne skal placeres.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Billedtitel",
-        "description": "En kort synlig titel for billedet, vist over det."
+        "description": "En kort synlig titel for billedet, vist over det.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Spørgsmål",
-        "description": "Hvad deltagerne bliver bedt om at gøre med etiketterne."
+        "description": "Hvad deltagerne bliver bedt om at gøre med etiketterne.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etiketter og zoner",
-        "description": "Hvert punkt er en etiket, deltagerne kan placere. Giv en etiket et zonenavn for at sætte dens zone på billedet; en etiket uden zonenavn er en ekstra, der ikke hører nogen steder. Zonetal er procenter af billedet."
+        "description": "Hvert punkt er en etiket, deltagerne kan placere. Giv en etiket et zonenavn for at sætte dens zone på billedet; en etiket uden zonenavn er en ekstra, der ikke hører nogen steder. Zonetal er procenter af billedet.",
+        "properties": [
+          {
+            "title": "Etiket",
+            "description": "Teksten, som de lærende placerer.",
+            "property": "label"
+          },
+          {
+            "title": "Zonens navn",
+            "description": "Det, skærmlæsere kalder denne etikets zone, f.eks. Øverste bånd. Beskriv, hvor den er, ikke hvad der skal placeres der. Lad feltet stå tomt for en ekstra etiket.",
+            "property": "zone"
+          },
+          {
+            "title": "Venstre (%)",
+            "description": "Zonens afstand fra billedets venstre kant.",
+            "property": "x"
+          },
+          {
+            "title": "Top (%)",
+            "description": "Zonens afstand fra billedets øverste kant.",
+            "property": "y"
+          },
+          {
+            "title": "Bredde (%)",
+            "description": "Zonens bredde.",
+            "property": "width"
+          },
+          {
+            "title": "Højde (%)",
+            "description": "Zonens højde.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Billedtekst",
-        "description": "Valgfri billedtekst vist under billedet."
+        "description": "Valgfri billedtekst vist under billedet.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Forsøg",
-        "description": "Hvor mange gange en deltager kan tjekke. 0 betyder ubegrænset."
+        "description": "Hvor mange gange en deltager kan tjekke. 0 betyder ubegrænset.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Bland etiketter",
-        "description": "Vis etiketterne i en ny rækkefølge ved hvert besøg."
+        "description": "Vis etiketterne i en ny rækkefølge ved hvert besøg.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Sammenklappelig",
-        "description": "Vis dette spørgsmål som en række, der åbner og lukker. Når ét åbnes, lukkes de andre sammenklappelige spørgsmål ved siden af."
+        "description": "Vis dette spørgsmål som en række, der åbner og lukker. Når ét åbnes, lukkes de andre sammenklappelige spørgsmål ved siden af.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Start sammenklappet",
-        "description": "Når det er sammenklappeligt, startes det som en lukket række, der kun viser spørgsmålet og dets status."
+        "description": "Når det er sammenklappeligt, startes det som en lukket række, der kun viser spørgsmålet og dets status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bedømmelsesformat",
-        "description": "OER Schema: bedømmelsesformat for denne opgave (f.eks. point, bogstavkarakter, procent, gennemførelse)."
+        "description": "OER Schema: bedømmelsesformat for denne opgave (f.eks. point, bogstavkarakter, procent, gennemførelse).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Læringsmål",
-        "description": "OER Schema: læringsmål knyttet til denne opgave."
+        "description": "OER Schema: læringsmål knyttet til denne opgave.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Quizzens navn",
-        "description": "Quiznavn, der bruges til xAPI-identifikation i analysesystemer."
+        "description": "Quiznavn, der bruges til xAPI-identifikation i analysesystemer.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: det kursus, denne opgave er beregnet til."
+        "description": "OER Schema: det kursus, denne opgave er beregnet til.",
+        "property": "forCourse"
       }
     ]
   }

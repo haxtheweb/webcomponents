@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Tanong",
-        "description": "Tanong na sasagutin ng mga user."
+        "description": "Tanong na sasagutin ng mga user.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Mga Posibleng Sagot"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Pangalan ng quiz",
-        "description": "Pangalan ng quiz na ipinapasa para gamitin sa mga environment na pinapatakbo ng xAPI upang matukoy ang item na ito"
+        "title": "Mga Posibleng Sagot",
+        "properties": [
+          {
+            "title": "Sagot",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Natitiklop",
-        "description": "Ipakita ang tanong na ito bilang hilera na bumubukas at sumasara. Kapag may binuksan, magsasara ang iba pang natitiklop na tanong sa tabi nito."
-      },
-      {
-        "property": "collapsed",
-        "title": "Magsimulang nakatiklop",
-        "description": "Kapag natitiklop, magsimula bilang saradong hilera na nagpapakita lamang ng tanong at ng katayuan nito."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Itago ang mga sagot sa pahina",
-        "description": "Pang-praktis lamang. Sine-save ang bawat sagot bilang hash para wala ito sa source ng pahina. Maaari pa ring hulaan ng mga mag-aaral ang mga sagot mula sa maliit na hanay, kaya huwag itong gamitin kailanman para sa gawaing may grado. Lumalabas bilang mga tuldok sa editor ang mga naka-save na sagot; mag-type ng bagong sagot para palitan ang isa."
+        "description": "Pang-praktis lamang. Sine-save ang bawat sagot bilang hash para wala ito sa source ng pahina. Maaari pa ring hulaan ng mga mag-aaral ang mga sagot mula sa maliit na hanay, kaya huwag itong gamitin kailanman para sa gawaing may grado. Lumalabas bilang mga tuldok sa editor ang mga naka-save na sagot; mag-type ng bagong sagot para palitan ang isa.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Natitiklop",
+        "description": "Ipakita ang tanong na ito bilang hilera na bumubukas at sumasara. Kapag may binuksan, magsasara ang iba pang natitiklop na tanong sa tabi nito.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Magsimulang nakatiklop",
+        "description": "Kapag natitiklop, magsimula bilang saradong hilera na nagpapakita lamang ng tanong at ng katayuan nito.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Pangalan ng quiz",
+        "description": "Pangalan ng quiz na ipinapasa para gamitin sa mga environment na pinapatakbo ng xAPI upang matukoy ang item na ito",
+        "property": "quizName"
       }
     ]
   }

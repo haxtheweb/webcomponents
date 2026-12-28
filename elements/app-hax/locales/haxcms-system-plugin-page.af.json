@@ -36,5 +36,9 @@
   "close": "Maak toe",
   "levelInfo": "Inligting",
   "levelWarn": "Waarskuwing",
-  "levelError": "Fout"
+  "levelError": "Fout",
+  "leaveTitle": "Vertrek met ongestoorde veranderinge?",
+  "leaveText": "Wat jy op hierdie skerm verander het, is nie gestoor nie.",
+  "stay": "Bly",
+  "discardAndLeave": "Gooi veranderinge weg"
 }

@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Titill",
-        "description": "Titillinn eða spurningin sem sýnd er fyrir ofan krossgátuna."
+        "description": "Titillinn eða spurningin sem sýnd er fyrir ofan krossgátuna.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Orð",
-        "description": "Hvert orð og vísbending þess. Netið er búið til úr þessum lista: lengsta orðið er sett fyrst og hin krossa það á sameiginlegum stöfum."
+        "description": "Hvert orð og vísbending þess. Netið er búið til úr þessum lista: lengsta orðið er sett fyrst og hin krossa það á sameiginlegum stöfum.",
+        "properties": [
+          {
+            "title": "Orð",
+            "description": "Svarið. Bilum og greinarmerkjum er sleppt í rúðunetinu.",
+            "property": "label"
+          },
+          {
+            "title": "Vísbending",
+            "description": "Það sem nemendur lesa til að finna orðið.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Tilraunir",
-        "description": "Hversu oft nemandi getur athugað. 0 þýðir ótakmarkað."
+        "description": "Hversu oft nemandi getur athugað. 0 þýðir ótakmarkað.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Áherslulitur",
-        "description": "Valfrjáls litur fyrir haus-merkið, virka orðið og aðgerðahnappana."
+        "description": "Valfrjáls litur fyrir haus-merkið, virka orðið og aðgerðahnappana.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Fellanlegt",
-        "description": "Sýna þessa krossgátu sem röð sem opnast og lokast. Að opna eina lokar hinum fellanlegu spurningunum við hliðina."
+        "description": "Sýna þessa krossgátu sem röð sem opnast og lokast. Að opna eina lokar hinum fellanlegu spurningunum við hliðina.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Byrja samanfellt",
-        "description": "Þegar fellanlegt, byrja sem lokuð röð sem sýnir aðeins titilinn og stöðu hans."
+        "description": "Þegar fellanlegt, byrja sem lokuð röð sem sýnir aðeins titilinn og stöðu hans.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Einkunnasnið",
-        "description": "OER Schema: einkunnasnið fyrir þetta námsmat (t.d. stig, bókstafur, prósenta, lokið)."
+        "description": "OER Schema: einkunnasnið fyrir þetta námsmat (t.d. stig, bókstafur, prósenta, lokið).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Hæfniviðmið",
-        "description": "OER Schema: hæfniviðmið tengt þessu námsmati."
+        "description": "OER Schema: hæfniviðmið tengt þessu námsmati.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Heiti prófsins",
-        "description": "Heiti prófs notað til xAPI-auðkenningar í greiningarkerfum."
+        "description": "Heiti prófs notað til xAPI-auðkenningar í greiningarkerfum.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Námskeið",
-        "description": "OER Schema: námskeiðið sem þetta námsmat er ætlað fyrir."
+        "description": "OER Schema: námskeiðið sem þetta námsmat er ætlað fyrir.",
+        "property": "forCourse"
       }
     ]
   }

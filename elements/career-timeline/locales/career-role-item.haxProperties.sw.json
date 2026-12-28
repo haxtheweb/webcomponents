@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Kichwa"
+        "title": "Kichwa",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Tarehe ya Kuanza"
+        "title": "Tarehe ya Kuanza",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Tarehe ya Kumaliza (Hiari)"
+        "title": "Tarehe ya Kumaliza (Hiari)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Ujuzi Unaohusiana",
-        "description": "Chagua kitufe cha + ili kuanza kuongeza ujuzi"
+        "description": "Chagua kitufe cha + ili kuanza kuongeza ujuzi",
+        "properties": [
+          {
+            "title": "Ujuzi",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

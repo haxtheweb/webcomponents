@@ -37,6 +37,7 @@
   "schema": "Schemacontracten",
   "rel": "Relaties",
   "dragHint": "Sleep om te verschuiven · knijp of Ctrl + scroll om te zoomen",
+  "tileKeys": "Met de pijltjestoetsen ga je van tegel naar tegel",
   "prerelease": "Voorlopige release",
   "planned": "Gepland",
   "gap": "Hiaat",

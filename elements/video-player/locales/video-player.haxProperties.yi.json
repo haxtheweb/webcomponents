@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "מקור",
-        "description": "URL פֿאַר דער מעדיע."
+        "description": "URL פֿאַר דער מעדיע.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "טיטל",
-        "description": "טיטל געוויזן אונטערן ווידעאָ."
+        "description": "טיטל געוויזן אונטערן ווידעאָ.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "פּלאַקאַט־בילד",
-        "description": "URL פֿונעם פּלאַקאַט־בילד."
+        "description": "URL פֿונעם פּלאַקאַט־בילד.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "פֿאַרמאַכטע אונטערטיטלען",
+        "description": "דער URL פֿון דער אונטערטיטל־טעקע. כּדי צוצולייגן מער שפּראַכן, מעקט עס אויס, קלײַבט ווידער אויס דעם ווידעאָ און שרײַבט אָן יעדע טעקע אין „טעקסט־שפּורן“.",
+        "property": "track"
+      },
+      {
         "title": "טעקסט־שפּורן",
-        "description": "אונטערשריפֿטן, איבערזעצונגען, באַשרײַבונגען און אַנדערע טעקסט־שפּורן פֿאַרן ווידעאָ."
+        "description": "אונטערשריפֿטן, איבערזעצונגען, באַשרײַבונגען און אַנדערע טעקסט־שפּורן פֿאַרן ווידעאָ.",
+        "properties": [
+          {
+            "title": "שפּור־טעקע",
+            "description": "URL פֿון דער שפּור־טעקע (WebVTT פֿאָרמאַט).",
+            "property": "src"
+          },
+          {
+            "title": "עטיקעט",
+            "description": "עטיקעט פֿאַר דער שפּור (למשל 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "שפּראַך־קאָד",
+            "description": "צוויי־אותיותדיקער שפּראַך־קאָד (למשל 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "שפּור־סאָרט",
+            "description": "דער סאָרט טעקסט־שפּור.",
+            "options": {
+              "subtitles": "איבערזעצונג־אונטערטיטלען",
+              "captions": "אונטערטיטלען",
+              "descriptions": "באַשרײַבונגען",
+              "chapters": "קאַפּיטלען",
+              "metadata": "מעטאַדאַטן"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "אָנהייב־צײַט",
-        "description": "הייב אָן דעם ווידעאָ בײַ אַ באַשטימטער צײַט (סעקונדעס)."
+        "description": "הייב אָן דעם ווידעאָ בײַ אַ באַשטימטער צײַט (סעקונדעס).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "סוף־צײַט",
-        "description": "ענדיק דעם ווידעאָ בײַ אַ באַשטימטער צײַט (סעקונדעס), פֿאָדערט אַן אָנהייב־צײַט."
+        "description": "ענדיק דעם ווידעאָ בײַ אַ באַשטימטער צײַט (סעקונדעס), פֿאָדערט אַן אָנהייב־צײַט.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "אַקטיוויר לערן־מאָדוס",
-        "description": "דעאַקטיווירט פֿאָרויס־ און צוריקשפּולן."
+        "description": "דעאַקטיווירט פֿאָרויס־ און צוריקשפּולן.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "נעם אַוועק דאָס קנעפּל עפֿענען אויף YouTube",
-        "description": "נעמט אַוועק דאָס קנעפּל צו עפֿענען דעם ווידעאָ אויף YouTube."
+        "description": "נעמט אַוועק דאָס קנעפּל צו עפֿענען דעם ווידעאָ אויף YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "אַרײַננעמען אַ טייל־לינק?",
-        "description": "גיט אַ לינק צו טיילן דעם ווידעאָ."
+        "description": "גיט אַ לינק צו טיילן דעם ווידעאָ.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "באַהאַלט צײַט־שטעמפּלען",
-        "description": "באַהאַלט די צײַט־שטעמפּלען אויפֿן טראַנסקריפּט."
+        "description": "באַהאַלט די צײַט־שטעמפּלען אויפֿן טראַנסקריפּט.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "באַהאַלט דעם טראַנסקריפּט",
-        "description": "באַהאַלט דעם טראַנסקריפּט פֿון פֿאַרויס."
+        "description": "באַהאַלט דעם טראַנסקריפּט פֿון פֿאַרויס.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "אױדיאָ־באַשרײַבונג־שפּור",
-        "description": "URL צו אַן אױדיאָ־באַשרײַבונג־שפּור (MP3 טעקע) וואָס דערציילט וועגן די וויזועלע עלעמענטן."
+        "description": "URL צו אַן אױדיאָ־באַשרײַבונג־שפּור (MP3 טעקע) וואָס דערציילט וועגן די וויזועלע עלעמענטן.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "אַקצענט־קאָליר",
-        "description": "(פֿאַרעלטערט) קלײַב דעם אַקצענט־קאָליר פֿאַרן שפּילער."
+        "description": "(פֿאַרעלטערט) קלײַב דעם אַקצענט־קאָליר פֿאַרן שפּילער.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "ווײַזט צי צו באַניצן CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "דערלויב שפּילן אין הינטערגרונט",
-        "description": "שפּיל ווײַטער ווען דער בלעטערער־טאַב פֿאַרלירט פֿאָקוס."
+        "description": "שפּיל ווײַטער ווען דער בלעטערער־טאַב פֿאַרלירט פֿאָקוס.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "טונקעלע טעמע פֿאַרן טראַנסקריפּט",
-        "description": "אַקטיוויר די טונקעלע טעמע פֿאַרן טראַנסקריפּט."
+        "description": "אַקטיוויר די טונקעלע טעמע פֿאַרן טראַנסקריפּט.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "דעאַקטיוויר אינטעראַקטיוו",
-        "description": "דעאַקטיוויר דעם אינטעראַקטיוון מאָדוס וואָס מאַכט דעם טראַנסקריפּט קליקבאַר."
+        "description": "דעאַקטיוויר דעם אינטעראַקטיוון מאָדוס וואָס מאַכט דעם טראַנסקריפּט קליקבאַר.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "שפּראַך",
-        "description": "שפּראַך פֿון דער מעדיע."
+        "description": "שפּראַך פֿון דער מעדיע.",
+        "property": "lang"
       }
     ]
   }

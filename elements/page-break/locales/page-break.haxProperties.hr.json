@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Naslov",
-        "description": "Naslov prikazan u temi i kao prvi naslov."
+        "description": "Naslov prikazan u temi i kao prvi naslov.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Vrsta",
         "description": "Vizualna oznaka konteksta stranice.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Istraživanje",
           "watch": "Gledajte",
           "write": "Pišite"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Oznake",
-        "description": "Popis oznaka odvojenih zarezima."
+        "description": "Popis oznaka odvojenih zarezima.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL poveznice",
-        "description": "URL preusmjeravanja prikazan umjesto sadržaja stranice."
+        "description": "URL preusmjeravanja prikazan umjesto sadržaja stranice.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Cilj poveznice",
         "description": "Otvori poveznice u istom ili novom prozoru.",
         "options": {
           "_self": "Isti prozor",
           "_blank": "Novi prozor"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Objavljeno",
-        "description": "Posjetitelji vide samo objavljene stranice. Poništavanjem objave ova se stranica i sve stranice ispod nje skrivaju od posjetitelja, uključujući i u izbornicima; prijavljeni urednici i dalje je vide."
+        "description": "Posjetitelji vide samo objavljene stranice. Poništavanjem objave ova se stranica i sve stranice ispod nje skrivaju od posjetitelja, uključujući i u izbornicima; prijavljeni urednici i dalje je vide.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Sakrij u izborniku",
-        "description": "Izostavi ovu stranicu iz izbornika i navigacije. Za razliku od poništavanja objave, stranica ostaje javna i otvara se svakome tko ima njezin URL."
+        "description": "Izostavi ovu stranicu iz izbornika i navigacije. Za razliku od poništavanja objave, stranica ostaje javna i otvara se svakome tko ima njezin URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Zaključaj stranicu",
-        "description": "Spriječi promjene ove stranice (sadržaj, status objave, brisanje) dok se ne otključa. Ne mijenja tko je može vidjeti."
+        "description": "Spriječi promjene ove stranice (sadržaj, status objave, brisanje) dok se ne otključa. Ne mijenja tko je može vidjeti.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Nadjačaj automatski slug",
-        "description": "Zaštiti slug od automatskih ažuriranja na temelju naslova ili nadređene stranice."
+        "description": "Zaštiti slug od automatskih ažuriranja na temelju naslova ili nadređene stranice.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Putanja",
-        "description": "URL slug ove stranice."
+        "description": "URL slug ove stranice.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Opis",
-        "description": "Opis koji se koristi u zbirkama i optimizaciji za tražilice."
+        "description": "Opis koji se koristi u zbirkama i optimizaciji za tražilice.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Mediji",
-        "description": "Mediji koji predstavljaju stranicu, koriste se u nekim temama i prikazima."
+        "description": "Mediji koji predstavljaju stranicu, koriste se u nekim temama i prikazima.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Sakrij naslov stranice",
-        "description": "Naslov stranice prikazuje se prema zadanim postavkama. Sakrijte ga kada stranica počinje vlastitim naslovom, poput hero bloka."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ikona povezana s ovom stranicom na web-mjestu."
-      },
-      {
-        "property": "accentColor",
-        "title": "Naglasna boja",
-        "description": "Boja povezana s ovom stranicom na web-mjestu."
-      },
-      {
-        "property": "noderefs",
-        "title": "Povezani sadržaj",
-        "description": "Stranice povezane s ovom stranicom."
-      },
-      {
-        "property": "parent",
-        "title": "Nadređena stranica",
-        "description": "Putanja nadređene stranice."
-      },
-      {
-        "property": "imageFraming",
         "title": "Kadriranje bannera",
-        "description": "Kako se medij smješta u banner teme pri svakoj veličini zaslona, u temama koje ga prikazuju kao banner."
+        "description": "Kako se medij smješta u banner teme pri svakoj veličini zaslona, u temama koje ga prikazuju kao banner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Sakrij naslov stranice",
+        "description": "Naslov stranice prikazuje se prema zadanim postavkama. Sakrijte ga kada stranica počinje vlastitim naslovom, poput hero bloka.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikona",
+        "description": "Ikona povezana s ovom stranicom na web-mjestu.",
+        "property": "icon"
+      },
+      {
+        "title": "Naglasna boja",
+        "description": "Boja povezana s ovom stranicom na web-mjestu.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Povezani sadržaj",
+        "description": "Stranice povezane s ovom stranicom.",
+        "properties": [
+          {
+            "title": "Stranica",
+            "description": "Povezana stranica.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Vrsta entiteta",
         "description": "Zadano je stranica, osim ako nije drukčije postavljeno.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomija",
           "taxonomyTerm": "Pojam taksonomije",
           "region": "Regija"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Tema stranice",
-        "description": "Nadjačaj temu samo za ovu stranicu."
+        "description": "Nadjačaj temu samo za ovu stranicu.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autor",
-        "description": "Korisničko ime osobe koja je zadnja izmijenila ovu stranicu."
-      },
-      {
-        "property": "description",
-        "title": "Opis",
-        "description": "Opis koji se koristi u zbirkama i za optimizaciju za tražilice."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ikona povezana s ovom stranicom na web-mjestu."
-      },
-      {
-        "property": "accentColor",
-        "title": "Boja isticanja",
-        "description": "Boja povezana s ovom stranicom na web-mjestu."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Sakrij u izborniku",
-        "description": "Sakrij ovu stranicu iz izbornika, a zadrži njezin URL."
-      },
-      {
-        "property": "order",
-        "title": "Redoslijed",
-        "description": "Redoslijed u odnosu na susjedne stranice."
+        "description": "Korisničko ime osobe koja je zadnja izmijenila ovu stranicu.",
+        "property": "author"
       }
     ]
   }

@@ -1,0 +1,11 @@
+{
+  "noScans": "Belum ada pemindaian tersimpan. Pindai seluruh situs untuk menyimpan yang pertama.",
+  "oneScan": "Pemindaian pertama disimpan {date}. Perubahan tampil setelah pemindaian di hari lain.",
+  "since": "sejak {date}",
+  "noChange": "Tidak ada perubahan",
+  "better": "lebih baik",
+  "worse": "lebih buruk",
+  "table": "Semua pemindaian tersimpan",
+  "tableRecent": "{n} pemindaian tersimpan terakhir",
+  "date": "Tanggal"
+}

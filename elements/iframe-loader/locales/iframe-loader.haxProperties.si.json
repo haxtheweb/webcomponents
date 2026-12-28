@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "සම්පත් URL",
-        "description": "කාවැද්දීමට අවශ්‍ය වෙබ් පිටුවේ ලිපිනය."
+        "description": "කාවැද්දීමට අවශ්‍ය වෙබ් පිටුවේ ලිපිනය.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "උස",
-        "description": "කාවැද්දූ පිටුවේ උස."
+        "description": "කාවැද්දූ පිටුවේ උස.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "පළල",
-        "description": "කාවැද්දූ පිටුවේ පළල."
+        "description": "කාවැද්දූ පිටුවේ පළල.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Lab සැපයුම්කරුගේ ගොනුව",
+        "description": "බ්‍රවුසර lab එකක් සඳහා: සැපයුම්කරුගේ ගොනුව, /.well-known/lab-supplier.json වලින් අවසන් වන ලිපිනයක්. පසුව එකක් තේරීමට කොටසේ ඇති lab පරීක්ෂා කරන්න භාවිත කරන්න. ඉගෙනුම්ලාභීන් lab එකට අවශ්‍ය දේ දැක ඔවුන්ම එය ආරම්භ කරයි.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "ඔබ කොටසේ lab එකක් තෝරන විට පිරවේ.",
+        "property": "lab"
+      },
+      {
+        "title": "Lab අනුවාදය",
+        "description": "lab එක එක් අනුවාදයක තබන්න, උදා: 1.2.0. වත්මන් අනුවාදය සඳහා හිස්ව තබන්න.",
+        "property": "version"
+      },
+      {
         "title": "පෝරම වලට ඉඩ දෙන්න",
-        "description": "කාවැද්දූ පිටුවට පෝරම ඉදිරිපත් කිරීමට ඉඩ දෙන්න."
+        "description": "කාවැද්දූ පිටුවට පෝරම ඉදිරිපත් කිරීමට ඉඩ දෙන්න.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "උත්පතන වලට ඉඩ දෙන්න",
-        "description": "කාවැද්දූ පිටුවට උත්පතන සහ නව ටැබ් විවෘත කිරීමට ඉඩ දෙන්න."
+        "description": "කාවැද්දූ පිටුවට උත්පතන සහ නව ටැබ් විවෘත කිරීමට ඉඩ දෙන්න.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "සංවාද කවුළු වලට ඉඩ දෙන්න",
-        "description": "කාවැද්දූ පිටුවට අනතුරු ඇඟවීම්, තහවුරු කිරීම් සහ මුද්‍රණ සංවාද කවුළු පෙන්වීමට ඉඩ දෙන්න."
+        "description": "කාවැද්දූ පිටුවට අනතුරු ඇඟවීම්, තහවුරු කිරීම් සහ මුද්‍රණ සංවාද කවුළු පෙන්වීමට ඉඩ දෙන්න.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "බාගැනීම් වලට ඉඩ දෙන්න",
-        "description": "කාවැද්දූ පිටුවට ගොනු බාගැනීමට ඉඩ දෙන්න."
+        "description": "කාවැද්දූ පිටුවට ගොනු බාගැනීමට ඉඩ දෙන්න.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "මෙම පරිගණකයේ යෙදුම් වලට ඉඩ දෙන්න",
-        "description": "දේශීය AI වැනි, අමුත්තාගේම පරිගණකයේ හෝ ජාලයේ යෙදුම් වෙත ළඟා වීමට ඉල්ලීමට කාවැද්දූ පිටුවට ඉඩ දෙන්න. බ්‍රවුසරය මුලින්ම අමුත්තාගෙන් අසයි."
+        "description": "දේශීය AI වැනි, අමුත්තාගේම පරිගණකයේ හෝ ජාලයේ යෙදුම් වෙත ළඟා වීමට ඉල්ලීමට කාවැද්දූ පිටුවට ඉඩ දෙන්න. බ්‍රවුසරය මුලින්ම අමුත්තාගෙන් අසයි.",
+        "property": "localNetwork"
       }
     ]
   }

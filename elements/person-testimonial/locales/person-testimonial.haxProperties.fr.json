@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Image",
-        "description": "Ajouter une image au témoignage."
+        "description": "Ajouter une image au témoignage.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Nom complet",
-        "description": "Nom de la personne qui témoigne."
+        "description": "Nom de la personne qui témoigne.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Poste ou fonction",
-        "description": "Poste ou fonction de la personne."
+        "description": "Poste ou fonction de la personne.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citation",
-        "description": "Citation de l'auteur du témoignage."
+        "description": "Citation de l'auteur du témoignage.",
+        "slot": ""
+      },
+      {
+        "title": "Étoiles",
+        "description": "Étoiles attribuées par la personne, de 1 à 5. Laissez vide pour n’en afficher aucune.",
+        "property": "rating"
+      },
+      {
+        "title": "Provenance",
+        "description": "Le site ou le journal d’où vient la citation.",
+        "property": "source"
+      },
+      {
+        "title": "Lien vers l’original",
+        "description": "Adresse où la citation a été publiée à l’origine.",
+        "property": "link"
       }
     ]
   }

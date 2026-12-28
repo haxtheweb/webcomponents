@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Sernav",
-        "description": "Navê lîsteyê. Wekî etîketa koma qutiyên nîşankirinê bi deng tê xwendin."
+        "description": "Navê lîsteyê. Wekî etîketa koma qutiyên nîşankirinê bi deng tê xwendin.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Hêman",
-        "description": "Her hêman qutiyeke nîşankirinê ye. Hêmanên nîşankirî an neçalak ji aliyê xwîneran ve nayên guhertin."
+        "description": "Her hêman qutiyeke nîşankirinê ye. Hêmanên nîşankirî an neçalak ji aliyê xwîneran ve nayên guhertin.",
+        "properties": [
+          {
+            "title": "Etîket",
+            "property": "label"
+          },
+          {
+            "title": "Jixwe nîşankirî ye",
+            "description": "Wekî qediyayî û kilîtkirî tê nîşandan.",
+            "property": "checked"
+          },
+          {
+            "title": "Neçalak",
+            "description": "Tê nîşandan lê xwîner nikarin biguherînin.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Bi hejmar",
-        "description": "Li şûna lîsteya bi xal lîsteyeke bi hejmar nîşan bide."
+        "description": "Li şûna lîsteya bi xal lîsteyeke bi hejmar nîşan bide.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Rewş",
         "description": "Rengan li gorî stop-note diguherîne.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Pejirandin",
           "warning": "Hişyarî",
           "stop": "Rawestîne"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID-ya hilanînê",
-        "description": "ID-ya yekta ku ji bo bîranîna pêşveçûna xwîner li ser cîhaza wî tê bikaranîn. Bi xweber tê çêkirin; tenê biguherîne da ku pêşveçûnê di navbera lîsteyan de parve bikî an ji nû ve dest pê bikî."
+        "description": "ID-ya yekta ku ji bo bîranîna pêşveçûna xwîner li ser cîhaza wî tê bikaranîn. Bi xweber tê çêkirin; tenê biguherîne da ku pêşveçûnê di navbera lîsteyan de parve bikî an ji nû ve dest pê bikî.",
+        "property": "storageId"
       }
     ]
   }

@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Yrityksen tiedot",
+    "description": "Pienyrityksen aukioloajat, osoite, puhelin ja tilauslinkki. Sijoita kerran alatunnisteeseen, niin se näkyy joka sivulla."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Yrityksen nimi",
+        "description": "Nimi kyltissä.",
+        "property": "name"
+      },
+      {
+        "title": "Yrityksen tyyppi",
+        "description": "Kertoo hakukoneille, mikä yritys on.",
+        "options": {
+          "LocalBusiness": "Paikallinen yritys",
+          "Restaurant": "Ravintola",
+          "CafeOrCoffeeShop": "Kahvila",
+          "Bakery": "Leipomo",
+          "BarOrPub": "Baari tai pubi",
+          "Store": "Kauppa",
+          "HairSalon": "Kampaamo tai parturi",
+          "AutoRepair": "Autokorjaamo",
+          "ExerciseGym": "Kuntosali tai studio",
+          "HomeAndConstructionBusiness": "Kodin palvelut",
+          "ProfessionalService": "Asiantuntijapalvelu"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Aukioloajat",
+        "description": "Päivät ja sitten ajat, merkintöjen välissä puolipiste: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Käytä pilkkua, jos avaudutaan kahdesti päivässä.",
+        "property": "hours"
+      },
+      {
+        "title": "Aikavyöhyke",
+        "description": "Aikavyöhyke, jonka mukaan aukioloajat ilmoitetaan, esim. America/New_York. Käytetään kertomaan, onko nyt avoinna.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Puhelin",
+        "description": "Näytetään kirjoitetussa muodossa, ja napautus soittaa numeroon.",
+        "property": "phone"
+      },
+      {
+        "title": "Sähköposti",
+        "description": "Osoite, johon voi kirjoittaa.",
+        "property": "email"
+      },
+      {
+        "title": "Katuosoite",
+        "description": "Katu ja numero.",
+        "property": "street"
+      },
+      {
+        "title": "Kaupunki",
+        "description": "Paikkakunta tai kaupunki.",
+        "property": "city"
+      },
+      {
+        "title": "Osavaltio tai maakunta",
+        "description": "Kuten postiosoitteessa.",
+        "property": "region"
+      },
+      {
+        "title": "Postinumero",
+        "description": "Postinumero.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Tilaus- tai varauslinkki",
+        "description": "Missä tilaukset tai varaukset tehdään.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Tilauspainikkeen teksti",
+        "description": "Esimerkiksi Tilaa verkossa tai Varaa pöytä.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Arvostelujen linkki",
+        "description": "Missä sinusta luetaan ja kirjoitetaan arvosteluja, esim. sivusi Googlessa.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Arvostelupalvelu",
+        "description": "Palvelun nimi, esim. Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

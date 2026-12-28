@@ -56,8 +56,19 @@
   "folderFlagged": "Kontrol bike",
   "folderFlaggedLabel": "rûpelên ne di peldankeke binavkirî de",
   "noFolders": "Hîn rûpel ji bo komkirinê tune ne.",
-  "laterTitle": "Paşê, bi dabînkerekî têgihiştinan li aliyê serverê",
-  "laterHistory": "Encamên tomarkirî û dîrok",
-  "laterSchedule": "Venêrînên plankirî",
-  "laterCli": "Heman rapor ji rêza fermanê"
+  "laterTitle": "Paşê",
+  "laterHistory": "Skanên berê",
+  "laterSchedule": "Bi xwe dîsa skankirin",
+  "laterCli": "Heman rapor ji rêza fermanê",
+  "needsServer": "Pêdiviya wê bi serverê heye",
+  "pastScans": "Skanên berê",
+  "pastScansHint": "Tevahiya her skaneke tevahiya malperê, rojê yek",
+  "measureScore": "Tenduristiya malperê",
+  "measureFix": "Kontrola rûpelan: yên ku werin sererastkirin",
+  "rescanLabel": "Dîsa skan bike",
+  "rescanHelp": "Dema kesek vê malperê ji bo guhertinê veke û skana dawî ev qas kevn be, li paşperdeyê dixebite.",
+  "rescanOff": "Tenê dema ez bixwazim",
+  "rescanDay": "Piştî rojekê",
+  "rescanWeek": "Piştî hefteyekê",
+  "rescanMonth": "Piştî 30 rojan"
 }

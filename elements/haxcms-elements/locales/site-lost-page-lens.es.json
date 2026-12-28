@@ -13,5 +13,10 @@
   "sendHelpSite": "Abre una nueva incidencia en el repositorio de este sitio. Puedes revisarla antes de enviarla.",
   "sendHelpHax": "Abre una nueva incidencia en haxtheweb/issues. Puedes revisarla antes de enviarla.",
   "already": "¿Ya se informó?",
-  "picked": "Elegido: {what}"
+  "picked": "Elegido: {what}",
+  "move": "Mover este panel",
+  "moveHelp": "Arrastra para mover. Las flechas también lo mueven; Inicio lo devuelve a su sitio.",
+  "collapse": "Contraer este panel",
+  "expand": "Expandir este panel",
+  "lensesOff": "Las lentes están desactivadas, así que la página funciona como siempre. Activa las lentes para elegir partes de la página."
 }

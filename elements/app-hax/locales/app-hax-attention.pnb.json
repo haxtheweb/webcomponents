@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "سائٹ دا ڈاؤن لوڈ رُک گیا",
   "jobProgress": "{title}: پیش رفت",
   "nothingShownHidden": "کسے شے نوں تہاڈے دھیان دی لوڑ نہیں ({count} لُکے ہوئے)",
-  "onlyNews": "کسے شے نوں تہاڈے دھیان دی لوڑ نہیں۔ نواں کیہ اے وچ نویاں: {count}"
+  "onlyNews": "کسے شے نوں تہاڈے دھیان دی لوڑ نہیں۔ نواں کیہ اے وچ نویاں: {count}",
+  "stalePages": "{count} صفحے {days} دناں توں محفوظ نہیں کیتے گئے",
+  "stalePagesOne": "1 صفحہ {days} دناں توں محفوظ نہیں کیتا گیا",
+  "brokenLinks": "{count} باہرلے لنک کم کرنا چھڈ گئے نیں",
+  "brokenLinksOne": "1 باہرلا لنک کم کرنا چھڈ گیا اے"
 }

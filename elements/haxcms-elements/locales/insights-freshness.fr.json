@@ -87,5 +87,13 @@
   "remindersText": "Rappels pour les pages non modifiées depuis {days} jours.",
   "remindersTextYear": "Rappels pour les pages non modifiées depuis un an.",
   "timelineDatesHint": "D’après la date de création et de dernière modification de chaque page",
-  "noDatedChanges": "Aucune modification datée pour l’instant"
+  "noDatedChanges": "Aucune modification datée pour l’instant",
+  "needsServer": "Nécessite un serveur",
+  "remindersHelp": "La cloche de votre établi vous signale les pages publiées qui n’ont pas été enregistrées depuis aussi longtemps.",
+  "remindLabel": "Me signaler les pages non enregistrées depuis",
+  "remindOff": "Jamais",
+  "remind90": "3 mois",
+  "remind180": "6 mois",
+  "remind365": "Un an",
+  "remind730": "2 ans"
 }

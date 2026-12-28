@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Bandhigga Sawirada",
-    "description": "Bandhig muujiya sawirada qaab shabakad, masonry, ama slideshow ah."
+    "description": "Bandhig sawirro oo ku soo bandhiga qaab shabakad, masonry, saf buuxa ama bandhig-bogag."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Habka muujinta",
         "description": "Sida sawirada loogu soo bandhigo bandhigga.",
         "options": {
           "grid": "Shabakad",
           "masonry": "Masonry",
+          "rows": "Safaf buuxa",
           "gallery": "Bandhig"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Tusaha firfircoon",
-        "description": "Tusaha sawirka firfircoon ee laga bilaabayo habka bandhigga."
+        "description": "Tusaha sawirka firfircoon ee laga bilaabayo habka bandhigga.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Sawirro",
-        "description": "Sawirrada gaalariga. Halkan laguma beddelo: qorshaha boggu wuxuu u isticmaalaa si uu u ogaado baloogyada la dhex dhigi karo."
+        "description": "Sawirrada gaalariga. Halkan laguma beddelo: qorshaha boggu wuxuu u isticmaalaa si uu u ogaado baloogyada la dhex dhigi karo.",
+        "slot": ""
       }
     ]
   }

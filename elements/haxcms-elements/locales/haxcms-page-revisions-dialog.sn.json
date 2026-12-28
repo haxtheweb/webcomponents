@@ -149,5 +149,10 @@
   "yesterday": "Nezuro",
   "restoreRecordedMessage": "Vhezheni yepeji yadzorerwa: {title}, vhezheni ye{when}",
   "savedWithOtherPages": "Zvakachengetwa pamwe neshanduko kune mamwe mapeji",
-  "pageNotInSite": "Peji isisiri musaiti"
+  "pageNotInSite": "Peji isisiri musaiti",
+  "opFile": "Shanduko yefaira",
+  "addedWordsOne": "+1 izwi",
+  "removedWordsOne": "−1 izwi",
+  "addedLinesOne": "+1 mutsara",
+  "removedLinesOne": "−1 mutsara"
 }

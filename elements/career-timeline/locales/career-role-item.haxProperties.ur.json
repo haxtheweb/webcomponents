@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "عنوان"
+        "title": "عنوان",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "تاریخ آغاز"
+        "title": "تاریخ آغاز",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "تاریخ اختتام (اختیاری)"
+        "title": "تاریخ اختتام (اختیاری)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "متعلقہ مہارتیں",
-        "description": "مہارتیں شامل کرنا شروع کرنے کے لیے + بٹن منتخب کریں"
+        "description": "مہارتیں شامل کرنا شروع کرنے کے لیے + بٹن منتخب کریں",
+        "properties": [
+          {
+            "title": "مہارت",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Исем",
-        "description": "Кроссворд өстендә күрсәтелә торган исем яки сорау."
+        "description": "Кроссворд өстендә күрсәтелә торган исем яки сорау.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Сүзләр",
-        "description": "Һәр сүз һәм аның соравы. Челтәр шушы исемлектән ясала: иң озын сүз беренче урнаштырыла, калганнары аны уртак хәрефләрдә кисеп уза."
+        "description": "Һәр сүз һәм аның соравы. Челтәр шушы исемлектән ясала: иң озын сүз беренче урнаштырыла, калганнары аны уртак хәрефләрдә кисеп уза.",
+        "properties": [
+          {
+            "title": "Сүз",
+            "description": "Җавап. Бушлыклар һәм тыныш билгеләре челтәргә керми.",
+            "property": "label"
+          },
+          {
+            "title": "Ишарә",
+            "description": "Укучылар сүзне табу өчен укый торган текст.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Омтылышлар",
-        "description": "Укучы ничә тапкыр тикшерә ала. 0 чикләнмәгән дигәнне аңлата."
+        "description": "Укучы ничә тапкыр тикшерә ала. 0 чикләнмәгән дигәнне аңлата.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Аерып күрсәтү төсе",
-        "description": "Башлык билгесе, актив сүз һәм гамәл төймәләре өчен ихтыяри төс."
+        "description": "Башлык билгесе, актив сүз һәм гамәл төймәләре өчен ихтыяри төс.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Төрелә торган",
-        "description": "Бу кроссвордны ачыла һәм ябыла торган юл итеп күрсәтү. Берсен ачу янәшәдәге башка төрелә торган сорауларны яба."
+        "description": "Бу кроссвордны ачыла һәм ябыла торган юл итеп күрсәтү. Берсен ачу янәшәдәге башка төрелә торган сорауларны яба.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Төрелгән килеш башлау",
-        "description": "Төрелә торган булганда, исемне һәм халәтне генә күрсәтә торган ябык юл буларак башлау."
+        "description": "Төрелә торган булганда, исемне һәм халәтне генә күрсәтә торган ябык юл буларак башлау.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Бәяләү форматы",
-        "description": "OER Schema: бу бәяләүнең бәяләү форматы (мәсәлән, баллар, хәреф, процент, тәмамлау)."
+        "description": "OER Schema: бу бәяләүнең бәяләү форматы (мәсәлән, баллар, хәреф, процент, тәмамлау).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Уку максаты",
-        "description": "OER Schema: бу бәяләү белән бәйле уку максаты."
+        "description": "OER Schema: бу бәяләү белән бәйле уку максаты.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Тест исеме",
-        "description": "Аналитика системаларында xAPI идентификациясе өчен кулланыла торган тест исеме."
+        "description": "Аналитика системаларында xAPI идентификациясе өчен кулланыла торган тест исеме.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: бу бәяләү билгеләнгән курс."
+        "description": "OER Schema: бу бәяләү билгеләнгән курс.",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,5 +6,7 @@
   "exitFullScreen": "Hunt'a pantallamanta lluqsiy",
   "notSupported": "Rikch'akun navegadorniykiqa mana PDF willaykunata rikuchinapaq churasqachu. Ama llakikuychu, kayllata ruway:",
   "notSupportedLink": "PDF willayta uraykachinapaq kaypi click ruway.",
-  "download": "Uraykachiy"
+  "download": "Uraykachiy",
+  "opensOutside": "Kay PDF kikin panqanpi kichakun.",
+  "openPdf": "PDF-ta kichay"
 }

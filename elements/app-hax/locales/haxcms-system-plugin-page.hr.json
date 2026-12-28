@@ -36,5 +36,9 @@
   "close": "Zatvori",
   "levelInfo": "Informacije",
   "levelWarn": "Upozorenje",
-  "levelError": "Pogreška"
+  "levelError": "Pogreška",
+  "leaveTitle": "Napustiti s nespremljenim promjenama?",
+  "leaveText": "Ono što ste promijenili na ovom zaslonu nije spremljeno.",
+  "stay": "Ostani",
+  "discardAndLeave": "Odbaci promjene"
 }

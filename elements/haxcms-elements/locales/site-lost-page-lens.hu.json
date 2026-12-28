@@ -13,5 +13,10 @@
   "sendHelpSite": "Új hibajegyet nyit a webhely tárolójában. Elküldés előtt átnézheted.",
   "sendHelpHax": "Új hibajegyet nyit a haxtheweb/issues tárolóban. Elküldés előtt átnézheted.",
   "already": "Már jelentették?",
-  "picked": "Kiválasztva: {what}"
+  "picked": "Kiválasztva: {what}",
+  "move": "Panel mozgatása",
+  "moveHelp": "Húzással mozgatható. A nyílbillentyűk is mozgatják; a Home visszateszi.",
+  "collapse": "Panel összecsukása",
+  "expand": "Panel kibontása",
+  "lensesOff": "A lencsék ki vannak kapcsolva, így az oldal a szokásos módon működik. Kapcsolja be a lencséket az oldal részeinek kiválasztásához."
 }

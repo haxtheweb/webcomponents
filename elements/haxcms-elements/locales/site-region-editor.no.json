@@ -21,5 +21,6 @@
   "demoSaved": "{region} lagret i denne demoen. Ingenting sendes.",
   "saveFailed": "{region} ble ikke lagret: {reason}",
   "nameRequired": "Alt innhold trenger et navn.",
-  "hiddenUnreadable": "innhold som denne siden ikke viser, kunne ikke leses for å beholde plassen sin"
+  "hiddenUnreadable": "innhold som denne siden ikke viser, kunne ikke leses for å beholde plassen sin",
+  "noConnection": "fikk ikke kontakt med serveren. Sjekk tilkoblingen, og lagre på nytt."
 }

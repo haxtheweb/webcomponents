@@ -59,5 +59,13 @@
   "titleGeneric": "Ginearálta",
   "titleOk": "Is cosúil go bhfuil sé ceart go leor",
   "filesList": "Liosta comhad an tsuímh",
-  "inFilesList": "I liosta comhad an tsuímh"
+  "inFilesList": "I liosta comhad an tsuímh",
+  "rebuilding": "Á atógáil…",
+  "rebuildDone": "Atógadh é. Athraíodh {n} leathanach.",
+  "rebuildDoneOne": "Atógadh é. Athraíodh 1 leathanach.",
+  "rebuildSame": "Bhí liosta gach leathanaigh ceart cheana.",
+  "rebuildFailed": "Níorbh fhéidir an t-innéacs a atógáil.",
+  "minutesNote": "{n} as {total} físeán YouTube",
+  "minutesNotAsked": "Físeáin YouTube nár cuardaíodh fós",
+  "noYoutube": "Níl aon fhíseán YouTube le cuardach"
 }

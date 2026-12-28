@@ -36,5 +36,9 @@
   "close": "بند ڪريو",
   "levelInfo": "معلومات",
   "levelWarn": "خبرداري",
-  "levelError": "غلطي"
+  "levelError": "غلطي",
+  "leaveTitle": "غير محفوظ تبديلين سان نڪرندا؟",
+  "leaveText": "هن اسڪرين تي توهان جيڪو بدلايو سو محفوظ نه ٿيو آهي.",
+  "stay": "رهو",
+  "discardAndLeave": "تبديليون رد ڪريو"
 }

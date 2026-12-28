@@ -63,5 +63,10 @@
   "comingSoon": "Akan datang",
   "trendsTitle": "Trend",
   "trendsBody": "Perkataan dan halaman mengikut masa, serta apa yang berubah sejak imbasan terakhir.",
-  "byTopPageHint": "Halaman di bahagian atas rangka, dengan semua yang di bawahnya"
+  "byTopPageHint": "Halaman di bahagian atas rangka, dengan semua yang di bawahnya",
+  "needsServer": "Memerlukan pelayan",
+  "trendsHint": "Perubahan antara imbasan seluruh laman, satu sehari",
+  "measurePages": "Halaman",
+  "measureWords": "Perkataan",
+  "measureParagraphs": "Perenggan"
 }

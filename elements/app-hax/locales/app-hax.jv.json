@@ -188,5 +188,7 @@
   "selectedOnSave": "Dipilih, ditrapaké nalika sampéyan nyimpen",
   "nothingAtAddressBefore": "Ora ana situs utawa kaca ing",
   "nothingAtAddressAfter": ". Bisa uga salah ketik, utawa situsé wis diarsipaké. Situs sampéyan ana ing ngisor.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Ganti alamat situs…",
+  "changeASiteAddressName": "Ganti alamat situs"
 }

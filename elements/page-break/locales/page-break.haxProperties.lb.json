@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "Titel, deen am Thema an als éischt Iwwerschrëft ugewise gëtt."
+        "description": "Titel, deen am Thema an als éischt Iwwerschrëft ugewise gëtt.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Typ",
         "description": "Visuellt Kontextetikett vun der Säit.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Recherchéieren",
           "watch": "Kucken",
           "write": "Schreiwen"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tags",
-        "description": "Mat Komma getrennte Lëscht vun Tags."
+        "description": "Mat Komma getrennte Lëscht vun Tags.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "Link-URL",
-        "description": "Weiderleedungs-URL, déi amplaz vum Säiteninhalt ugewise gëtt."
+        "description": "Weiderleedungs-URL, déi amplaz vum Säiteninhalt ugewise gëtt.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Link-Zil",
         "description": "Linken an der selwechter oder an enger neier Fënster opmaachen.",
         "options": {
           "_self": "Selwecht Fënster",
           "_blank": "Nei Fënster"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Publizéiert",
-        "description": "Visiteure gesinn nëmme publizéiert Säiten. Wann Dir d'Publikatioun zréckzitt, ginn dës Säit an all Säiten drënner fir Visiteure verstoppt, och an de Menüen; ageloggt Editore gesinn se nach ëmmer."
+        "description": "Visiteure gesinn nëmme publizéiert Säiten. Wann Dir d'Publikatioun zréckzitt, ginn dës Säit an all Säiten drënner fir Visiteure verstoppt, och an de Menüen; ageloggt Editore gesinn se nach ëmmer.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Am Menü verstoppen",
-        "description": "Dës Säit aus Menüen an der Navigatioun eraushalen. Am Géigesaz zum Depublizéieren bleift d'Säit ëffentlech a geet fir jiddereen op, deen hir URL huet."
+        "description": "Dës Säit aus Menüen an der Navigatioun eraushalen. Am Géigesaz zum Depublizéieren bleift d'Säit ëffentlech a geet fir jiddereen op, deen hir URL huet.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Säit spären",
-        "description": "Ännerungen un dëser Säit (Inhalt, Publikatiounsstatus, Läschen) verhënneren, bis se entspaart ass. Ännert net, wien se gesäit."
+        "description": "Ännerungen un dëser Säit (Inhalt, Publikatiounsstatus, Läschen) verhënneren, bis se entspaart ass. Ännert net, wien se gesäit.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Automatesche Slug iwwerschreiwen",
-        "description": "De Slug géint automatesch Aktualiséierungen op Basis vum Titel oder Elterendeel spären."
+        "description": "De Slug géint automatesch Aktualiséierungen op Basis vum Titel oder Elterendeel spären.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Pfad",
-        "description": "URL-Slug fir dës Säit."
+        "description": "URL-Slug fir dës Säit.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Beschreiwung",
-        "description": "Beschreiwung fir Sammlungen a Sichmaschinnenoptimiséierung."
+        "description": "Beschreiwung fir Sammlungen a Sichmaschinnenoptimiséierung.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Medien",
-        "description": "Medien, déi d'Säit representéieren, a verschiddenen Themen an Usiichte benotzt."
+        "description": "Medien, déi d'Säit representéieren, a verschiddenen Themen an Usiichte benotzt.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Säitentitel verstoppen",
-        "description": "De Säitentitel gëtt standardméisseg gewisen. Verstoppt en, wann d'Säit mat hirer eegener Iwwerschrëft ufänkt, wéi engem Hero."
-      },
-      {
-        "property": "icon",
-        "title": "Ikon",
-        "description": "Ikon, déi mat dëser Säit um Site verbonnen ass."
-      },
-      {
-        "property": "accentColor",
-        "title": "Akzentfaarf",
-        "description": "Faarf, déi mat dëser Säit um Site verbonnen ass."
-      },
-      {
-        "property": "noderefs",
-        "title": "Verwandten Inhalt",
-        "description": "Säiten, déi mat dëser Säit verwandt sinn."
-      },
-      {
-        "property": "parent",
-        "title": "Elterendeel",
-        "description": "Pfad vun der iwwergeuerdenter Säit."
-      },
-      {
-        "property": "imageFraming",
         "title": "Bannerausschnëtt",
-        "description": "Wéi d'Medien am Banner vum Thema op all Schiermgréisst sëtzen, an Themen, déi se als Banner weisen."
+        "description": "Wéi d'Medien am Banner vum Thema op all Schiermgréisst sëtzen, an Themen, déi se als Banner weisen.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Säitentitel verstoppen",
+        "description": "De Säitentitel gëtt standardméisseg gewisen. Verstoppt en, wann d'Säit mat hirer eegener Iwwerschrëft ufänkt, wéi engem Hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikon",
+        "description": "Ikon, déi mat dëser Säit um Site verbonnen ass.",
+        "property": "icon"
+      },
+      {
+        "title": "Akzentfaarf",
+        "description": "Faarf, déi mat dëser Säit um Site verbonnen ass.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Verwandten Inhalt",
+        "description": "Säiten, déi mat dëser Säit verwandt sinn.",
+        "properties": [
+          {
+            "title": "Säit",
+            "description": "Verbonne Säit.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Entitéitstyp",
         "description": "Standardméisseg Säit, ausser et gëtt anescht festgeluecht.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taxonomie",
           "taxonomyTerm": "Taxonomie-Begrëff",
           "region": "Regioun"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Säitenthema",
-        "description": "Thema nëmme fir dës Säit iwwerschreiwen."
+        "description": "Thema nëmme fir dës Säit iwwerschreiwen.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Auteur",
-        "description": "Benotzernumm vun der leschter Persoun, déi dës Säit geännert huet."
-      },
-      {
-        "property": "description",
-        "title": "Beschreiwung",
-        "description": "Beschreiwung fir Sammlungen an d'Sichmaschinnenoptiméierung."
-      },
-      {
-        "property": "icon",
-        "title": "Ikon",
-        "description": "Ikon, deen um Site mat dëser Säit verbonnen ass."
-      },
-      {
-        "property": "accentColor",
-        "title": "Akzentfaarf",
-        "description": "Faarf, déi um Site mat dëser Säit verbonnen ass."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Am Menü verstoppen",
-        "description": "Dës Säit an de Menüen verstoppen, mä hir URL behalen."
-      },
-      {
-        "property": "order",
-        "title": "Reiefolleg",
-        "description": "Reiefolleg relativ zu de Nopeschsäiten."
+        "description": "Benotzernumm vun der leschter Persoun, déi dës Säit geännert huet.",
+        "property": "author"
       }
     ]
   }

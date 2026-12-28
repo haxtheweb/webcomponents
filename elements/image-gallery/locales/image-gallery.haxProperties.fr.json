@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galerie d'images",
-    "description": "Une galerie qui présente des images en grille, en mosaïque ou en diaporama."
+    "description": "Une galerie qui présente des images en grille, en mosaïque, en rangées pleines ou en diaporama."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Mode d'affichage",
         "description": "Comment présenter les images dans la galerie.",
         "options": {
           "grid": "Grille",
           "masonry": "Mosaïque",
+          "rows": "Rangées pleines",
           "gallery": "Galerie"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Index actif",
-        "description": "Index de l'image active par laquelle commencer en mode galerie."
+        "description": "Index de l'image active par laquelle commencer en mode galerie.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Images",
-        "description": "Les images de la galerie. Non modifié ici : le plan de la page s'en sert pour savoir quels blocs peuvent y être déposés."
+        "description": "Les images de la galerie. Non modifié ici : le plan de la page s'en sert pour savoir quels blocs peuvent y être déposés.",
+        "slot": ""
       }
     ]
   }

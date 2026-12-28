@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Izmjene koje je ovaj preglednik sačuvao za {title} bit će uklonjene. Sačuvana stranica ostaje kakva jeste.",
   "keptEditsDiscarded": "Nesačuvane izmjene za {title} su odbačene",
   "pageNotSaved": "Ova stranica nije sačuvana: server je nije mogao sačuvati. Vaše izmjene čuvaju se u ovom pregledniku.",
-  "pageNotSavedReason": "Ova stranica nije sačuvana: {reason} Vaše izmjene čuvaju se u ovom pregledniku."
+  "pageNotSavedReason": "Ova stranica nije sačuvana: {reason} Vaše izmjene čuvaju se u ovom pregledniku.",
+  "createdPages": "Napravljeno stranica: {count}",
+  "pageMovedUp": "Stranica pomjerena gore",
+  "pageMovedDown": "Stranica pomjerena dolje",
+  "pageMovedIn": "Stranica pomjerena za nivo unutra",
+  "pageMovedOut": "Stranica pomjerena za nivo van",
+  "pageMoved": "Stranica pomjerena",
+  "regionsNotShown": "Tema {theme} ne prikazuje ove regije: {regions}. Njihov sadržaj se čuva i ponovo se prikazuje u temi koja ih ima.",
+  "seeRegions": "Pogledaj regije"
 }

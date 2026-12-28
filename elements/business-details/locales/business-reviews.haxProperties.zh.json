@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "商家评价",
+    "description": "并排展示顾客的评价，并附上查看全部评价的链接。内容取自“商家信息”块。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "标题",
+        "description": "显示在评价上方。",
+        "property": "heading"
+      }
+    ]
+  }
+}

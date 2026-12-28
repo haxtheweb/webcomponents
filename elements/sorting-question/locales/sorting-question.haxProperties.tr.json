@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Soru",
-        "description": "Soru başlığı."
+        "description": "Soru başlığı.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Düzen",
         "description": "Liste: cevaplar satırlar halinde alt alta dizilir. Görsel kartları: alt satıra geçen bir kart sırası; her kartta kendi görseli ve öne / geriye taşıma düğmeleri bulunur.",
         "options": {
           "": "Liste",
           "cards": "Görsel kartları"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Yanıtlar",
-        "description": "Cevap sırası doğru diziyi belirler."
+        "description": "Cevap sırası doğru diziyi belirler.",
+        "properties": [
+          {
+            "title": "Yanıt",
+            "property": "label"
+          },
+          {
+            "title": "Görsel",
+            "description": "Bu cevapla birlikte gösterilen görsel.",
+            "property": "image"
+          },
+          {
+            "title": "Görselin alternatif metni",
+            "description": "Görselin alternatif metni.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Katlanabilir",
-        "description": "Bu soruyu açılıp kapanan bir satır olarak göster. Birini açmak, yanındaki diğer katlanabilir soruları kapatır."
+        "description": "Bu soruyu açılıp kapanan bir satır olarak göster. Birini açmak, yanındaki diğer katlanabilir soruları kapatır.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Katlanmış başla",
-        "description": "Katlanabilir olduğunda, yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla."
+        "description": "Katlanabilir olduğunda, yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Notlandırma biçimi",
-        "description": "OER Schema: bu değerlendirmenin notlandırma biçimi (ör. puan, harf, yüzde, tamamlama)."
+        "description": "OER Schema: bu değerlendirmenin notlandırma biçimi (ör. puan, harf, yüzde, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Öğrenme hedefi",
-        "description": "OER Schema: bu değerlendirmeyle ilişkili öğrenme hedefi."
+        "description": "OER Schema: bu değerlendirmeyle ilişkili öğrenme hedefi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Sınavın adı",
-        "description": "Analiz sistemlerinde xAPI ile tanımlama için kullanılan sınav adı."
+        "description": "Analiz sistemlerinde xAPI ile tanımlama için kullanılan sınav adı.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ders",
-        "description": "OER Schema: bu değerlendirmenin amaçlandığı ders."
+        "description": "OER Schema: bu değerlendirmenin amaçlandığı ders.",
+        "property": "forCourse"
       }
     ]
   }

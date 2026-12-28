@@ -4,5 +4,6 @@
   "rotateRight": "往右转",
   "mirrorImage": "镜像图片",
   "openInNewWindow": "勒新窗口打开",
-  "imageTools": "图片工具"
+  "imageTools": "图片工具",
+  "imageViewer": "图片：方向键移动，加号减号放大缩小"
 }

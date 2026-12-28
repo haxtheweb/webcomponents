@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Stahování webu se zastavilo",
   "jobProgress": "{title}: průběh",
   "nothingShownHidden": "Nic nevyžaduje vaši pozornost (skryto: {count})",
-  "onlyNews": "Nic nevyžaduje vaši pozornost. Nové v Novinkách: {count}"
+  "onlyNews": "Nic nevyžaduje vaši pozornost. Nové v Novinkách: {count}",
+  "stalePages": "Stránky neuložené {days} dní: {count}",
+  "stalePagesOne": "1 stránka neuložená {days} dní",
+  "brokenLinks": "Nefunkční externí odkazy: {count}",
+  "brokenLinksOne": "1 externí odkaz přestal fungovat"
 }

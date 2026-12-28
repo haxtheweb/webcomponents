@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "图库",
-    "description": "以网格、瀑布流或幻灯片布局展示图像的图库。"
+    "description": "以网格、瀑布流、整行或幻灯片布局展示图片的图库。"
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "显示模式",
         "description": "图库中图像的展示方式。",
         "options": {
           "grid": "网格",
           "masonry": "瀑布流",
+          "rows": "整行",
           "gallery": "图库"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "活动索引",
-        "description": "图库模式下起始显示的图像索引。"
+        "description": "图库模式下起始显示的图像索引。",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "图片",
-        "description": "图库中的图片。此处不编辑：页面大纲用它来判断可以放入哪些块。"
+        "description": "图库中的图片。此处不编辑：页面大纲用它来判断可以放入哪些块。",
+        "slot": ""
       }
     ]
   }

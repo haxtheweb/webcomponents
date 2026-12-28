@@ -138,5 +138,7 @@
   "undoAction": "Deebisi: {action}",
   "undone": "Deebi'e: {action}",
   "unlockedPage": "{title} baneera",
-  "withSubpages": "fuulota xiqqaa {count} waliin"
+  "withSubpages": "fuulota xiqqaa {count} waliin",
+  "pageCountOne": "Fuula 1",
+  "unpublished": "Hin maxxanfamne"
 }

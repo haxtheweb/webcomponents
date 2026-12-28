@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Преузимање сајта је прекинуто",
   "jobProgress": "{title}: напредак",
   "nothingShownHidden": "Ништа не захтева вашу пажњу ({count} скривено)",
-  "onlyNews": "Ништа не захтева вашу пажњу. Ново у Новостима: {count}"
+  "onlyNews": "Ништа не захтева вашу пажњу. Ново у Новостима: {count}",
+  "stalePages": "Странице које нису сачуване {days} дана: {count}",
+  "stalePagesOne": "1 страница није сачувана {days} дана",
+  "brokenLinks": "Спољне везе које су престале да раде: {count}",
+  "brokenLinksOne": "1 спољна веза је престала да ради"
 }

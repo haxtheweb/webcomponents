@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tiêu đề",
-        "description": "Lời nhắc hiển thị ở phần đầu, ví dụ: Ghép thuật ngữ với chức năng của nó."
+        "description": "Lời nhắc hiển thị ở phần đầu, ví dụ: Ghép thuật ngữ với chức năng của nó.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Cặp",
-        "description": "Mỗi cặp là hai thẻ thuộc về nhau, thường là một thuật ngữ và nghĩa của nó. Mỗi mặt cần văn bản, hình ảnh hoặc cả hai."
+        "description": "Mỗi cặp là hai thẻ thuộc về nhau, thường là một thuật ngữ và nghĩa của nó. Mỗi mặt cần văn bản, hình ảnh hoặc cả hai.",
+        "properties": [
+          {
+            "title": "Chữ trên thẻ thứ nhất",
+            "description": "Ví dụ: thuật ngữ.",
+            "property": "a"
+          },
+          {
+            "title": "Hình trên thẻ thứ nhất",
+            "description": "Hình nhỏ, không bắt buộc.",
+            "property": "aImage"
+          },
+          {
+            "title": "Mô tả hình trên thẻ thứ nhất",
+            "description": "Văn bản thay thế cho hình ảnh. Cần có khi thẻ không có chữ.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Chữ trên thẻ thứ hai",
+            "description": "Ví dụ: nghĩa của từ.",
+            "property": "b"
+          },
+          {
+            "title": "Hình trên thẻ thứ hai",
+            "description": "Hình nhỏ, không bắt buộc.",
+            "property": "bImage"
+          },
+          {
+            "title": "Mô tả hình trên thẻ thứ hai",
+            "description": "Văn bản thay thế cho hình ảnh. Cần có khi thẻ không có chữ.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Màu nhấn",
-        "description": "Màu tùy chọn cho nhãn đầu, mặt sau thẻ và nút."
+        "description": "Màu tùy chọn cho nhãn đầu, mặt sau thẻ và nút.",
+        "property": "accentColor"
       }
     ]
   }

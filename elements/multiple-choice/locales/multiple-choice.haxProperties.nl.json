@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Vraag waarop gebruikers antwoorden."
+        "description": "Vraag waarop gebruikers antwoorden.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Willekeurige volgorde",
-        "description": "Zet antwoorden dynamisch in willekeurige volgorde."
+        "description": "Zet antwoorden dynamisch in willekeurige volgorde.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Eén antwoord",
-        "description": "Sta maar één antwoord toe."
+        "description": "Sta maar één antwoord toe.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Antwoorden"
+        "title": "Antwoorden",
+        "properties": [
+          {
+            "title": "Antwoord",
+            "property": "label"
+          },
+          {
+            "title": "Juist",
+            "description": "Of dit antwoord juist is.",
+            "property": "correct"
+          },
+          {
+            "title": "Afbeelding",
+            "description": "Afbeelding die bij dit antwoord wordt getoond.",
+            "property": "image"
+          },
+          {
+            "title": "Alt-tekst van afbeelding",
+            "description": "Alternatieve tekst voor de afbeelding.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Inklapbaar",
-        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
+        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Begin ingeklapt",
-        "description": "Begin bij inklapbaar als een gesloten rij die alleen de vraag en de status toont."
+        "description": "Begin bij inklapbaar als een gesloten rij die alleen de vraag en de status toont.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Beoordelingsformaat",
-        "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing)."
+        "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Leerdoel",
-        "description": "OER Schema: leerdoel dat bij deze toets hoort."
+        "description": "OER Schema: leerdoel dat bij deze toets hoort.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van de quiz",
-        "description": "Quiznaam voor xAPI-identificatie in analysesystemen."
+        "description": "Quiznaam voor xAPI-identificatie in analysesystemen.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cursus",
-        "description": "OER Schema: cursus waarvoor deze toets bedoeld is."
+        "description": "OER Schema: cursus waarvoor deze toets bedoeld is.",
+        "property": "forCourse"
       }
     ]
   }

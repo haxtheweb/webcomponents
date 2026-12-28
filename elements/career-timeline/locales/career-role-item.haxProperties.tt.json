@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Исем"
+        "title": "Исем",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Башлану датасы"
+        "title": "Башлану датасы",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Тәмамлану датасы (ихтыяри)"
+        "title": "Тәмамлану датасы (ихтыяри)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Бәйле күнекмәләр",
-        "description": "Күнекмәләр өсти башлау өчен + төймәсен сайлагыз"
+        "description": "Күнекмәләр өсти башлау өчен + төймәсен сайлагыз",
+        "properties": [
+          {
+            "title": "Күнекмә",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

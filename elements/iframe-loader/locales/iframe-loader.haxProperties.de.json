@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Ressourcen-URL",
-        "description": "Adresse der einzubettenden Webseite."
+        "description": "Adresse der einzubettenden Webseite.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Höhe",
-        "description": "Höhe der eingebetteten Seite."
+        "description": "Höhe der eingebetteten Seite.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Breite",
-        "description": "Breite der eingebetteten Seite."
+        "description": "Breite der eingebetteten Seite.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Datei des Lab-Anbieters",
+        "description": "Für ein Browser-Lab: die Datei des Anbieters, eine Adresse, die auf /.well-known/lab-supplier.json endet. Nutze dann „Labs prüfen“ im Block, um eines zu wählen. Lernende sehen, was das Lab benötigt, und starten es selbst.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Wird ausgefüllt, wenn du im Block ein Lab wählst.",
+        "property": "lab"
+      },
+      {
+        "title": "Lab-Version",
+        "description": "Hält das Lab auf einer Version, etwa 1.2.0. Leer lassen für die aktuelle Version.",
+        "property": "version"
+      },
+      {
         "title": "Formulare erlauben",
-        "description": "Der eingebetteten Seite erlauben, Formulare abzusenden."
+        "description": "Der eingebetteten Seite erlauben, Formulare abzusenden.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Pop-ups erlauben",
-        "description": "Der eingebetteten Seite erlauben, Pop-ups und neue Tabs zu öffnen."
+        "description": "Der eingebetteten Seite erlauben, Pop-ups und neue Tabs zu öffnen.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Dialoge erlauben",
-        "description": "Der eingebetteten Seite erlauben, Warn-, Bestätigungs- und Druckdialoge anzuzeigen."
+        "description": "Der eingebetteten Seite erlauben, Warn-, Bestätigungs- und Druckdialoge anzuzeigen.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Downloads erlauben",
-        "description": "Der eingebetteten Seite erlauben, Dateien herunterzuladen."
+        "description": "Der eingebetteten Seite erlauben, Dateien herunterzuladen.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Apps auf diesem Computer erlauben",
-        "description": "Der eingebetteten Seite erlauben, Zugriff auf Apps auf dem eigenen Computer oder im Netzwerk der Besucher anzufragen, etwa eine lokale KI. Der Browser fragt die Besucher zuerst."
+        "description": "Der eingebetteten Seite erlauben, Zugriff auf Apps auf dem eigenen Computer oder im Netzwerk der Besucher anzufragen, etwa eine lokale KI. Der Browser fragt die Besucher zuerst.",
+        "property": "localNetwork"
       }
     ]
   }

@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Загаловак храналогіі",
-        "description": "Назва для храналогіі."
+        "description": "Назва для храналогіі.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Апісанне храналогіі",
-        "description": "Неабавязковы тэкст з апісаннем храналогіі."
+        "description": "Неабавязковы тэкст з апісаннем храналогіі.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Падзеі храналогіі",
-        "description": "Падзеі ў храналогіі"
+        "description": "Падзеі ў храналогіі",
+        "properties": [
+          {
+            "title": "Загаловак падзеі",
+            "description": "Загаловак гэтай падзеі.",
+            "property": "heading"
+          },
+          {
+            "title": "Падрабязнасці падзеі",
+            "description": "Асноўны тэкст з падрабязнасцямі пра падзею.",
+            "property": "details"
+          },
+          {
+            "title": "Выява падзеі",
+            "description": "Шлях да выявы.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Альтэрнатыўны тэкст выявы падзеі",
+            "description": "Альтэрнатыўны тэкст выявы (для даступнасці).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Акцэнтны колер",
-        "description": "Неабавязковы акцэнтны колер."
+        "description": "Неабавязковы акцэнтны колер.",
+        "property": "accentColor"
       }
     ]
   }

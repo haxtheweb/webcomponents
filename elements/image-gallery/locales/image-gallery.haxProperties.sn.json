@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Gareri reMifananidzo",
-    "description": "Gareri rinoratidza mifananidzo mugridhi, masonry, kana slideshow."
+    "description": "Gararii rinoratidza mifananidzo mumarongerwo egiridhi, masonry, mutsara wakazara, kana slideshow."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Mamiriro ekuratidza",
         "description": "Maratidziro emifananidzo mugareri.",
         "options": {
           "grid": "Gridhi",
           "masonry": "Masonry",
+          "rows": "Mitsara yakazara",
           "gallery": "Gareri"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Indekisi iri kushanda",
-        "description": "Indekisi yemufananidzo wekutanga nawo mumamiriro egareri."
+        "description": "Indekisi yemufananidzo wekutanga nawo mumamiriro egareri.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Mifananidzo",
-        "description": "Mifananidzo iri mugalari. Haigadziriswe pano: rondedzero yepeji inoishandisa kuziva kuti zvidhinha zvipi zvinogona kuiswa mukati."
+        "description": "Mifananidzo iri mugalari. Haigadziriswe pano: rondedzero yepeji inoishandisa kuziva kuti zvidhinha zvipi zvinogona kuiswa mukati.",
+        "slot": ""
       }
     ]
   }

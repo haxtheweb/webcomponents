@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "S'eliminaran les edicions que aquest navegador ha guardat per a {title}. La pàgina desada es queda tal com és.",
   "keptEditsDiscarded": "S'han descartat les edicions no desades de {title}",
   "pageNotSaved": "Aquesta pàgina no s'ha desat: el servidor no l'ha pogut desar. Les vostres edicions es guarden en aquest navegador.",
-  "pageNotSavedReason": "Aquesta pàgina no s'ha desat: {reason} Les vostres edicions es guarden en aquest navegador."
+  "pageNotSavedReason": "Aquesta pàgina no s'ha desat: {reason} Les vostres edicions es guarden en aquest navegador.",
+  "createdPages": "S'han creat {count} pàgines",
+  "pageMovedUp": "S'ha pujat la pàgina",
+  "pageMovedDown": "S'ha baixat la pàgina",
+  "pageMovedIn": "S'ha mogut la pàgina un nivell cap endins",
+  "pageMovedOut": "S'ha mogut la pàgina un nivell cap enfora",
+  "pageMoved": "S'ha mogut la pàgina",
+  "regionsNotShown": "{theme} no mostra aquestes regions: {regions}. El que contenen es conserva i es torna a mostrar en un tema que les tingui.",
+  "seeRegions": "Mostra les regions"
 }

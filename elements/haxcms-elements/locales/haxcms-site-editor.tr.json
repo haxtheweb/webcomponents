@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Bu tarayıcının {title} için sakladığı düzenlemeler kaldırılacak. Kaydedilmiş sayfa olduğu gibi kalır.",
   "keptEditsDiscarded": "{title} için kaydedilmemiş düzenlemeler atıldı",
   "pageNotSaved": "Bu sayfa kaydedilmedi: sunucu kaydedemedi. Düzenlemeleriniz bu tarayıcıda saklanıyor.",
-  "pageNotSavedReason": "Bu sayfa kaydedilmedi: {reason} Düzenlemeleriniz bu tarayıcıda saklanıyor."
+  "pageNotSavedReason": "Bu sayfa kaydedilmedi: {reason} Düzenlemeleriniz bu tarayıcıda saklanıyor.",
+  "createdPages": "{count} sayfa oluşturuldu",
+  "pageMovedUp": "Sayfa yukarı taşındı",
+  "pageMovedDown": "Sayfa aşağı taşındı",
+  "pageMovedIn": "Sayfa bir düzey içeri taşındı",
+  "pageMovedOut": "Sayfa bir düzey dışarı taşındı",
+  "pageMoved": "Sayfa taşındı",
+  "regionsNotShown": "{theme} şu bölgeleri göstermiyor: {regions}. İçlerindekiler saklanır ve bu bölgeleri olan bir temada yeniden görünür.",
+  "seeRegions": "Bölgeleri gör"
 }

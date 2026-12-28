@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Tapukuy",
-        "description": "Ruraqkuna kutichinanpaq tapukuy."
+        "description": "Ruraqkuna kutichinanpaq tapukuy.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Atikuq kutichiykuna"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Tapukuykunapa sutin",
-        "description": "xAPI pachakunapi kay itemta riqsichinapaq apachisqa tapukuy suti"
+        "title": "Atikuq kutichiykuna",
+        "properties": [
+          {
+            "title": "Kutichiy",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Pukukuy atiq",
-        "description": "Kay tapukuyta kicharikuq wichq'akuq siq'i hina rikuchiy. Huknta kicharispaqa, ladonpi huk pukukuy atiq tapukuykunaqa wichq'akunku."
-      },
-      {
-        "property": "collapsed",
-        "title": "Pukusqa qallariy",
-        "description": "Pukukuy atiq kaptinqa, tapukuyllata hinaspa kay-kayninta rikuchiq wichq'asqa siq'i hina qallariy."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Kutichiykunata p'anqapi pakay",
-        "description": "Yachaqanallapaq. Sapa kutichiyta hash hina waqaychan, p'anqapa pukyunpi mana kananpaq. Yachaqaqkunaqa huch'uy huñumanta kutichiykunata yuyaykuyta atinkuraqmi, chaymi ama hayk'appas kayta llamk'aykuna yupasqapaq llamk'achiychu. Waqaychasqa kutichiykunaqa editor nisqapi puntokuna hina rikhurinku; hukta rantinapaq musuq kutichiyta qillqay."
+        "description": "Yachaqanallapaq. Sapa kutichiyta hash hina waqaychan, p'anqapa pukyunpi mana kananpaq. Yachaqaqkunaqa huch'uy huñumanta kutichiykunata yuyaykuyta atinkuraqmi, chaymi ama hayk'appas kayta llamk'aykuna yupasqapaq llamk'achiychu. Waqaychasqa kutichiykunaqa editor nisqapi puntokuna hina rikhurinku; hukta rantinapaq musuq kutichiyta qillqay.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Pukukuy atiq",
+        "description": "Kay tapukuyta kicharikuq wichq'akuq siq'i hina rikuchiy. Huknta kicharispaqa, ladonpi huk pukukuy atiq tapukuykunaqa wichq'akunku.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Pukusqa qallariy",
+        "description": "Pukukuy atiq kaptinqa, tapukuyllata hinaspa kay-kayninta rikuchiq wichq'asqa siq'i hina qallariy.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Tapukuykunapa sutin",
+        "description": "xAPI pachakunapi kay itemta riqsichinapaq apachisqa tapukuy suti",
+        "property": "quizName"
       }
     ]
   }

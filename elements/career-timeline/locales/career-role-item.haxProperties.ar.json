@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "العنوان"
+        "title": "العنوان",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "تاريخ البدء"
+        "title": "تاريخ البدء",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "تاريخ الانتهاء (اختياري)"
+        "title": "تاريخ الانتهاء (اختياري)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "المهارات المرتبطة",
-        "description": "اختر الزر + للبدء في إضافة المهارات"
+        "description": "اختر الزر + للبدء في إضافة المهارات",
+        "properties": [
+          {
+            "title": "المهارة",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -21,5 +21,6 @@
   "demoSaved": "{region} bu demoda saxlanıldı. Heç nə göndərilmir.",
   "saveFailed": "{region} saxlanılmadı: {reason}",
   "nameRequired": "Hər məzmun parçasının adı olmalıdır.",
-  "hiddenUnreadable": "bu səhifənin göstərmədiyi məzmun yerini saxlamaq üçün oxuna bilmədi"
+  "hiddenUnreadable": "bu səhifənin göstərmədiyi məzmun yerini saxlamaq üçün oxuna bilmədi",
+  "noConnection": "serverə qoşulmaq mümkün olmadı. Bağlantınızı yoxlayın, sonra yenidən yadda saxlayın."
 }

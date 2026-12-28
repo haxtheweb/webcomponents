@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Téra",
-        "description": "Ñe'ẽ ojehechaukáva iñakãme, techapyrã: Embojoaju ñe'ẽ hembiapo ndive."
+        "description": "Ñe'ẽ ojehechaukáva iñakãme, techapyrã: Embojoaju ñe'ẽ hembiapo ndive.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Joja",
-        "description": "Peteĩteĩ joja ha'e mokõi kárta oñe'ẽ joajúva, jepiverupi peteĩ ñe'ẽ ha he'iséva. Peteĩ ykére oikotevẽ moñe'ẽrã, ta'ãnga térã mokõivéva."
+        "description": "Peteĩteĩ joja ha'e mokõi kárta oñe'ẽ joajúva, jepiverupi peteĩ ñe'ẽ ha he'iséva. Peteĩ ykére oikotevẽ moñe'ẽrã, ta'ãnga térã mokõivéva.",
+        "properties": [
+          {
+            "title": "Tarjeta peteĩha moñe'ẽrã",
+            "description": "Techapyrã, ñe'ẽ.",
+            "property": "a"
+          },
+          {
+            "title": "Tarjeta peteĩha ra'ãnga",
+            "description": "Ta'ãnga michĩ, ndaha'éi tekotevẽ.",
+            "property": "aImage"
+          },
+          {
+            "title": "Tarjeta peteĩha ra'ãnga myesakã",
+            "description": "Moñe'ẽrã mokõiha ta'ãngape g̃uarã. Tekotevẽ tarjeta ndoguerekóiramo moñe'ẽrã.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Tarjeta mokõiha moñe'ẽrã",
+            "description": "Techapyrã, he'iséva.",
+            "property": "b"
+          },
+          {
+            "title": "Tarjeta mokõiha ra'ãnga",
+            "description": "Ta'ãnga michĩ, ndaha'éi tekotevẽ.",
+            "property": "bImage"
+          },
+          {
+            "title": "Tarjeta mokõiha ra'ãnga myesakã",
+            "description": "Moñe'ẽrã mokõiha ta'ãngape g̃uarã. Tekotevẽ tarjeta ndoguerekóiramo moñe'ẽrã.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Sa'y mbohesakãha",
-        "description": "Sa'y ojeiporavokuaáva iñakã chip, kárta tapykue ha botõme g̃uarã."
+        "description": "Sa'y ojeiporavokuaáva iñakã chip, kárta tapykue ha botõme g̃uarã.",
+        "property": "accentColor"
       }
     ]
   }

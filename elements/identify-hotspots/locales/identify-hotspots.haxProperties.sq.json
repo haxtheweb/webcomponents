@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imazh",
-        "description": "Fotoja që kërkojnë nxënësit."
+        "description": "Fotoja që kërkojnë nxënësit.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Tekst alternativ",
-        "description": "Përshkruan foton për njerëzit që nuk mund ta shohin. Nuk shfaqet kurrë si titull."
+        "description": "Përshkruan foton për njerëzit që nuk mund ta shohin. Nuk shfaqet kurrë si titull.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Titulli",
-        "description": "Një titull i shkurtër i dukshëm i shfaqur mbi foto."
+        "description": "Një titull i shkurtër i dukshëm i shfaqur mbi foto.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pyetje",
-        "description": "Çfarë u kërkohet nxënësve të gjejnë në foto."
+        "description": "Çfarë u kërkohet nxënësve të gjejnë në foto.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Përgjigjet",
-        "description": "Çdo përgjigje është një oval me emër në foto. Pozicioni dhe madhësia janë përqindje të fotos, të matura nga këndi i sipërm majtas. Gjatë redaktimit, çdo përgjigje konturohet në foto."
+        "description": "Çdo përgjigje është një oval me emër në foto. Pozicioni dhe madhësia janë përqindje të fotos, të matura nga këndi i sipërm majtas. Gjatë redaktimit, çdo përgjigje konturohet në foto.",
+        "properties": [
+          {
+            "title": "Emri",
+            "description": "Lajmërohet kur një nxënës e gjen ose e përzgjedh këtë zonë.",
+            "property": "label"
+          },
+          {
+            "title": "Majtas (%)",
+            "description": "Buza e majtë e zonës.",
+            "property": "x"
+          },
+          {
+            "title": "Lart (%)",
+            "description": "Buza e sipërme e zonës.",
+            "property": "y"
+          },
+          {
+            "title": "Gjerësia (%)",
+            "description": "Sa e gjerë është zona.",
+            "property": "width"
+          },
+          {
+            "title": "Lartësia (%)",
+            "description": "Sa e lartë është zona.",
+            "property": "height"
+          },
+          {
+            "title": "Pikë për t’u gjetur",
+            "description": "Ndezur: nxënësit duhet ta gjejnë këtë zonë. Fikur: një kurth me emër që numërohet si gabim.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Përpjekjet",
-        "description": "Sa herë mund të provojë një nxënës. 0 do të thotë pa kufi."
+        "description": "Sa herë mund të provojë një nxënës. 0 do të thotë pa kufi.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Gabimet e lejuara",
-        "description": "Sa gabime e mbyllin një përpjekje. 0 do të thotë pa kufi, dhe nxënësit marrin butonin Përfundo."
+        "description": "Sa gabime e mbyllin një përpjekje. 0 do të thotë pa kufi, dhe nxënësit marrin butonin Përfundo.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "I palosshëm",
-        "description": "Shfaqe këtë pyetje si rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj."
+        "description": "Shfaqe këtë pyetje si rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Fillo i palosur",
-        "description": "Kur është e palosshme, fillo si rresht i mbyllur që shfaq vetëm pyetjen dhe statusin."
+        "description": "Kur është e palosshme, fillo si rresht i mbyllur që shfaq vetëm pyetjen dhe statusin.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formati i vlerësimit",
-        "description": "OER Schema: formati i vlerësimit për këtë test (p.sh. pikë, shkronjë, përqindje, përfundim)."
+        "description": "OER Schema: formati i vlerësimit për këtë test (p.sh. pikë, shkronjë, përqindje, përfundim).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Objektivi mësimor",
-        "description": "OER Schema: objektivi mësimor i lidhur me këtë test."
+        "description": "OER Schema: objektivi mësimor i lidhur me këtë test.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Emri i kuizit",
-        "description": "Emri i kuizit që kalohet për përdorim në mjedise të drejtuara nga xAPI për identifikimin e këtij elementi"
+        "description": "Emri i kuizit që kalohet për përdorim në mjedise të drejtuara nga xAPI për identifikimin e këtij elementi",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursi",
-        "description": "OER Schema: kursi për të cilin është menduar ky test."
+        "description": "OER Schema: kursi për të cilin është menduar ky test.",
+        "property": "forCourse"
       }
     ]
   }

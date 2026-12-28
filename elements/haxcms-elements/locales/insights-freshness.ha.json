@@ -87,5 +87,13 @@
   "remindersText": "Tunatarwa don shafukan da ba a taɓa ba cikin kwanaki {days}.",
   "remindersTextYear": "Tunatarwa don shafukan da ba a taɓa ba cikin shekara guda.",
   "timelineDatesHint": "Daga lokacin da aka yi kowane shafi da lokacin da aka canza shi na ƙarshe",
-  "noDatedChanges": "Babu canje-canje masu kwanan wata tukuna"
+  "noDatedChanges": "Babu canje-canje masu kwanan wata tukuna",
+  "needsServer": "Yana buƙatar sabar",
+  "remindersHelp": "Ƙararrawar da ke teburin aikinka tana gaya maka idan ba a ajiye shafukan da aka wallafa ba tsawon wannan lokaci.",
+  "remindLabel": "Tunatar da ni game da shafukan da ba a ajiye su ba tsawon",
+  "remindOff": "Kada a taɓa",
+  "remind90": "Watanni 3",
+  "remind180": "Watanni 6",
+  "remind365": "Shekara ɗaya",
+  "remind730": "Shekaru 2"
 }

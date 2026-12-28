@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "价目表",
+    "description": "物品及其价格，版式如同印刷菜单。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "标题",
+        "description": "列表中这一部分的名称，例如披萨。",
+        "property": "heading"
+      },
+      {
+        "title": "标题下方的文字",
+        "description": "适用于其中所有项目的说明，例如“所有披萨均为 14 英寸”。",
+        "property": "intro"
+      },
+      {
+        "title": "栏",
+        "description": "在宽屏上分两栏。",
+        "options": {
+          "1": "一栏",
+          "2": "两栏"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

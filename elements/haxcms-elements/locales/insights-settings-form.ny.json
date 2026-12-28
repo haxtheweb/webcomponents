@@ -1,0 +1,9 @@
+{
+  "save": "Sungani",
+  "saving": "Ikusunga…",
+  "useDefaults": "Gwiritsani ntchito zoyambirira",
+  "saved": "Zasungidwa",
+  "saveFailed": "Zokonda izi sizinathe kusungidwa.",
+  "wholeNumber": "{label}: nambala yathunthu kuyambira {min} mpaka {max}",
+  "daysOption": "Masiku {n}"
+}

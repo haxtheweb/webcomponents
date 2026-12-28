@@ -101,5 +101,14 @@
   "result": "Resulta",
   "noProblems": "Sumagot ang bawat nasuring panlabas na link.",
   "noOutsideToCheck": "Walang panlabas na link na susuriin.",
-  "linkFindingsHint": "Mula sa mga link sa bawat pahina at sa mga address ng mga pahina ng site"
+  "linkFindingsHint": "Mula sa mga link sa bawat pahina at sa mga address ng mga pahina ng site",
+  "needsServer": "Kailangan ng server",
+  "recheckLabel": "Suriin muli ang mga panlabas na link",
+  "recheckHelp": "Tumatakbo sa background kapag binuksan ito ng isang taong makakapag-edit ng site na ito. Lumalabas sa kampana sa dashboard ang mga link na dating gumana at tumigil.",
+  "recheckOff": "Huwag kailanman",
+  "recheck7": "Bawat linggo",
+  "recheck30": "Bawat buwan",
+  "recheck90": "Bawat 3 buwan",
+  "lastChecked": "Huling sinuri {date}",
+  "stoppedOn": "Tumigil sa paggana {date}"
 }

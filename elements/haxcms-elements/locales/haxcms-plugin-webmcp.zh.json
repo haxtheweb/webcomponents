@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "此标签页中的智能代理请求在你的站点上执行此操作。",
+  "webmcpDelete": "这可能会删除或重新组织内容。",
+  "webmcpAllow": "允许一次",
+  "webmcpRefuse": "不允许",
+  "webmcpMore": "以及另外 {count} 个"
+}

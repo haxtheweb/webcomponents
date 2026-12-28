@@ -107,5 +107,8 @@
   "wcagChecksHint": "Tallennettujen sivujen ja sivustoasetusten tarkistukset",
   "wcag22Caption": "WCAG 2.2 AA -onnistumiskriteerit",
   "fileMissing": "Tiedosto puuttuu",
-  "fileMissingReason": "Kuvatiedostoa ei löytynyt tästä osoitteesta. Lataa se kohdassa Tiedostot tai korjaa osoite sivulla."
+  "fileMissingReason": "Kuvatiedostoa ei löytynyt tästä osoitteesta. Lataa se kohdassa Tiedostot tai korjaa osoite sivulla.",
+  "captionsYoutubeNote": "videossa tekstitys; tarkista automaattiset",
+  "captionsNotAsked": "ei vielä haettu",
+  "noYoutube": "ei haettavia YouTube-videoita"
 }

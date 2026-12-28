@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Nombor sasaran kiraan"
+        "title": "Nombor sasaran kiraan",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Sebelum nombor"
+        "title": "Sebelum nombor",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Selepas nombor"
+        "title": "Selepas nombor",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Perkataan dan bukannya nombor"
+        "title": "Pemisah ribuan (contohnya koma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Apa yang dikira"
+        "title": "Perkataan dan bukannya nombor",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Alamat cerita di hax.cloud (stories/ee450a19)"
+        "title": "Apa yang dikira",
+        "property": "label"
+      },
+      {
+        "title": "Alamat cerita di hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

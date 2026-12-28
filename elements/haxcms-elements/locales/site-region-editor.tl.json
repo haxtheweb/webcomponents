@@ -21,5 +21,6 @@
   "demoSaved": "Na-save ang {region} sa demo na ito. Walang ipinadala.",
   "saveFailed": "Hindi na-save ang {region}: {reason}",
   "nameRequired": "Kailangan ng pangalan ang bawat piraso ng nilalaman.",
-  "hiddenUnreadable": "hindi mabasa ang nilalamang hindi ipinapakita ng pahinang ito upang mapanatili ang puwesto nito"
+  "hiddenUnreadable": "hindi mabasa ang nilalamang hindi ipinapakita ng pahinang ito upang mapanatili ang puwesto nito",
+  "noConnection": "hindi maabot ang server. Suriin ang iyong koneksyon, pagkatapos ay i-save muli."
 }

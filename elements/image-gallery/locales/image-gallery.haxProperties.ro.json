@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galerie de imagini",
-    "description": "O galerie care prezintă imagini în grilă, mozaic sau prezentare."
+    "description": "O galerie care prezintă imaginile în grilă, mozaic, rânduri pline sau diaporamă."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Mod de afișare",
         "description": "Cum sunt prezentate imaginile în galerie.",
         "options": {
           "grid": "Grilă",
           "masonry": "Mozaic",
+          "rows": "Rânduri pline",
           "gallery": "Galerie"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Index activ",
-        "description": "Indexul imaginii active de la care se pornește în modul galerie."
+        "description": "Indexul imaginii active de la care se pornește în modul galerie.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Imagini",
-        "description": "Imaginile din galerie. Nu se editează aici: structura paginii o folosește pentru a ști ce blocuri pot fi plasate în ea."
+        "description": "Imaginile din galerie. Nu se editează aici: structura paginii o folosește pentru a ști ce blocuri pot fi plasate în ea.",
+        "slot": ""
       }
     ]
   }

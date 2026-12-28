@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "රූපය",
-        "description": "සහතිකයට රූපයක් එක් කරන්න."
+        "description": "සහතිකයට රූපයක් එක් කරන්න.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "සම්පූර්ණ නම",
-        "description": "සහතිකය ලබා දෙන පුද්ගලයාගේ නම."
+        "description": "සහතිකය ලබා දෙන පුද්ගලයාගේ නම.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "තනතුර හෝ රැකියා මාතෘකාව",
-        "description": "පුද්ගලයාගේ තනතුර හෝ රැකියා මාතෘකාව."
+        "description": "පුද්ගලයාගේ තනතුර හෝ රැකියා මාතෘකාව.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "උපුටා දැක්වීම",
-        "description": "සහතිකයේ කර්තෘගෙන් උපුටා දැක්වීම."
+        "description": "සහතිකයේ කර්තෘගෙන් උපුටා දැක්වීම.",
+        "slot": ""
+      },
+      {
+        "title": "තරු",
+        "description": "පුද්ගලයා දුන් තරු, 1 සිට 5 දක්වා. කිසිවක් නැත්නම් හිස්ව තබන්න.",
+        "property": "rating"
+      },
+      {
+        "title": "එය පැමිණියේ කොහෙන්ද",
+        "description": "උපුටනය ගත් අඩවිය හෝ පුවත්පත.",
+        "property": "source"
+      },
+      {
+        "title": "මුල් පිටපතට සබැඳිය",
+        "description": "උපුටනය මුලින්ම පළ කළ ස්ථානයේ ලිපිනය.",
+        "property": "link"
       }
     ]
   }

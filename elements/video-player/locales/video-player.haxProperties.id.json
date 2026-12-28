@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Sumber",
-        "description": "URL untuk media ini."
+        "description": "URL untuk media ini.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Judul",
-        "description": "Judul yang ditampilkan di bawah video."
+        "description": "Judul yang ditampilkan di bawah video.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Gambar poster",
-        "description": "URL gambar poster."
+        "description": "URL gambar poster.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Teks tertutup",
+        "description": "URL untuk file teks. Untuk menambah bahasa lain, kosongkan ini, pilih videonya lagi, dan cantumkan semua file di Trek teks.",
+        "property": "track"
+      },
+      {
         "title": "Trek teks",
-        "description": "Teks tertutup, subtitel, deskripsi, dan trek teks lain untuk video."
+        "description": "Teks tertutup, subtitel, deskripsi, dan trek teks lain untuk video.",
+        "properties": [
+          {
+            "title": "Berkas trek",
+            "description": "URL untuk berkas trek (format WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Label",
+            "description": "Label untuk trek (mis. 'Inggris', 'Spanyol', 'Deskripsi Audio').",
+            "property": "label"
+          },
+          {
+            "title": "Kode bahasa",
+            "description": "Kode bahasa dua huruf (mis. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Jenis trek",
+            "description": "Jenis trek teks.",
+            "options": {
+              "subtitles": "Subtitel",
+              "captions": "Teks",
+              "descriptions": "Deskripsi",
+              "chapters": "Bab",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Waktu mulai",
-        "description": "Mulai video pada waktu tertentu (detik)."
+        "description": "Mulai video pada waktu tertentu (detik).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Waktu selesai",
-        "description": "Akhiri video pada waktu tertentu (detik), memerlukan waktu mulai."
+        "description": "Akhiri video pada waktu tertentu (detik), memerlukan waktu mulai.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Aktifkan mode belajar",
-        "description": "Menonaktifkan maju cepat dan mundur."
+        "description": "Menonaktifkan maju cepat dan mundur.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Hapus tombol buka di YouTube",
-        "description": "Menghapus tombol untuk membuka video di YouTube."
+        "description": "Menghapus tombol untuk membuka video di YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Sertakan tautan berbagi?",
-        "description": "Menyediakan tautan untuk membagikan video."
+        "description": "Menyediakan tautan untuk membagikan video.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Sembunyikan stempel waktu",
-        "description": "Sembunyikan stempel waktu pada transkrip."
+        "description": "Sembunyikan stempel waktu pada transkrip.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Sembunyikan Transkrip",
-        "description": "Sembunyikan transkrip secara default."
+        "description": "Sembunyikan transkrip secara default.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Trek Deskripsi Audio",
-        "description": "URL ke trek deskripsi audio (berkas MP3) yang menarasikan elemen visual."
+        "description": "URL ke trek deskripsi audio (berkas MP3) yang menarasikan elemen visual.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Warna aksen",
-        "description": "(usang) Pilih warna aksen untuk pemutar."
+        "description": "(usang) Pilih warna aksen untuk pemutar.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Menunjukkan apakah akan menggunakan CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Izinkan pemutaran latar belakang",
-        "description": "Tetap memutar saat tab peramban kehilangan fokus."
+        "description": "Tetap memutar saat tab peramban kehilangan fokus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Tema gelap untuk transkrip",
-        "description": "Aktifkan tema gelap untuk transkrip."
+        "description": "Aktifkan tema gelap untuk transkrip.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Nonaktifkan Interaktif",
-        "description": "Nonaktifkan mode interaktif yang membuat transkrip dapat diklik."
+        "description": "Nonaktifkan mode interaktif yang membuat transkrip dapat diklik.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Bahasa",
-        "description": "Bahasa media."
+        "description": "Bahasa media.",
+        "property": "lang"
       }
     ]
   }

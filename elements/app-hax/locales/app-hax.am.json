@@ -188,5 +188,7 @@
   "selectedOnSave": "የተመረጠ፣ ሲያስቀምጡ ይተገበራል",
   "nothingAtAddressBefore": "በዚህ አድራሻ ድረ ገጽ ወይም ገጽ የለም፦",
   "nothingAtAddressAfter": "። በስህተት ተተይቦ ሊሆን ይችላል፣ ወይም ድረ ገጹ በማህደር ተቀምጦ ሊሆን ይችላል። ድረ ገጾችዎ ከታች ናቸው።",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "የድረ-ገጽ አድራሻ ቀይር…",
+  "changeASiteAddressName": "የድረ-ገጽ አድራሻ ቀይር"
 }

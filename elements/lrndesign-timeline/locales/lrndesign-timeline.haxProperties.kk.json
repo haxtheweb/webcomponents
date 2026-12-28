@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Хронология тақырыбы",
-        "description": "Уақыт сызығының атауы."
+        "description": "Уақыт сызығының атауы.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Уақыт сызығының сипаттамасы",
-        "description": "Уақыт сызығын сипаттайтын қосымша мәтін."
+        "description": "Уақыт сызығын сипаттайтын қосымша мәтін.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Уақыт сызығындағы оқиғалар",
-        "description": "Уақыт сызығындағы оқиғалар"
+        "description": "Уақыт сызығындағы оқиғалар",
+        "properties": [
+          {
+            "title": "Оқиға тақырыбы",
+            "description": "Оқиғаның тақырыбы.",
+            "property": "heading"
+          },
+          {
+            "title": "Оқиға мәліметтері",
+            "description": "Оқиға мәліметтері жазылған негізгі мәтін.",
+            "property": "details"
+          },
+          {
+            "title": "Оқиға суреті",
+            "description": "Суреттің жолы.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Оқиға суретінің alt мәтіні",
+            "description": "Суреттің alt мәтіні (қолжетімділік үшін).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Екпін түсі",
-        "description": "Қосымша екпін түсі."
+        "description": "Қосымша екпін түсі.",
+        "property": "accentColor"
       }
     ]
   }

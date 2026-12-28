@@ -59,5 +59,13 @@
   "titleGeneric": "Жалпы",
   "titleOk": "Дұрыс сияқты",
   "filesList": "Сайттың файлдар тізімі",
-  "inFilesList": "Сайттың файлдар тізімінде"
+  "inFilesList": "Сайттың файлдар тізімінде",
+  "rebuilding": "Қайта құрылуда…",
+  "rebuildDone": "Қайта құрылды. {n} бет өзгерді.",
+  "rebuildDoneOne": "Қайта құрылды. 1 бет өзгерді.",
+  "rebuildSame": "Әр беттің тізімі онсыз да дұрыс болды.",
+  "rebuildFailed": "Индексті қайта құру мүмкін болмады.",
+  "minutesNote": "{total} YouTube бейнесінің {n} данасы",
+  "minutesNotAsked": "YouTube бейнелері әлі ізделмеген",
+  "noYoutube": "Іздейтін YouTube бейнесі жоқ"
 }

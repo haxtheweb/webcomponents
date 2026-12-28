@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Le téléchargement du site s’est arrêté",
   "jobProgress": "{title} : progression",
   "nothingShownHidden": "Rien ne demande votre attention ({count} masqués)",
-  "onlyNews": "Rien ne demande votre attention. Nouveautés : {count}"
+  "onlyNews": "Rien ne demande votre attention. Nouveautés : {count}",
+  "stalePages": "{count} pages non enregistrées depuis {days} jours",
+  "stalePagesOne": "1 page non enregistrée depuis {days} jours",
+  "brokenLinks": "{count} liens externes ne fonctionnent plus",
+  "brokenLinksOne": "1 lien externe ne fonctionne plus"
 }

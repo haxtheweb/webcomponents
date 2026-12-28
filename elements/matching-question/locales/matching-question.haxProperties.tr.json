@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Soru",
-        "description": "Kullanıcılara yönelik soru. Bırakma hedeflerini işaretleyin, ardından bir sonraki hedefe kadar yanıtları listeleyin."
+        "description": "Kullanıcılara yönelik soru. Bırakma hedeflerini işaretleyin, ardından bir sonraki hedefe kadar yanıtları listeleyin.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Yanıtlar"
+        "title": "Yanıtlar",
+        "properties": [
+          {
+            "title": "Hedef",
+            "property": "correct"
+          },
+          {
+            "title": "Etiket",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Katlanabilir",
-        "description": "Bu soruyu açılıp kapanan bir satır olarak göster. Birini açmak, yanındaki diğer katlanabilir soruları kapatır."
+        "description": "Bu soruyu açılıp kapanan bir satır olarak göster. Birini açmak, yanındaki diğer katlanabilir soruları kapatır.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Katlanmış başla",
-        "description": "Katlanabilir olduğunda, yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla."
+        "description": "Katlanabilir olduğunda, yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Notlandırma biçimi",
-        "description": "OER Schema: bu değerlendirmenin notlandırma biçimi (ör. puan, harf, yüzde, tamamlama)."
+        "description": "OER Schema: bu değerlendirmenin notlandırma biçimi (ör. puan, harf, yüzde, tamamlama).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Öğrenme hedefi",
-        "description": "OER Schema: bu değerlendirmeyle ilişkili öğrenme hedefi."
+        "description": "OER Schema: bu değerlendirmeyle ilişkili öğrenme hedefi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Sınavın adı",
-        "description": "Analiz sistemlerinde xAPI ile tanımlama için kullanılan sınav adı."
+        "description": "Analiz sistemlerinde xAPI ile tanımlama için kullanılan sınav adı.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ders",
-        "description": "OER Schema: bu değerlendirmenin amaçlandığı ders."
+        "description": "OER Schema: bu değerlendirmenin amaçlandığı ders.",
+        "property": "forCourse"
       }
     ]
   }

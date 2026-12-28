@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "ပုံ",
-        "description": "ထောက်ခံချက်တွင် ပုံ ထည့်ရန်။"
+        "description": "ထောက်ခံချက်တွင် ပုံ ထည့်ရန်။",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "အမည် အပြည့်အစုံ",
-        "description": "ထောက်ခံချက် ပေးသူ၏ အမည်။"
+        "description": "ထောက်ခံချက် ပေးသူ၏ အမည်။",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "ရာထူး သို့မဟုတ် အလုပ်အကိုင်",
-        "description": "ပုဂ္ဂိုလ်၏ ရာထူး သို့မဟုတ် အလုပ်အကိုင်။"
+        "description": "ပုဂ္ဂိုလ်၏ ရာထူး သို့မဟုတ် အလုပ်အကိုင်။",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "ကိုးကားချက်",
-        "description": "ထောက်ခံချက် ပေးသူထံမှ ကိုးကားချက်။"
+        "description": "ထောက်ခံချက် ပေးသူထံမှ ကိုးကားချက်။",
+        "slot": ""
+      },
+      {
+        "title": "ကြယ်များ",
+        "description": "ထိုပုဂ္ဂိုလ် ပေးသော ကြယ်၊ 1 မှ 5 အထိ။ မရှိလျှင် ကွက်လပ်ထားပါ။",
+        "property": "rating"
+      },
+      {
+        "title": "ရင်းမြစ်",
+        "description": "ကိုးကားချက် ရရှိရာ ဝဘ်ဆိုက် သို့မဟုတ် သတင်းစာ။",
+        "property": "source"
+      },
+      {
+        "title": "မူရင်းသို့ လင့်ခ်",
+        "description": "ကိုးကားချက်ကို ပထမဆုံး တင်ခဲ့သည့် လိပ်စာ။",
+        "property": "link"
       }
     ]
   }

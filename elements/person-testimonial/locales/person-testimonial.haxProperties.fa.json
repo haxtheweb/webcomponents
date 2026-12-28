@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "تصویر",
-        "description": "افزودن تصویر به گواهی."
+        "description": "افزودن تصویر به گواهی.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "نام کامل",
-        "description": "نام فردی که گواهی را می‌دهد."
+        "description": "نام فردی که گواهی را می‌دهد.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "سمت یا عنوان شغلی",
-        "description": "سمت یا عنوان شغلی فرد."
+        "description": "سمت یا عنوان شغلی فرد.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "نقل‌قول",
-        "description": "نقل‌قول از صاحب گواهی."
+        "description": "نقل‌قول از صاحب گواهی.",
+        "slot": ""
+      },
+      {
+        "title": "ستاره‌ها",
+        "description": "ستاره‌هایی که شخص داده است، از ۱ تا ۵. برای نمایش ندادن، خالی بگذارید.",
+        "property": "rating"
+      },
+      {
+        "title": "منبع آن",
+        "description": "سایت یا روزنامه‌ای که نقل‌قول از آن است.",
+        "property": "source"
+      },
+      {
+        "title": "پیوند به اصل",
+        "description": "نشانی نقل‌قول در جایی که نخستین بار منتشر شد.",
+        "property": "link"
       }
     ]
   }

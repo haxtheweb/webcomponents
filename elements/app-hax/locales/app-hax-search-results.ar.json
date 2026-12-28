@@ -6,6 +6,9 @@
   "next": "التالي",
   "nextSites": "المواقع التالية",
   "viewNextSites": "عرض المواقع التالية في الشريط",
+  "sitesShown": "المواقع المعروضة: {count}",
+  "sitesFailed": "تعذّر تحميل مواقعك.",
+  "tryAgain": "حاول مرة أخرى",
   "noResults": "لا توجد نتائج",
   "noResultsCreateNewSite": "لا توجد نتائج، أنشئ موقعًا جديدًا!",
   "noArchivedSites": "لا توجد مواقع مؤرشفة"

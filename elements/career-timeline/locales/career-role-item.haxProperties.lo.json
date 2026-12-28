@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "ຫົວຂໍ້"
+        "title": "ຫົວຂໍ້",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "ວັນທີເລີ່ມຕົ້ນ"
+        "title": "ວັນທີເລີ່ມຕົ້ນ",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "ວັນທີສິ້ນສຸດ (ບໍ່ບັງຄັບ)"
+        "title": "ວັນທີສິ້ນສຸດ (ບໍ່ບັງຄັບ)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "ທັກສະທີ່ກ່ຽວຂ້ອງ",
-        "description": "ເລືອກປຸ່ມ + ເພື່ອເລີ່ມເພີ່ມທັກສະ"
+        "description": "ເລືອກປຸ່ມ + ເພື່ອເລີ່ມເພີ່ມທັກສະ",
+        "properties": [
+          {
+            "title": "ທັກສະ",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

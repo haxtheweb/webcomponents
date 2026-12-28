@@ -21,5 +21,6 @@
   "demoSaved": "{region} gardado nesta demostración. Non se envía nada.",
   "saveFailed": "{region} non se gardou: {reason}",
   "nameRequired": "Cada peza de contido necesita un nome.",
-  "hiddenUnreadable": "non se puido ler o contido que esta páxina non mostra para manter o seu lugar"
+  "hiddenUnreadable": "non se puido ler o contido que esta páxina non mostra para manter o seu lugar",
+  "noConnection": "non se puido contactar co servidor. Comproba a conexión e volve gardar."
 }

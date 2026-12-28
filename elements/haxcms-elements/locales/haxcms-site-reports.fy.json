@@ -19,5 +19,7 @@
   "noScreen": "Dit skerm is noch net beskikber.",
   "scannedKept": "{pages} siden skend yn jo browser {when}. Dit rapport wurdt net bewarre; jo sidekaart hâldt de sidekontrôle.",
   "scannedOneKept": "1 side skend yn jo browser {when}. Dit rapport wurdt net bewarre; jo sidekaart hâldt de sidekontrôle.",
-  "pageCheckTotals": "Sidekontrôle fan dizze siden, dy't jo sidekaart telt: {fix} te reparearjen, {check} te besjen"
+  "pageCheckTotals": "Sidekontrôle fan dizze siden, dy't jo sidekaart telt: {fix} te reparearjen, {check} te besjen",
+  "scannedSaved": "{pages} siden skand yn jo browser {when}. De totalen binne bewarre by de eardere skans fan dizze webstek.",
+  "scannedOneSaved": "1 side skand yn jo browser {when}. De totalen binne bewarre by de eardere skans fan dizze webstek."
 }

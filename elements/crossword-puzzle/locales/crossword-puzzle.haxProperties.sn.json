@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Musoro",
-        "description": "Musoro kana mubvunzo unoratidzwa pamusoro pecrossword."
+        "description": "Musoro kana mubvunzo unoratidzwa pamusoro pecrossword.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Mazwi",
-        "description": "Izwi rimwe nerimwe nepfungwa yaro. Gridi inogadzirwa kubva murondedzero iyi: izwi rakareba zvikuru rinoiswa kutanga uye mamwe anoriyambuka pamavara akagovaniswa."
+        "description": "Izwi rimwe nerimwe nepfungwa yaro. Gridi inogadzirwa kubva murondedzero iyi: izwi rakareba zvikuru rinoiswa kutanga uye mamwe anoriyambuka pamavara akagovaniswa.",
+        "properties": [
+          {
+            "title": "Izwi",
+            "description": "Mhinduro. Nzvimbo nezviratidzo zvekunyora zvinosiyiwa kunze kwegiridhi.",
+            "property": "label"
+          },
+          {
+            "title": "Zano",
+            "description": "Zvinoverengwa nevadzidzi kuti vawane izwi.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Kuedza",
-        "description": "Kangani mudzidzi anogona kutarisa. 0 zvinoreva kusingaperi."
+        "description": "Kangani mudzidzi anogona kutarisa. 0 zvinoreva kusingaperi.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Ruvara rwekusimbisa",
-        "description": "Ruvara rwesarudzo rwechip yemusoro, izwi riri kushanda nemabhatani ezviito."
+        "description": "Ruvara rwesarudzo rwechip yemusoro, izwi riri kushanda nemabhatani ezviito.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Inopetwa",
-        "description": "Ratidza crossword iyi semutsara unovhurika nekuvhara. Kuvhura imwe kunovhara mimwe mibvunzo inopetwa iri padhuze nayo."
+        "description": "Ratidza crossword iyi semutsara unovhurika nekuvhara. Kuvhura imwe kunovhara mimwe mibvunzo inopetwa iri padhuze nayo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Tanga yakapetwa",
-        "description": "Kana ichipetwa, tanga semutsara wakavharwa unoratidza musoro nemamiriro awo chete."
+        "description": "Kana ichipetwa, tanga semutsara wakavharwa unoratidza musoro nemamiriro awo chete.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Fomati yemamakisi",
-        "description": "OER Schema: fomati yemamakisi eongororo iyi (semuenzaniso mapoinzi, tsamba, muzana, kupedza)."
+        "description": "OER Schema: fomati yemamakisi eongororo iyi (semuenzaniso mapoinzi, tsamba, muzana, kupedza).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Chinangwa chekudzidza",
-        "description": "OER Schema: chinangwa chekudzidza chakabatanidzwa neongororo iyi."
+        "description": "OER Schema: chinangwa chekudzidza chakabatanidzwa neongororo iyi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Zita rekuyedzwa",
-        "description": "Zita rekuyedzwa rinoshandiswa pakuzivisa xAPI muhurongwa hwekuongorora."
+        "description": "Zita rekuyedzwa rinoshandiswa pakuzivisa xAPI muhurongwa hwekuongorora.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kosi",
-        "description": "OER Schema: kosi iyo ongororo iyi yakagadzirirwa."
+        "description": "OER Schema: kosi iyo ongororo iyi yakagadzirirwa.",
+        "property": "forCourse"
       }
     ]
   }

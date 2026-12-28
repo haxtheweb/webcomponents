@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Sunu bildirimi",
-        "description": "Bir .pptx dosyası bırakın; otomatik olarak slayt destesine dönüştürülür. Alan, oluşan deck.json yoluna ayarlanır."
+        "description": "Bir .pptx dosyası bırakın; otomatik olarak slayt destesine dönüştürülür. Alan, oluşan deck.json yoluna ayarlanır.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Anlatım",
-        "description": "Her slaytın üzerine söylediklerinizi kaydedin veya yükleyin; isteğe bağlı bir WebVTT altyazı dosyası da ekleyebilirsiniz. Kendini açıklayan bir slaytı boş bırakın."
+        "description": "Her slaytın üzerine söylediklerinizi kaydedin veya yükleyin; isteğe bağlı bir WebVTT altyazı dosyası da ekleyebilirsiniz. Kendini açıklayan bir slaytı boş bırakın.",
+        "properties": [
+          {
+            "title": "Slayt",
+            "property": "title"
+          },
+          {
+            "title": "Ses",
+            "description": "Burada kaydedin veya bir mp3 yükleyin.",
+            "property": "audio"
+          },
+          {
+            "title": "Altyazı dosyası (WebVTT)",
+            "description": "İsteğe bağlı: .vtt dosyasından zamanlanmış altyazılar.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Anlatımsız slaytlarda saniye",
-        "description": "Ders oynatılırken hiçbir kayıt olmayan bir slaytın ne kadar süre ekranda kalacağı. Boş bırakılırsa 10."
+        "description": "Ders oynatılırken hiçbir kayıt olmayan bir slaytın ne kadar süre ekranda kalacağı. Boş bırakılırsa 10.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Anlatım düzeni",
         "description": "Anlatım oynatıcısının yeri: slaytın altında ya da geniş ekranlarda ve tam ekranda yanında. Öğrenciler bunu Düzen'den değiştirebilir.",
         "options": {
           "below": "Slaytın altında",
           "side": "Slaytın yanında"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Deste kimliği",
-        "description": "Yalnızca bir sayfada birden fazla deste olduğunda gerekir; böylece slayt bağlantıları ayrı kalır"
+        "description": "Yalnızca bir sayfada birden fazla deste olduğunda gerekir; böylece slayt bağlantıları ayrı kalır",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "İndirmeye izin ver",
-        "description": "Oynatıcı denetimlerinde özgün PowerPoint dosyası için bir indirme düğmesi göster"
+        "description": "Oynatıcı denetimlerinde özgün PowerPoint dosyası için bir indirme düğmesi göster",
+        "property": "downloadable"
       }
     ]
   }

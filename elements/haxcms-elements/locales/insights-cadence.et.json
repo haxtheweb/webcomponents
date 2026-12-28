@@ -2,6 +2,7 @@
   "keyNumbers": "Põhinäitajad",
   "flow": "Voog",
   "flowNote": "viiest osast, {n} õppetunnis",
+  "flowNoteOne": "viiest osast, 1 õppetunnis",
   "cadences": "Lõpetatud õppetunnid",
   "cadencesNote": "lõpevad autentse kadentsiga",
   "rests": "Pausid",

@@ -56,5 +56,7 @@
   "siteArchived": "સાઇટ આર્કાઇવ થઈ: {title}",
   "restoreSiteTitle": "{title} પુનઃસ્થાપિત કરવી છે?",
   "restoreSiteMessage": "{title} તમારી સક્રિય સાઇટોમાં પાછી જશે.",
-  "restoreSiteConfirm": "સાઇટ પુનઃસ્થાપિત કરો"
+  "restoreSiteConfirm": "સાઇટ પુનઃસ્થાપિત કરો",
+  "changeAddress": "સરનામું બદલો",
+  "siteAddressChanged": "સરનામું બદલાયું: {title}"
 }

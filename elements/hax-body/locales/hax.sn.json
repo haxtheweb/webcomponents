@@ -152,6 +152,8 @@
   "typeForQuickActions": "Nyora '/' kuti uwane maitiro akakurumidza",
   "addBlockHere": "Wedzera bhuroko pano (/)",
   "leaveEditingHint": "Kugadzirisa. Tab inosundidzira mavara. Kuti ubude munzvimbo yekugadzirisa, dzvanya Escape, wobva wadzvanya Tab.",
+  "blockAdded": "{block} rawedzerwa",
+  "blocksAdded": "Mabhuroko awedzerwa: {count}",
   "uploadSuccessful": "Kuisa kwabudirira!",
   "cantHandleLinkType": "Ndine urombo, HAX haisati yaziva kuti ingabata sei mhando iyoyo yechinongedzo.",
   "pickHowToPresent": "Sarudza kuti ungaratidza sei {type} iyi",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Tembireti \"{title}\" yachengetwa nefaira 1 ({where})",
   "templateSavedInWithFiles": "Tembireti \"{title}\" yachengetwa nemafaira {count} ({where})",
   "templateSavedInWithoutFiles": "Tembireti \"{title}\" yachengetwa ({where}), asi kwete mafaira ayo: {message}",
-  "uploadTooLarge": "faira iri {size} MB, uye saiti iyi inogamuchira mafaira kusvika {max} MB"
+  "uploadTooLarge": "faira iri {size} MB, uye saiti iyi inogamuchira mafaira kusvika {max} MB",
+  "whatShouldHappenWithImages": "Chii chinofanira kuitwa nemifananidzo iyi?",
+  "imagesDropCancelled": "Mifananidzo yakaiswa kumafaira esaiti yako asi haina kuiswa papeji.",
+  "noBlocksMatch": "Hapana mabhuroko anoenderana ne\"{text}\"",
+  "blocksShown": "Mabhuroko aratidzwa: {count}",
+  "openFolderTitle": "Vhura folda",
+  "openFolder": "Vhura folda {name}",
+  "folderEmpty": "Folda iyi haina chinhu. Donhedza mafaira pamusoro kuti uaise pano.",
+  "folderFiles": "Mafaira {n}",
+  "uploadToFolder": "Isa mufolda"
 }

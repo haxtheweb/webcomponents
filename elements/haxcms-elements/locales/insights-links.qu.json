@@ -101,5 +101,14 @@
   "result": "Tukusqa",
   "noProblems": "Sapa qhawarisqa hawa t'inki kutichirqan.",
   "noOutsideToCheck": "Manam qhawarinapaq hawa t'inkikuna kanchu.",
-  "linkFindingsHint": "Sapa p'anqapi t'inkikunamanta, kitipa p'anqankunapa tiyanankunamantapas"
+  "linkFindingsHint": "Sapa p'anqapi t'inkikunamanta, kitipa p'anqankunapa tiyanankunamantapas",
+  "needsServer": "Huk servidorta munan",
+  "recheckLabel": "Hawa t'inkikunata hukmanta qhawariy",
+  "recheckHelp": "Kay kitita allichayta atiq huk runa kichaptin qhipapi purin. Llamk'aq, chaymanta sayaq t'inkikuna tablero campanapi rikukun.",
+  "recheckOff": "Mana hayk'aqpas",
+  "recheck7": "Sapa semana",
+  "recheck30": "Sapa killa",
+  "recheck90": "Sapa 3 killa",
+  "lastChecked": "Qhipa qhawarisqa {date}",
+  "stoppedOn": "{date}-manta mana llamk'anchu"
 }

@@ -36,5 +36,9 @@
   "close": "Zapri",
   "levelInfo": "Informacije",
   "levelWarn": "Opozorilo",
-  "levelError": "Napaka"
+  "levelError": "Napaka",
+  "leaveTitle": "Zapustim z neshranjenimi spremembami?",
+  "leaveText": "Spremembe na tem zaslonu niso bile shranjene.",
+  "stay": "Ostani",
+  "discardAndLeave": "Zavrzi spremembe"
 }

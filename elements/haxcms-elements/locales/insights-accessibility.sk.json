@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kontroly uložených stránok a nastavení stránky",
   "wcag22Caption": "Kritériá úspešnosti WCAG 2.2 AA",
   "fileMissing": "Chýba súbor",
-  "fileMissingReason": "Súbor obrázka sa na tejto adrese nenašiel. Nahrajte ho v Súboroch alebo opravte adresu na stránke."
+  "fileMissingReason": "Súbor obrázka sa na tejto adrese nenašiel. Nahrajte ho v Súboroch alebo opravte adresu na stránke.",
+  "captionsYoutubeNote": "videí s titulkami; skontrolujte automatické",
+  "captionsNotAsked": "zatiaľ nezistené",
+  "noYoutube": "žiadne videá na YouTube na zistenie"
 }

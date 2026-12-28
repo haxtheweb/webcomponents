@@ -6,6 +6,9 @@
   "next": "Hurrengoa",
   "nextSites": "Hurrengo guneak",
   "viewNextSites": "Ikusi karruselaren hurrengo guneak",
+  "sitesShown": "Erakutsitako guneak: {count}",
+  "sitesFailed": "Ezin izan dira zure guneak kargatu.",
+  "tryAgain": "Saiatu berriro",
   "noResults": "Emaitzarik ez",
   "noResultsCreateNewSite": "Emaitzarik ez. Sortu gune berri bat!",
   "noArchivedSites": "Ez dago artxibatutako gunerik"

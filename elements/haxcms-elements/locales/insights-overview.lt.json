@@ -56,8 +56,19 @@
   "folderFlagged": "Patikrinti",
   "folderFlaggedLabel": "puslapiai ne pavadintame aplanke",
   "noFolders": "Kol kas nėra puslapių, kuriuos būtų galima grupuoti.",
-  "laterTitle": "Vėliau, su serverio pusės įžvalgų teikėju",
-  "laterHistory": "Išsaugoti rezultatai ir istorija",
-  "laterSchedule": "Suplanuoti pakartotiniai nuskaitymai",
-  "laterCli": "Ta pati ataskaita iš komandinės eilutės"
+  "laterTitle": "Vėliau",
+  "laterHistory": "Ankstesni skenavimai",
+  "laterSchedule": "Savaiminis pakartotinis skenavimas",
+  "laterCli": "Ta pati ataskaita iš komandinės eilutės",
+  "needsServer": "Reikia serverio",
+  "pastScans": "Ankstesni skenavimai",
+  "pastScansHint": "Kiekvieno visos svetainės skenavimo suvestiniai rodikliai, po vieną per dieną",
+  "measureScore": "Svetainės būklė",
+  "measureFix": "Puslapių patikra: taisytina",
+  "rescanLabel": "Skenuoti dar kartą",
+  "rescanHelp": "Vykdoma fone, kai kas nors atidaro šią svetainę redaguoti, o paskutinis skenavimas yra tokio senumo.",
+  "rescanOff": "Tik kai paprašau",
+  "rescanDay": "Po dienos",
+  "rescanWeek": "Po savaitės",
+  "rescanMonth": "Po 30 dienų"
 }

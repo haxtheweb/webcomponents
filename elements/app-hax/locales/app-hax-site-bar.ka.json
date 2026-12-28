@@ -56,5 +56,7 @@
   "siteArchived": "საიტი დაარქივდა: {title}",
   "restoreSiteTitle": "აღვადგინოთ {title}?",
   "restoreSiteMessage": "{title} დაბრუნდება თქვენს აქტიურ საიტებში.",
-  "restoreSiteConfirm": "საიტის აღდგენა"
+  "restoreSiteConfirm": "საიტის აღდგენა",
+  "changeAddress": "მისამართის შეცვლა",
+  "siteAddressChanged": "მისამართი შეიცვალა: {title}"
 }

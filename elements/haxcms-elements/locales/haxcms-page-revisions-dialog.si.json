@@ -149,5 +149,10 @@
   "yesterday": "ඊයේ",
   "restoreRecordedMessage": "පිටු සංශෝධනය ප්‍රතිසාධනය කරන ලදී: {title}, {when} අනුවාදය",
   "savedWithOtherPages": "වෙනත් පිටුවල වෙනස්කම් සමඟ එකට සුරකින ලදී",
-  "pageNotInSite": "තවදුරටත් අඩවියේ නැති පිටුවක්"
+  "pageNotInSite": "තවදුරටත් අඩවියේ නැති පිටුවක්",
+  "opFile": "ගොනු වෙනස",
+  "addedWordsOne": "වචන +1",
+  "removedWordsOne": "වචන −1",
+  "addedLinesOne": "පේළි +1",
+  "removedLinesOne": "පේළි −1"
 }

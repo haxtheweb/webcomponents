@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Biznes maglumatlary",
+    "description": "Kiçi biznesiň iş wagty, salgysy, telefony we sargyt baglanyşygy. Ony aşaky bölüme bir gezek ýerleşdiriň, ol her sahypada görner."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Biznesiň ady",
+        "description": "Belgi tagtasyndaky at.",
+        "property": "name"
+      },
+      {
+        "title": "Biznesiň görnüşi",
+        "description": "Gözleg ulgamlaryna onuň nämedigini aýdýar.",
+        "options": {
+          "LocalBusiness": "Ýerli biznes",
+          "Restaurant": "Restoran",
+          "CafeOrCoffeeShop": "Kafe ýa-da kofehana",
+          "Bakery": "Çörek dükany",
+          "BarOrPub": "Bar ýa-da pab",
+          "Store": "Dükan",
+          "HairSalon": "Gözellik salony ýa-da dellekhana",
+          "AutoRepair": "Awtoulag abatlaýyş",
+          "ExerciseGym": "Sport zaly ýa-da studiýa",
+          "HomeAndConstructionBusiness": "Öý hyzmatlary",
+          "ProfessionalService": "Hünärmen hyzmaty"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Iş wagty",
+        "description": "Ilki günler, soň wagtlar, ýazgylaryň arasynda nokatly otur: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Bir günde iki gezek açylmak üçin otur ulanyň.",
+        "property": "hours"
+      },
+      {
+        "title": "Wagt guşaklygy",
+        "description": "Iş wagtynyň degişli ýeri, meselem America/New_York. Häzir açykdygyny aýtmak üçin ulanylýar.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Ýazylyşy ýaly görkezilýär we basylanda jaň edýär.",
+        "property": "phone"
+      },
+      {
+        "title": "E-poçta",
+        "description": "Adamlaryň hat ýazyp biljek salgysy.",
+        "property": "email"
+      },
+      {
+        "title": "Köçe salgysy",
+        "description": "Öý belgisi we köçe.",
+        "property": "street"
+      },
+      {
+        "title": "Şäher",
+        "description": "Şäherçe ýa-da şäher.",
+        "property": "city"
+      },
+      {
+        "title": "Ştat ýa-da welaýat",
+        "description": "Poçtada ýazylyşy ýaly.",
+        "property": "region"
+      },
+      {
+        "title": "Poçta indeksi",
+        "description": "ZIP ýa-da poçta indeksi.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Sargyt ýa-da bron baglanyşygy",
+        "description": "Adamlaryň sargyt edýän ýa-da ýer belleýän ýeri.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Sargyt düwmesiniň ýazgysy",
+        "description": "Meselem, Onlaýn sargyt et ýa-da Stol bellet.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Synlar baglanyşygy",
+        "description": "Adamlaryň siz barada syn okaýan we galdyrýan ýeri, meselem Google sahypaňyz.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Syn saýty",
+        "description": "Şol saýtyň ady, meselem Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

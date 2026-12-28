@@ -149,5 +149,10 @@
   "yesterday": "నిన్న",
   "restoreRecordedMessage": "పేజీ సవరణ పునరుద్ధరించబడింది: {title}, {when} నాటి వెర్షన్",
   "savedWithOtherPages": "ఇతర పేజీలలోని మార్పులతో కలిపి సేవ్ చేయబడింది",
-  "pageNotInSite": "ఇక సైట్‌లో లేని పేజీ"
+  "pageNotInSite": "ఇక సైట్‌లో లేని పేజీ",
+  "opFile": "ఫైల్ మార్పు",
+  "addedWordsOne": "+1 పదం",
+  "removedWordsOne": "−1 పదం",
+  "addedLinesOne": "+1 పంక్తి",
+  "removedLinesOne": "−1 పంక్తి"
 }

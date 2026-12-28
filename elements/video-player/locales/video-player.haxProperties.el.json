@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Πηγή",
-        "description": "URL για αυτό το πολυμέσο."
+        "description": "URL για αυτό το πολυμέσο.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Τίτλος",
-        "description": "Τίτλος που εμφανίζεται κάτω από το βίντεο."
+        "description": "Τίτλος που εμφανίζεται κάτω από το βίντεο.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Εικόνα αφίσας",
-        "description": "URL εικόνας αφίσας."
+        "description": "URL εικόνας αφίσας.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Υπότιτλοι",
+        "description": "Το URL του αρχείου υποτίτλων. Για να προσθέσετε περισσότερες γλώσσες, καθαρίστε το, επιλέξτε ξανά το βίντεο και καταχωρίστε κάθε αρχείο στα Κομμάτια κειμένου.",
+        "property": "track"
+      },
+      {
         "title": "Κομμάτια κειμένου",
-        "description": "Υπότιτλοι για κωφούς, υπότιτλοι, περιγραφές και άλλα κομμάτια κειμένου για το βίντεο."
+        "description": "Υπότιτλοι για κωφούς, υπότιτλοι, περιγραφές και άλλα κομμάτια κειμένου για το βίντεο.",
+        "properties": [
+          {
+            "title": "Αρχείο κομματιού",
+            "description": "URL του αρχείου κομματιού (μορφή WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Ετικέτα",
+            "description": "Ετικέτα για το κομμάτι (π.χ. 'Αγγλικά', 'Ισπανικά', 'Ακουστική περιγραφή').",
+            "property": "label"
+          },
+          {
+            "title": "Κωδικός γλώσσας",
+            "description": "Κωδικός γλώσσας δύο γραμμάτων (π.χ. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Τύπος κομματιού",
+            "description": "Ο τύπος του κομματιού κειμένου.",
+            "options": {
+              "subtitles": "Υπότιτλοι",
+              "captions": "Υπότιτλοι για κωφούς",
+              "descriptions": "Περιγραφές",
+              "chapters": "Κεφάλαια",
+              "metadata": "Μεταδεδομένα"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Χρόνος έναρξης",
-        "description": "Έναρξη βίντεο σε συγκεκριμένο χρόνο (δευτερόλεπτα)."
+        "description": "Έναρξη βίντεο σε συγκεκριμένο χρόνο (δευτερόλεπτα).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Χρόνος λήξης",
-        "description": "Λήξη βίντεο σε συγκεκριμένο χρόνο (δευτερόλεπτα), απαιτεί χρόνο έναρξης."
+        "description": "Λήξη βίντεο σε συγκεκριμένο χρόνο (δευτερόλεπτα), απαιτεί χρόνο έναρξης.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Ενεργοποίηση λειτουργίας μάθησης",
-        "description": "Απενεργοποιεί τη γρήγορη κίνηση εμπρός και πίσω."
+        "description": "Απενεργοποιεί τη γρήγορη κίνηση εμπρός και πίσω.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Αφαίρεση κουμπιού ανοίγματος στο YouTube",
-        "description": "Αφαιρεί το κουμπί ανοίγματος του βίντεο στο YouTube."
+        "description": "Αφαιρεί το κουμπί ανοίγματος του βίντεο στο YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Συμπερίληψη συνδέσμου κοινοποίησης;",
-        "description": "Παρέχει έναν σύνδεσμο για κοινοποίηση του βίντεο."
+        "description": "Παρέχει έναν σύνδεσμο για κοινοποίηση του βίντεο.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Απόκρυψη χρονοσημάνσεων",
-        "description": "Απόκρυψη των χρονοσημάνσεων στην απομαγνητοφώνηση."
+        "description": "Απόκρυψη των χρονοσημάνσεων στην απομαγνητοφώνηση.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Απόκρυψη απομαγνητοφώνησης",
-        "description": "Απόκρυψη απομαγνητοφώνησης από προεπιλογή."
+        "description": "Απόκρυψη απομαγνητοφώνησης από προεπιλογή.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Κομμάτι ακουστικής περιγραφής",
-        "description": "URL προς ένα κομμάτι ακουστικής περιγραφής (αρχείο MP3) που αφηγείται τα οπτικά στοιχεία."
+        "description": "URL προς ένα κομμάτι ακουστικής περιγραφής (αρχείο MP3) που αφηγείται τα οπτικά στοιχεία.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Χρώμα έμφασης",
-        "description": "(καταργημένο) Επιλέξτε το χρώμα έμφασης για τη συσκευή αναπαραγωγής."
+        "description": "(καταργημένο) Επιλέξτε το χρώμα έμφασης για τη συσκευή αναπαραγωγής.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Υποδεικνύει αν θα χρησιμοποιηθεί CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Να επιτρέπεται η αναπαραγωγή στο παρασκήνιο",
-        "description": "Συνέχιση αναπαραγωγής όταν η καρτέλα του προγράμματος περιήγησης χάνει την εστίαση."
+        "description": "Συνέχιση αναπαραγωγής όταν η καρτέλα του προγράμματος περιήγησης χάνει την εστίαση.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Σκοτεινό θέμα για την απομαγνητοφώνηση",
-        "description": "Ενεργοποίηση σκοτεινού θέματος για την απομαγνητοφώνηση."
+        "description": "Ενεργοποίηση σκοτεινού θέματος για την απομαγνητοφώνηση.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Απενεργοποίηση διαδραστικότητας",
-        "description": "Απενεργοποίηση της διαδραστικής λειτουργίας που κάνει την απομαγνητοφώνηση επιλέξιμη."
+        "description": "Απενεργοποίηση της διαδραστικής λειτουργίας που κάνει την απομαγνητοφώνηση επιλέξιμη.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Γλώσσα",
-        "description": "Γλώσσα του πολυμέσου."
+        "description": "Γλώσσα του πολυμέσου.",
+        "property": "lang"
       }
     ]
   }

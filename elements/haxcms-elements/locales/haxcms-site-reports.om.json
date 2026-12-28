@@ -19,5 +19,7 @@
   "noScreen": "Iskiriiniin kun ammallee hin argamu.",
   "scannedKept": "Fuulonni {pages} biraawzara kee keessatti {when} sakatta'aman. Gabaasni kun hin kuufamu; kaardiin marsariitii kee qorannoo fuulaa isaa ni tursa.",
   "scannedOneKept": "Fuulli 1 biraawzara kee keessatti {when} sakatta'ame. Gabaasni kun hin kuufamu; kaardiin marsariitii kee qorannoo fuulaa isaa ni tursa.",
-  "pageCheckTotals": "Qorannoo fuulota kanaa, kan kaardiin marsariitii kee lakkaa'u: {fix} sirreessuuf, {check} ilaaluuf"
+  "pageCheckTotals": "Qorannoo fuulota kanaa, kan kaardiin marsariitii kee lakkaa'u: {fix} sirreessuuf, {check} ilaaluuf",
+  "scannedSaved": "Fuulonni {pages} biraawzara kee keessatti {when} sakatta'amaniiru. Ida'amni isaa sakatta'iinsa darbe marsariitii kanaa keessatti olkaa'ameera.",
+  "scannedOneSaved": "Fuulli 1 biraawzara kee keessatti {when} sakatta'ameera. Ida'amni isaa sakatta'iinsa darbe marsariitii kanaa keessatti olkaa'ameera."
 }

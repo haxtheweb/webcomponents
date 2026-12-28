@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ભાવ સૂચિની વસ્તુ",
+    "description": "એક વસ્તુ અને તેની કિંમત."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "નામ",
+        "description": "તેને શું કહેવાય છે.",
+        "property": "name"
+      },
+      {
+        "title": "ભાવ",
+        "description": "જેમ વંચાવું જોઈએ તેમ: $14, $30 થી, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "નોંધ",
+        "description": "નામ પછીના ટૂંકા શબ્દો, જેમ કે શાકાહારી કે તીખું.",
+        "property": "note"
+      },
+      {
+        "title": "વેચાઈ ગયું",
+        "description": "સૂચિમાં પોતાની જગ્યા રાખે છે, છેકેલું.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

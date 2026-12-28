@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "商家位置",
+    "description": "地址、路线链接搭地图。内容跟“商家信息”区块走。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "标题",
+        "description": "显示辣地址上头。",
+        "property": "heading"
+      },
+      {
+        "title": "勿要地图",
+        "description": "只显示地址搭路线。",
+        "property": "noMap"
+      }
+    ]
+  }
+}

@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Bainfear an eagarthóireacht a choinnigh an brabhsálaí seo do {title}. Fanann an leathanach sábháilte mar atá.",
   "keptEditsDiscarded": "Cuileáladh an eagarthóireacht gan sábháil ar {title}",
   "pageNotSaved": "Níor sábháladh an leathanach seo: níorbh fhéidir leis an bhfreastalaí é a shábháil. Coinnítear d’eagarthóireacht sa bhrabhsálaí seo.",
-  "pageNotSavedReason": "Níor sábháladh an leathanach seo: {reason} Coinnítear d’eagarthóireacht sa bhrabhsálaí seo."
+  "pageNotSavedReason": "Níor sábháladh an leathanach seo: {reason} Coinnítear d’eagarthóireacht sa bhrabhsálaí seo.",
+  "createdPages": "{count} leathanach cruthaithe",
+  "pageMovedUp": "Bogadh an leathanach suas",
+  "pageMovedDown": "Bogadh an leathanach síos",
+  "pageMovedIn": "Bogadh an leathanach leibhéal isteach",
+  "pageMovedOut": "Bogadh an leathanach leibhéal amach",
+  "pageMoved": "Bogadh an leathanach",
+  "regionsNotShown": "Ní thaispeánann {theme} na réigiúin seo: {regions}. Coinnítear a bhfuil iontu, agus taispeántar arís é i dtéama a bhfuil siad aige.",
+  "seeRegions": "Féach na réigiúin"
 }

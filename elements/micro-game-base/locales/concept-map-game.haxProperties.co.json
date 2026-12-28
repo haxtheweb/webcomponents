@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Titulu di a missione"
+        "title": "Titulu di a missione",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Missione",
-        "description": "U messaghju mostru nant'à a schermata d'avvia. Dite à u ghjucadore à chì serve u viaghju."
+        "description": "U messaghju mostru nant'à a schermata d'avvia. Dite à u ghjucadore à chì serve u viaghju.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Cuncetti",
-        "description": "Ogni cuncettu hè una casella nant'à a carta."
+        "description": "Ogni cuncettu hè una casella nant'à a carta.",
+        "properties": [
+          {
+            "title": "Nome",
+            "property": "label"
+          },
+          {
+            "title": "Lettere di a casella",
+            "description": "Sin’à 3 caratteri nant’à a casella. Lasciate viotu per aduprà a prima lettera.",
+            "property": "glyph"
+          },
+          {
+            "title": "Frasa corta mustrata quandu hè trovu",
+            "property": "link"
+          },
+          {
+            "title": "Ciò chì hè",
+            "description": "Una o duie frase mustrate quandu u persunaghju u tocca.",
+            "property": "text"
+          },
+          {
+            "title": "Ligame per sapè di più",
+            "description": "Facultativu. Un indirizzu web chì principia cù https:// o /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Etichetta centrale",
-        "description": "L'idea chì tutti i cuncetti custituiscenu inseme."
+        "description": "L'idea chì tutti i cuncetti custituiscenu inseme.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Dopu à u ghjocu",
-        "description": "Facultativu. Rimpiazza a casella per cupià u prompt nant'à u pannellu finale cù u vostru propiu cuntenutu, cum'è un passu seguente o un ligame."
+        "description": "Facultativu. Rimpiazza a casella per cupià u prompt nant'à u pannellu finale cù u vostru propiu cuntenutu, cum'è un passu seguente o un ligame.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Buttoni supplementari dopu à u ghjocu",
-        "description": "Facultativu. Buttoni o ligami mostri accantu à Ghjucà torna nant'à u pannellu finale."
+        "description": "Facultativu. Buttoni o ligami mostri accantu à Ghjucà torna nant'à u pannellu finale.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Sumente di u persunagiu",
-        "description": "Qualsiasi testu. A listessa sumente face sempre u listessu persunagiu. Hè a listessa sumente chì adopra l'avatar HAX."
+        "description": "Qualsiasi testu. A listessa sumente face sempre u listessu persunagiu. Hè a listessa sumente chì adopra l'avatar HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Aduprà u persunagiu di a persona cunnessa",
-        "description": "Quandu qualchissia hè cunnessu à HAX, u persunagiu s'assumiglia à u so avatar. Tutti l'altri videnu a sumente di sopra."
+        "description": "Quandu qualchissia hè cunnessu à HAX, u persunagiu s'assumiglia à u so avatar. Tutti l'altri videnu a sumente di sopra.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Cappellu di u persunagiu",
         "options": {
           "none": "Nisunu",
@@ -62,37 +86,38 @@
           "party": "Festa",
           "pirate": "Pirata",
           "watermelon": "Anguria"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Titulu finale"
+        "title": "Titulu finale",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Messaghju finale"
+        "title": "Messaghju finale",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Linea sopra à u prompt",
-        "description": "Lasciate vacu per a linea predefinita."
+        "description": "Lasciate vacu per a linea predefinita.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt da cupià",
-        "description": "Mostru nant'à u pannellu finale cù un buttone di copia. Sguassatelu per piattà a casella."
+        "description": "Mostru nant'à u pannellu finale cù un buttone di copia. Sguassatelu per piattà a casella.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Nome di u ghjocu",
-        "description": "Dà un nome à stu ghjocu in l'eventi di prugressu è in u marcatu OER Schema."
+        "description": "Dà un nome à stu ghjocu in l'eventi di prugressu è in u marcatu OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Id di u ghjocu",
-        "description": "Facultativu. Distingue stu ghjocu di l'altri nant'à a pagina in l'eventi di prugressu."
+        "description": "Facultativu. Distingue stu ghjocu di l'altri nant'à a pagina in l'eventi di prugressu.",
+        "property": "gameId"
       }
     ]
   }

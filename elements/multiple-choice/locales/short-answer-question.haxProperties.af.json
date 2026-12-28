@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Vraag waarop gebruikers moet antwoord."
+        "description": "Vraag waarop gebruikers moet antwoord.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Moontlike antwoorde"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Naam van die vasvra",
-        "description": "Vasvranaam wat deurgegee word vir gebruik in xAPI-gedrewe omgewings om hierdie item te identifiseer"
+        "title": "Moontlike antwoorde",
+        "properties": [
+          {
+            "title": "Antwoord",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Opvoubaar",
-        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. As een oopgemaak word, word die ander opvoubare vrae daarnaas toegemaak."
-      },
-      {
-        "property": "collapsed",
-        "title": "Begin ingevou",
-        "description": "Wanneer opvouubaar, begin as 'n toe ry wat net die vraag en sy status wys."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Versteek antwoorde in die bladsy",
-        "description": "Slegs vir oefening. Stoor elke antwoord as 'n hash sodat dit nie in die bladsybron is nie. Leerders kan steeds antwoorde uit 'n klein stel raai, so moet dit nooit vir gegradeerde werk gebruik nie. Gestoorde antwoorde verskyn as kolletjies in die redigeerder; tik 'n nuwe antwoord om een te vervang."
+        "description": "Slegs vir oefening. Stoor elke antwoord as 'n hash sodat dit nie in die bladsybron is nie. Leerders kan steeds antwoorde uit 'n klein stel raai, so moet dit nooit vir gegradeerde werk gebruik nie. Gestoorde antwoorde verskyn as kolletjies in die redigeerder; tik 'n nuwe antwoord om een te vervang.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Opvoubaar",
+        "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. As een oopgemaak word, word die ander opvoubare vrae daarnaas toegemaak.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Begin ingevou",
+        "description": "Wanneer opvouubaar, begin as 'n toe ry wat net die vraag en sy status wys.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Naam van die vasvra",
+        "description": "Vasvranaam wat deurgegee word vir gebruik in xAPI-gedrewe omgewings om hierdie item te identifiseer",
+        "property": "quizName"
       }
     ]
   }

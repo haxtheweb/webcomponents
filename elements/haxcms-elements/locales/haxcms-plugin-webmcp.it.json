@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "Un agente in questa scheda chiede di fare questo sul tuo sito.",
+  "webmcpDelete": "Questo può eliminare o riorganizzare contenuti.",
+  "webmcpAllow": "Consenti una volta",
+  "webmcpRefuse": "Non consentire",
+  "webmcpMore": "e altri {count}"
+}

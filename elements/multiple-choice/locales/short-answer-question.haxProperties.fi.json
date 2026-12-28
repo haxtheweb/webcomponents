@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Kysymys",
-        "description": "Kysymys, johon käyttäjät vastaavat."
+        "description": "Kysymys, johon käyttäjät vastaavat.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Mahdolliset vastaukset"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Tietovisan nimi",
-        "description": "Tietovisan nimi, jota käytetään xAPI-pohjaisissa ympäristöissä tämän kohteen tunnistamiseen"
+        "title": "Mahdolliset vastaukset",
+        "properties": [
+          {
+            "title": "Vastaus",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Kutistettava",
-        "description": "Näytä tämä kysymys rivinä, joka avautuu ja sulkeutuu. Yhden avaaminen sulkee viereiset muut kutistettavat kysymykset."
-      },
-      {
-        "property": "collapsed",
-        "title": "Aloita kutistettuna",
-        "description": "Kun kutistettava, kysymys alkaa suljettuna rivinä, jossa näkyy vain kysymys ja sen tila."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Piilota vastaukset sivulla",
-        "description": "Vain harjoitteluun. Tallentaa jokaisen vastauksen tiivisteenä, jotta se ei näy sivun lähdekoodissa. Oppijat voivat silti arvata vastauksia pienestä joukosta, joten älä koskaan käytä tätä arvioitaviin töihin. Tallennetut vastaukset näkyvät editorissa pisteinä; korvaa vastaus kirjoittamalla uusi."
+        "description": "Vain harjoitteluun. Tallentaa jokaisen vastauksen tiivisteenä, jotta se ei näy sivun lähdekoodissa. Oppijat voivat silti arvata vastauksia pienestä joukosta, joten älä koskaan käytä tätä arvioitaviin töihin. Tallennetut vastaukset näkyvät editorissa pisteinä; korvaa vastaus kirjoittamalla uusi.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Kutistettava",
+        "description": "Näytä tämä kysymys rivinä, joka avautuu ja sulkeutuu. Yhden avaaminen sulkee viereiset muut kutistettavat kysymykset.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Aloita kutistettuna",
+        "description": "Kun kutistettava, kysymys alkaa suljettuna rivinä, jossa näkyy vain kysymys ja sen tila.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Tietovisan nimi",
+        "description": "Tietovisan nimi, jota käytetään xAPI-pohjaisissa ympäristöissä tämän kohteen tunnistamiseen",
+        "property": "quizName"
       }
     ]
   }

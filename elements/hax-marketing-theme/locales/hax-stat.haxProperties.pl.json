@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Liczba, do której odliczać"
+        "title": "Liczba, do której odliczać",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Przed liczbą"
+        "title": "Przed liczbą",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Po liczbie"
+        "title": "Po liczbie",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Słowa zamiast liczby"
+        "title": "Separator tysięcy (na przykład przecinek)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Co liczy"
+        "title": "Słowa zamiast liczby",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adres historii na hax.cloud (stories/ee450a19)"
+        "title": "Co liczy",
+        "property": "label"
+      },
+      {
+        "title": "Adres historii na hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Cinwaan",
-        "description": "Cinwaanka ama su'aasha ka muuqda crossword-ka korkiisa."
+        "description": "Cinwaanka ama su'aasha ka muuqda crossword-ka korkiisa.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Erayada",
-        "description": "Erey kasta iyo tilmaantiisa. Shabakadda waxaa laga sameeyaa liiskan: ereyga ugu dheer ayaa marka hore la dhigaa, kuwa kalena waxay ka gudbaan xarfaha la wadaago."
+        "description": "Erey kasta iyo tilmaantiisa. Shabakadda waxaa laga sameeyaa liiskan: ereyga ugu dheer ayaa marka hore la dhigaa, kuwa kalena waxay ka gudbaan xarfaha la wadaago.",
+        "properties": [
+          {
+            "title": "Eray",
+            "description": "Jawaabta. Meelaha bannaan iyo calaamadaha qoraalka laguma daro shabakadda xarfaha.",
+            "property": "label"
+          },
+          {
+            "title": "Tilmaan",
+            "description": "Waxa ay ardaydu akhriyaan si ay erayga u ogaadaan.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Isku dayada",
-        "description": "Immisa jeer ayuu ardaygu hubin karaa. 0 macnaheedu waa xad la'aan."
+        "description": "Immisa jeer ayuu ardaygu hubin karaa. 0 macnaheedu waa xad la'aan.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Midabka xoojinta",
-        "description": "Midab ikhtiyaari ah oo loogu talagalay chip-ka madaxa, ereyga firfircoon iyo badhamada ficilka."
+        "description": "Midab ikhtiyaari ah oo loogu talagalay chip-ka madaxa, ereyga firfircoon iyo badhamada ficilka.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "La isku duubi karo",
-        "description": "U muuji crossword-kan sida saf la furo oo la xiro. Furitaanka mid wuxuu xiraa su'aalaha kale ee la isku duubi karo ee agtiisa ah."
+        "description": "U muuji crossword-kan sida saf la furo oo la xiro. Furitaanka mid wuxuu xiraa su'aalaha kale ee la isku duubi karo ee agtiisa ah.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ku bilow isagoo duuban",
-        "description": "Marka la isku duubi karo, ku bilow saf xiran oo muujiya cinwaanka iyo xaaladdiisa oo keliya."
+        "description": "Marka la isku duubi karo, ku bilow saf xiran oo muujiya cinwaanka iyo xaaladdiisa oo keliya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Qaabka qiimaynta",
-        "description": "OER Schema: qaabka qiimaynta ee qiimayntan (tusaale dhibco, xaraf, boqolley, dhammaystir)."
+        "description": "OER Schema: qaabka qiimaynta ee qiimayntan (tusaale dhibco, xaraf, boqolley, dhammaystir).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ujeeddada waxbarasho",
-        "description": "OER Schema: ujeeddada waxbarasho ee la xiriirta qiimayntan."
+        "description": "OER Schema: ujeeddada waxbarasho ee la xiriirta qiimayntan.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Magaca kedisada",
-        "description": "Magaca kedisada loo isticmaalo aqoonsiga xAPI ee nidaamyada falanqaynta."
+        "description": "Magaca kedisada loo isticmaalo aqoonsiga xAPI ee nidaamyada falanqaynta.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Koorso",
-        "description": "OER Schema: koorsada qiimayntan loogu talagalay."
+        "description": "OER Schema: koorsada qiimayntan loogu talagalay.",
+        "property": "forCourse"
       }
     ]
   }

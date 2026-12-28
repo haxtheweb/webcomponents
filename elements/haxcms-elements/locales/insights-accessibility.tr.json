@@ -107,5 +107,8 @@
   "wcagChecksHint": "Kaydedilmiş sayfaların ve site ayarlarının denetimleri",
   "wcag22Caption": "WCAG 2.2 AA başarı kriterleri",
   "fileMissing": "Dosya eksik",
-  "fileMissingReason": "Görsel dosyası bu adreste bulunamadı. Dosyalar'dan yükleyin veya sayfadaki adresi düzeltin."
+  "fileMissingReason": "Görsel dosyası bu adreste bulunamadı. Dosyalar'dan yükleyin veya sayfadaki adresi düzeltin.",
+  "captionsYoutubeNote": "altyazılı video; otomatik olanları kontrol edin",
+  "captionsNotAsked": "henüz sorgulanmadı",
+  "noYoutube": "sorgulanacak YouTube videosu yok"
 }

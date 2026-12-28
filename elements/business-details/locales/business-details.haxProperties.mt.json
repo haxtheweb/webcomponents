@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Dettalji tan-negozju",
+    "description": "Ħinijiet, indirizz, telefon u link għall-ordnijiet ta’ negozju żgħir. Poġġih darba fil-footer u jidher f’kull paġna."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isem in-negozju",
+        "description": "L-isem fuq it-tabella.",
+        "property": "name"
+      },
+      {
+        "title": "Tip ta’ negozju",
+        "description": "Jgħid lill-magni tat-tiftix x’inhu.",
+        "options": {
+          "LocalBusiness": "Negozju lokali",
+          "Restaurant": "Ristorant",
+          "CafeOrCoffeeShop": "Kafetterija",
+          "Bakery": "Forn tal-ħobż u ħelu",
+          "BarOrPub": "Bar jew pub",
+          "Store": "Ħanut",
+          "HairSalon": "Parrukkier jew barbier",
+          "AutoRepair": "Tiswija tal-karozzi",
+          "ExerciseGym": "Gym jew studio",
+          "HomeAndConstructionBusiness": "Servizzi għad-dar",
+          "ProfessionalService": "Servizz professjonali"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Ħinijiet tal-ftuħ",
+        "description": "Il-jiem, imbagħad il-ħinijiet, b’punt u virgola bejn l-entraturi: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Uża virgola għal żewġ ftuħ f’jum wieħed.",
+        "property": "hours"
+      },
+      {
+        "title": "Żona tal-ħin",
+        "description": "Il-post li skontu jinżammu l-ħinijiet, bħal America/New_York. Jintuża biex jingħad jekk hux miftuħ issa.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Jidher kif miktub, u jċempel meta tagħfas fuqu.",
+        "property": "phone"
+      },
+      {
+        "title": "Email",
+        "description": "Indirizz li n-nies jistgħu jiktbu fih.",
+        "property": "email"
+      },
+      {
+        "title": "Indirizz tat-triq",
+        "description": "Numru u triq.",
+        "property": "street"
+      },
+      {
+        "title": "Belt",
+        "description": "Raħal jew belt.",
+        "property": "city"
+      },
+      {
+        "title": "Stat jew provinċja",
+        "description": "Kif jinkiteb fuq il-posta.",
+        "property": "region"
+      },
+      {
+        "title": "Kodiċi postali",
+        "description": "ZIP jew kodiċi postali.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Link għall-ordnijiet jew ibbukkjar",
+        "description": "Fejn in-nies jordnaw, jirriżervaw jew jibbukkjaw.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Test tal-buttuna tal-ordni",
+        "description": "Bħal Ordna online jew Ibbukkja mejda.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link għar-reviews",
+        "description": "Fejn in-nies jaqraw u jħallu reviews dwarek, bħall-paġna tiegħek fuq Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Sit tar-reviews",
+        "description": "Kif jismu dak is-sit, bħal Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

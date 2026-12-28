@@ -13,5 +13,10 @@
   "sendHelpSite": "Apre un novu prublema in u repositoriu di stu situ. U pudete rivede nanzu ch'ellu sia mandatu.",
   "sendHelpHax": "Apre un novu prublema in haxtheweb/issues. U pudete rivede nanzu ch'ellu sia mandatu.",
   "already": "Dighjà signalatu?",
-  "picked": "Sceltu: {what}"
+  "picked": "Sceltu: {what}",
+  "move": "Spostà stu pannellu",
+  "moveHelp": "Trascinate per spostà. E frecce u spostanu dinù; Home u rimette à u so locu.",
+  "collapse": "Ripiegà stu pannellu",
+  "expand": "Spiegà stu pannellu",
+  "lensesOff": "E lenti sò disattivate, dunque a pagina funziona cum’è di solitu. Attivate e lenti per sceglie parte di a pagina."
 }

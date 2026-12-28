@@ -56,5 +56,7 @@
   "siteArchived": "Gunea artxibatuta: {title}",
   "restoreSiteTitle": "{title} leheneratu?",
   "restoreSiteMessage": "{title} zure gune aktiboetara itzuliko da.",
-  "restoreSiteConfirm": "Leheneratu gunea"
+  "restoreSiteConfirm": "Leheneratu gunea",
+  "changeAddress": "Aldatu helbidea",
+  "siteAddressChanged": "Helbidea aldatuta: {title}"
 }

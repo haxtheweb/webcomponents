@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Taiwhanga Whakaahua",
-    "description": "He taiwhanga e whakaatu ana i ngā whakaahua hei mātiti, hei tahora pātū, hei whakaaturanga kiriata rānei."
+    "description": "He whare whakaaturanga e whakaatu ana i ngā whakaahua hei tukutuku, hei masonry, hei rārangi katoa, hei whakaaturanga kiriata rānei."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Aratau whakaatu",
         "description": "Me pēhea te whakaatu i ngā whakaahua i te taiwhanga.",
         "options": {
           "grid": "Mātiti",
           "masonry": "Tahora pātū",
+          "rows": "Ngā rārangi katoa",
           "gallery": "Taiwhanga"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Taupū hohe",
-        "description": "Taupū o te whakaahua hohe hei tīmatanga i te aratau taiwhanga."
+        "description": "Taupū o te whakaahua hohe hei tīmatanga i te aratau taiwhanga.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Ngā whakaahua",
-        "description": "Ngā whakaahua i te taiwhanga. Kāore e whakatikaina ki konei: ka whakamahia e te whakahuahua whārangi kia mōhio ai ko ēhea paraka ka taea te whakataka ki roto."
+        "description": "Ngā whakaahua i te taiwhanga. Kāore e whakatikaina ki konei: ka whakamahia e te whakahuahua whārangi kia mōhio ai ko ēhea paraka ka taea te whakataka ki roto.",
+        "slot": ""
       }
     ]
   }

@@ -87,5 +87,11 @@
   "value_default": "இயல்புநிலை",
   "value_roomy": "விசாலமான",
   "value_html": "HTML",
-  "value_markdown": "Markdown"
+  "value_markdown": "Markdown",
+  "pref_app_hax_attention_hidden": "நீங்கள் நிராகரித்த அறிவிப்புகள்",
+  "pref_hax_language": "பணிமேசை மொழி",
+  "pref_reading_bionic": "தடித்த சொல் தொடக்கங்கள்",
+  "pref_reading_voice": "உரக்கப் படிக்கும் குரல்",
+  "pref_reading_autoNext": "அடுத்த பக்கத்திற்கும் தொடர்ந்து படி",
+  "pref_hax_upload_field_folders": "பதிவேற்றங்களுக்குக் கடைசியாகப் பயன்படுத்திய கோப்புறை"
 }

@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Isihloko",
-        "description": "Isihloko esiboniswa kumxholo nakwisihloko sokuqala."
+        "description": "Isihloko esiboniswa kumxholo nakwisihloko sokuqala.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Uhlobo",
         "description": "Ileyibhile yemeko yekhasi ebonakalayo.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Phanda",
           "watch": "Bukela",
           "write": "Bhala"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Iithegi",
-        "description": "Uluhlu lweethegi ezahlulwe ngeekoma."
+        "description": "Uluhlu lweethegi ezahlulwe ngeekoma.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "I-URL yeKhonkco",
-        "description": "I-URL yokuqondisa kwakhona eboniswa endaweni yomxholo wekhasi."
+        "description": "I-URL yokuqondisa kwakhona eboniswa endaweni yomxholo wekhasi.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Ekujoliswe kuko liKhonkco",
         "description": "Vula amakhonkco kwifestile enye okanye kwifestile entsha.",
         "options": {
           "_self": "Ifestile enye",
           "_blank": "Ifestile entsha"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Kupapashiwe",
-        "description": "Iindwendwe zibona kuphela amaphepha apapashiweyo. Ukurhoxisa upapasho kufihlela iindwendwe eli phepha nawo onke amaphepha angaphantsi kwalo, kuquka nakwiimenyu; abahleli abangenileyo basalibona."
+        "description": "Iindwendwe zibona kuphela amaphepha apapashiweyo. Ukurhoxisa upapasho kufihlela iindwendwe eli phepha nawo onke amaphepha angaphantsi kwalo, kuquka nakwiimenyu; abahleli abangenileyo basalibona.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Fihla kwimenyu",
-        "description": "Shiya eli phepha ngaphandle kweemenyu nokukhangela. Ngokungafaniyo nokungapapashi, iphepha lihlala lisesidlangalaleni kwaye livuleka kuye nabani na one-URL yalo."
+        "description": "Shiya eli phepha ngaphandle kweemenyu nokukhangela. Ngokungafaniyo nokungapapashi, iphepha lihlala lisesidlangalaleni kwaye livuleka kuye nabani na one-URL yalo.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Tshixa ikhasi",
-        "description": "Nqanda utshintsho kweli phepha (umxholo, imeko yopapasho, ukucinywa) de livulwe. Akutshintshi ukuba ngubani onokulibona."
+        "description": "Nqanda utshintsho kweli phepha (umxholo, imeko yopapasho, ukucinywa) de livulwe. Akutshintshi ukuba ngubani onokulibona.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Yeyisa i-slug ezenzekelayo",
-        "description": "Tshixa i-slug ukuze ingahlaziywa ngokuzenzekelayo ngokusekelwe kwisihloko okanye kumzali."
+        "description": "Tshixa i-slug ukuze ingahlaziywa ngokuzenzekelayo ngokusekelwe kwisihloko okanye kumzali.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Indlela",
-        "description": "I-slug ye-URL yeli khasi."
+        "description": "I-slug ye-URL yeli khasi.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Inkcazo",
-        "description": "Inkcazo esetyenziswa kwiingqokelela nakuphuculo lweenjini zokukhangela."
+        "description": "Inkcazo esetyenziswa kwiingqokelela nakuphuculo lweenjini zokukhangela.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Imidiya",
-        "description": "Imidiya emele ikhasi, esetyenziswa kweminye imixholo nemiboniso."
+        "description": "Imidiya emele ikhasi, esetyenziswa kweminye imixholo nemiboniso.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Fihla isihloko sephepha",
-        "description": "Isihloko sephepha siboniswa ngokungagqibekanga. Sifihle xa iphepha liqala ngesihloko salo, njenge-hero."
-      },
-      {
-        "property": "icon",
-        "title": "Iayikhoni",
-        "description": "Iayikhoni enxulumene neli phepha kwisayithi."
-      },
-      {
-        "property": "accentColor",
-        "title": "Umbala wogxininiso",
-        "description": "Umbala onxulumene neli phepha kwisayithi."
-      },
-      {
-        "property": "noderefs",
-        "title": "Umxholo onxulumeneyo",
-        "description": "Amaphepha anxulumene neli phepha."
-      },
-      {
-        "property": "parent",
-        "title": "Umzali",
-        "description": "Indlela yekhasi elingumzali."
-      },
-      {
-        "property": "imageFraming",
         "title": "Ukufrema ibhena",
-        "description": "Indlela imidiya ehlala ngayo kwibhena yomxholo kubungakanani ngabunye besikrini, kwimixholo eyibonisa njengebhena."
+        "description": "Indlela imidiya ehlala ngayo kwibhena yomxholo kubungakanani ngabunye besikrini, kwimixholo eyibonisa njengebhena.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Fihla isihloko sephepha",
+        "description": "Isihloko sephepha siboniswa ngokungagqibekanga. Sifihle xa iphepha liqala ngesihloko salo, njenge-hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Iayikhoni",
+        "description": "Iayikhoni enxulumene neli phepha kwisayithi.",
+        "property": "icon"
+      },
+      {
+        "title": "Umbala wogxininiso",
+        "description": "Umbala onxulumene neli phepha kwisayithi.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Umxholo onxulumeneyo",
+        "description": "Amaphepha anxulumene neli phepha.",
+        "properties": [
+          {
+            "title": "Iphepha",
+            "description": "Iphepha elinxulumeneyo.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Uhlobo lweNto",
         "description": "Ngokungagqibekanga likhasi ngaphandle kokuba kusetwe ngenye indlela.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Ukuhlelwa",
           "taxonomyTerm": "Igama lokuhlelwa",
           "region": "Ummandla"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Umxholo wekhasi",
-        "description": "Yeyisa umxholo weli khasi kuphela."
+        "description": "Yeyisa umxholo weli khasi kuphela.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Umbhali",
-        "description": "Igama lomsebenzisi lomntu wokugqibela olungise eli khasi."
-      },
-      {
-        "property": "description",
-        "title": "Inkcazelo",
-        "description": "Inkcazelo esetyenziswa kwiingqokelela nakuphuculo lweenjini zokukhangela."
-      },
-      {
-        "property": "icon",
-        "title": "I-icon",
-        "description": "I-icon enxulunyaniswe neli khasi kwisayithi."
-      },
-      {
-        "property": "accentColor",
-        "title": "Umbala ogqamisayo",
-        "description": "Umbala onxulunyaniswe neli khasi kwisayithi."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Fihla kwimenyu",
-        "description": "Fihla eli khasi kwiimenyu ugcine i-URL yalo."
-      },
-      {
-        "property": "order",
-        "title": "Ulandelelwano",
-        "description": "Ulandelelwano ngokunxulumene namakhasi angoodade."
+        "description": "Igama lomsebenzisi lomntu wokugqibela olungise eli khasi.",
+        "property": "author"
       }
     ]
   }

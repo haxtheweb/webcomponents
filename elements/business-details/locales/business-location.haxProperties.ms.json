@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Lokasi perniagaan",
+    "description": "Alamat, pautan arah dan peta. Mengikut blok Butiran perniagaan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Tajuk",
+        "description": "Ditunjukkan di atas alamat.",
+        "property": "heading"
+      },
+      {
+        "title": "Tinggalkan peta",
+        "description": "Tunjukkan alamat dan arah sahaja.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

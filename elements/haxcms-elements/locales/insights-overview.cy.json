@@ -56,8 +56,19 @@
   "folderFlagged": "Gwirio",
   "folderFlaggedLabel": "tudalennau nad ydyn nhw mewn ffolder ag enw",
   "noFolders": "Dim tudalennau i'w grwpio eto.",
-  "laterTitle": "Yn nes ymlaen, gyda darparwr mewnwelediadau ar y gweinydd",
-  "laterHistory": "Canlyniadau a hanes wedi'u cadw",
-  "laterSchedule": "Ailsganiau wedi'u hamserlennu",
-  "laterCli": "Yr un adroddiad o'r llinell orchymyn"
+  "laterTitle": "Yn nes ymlaen",
+  "laterHistory": "Sganiau blaenorol",
+  "laterSchedule": "Sganio eto ar ei ben ei hun",
+  "laterCli": "Yr un adroddiad o'r llinell orchymyn",
+  "needsServer": "Angen gweinydd",
+  "pastScans": "Sganiau blaenorol",
+  "pastScansHint": "Cyfansymiau pob sgan o'r safle cyfan, un y dydd",
+  "measureScore": "Iechyd y wefan",
+  "measureFix": "Gwiriad tudalennau: i'w trwsio",
+  "rescanLabel": "Sganio eto",
+  "rescanHelp": "Mae'n rhedeg yn y cefndir pan fydd rhywun yn agor y safle hwn i'w olygu a'r sgan diwethaf mor hen â hyn.",
+  "rescanOff": "Dim ond pan fyddaf yn gofyn",
+  "rescanDay": "Ar ôl diwrnod",
+  "rescanWeek": "Ar ôl wythnos",
+  "rescanMonth": "Ar ôl 30 diwrnod"
 }

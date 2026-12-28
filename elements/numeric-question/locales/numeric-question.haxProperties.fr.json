@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Question",
-        "description": "Ce qui est demandé aux apprenants. Écrivez un nom de variable entre accolades, comme {d}, pour afficher sa valeur."
+        "description": "Ce qui est demandé aux apprenants. Écrivez un nom de variable entre accolades, comme {d}, pour afficher sa valeur.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Unité",
-        "description": "Affichée sous forme de texte à côté du champ de réponse, par exemple km/h."
+        "description": "Affichée sous forme de texte à côté du champ de réponse, par exemple km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Réponse",
-        "description": "Le nombre correct. Laissez vide quand une formule calcule la réponse."
+        "description": "Le nombre correct. Laissez vide quand une formule calcule la réponse.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formule",
-        "description": "Calcule la réponse à partir des variables, par exemple d / (t / 60). Peut utiliser + - * / ^, des parenthèses, sqrt() et abs(). Utilisée à la place de la réponse si elle est définie."
+        "description": "Calcule la réponse à partir des variables, par exemple d / (t / 60). Peut utiliser + - * / ^, des parenthèses, sqrt() et abs(). Utilisée à la place de la réponse si elle est définie.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Variables",
-        "description": "Nombres utilisés par la formule et la question. Chacun prend une valeur entre son minimum et son maximum, par pas."
+        "description": "Nombres utilisés par la formule et la question. Chacun prend une valeur entre son minimum et son maximum, par pas.",
+        "properties": [
+          {
+            "title": "Nom",
+            "description": "Lettres, chiffres et traits de soulignement, en commençant par une lettre.",
+            "property": "name"
+          },
+          {
+            "title": "Minimum",
+            "property": "min"
+          },
+          {
+            "title": "Maximum",
+            "property": "max"
+          },
+          {
+            "title": "Pas",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolérance",
-        "description": "Écart par rapport à la réponse exacte qui compte encore. 0 signifie exact, ou arrondi aux décimales ci-dessous."
+        "description": "Écart par rapport à la réponse exacte qui compte encore. 0 signifie exact, ou arrondi aux décimales ci-dessous.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Type de tolérance",
         "description": "Absolue : plus ou moins la tolérance. Pourcentage : plus ou moins ce pourcentage de la réponse exacte.",
         "options": {
           "absolute": "Absolue",
           "percent": "Pourcentage"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Décimales",
-        "description": "On demande aux apprenants d'arrondir à ce nombre de décimales, et la réponse est affichée arrondie ainsi. Laissez vide pour ne pas arrondir."
+        "description": "On demande aux apprenants d'arrondir à ce nombre de décimales, et la réponse est affichée arrondie ainsi. Laissez vide pour ne pas arrondir.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Tentatives",
-        "description": "Combien de fois un apprenant peut vérifier. 0 signifie illimité."
+        "description": "Combien de fois un apprenant peut vérifier. 0 signifie illimité.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nouveaux nombres à chaque essai",
-        "description": "Tirer de nouvelles valeurs de variables à chaque nouvel essai d'un apprenant. Sa réponse précédente n'est alors pas affichée à son retour, seulement s'il avait juste."
+        "description": "Tirer de nouvelles valeurs de variables à chaque nouvel essai d'un apprenant. Sa réponse précédente n'est alors pas affichée à son retour, seulement s'il avait juste.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Repliable",
-        "description": "Afficher cette question sous forme de ligne qui s'ouvre et se ferme. En ouvrir une ferme les autres questions repliables à côté."
+        "description": "Afficher cette question sous forme de ligne qui s'ouvre et se ferme. En ouvrir une ferme les autres questions repliables à côté.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Démarrer replié",
-        "description": "Si repliable, commencer comme une ligne fermée qui n'affiche que la question et son état."
+        "description": "Si repliable, commencer comme une ligne fermée qui n'affiche que la question et son état.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nom du quiz",
-        "description": "Nom du quiz utilisé pour l'identification xAPI dans les systèmes d'analyse."
+        "description": "Nom du quiz utilisé pour l'identification xAPI dans les systèmes d'analyse.",
+        "property": "quizName"
       }
     ]
   }

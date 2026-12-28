@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "La redaktoj, kiujn ĉi tiu retumilo tenis por {title}, estos forigitaj. La konservita paĝo restas kia ĝi estas.",
   "keptEditsDiscarded": "Forĵetis la nekonservitajn redaktojn de {title}",
   "pageNotSaved": "Ĉi tiu paĝo ne estis konservita: la servilo ne povis konservi ĝin. Viaj redaktoj estas tenataj en ĉi tiu retumilo.",
-  "pageNotSavedReason": "Ĉi tiu paĝo ne estis konservita: {reason} Viaj redaktoj estas tenataj en ĉi tiu retumilo."
+  "pageNotSavedReason": "Ĉi tiu paĝo ne estis konservita: {reason} Viaj redaktoj estas tenataj en ĉi tiu retumilo.",
+  "createdPages": "{count} paĝoj kreitaj",
+  "pageMovedUp": "Paĝo movita supren",
+  "pageMovedDown": "Paĝo movita malsupren",
+  "pageMovedIn": "Paĝo movita unu nivelon enen",
+  "pageMovedOut": "Paĝo movita unu nivelon eksteren",
+  "pageMoved": "Paĝo movita",
+  "regionsNotShown": "{theme} ne montras ĉi tiujn regionojn: {regions}. Ilia enhavo estas konservata, kaj denove montriĝas en etoso, kiu havas ilin.",
+  "seeRegions": "Vidi regionojn"
 }

@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Termi",
-        "description": "Fjala ose fraza që klikojnë lexuesit për të parë përkufizimin."
+        "description": "Fjala ose fraza që klikojnë lexuesit për të parë përkufizimin.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Përkufizimi",
-        "description": "Përkufizimi i shfaqur kur klikohet termi."
+        "description": "Përkufizimi i shfaqur kur klikohet termi.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Dritare kërcyese",
-        "description": "Shfaq përkufizimin në një dritare kërcyese në vend të brenda tekstit."
+        "description": "Shfaq përkufizimin në një dritare kërcyese në vend të brenda tekstit.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Lidhjet",
-        "description": "Listë lidhjesh shtesë të lidhura me këtë term."
+        "description": "Listë lidhjesh shtesë të lidhura me këtë term.",
+        "properties": [
+          {
+            "title": "Titulli i lidhjes",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

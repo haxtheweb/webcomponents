@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Titulli i misionit"
+        "title": "Titulli i misionit",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Misioni",
-        "description": "Kërkesa që shfaqet në ekranin e fillimit. I tregon lojtarit për çfarë shërben udhëtimi."
+        "description": "Kërkesa që shfaqet në ekranin e fillimit. I tregon lojtarit për çfarë shërben udhëtimi.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Konceptet",
-        "description": "Çdo koncept është një pllakë në hartë."
+        "description": "Çdo koncept është një pllakë në hartë.",
+        "properties": [
+          {
+            "title": "Emri",
+            "property": "label"
+          },
+          {
+            "title": "Shkronjat e pllakëzës",
+            "description": "Deri në 3 karaktere në pllakëz. Lëreni bosh për të përdorur shkronjën e parë.",
+            "property": "glyph"
+          },
+          {
+            "title": "Frazë e shkurtër që shfaqet pasi gjendet",
+            "property": "link"
+          },
+          {
+            "title": "Çfarë është",
+            "description": "Një ose dy fjali që shfaqen kur personazhi e prek.",
+            "property": "text"
+          },
+          {
+            "title": "Lidhja për të mësuar më shumë",
+            "description": "Opsionale. Një adresë uebi që fillon me https:// ose /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Etiketa e qendrës",
-        "description": "Ideja ku përfundojnë të gjitha konceptet."
+        "description": "Ideja ku përfundojnë të gjitha konceptet.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Pas lojës",
-        "description": "Opsionale. Zëvendëson kutinë e kopjimit të kërkesës në panelin e fundit me përmbajtjen tënde, si një hap tjetër ose një lidhje."
+        "description": "Opsionale. Zëvendëson kutinë e kopjimit të kërkesës në panelin e fundit me përmbajtjen tënde, si një hap tjetër ose një lidhje.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Butona shtesë pas lojës",
-        "description": "Opsionale. Butona ose lidhje që shfaqen pranë Luaj përsëri në panelin e fundit."
+        "description": "Opsionale. Butona ose lidhje që shfaqen pranë Luaj përsëri në panelin e fundit.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Fara e personazhit",
-        "description": "Çdo tekst. E njëjta farë krijon gjithmonë të njëjtin personazh. Kjo është e njëjta farë që përdor avatari i HAX."
+        "description": "Çdo tekst. E njëjta farë krijon gjithmonë të njëjtin personazh. Kjo është e njëjta farë që përdor avatari i HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Përdor personazhin e personit të identifikuar",
-        "description": "Kur dikush është identifikuar në HAX, personazhi duket si avatari i tij. Të gjithë të tjerët shohin farën më sipër."
+        "description": "Kur dikush është identifikuar në HAX, personazhi duket si avatari i tij. Të gjithë të tjerët shohin farën më sipër.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Kapela e personazhit",
         "options": {
           "none": "Asnjë",
@@ -62,37 +86,38 @@
           "party": "Festë",
           "pirate": "Pirat",
           "watermelon": "Shalqi"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Titulli i përfundimit"
+        "title": "Titulli i përfundimit",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Mesazhi i përfundimit"
+        "title": "Mesazhi i përfundimit",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Rreshti mbi kërkesë",
-        "description": "Lëre bosh për rreshtin e parazgjedhur."
+        "description": "Lëre bosh për rreshtin e parazgjedhur.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Kërkesa për t'u kopjuar",
-        "description": "Shfaqet në panelin e fundit me një buton kopjimi. Pastroje për të fshehur kutinë."
+        "description": "Shfaqet në panelin e fundit me një buton kopjimi. Pastroje për të fshehur kutinë.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Emri i lojës",
-        "description": "I jep emër kësaj loje në ngjarjet e progresit dhe në shënimin OER Schema."
+        "description": "I jep emër kësaj loje në ngjarjet e progresit dhe në shënimin OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID e lojës",
-        "description": "Opsionale. E dallon këtë lojë nga të tjerat në faqe në ngjarjet e progresit."
+        "description": "Opsionale. E dallon këtë lojë nga të tjerat në faqe në ngjarjet e progresit.",
+        "property": "gameId"
       }
     ]
   }

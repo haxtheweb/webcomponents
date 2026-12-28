@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ettevõtte arvustused",
+    "description": "Klientide öeldu kõrvuti koos lingiga kõigile arvustustele. Lähtub plokist Ettevõtte andmed."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pealkiri",
+        "description": "Kuvatakse arvustuste kohal.",
+        "property": "heading"
+      }
+    ]
+  }
+}

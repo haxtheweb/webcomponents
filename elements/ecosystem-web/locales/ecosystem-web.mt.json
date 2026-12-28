@@ -37,6 +37,7 @@
   "schema": "Kuntratti tal-iskema",
   "rel": "Relazzjonijiet",
   "dragHint": "Kaxkar biex iċċaqlaq · oqros jew Ctrl + scroll biex tagħmel zoom",
+  "tileKeys": "Il-vleġeġ tat-tastiera jimxu minn madum għal ieħor",
   "prerelease": "Qabel il-ħruġ",
   "planned": "Ippjanat",
   "gap": "Vojt",

@@ -152,6 +152,8 @@
   "typeForQuickActions": "تیز کارروائیاں لئی '/' ٹائپ کرو",
   "addBlockHere": "ایتھے بلاک جوڑو (/)",
   "leaveEditingHint": "ایڈٹنگ جاری۔ Tab ٹیکسٹ نوں اندر کردا اے۔ ایڈٹنگ حصہ چھڈن لئی Escape، فیر Tab دباؤ۔",
+  "blockAdded": "{block} پا دتا گیا",
+  "blocksAdded": "پائے گئے بلاک: {count}",
   "uploadSuccessful": "اپ لوڈ کامیاب!",
   "cantHandleLinkType": "معاف کرنا، HAX نوں حالے ایس قسم دے لنک نال نبڑنا نئیں آندا۔",
   "pickHowToPresent": "ایہہ {type} کیویں وکھاؤݨا اے چݨو",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "ٹیمپلیٹ \"{title}\" 1 فائل نال سانبھیا گیا ({where})",
   "templateSavedInWithFiles": "ٹیمپلیٹ \"{title}\" {count} فائلاں نال سانبھیا گیا ({where})",
   "templateSavedInWithoutFiles": "ٹیمپلیٹ \"{title}\" سانبھیا گیا ({where})، پر ایہدیاں فائلاں نہیں: {message}",
-  "uploadTooLarge": "فائل {size} MB دی اے، تے ایہہ سائٹ {max} MB تک دیاں فائلاں لیندی اے"
+  "uploadTooLarge": "فائل {size} MB دی اے، تے ایہہ سائٹ {max} MB تک دیاں فائلاں لیندی اے",
+  "whatShouldHappenWithImages": "ایہناں تصویراں دا کیہ کرنا اے؟",
+  "imagesDropCancelled": "تصویراں تہاڈی سائٹ دیاں فائلاں وچ اپلوڈ ہو گئیاں پر صفحے تے نہیں رکھیاں گئیاں۔",
+  "noBlocksMatch": "کوئی بلاک \"{text}\" نال نہیں ملدا",
+  "blocksShown": "وکھائے گئے بلاک: {count}",
+  "openFolderTitle": "فولڈر کھولو",
+  "openFolder": "فولڈر {name} کھولو",
+  "folderEmpty": "ایہہ فولڈر خالی اے۔ ایتھے اپلوڈ کرن لئی فائلاں اُتے سُٹو۔",
+  "folderFiles": "{n} فائلاں",
+  "uploadToFolder": "فولڈر وچ اپلوڈ کرو"
 }

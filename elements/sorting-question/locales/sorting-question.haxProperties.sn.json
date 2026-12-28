@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Mubvunzo",
-        "description": "Musoro wemubvunzo."
+        "description": "Musoro wemubvunzo.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Marongerwo",
         "description": "Rondedzero: mhinduro dzakarongwa mumitsara. Makadhi emifananidzo: mutsara wemakadhi unoenderera pamutsara unotevera, rimwe nerimwe nemufananidzo waro nemabhatani ekufambisa kumberi / kumashure.",
         "options": {
           "": "Rondedzero",
           "cards": "Makadhi emifananidzo"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Mhinduro",
-        "description": "Kutevedzana kwemhinduro kunotsanangura kurongeka kwakaringana."
+        "description": "Kutevedzana kwemhinduro kunotsanangura kurongeka kwakaringana.",
+        "properties": [
+          {
+            "title": "Mhinduro",
+            "property": "label"
+          },
+          {
+            "title": "Mufananidzo",
+            "description": "Mufananidzo unoratidzwa nemhinduro iyi.",
+            "property": "image"
+          },
+          {
+            "title": "Alt text yeMufananidzo",
+            "description": "Mavara anotsiva mufananidzo.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Inopeteka",
-        "description": "Sarudza mubvunzo uyu semutsetse unozaruka nekuvharika. Kuvhura mumwe kunovharisa mimwe mibvunzo inopeteka iri padhuze."
+        "description": "Sarudza mubvunzo uyu semutsetse unozaruka nekuvharika. Kuvhura mumwe kunovharisa mimwe mibvunzo inopeteka iri padhuze.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Tanga yakapetwa",
-        "description": "Painopeteka, tanga semutsetse wakavharwa unongoratidza mubvunzo nemamiriro awo."
+        "description": "Painopeteka, tanga semutsetse wakavharwa unongoratidza mubvunzo nemamiriro awo.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Nzira yekupa mamaki",
-        "description": "OER Schema: nzira yekupa mamaki yeongororo iyi (semuenzaniso mapoinzi, tsamba, chikamu muzana, kupedzisa)."
+        "description": "OER Schema: nzira yekupa mamaki yeongororo iyi (semuenzaniso mapoinzi, tsamba, chikamu muzana, kupedzisa).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Chinangwa chekudzidza",
-        "description": "OER Schema: chinangwa chekudzidza chakabatanidzwa neongororo iyi."
+        "description": "OER Schema: chinangwa chekudzidza chakabatanidzwa neongororo iyi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Zita rekuedzwa",
-        "description": "Zita rekuedzwa rinoshandiswa kuziva nexAPI mumasisitimu eanalytics."
+        "description": "Zita rekuedzwa rinoshandiswa kuziva nexAPI mumasisitimu eanalytics.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kosi",
-        "description": "OER Schema: kosi yakagadzirirwa ongororo iyi."
+        "description": "OER Schema: kosi yakagadzirirwa ongororo iyi.",
+        "property": "forCourse"
       }
     ]
   }

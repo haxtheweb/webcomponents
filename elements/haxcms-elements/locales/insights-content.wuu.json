@@ -63,5 +63,10 @@
   "comingSoon": "快来了",
   "trendsTitle": "趋势",
   "trendsBody": "字数搭页面随辰光个变化，还有上趟扫描以后改了啥。",
-  "byTopPageHint": "大纲顶层个页面，连伊拉下头个全部"
+  "byTopPageHint": "大纲顶层个页面，连伊拉下头个全部",
+  "needsServer": "需要服务器",
+  "trendsHint": "一天一趟个全站扫描之间个变化",
+  "measurePages": "页面",
+  "measureWords": "词",
+  "measureParagraphs": "段落"
 }

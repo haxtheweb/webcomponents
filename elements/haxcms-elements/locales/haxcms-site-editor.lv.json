@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Labojumi, ko šis pārlūks saglabāja lapai {title}, tiks noņemti. Saglabātā lapa paliek, kāda ir.",
   "keptEditsDiscarded": "Atmesti nesaglabātie labojumi lapai {title}",
   "pageNotSaved": "Šī lapa netika saglabāta: serveris to nevarēja saglabāt. Jūsu labojumi glabājas šajā pārlūkā.",
-  "pageNotSavedReason": "Šī lapa netika saglabāta: {reason} Jūsu labojumi glabājas šajā pārlūkā."
+  "pageNotSavedReason": "Šī lapa netika saglabāta: {reason} Jūsu labojumi glabājas šajā pārlūkā.",
+  "createdPages": "Izveidotās lapas: {count}",
+  "pageMovedUp": "Lapa pārvietota augšup",
+  "pageMovedDown": "Lapa pārvietota lejup",
+  "pageMovedIn": "Lapa pārvietota līmeni dziļāk",
+  "pageMovedOut": "Lapa pārvietota līmeni augstāk",
+  "pageMoved": "Lapa pārvietota",
+  "regionsNotShown": "Motīvs {theme} nerāda šos reģionus: {regions}. To saturs tiek saglabāts un atkal parādās motīvā, kurā šie reģioni ir.",
+  "seeRegions": "Skatīt reģionus"
 }

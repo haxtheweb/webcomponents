@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pytanie",
-        "description": "Pytanie, na które użytkownicy mają odpowiedzieć."
+        "description": "Pytanie, na które użytkownicy mają odpowiedzieć.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Możliwe odpowiedzi"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Nazwa quizu",
-        "description": "Nazwa quizu przekazywana do środowisk opartych na xAPI w celu identyfikacji tego elementu"
+        "title": "Możliwe odpowiedzi",
+        "properties": [
+          {
+            "title": "Odpowiedź",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Zwijane",
-        "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka sąsiednie pytania zwijane."
-      },
-      {
-        "property": "collapsed",
-        "title": "Zacznij zwinięte",
-        "description": "Gdy pytanie jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego status."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Ukryj odpowiedzi na stronie",
-        "description": "Tylko do ćwiczeń. Zapisuje każdą odpowiedź jako skrót (hash), aby nie było jej w źródle strony. Uczący się nadal mogą zgadnąć odpowiedzi z małego zbioru, więc nigdy nie używaj tego do ocenianych zadań. Zapisane odpowiedzi są wyświetlane w edytorze jako kropki; wpisz nową odpowiedź, aby ją zastąpić."
+        "description": "Tylko do ćwiczeń. Zapisuje każdą odpowiedź jako skrót (hash), aby nie było jej w źródle strony. Uczący się nadal mogą zgadnąć odpowiedzi z małego zbioru, więc nigdy nie używaj tego do ocenianych zadań. Zapisane odpowiedzi są wyświetlane w edytorze jako kropki; wpisz nową odpowiedź, aby ją zastąpić.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Zwijane",
+        "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka sąsiednie pytania zwijane.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Zacznij zwinięte",
+        "description": "Gdy pytanie jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego status.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Nazwa quizu",
+        "description": "Nazwa quizu przekazywana do środowisk opartych na xAPI w celu identyfikacji tego elementu",
+        "property": "quizName"
       }
     ]
   }

@@ -8,5 +8,18 @@
   "search": "Lêgerîn",
   "toggleDarkMode": "Moda tarî veke/bigire",
   "pageNavigation": "Navîgasyona rûpelê",
-  "lastUpdated": "Nûkirina dawî"
+  "lastUpdated": "Nûkirina dawî",
+  "viewFullPhoto": "Wêneyê tevahî bibîne",
+  "moreFrom": "Bêtir ji {title}",
+  "filterLinks": "Girêdanan parzûn bike",
+  "noMatches": "Tu girêdan li hev nayê.",
+  "slideLeft": "Slayda berê",
+  "slideRight": "Slayda pêş",
+  "slideUp": "Astekê jor",
+  "slideDown": "Astekê jêr",
+  "slideCount": "Slayt {at} ji {of}",
+  "linkedFrom": "Girêdan ji van hatiye",
+  "linksTo": "Girêdan dide",
+  "noLinks": "Hîn tiştek tune.",
+  "connections": "Girêdan"
 }

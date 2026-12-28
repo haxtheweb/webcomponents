@@ -101,5 +101,14 @@
   "result": "Asil",
   "noProblems": "Saben pranala njaba sing dipriksa mangsuli.",
   "noOutsideToCheck": "Ora ana pranala njaba sing kudu dipriksa.",
-  "linkFindingsHint": "Saka tautan ing saben kaca lan alamat kaca-kaca situs"
+  "linkFindingsHint": "Saka tautan ing saben kaca lan alamat kaca-kaca situs",
+  "needsServer": "Butuh server",
+  "recheckLabel": "Priksa pranala njaba maneh",
+  "recheckHelp": "Mlaku ing latar mburi nalika wong sing bisa nyunting situs iki mbukak. Pranala sing mauné mlaku banjur mandheg katon ing lonceng ing dasbor.",
+  "recheckOff": "Ora tau",
+  "recheck7": "Saben minggu",
+  "recheck30": "Saben sasi",
+  "recheck90": "Saben 3 sasi",
+  "lastChecked": "Pungkasan dipriksa {date}",
+  "stoppedOn": "Mandheg mlaku {date}"
 }

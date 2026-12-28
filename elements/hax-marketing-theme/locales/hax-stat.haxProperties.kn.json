@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "ಎಣಿಸಬೇಕಾದ ಸಂಖ್ಯೆ"
+        "title": "ಎಣಿಸಬೇಕಾದ ಸಂಖ್ಯೆ",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "ಸಂಖ್ಯೆಯ ಮೊದಲು"
+        "title": "ಸಂಖ್ಯೆಯ ಮೊದಲು",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "ಸಂಖ್ಯೆಯ ನಂತರ"
+        "title": "ಸಂಖ್ಯೆಯ ನಂತರ",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "ಸಂಖ್ಯೆಯ ಬದಲಿಗೆ ಪದಗಳು"
+        "title": "ಸಾವಿರ ವಿಭಾಜಕ (ಉದಾಹರಣೆಗೆ ಅಲ್ಪವಿರಾಮ)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "ಅದು ಏನನ್ನು ಎಣಿಸುತ್ತದೆ"
+        "title": "ಸಂಖ್ಯೆಯ ಬದಲಿಗೆ ಪದಗಳು",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud ನಲ್ಲಿನ ಕಥೆಯ ವಿಳಾಸ (stories/ee450a19)"
+        "title": "ಅದು ಏನನ್ನು ಎಣಿಸುತ್ತದೆ",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud ನಲ್ಲಿನ ಕಥೆಯ ವಿಳಾಸ (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

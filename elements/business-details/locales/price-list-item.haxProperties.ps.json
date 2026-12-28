@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "د بیو د لېست توکی",
+    "description": "یو شی او بیه یې."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "نوم",
+        "description": "څه ورته ویل کېږي.",
+        "property": "name"
+      },
+      {
+        "title": "بیه",
+        "description": "لکه څنګه چې باید ولوستل شي: $14، له $30 څخه، $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "یادښت",
+        "description": "له نوم وروسته لنډې کلمې، لکه سبزيجاتي یا تېز.",
+        "property": "note"
+      },
+      {
+        "title": "خرڅ شوی",
+        "description": "په لېست کې خپل ځای ساتي، خط پرې وهل شوی.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

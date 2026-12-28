@@ -36,5 +36,9 @@
   "close": "Isara",
   "levelInfo": "Impormasyon",
   "levelWarn": "Babala",
-  "levelError": "Mali"
+  "levelError": "Mali",
+  "leaveTitle": "Umalis nang may hindi naka-save na pagbabago?",
+  "leaveText": "Hindi pa na-save ang binago mo sa screen na ito.",
+  "stay": "Manatili",
+  "discardAndLeave": "Itapon ang mga pagbabago"
 }

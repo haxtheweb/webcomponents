@@ -59,5 +59,13 @@
   "titleGeneric": "Gama-gari",
   "titleOk": "Yana da kyau",
   "filesList": "Jerin fayilolin shafin",
-  "inFilesList": "A cikin jerin fayilolin shafin"
+  "inFilesList": "A cikin jerin fayilolin shafin",
+  "rebuilding": "Ana sake ginawa…",
+  "rebuildDone": "An sake ginawa. Shafuka {n} sun canza.",
+  "rebuildDoneOne": "An sake ginawa. Shafi 1 ya canza.",
+  "rebuildSame": "Jerin kowane shafi ya riga ya yi daidai.",
+  "rebuildFailed": "Ba a iya sake gina fihirisar ba.",
+  "minutesNote": "Bidiyon YouTube {n} cikin {total}",
+  "minutesNotAsked": "Ba a bincika bidiyon YouTube ba tukuna",
+  "noYoutube": "Babu bidiyon YouTube da za a bincika"
 }

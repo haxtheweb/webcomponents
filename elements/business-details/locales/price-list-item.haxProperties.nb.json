@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Oppføring i prislisten",
+    "description": "Én ting og hva den koster."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Navn",
+        "description": "Hva den heter.",
+        "property": "name"
+      },
+      {
+        "title": "Pris",
+        "description": "Slik det skal leses: $14, fra $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Merknad",
+        "description": "Korte ord etter navnet, f.eks. vegetar eller sterk.",
+        "property": "note"
+      },
+      {
+        "title": "Utsolgt",
+        "description": "Beholder plassen på listen, med strek over.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Tytuł"
+        "title": "Tytuł",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Data rozpoczęcia"
+        "title": "Data rozpoczęcia",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Data zakończenia (opcjonalnie)"
+        "title": "Data zakończenia (opcjonalnie)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Powiązane umiejętności",
-        "description": "Wybierz przycisk +, aby zacząć dodawać umiejętności"
+        "description": "Wybierz przycisk +, aby zacząć dodawać umiejętności",
+        "properties": [
+          {
+            "title": "Umiejętność",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

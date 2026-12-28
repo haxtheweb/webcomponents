@@ -63,5 +63,10 @@
   "comingSoon": "Kommer snart",
   "trendsTitle": "Trender",
   "trendsBody": "Ord och sidor över tid, och vad som ändrats sedan den senaste skanningen.",
-  "byTopPageHint": "Sidor högst upp i strukturen, med allt under dem"
+  "byTopPageHint": "Sidor högst upp i strukturen, med allt under dem",
+  "needsServer": "Kräver en server",
+  "trendsHint": "Ändringar mellan skanningar av hela webbplatsen, en per dag",
+  "measurePages": "Sidor",
+  "measureWords": "Ord",
+  "measureParagraphs": "Stycken"
 }

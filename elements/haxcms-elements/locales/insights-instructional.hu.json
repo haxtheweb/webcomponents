@@ -59,8 +59,20 @@
   "showFewer": "Kevesebb megjelenítése",
   "comingSoon": "Hamarosan",
   "thresholds": "Küszöbértékek",
-  "thresholdsTitle": "A küszöbértékek egyelőre rögzítettek.",
+  "thresholdsTitle": "Mi számít túl hosszúnak, túl soványnak vagy túl réginek",
   "thresholdsInUse": "Szövegfal: címsoronként több mint {perHeading} bekezdés; hosszú oldal: legalább {longPage} bekezdés; vékony oldal: {thinWords} szónál kevesebb.",
   "thresholdsBody": "Később webhelyenként állíthatók lesznek.",
-  "noWeeks": "Egyik szakasz sincs hétként elnevezve."
+  "noWeeks": "Egyik szakasz sincs hétként elnevezve.",
+  "needsServer": "Szervert igényel",
+  "changeThresholds": "Módosítás",
+  "perHeadingLabel": "Bekezdés címsoronként",
+  "perHeadingHelp": "Ennél több már szövegfal",
+  "longPageLabel": "Bekezdés egy hosszú oldalon",
+  "longPageHelp": "Ennyi vagy több",
+  "thinLabel": "Szó egy sovány oldalon",
+  "thinHelp": "Ennél kevesebb",
+  "oldLabel": "Év, amíg egy oldal réginek számít",
+  "oldHelp": "A Frissesség használja",
+  "veryOldLabel": "Év, amíg egy oldal nagyon réginek számít",
+  "veryOldHelp": "Nem lehet korábbi, mint a réginél"
 }

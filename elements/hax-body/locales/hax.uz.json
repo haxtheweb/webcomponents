@@ -152,6 +152,8 @@
   "typeForQuickActions": "Tezkor amallar uchun '/' kiriting",
   "addBlockHere": "Bu yerga blok qo‘shish (/)",
   "leaveEditingHint": "Tahrirlanmoqda. Tab matnni chekintiradi. Tahrirlash maydonidan chiqish uchun Esc, so‘ng Tab tugmasini bosing.",
+  "blockAdded": "{block} qoʻshildi",
+  "blocksAdded": "Qoʻshilgan bloklar: {count}",
   "uploadSuccessful": "Yuklash muvaffaqiyatli!",
   "cantHandleLinkType": "Kechirasiz, HAX bu turdagi havolani qanday qayta ishlashni hali bilmaydi.",
   "pickHowToPresent": "Bu {type} qanday taqdim etilishini tanlang",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "\"{title}\" shabloni 1 ta fayl bilan saqlandi ({where})",
   "templateSavedInWithFiles": "\"{title}\" shabloni {count} ta fayl bilan saqlandi ({where})",
   "templateSavedInWithoutFiles": "\"{title}\" shabloni saqlandi ({where}), lekin fayllari saqlanmadi: {message}",
-  "uploadTooLarge": "fayl hajmi {size} MB, bu sayt esa {max} MB gacha boʻlgan fayllarni qabul qiladi"
+  "uploadTooLarge": "fayl hajmi {size} MB, bu sayt esa {max} MB gacha boʻlgan fayllarni qabul qiladi",
+  "whatShouldHappenWithImages": "Bu rasmlar bilan nima qilinsin?",
+  "imagesDropCancelled": "Rasmlar sayt fayllaringizga yuklandi, lekin sahifaga joylanmadi.",
+  "noBlocksMatch": "“{text}” ga mos blok yoʻq",
+  "blocksShown": "Koʻrsatilgan bloklar: {count}",
+  "openFolderTitle": "Papkani ochish",
+  "openFolder": "{name} papkasini ochish",
+  "folderEmpty": "Bu papka boʻsh. Yuklash uchun fayllarni yuqoriga tashlang.",
+  "folderFiles": "{n} ta fayl",
+  "uploadToFolder": "Papkaga yuklash"
 }

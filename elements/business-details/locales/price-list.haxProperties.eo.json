@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Prezlisto",
+    "description": "Aferoj kaj iliaj prezoj, aranĝitaj kiel presita menuo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titolo",
+        "description": "La nomo de ĉi tiu parto de la listo, ekzemple Pico.",
+        "property": "heading"
+      },
+      {
+        "title": "Linio sub la titolo",
+        "description": "Io vera pri ĉio en ĝi, ekzemple Ĉiuj picoj estas 14-colaj.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolumnoj",
+        "description": "Du kolumnoj sur larĝaj ekranoj.",
+        "options": {
+          "1": "Unu",
+          "2": "Du"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

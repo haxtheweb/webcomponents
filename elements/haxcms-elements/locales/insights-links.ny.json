@@ -101,5 +101,14 @@
   "result": "Zotsatira",
   "noProblems": "Ulalo uliwonse wakunja woyang'anidwa wayankha.",
   "noOutsideToCheck": "Palibe maulalo akunja oti muyang'ane.",
-  "linkFindingsHint": "Kuchokera ku maulalo a tsamba lililonse ndi ma adilesi a masamba a webusayiti"
+  "linkFindingsHint": "Kuchokera ku maulalo a tsamba lililonse ndi ma adilesi a masamba a webusayiti",
+  "needsServer": "Ikufunika seva",
+  "recheckLabel": "Yang'ananinso maulalo akunja",
+  "recheckHelp": "Imagwira ntchito kumbuyo munthu amene angasinthe webusayiti iyi akayitsegula. Maulalo amene ankagwira ntchito kenako n'kusiya amaonekera pa belu pa dashibodi.",
+  "recheckOff": "Ayi ndithu",
+  "recheck7": "Sabata iliyonse",
+  "recheck30": "Mwezi uliwonse",
+  "recheck90": "Miyezi 3 iliyonse",
+  "lastChecked": "Kuyang'ana komaliza {date}",
+  "stoppedOn": "Unasiya kugwira ntchito {date}"
 }

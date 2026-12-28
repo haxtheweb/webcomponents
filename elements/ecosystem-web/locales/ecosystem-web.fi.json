@@ -37,6 +37,7 @@
   "schema": "Skeemasopimukset",
   "rel": "Suhteet",
   "dragHint": "Vedä panoroidaksesi · nipistä tai Ctrl + vieritä zoomataksesi",
+  "tileKeys": "Nuolinäppäimillä siirrytään laatasta toiseen",
   "prerelease": "Esijulkaisu",
   "planned": "Suunniteltu",
   "gap": "Aukko",

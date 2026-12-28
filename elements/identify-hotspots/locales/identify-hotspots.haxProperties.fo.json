@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Mynd",
-        "description": "Myndin, sum lesandi leita í."
+        "description": "Myndin, sum lesandi leita í.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Annar tekstur",
-        "description": "Lýsir myndina fyri fólki, sum ikki kunnu síggja hana. Hon verður ongantíð víst sum heiti."
+        "description": "Lýsir myndina fyri fólki, sum ikki kunnu síggja hana. Hon verður ongantíð víst sum heiti.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Heiti",
-        "description": "Eitt stutt sjónligt heiti víst omanfyri myndina."
+        "description": "Eitt stutt sjónligt heiti víst omanfyri myndina.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Spurningur",
-        "description": "Hvat lesandi verða biðin um at finna á myndini."
+        "description": "Hvat lesandi verða biðin um at finna á myndini.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Svar",
-        "description": "Hvørt svar er ein navngivin sporlkringur á myndini. Staður og stødd eru prosent av myndini, mátað frá vinstra ovara horni. Meðan tú rættar, verður hvørt svar umrammað á myndini."
+        "description": "Hvørt svar er ein navngivin sporlkringur á myndini. Staður og stødd eru prosent av myndini, mátað frá vinstra ovara horni. Meðan tú rættar, verður hvørt svar umrammað á myndini.",
+        "properties": [
+          {
+            "title": "Navn",
+            "description": "Verður lisið upp, tá ein næmingur finnur ella velur hetta økið.",
+            "property": "label"
+          },
+          {
+            "title": "Vinstru (%)",
+            "description": "Vinstri kantur á økinum.",
+            "property": "x"
+          },
+          {
+            "title": "Ovast (%)",
+            "description": "Ovari kantur á økinum.",
+            "property": "y"
+          },
+          {
+            "title": "Breidd (%)",
+            "description": "Hvussu breitt økið er.",
+            "property": "width"
+          },
+          {
+            "title": "Hædd (%)",
+            "description": "Hvussu høgt økið er.",
+            "property": "height"
+          },
+          {
+            "title": "Heitur blettur at finna",
+            "description": "Tendrað: næmingar mugu finna hetta økið. Sløkt: ein nevnd villleiðing, ið telur sum eitt mistak.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Royndir",
-        "description": "Hvussu nógvar ferðir ein lesandi kann royna. 0 merkir óavmarkað."
+        "description": "Hvussu nógvar ferðir ein lesandi kann royna. 0 merkir óavmarkað.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Loyvdar bommingar",
-        "description": "Hvussu nógvar bommingar enda eina roynd. 0 merkir óavmarkað, og lesandi fáa ein Lúka-knøtt."
+        "description": "Hvussu nógvar bommingar enda eina roynd. 0 merkir óavmarkað, og lesandi fáa ein Lúka-knøtt.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Kann leggjast saman",
-        "description": "Vís henda spurningin sum eina røð, ið letst upp og aftur. At lata ein upp letur hinar samanleggjandi spurningarnar við síðuna av aftur."
+        "description": "Vís henda spurningin sum eina røð, ið letst upp og aftur. At lata ein upp letur hinar samanleggjandi spurningarnar við síðuna av aftur.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Byrja samanlagt",
-        "description": "Tá ið hann kann leggjast saman, byrja sum ein afturlatin røð, ið bert vísir spurningin og støðuna."
+        "description": "Tá ið hann kann leggjast saman, byrja sum ein afturlatin røð, ið bert vísir spurningin og støðuna.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Metingarsnið",
-        "description": "OER Schema: metingarsnið fyri hesa meting (t.d. stig, bókstavur, prosent, liðugt)."
+        "description": "OER Schema: metingarsnið fyri hesa meting (t.d. stig, bókstavur, prosent, liðugt).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lærumál",
-        "description": "OER Schema: lærumál, sum hoyrir til hesa meting."
+        "description": "OER Schema: lærumál, sum hoyrir til hesa meting.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navn á spurnarkappingini",
-        "description": "Navn á spurnarkapping, sent víðari til brúk í xAPI-stýrdum umhvørvum til at eyðmerkja henda lutin"
+        "description": "Navn á spurnarkapping, sent víðari til brúk í xAPI-stýrdum umhvørvum til at eyðmerkja henda lutin",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Skeið",
-        "description": "OER Schema: skeiðið, sum henda metingin er ætlað til."
+        "description": "OER Schema: skeiðið, sum henda metingin er ætlað til.",
+        "property": "forCourse"
       }
     ]
   }

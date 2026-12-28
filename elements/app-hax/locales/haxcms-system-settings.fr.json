@@ -89,7 +89,7 @@
   "info": "Infos",
   "comingSoon": "Bientôt disponible",
   "systemSettings": "Paramètres système",
-  "systemSettingsDescription": "Contrôles au niveau du système pour l'état d'exécution, les kits, les thèmes, les blocs autorisés, les intégrations, les médias par défaut, la configuration par défaut et le code personnalisé global.",
+  "systemSettingsDescription": "Réglages système pour l’état d’exécution, les Kits, les thèmes, les blocs autorisés, les médias par défaut, la configuration par défaut et le code personnalisé global.",
   "loadingSkeletonOptions": "Chargement des options de kits…",
   "dragDropSkeleton": "Glissez-déposez un fichier JSON de kit pour l'ajouter aux kits utilisateur.",
   "uploadEndpointUnavailable": "Point de terminaison de téléversement indisponible pour ce backend.",

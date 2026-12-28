@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Momo whakaurunga",
         "description": "Te huarahi e kōrero ai te ākonga i tōna āhua. E rua ngā momo e whakamahi ana i tētahi tauine 0 ki te 4 (tohu: F=0, D=1, C=2, B=3, A=4; āhua: tino iti=0 ki tino pai=4).",
         "options": {
           "grade": "Tohu reta",
           "mood": "Āhua"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Pātai",
-        "description": "He pātai mā te ākonga. Waiho kia kau hei whakamahi i te taunoa mō te momo whakaurunga."
+        "description": "He pātai mā te ākonga. Waiho kia kau hei whakamahi i te taunoa mō te momo whakaurunga.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Ngā whakaoho",
-        "description": "Urupare e whakaaturia ana mō tētahi awhe whakautu. Ka whakamahia te awhe tuatahi e ōrite ana."
+        "description": "Urupare e whakaaturia ana mō tētahi awhe whakautu. Ka whakamahia te awhe tuatahi e ōrite ana.",
+        "properties": [
+          {
+            "title": "Uara iti rawa",
+            "description": "Te urupare iti rawa (0 ki te 4) e hāngai ana ki tēnei whakatenatena. Waiho kia piako mēnā kāore he tepe o raro.",
+            "property": "minValue"
+          },
+          {
+            "title": "Uara nui rawa",
+            "description": "Te urupare teitei rawa (0 ki te 4) e hāngai ana ki tēnei whakatenatena. Waiho kia piako mēnā kāore he tepe o runga.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Whakatenatena",
+            "description": "He urupare, he marohitanga rānei ka whakaaturia ki te ākonga.",
+            "property": "nudge"
+          },
+          {
+            "title": "Hono",
+            "description": "Whārangi kōwhiringa hei arotake, pēnei i te node/15, he URL katoa rānei.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

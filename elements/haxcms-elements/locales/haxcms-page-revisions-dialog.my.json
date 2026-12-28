@@ -149,5 +149,10 @@
   "yesterday": "မနေ့က",
   "restoreRecordedMessage": "စာမျက်နှာ ပြင်ဆင်မှုကို ပြန်ယူပြီးပါပြီ- {title}၊ {when} မှ ဗားရှင်း",
   "savedWithOtherPages": "အခြားစာမျက်နှာများ၏ ပြောင်းလဲမှုများနှင့်အတူ သိမ်းထားသည်",
-  "pageNotInSite": "ဆိုက်တွင် မရှိတော့သော စာမျက်နှာ"
+  "pageNotInSite": "ဆိုက်တွင် မရှိတော့သော စာမျက်နှာ",
+  "opFile": "ဖိုင် ပြောင်းလဲမှု",
+  "addedWordsOne": "+1 စကားလုံး",
+  "removedWordsOne": "−1 စကားလုံး",
+  "addedLinesOne": "+1 ကြောင်း",
+  "removedLinesOne": "−1 ကြောင်း"
 }

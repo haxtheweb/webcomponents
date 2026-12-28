@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Titlu"
+        "title": "Titlu",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Data de început"
+        "title": "Data de început",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Data de sfârșit (opțional)"
+        "title": "Data de sfârșit (opțional)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Competențe asociate",
-        "description": "Selectează butonul + pentru a începe să adaugi competențe"
+        "description": "Selectează butonul + pentru a începe să adaugi competențe",
+        "properties": [
+          {
+            "title": "Competență",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

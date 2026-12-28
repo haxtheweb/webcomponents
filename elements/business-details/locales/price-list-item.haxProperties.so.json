@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Shay ku jira liiska qiimaha",
+    "description": "Hal shay iyo qiimihiisa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Magac",
+        "description": "Waxa loogu yeero.",
+        "property": "name"
+      },
+      {
+        "title": "Qiimo",
+        "description": "Sida loo akhrinayo: $14, laga bilaabo $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Qoraal",
+        "description": "Erayo gaaban oo magaca ka dambeeya, sida hilib la'aan ama basbaas leh.",
+        "property": "note"
+      },
+      {
+        "title": "Waa dhammaaday",
+        "description": "Meeshiisa liiska ayuu ku hayaa, isagoo xariiq lagu dhaadhiyay.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

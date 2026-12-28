@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL auðlindar",
-        "description": "Vefslóð síðunnar sem á að fella inn."
+        "description": "Vefslóð síðunnar sem á að fella inn.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Hæð",
-        "description": "Hæð innfelldu síðunnar."
+        "description": "Hæð innfelldu síðunnar.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Breidd",
-        "description": "Breidd innfelldu síðunnar."
+        "description": "Breidd innfelldu síðunnar.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Birgjaskrá tilraunastofu",
+        "description": "Fyrir tilraunastofu í vafra: skrá birgisins, vistfang sem endar á /.well-known/lab-supplier.json. Notaðu síðan Athuga tilraunastofurnar í kubbnum til að velja eina. Nemendur sjá hvað tilraunastofan þarf og ræsa hana sjálfir.",
+        "property": "manifest"
+      },
+      {
+        "title": "Tilraunastofa",
+        "description": "Fyllt út þegar þú velur tilraunastofu í kubbnum.",
+        "property": "lab"
+      },
+      {
+        "title": "Útgáfa tilraunastofu",
+        "description": "Haltu tilraunastofunni í einni útgáfu, til dæmis 1.2.0. Skildu eftir autt fyrir núverandi útgáfu.",
+        "property": "version"
+      },
+      {
         "title": "Leyfa eyðublöð",
-        "description": "Leyfa ívöfðu síðunni að senda eyðublöð."
+        "description": "Leyfa ívöfðu síðunni að senda eyðublöð.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Leyfa sprettiglugga",
-        "description": "Leyfa ívöfðu síðunni að opna sprettiglugga og nýja flipa."
+        "description": "Leyfa ívöfðu síðunni að opna sprettiglugga og nýja flipa.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Leyfa samskiptaglugga",
-        "description": "Leyfa ívöfðu síðunni að sýna viðvörunar-, staðfestingar- og prentglugga."
+        "description": "Leyfa ívöfðu síðunni að sýna viðvörunar-, staðfestingar- og prentglugga.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Leyfa niðurhal",
-        "description": "Leyfa ívöfðu síðunni að sækja skrár."
+        "description": "Leyfa ívöfðu síðunni að sækja skrár.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Leyfa forrit á þessari tölvu",
-        "description": "Leyfa ívöfðu síðunni að biðja um aðgang að forritum á eigin tölvu eða neti gestsins, svo sem staðbundinni gervigreind. Vafrinn spyr gestinn fyrst."
+        "description": "Leyfa ívöfðu síðunni að biðja um aðgang að forritum á eigin tölvu eða neti gestsins, svo sem staðbundinni gervigreind. Vafrinn spyr gestinn fyrst.",
+        "property": "localNetwork"
       }
     ]
   }

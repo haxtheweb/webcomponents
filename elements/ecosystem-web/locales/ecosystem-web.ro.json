@@ -37,6 +37,7 @@
   "schema": "Contracte de schemă",
   "rel": "Relații",
   "dragHint": "Trage pentru deplasare · ciupește sau Ctrl + derulare pentru zoom",
+  "tileKeys": "Tastele săgeată trec de la o piesă la alta",
   "prerelease": "Pre-lansare",
   "planned": "Planificat",
   "gap": "Lipsă",

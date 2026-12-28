@@ -59,5 +59,13 @@
   "titleGeneric": "Allgemeng",
   "titleOk": "Gesäit OK aus",
   "filesList": "D'Fichierslëscht vum Site",
-  "inFilesList": "An der Fichierslëscht vum Site"
+  "inFilesList": "An der Fichierslëscht vum Site",
+  "rebuilding": "Gëtt nei opgebaut…",
+  "rebuildDone": "Nei opgebaut. {n} Säite geännert.",
+  "rebuildDoneOne": "Nei opgebaut. 1 Säit geännert.",
+  "rebuildSame": "D'Lëscht vun all Säit war scho richteg.",
+  "rebuildFailed": "Den Index konnt net nei opgebaut ginn.",
+  "minutesNote": "{n} vun {total} YouTube-Videoen",
+  "minutesNotAsked": "YouTube-Videoen nach net nogekuckt",
+  "noYoutube": "Keng YouTube-Videoen fir nozekucken"
 }

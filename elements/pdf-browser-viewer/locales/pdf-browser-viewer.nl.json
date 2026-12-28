@@ -6,5 +6,7 @@
   "exitFullScreen": "Volledig scherm verlaten",
   "notSupported": "Het lijkt erop dat je webbrowser niet is ingesteld om pdf-bestanden weer te geven. Geen zorgen, je kunt gewoon",
   "notSupportedLink": "klik hier om het PDF-bestand te downloaden.",
-  "download": "Downloaden"
+  "download": "Downloaden",
+  "opensOutside": "Deze PDF wordt op een eigen pagina geopend.",
+  "openPdf": "PDF openen"
 }

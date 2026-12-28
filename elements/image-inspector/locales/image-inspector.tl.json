@@ -4,5 +4,6 @@
   "rotateRight": "I-rotate pakanan",
   "mirrorImage": "I-mirror ang larawan",
   "openInNewWindow": "Buksan sa bagong window",
-  "imageTools": "Mga kagamitan sa larawan"
+  "imageTools": "Mga kagamitan sa larawan",
+  "imageViewer": "Larawan: gumagalaw gamit ang mga arrow key, nagzu-zoom gamit ang plus at minus"
 }

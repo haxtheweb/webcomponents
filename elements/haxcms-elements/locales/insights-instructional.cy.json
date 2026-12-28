@@ -59,8 +59,20 @@
   "showFewer": "Dangos llai",
   "comingSoon": "Ar ddod",
   "thresholds": "Trothwyon",
-  "thresholdsTitle": "Mae'r trothwyon yn sefydlog am y tro.",
+  "thresholdsTitle": "Beth sy'n cyfrif fel rhy hir, rhy denau neu rhy hen",
   "thresholdsInUse": "Mae gan wal o destun fwy na {perHeading} paragraff i bob pennawd; mae gan dudalen hir {longPage} paragraff neu fwy; mae gan dudalen denau lai na {thinWords} gair.",
   "thresholdsBody": "Bydd modd eu haddasu ar gyfer pob gwefan.",
-  "noWeeks": "Does dim adrannau wedi'u henwi fel wythnosau."
+  "noWeeks": "Does dim adrannau wedi'u henwi fel wythnosau.",
+  "needsServer": "Angen gweinydd",
+  "changeThresholds": "Newid",
+  "perHeadingLabel": "Paragraffau fesul pennawd",
+  "perHeadingHelp": "Mae mwy na hyn yn wal o destun",
+  "longPageLabel": "Paragraffau ar dudalen hir",
+  "longPageHelp": "Cynifer â hyn neu fwy",
+  "thinLabel": "Geiriau ar dudalen denau",
+  "thinHelp": "Llai na hyn",
+  "oldLabel": "Blynyddoedd nes bod tudalen yn hen",
+  "oldHelp": "Defnyddir yn Newydd-deb",
+  "veryOldLabel": "Blynyddoedd nes bod tudalen yn hen iawn",
+  "veryOldHelp": "Dim cynt na hen"
 }

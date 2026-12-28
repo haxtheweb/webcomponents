@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Galdera",
-        "description": "Galderaren izenburua."
+        "description": "Galderaren izenburua.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Diseinua",
         "description": "Zerrenda: erantzunak errenkadatan pilatuta. Irudi-txartelak: lerroz jauzi egiten duen txartel-errenkada bat, bakoitza bere irudiarekin eta lehenago / geroago mugitzeko botoiekin.",
         "options": {
           "": "Zerrenda",
           "cards": "Irudi-txartelak"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Erantzunak",
-        "description": "Erantzunen ordenak sekuentzia zuzena zehazten du."
+        "description": "Erantzunen ordenak sekuentzia zuzena zehazten du.",
+        "properties": [
+          {
+            "title": "Erantzuna",
+            "property": "label"
+          },
+          {
+            "title": "Irudia",
+            "description": "Erantzun honekin erakusten den irudia.",
+            "property": "image"
+          },
+          {
+            "title": "Irudiaren ordezko testua",
+            "description": "Irudiaren testu alternatiboa.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Tolesgarria",
-        "description": "Erakutsi galdera hau ireki eta ixten den errenkada gisa. Bat irekitzean, ondoko beste galdera tolesgarriak itxi egiten dira."
+        "description": "Erakutsi galdera hau ireki eta ixten den errenkada gisa. Bat irekitzean, ondoko beste galdera tolesgarriak itxi egiten dira.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Hasi tolestuta",
-        "description": "Tolesgarria denean, itxitako errenkada gisa hasten da, galdera eta haren egoera soilik erakutsiz."
+        "description": "Tolesgarria denean, itxitako errenkada gisa hasten da, galdera eta haren egoera soilik erakutsiz.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Kalifikazio formatua",
-        "description": "OER Schema: ebaluazio honen kalifikazio formatua (adib. puntuak, letra, ehunekoa, osatzea)."
+        "description": "OER Schema: ebaluazio honen kalifikazio formatua (adib. puntuak, letra, ehunekoa, osatzea).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ikaskuntza helburua",
-        "description": "OER Schema: ebaluazio honi lotutako ikaskuntza helburua."
+        "description": "OER Schema: ebaluazio honi lotutako ikaskuntza helburua.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Galdetegiaren izena",
-        "description": "Analitika sistemetan xAPI bidez identifikatzeko erabiltzen den galdetegiaren izena."
+        "description": "Analitika sistemetan xAPI bidez identifikatzeko erabiltzen den galdetegiaren izena.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ikastaroa",
-        "description": "OER Schema: ebaluazio hau zein ikastarorako den."
+        "description": "OER Schema: ebaluazio hau zein ikastarorako den.",
+        "property": "forCourse"
       }
     ]
   }

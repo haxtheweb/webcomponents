@@ -89,7 +89,7 @@
   "info": "Inligting",
   "comingSoon": "Binnekort beskikbaar",
   "systemSettings": "Stelselinstellings",
-  "systemSettingsDescription": "Stelselvlak-kontroles vir looptydstatus, stelle, temas, toegelate blokke, integrasies, media-verstekwaardes, konfigurasie-verstekwaardes en globale pasgemaakte kode.",
+  "systemSettingsDescription": "Kontroles op stelselvlak vir looptydstatus, stelle, temas, toegelate blokke, mediaverstekke, konfigurasieverstekke en globale pasgemaakte kode.",
   "loadingSkeletonOptions": "Laai tans stelopsies…",
   "dragDropSkeleton": "Sleep en los 'n stel se JSON-lêer om dit by gebruikerstelle te voeg.",
   "uploadEndpointUnavailable": "Oplaai-eindpunt nie beskikbaar vir hierdie agterkant nie.",

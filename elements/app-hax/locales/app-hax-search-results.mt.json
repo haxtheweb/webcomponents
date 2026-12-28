@@ -6,6 +6,9 @@
   "next": "Li jmiss",
   "nextSites": "Siti li jmiss",
   "viewNextSites": "Ara s-siti li jmiss fil-karużell",
+  "sitesShown": "Siti murija: {count}",
+  "sitesFailed": "Is-siti tiegħek ma setgħux jitgħabbew.",
+  "tryAgain": "Erġa' pprova",
   "noResults": "L-ebda riżultat",
   "noResultsCreateNewSite": "L-ebda riżultat, Oħloq sit ġdid!",
   "noArchivedSites": "L-ebda sit arkivjat"

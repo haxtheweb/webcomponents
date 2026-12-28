@@ -152,6 +152,8 @@
   "typeForQuickActions": "Clóscríobh '/' le haghaidh gníomhartha tapa",
   "addBlockHere": "Cuir bloc leis anseo (/)",
   "leaveEditingHint": "Eagarthóireacht. Eangaíonn Tab téacs. Chun an limistéar eagarthóireachta a fhágáil, brúigh Escape, ansin Tab.",
+  "blockAdded": "Cuireadh {block} leis",
+  "blocksAdded": "Bloic curtha leis: {count}",
   "uploadSuccessful": "D'éirigh leis an uaslódáil!",
   "cantHandleLinkType": "Tá brón orm, níl a fhios ag HAX fós conas an cineál naisc sin a láimhseáil.",
   "pickHowToPresent": "Roghnaigh conas an {type} seo a chur i láthair",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Sábháladh an teimpléad \"{title}\" le comhad amháin ({where})",
   "templateSavedInWithFiles": "Sábháladh an teimpléad \"{title}\", líon na gcomhad: {count} ({where})",
   "templateSavedInWithoutFiles": "Sábháladh an teimpléad \"{title}\" ({where}), ach níor sábháladh a chuid comhad: {message}",
-  "uploadTooLarge": "tá an comhad {size} MB, agus glacann an suíomh seo le comhaid suas le {max} MB"
+  "uploadTooLarge": "tá an comhad {size} MB, agus glacann an suíomh seo le comhaid suas le {max} MB",
+  "whatShouldHappenWithImages": "Cad ba cheart a dhéanamh leis na híomhánna seo?",
+  "imagesDropCancelled": "Uaslódáladh na híomhánna chuig comhaid do shuímh ach níor cuireadh ar an leathanach iad.",
+  "noBlocksMatch": "Níl aon bhloc ag teacht le \"{text}\"",
+  "blocksShown": "Bloic ar taispeáint: {count}",
+  "openFolderTitle": "Oscail fillteán",
+  "openFolder": "Oscail fillteán {name}",
+  "folderEmpty": "Tá an fillteán seo folamh. Scaoil comhaid thuas chun iad a uaslódáil anseo.",
+  "folderFiles": "{n} comhad",
+  "uploadToFolder": "Uaslódáil chuig fillteán"
 }

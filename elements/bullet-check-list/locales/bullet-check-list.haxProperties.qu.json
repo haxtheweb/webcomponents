@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Suti",
-        "description": "Listap sutin. Casillakuna huñup etiquetan hina kunkawan ñawinchasqa."
+        "description": "Listap sutin. Casillakuna huñup etiquetan hina kunkawan ñawinchasqa.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Kaqkuna",
-        "description": "Sapa kaq huk casilla. Señalasqa utaq wañuchisqa kaqkunataqa ñawinchaqkuna mana tikrayta atinkuchu."
+        "description": "Sapa kaq huk casilla. Señalasqa utaq wañuchisqa kaqkunataqa ñawinchaqkuna mana tikrayta atinkuchu.",
+        "properties": [
+          {
+            "title": "Etiqueta",
+            "property": "label"
+          },
+          {
+            "title": "Marcasqañam",
+            "description": "Ruwasqa, wichq'asqa hina rikuchikun.",
+            "property": "checked"
+          },
+          {
+            "title": "Hark'asqa",
+            "description": "Rikuchikun ichaqa ñawinchaqkuna manam tikrayta atinchu.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Yupasqa",
-        "description": "Puntoyuq lista rantinpi yupasqa listata rikuchiy."
+        "description": "Puntoyuq lista rantinpi yupasqa listata rikuchiy.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Kaqnin",
         "description": "Llimp'ikunata stop-note nisqawan tupanankupaq tikran.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Takyachiy",
           "warning": "Paqtataq",
           "stop": "Sayay"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Waqaychana id",
-        "description": "Ñawinchaqpa puriyninta equiponpi yuyarinapaq sapaq id. Kikillanmanta paqarichisqa; listakuna chawpipi puriyta rakinaykipaq utaq musuqmanta qallarinaykipaqlla tikray."
+        "description": "Ñawinchaqpa puriyninta equiponpi yuyarinapaq sapaq id. Kikillanmanta paqarichisqa; listakuna chawpipi puriyta rakinaykipaq utaq musuqmanta qallarinaykipaqlla tikray.",
+        "property": "storageId"
       }
     ]
   }

@@ -56,5 +56,7 @@
   "siteArchived": "Ο ιστότοπος αρχειοθετήθηκε: {title}",
   "restoreSiteTitle": "Επαναφορά του {title};",
   "restoreSiteMessage": "Το {title} επιστρέφει στους ενεργούς ιστότοπούς σας.",
-  "restoreSiteConfirm": "Επαναφορά ιστότοπου"
+  "restoreSiteConfirm": "Επαναφορά ιστότοπου",
+  "changeAddress": "Αλλαγή διεύθυνσης",
+  "siteAddressChanged": "Η διεύθυνση άλλαξε: {title}"
 }

@@ -101,5 +101,14 @@
   "result": "Keputusan",
   "noProblems": "Setiap pautan luar yang disemak telah menjawab.",
   "noOutsideToCheck": "Tiada pautan luar untuk disemak.",
-  "linkFindingsHint": "Daripada pautan pada setiap halaman dan alamat halaman laman"
+  "linkFindingsHint": "Daripada pautan pada setiap halaman dan alamat halaman laman",
+  "needsServer": "Memerlukan pelayan",
+  "recheckLabel": "Semak pautan luar semula",
+  "recheckHelp": "Berjalan di latar belakang apabila seseorang yang boleh menyunting laman ini membukanya. Pautan yang pernah berfungsi lalu berhenti dipaparkan pada loceng di papan pemuka.",
+  "recheckOff": "Tidak pernah",
+  "recheck7": "Setiap minggu",
+  "recheck30": "Setiap bulan",
+  "recheck90": "Setiap 3 bulan",
+  "lastChecked": "Kali terakhir disemak {date}",
+  "stoppedOn": "Berhenti berfungsi {date}"
 }

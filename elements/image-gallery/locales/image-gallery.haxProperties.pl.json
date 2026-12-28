@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galeria obrazów",
-    "description": "Galeria prezentująca obrazy w układzie siatki, muru lub pokazu slajdów."
+    "description": "Galeria prezentująca obrazy w układzie siatki, kaskadowym, pełnych wierszy lub pokazu slajdów."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Tryb wyświetlania",
         "description": "Sposób prezentacji obrazów w galerii.",
         "options": {
           "grid": "Siatka",
           "masonry": "Mur",
+          "rows": "Pełne wiersze",
           "gallery": "Galeria"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktywny indeks",
-        "description": "Indeks obrazu, od którego zaczyna się tryb galerii."
+        "description": "Indeks obrazu, od którego zaczyna się tryb galerii.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Obrazy",
-        "description": "Obrazy w galerii. Nie edytuje się tutaj: struktura strony używa tego, aby wiedzieć, które bloki można do niej upuścić."
+        "description": "Obrazy w galerii. Nie edytuje się tutaj: struktura strony używa tego, aby wiedzieć, które bloki można do niej upuścić.",
+        "slot": ""
       }
     ]
   }

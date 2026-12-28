@@ -6,6 +6,9 @@
   "next": "Næsta",
   "nextSites": "Næstu vevstaðir",
   "viewNextSites": "Vís næstu vevstaðir í karrusellini",
+  "sitesShown": "Vístar heimasíður: {count}",
+  "sitesFailed": "Heimasíður tínar kundu ikki innlesast.",
+  "tryAgain": "Royn aftur",
   "noResults": "Eingi úrslit",
   "noResultsCreateNewSite": "Eingi úrslit, stovna ein nýggjan vevstað!",
   "noArchivedSites": "Ongar skjalfestar heimasíður"

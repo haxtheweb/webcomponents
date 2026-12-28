@@ -87,5 +87,13 @@
   "remindersText": "Herinneringen voor pagina's die in {days} dagen niet zijn aangeraakt.",
   "remindersTextYear": "Herinneringen voor pagina's die in een jaar niet zijn aangeraakt.",
   "timelineDatesHint": "Op basis van wanneer elke pagina is gemaakt en voor het laatst gewijzigd",
-  "noDatedChanges": "Nog geen gedateerde wijzigingen"
+  "noDatedChanges": "Nog geen gedateerde wijzigingen",
+  "needsServer": "Heeft een server nodig",
+  "remindersHelp": "De bel op je Werkbank laat het weten wanneer gepubliceerde pagina's zo lang niet zijn opgeslagen.",
+  "remindLabel": "Herinner me aan pagina's die niet zijn opgeslagen gedurende",
+  "remindOff": "Nooit",
+  "remind90": "3 maanden",
+  "remind180": "6 maanden",
+  "remind365": "Een jaar",
+  "remind730": "2 jaar"
 }

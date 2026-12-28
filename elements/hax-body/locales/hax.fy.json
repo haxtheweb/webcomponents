@@ -152,6 +152,8 @@
   "typeForQuickActions": "Typ '/' foar flugge aksjes",
   "addBlockHere": "Hjir in blok tafoegje (/)",
   "leaveEditingHint": "Bewurkje. Tab lit tekst ynspringe. Om it bewurkingsfak te ferlitten, druk op Escape en dan op Tab.",
+  "blockAdded": "{block} tafoege",
+  "blocksAdded": "Blokken tafoege: {count}",
   "uploadSuccessful": "Oplade slagge!",
   "cantHandleLinkType": "Sorry, HAX wit noch net hoe't it mei dat type keppeling omgean moat.",
   "pickHowToPresent": "Kies hoe't jo dizze {type} presintearje wolle",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Sjabloan \"{title}\" bewarre mei 1 triem ({where})",
   "templateSavedInWithFiles": "Sjabloan \"{title}\" bewarre mei {count} triemmen ({where})",
   "templateSavedInWithoutFiles": "Sjabloan \"{title}\" bewarre ({where}), mar de triemmen net: {message}",
-  "uploadTooLarge": "it bestân is {size} MB, en dizze side nimt bestannen oant {max} MB"
+  "uploadTooLarge": "it bestân is {size} MB, en dizze side nimt bestannen oant {max} MB",
+  "whatShouldHappenWithImages": "Wat moat der mei dizze ôfbyldings barre?",
+  "imagesDropCancelled": "De ôfbyldings binne nei jo webstekbestannen oplaad, mar net op de side set.",
+  "noBlocksMatch": "Gjin blokken komme oerien mei \"{text}\"",
+  "blocksShown": "Toande blokken: {count}",
+  "openFolderTitle": "Map iepenje",
+  "openFolder": "Map {name} iepenje",
+  "folderEmpty": "Dizze map is leech. Slepe bestannen hjirboppe om se hjir op te laden.",
+  "folderFiles": "{n} bestannen",
+  "uploadToFolder": "Oplade nei map"
 }

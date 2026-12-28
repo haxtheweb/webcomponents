@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Zahodiť zmeny postavy?",
   "discardCharacterMessage": "Vaša postava má neuložené zmeny. Ak teraz zatvoríte, zostane taká, aká bola.",
   "discardChanges": "Zahodiť zmeny",
-  "keepEditing": "Pokračovať v úpravách"
+  "keepEditing": "Pokračovať v úpravách",
+  "language": "Jazyk",
+  "workbenchLanguage": "Jazyk pracovného stola",
+  "languageHelp": "Pracovný stôl používa jazyk vášho prehliadača, ak tu nevyberiete iný. Každý web si zachováva vlastný jazyk nastavený v jeho nastaveniach SEO.",
+  "languageFollowing": "Podľa jazyka vášho prehliadača.",
+  "useBrowserLanguage": "Použiť jazyk môjho prehliadača"
 }

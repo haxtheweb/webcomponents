@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Pacha sinripa sutin",
-        "description": "Pacha siqipaq suti."
+        "description": "Pacha siqipaq suti.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Pacha Siqip Willakuynin",
-        "description": "Pacha siqita willaq munaspalla qillqa."
+        "description": "Pacha siqita willaq munaspalla qillqa.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Pacha Siqip Ruraykunan",
-        "description": "Pacha siqipi ruraykuna"
+        "description": "Pacha siqipi ruraykuna",
+        "properties": [
+          {
+            "title": "Ruwaypa uma siq'in",
+            "description": "Ruwaypaq uma siq'i.",
+            "property": "heading"
+          },
+          {
+            "title": "Ruwaypa sut'inchaynin",
+            "description": "Ruwaymanta sut'inchayniyuq kurku qillqa.",
+            "property": "details"
+          },
+          {
+            "title": "Ruwaypa rikch'an",
+            "description": "Rikch'apa ñannin.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Ruway rikch'apa alt qillqan",
+            "description": "Rikch'apa alt qillqan (llapanpaq kananpaq).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Rikchachiq llimpi",
-        "description": "Akllanalla rikchachiq llimpi."
+        "description": "Akllanalla rikchachiq llimpi.",
+        "property": "accentColor"
       }
     ]
   }

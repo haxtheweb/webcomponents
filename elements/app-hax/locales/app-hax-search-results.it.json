@@ -6,6 +6,9 @@
   "next": "Successivo",
   "nextSites": "Siti successivi",
   "viewNextSites": "Visualizza i siti successivi nel carosello",
+  "sitesShown": "Siti mostrati: {count}",
+  "sitesFailed": "Impossibile caricare i tuoi siti.",
+  "tryAgain": "Riprova",
   "noResults": "Nessun risultato",
   "noResultsCreateNewSite": "Nessun risultato, crea un nuovo sito!",
   "noArchivedSites": "Nessun sito archiviato"

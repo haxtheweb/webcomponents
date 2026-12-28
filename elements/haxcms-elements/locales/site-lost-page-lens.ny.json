@@ -13,5 +13,10 @@
   "sendHelpSite": "Imatsegula nkhani yatsopano mu repository ya webusayiti iyi. Mutha kuiwunika isanatumizidwe.",
   "sendHelpHax": "Imatsegula nkhani yatsopano mu haxtheweb/issues. Mutha kuiwunika isanatumizidwe.",
   "already": "Zanenedwa kale?",
-  "picked": "Chosankhidwa: {what}"
+  "picked": "Chosankhidwa: {what}",
+  "move": "Sunthani gulu ili",
+  "moveHelp": "Kokani kuti musunthe. Makiyi a mivi amalisunthanso; Home imalibwezera.",
+  "collapse": "Pindani gulu ili",
+  "expand": "Tambasulani gulu ili",
+  "lensesOff": "Malensi azimitsidwa, choncho tsamba limagwira ntchito monga mwa nthawi zonse. Yatsani malensi kuti musankhe mbali za tsamba."
 }

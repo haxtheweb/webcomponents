@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Kelda",
-        "description": "URL til henda miðilin."
+        "description": "URL til henda miðilin.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Heiti",
-        "description": "Heiti víst undir sjónbandinum."
+        "description": "Heiti víst undir sjónbandinum.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Plakatmynd",
-        "description": "URL til plakatmynd."
+        "description": "URL til plakatmynd.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Teksting",
+        "description": "URL til undirtekstafíluna. Fyri at leggja fleiri mál afturat, tøm hetta, vel videoina aftur og skriva allar fílur í Tekstspor.",
+        "property": "track"
+      },
+      {
         "title": "Tekstspor",
-        "description": "Undirtekstir, týðingar, lýsingar og onnur tekstspor til videoina."
+        "description": "Undirtekstir, týðingar, lýsingar og onnur tekstspor til videoina.",
+        "properties": [
+          {
+            "title": "Sporfíla",
+            "description": "URL til sporfíluna (WebVTT-snið).",
+            "property": "src"
+          },
+          {
+            "title": "Heiti",
+            "description": "Heiti á sporinum (t.d. 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Málkota",
+            "description": "Málkota við tveimum bókstavum (t.d. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Sporslag",
+            "description": "Slagið av tekstspori.",
+            "options": {
+              "subtitles": "Týðingartekstir",
+              "captions": "Undirtekstir",
+              "descriptions": "Lýsingar",
+              "chapters": "Kapitlar",
+              "metadata": "Metadátur"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Byrjanartíð",
-        "description": "Byrja sjónbandið á ávísari tíð (sekund)."
+        "description": "Byrja sjónbandið á ávísari tíð (sekund).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Endatíð",
-        "description": "Enda sjónbandið á ávísari tíð (sekund), krevur eina byrjanartíð."
+        "description": "Enda sjónbandið á ávísari tíð (sekund), krevur eina byrjanartíð.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Tendra lærihátt",
-        "description": "Slókkir skjótt fram og aftur."
+        "description": "Slókkir skjótt fram og aftur.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Tak knøttin 'opna á YouTube' burtur",
-        "description": "Tekur burtur knøttin til at opna sjónbandið á YouTube."
+        "description": "Tekur burtur knøttin til at opna sjónbandið á YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Taka við eitt deilileinki?",
-        "description": "Gevur eitt leinki til at deila sjónbandið."
+        "description": "Gevur eitt leinki til at deila sjónbandið.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Fjal tíðarmerki",
-        "description": "Fjal tíðarmerkini í uppskriftini."
+        "description": "Fjal tíðarmerkini í uppskriftini.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Fjal uppskrift",
-        "description": "Fjal uppskrift sum sjálvsett."
+        "description": "Fjal uppskrift sum sjálvsett.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Ljóðlýsingarspor",
-        "description": "URL til eitt ljóðlýsingarspor (MP3-fíla), sum greiðir frá sjónligum lutum."
+        "description": "URL til eitt ljóðlýsingarspor (MP3-fíla), sum greiðir frá sjónligum lutum.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Dámlitur",
-        "description": "(úrelt) Vel dámlitin fyri spælaran."
+        "description": "(úrelt) Vel dámlitin fyri spælaran.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Vísir, um CORS skal nýtast.",
         "options": {
+          "": "",
           "anonymous": "dulnevnt",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Loyv avspæling í bakgrundini",
-        "description": "Halt fram at spæla, tá ið kagateigurin missir fokus."
+        "description": "Halt fram at spæla, tá ið kagateigurin missir fokus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Myrkt tema til uppskrift",
-        "description": "Tendra myrkt tema til uppskriftina."
+        "description": "Tendra myrkt tema til uppskriftina.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Slókk samvirkni",
-        "description": "Slókk samvirknan hátt, ið ger uppskriftina klikkiliga."
+        "description": "Slókk samvirknan hátt, ið ger uppskriftina klikkiliga.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Mál",
-        "description": "Mál miðilsins."
+        "description": "Mál miðilsins.",
+        "property": "lang"
       }
     ]
   }

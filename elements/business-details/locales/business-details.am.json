@@ -1,0 +1,15 @@
+{
+  "hours": "የሥራ ሰዓት",
+  "visit": "ይጎብኙን",
+  "contact": "ያግኙን",
+  "openUntil": "እስከ {time} ክፍት ነው",
+  "opensToday": "ዝግ ነው፣ በ{time} ይከፈታል",
+  "opensTomorrow": "ዝግ ነው፣ ነገ በ{time} ይከፈታል",
+  "opensOn": "ዝግ ነው፣ {day} በ{time} ይከፈታል",
+  "closed": "ዝግ ነው",
+  "getDirections": "አቅጣጫ አግኝ",
+  "mapOf": "የ{place} ካርታ",
+  "nothingYet": "በዚህ ገጽ ወይም በግርጌው ላይ የንግድ ዝርዝሮች ብሎክ ያክሉ፤ ዝርዝሮቹ እዚህ ይታያሉ።",
+  "readReviews": "ግምገማዎቻችንን ያንብቡ",
+  "readReviewsOn": "ግምገማዎቻችንን በ{site} ላይ ያንብቡ"
+}

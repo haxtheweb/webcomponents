@@ -1,0 +1,11 @@
+{
+  "noScans": "Shranjenih pregledov še ni. Preglejte celotno spletišče, da shranite prvega.",
+  "oneScan": "Prvi pregled shranjen {date}. Spremembe se prikažejo po pregledu na drug dan.",
+  "since": "od {date}",
+  "noChange": "Brez spremembe",
+  "better": "bolje",
+  "worse": "slabše",
+  "table": "Vsi shranjeni pregledi",
+  "tableRecent": "Zadnji shranjeni pregledi ({n})",
+  "date": "Datum"
+}

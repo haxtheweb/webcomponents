@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Isihloko",
-        "description": "Umyalelo oboniswa esihlokweni, isibonelo: Faniselanisa igama nomsebenzi walo."
+        "description": "Umyalelo oboniswa esihlokweni, isibonelo: Faniselanisa igama nomsebenzi walo.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Amapheya",
-        "description": "Ipheya ngalinye lingamakhadi amabili ahambisanayo, ngokuvamile igama nencazelo yalo. Uhlangothi ludinga umbhalo, isithombe, noma kokubili."
+        "description": "Ipheya ngalinye lingamakhadi amabili ahambisanayo, ngokuvamile igama nencazelo yalo. Uhlangothi ludinga umbhalo, isithombe, noma kokubili.",
+        "properties": [
+          {
+            "title": "Umbhalo wekhadi lokuqala",
+            "description": "Isibonelo, igama.",
+            "property": "a"
+          },
+          {
+            "title": "Isithombe sekhadi lokuqala",
+            "description": "Isithombe esincane, uma uthanda.",
+            "property": "aImage"
+          },
+          {
+            "title": "Incazelo yesithombe sekhadi lokuqala",
+            "description": "Umbhalo ongenye wesithombe. Uyadingeka uma ikhadi lingenawo umbhalo.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Umbhalo wekhadi lesibili",
+            "description": "Isibonelo, incazelo yalo.",
+            "property": "b"
+          },
+          {
+            "title": "Isithombe sekhadi lesibili",
+            "description": "Isithombe esincane, uma uthanda.",
+            "property": "bImage"
+          },
+          {
+            "title": "Incazelo yesithombe sekhadi lesibili",
+            "description": "Umbhalo ongenye wesithombe. Uyadingeka uma ikhadi lingenawo umbhalo.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Umbala wokugcizelela",
-        "description": "Umbala ongakhethwa we-chip yesihloko, ingemuva lamakhadi nenkinobho."
+        "description": "Umbala ongakhethwa we-chip yesihloko, ingemuva lamakhadi nenkinobho.",
+        "property": "accentColor"
       }
     ]
   }

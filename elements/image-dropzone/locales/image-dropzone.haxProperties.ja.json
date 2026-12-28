@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "画像",
-        "description": "学習者がラベルを置く画像。"
+        "description": "学習者がラベルを置く画像。",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "代替テキスト",
-        "description": "画像が見えない人のために画像を説明します。ラベルの置き場所を明かさないでください。"
+        "description": "画像が見えない人のために画像を説明します。ラベルの置き場所を明かさないでください。",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "画像のタイトル",
-        "description": "画像の上に表示する短いタイトル。"
+        "description": "画像の上に表示する短いタイトル。",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "問題",
-        "description": "学習者がラベルで何をするか。"
+        "description": "学習者がラベルで何をするか。",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "ラベルとゾーン",
-        "description": "各項目は学習者が置けるラベルです。ラベルにゾーン名を付けると、そのゾーンが画像上に配置されます。ゾーン名のないラベルはどこにも属さない余りのラベルです。ゾーンの数値は画像に対するパーセントです。"
+        "description": "各項目は学習者が置けるラベルです。ラベルにゾーン名を付けると、そのゾーンが画像上に配置されます。ゾーン名のないラベルはどこにも属さない余りのラベルです。ゾーンの数値は画像に対するパーセントです。",
+        "properties": [
+          {
+            "title": "ラベル",
+            "description": "学習者が配置するテキストです。",
+            "property": "label"
+          },
+          {
+            "title": "ゾーン名",
+            "description": "このラベルのゾーンをスクリーンリーダーが読み上げる名前（例: 上の帯）。入れるものではなく、位置を説明してください。余分なラベルの場合は空欄にします。",
+            "property": "zone"
+          },
+          {
+            "title": "左（%）",
+            "description": "画像の左端からゾーンまでの距離。",
+            "property": "x"
+          },
+          {
+            "title": "上（%）",
+            "description": "画像の上端からゾーンまでの距離。",
+            "property": "y"
+          },
+          {
+            "title": "幅（%）",
+            "description": "ゾーンの幅。",
+            "property": "width"
+          },
+          {
+            "title": "高さ（%）",
+            "description": "ゾーンの高さ。",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "キャプション",
-        "description": "画像の下に表示するキャプション（任意）。"
+        "description": "画像の下に表示するキャプション（任意）。",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "挑戦回数",
-        "description": "学習者が答え合わせできる回数。0 は無制限です。"
+        "description": "学習者が答え合わせできる回数。0 は無制限です。",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "ラベルをシャッフル",
-        "description": "訪問ごとにラベルを異なる順番で表示します。"
+        "description": "訪問ごとにラベルを異なる順番で表示します。",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "折りたたみ可能",
-        "description": "この問題を開閉できる行として表示します。1 つを開くと、隣にあるほかの折りたたみ式の問題は閉じます。"
+        "description": "この問題を開閉できる行として表示します。1 つを開くと、隣にあるほかの折りたたみ式の問題は閉じます。",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "折りたたんだ状態で開始",
-        "description": "折りたたみ可能な場合、問題とステータスだけを表示する閉じた行として開始します。"
+        "description": "折りたたみ可能な場合、問題とステータスだけを表示する閉じた行として開始します。",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "採点形式",
-        "description": "OER Schema: この評価の採点形式（例: 点数、文字、パーセント、完了）。"
+        "description": "OER Schema: この評価の採点形式（例: 点数、文字、パーセント、完了）。",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "学習目標",
-        "description": "OER Schema: この評価に関連する学習目標。"
+        "description": "OER Schema: この評価に関連する学習目標。",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "クイズの名前",
-        "description": "分析システムでの xAPI 識別に使うクイズ名。"
+        "description": "分析システムでの xAPI 識別に使うクイズ名。",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "コース",
-        "description": "OER Schema: この評価の対象となるコース。"
+        "description": "OER Schema: この評価の対象となるコース。",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Naslov",
-        "description": "Šta se od učenika traži da pronađu, prikazano u zaglavlju."
+        "description": "Šta se od učenika traži da pronađu, prikazano u zaglavlju.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Riječi",
-        "description": "Riječi koje treba sakriti. Razmaci i interpunkcija se izostavljaju iz mreže. Riječi koje ne stanu navode se dok uređujete i izostavljaju za učenike."
+        "description": "Riječi koje treba sakriti. Razmaci i interpunkcija se izostavljaju iz mreže. Riječi koje ne stanu navode se dok uređujete i izostavljaju za učenike.",
+        "properties": [
+          {
+            "title": "Riječ",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Veličina mreže",
-        "description": "Slova po strani, od 4 do 16. Ostavite prazno da se prilagodi najdužoj riječi (do 12). Više od 12 se na telefonu pomjera bočno."
+        "description": "Slova po strani, od 4 do 16. Ostavite prazno da se prilagodi najdužoj riječi (do 12). Više od 12 se na telefonu pomjera bočno.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Dijagonalne riječi",
-        "description": "Sakrij riječi i dijagonalno. Teže."
+        "description": "Sakrij riječi i dijagonalno. Teže.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Riječi unazad",
-        "description": "Sakrij i riječi napisane unazad. Teže."
+        "description": "Sakrij i riječi napisane unazad. Teže.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Akcentna boja",
-        "description": "Opcionalna boja za oznaku u zaglavlju, odabrano prvo slovo i dugme."
+        "description": "Opcionalna boja za oznaku u zaglavlju, odabrano prvo slovo i dugme.",
+        "property": "accentColor"
       }
     ]
   }

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Imagem",
-        "description": "Adicionar uma imagem ao depoimento."
+        "description": "Adicionar uma imagem ao depoimento.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Nome completo",
-        "description": "Nome da pessoa que dá o depoimento."
+        "description": "Nome da pessoa que dá o depoimento.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Cargo ou função",
-        "description": "Cargo ou função da pessoa."
+        "description": "Cargo ou função da pessoa.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Citação",
-        "description": "Citação do autor do depoimento."
+        "description": "Citação do autor do depoimento.",
+        "slot": ""
+      },
+      {
+        "title": "Estrelas",
+        "description": "Estrelas que a pessoa deu, de 1 a 5. Deixe em branco para nenhuma.",
+        "property": "rating"
+      },
+      {
+        "title": "De onde veio",
+        "description": "O site ou jornal de onde vem a citação.",
+        "property": "source"
+      },
+      {
+        "title": "Link para o original",
+        "description": "Endereço onde a citação foi publicada pela primeira vez.",
+        "property": "link"
       }
     ]
   }

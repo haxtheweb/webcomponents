@@ -59,5 +59,13 @@
   "titleGeneric": "عام",
   "titleOk": "يبدو جيدًا",
   "filesList": "قائمة ملفات الموقع",
-  "inFilesList": "في قائمة ملفات الموقع"
+  "inFilesList": "في قائمة ملفات الموقع",
+  "rebuilding": "جارٍ إعادة البناء…",
+  "rebuildDone": "أعيد البناء. الصفحات المتغيرة: {n}.",
+  "rebuildDoneOne": "أعيد البناء. تغيرت صفحة واحدة.",
+  "rebuildSame": "كانت قائمة كل صفحة صحيحة بالفعل.",
+  "rebuildFailed": "تعذّرت إعادة بناء الفهرس.",
+  "minutesNote": "{n} من {total} من مقاطع فيديو YouTube",
+  "minutesNotAsked": "لم يُبحث عن مقاطع فيديو YouTube بعد",
+  "noYoutube": "لا توجد مقاطع فيديو على YouTube للبحث عنها"
 }

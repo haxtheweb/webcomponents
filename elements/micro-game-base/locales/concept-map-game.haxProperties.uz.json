@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Sarguzasht sarlavhasi"
+        "title": "Sarguzasht sarlavhasi",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Sarguzasht",
-        "description": "Boshlang'ich ekranda ko'rsatiladigan prompt. O'yinchiga bu sayohat nima uchun ekanini ayting."
+        "description": "Boshlang'ich ekranda ko'rsatiladigan prompt. O'yinchiga bu sayohat nima uchun ekanini ayting.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Tushunchalar",
-        "description": "Har bir tushuncha xaritadagi bitta katak."
+        "description": "Har bir tushuncha xaritadagi bitta katak.",
+        "properties": [
+          {
+            "title": "Ism",
+            "property": "label"
+          },
+          {
+            "title": "Katak harflari",
+            "description": "Katakda 3 tagacha belgi. Birinchi harfni ishlatish uchun boʻsh qoldiring.",
+            "property": "glyph"
+          },
+          {
+            "title": "Topilgandan keyin koʻrsatiladigan qisqa ibora",
+            "property": "link"
+          },
+          {
+            "title": "Bu nima",
+            "description": "Personaj unga tegganda koʻrsatiladigan bir yoki ikki gap.",
+            "property": "text"
+          },
+          {
+            "title": "Batafsil maʼlumot havolasi",
+            "description": "Ixtiyoriy. https:// yoki / bilan boshlanadigan veb-manzil",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Markaz yorlig'i",
-        "description": "Barcha tushunchalar birlashadigan g'oya."
+        "description": "Barcha tushunchalar birlashadigan g'oya.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "O'yindan keyin",
-        "description": "Ixtiyoriy. Yakuniy panelda nusxalash uchun prompt oynasini o'z kontentingiz bilan almashtiradi, masalan keyingi qadam yoki havola."
+        "description": "Ixtiyoriy. Yakuniy panelda nusxalash uchun prompt oynasini o'z kontentingiz bilan almashtiradi, masalan keyingi qadam yoki havola.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "O'yindan keyingi qo'shimcha tugmalar",
-        "description": "Ixtiyoriy. Yakuniy panelda Yana o'ynash yonida ko'rsatiladigan tugmalar yoki havolalar."
+        "description": "Ixtiyoriy. Yakuniy panelda Yana o'ynash yonida ko'rsatiladigan tugmalar yoki havolalar.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Qahramon urug'i",
-        "description": "Istalgan matn. Bir xil urug' har doim bir xil qahramon yaratadi. Bu HAX avatari ishlatadigan urug'ning o'zi."
+        "description": "Istalgan matn. Bir xil urug' har doim bir xil qahramon yaratadi. Bu HAX avatari ishlatadigan urug'ning o'zi.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Tizimga kirgan shaxsning qahramonidan foydalanish",
-        "description": "Kimdir HAX tizimiga kirganida qahramon uning o'z avatariga o'xshaydi. Boshqalar yuqoridagi urug'ni ko'radi."
+        "description": "Kimdir HAX tizimiga kirganida qahramon uning o'z avatariga o'xshaydi. Boshqalar yuqoridagi urug'ni ko'radi.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Qahramon shlyapasi",
         "options": {
           "none": "Yo'q",
@@ -62,37 +86,38 @@
           "party": "Bayram",
           "pirate": "Qaroqchi",
           "watermelon": "Tarvuz"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Yakun sarlavhasi"
+        "title": "Yakun sarlavhasi",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Yakuniy xabar"
+        "title": "Yakuniy xabar",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Prompt ustidagi qator",
-        "description": "Standart qator uchun bo'sh qoldiring."
+        "description": "Standart qator uchun bo'sh qoldiring.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Nusxalash uchun prompt",
-        "description": "Yakuniy panelda nusxalash tugmasi bilan ko'rsatiladi. Oynani yashirish uchun tozalang."
+        "description": "Yakuniy panelda nusxalash tugmasi bilan ko'rsatiladi. Oynani yashirish uchun tozalang.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "O'yin nomi",
-        "description": "Bu o'yinni jarayon hodisalarida va OER Schema belgilashida nomlaydi."
+        "description": "Bu o'yinni jarayon hodisalarida va OER Schema belgilashida nomlaydi.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "O'yin ID si",
-        "description": "Ixtiyoriy. Jarayon hodisalarida bu o'yinni sahifadagi boshqalardan ajratadi."
+        "description": "Ixtiyoriy. Jarayon hodisalarida bu o'yinni sahifadagi boshqalardan ajratadi.",
+        "property": "gameId"
       }
     ]
   }

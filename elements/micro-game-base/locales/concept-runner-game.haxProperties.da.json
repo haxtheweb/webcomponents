@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Overskrift for quest"
+        "title": "Overskrift for quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Mission",
-        "description": "Prompten på startskærmen."
+        "description": "Prompten på startskærmen.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Begreber",
-        "description": "De gode fanges, de dårlige hoppes over."
+        "description": "De gode fanges, de dårlige hoppes over.",
+        "properties": [
+          {
+            "title": "Navn",
+            "property": "label"
+          },
+          {
+            "title": "God eller dårlig",
+            "options": {
+              "good": "God",
+              "bad": "Dårlig"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Hvorfor det er godt eller dårligt",
+            "description": "Vises, når figuren møder det, og igen i opsummeringen.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Løbets længde i sekunder",
-        "description": "Cirka hvor længe løbet varer i normal fart."
+        "description": "Cirka hvor længe løbet varer i normal fart.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Efter spillet",
-        "description": "Valgfrit. Erstatter kopiér-en-prompt-boksen på afslutningspanelet med dit eget indhold, f.eks. et næste skridt eller et link."
+        "description": "Valgfrit. Erstatter kopiér-en-prompt-boksen på afslutningspanelet med dit eget indhold, f.eks. et næste skridt eller et link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Ekstra knapper efter spillet",
-        "description": "Valgfrit. Knapper eller links, der vises ved siden af Spil igen på afslutningspanelet."
+        "description": "Valgfrit. Knapper eller links, der vises ved siden af Spil igen på afslutningspanelet.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Figurens seed",
-        "description": "Vilkårlig tekst. Samme seed giver altid samme figur. Det er den samme seed, som HAX-avataren bruger."
+        "description": "Vilkårlig tekst. Samme seed giver altid samme figur. Det er den samme seed, som HAX-avataren bruger.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Brug den loggede brugers figur",
-        "description": "Når nogen er logget ind på HAX, ligner figuren deres egen avatar. Alle andre ser seed'en ovenfor."
+        "description": "Når nogen er logget ind på HAX, ligner figuren deres egen avatar. Alle andre ser seed'en ovenfor.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Figurens hat",
         "options": {
           "none": "Ingen",
@@ -62,40 +80,41 @@
           "party": "Fest",
           "pirate": "Pirat",
           "watermelon": "Vandmelon"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Beståelsesgrænse",
-        "description": "Et tal fra 0 til 1. Sendes med den fuldførte fremskridtshændelse som succestærskel."
+        "description": "Et tal fra 0 til 1. Sendes med den fuldførte fremskridtshændelse som succestærskel.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Overskrift ved afslutning"
+        "title": "Overskrift ved afslutning",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Besked ved afslutning"
+        "title": "Besked ved afslutning",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Linje over prompten"
+        "title": "Linje over prompten",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Prompt til kopiering"
+        "title": "Prompt til kopiering",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spillets navn",
-        "description": "Navngiver dette spil i fremskridtshændelser og OER Schema-markup."
+        "description": "Navngiver dette spil i fremskridtshændelser og OER Schema-markup.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spil-id",
-        "description": "Valgfrit. Adskiller dette spil fra andre på siden i fremskridtshændelser."
+        "description": "Valgfrit. Adskiller dette spil fra andre på siden i fremskridtshændelser.",
+        "property": "gameId"
       }
     ]
   }

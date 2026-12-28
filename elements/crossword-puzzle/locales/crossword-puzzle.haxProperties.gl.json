@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Título",
-        "description": "O título ou a pregunta que se mostra enriba do encrucillado."
+        "description": "O título ou a pregunta que se mostra enriba do encrucillado.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Palabras",
-        "description": "Cada palabra e a súa pista. A grella xérase a partir desta lista: a palabra máis longa colócase primeiro e as outras crúzana en letras compartidas."
+        "description": "Cada palabra e a súa pista. A grella xérase a partir desta lista: a palabra máis longa colócase primeiro e as outras crúzana en letras compartidas.",
+        "properties": [
+          {
+            "title": "Palabra",
+            "description": "A resposta. Os espazos e a puntuación non aparecen na grella.",
+            "property": "label"
+          },
+          {
+            "title": "Definición",
+            "description": "O que le o alumnado para descubrir a palabra.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Intentos",
-        "description": "Cantas veces pode comprobar unha persoa. 0 significa ilimitado."
+        "description": "Cantas veces pode comprobar unha persoa. 0 significa ilimitado.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Cor de realce",
-        "description": "Cor opcional para a etiqueta da cabeceira, a palabra activa e os botóns de acción."
+        "description": "Cor opcional para a etiqueta da cabeceira, a palabra activa e os botóns de acción.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Contraíble",
-        "description": "Mostrar este encrucillado como unha fila que se abre e se pecha. Abrir unha pecha as outras preguntas contraíbles do seu carón."
+        "description": "Mostrar este encrucillado como unha fila que se abre e se pecha. Abrir unha pecha as outras preguntas contraíbles do seu carón.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Comezar contraído",
-        "description": "Cando é contraíble, comeza como unha fila pechada que só mostra o título e o seu estado."
+        "description": "Cando é contraíble, comeza como unha fila pechada que só mostra o título e o seu estado.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formato de cualificación",
-        "description": "OER Schema: formato de cualificación desta avaliación (p. ex. puntos, letra, porcentaxe, completado)."
+        "description": "OER Schema: formato de cualificación desta avaliación (p. ex. puntos, letra, porcentaxe, completado).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obxectivo de aprendizaxe",
-        "description": "OER Schema: obxectivo de aprendizaxe asociado a esta avaliación."
+        "description": "OER Schema: obxectivo de aprendizaxe asociado a esta avaliación.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome do cuestionario",
-        "description": "Nome do cuestionario usado para a identificación xAPI en sistemas de analítica."
+        "description": "Nome do cuestionario usado para a identificación xAPI en sistemas de analítica.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curso",
-        "description": "OER Schema: curso ao que se destina esta avaliación."
+        "description": "OER Schema: curso ao que se destina esta avaliación.",
+        "property": "forCourse"
       }
     ]
   }

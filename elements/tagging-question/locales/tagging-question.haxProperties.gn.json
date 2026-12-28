@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Porandu",
-        "description": "Porandu puruhára ombohovái hag̃ua."
+        "description": "Porandu puruhára ombohovái hag̃ua.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Mbohovái"
+        "title": "Mbohovái",
+        "properties": [
+          {
+            "title": "Hekopete",
+            "description": "Ko mbohovái hekopetépa.",
+            "property": "correct"
+          },
+          {
+            "title": "Mbohovái",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Oñembohýiva",
-        "description": "Eresẽ ko porandu peteĩ rysýi ojeipe'a ha oñemboty ramo. Ojeipe'a vove peteĩ, oñemboty ambue porandu oñembohýiva ijykére."
+        "description": "Eresẽ ko porandu peteĩ rysýi ojeipe'a ha oñemboty ramo. Ojeipe'a vove peteĩ, oñemboty ambue porandu oñembohýiva ijykére.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Eñepyrũ mbohýipe",
-        "description": "Oñembohýiva vove, oñepyrũ rysýi tipapáva ramo ohechaukáva añoite porandu ha hembiapo."
+        "description": "Oñembohýiva vove, oñepyrũ rysýi tipapáva ramo ohechaukáva añoite porandu ha hembiapo.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Jehechakuaa reko",
-        "description": "OER Schema: jehechakuaa reko ko ñeha'ãme g̃uarã (techapyrã kyta, tai, porcentaje, ñemohu'ã)."
+        "description": "OER Schema: jehechakuaa reko ko ñeha'ãme g̃uarã (techapyrã kyta, tai, porcentaje, ñemohu'ã).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ñembo'e jehupytyrã",
-        "description": "OER Schema: ñembo'e jehupytyrã ojoajúva ko ñeha'ã ndive."
+        "description": "OER Schema: ñembo'e jehupytyrã ojoajúva ko ñeha'ã ndive.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ñeha'ã réra",
-        "description": "Ñeha'ã réra ojeporúva xAPI jeikuaarã ñehesa'ỹijo ñembohekópe."
+        "description": "Ñeha'ã réra ojeporúva xAPI jeikuaarã ñehesa'ỹijo ñembohekópe.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Mbo'esyry",
-        "description": "OER Schema: mbo'esyry ko ñeha'ã oñembosako'iha."
+        "description": "OER Schema: mbo'esyry ko ñeha'ã oñembosako'iha.",
+        "property": "forCourse"
       }
     ]
   }

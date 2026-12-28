@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titolo",
-        "description": "La instrukcio montrata en la kapo, ekzemple: Kongruigu la terminon kun ĝia tasko."
+        "description": "La instrukcio montrata en la kapo, ekzemple: Kongruigu la terminon kun ĝia tasko.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Paroj",
-        "description": "Ĉiu paro estas du kartoj, kiuj apartenas kune, kutime termino kaj ĝia signifo. Flanko bezonas tekston, bildon aŭ ambaŭ."
+        "description": "Ĉiu paro estas du kartoj, kiuj apartenas kune, kutime termino kaj ĝia signifo. Flanko bezonas tekston, bildon aŭ ambaŭ.",
+        "properties": [
+          {
+            "title": "Teksto de la unua karto",
+            "description": "Ekzemple la termino.",
+            "property": "a"
+          },
+          {
+            "title": "Bildo de la unua karto",
+            "description": "Nedeviga malgranda bildo.",
+            "property": "aImage"
+          },
+          {
+            "title": "Priskribo de la bildo de la unua karto",
+            "description": "Alternativa teksto por la bildo. Necesa, kiam la karto ne havas tekston.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Teksto de la dua karto",
+            "description": "Ekzemple la signifo.",
+            "property": "b"
+          },
+          {
+            "title": "Bildo de la dua karto",
+            "description": "Nedeviga malgranda bildo.",
+            "property": "bImage"
+          },
+          {
+            "title": "Priskribo de la bildo de la dua karto",
+            "description": "Alternativa teksto por la bildo. Necesa, kiam la karto ne havas tekston.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Akcenta koloro",
-        "description": "Nedeviga koloro por la kapa ĉipo, la kartaj dorsoj kaj la butono."
+        "description": "Nedeviga koloro por la kapa ĉipo, la kartaj dorsoj kaj la butono.",
+        "property": "accentColor"
       }
     ]
   }

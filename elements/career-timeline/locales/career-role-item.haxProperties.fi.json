@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Otsikko"
+        "title": "Otsikko",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Aloituspäivä"
+        "title": "Aloituspäivä",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Päättymispäivä (valinnainen)"
+        "title": "Päättymispäivä (valinnainen)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Liittyvät taidot",
-        "description": "Aloita taitojen lisääminen valitsemalla +-painike"
+        "description": "Aloita taitojen lisääminen valitsemalla +-painike",
+        "properties": [
+          {
+            "title": "Taito",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

@@ -59,8 +59,20 @@
   "showFewer": "显示更少",
   "comingSoon": "即将推出",
   "thresholds": "阈值",
-  "thresholdsTitle": "阈值目前是固定的。",
+  "thresholdsTitle": "过长、过少或过旧的判定标准",
   "thresholdsInUse": "大段文字指每个标题下超过 {perHeading} 段；长页面指有 {longPage} 段或以上；内容单薄的页面指少于 {thinWords} 个字词。",
   "thresholdsBody": "以后可以按站点进行调整。",
-  "noWeeks": "没有以周命名的章节。"
+  "noWeeks": "没有以周命名的章节。",
+  "needsServer": "需要服务器",
+  "changeThresholds": "更改",
+  "perHeadingLabel": "每个标题下的段落数",
+  "perHeadingHelp": "超过此数就成了密密麻麻的文字墙",
+  "longPageLabel": "长页面的段落数",
+  "longPageHelp": "达到或超过此数",
+  "thinLabel": "内容单薄页面的字数",
+  "thinHelp": "少于此数",
+  "oldLabel": "页面多少年后算旧",
+  "oldHelp": "用于“时效性”",
+  "veryOldLabel": "页面多少年后算很旧",
+  "veryOldHelp": "不能早于“旧”的年限"
 }

@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "ชื่อไทม์ไลน์",
-        "description": "ชื่อเรื่องของไทม์ไลน์"
+        "description": "ชื่อเรื่องของไทม์ไลน์",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "คำอธิบายไทม์ไลน์",
-        "description": "ข้อความอธิบายไทม์ไลน์ (ไม่บังคับ)"
+        "description": "ข้อความอธิบายไทม์ไลน์ (ไม่บังคับ)",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "เหตุการณ์ในไทม์ไลน์",
-        "description": "เหตุการณ์ในไทม์ไลน์"
+        "description": "เหตุการณ์ในไทม์ไลน์",
+        "properties": [
+          {
+            "title": "หัวข้อเหตุการณ์",
+            "description": "หัวข้อของเหตุการณ์",
+            "property": "heading"
+          },
+          {
+            "title": "รายละเอียดเหตุการณ์",
+            "description": "เนื้อความที่มีรายละเอียดของเหตุการณ์",
+            "property": "details"
+          },
+          {
+            "title": "รูปภาพเหตุการณ์",
+            "description": "พาธของรูปภาพ",
+            "property": "imagesrc"
+          },
+          {
+            "title": "ข้อความ alt ของรูปภาพเหตุการณ์",
+            "description": "ข้อความ alt ของรูปภาพ (เพื่อการเข้าถึง)",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "สีเน้น",
-        "description": "สีเน้นเสริม"
+        "description": "สีเน้นเสริม",
+        "property": "accentColor"
       }
     ]
   }

@@ -63,5 +63,10 @@
   "comingSoon": "即将推出",
   "trendsTitle": "趋势",
   "trendsBody": "字词和页面随时间的变化，以及自上次扫描以来的更改。",
-  "byTopPageHint": "大纲顶层的页面及其下的所有内容"
+  "byTopPageHint": "大纲顶层的页面及其下的所有内容",
+  "needsServer": "需要服务器",
+  "trendsHint": "每天一次的全站扫描之间的变化",
+  "measurePages": "页面",
+  "measureWords": "单词",
+  "measureParagraphs": "段落"
 }

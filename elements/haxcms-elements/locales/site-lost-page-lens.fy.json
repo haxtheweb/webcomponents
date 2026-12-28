@@ -13,5 +13,10 @@
   "sendHelpSite": "Iepenet in nij probleem yn de repository fan dizze side. Do kinst it neisjen foardat it ferstjoerd wurdt.",
   "sendHelpHax": "Iepenet in nij probleem yn haxtheweb/issues. Do kinst it neisjen foardat it ferstjoerd wurdt.",
   "already": "Al meld?",
-  "picked": "Keazen: {what}"
+  "picked": "Keazen: {what}",
+  "move": "Dit paniel ferpleatse",
+  "moveHelp": "Slepe om te ferpleatsen. De pylktoetsen ferpleatse it ek; Home set it werom.",
+  "collapse": "Dit paniel ynklappe",
+  "expand": "Dit paniel útklappe",
+  "lensesOff": "De linzen steane út, dus de side wurket lykas gewoanlik. Set de linzen oan om dielen fan de side te kiezen."
 }

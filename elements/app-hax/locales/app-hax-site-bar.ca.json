@@ -56,5 +56,7 @@
   "siteArchived": "Lloc arxivat: {title}",
   "restoreSiteTitle": "Voleu restaurar {title}?",
   "restoreSiteMessage": "{title} torna als vostres llocs actius.",
-  "restoreSiteConfirm": "Restaura el lloc"
+  "restoreSiteConfirm": "Restaura el lloc",
+  "changeAddress": "Canvia l'adreça",
+  "siteAddressChanged": "Adreça canviada: {title}"
 }

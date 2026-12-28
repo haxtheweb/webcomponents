@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Слика",
-        "description": "Додајте слика на препораката."
+        "description": "Додајте слика на препораката.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Цело име",
-        "description": "Име на лицето што ја дава препораката."
+        "description": "Име на лицето што ја дава препораката.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Позиција или работно место",
-        "description": "Позиција или работно место на лицето."
+        "description": "Позиција или работно место на лицето.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Цитат",
-        "description": "Цитат од авторот на препораката."
+        "description": "Цитат од авторот на препораката.",
+        "slot": ""
+      },
+      {
+        "title": "Ѕвезди",
+        "description": "Ѕвездите што ги дала личноста, од 1 до 5. Оставете празно ако нема.",
+        "property": "rating"
+      },
+      {
+        "title": "Од каде потекнува",
+        "description": "Сајтот или весникот од кој е цитатот.",
+        "property": "source"
+      },
+      {
+        "title": "Врска до оригиналот",
+        "description": "Адресата на цитатот каде што првпат бил објавен.",
+        "property": "link"
       }
     ]
   }

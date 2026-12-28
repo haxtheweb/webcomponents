@@ -8,5 +8,18 @@
   "search": "Cuardaigh",
   "toggleDarkMode": "Scoránaigh mód dorcha",
   "pageNavigation": "Nascleanúint leathanaigh",
-  "lastUpdated": "Nuashonraithe go deireanach"
+  "lastUpdated": "Nuashonraithe go deireanach",
+  "viewFullPhoto": "Féach ar an ngrianghraf iomlán",
+  "moreFrom": "Tuilleadh ó {title}",
+  "filterLinks": "Scag naisc",
+  "noMatches": "Níl aon nasc ag teacht leis.",
+  "slideLeft": "Sleamhnán roimhe seo",
+  "slideRight": "An chéad sleamhnán eile",
+  "slideUp": "Leibhéal suas",
+  "slideDown": "Leibhéal síos",
+  "slideCount": "Sleamhnán {at} as {of}",
+  "linkedFrom": "Nasctha ó",
+  "linksTo": "Nascann le",
+  "noLinks": "Dada fós.",
+  "connections": "Naisc"
 }

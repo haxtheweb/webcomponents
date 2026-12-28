@@ -56,5 +56,7 @@
   "siteArchived": "Na-archive ang site: {title}",
   "restoreSiteTitle": "I-restore ang {title}?",
   "restoreSiteMessage": "Babalik ang {title} sa iyong mga aktibong site.",
-  "restoreSiteConfirm": "I-restore ang site"
+  "restoreSiteConfirm": "I-restore ang site",
+  "changeAddress": "Palitan ang address",
+  "siteAddressChanged": "Napalitan ang address: {title}"
 }

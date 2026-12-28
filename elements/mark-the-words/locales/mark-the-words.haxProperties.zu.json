@@ -6,52 +6,71 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Umbuzo",
-        "description": "Umbuzo abasebenzisi okufanele bawuphendule."
+        "description": "Umbuzo abasebenzisi okufanele bawuphendule.",
+        "property": "question"
       },
       {
-        "property": "statement",
         "title": "Isitatimende",
-        "description": "Isitatimende esizoguqulwa sibe ukusebenzisana kokumaka amagama."
+        "description": "Isitatimende esizoguqulwa sibe ukusebenzisana kokumaka amagama.",
+        "property": "statement"
       },
       {
-        "property": "answers",
-        "title": "Izimpendulo"
+        "title": "Izimpendulo",
+        "properties": [
+          {
+            "title": "Kuqondile",
+            "description": "Ingabe lokhu kuqondile",
+            "property": "correct"
+          },
+          {
+            "title": "Impendulo",
+            "property": "label"
+          },
+          {
+            "title": "Impendulo yokubuyekeza, ikhethiwe",
+            "property": "selectedFeedback"
+          },
+          {
+            "title": "Impendulo yokubuyekeza, ayikhethiwe",
+            "property": "unselectedFeedback"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Iyagoqeka",
-        "description": "Bonisa lombuzo njengomugqa ovulekayo futhi uvaleke. Ukuvula owodwa kuvala eminye imibuzo egoqekayo eduze kwawo."
+        "description": "Bonisa lombuzo njengomugqa ovulekayo futhi uvaleke. Ukuvula owodwa kuvala eminye imibuzo egoqekayo eduze kwawo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qala igoqiwe",
-        "description": "Uma igoqeka, qala njengomugqa ovaliwe obonisa umbuzo nesimo sawo kuphela."
+        "description": "Uma igoqeka, qala njengomugqa ovaliwe obonisa umbuzo nesimo sawo kuphela.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Ifomethi yokumaka",
-        "description": "OER Schema: ifomethi yokumaka yalokhu kuhlola (isb. amaphuzu, uhlamvu, iphesenti, ukuphothula)."
+        "description": "OER Schema: ifomethi yokumaka yalokhu kuhlola (isb. amaphuzu, uhlamvu, iphesenti, ukuphothula).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Inhloso yokufunda",
-        "description": "OER Schema: inhloso yokufunda ehlobene nalokhu kuhlola."
+        "description": "OER Schema: inhloso yokufunda ehlobene nalokhu kuhlola.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Igama lemibuzo",
-        "description": "Igama lemibuzo elidluliselwayo ukuze lisetshenziswe ezindaweni eziqhutshwa yi-xAPI ukuhlonza le nto"
+        "description": "Igama lemibuzo elidluliselwayo ukuze lisetshenziswe ezindaweni eziqhutshwa yi-xAPI ukuhlonza le nto",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Isifundo",
-        "description": "OER Schema: isifundo lokhu kuhlola okuhloselwe sona."
+        "description": "OER Schema: isifundo lokhu kuhlola okuhloselwe sona.",
+        "property": "forCourse"
       }
     ]
   }

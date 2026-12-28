@@ -1,0 +1,9 @@
+{
+  "save": "Salvează",
+  "saving": "Se salvează…",
+  "useDefaults": "Folosește valorile implicite",
+  "saved": "Salvat",
+  "saveFailed": "Aceste setări nu au putut fi salvate.",
+  "wholeNumber": "{label}: un număr întreg de la {min} la {max}",
+  "daysOption": "{n} zile"
+}

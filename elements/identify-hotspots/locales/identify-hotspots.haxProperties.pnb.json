@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "تصویر",
-        "description": "اوہ تصویر جیہدے وچ سکھن والے لبھدے نیں۔"
+        "description": "اوہ تصویر جیہدے وچ سکھن والے لبھدے نیں۔",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "متبادل ٹیکسٹ",
-        "description": "اوہناں لوکاں لئی تصویر دا بیان جیہڑے ایہنوں نہیں ویکھ سکدے۔ ایہہ کدی سرناویں دے طور تے نہیں وکھدا۔"
+        "description": "اوہناں لوکاں لئی تصویر دا بیان جیہڑے ایہنوں نہیں ویکھ سکدے۔ ایہہ کدی سرناویں دے طور تے نہیں وکھدا۔",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "سرناواں",
-        "description": "تصویر دے اتے وکھن والا نکا سرناواں۔"
+        "description": "تصویر دے اتے وکھن والا نکا سرناواں۔",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "سوال",
-        "description": "سکھن والیاں نوں تصویر وچ کیہ لبھن لئی کہیا جاندا اے۔"
+        "description": "سکھن والیاں نوں تصویر وچ کیہ لبھن لئی کہیا جاندا اے۔",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "جواب",
-        "description": "ہر جواب تصویر تے اک ناں والا انڈاکار اے۔ تھاں تے سائز تصویر دے فیصد نیں، اوہدے اتلے کھبے کونے توں ناپے۔ ایڈٹنگ ویلے، ہر جواب دا خاکہ تصویر تے وکھدا اے۔"
+        "description": "ہر جواب تصویر تے اک ناں والا انڈاکار اے۔ تھاں تے سائز تصویر دے فیصد نیں، اوہدے اتلے کھبے کونے توں ناپے۔ ایڈٹنگ ویلے، ہر جواب دا خاکہ تصویر تے وکھدا اے۔",
+        "properties": [
+          {
+            "title": "ناں",
+            "description": "جدوں سکھن والا ایہہ حصہ لبھدا یا چندا اے تے اعلان ہوندا اے۔",
+            "property": "label"
+          },
+          {
+            "title": "کھبا (%)",
+            "description": "حصے دا کھبا کنارا۔",
+            "property": "x"
+          },
+          {
+            "title": "اُتلا (%)",
+            "description": "حصے دا اُتلا کنارا۔",
+            "property": "y"
+          },
+          {
+            "title": "چوڑائی (%)",
+            "description": "حصہ کنا چوڑا اے۔",
+            "property": "width"
+          },
+          {
+            "title": "اُچائی (%)",
+            "description": "حصہ کنا اُچا اے۔",
+            "property": "height"
+          },
+          {
+            "title": "لبھن والا ہاٹ سپاٹ",
+            "description": "چالو: سکھن والیاں نوں ایہہ حصہ لبھنا پیندا اے۔ بند: ناں والا دھوکا جیہڑا غلطی گنیا جاندا اے۔",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "کوششاں",
-        "description": "سکھن والا کنی واری کوشش کر سکدا اے۔ 0 دا مطلب بے حد۔"
+        "description": "سکھن والا کنی واری کوشش کر سکدا اے۔ 0 دا مطلب بے حد۔",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "اجازت والیاں کھنجاں",
-        "description": "کنیاں کھنجاں کوشش مکاندیاں نیں۔ 0 دا مطلب بے حد، تے سکھن والیاں نوں مکاؤ بٹن ملدا اے۔"
+        "description": "کنیاں کھنجاں کوشش مکاندیاں نیں۔ 0 دا مطلب بے حد، تے سکھن والیاں نوں مکاؤ بٹن ملدا اے۔",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "سمیٹن جوگ",
-        "description": "ایس سوال نوں کھلن تے بند ہون والی قطار دے طور تے وکھاؤ۔ اک کھولن تے نال دے ہور سمیٹن جوگ سوال بند ہو جاندے نیں۔"
+        "description": "ایس سوال نوں کھلن تے بند ہون والی قطار دے طور تے وکھاؤ۔ اک کھولن تے نال دے ہور سمیٹن جوگ سوال بند ہو جاندے نیں۔",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "سمیٹیا شروع کرو",
-        "description": "سمیٹن جوگ ہون تے، بند قطار دے طور تے شروع کرو جیہڑی صرف سوال تے اوہدی حالت وکھاندی اے۔"
+        "description": "سمیٹن جوگ ہون تے، بند قطار دے طور تے شروع کرو جیہڑی صرف سوال تے اوہدی حالت وکھاندی اے۔",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "گریڈنگ فارمیٹ",
-        "description": "OER Schema: ایس جانچ لئی گریڈنگ فارمیٹ (جیویں نمبر، اکھر، فیصد، مکمل ہونا)۔"
+        "description": "OER Schema: ایس جانچ لئی گریڈنگ فارمیٹ (جیویں نمبر، اکھر، فیصد، مکمل ہونا)۔",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "سکھن دا مقصد",
-        "description": "OER Schema: ایس جانچ نال جڑیا سکھن دا مقصد۔"
+        "description": "OER Schema: ایس جانچ نال جڑیا سکھن دا مقصد۔",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "کوئز دا ناں",
-        "description": "xAPI والے ماحولاں وچ ایس آئٹم دی پچھان لئی دتا کوئز ناں"
+        "description": "xAPI والے ماحولاں وچ ایس آئٹم دی پچھان لئی دتا کوئز ناں",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: اوہ کورس جیہدے لئی ایہہ جانچ اے۔"
+        "description": "OER Schema: اوہ کورس جیہدے لئی ایہہ جانچ اے۔",
+        "property": "forCourse"
       }
     ]
   }

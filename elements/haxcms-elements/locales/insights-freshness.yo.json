@@ -87,5 +87,13 @@
   "remindersText": "Àwọn ìránnilétí fún àwọn ojú-ìwé tí a kò fọwọ́ kàn ní ọjọ́ {days}.",
   "remindersTextYear": "Àwọn ìránnilétí fún àwọn ojú-ìwé tí a kò fọwọ́ kàn ní ọdún kan.",
   "timelineDatesHint": "Láti ìgbà tí a ṣe ojú-ìwé kọ̀ọ̀kan àti ìgbà tí a yí i padà kẹ́yìn",
-  "noDatedChanges": "Kò tíì sí àyípadà oní-déètì"
+  "noDatedChanges": "Kò tíì sí àyípadà oní-déètì",
+  "needsServer": "Ó nílò olùpèsè",
+  "remindersHelp": "Agogo lórí tábìlì iṣẹ́ rẹ máa ń sọ fún ọ nígbà tí a kò bá fi àwọn ojú-ìwé tí a ṣàtẹ̀jáde pamọ́ fún ìgbà tó pẹ́ tó báyìí.",
+  "remindLabel": "Rán mi létí nípa àwọn ojú-ìwé tí a kò fi pamọ́ fún",
+  "remindOff": "Láéláé kọ́",
+  "remind90": "Oṣù 3",
+  "remind180": "Oṣù 6",
+  "remind365": "Ọdún kan",
+  "remind730": "Ọdún 2"
 }

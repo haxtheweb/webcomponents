@@ -56,8 +56,19 @@
   "folderFlagged": "Revisar",
   "folderFlaggedLabel": "páginas fuera de una carpeta con nombre",
   "noFolders": "Todavía no hay páginas que agrupar.",
-  "laterTitle": "Más adelante, con un proveedor de estadísticas en el servidor",
-  "laterHistory": "Resultados guardados e historial",
-  "laterSchedule": "Nuevos análisis programados",
-  "laterCli": "El mismo informe desde la línea de comandos"
+  "laterTitle": "Más adelante",
+  "laterHistory": "Análisis anteriores",
+  "laterSchedule": "Volver a analizar automáticamente",
+  "laterCli": "El mismo informe desde la línea de comandos",
+  "needsServer": "Requiere un servidor",
+  "pastScans": "Análisis anteriores",
+  "pastScansHint": "Los totales de cada análisis de todo el sitio, uno al día",
+  "measureScore": "Salud del sitio",
+  "measureFix": "Revisión de páginas: por corregir",
+  "rescanLabel": "Volver a analizar",
+  "rescanHelp": "Se ejecuta en segundo plano cuando alguien abre este sitio para editarlo y el último análisis tiene esta antigüedad.",
+  "rescanOff": "Solo cuando lo pida",
+  "rescanDay": "Después de un día",
+  "rescanWeek": "Después de una semana",
+  "rescanMonth": "Después de 30 días"
 }

@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Àtòjọ owó",
+    "description": "Àwọn nǹkan àti iye owó wọn, tí a tò bí àtòjọ oúnjẹ tí a tẹ̀."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Àkọlé",
+        "description": "Orúkọ apá àtòjọ yìí, bíi Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Ìlà lábẹ́ àkọlé",
+        "description": "Ohun tí ó jẹ́ òótọ́ nípa gbogbo ohun inú rẹ̀, bíi Gbogbo pizza jẹ́ íǹṣì 14.",
+        "property": "intro"
+      },
+      {
+        "title": "Àwọn ọ̀wọ̀n",
+        "description": "Ọ̀wọ̀n méjì lórí ojú-ìbòjú fífẹ̀.",
+        "options": {
+          "1": "Ọ̀kan",
+          "2": "Méjì"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

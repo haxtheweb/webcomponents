@@ -87,5 +87,13 @@
   "remindersText": "Påminnelser for sider som ikke er rørt på {days} dager.",
   "remindersTextYear": "Påminnelser for sider som ikke er rørt på et år.",
   "timelineDatesHint": "Fra når hver side ble laget og sist endret",
-  "noDatedChanges": "Ingen daterte endringer ennå"
+  "noDatedChanges": "Ingen daterte endringer ennå",
+  "needsServer": "Krever en server",
+  "remindersHelp": "Bjellen på arbeidsbenken sier fra når publiserte sider ikke er lagret på så lenge.",
+  "remindLabel": "Minn meg på sider som ikke er lagret på",
+  "remindOff": "Aldri",
+  "remind90": "3 måneder",
+  "remind180": "6 måneder",
+  "remind365": "Ett år",
+  "remind730": "2 år"
 }

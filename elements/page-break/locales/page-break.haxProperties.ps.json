@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "سرلیک",
-        "description": "هغه سرلیک چې په تیم او لومړي سرلیک کې ښودل کېږي."
+        "description": "هغه سرلیک چې په تیم او لومړي سرلیک کې ښودل کېږي.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "ډول",
         "description": "د پاڼې د لیدنیز شرایطو لیبل.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "څېړنه",
           "watch": "کتل",
           "write": "لیکل"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "ټګونه",
-        "description": "د کامې په واسطه جلا شوو ټګونو لېست."
+        "description": "د کامې په واسطه جلا شوو ټګونو لېست.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "د لینک URL",
-        "description": "د بیا لارښوونې URL چې د پاڼې د منځپانګې پر ځای ښودل کېږي."
+        "description": "د بیا لارښوونې URL چې د پاڼې د منځپانګې پر ځای ښودل کېږي.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "د لینک هدف",
         "description": "لینکونه په همدې کړکۍ یا نوې کړکۍ کې پرانیزئ.",
         "options": {
           "_self": "همدا کړکۍ",
           "_blank": "نوې کړکۍ"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "خپور شوی",
-        "description": "لیدونکي یوازې خپرې شوې پاڼې ویني. د خپرېدو لغوه کول دا پاڼه او تر دې لاندې ټولې پاڼې له لیدونکو پټوي، په مینوګانو کې هم؛ ننوتلي سمونګر یې لا هم ویني."
+        "description": "لیدونکي یوازې خپرې شوې پاڼې ویني. د خپرېدو لغوه کول دا پاڼه او تر دې لاندې ټولې پاڼې له لیدونکو پټوي، په مینوګانو کې هم؛ ننوتلي سمونګر یې لا هم ویني.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "په مېنو کې پټ کړئ",
-        "description": "دا پاڼه له مېنوګانو او نېویګېشن څخه بهر وساتئ. د ناخپرولو برعکس، پاڼه عامه پاتې کېږي او هر هغه چا ته پرانیستل کېږي چې URL یې لري."
+        "description": "دا پاڼه له مېنوګانو او نېویګېشن څخه بهر وساتئ. د ناخپرولو برعکس، پاڼه عامه پاتې کېږي او هر هغه چا ته پرانیستل کېږي چې URL یې لري.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "پاڼه قلف کړئ",
-        "description": "تر هغه چې قلف خلاص نه شي، د دې پاڼې بدلونونه (منځپانګه، د خپرېدو حالت، ړنګول) بندوي. دا نه بدلوي چې څوک یې لیدلی شي."
+        "description": "تر هغه چې قلف خلاص نه شي، د دې پاڼې بدلونونه (منځپانګه، د خپرېدو حالت، ړنګول) بندوي. دا نه بدلوي چې څوک یې لیدلی شي.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "اتومات سلګ بدل کړئ",
-        "description": "سلګ د سرلیک یا مور پاڼې پر بنسټ له اتوماتو تازه کېدو قلف کړئ."
+        "description": "سلګ د سرلیک یا مور پاڼې پر بنسټ له اتوماتو تازه کېدو قلف کړئ.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "لار",
-        "description": "د دې پاڼې URL سلګ."
+        "description": "د دې پاڼې URL سلګ.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "تشریح",
-        "description": "هغه تشریح چې په ټولګو او د لټون انجن غوره کولو (SEO) کې کارول کېږي."
+        "description": "هغه تشریح چې په ټولګو او د لټون انجن غوره کولو (SEO) کې کارول کېږي.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "رسنۍ",
-        "description": "هغه رسنۍ چې د پاڼې استازیتوب کوي، په ځینو تیمونو او لیدونو کې کارول کېږي."
+        "description": "هغه رسنۍ چې د پاڼې استازیتوب کوي، په ځینو تیمونو او لیدونو کې کارول کېږي.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "د پاڼې سرلیک پټ کړئ",
-        "description": "د پاڼې سرلیک په ډیفالټ ډول ښکاري. کله چې پاڼه په خپل سرټکي، لکه هیرو، پیلېږي، پټ یې کړئ."
-      },
-      {
-        "property": "icon",
-        "title": "آیکون",
-        "description": "په سایټ کې له دې پاڼې سره تړلی آیکون."
-      },
-      {
-        "property": "accentColor",
-        "title": "د ټینګار رنګ",
-        "description": "په سایټ کې له دې پاڼې سره تړلی رنګ."
-      },
-      {
-        "property": "noderefs",
-        "title": "اړوند منځپانګه",
-        "description": "له دې پاڼې سره اړوند پاڼې."
-      },
-      {
-        "property": "parent",
-        "title": "مور پاڼه",
-        "description": "د مور پاڼې لار."
-      },
-      {
-        "property": "imageFraming",
         "title": "د بینر چوکاټ",
-        "description": "رسنۍ څنګه د موضوع په بینر کې په هره سکرین اندازه کې ځای نیسي، په هغو موضوعګانو کې چې دا د بینر په توګه ښيي."
+        "description": "رسنۍ څنګه د موضوع په بینر کې په هره سکرین اندازه کې ځای نیسي، په هغو موضوعګانو کې چې دا د بینر په توګه ښيي.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "د پاڼې سرلیک پټ کړئ",
+        "description": "د پاڼې سرلیک په ډیفالټ ډول ښکاري. کله چې پاڼه په خپل سرټکي، لکه هیرو، پیلېږي، پټ یې کړئ.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "آیکون",
+        "description": "په سایټ کې له دې پاڼې سره تړلی آیکون.",
+        "property": "icon"
+      },
+      {
+        "title": "د ټینګار رنګ",
+        "description": "په سایټ کې له دې پاڼې سره تړلی رنګ.",
+        "property": "accentColor"
+      },
+      {
+        "title": "اړوند منځپانګه",
+        "description": "له دې پاڼې سره اړوند پاڼې.",
+        "properties": [
+          {
+            "title": "پاڼه",
+            "description": "اړونده پاڼه.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "د موجودیت ډول",
         "description": "که بل څه نه وي ټاکل شوي، پاڼه به وي.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "طبقه بندي",
           "taxonomyTerm": "د طبقه بندۍ اصطلاح",
           "region": "سیمه"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "د پاڼې تیم",
-        "description": "یوازې د دې پاڼې لپاره تیم بدل کړئ."
+        "description": "یوازې د دې پاڼې لپاره تیم بدل کړئ.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "لیکوال",
-        "description": "د هغه وروستي کس کارن نوم چې دا پاڼه یې بدله کړې."
-      },
-      {
-        "property": "description",
-        "title": "تشریح",
-        "description": "هغه تشریح چې په ټولګو او د لټون انجن اصلاح (SEO) کې کارول کېږي."
-      },
-      {
-        "property": "icon",
-        "title": "آیکن",
-        "description": "هغه آیکن چې په سایټ کې له دې پاڼې سره تړلی دی."
-      },
-      {
-        "property": "accentColor",
-        "title": "تاکیدي رنګ",
-        "description": "هغه رنګ چې په سایټ کې له دې پاڼې سره تړلی دی."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "په مینو کې پټ",
-        "description": "دا پاڼه له مینوګانو پټه کړئ خو URL یې وساتئ."
-      },
-      {
-        "property": "order",
-        "title": "ترتیب",
-        "description": "د خور پاڼو په پرتله ترتیب."
+        "description": "د هغه وروستي کس کارن نوم چې دا پاڼه یې بدله کړې.",
+        "property": "author"
       }
     ]
   }

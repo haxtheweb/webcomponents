@@ -2,6 +2,7 @@
   "keyNumbers": "Nøkkeltall",
   "flow": "Flyt",
   "flowNote": "av de fem delene, på tvers av {n} leksjoner",
+  "flowNoteOne": "av de fem delene, i 1 leksjon",
   "cadences": "Leksjoner som avsluttes",
   "cadencesNote": "slutter med en autentisk kadens",
   "rests": "Pauser",

@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "La descarga del sitio se detuvo",
   "jobProgress": "{title}: progreso",
   "nothingShownHidden": "Nada requiere tu atención ({count} ocultos)",
-  "onlyNews": "Nada requiere tu atención. Nuevo en Novedades: {count}"
+  "onlyNews": "Nada requiere tu atención. Nuevo en Novedades: {count}",
+  "stalePages": "{count} páginas sin guardar desde hace {days} días",
+  "stalePagesOne": "1 página sin guardar desde hace {days} días",
+  "brokenLinks": "{count} enlaces externos dejaron de funcionar",
+  "brokenLinksOne": "1 enlace externo dejó de funcionar"
 }

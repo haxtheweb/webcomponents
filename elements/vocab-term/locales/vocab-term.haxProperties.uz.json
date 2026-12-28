@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Atama",
-        "description": "O‘quvchilar ta’rifini ko‘rish uchun bosadigan so‘z yoki ibora."
+        "description": "O‘quvchilar ta’rifini ko‘rish uchun bosadigan so‘z yoki ibora.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Taʼrif",
-        "description": "Atama bosilganda koʻrsatiladigan taʼrif."
+        "description": "Atama bosilganda koʻrsatiladigan taʼrif.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Qalqib chiquvchi oyna",
-        "description": "Taʼrifni matn ichida emas, qalqib chiquvchi oynada koʻrsatish."
+        "description": "Taʼrifni matn ichida emas, qalqib chiquvchi oynada koʻrsatish.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Havolalar",
-        "description": "Ushbu atama bilan bogʻliq qoʻshimcha havolalar roʻyxati."
+        "description": "Ushbu atama bilan bogʻliq qoʻshimcha havolalar roʻyxati.",
+        "properties": [
+          {
+            "title": "Havola sarlavhasi",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

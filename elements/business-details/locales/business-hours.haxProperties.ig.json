@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Awa azụmahịa",
+    "description": "Ma emepere ugbu a, na izu ahụ. Na-eso ngọngọ Nkọwa azụmahịa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Isiokwu",
+        "description": "A na-egosi ya n'elu awa ọrụ.",
+        "property": "heading"
+      },
+      {
+        "title": "Naanị emepere ma ọ bụ emechiri ugbu a",
+        "description": "Hapụ izu ahụ.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

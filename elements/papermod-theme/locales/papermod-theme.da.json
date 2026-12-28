@@ -8,5 +8,18 @@
   "search": "Søg",
   "toggleDarkMode": "Slå mørk tilstand til/fra",
   "pageNavigation": "Sidenavigation",
-  "lastUpdated": "Senest opdateret"
+  "lastUpdated": "Senest opdateret",
+  "viewFullPhoto": "Se hele billedet",
+  "moreFrom": "Mere fra {title}",
+  "filterLinks": "Filtrer links",
+  "noMatches": "Ingen links matcher.",
+  "slideLeft": "Forrige dias",
+  "slideRight": "Næste dias",
+  "slideUp": "Et niveau op",
+  "slideDown": "Et niveau ned",
+  "slideCount": "Dias {at} af {of}",
+  "linkedFrom": "Linket fra",
+  "linksTo": "Linker til",
+  "noLinks": "Intet endnu.",
+  "connections": "Forbindelser"
 }

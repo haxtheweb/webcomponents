@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Kysymys",
-        "description": "Kysymyksen otsikko."
+        "description": "Kysymyksen otsikko.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Asettelu",
         "description": "Luettelo: vastaukset pinottuina riveihin. Kuvakortit: rivittyvä korttirivi, jokaisessa oma kuva sekä siirrä aiemmaksi / myöhemmäksi -painikkeet.",
         "options": {
           "": "Luettelo",
           "cards": "Kuvakortit"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Vastaukset",
-        "description": "Vastausten järjestys määrittää oikean järjestyksen."
+        "description": "Vastausten järjestys määrittää oikean järjestyksen.",
+        "properties": [
+          {
+            "title": "Vastaus",
+            "property": "label"
+          },
+          {
+            "title": "Kuva",
+            "description": "Tämän vastauksen yhteydessä näytettävä kuva.",
+            "property": "image"
+          },
+          {
+            "title": "Kuvan alt-teksti",
+            "description": "Kuvan vaihtoehtoinen teksti.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Kutistettava",
-        "description": "Näytä tämä kysymys rivinä, joka avautuu ja sulkeutuu. Yhden avaaminen sulkee viereiset muut kutistettavat kysymykset."
+        "description": "Näytä tämä kysymys rivinä, joka avautuu ja sulkeutuu. Yhden avaaminen sulkee viereiset muut kutistettavat kysymykset.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Aloita kutistettuna",
-        "description": "Kun kutistettava, kysymys alkaa suljettuna rivinä, jossa näkyy vain kysymys ja sen tila."
+        "description": "Kun kutistettava, kysymys alkaa suljettuna rivinä, jossa näkyy vain kysymys ja sen tila.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Arvostelumuoto",
-        "description": "OER Schema: tämän arvioinnin arvostelumuoto (esim. pisteet, kirjain, prosentti, suoritus)."
+        "description": "OER Schema: tämän arvioinnin arvostelumuoto (esim. pisteet, kirjain, prosentti, suoritus).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Oppimistavoite",
-        "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite."
+        "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tietovisan nimi",
-        "description": "Tietovisan nimi, jota käytetään xAPI-tunnistukseen analytiikkajärjestelmissä."
+        "description": "Tietovisan nimi, jota käytetään xAPI-tunnistukseen analytiikkajärjestelmissä.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurssi",
-        "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu."
+        "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu.",
+        "property": "forCourse"
       }
     ]
   }

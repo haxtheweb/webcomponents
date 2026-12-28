@@ -13,5 +13,10 @@
   "sendHelpSite": "Mbukak issue anyar ing repositori situs iki. Kowe bisa mriksa sadurunge dikirim.",
   "sendHelpHax": "Mbukak issue anyar ing haxtheweb/issues. Kowe bisa mriksa sadurunge dikirim.",
   "already": "Wis dilaporake?",
-  "picked": "Dipilih: {what}"
+  "picked": "Dipilih: {what}",
+  "move": "Pindhahake panel iki",
+  "moveHelp": "Seret kanggo mindhah. Tombol panah uga bisa mindhah; Home mbalekake.",
+  "collapse": "Ciyutake panel iki",
+  "expand": "Jembarake panel iki",
+  "lensesOff": "Lensa mati, mula kaca mlaku kaya biasane. Uripake lensa kanggo milih perangan kaca."
 }

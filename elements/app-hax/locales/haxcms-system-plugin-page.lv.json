@@ -36,5 +36,9 @@
   "close": "Aizvērt",
   "levelInfo": "Informācija",
   "levelWarn": "Brīdinājums",
-  "levelError": "Kļūda"
+  "levelError": "Kļūda",
+  "leaveTitle": "Vai iziet, nesaglabājot izmaiņas?",
+  "leaveText": "Šajā ekrānā veiktās izmaiņas nav saglabātas.",
+  "stay": "Palikt",
+  "discardAndLeave": "Atmest izmaiņas"
 }

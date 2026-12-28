@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Slag av inntaki",
         "description": "Hvussu næmingurin sigur frá, hvussu tað gongur. Bæði nýta eina skala frá 0 til 4 (karakter: F=0, D=1, C=2, B=3, A=4; lyndi: sera lágt=0 til frálíkt=4).",
         "options": {
           "grade": "Bókstavakarakter",
           "mood": "Lyndi"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Spurningur",
-        "description": "Spurningur til næmingin. Lat standa tómt fyri at brúka ásetta virðið fyri slagið av inntaki."
+        "description": "Spurningur til næmingin. Lat standa tómt fyri at brúka ásetta virðið fyri slagið av inntaki.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Tøkk",
-        "description": "Afturmelding, sum verður víst fyri eitt øki av svarum. Fyrsta økið, sum svarar til, verður brúkt."
+        "description": "Afturmelding, sum verður víst fyri eitt øki av svarum. Fyrsta økið, sum svarar til, verður brúkt.",
+        "properties": [
+          {
+            "title": "Minsta virði",
+            "description": "Lægsta svar (0 til 4), sum henda ábendingin er galdandi fyri. Lat standa tómt fyri einki niðara mark.",
+            "property": "minValue"
+          },
+          {
+            "title": "Størsta virði",
+            "description": "Hægsta svar (0 til 4), sum henda ábendingin er galdandi fyri. Lat standa tómt fyri einki ovara mark.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Ábending",
+            "description": "Afturmelding ella uppskot, sum næmingurin sær.",
+            "property": "nudge"
+          },
+          {
+            "title": "Leinki",
+            "description": "Valfrí síða at endurtaka, t.d. node/15 ella ein fullur URL.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

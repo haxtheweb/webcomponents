@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Galeri imazhesh",
-    "description": "Një galeri që paraqet imazhe në paraqitje rrjete, muratimi ose shfaqjeje me diapozitivë."
+    "description": "Një galeri që paraqet imazhet në paraqitje rrjetë, mozaik, rreshta të plotë ose shfaqje diapozitivësh."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Modaliteti i shfaqjes",
         "description": "Si të paraqiten imazhet në galeri.",
         "options": {
           "grid": "Rrjetë",
           "masonry": "Muratim",
+          "rows": "Rreshta të plotë",
           "gallery": "Galeri"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Indeksi aktiv",
-        "description": "Indeksi i imazhit aktiv nga i cili fillohet në modalitetin e galerisë."
+        "description": "Indeksi i imazhit aktiv nga i cili fillohet në modalitetin e galerisë.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Imazhe",
-        "description": "Imazhet në galeri. Nuk redaktohet këtu: skica e faqes e përdor për të ditur cilat blloqe mund të lëshohen brenda."
+        "description": "Imazhet në galeri. Nuk redaktohet këtu: skica e faqes e përdor për të ditur cilat blloqe mund të lëshohen brenda.",
+        "slot": ""
       }
     ]
   }

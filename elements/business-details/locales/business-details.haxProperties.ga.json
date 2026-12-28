@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Sonraí gnó",
+    "description": "Uaireanta, seoladh, fón agus nasc ordaithe gnó bhig. Cuir sa bhuntásc é uair amháin agus taispeántar ar gach leathanach é."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ainm an ghnó",
+        "description": "An t-ainm atá ar an gcomhartha.",
+        "property": "name"
+      },
+      {
+        "title": "Cineál gnó",
+        "description": "Insíonn sé d'innill chuardaigh cad atá ann.",
+        "options": {
+          "LocalBusiness": "Gnó áitiúil",
+          "Restaurant": "Bialann",
+          "CafeOrCoffeeShop": "Caifé nó siopa caife",
+          "Bakery": "Bácús",
+          "BarOrPub": "Beár nó teach tábhairne",
+          "Store": "Siopa",
+          "HairSalon": "Salón gruaige nó bearbóir",
+          "AutoRepair": "Deisiú gluaisteán",
+          "ExerciseGym": "Giomnáisiam nó stiúideo",
+          "HomeAndConstructionBusiness": "Seirbhísí tí",
+          "ProfessionalService": "Seirbhís ghairmiúil"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Uaireanta",
+        "description": "Laethanta, ansin amanna, le leathstad idir iontrálacha: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Úsáid camóg le haghaidh dhá oscailt in aon lá amháin.",
+        "property": "hours"
+      },
+      {
+        "title": "Crios ama",
+        "description": "An áit a gcoinnítear na huaireanta, amhail America/New_York. Úsáidtear é lena rá an bhfuil sé ar oscailt anois.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Fón",
+        "description": "Taispeántar mar a scríobhtar é, agus glaoitear nuair a thapáiltear é.",
+        "property": "phone"
+      },
+      {
+        "title": "Ríomhphost",
+        "description": "Seoladh ar féidir le daoine scríobh chuige.",
+        "property": "email"
+      },
+      {
+        "title": "Seoladh sráide",
+        "description": "Uimhir agus sráid.",
+        "property": "street"
+      },
+      {
+        "title": "Cathair",
+        "description": "Baile nó cathair.",
+        "property": "city"
+      },
+      {
+        "title": "Stát nó cúige",
+        "description": "Mar a scríobhtar ar an bpost é.",
+        "property": "region"
+      },
+      {
+        "title": "Cód poist",
+        "description": "Cód ZIP nó cód poist.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Nasc ordaithe nó áirithinte",
+        "description": "An áit a ndéanann daoine ordú nó áirithint.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Téacs an chnaipe ordaithe",
+        "description": "Amhail Ordaigh ar líne nó Cuir bord in áirithe.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Nasc léirmheasanna",
+        "description": "An áit a léann agus a bhfágann daoine léirmheasanna fút, amhail do leathanach ar Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Suíomh léirmheasanna",
+        "description": "Ainm an tsuímh sin, amhail Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

@@ -188,5 +188,7 @@
   "selectedOnSave": "Selezziunatu, s'applica quandu arregistrate",
   "nothingAtAddressBefore": "Ùn ci hè nisun situ nè pagina à",
   "nothingAtAddressAfter": ". Forse hè scrittu male, o u situ hè archiviatu. I vostri siti sò quì sottu.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Cambià l’indirizzu d’un situ…",
+  "changeASiteAddressName": "Cambià l’indirizzu d’un situ"
 }

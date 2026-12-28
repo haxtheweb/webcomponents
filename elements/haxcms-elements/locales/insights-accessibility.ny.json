@@ -107,5 +107,8 @@
   "wcagChecksHint": "Mayeso a masamba osungidwa ndi zokonda za webusayiti",
   "wcag22Caption": "Miyezo ya kupambana ya WCAG 2.2 AA",
   "fileMissing": "Fayilo palibe",
-  "fileMissingReason": "Fayilo ya chithunzi sinapezeke pa adilesi iyi. Yikwezeni mu Mafayilo kapena konzani adilesi pa tsambalo."
+  "fileMissingReason": "Fayilo ya chithunzi sinapezeke pa adilesi iyi. Yikwezeni mu Mafayilo kapena konzani adilesi pa tsambalo.",
+  "captionsYoutubeNote": "makanema okhala ndi mawu olembedwa pansi; onani olembedwa okha",
+  "captionsNotAsked": "sanafufuzidwe panobe",
+  "noYoutube": "palibe makanema a YouTube oti afufuzidwe"
 }

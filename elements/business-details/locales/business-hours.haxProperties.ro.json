@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Program de funcționare",
+    "description": "Dacă este deschis acum și programul săptămânii. Urmează blocul Detalii despre afacere."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titlu",
+        "description": "Afișat deasupra programului.",
+        "property": "heading"
+      },
+      {
+        "title": "Doar deschis sau închis acum",
+        "description": "Nu afișa săptămâna.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

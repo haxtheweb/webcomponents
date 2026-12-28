@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "A böngésző által {title} számára megőrzött módosítások törlődnek. A mentett oldal változatlan marad.",
   "keptEditsDiscarded": "{title} nem mentett módosításai elvetve",
   "pageNotSaved": "Az oldal nem lett mentve: a szerver nem tudta menteni. A módosításai ebben a böngészőben megmaradnak.",
-  "pageNotSavedReason": "Az oldal nem lett mentve: {reason} A módosításai ebben a böngészőben megmaradnak."
+  "pageNotSavedReason": "Az oldal nem lett mentve: {reason} A módosításai ebben a böngészőben megmaradnak.",
+  "createdPages": "{count} oldal létrehozva",
+  "pageMovedUp": "Oldal feljebb mozgatva",
+  "pageMovedDown": "Oldal lejjebb mozgatva",
+  "pageMovedIn": "Oldal egy szinttel beljebb mozgatva",
+  "pageMovedOut": "Oldal egy szinttel kijjebb mozgatva",
+  "pageMoved": "Oldal áthelyezve",
+  "regionsNotShown": "A(z) {theme} téma nem jeleníti meg ezeket a régiókat: {regions}. A tartalmuk megmarad, és újra megjelenik egy olyan témában, amely rendelkezik velük.",
+  "seeRegions": "Régiók megtekintése"
 }

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Wāhi o te pakihi",
+    "description": "Te wāhitau, he hono tohutohu haere me tētahi mahere. E whai ana i te paraka Taipitopito pakihi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Upoko",
+        "description": "Ka whakaaturia i runga ake i te wāhitau.",
+        "property": "heading"
+      },
+      {
+        "title": "Waiho te mahere ki waho",
+        "description": "Whakaaturia te wāhitau me ngā tohutohu haere anake.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

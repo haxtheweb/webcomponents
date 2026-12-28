@@ -152,6 +152,8 @@
   "typeForQuickActions": "აკრიფეთ „/“ სწრაფი ქმედებებისთვის",
   "addBlockHere": "ბლოკის დამატება აქ (/)",
   "leaveEditingHint": "რედაქტირება. Tab ტექსტს აშორებს. რედაქტირების არიდან გასასვლელად დააჭირეთ Esc-ს, შემდეგ Tab-ს.",
+  "blockAdded": "დაემატა: {block}",
+  "blocksAdded": "დამატებული ბლოკები: {count}",
   "uploadSuccessful": "ატვირთვა წარმატებულია!",
   "cantHandleLinkType": "სამწუხაროდ, HAX-მა ჯერ არ იცის, როგორ დაამუშაოს ამ ტიპის ბმული.",
   "pickHowToPresent": "აირჩიეთ, როგორ წარმოადგინოთ ეს {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "შაბლონი „{title}“ შენახულია 1 ფაილით ({where})",
   "templateSavedInWithFiles": "შაბლონი „{title}“ შენახულია {count} ფაილით ({where})",
   "templateSavedInWithoutFiles": "შაბლონი „{title}“ შენახულია ({where}), მაგრამ არა მისი ფაილები: {message}",
-  "uploadTooLarge": "ფაილი არის {size} MB, ეს საიტი კი იღებს ფაილებს {max} MB-მდე"
+  "uploadTooLarge": "ფაილი არის {size} MB, ეს საიტი კი იღებს ფაილებს {max} MB-მდე",
+  "whatShouldHappenWithImages": "რა ვუყოთ ამ სურათებს?",
+  "imagesDropCancelled": "სურათები აიტვირთა თქვენი საიტის ფაილებში, მაგრამ გვერდზე არ განთავსდა.",
+  "noBlocksMatch": "ბლოკები, რომლებიც შეესაბამება „{text}“-ს, ვერ მოიძებნა",
+  "blocksShown": "ნაჩვენები ბლოკები: {count}",
+  "openFolderTitle": "საქაღალდის გახსნა",
+  "openFolder": "საქაღალდის გახსნა: {name}",
+  "folderEmpty": "ეს საქაღალდე ცარიელია. ასატვირთად ფაილები ზემოთ ჩააგდეთ.",
+  "folderFiles": "{n} ფაილი",
+  "uploadToFolder": "საქაღალდეში ატვირთვა"
 }

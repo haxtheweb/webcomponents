@@ -1,0 +1,15 @@
+{
+  "hours": "Ure",
+  "visit": "Besoek",
+  "contact": "Kontak",
+  "openUntil": "Oop tot {time}",
+  "opensToday": "Gesluit, maak om {time} oop",
+  "opensTomorrow": "Gesluit, maak môre om {time} oop",
+  "opensOn": "Gesluit, maak {day} om {time} oop",
+  "closed": "Gesluit",
+  "getDirections": "Kry aanwysings",
+  "mapOf": "Kaart van {place}",
+  "nothingYet": "Voeg ’n Besigheidsbesonderhede-blok by hierdie bladsy of by die voetskrif, dan wys sy besonderhede hier.",
+  "readReviews": "Lees ons resensies",
+  "readReviewsOn": "Lees ons resensies op {site}"
+}

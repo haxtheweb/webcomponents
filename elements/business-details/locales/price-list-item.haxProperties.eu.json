@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Prezio-zerrendako elementua",
+    "description": "Gauza bat eta zenbat balio duen."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Izena",
+        "description": "Nola deitzen den.",
+        "property": "name"
+      },
+      {
+        "title": "Prezioa",
+        "description": "Irakurri behar den bezala: $14, $30etik aurrera, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Oharra",
+        "description": "Izenaren ondorengo hitz laburrak, adibidez begetarianoa edo minduna.",
+        "property": "note"
+      },
+      {
+        "title": "Agortuta",
+        "description": "Zerrendan bere lekuan geratzen da, marratuta.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

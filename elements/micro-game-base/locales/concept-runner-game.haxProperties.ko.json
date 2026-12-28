@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "퀘스트 제목"
+        "title": "퀘스트 제목",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "퀘스트",
-        "description": "시작 화면의 문구예요."
+        "description": "시작 화면의 문구예요.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "개념",
-        "description": "좋은 것은 잡고, 나쁜 것은 뛰어넘어요."
+        "description": "좋은 것은 잡고, 나쁜 것은 뛰어넘어요.",
+        "properties": [
+          {
+            "title": "이름",
+            "property": "label"
+          },
+          {
+            "title": "좋음 또는 나쁨",
+            "options": {
+              "good": "좋음",
+              "bad": "나쁨"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "좋거나 나쁜 이유",
+            "description": "캐릭터가 만날 때와 요약에서 다시 표시됩니다.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "달리기 길이(초)",
-        "description": "보통 속도에서 달리기가 지속되는 대략적인 시간이에요."
+        "description": "보통 속도에서 달리기가 지속되는 대략적인 시간이에요.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "게임 후",
-        "description": "선택 사항이에요. 완료 패널의 프롬프트 복사 상자를 다음 단계나 링크 같은 내 콘텐츠로 바꿔요."
+        "description": "선택 사항이에요. 완료 패널의 프롬프트 복사 상자를 다음 단계나 링크 같은 내 콘텐츠로 바꿔요.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "게임 후 추가 버튼",
-        "description": "선택 사항이에요. 완료 패널의 다시 하기 옆에 표시되는 버튼이나 링크예요."
+        "description": "선택 사항이에요. 완료 패널의 다시 하기 옆에 표시되는 버튼이나 링크예요.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "캐릭터 시드",
-        "description": "아무 텍스트나 가능해요. 같은 시드는 항상 같은 캐릭터를 만들어요. HAX 아바타가 사용하는 시드와 같아요."
+        "description": "아무 텍스트나 가능해요. 같은 시드는 항상 같은 캐릭터를 만들어요. HAX 아바타가 사용하는 시드와 같아요.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "로그인한 사람의 캐릭터 사용",
-        "description": "HAX에 로그인한 사람이 있으면 캐릭터가 그 사람의 아바타 모습이 돼요. 그 외 사람들에게는 위의 시드가 적용돼요."
+        "description": "HAX에 로그인한 사람이 있으면 캐릭터가 그 사람의 아바타 모습이 돼요. 그 외 사람들에게는 위의 시드가 적용돼요.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "캐릭터 모자",
         "options": {
           "none": "없음",
@@ -62,40 +80,41 @@
           "party": "파티",
           "pirate": "해적",
           "watermelon": "수박"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "통과 점수",
-        "description": "0에서 1 사이의 숫자예요. 완료 진행 이벤트와 함께 성공 기준값으로 전송돼요."
+        "description": "0에서 1 사이의 숫자예요. 완료 진행 이벤트와 함께 성공 기준값으로 전송돼요.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "완료 제목"
+        "title": "완료 제목",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "완료 메시지"
+        "title": "완료 메시지",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "프롬프트 위 문구"
+        "title": "프롬프트 위 문구",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "복사할 프롬프트"
+        "title": "복사할 프롬프트",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "게임 이름",
-        "description": "진행 이벤트와 OER Schema 마크업에서 이 게임의 이름으로 쓰여요."
+        "description": "진행 이벤트와 OER Schema 마크업에서 이 게임의 이름으로 쓰여요.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "게임 ID",
-        "description": "선택 사항이에요. 진행 이벤트에서 이 게임을 페이지의 다른 게임과 구분해 줘요."
+        "description": "선택 사항이에요. 진행 이벤트에서 이 게임을 페이지의 다른 게임과 구분해 줘요.",
+        "property": "gameId"
       }
     ]
   }

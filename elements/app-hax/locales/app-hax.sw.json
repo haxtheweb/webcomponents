@@ -188,5 +188,7 @@
   "selectedOnSave": "Imechaguliwa, itatumika ukihifadhi",
   "nothingAtAddressBefore": "Hakuna tovuti wala ukurasa katika",
   "nothingAtAddressAfter": ". Huenda imeandikwa vibaya, au tovuti imehifadhiwa kwenye kumbukumbu. Tovuti zako ziko hapa chini.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Badilisha anwani ya tovuti…",
+  "changeASiteAddressName": "Badilisha anwani ya tovuti"
 }

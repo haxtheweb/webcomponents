@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Títol",
-        "description": "Nom de la llista. Es llegeix en veu alta com l'etiqueta del grup de caselles."
+        "description": "Nom de la llista. Es llegeix en veu alta com l'etiqueta del grup de caselles.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Elements",
-        "description": "Cada element és una casella. Els lectors no poden canviar els elements marcats o desactivats."
+        "description": "Cada element és una casella. Els lectors no poden canviar els elements marcats o desactivats.",
+        "properties": [
+          {
+            "title": "Etiqueta",
+            "property": "label"
+          },
+          {
+            "title": "Ja marcat",
+            "description": "Es mostra com a fet i bloquejat.",
+            "property": "checked"
+          },
+          {
+            "title": "Desactivat",
+            "description": "Es mostra, però els lectors no ho poden canviar.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numerada",
-        "description": "Mostra una llista numerada en lloc d'una llista amb pics."
+        "description": "Mostra una llista numerada en lloc d'una llista amb pics.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Estat",
         "description": "Canvia els colors perquè coincideixin amb stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Confirmació",
           "warning": "Advertència",
           "stop": "Atura"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Id d'emmagatzematge",
-        "description": "Id únic que s'utilitza per recordar el progrés del lector al seu dispositiu. Es genera automàticament; canvia'l només per compartir el progrés entre llistes o per començar de zero."
+        "description": "Id únic que s'utilitza per recordar el progrés del lector al seu dispositiu. Es genera automàticament; canvia'l només per compartir el progrés entre llistes o per començar de zero.",
+        "property": "storageId"
       }
     ]
   }

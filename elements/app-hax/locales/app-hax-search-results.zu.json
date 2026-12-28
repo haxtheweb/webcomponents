@@ -6,6 +6,9 @@
   "next": "Okulandelayo",
   "nextSites": "Amasayithi alandelayo",
   "viewNextSites": "Buka amasayithi alandelayo ku-carousel",
+  "sitesShown": "Amasayithi aboniswayo: {count}",
+  "sitesFailed": "Amasayithi akho awakwazanga ukulayishwa.",
+  "tryAgain": "Zama futhi",
   "noResults": "Ayikho imiphumela",
   "noResultsCreateNewSite": "Ayikho imiphumela, Dala isayithi elisha!",
   "noArchivedSites": "Awekho amasayithi agciniwe"

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Narxlar roʻyxati bandi",
+    "description": "Bitta narsa va uning narxi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ism",
+        "description": "U qanday ataladi.",
+        "property": "name"
+      },
+      {
+        "title": "Narx",
+        "description": "Qanday koʻrinishi kerak boʻlsa: $14, $30 dan, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Eslatma",
+        "description": "Nomdan keyingi qisqa soʻzlar, masalan vegetarian yoki achchiq.",
+        "property": "note"
+      },
+      {
+        "title": "Sotib boʻlingan",
+        "description": "Ustidan chizilgan holda roʻyxatdagi oʻrnini saqlaydi.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

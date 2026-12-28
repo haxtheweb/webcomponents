@@ -149,5 +149,10 @@
   "yesterday": "Hieraŭ",
   "restoreRecordedMessage": "Paĝa revizio restarigita: {title}, la versio de {when}",
   "savedWithOtherPages": "Konservita kune kun ŝanĝoj en aliaj paĝoj",
-  "pageNotInSite": "Paĝo ne plu en la retejo"
+  "pageNotInSite": "Paĝo ne plu en la retejo",
+  "opFile": "Dosierŝanĝo",
+  "addedWordsOne": "+1 vorto",
+  "removedWordsOne": "−1 vorto",
+  "addedLinesOne": "+1 linio",
+  "removedLinesOne": "−1 linio"
 }

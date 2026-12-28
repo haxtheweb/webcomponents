@@ -1,0 +1,9 @@
+{
+  "save": "Späicheren",
+  "saving": "Gëtt gespäichert…",
+  "useDefaults": "Standardwäerter benotzen",
+  "saved": "Gespäichert",
+  "saveFailed": "Dës Astellunge konnten net gespäichert ginn.",
+  "wholeNumber": "{label}: eng ganz Zuel vu(n) {min} bis {max}",
+  "daysOption": "{n} Deeg"
+}

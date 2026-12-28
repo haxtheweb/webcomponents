@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Сарлавҳа"
+        "title": "Сарлавҳа",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Санаи оғоз"
+        "title": "Санаи оғоз",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Санаи анҷом (ихтиёрӣ)"
+        "title": "Санаи анҷом (ихтиёрӣ)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Малакаҳои марбут",
-        "description": "Барои оғози илова кардани малакаҳо тугмаи +-ро интихоб кунед"
+        "description": "Барои оғози илова кардани малакаҳо тугмаи +-ро интихоб кунед",
+        "properties": [
+          {
+            "title": "Маҳорат",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

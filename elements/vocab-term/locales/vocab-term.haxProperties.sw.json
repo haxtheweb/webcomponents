@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Istilahi",
-        "description": "Neno au kirai ambacho wasomaji hubofya kuona maana yake."
+        "description": "Neno au kirai ambacho wasomaji hubofya kuona maana yake.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Ufafanuzi",
-        "description": "Ufafanuzi unaoonyeshwa istilahi inapobofywa."
+        "description": "Ufafanuzi unaoonyeshwa istilahi inapobofywa.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Kidirisha ibukizi",
-        "description": "Onyesha ufafanuzi katika kidirisha ibukizi badala ya ndani ya maandishi."
+        "description": "Onyesha ufafanuzi katika kidirisha ibukizi badala ya ndani ya maandishi.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Viungo",
-        "description": "Orodha ya viungo vya ziada vinavyohusiana na istilahi hii."
+        "description": "Orodha ya viungo vya ziada vinavyohusiana na istilahi hii.",
+        "properties": [
+          {
+            "title": "Jina la kiungo",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

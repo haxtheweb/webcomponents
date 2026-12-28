@@ -4,5 +4,6 @@
   "rotateRight": "Girar para a direita",
   "mirrorImage": "Espelhar imagem",
   "openInNewWindow": "Abrir em nova janela",
-  "imageTools": "Ferramentas de imagem"
+  "imageTools": "Ferramentas de imagem",
+  "imageViewer": "Imagem: as setas movem, mais e menos ajustam o zoom"
 }

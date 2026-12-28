@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Tushe",
-        "description": "URL na wannan kafar watsa labarai."
+        "description": "URL na wannan kafar watsa labarai.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Take",
-        "description": "Taken da ake nunawa a ƙasan bidiyo."
+        "description": "Taken da ake nunawa a ƙasan bidiyo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Hoton fosta",
-        "description": "URL na hoton fosta."
+        "description": "URL na hoton fosta.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Rubutun ƙasa",
+        "description": "URL na fayil ɗin rubutun ƙasa. Don ƙara wasu harsuna, share wannan, sake zaɓar bidiyon kuma jera kowane fayil a Waƙoƙin rubutu.",
+        "property": "track"
+      },
+      {
         "title": "Waƙoƙin rubutu",
-        "description": "Rubutun ƙasa, fassarori, bayanai, da sauran waƙoƙin rubutu na bidiyon."
+        "description": "Rubutun ƙasa, fassarori, bayanai, da sauran waƙoƙin rubutu na bidiyon.",
+        "properties": [
+          {
+            "title": "Fayil ɗin waƙa",
+            "description": "URL na fayil ɗin waƙa (tsarin WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Lakabi",
+            "description": "Lakabin waƙar (misali, 'English', 'Spanish', 'Audio Description').",
+            "property": "label"
+          },
+          {
+            "title": "Lambar harshe",
+            "description": "Lambar harshe mai haruffa biyu (misali, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Nau'in waƙa",
+            "description": "Nau'in waƙar rubutu.",
+            "options": {
+              "subtitles": "Fassarori",
+              "captions": "Rubutun ƙasa",
+              "descriptions": "Bayanai",
+              "chapters": "Babi-babi",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Lokacin farawa",
-        "description": "Fara bidiyo a takamaiman lokaci (daƙiƙoƙi)."
+        "description": "Fara bidiyo a takamaiman lokaci (daƙiƙoƙi).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Lokacin ƙarewa",
-        "description": "Ƙare bidiyo a takamaiman lokaci (daƙiƙoƙi), yana buƙatar lokacin farawa."
+        "description": "Ƙare bidiyo a takamaiman lokaci (daƙiƙoƙi), yana buƙatar lokacin farawa.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Kunna yanayin koyo",
-        "description": "Yana kashe gaggauta gaba da mayar da baya."
+        "description": "Yana kashe gaggauta gaba da mayar da baya.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Cire maɓallin buɗewa a YouTube",
-        "description": "Yana cire maɓallin buɗe bidiyon a YouTube."
+        "description": "Yana cire maɓallin buɗe bidiyon a YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "A haɗa hanyar haɗin rabawa?",
-        "description": "Yana samar da hanyar haɗi don raba bidiyon."
+        "description": "Yana samar da hanyar haɗi don raba bidiyon.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Ɓoye tambarin lokaci",
-        "description": "Ɓoye tambarin lokaci a rubutun magana."
+        "description": "Ɓoye tambarin lokaci a rubutun magana.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Ɓoye Rubutun Magana",
-        "description": "Ɓoye rubutun magana ta tsoho."
+        "description": "Ɓoye rubutun magana ta tsoho.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Waƙar bayanin sauti",
-        "description": "URL zuwa waƙar bayanin sauti (fayil ɗin MP3) da ke ba da labarin abubuwan gani."
+        "description": "URL zuwa waƙar bayanin sauti (fayil ɗin MP3) da ke ba da labarin abubuwan gani.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Launin ƙawa",
-        "description": "(an daina amfani) Zaɓi launin accent na mai kunnawa."
+        "description": "(an daina amfani) Zaɓi launin accent na mai kunnawa.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Yana nuna ko za a yi amfani da CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Ba da izinin kunnawa a bango",
-        "description": "Ci gaba da kunnawa lokacin da shafin burauza ya rasa mayar da hankali."
+        "description": "Ci gaba da kunnawa lokacin da shafin burauza ya rasa mayar da hankali.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Jigon duhu don rubutun magana",
-        "description": "Kunna jigon duhu don rubutun magana."
+        "description": "Kunna jigon duhu don rubutun magana.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Kashe Mu'amala",
-        "description": "Kashe yanayin mu'amala da ke sa rubutun magana a iya dannawa."
+        "description": "Kashe yanayin mu'amala da ke sa rubutun magana a iya dannawa.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Harshe",
-        "description": "Harshen kafar watsa labarai."
+        "description": "Harshen kafar watsa labarai.",
+        "property": "lang"
       }
     ]
   }

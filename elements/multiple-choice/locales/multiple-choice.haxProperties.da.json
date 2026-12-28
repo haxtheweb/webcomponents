@@ -6,57 +6,78 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Spørgsmål",
-        "description": "Spørgsmål, som brugerne skal besvare."
+        "description": "Spørgsmål, som brugerne skal besvare.",
+        "property": "question"
       },
       {
-        "property": "randomize",
         "title": "Tilfældig rækkefølge",
-        "description": "Bland svarene dynamisk."
+        "description": "Bland svarene dynamisk.",
+        "property": "randomize"
       },
       {
-        "property": "singleOption",
         "title": "Ét svar",
-        "description": "Tillad kun ét svar."
+        "description": "Tillad kun ét svar.",
+        "property": "singleOption"
       },
       {
-        "property": "answers",
-        "title": "Svar"
+        "title": "Svar",
+        "properties": [
+          {
+            "title": "Svar",
+            "property": "label"
+          },
+          {
+            "title": "Korrekt",
+            "description": "Om dette svar er korrekt.",
+            "property": "correct"
+          },
+          {
+            "title": "Billede",
+            "description": "Billede, der vises med dette svar.",
+            "property": "image"
+          },
+          {
+            "title": "Billedets alt-tekst",
+            "description": "Alternativ tekst til billedet.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Sammenfoldelig",
-        "description": "Vis dette spørgsmål som en række, der kan åbnes og lukkes. Når du åbner en, lukkes de andre sammenfoldelige spørgsmål ved siden af."
+        "description": "Vis dette spørgsmål som en række, der kan åbnes og lukkes. Når du åbner en, lukkes de andre sammenfoldelige spørgsmål ved siden af.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Start sammenfoldet",
-        "description": "Når det er sammenfoldeligt, starter det som en lukket række, der kun viser spørgsmålet og dets status."
+        "description": "Når det er sammenfoldeligt, starter det som en lukket række, der kun viser spørgsmålet og dets status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bedømmelsesformat",
-        "description": "OER Schema: bedømmelsesformat for denne vurdering (f.eks. point, bogstav, procent, gennemførelse)."
+        "description": "OER Schema: bedømmelsesformat for denne vurdering (f.eks. point, bogstav, procent, gennemførelse).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Læringsmål",
-        "description": "OER Schema: læringsmål knyttet til denne vurdering."
+        "description": "OER Schema: læringsmål knyttet til denne vurdering.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Quizzens navn",
-        "description": "Quiznavn brugt til xAPI-identifikation i analysesystemer."
+        "description": "Quiznavn brugt til xAPI-identifikation i analysesystemer.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: kursus, som denne vurdering er beregnet til."
+        "description": "OER Schema: kursus, som denne vurdering er beregnet til.",
+        "property": "forCourse"
       }
     ]
   }

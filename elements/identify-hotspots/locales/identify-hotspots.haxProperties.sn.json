@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Mufananidzo",
-        "description": "Mufananidzo unotsvagwa nevadzidzi."
+        "description": "Mufananidzo unotsvagwa nevadzidzi.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Mamwe mavara",
-        "description": "Inotsanangura mufananidzo kuvanhu vasingagoni kuuona. Haimboratidzwi semusoro."
+        "description": "Inotsanangura mufananidzo kuvanhu vasingagoni kuuona. Haimboratidzwi semusoro.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Musoro",
-        "description": "Musoro mupfupi unooneka pamusoro pemufananidzo."
+        "description": "Musoro mupfupi unooneka pamusoro pemufananidzo.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Mubvunzo",
-        "description": "Zvinokumbirwa vadzidzi kuti vawane mumufananidzo."
+        "description": "Zvinokumbirwa vadzidzi kuti vawane mumufananidzo.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Mhinduro",
-        "description": "Mhinduro imwe neimwe ioval ine zita pamufananidzo. Nzvimbo nesaizi zvikamu muzana zvemufananidzo, zvichiyerwa kubva pakona yawo yepamusoro kuruboshwe. Paunogadzirisa, mhinduro yese inotenderedzwa pamufananidzo."
+        "description": "Mhinduro imwe neimwe ioval ine zita pamufananidzo. Nzvimbo nesaizi zvikamu muzana zvemufananidzo, zvichiyerwa kubva pakona yawo yepamusoro kuruboshwe. Paunogadzirisa, mhinduro yese inotenderedzwa pamufananidzo.",
+        "properties": [
+          {
+            "title": "Zita",
+            "description": "Inoziviswa kana mudzidzi awana kana kusarudza nzvimbo iyi.",
+            "property": "label"
+          },
+          {
+            "title": "Kuruboshwe (%)",
+            "description": "Mupendero weruboshwe wenzvimbo.",
+            "property": "x"
+          },
+          {
+            "title": "Pamusoro (%)",
+            "description": "Mupendero wepamusoro wenzvimbo.",
+            "property": "y"
+          },
+          {
+            "title": "Upamhi (%)",
+            "description": "Kupamhama kwakaita nzvimbo.",
+            "property": "width"
+          },
+          {
+            "title": "Kureba (%)",
+            "description": "Kureba kwakaita nzvimbo.",
+            "property": "height"
+          },
+          {
+            "title": "Nzvimbo yekutsvaga",
+            "description": "Yakabatidzwa: vadzidzi vanofanira kuwana nzvimbo iyi. Yakadzimwa: nzvimbo yekunyengedza ine zita inoverengwa sekurasa.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Kuedza",
-        "description": "Kangani mudzidzi anogona kuedza. 0 zvinoreva kusingaperi."
+        "description": "Kangani mudzidzi anogona kuedza. 0 zvinoreva kusingaperi.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Kukanganisa kunobvumirwa",
-        "description": "Kukanganisa kungani kunopedza kuedza. 0 zvinoreva kusingaperi, uye vadzidzi vanowana bhatani rePedza."
+        "description": "Kukanganisa kungani kunopedza kuedza. 0 zvinoreva kusingaperi, uye vadzidzi vanowana bhatani rePedza.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Inopetwa",
-        "description": "Ratidza mubvunzo uyu semutsara unovhurika nekuvhara. Kuvhura imwe kunovhara mimwe mibvunzo inopetwa iri padhuze nayo."
+        "description": "Ratidza mubvunzo uyu semutsara unovhurika nekuvhara. Kuvhura imwe kunovhara mimwe mibvunzo inopetwa iri padhuze nayo.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Tanga yakapetwa",
-        "description": "Kana ichipetwa, tanga semutsara wakavharwa unoratidza mubvunzo nemamiriro awo chete."
+        "description": "Kana ichipetwa, tanga semutsara wakavharwa unoratidza mubvunzo nemamiriro awo chete.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Fomati yemamakisi",
-        "description": "OER Schema: fomati yemamakisi eongororo iyi (semuenzaniso mapoinzi, tsamba, muzana, kupedza)."
+        "description": "OER Schema: fomati yemamakisi eongororo iyi (semuenzaniso mapoinzi, tsamba, muzana, kupedza).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Chinangwa chekudzidza",
-        "description": "OER Schema: chinangwa chekudzidza chakabatanidzwa neongororo iyi."
+        "description": "OER Schema: chinangwa chekudzidza chakabatanidzwa neongororo iyi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Zita rekuyedzwa",
-        "description": "Zita rekuyedzwa rinopihwa kuti rishandiswe munzvimbo dzinotungamirwa nexAPI pakuziva chinhu ichi"
+        "description": "Zita rekuyedzwa rinopihwa kuti rishandiswe munzvimbo dzinotungamirwa nexAPI pakuziva chinhu ichi",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kosi",
-        "description": "OER Schema: kosi iyo ongororo iyi yakagadzirirwa."
+        "description": "OER Schema: kosi iyo ongororo iyi yakagadzirirwa.",
+        "property": "forCourse"
       }
     ]
   }

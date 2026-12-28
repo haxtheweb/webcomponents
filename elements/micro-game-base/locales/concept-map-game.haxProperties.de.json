@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Überschrift der Quest"
+        "title": "Überschrift der Quest",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Quest",
-        "description": "Der Text auf dem Startbildschirm. Sag den Spielenden, wofür die Reise gut ist."
+        "description": "Der Text auf dem Startbildschirm. Sag den Spielenden, wofür die Reise gut ist.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Konzepte",
-        "description": "Jedes Konzept ist ein Feld auf der Karte."
+        "description": "Jedes Konzept ist ein Feld auf der Karte.",
+        "properties": [
+          {
+            "title": "Name",
+            "property": "label"
+          },
+          {
+            "title": "Buchstaben auf der Kachel",
+            "description": "Bis zu 3 Zeichen auf der Kachel. Leer lassen, um den ersten Buchstaben zu verwenden.",
+            "property": "glyph"
+          },
+          {
+            "title": "Kurzer Satz, der nach dem Finden angezeigt wird",
+            "property": "link"
+          },
+          {
+            "title": "Was es ist",
+            "description": "Ein oder zwei Sätze, die angezeigt werden, wenn die Figur es berührt.",
+            "property": "text"
+          },
+          {
+            "title": "Link für mehr Informationen",
+            "description": "Optional. Eine Webadresse, die mit https:// oder / beginnt",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Beschriftung in der Mitte",
-        "description": "Die Idee, auf die alle Konzepte hinauslaufen."
+        "description": "Die Idee, auf die alle Konzepte hinauslaufen.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Nach dem Spiel",
-        "description": "Optional. Ersetzt das Feld zum Kopieren des Prompts im Abschlussfenster durch eigene Inhalte, etwa einen nächsten Schritt oder einen Link."
+        "description": "Optional. Ersetzt das Feld zum Kopieren des Prompts im Abschlussfenster durch eigene Inhalte, etwa einen nächsten Schritt oder einen Link.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Zusätzliche Schaltflächen nach dem Spiel",
-        "description": "Optional. Schaltflächen oder Links, die im Abschlussfenster neben Nochmal spielen angezeigt werden."
+        "description": "Optional. Schaltflächen oder Links, die im Abschlussfenster neben Nochmal spielen angezeigt werden.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Figuren-Seed",
-        "description": "Beliebiger Text. Derselbe Seed ergibt immer dieselbe Figur. Es ist derselbe Seed, den der HAX-Avatar verwendet."
+        "description": "Beliebiger Text. Derselbe Seed ergibt immer dieselbe Figur. Es ist derselbe Seed, den der HAX-Avatar verwendet.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Figur der angemeldeten Person verwenden",
-        "description": "Wenn jemand bei HAX angemeldet ist, sieht die Figur wie der eigene Avatar aus. Alle anderen sehen den Seed von oben."
+        "description": "Wenn jemand bei HAX angemeldet ist, sieht die Figur wie der eigene Avatar aus. Alle anderen sehen den Seed von oben.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hut der Figur",
         "options": {
           "none": "Keiner",
@@ -62,37 +86,38 @@
           "party": "Party",
           "pirate": "Pirat",
           "watermelon": "Wassermelone"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Überschrift zum Abschluss"
+        "title": "Überschrift zum Abschluss",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Abschlussnachricht"
+        "title": "Abschlussnachricht",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Zeile über dem Prompt",
-        "description": "Leer lassen für die Standardzeile."
+        "description": "Leer lassen für die Standardzeile.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Prompt zum Kopieren",
-        "description": "Wird im Abschlussfenster mit einer Kopieren-Schaltfläche angezeigt. Leere es, um das Feld auszublenden."
+        "description": "Wird im Abschlussfenster mit einer Kopieren-Schaltfläche angezeigt. Leere es, um das Feld auszublenden.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Spielname",
-        "description": "Benennt dieses Spiel in Fortschrittsereignissen und im OER Schema-Markup."
+        "description": "Benennt dieses Spiel in Fortschrittsereignissen und im OER Schema-Markup.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Spiel-ID",
-        "description": "Optional. Unterscheidet dieses Spiel von anderen auf der Seite in Fortschrittsereignissen."
+        "description": "Optional. Unterscheidet dieses Spiel von anderen auf der Seite in Fortschrittsereignissen.",
+        "property": "gameId"
       }
     ]
   }

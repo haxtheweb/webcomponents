@@ -6,6 +6,9 @@
   "next": "Sljedeće",
   "nextSites": "Sljedeća mjesta",
   "viewNextSites": "Prikaži sljedeća mjesta u vrtuljku",
+  "sitesShown": "Prikazana web-mjesta: {count}",
+  "sitesFailed": "Nije bilo moguće učitati vaša web-mjesta.",
+  "tryAgain": "Pokušaj ponovno",
   "noResults": "Nema rezultata",
   "noResultsCreateNewSite": "Nema rezultata, stvorite novo mjesto!",
   "noArchivedSites": "Nema arhiviranih web-mjesta"

@@ -149,5 +149,10 @@
   "yesterday": "Wingi",
   "restoreRecordedMessage": "Révisi kaca dibalèkaké: {title}, vèrsi saka {when}",
   "savedWithOtherPages": "Disimpen bebarengan karo owahan ing kaca liya",
-  "pageNotInSite": "Kaca sing wis ora ana ing situs"
+  "pageNotInSite": "Kaca sing wis ora ana ing situs",
+  "opFile": "Owahan berkas",
+  "addedWordsOne": "+1 tembung",
+  "removedWordsOne": "−1 tembung",
+  "addedLinesOne": "+1 baris",
+  "removedLinesOne": "−1 baris"
 }

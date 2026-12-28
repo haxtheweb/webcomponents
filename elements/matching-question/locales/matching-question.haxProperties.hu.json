@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Kérdés",
-        "description": "Kérdés a felhasználóknak. Jelölje meg a célterületeket, majd sorolja fel a válaszokat a következő célig."
+        "description": "Kérdés a felhasználóknak. Jelölje meg a célterületeket, majd sorolja fel a válaszokat a következő célig.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Válaszok"
+        "title": "Válaszok",
+        "properties": [
+          {
+            "title": "Cél",
+            "property": "correct"
+          },
+          {
+            "title": "Címke",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Összecsukható",
-        "description": "Jelenítse meg ezt a kérdést megnyíló és bezáródó sorként. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést."
+        "description": "Jelenítse meg ezt a kérdést megnyíló és bezáródó sorként. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Összecsukva induljon",
-        "description": "Összecsukható esetén zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
+        "description": "Összecsukható esetén zárt sorként indul, amely csak a kérdést és az állapotát mutatja.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Értékelési formátum",
-        "description": "OER Schema: az értékelés pontozási formátuma (pl. pont, érdemjegy, százalék, teljesítés)."
+        "description": "OER Schema: az értékelés pontozási formátuma (pl. pont, érdemjegy, százalék, teljesítés).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tanulási cél",
-        "description": "OER Schema: az értékeléshez kapcsolódó tanulási cél."
+        "description": "OER Schema: az értékeléshez kapcsolódó tanulási cél.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "A kvíz neve",
-        "description": "A kvíz neve, amely az elemzőrendszerekben xAPI-azonosításra szolgál."
+        "description": "A kvíz neve, amely az elemzőrendszerekben xAPI-azonosításra szolgál.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurzus",
-        "description": "OER Schema: a kurzus, amelyhez az értékelés készült."
+        "description": "OER Schema: a kurzus, amelyhez az értékelés készült.",
+        "property": "forCourse"
       }
     ]
   }

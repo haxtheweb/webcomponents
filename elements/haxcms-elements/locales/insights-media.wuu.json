@@ -59,5 +59,13 @@
   "titleGeneric": "笼统",
   "titleOk": "看上去呒没问题",
   "filesList": "网站个文件列表",
-  "inFilesList": "辣网站个文件列表里"
+  "inFilesList": "辣网站个文件列表里",
+  "rebuilding": "重建当中…",
+  "rebuildDone": "重建好了。{n} 只页面有改动。",
+  "rebuildDoneOne": "重建好了。1 只页面有改动。",
+  "rebuildSame": "每只页面个列表本来就是对个。",
+  "rebuildFailed": "索引重建勿了。",
+  "minutesNote": "{total} 个 YouTube 视频里个 {n} 个",
+  "minutesNotAsked": "还呒没查个 YouTube 视频",
+  "noYoutube": "呒没要查个 YouTube 视频"
 }

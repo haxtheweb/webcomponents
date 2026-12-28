@@ -19,5 +19,7 @@
   "noScreen": "Bu ekran henüz kullanılamıyor.",
   "scannedKept": "Tarayıcınızda {when} {pages} sayfa tarandı. Bu rapor saklanmaz; site kartınız sayfa denetimini tutar.",
   "scannedOneKept": "Tarayıcınızda {when} 1 sayfa tarandı. Bu rapor saklanmaz; site kartınız sayfa denetimini tutar.",
-  "pageCheckTotals": "Site kartınızın saydığı bu sayfaların denetimi: {fix} düzeltilecek, {check} gözden geçirilecek"
+  "pageCheckTotals": "Site kartınızın saydığı bu sayfaların denetimi: {fix} düzeltilecek, {check} gözden geçirilecek",
+  "scannedSaved": "Tarayıcınızda {pages} sayfa tarandı ({when}). Toplamlar bu sitenin geçmiş taramalarına kaydedildi.",
+  "scannedOneSaved": "Tarayıcınızda 1 sayfa tarandı ({when}). Toplamlar bu sitenin geçmiş taramalarına kaydedildi."
 }

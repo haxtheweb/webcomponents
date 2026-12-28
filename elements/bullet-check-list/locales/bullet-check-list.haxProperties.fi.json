@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Otsikko",
-        "description": "Luettelon nimi. Luetaan ääneen valintaruuturyhmän nimenä."
+        "description": "Luettelon nimi. Luetaan ääneen valintaruuturyhmän nimenä.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Kohteet",
-        "description": "Jokainen kohde on valintaruutu. Lukijat eivät voi muuttaa valittuja tai poistettuja kohteita."
+        "description": "Jokainen kohde on valintaruutu. Lukijat eivät voi muuttaa valittuja tai poistettuja kohteita.",
+        "properties": [
+          {
+            "title": "Nimiö",
+            "property": "label"
+          },
+          {
+            "title": "Valmiiksi rastitettu",
+            "description": "Näytetään tehtynä ja lukittuna.",
+            "property": "checked"
+          },
+          {
+            "title": "Pois käytöstä",
+            "description": "Näytetään, mutta lukijat eivät voi muuttaa sitä.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numeroitu",
-        "description": "Näytä numeroitu luettelo luettelomerkityn sijaan."
+        "description": "Näytä numeroitu luettelo luettelomerkityn sijaan.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Tila",
         "description": "Muuttaa värit vastaamaan stop-notea.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Vahvistus",
           "warning": "Varoitus",
           "stop": "Seis"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "Tallennuksen tunnus",
-        "description": "Yksilöllinen tunnus, jolla lukijan edistyminen muistetaan hänen laitteellaan. Luodaan automaattisesti; muuta vain, jos haluat jakaa edistymisen luetteloiden välillä tai aloittaa alusta."
+        "description": "Yksilöllinen tunnus, jolla lukijan edistyminen muistetaan hänen laitteellaan. Luodaan automaattisesti; muuta vain, jos haluat jakaa edistymisen luetteloiden välillä tai aloittaa alusta.",
+        "property": "storageId"
       }
     ]
   }

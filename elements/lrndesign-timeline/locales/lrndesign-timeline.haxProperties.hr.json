@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Naslov vremenske crte",
-        "description": "Naslov vremenske crte."
+        "description": "Naslov vremenske crte.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Opis vremenske crte",
-        "description": "Neobavezni tekst koji opisuje vremensku crtu."
+        "description": "Neobavezni tekst koji opisuje vremensku crtu.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Događaji na vremenskoj crti",
-        "description": "Događaji na vremenskoj crti"
+        "description": "Događaji na vremenskoj crti",
+        "properties": [
+          {
+            "title": "Naslov događaja",
+            "description": "Naslov događaja.",
+            "property": "heading"
+          },
+          {
+            "title": "Pojedinosti događaja",
+            "description": "Glavni tekst s pojedinostima o događaju.",
+            "property": "details"
+          },
+          {
+            "title": "Slika događaja",
+            "description": "Putanja do slike.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Alternativni tekst slike događaja",
+            "description": "Alternativni tekst slike (radi pristupačnosti).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Boja isticanja",
-        "description": "Neobavezna boja isticanja."
+        "description": "Neobavezna boja isticanja.",
+        "property": "accentColor"
       }
     ]
   }

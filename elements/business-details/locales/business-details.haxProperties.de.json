@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Geschäftsdaten",
+    "description": "Öffnungszeiten, Adresse, Telefon und Bestelllink eines kleinen Unternehmens. Einmal in die Fußzeile setzen, und es erscheint auf jeder Seite."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Firmenname",
+        "description": "Der Name auf dem Schild.",
+        "property": "name"
+      },
+      {
+        "title": "Art des Geschäfts",
+        "description": "Sagt Suchmaschinen, worum es sich handelt.",
+        "options": {
+          "LocalBusiness": "Lokales Unternehmen",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Café oder Kaffeehaus",
+          "Bakery": "Bäckerei",
+          "BarOrPub": "Bar oder Kneipe",
+          "Store": "Laden",
+          "HairSalon": "Friseursalon oder Barbier",
+          "AutoRepair": "Autowerkstatt",
+          "ExerciseGym": "Fitnessstudio oder Studio",
+          "HomeAndConstructionBusiness": "Dienste rund ums Haus",
+          "ProfessionalService": "Professionelle Dienstleistung"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Öffnungszeiten",
+        "description": "Tage, dann Zeiten, mit einem Semikolon zwischen den Einträgen: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Verwende ein Komma für zwei Öffnungszeiten an einem Tag.",
+        "property": "hours"
+      },
+      {
+        "title": "Zeitzone",
+        "description": "Wo die Öffnungszeiten gelten, etwa America/New_York. Damit wird angegeben, ob gerade geöffnet ist.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Wird wie geschrieben angezeigt und wählt beim Antippen.",
+        "property": "phone"
+      },
+      {
+        "title": "E-Mail",
+        "description": "Eine Adresse, an die man schreiben kann.",
+        "property": "email"
+      },
+      {
+        "title": "Straße und Hausnummer",
+        "description": "Hausnummer und Straße.",
+        "property": "street"
+      },
+      {
+        "title": "Stadt",
+        "description": "Ort oder Stadt.",
+        "property": "city"
+      },
+      {
+        "title": "Bundesland oder Provinz",
+        "description": "So, wie es auf der Post geschrieben wird.",
+        "property": "region"
+      },
+      {
+        "title": "Postleitzahl",
+        "description": "ZIP- oder Postleitzahl.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Link zum Bestellen oder Buchen",
+        "description": "Wo man bestellt, reserviert oder bucht.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Text der Bestellschaltfläche",
+        "description": "Zum Beispiel „Online bestellen“ oder „Tisch reservieren“.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link zu Bewertungen",
+        "description": "Wo man Bewertungen über dich liest und schreibt, etwa deine Seite bei Google.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Bewertungsportal",
+        "description": "Wie dieses Portal heißt, etwa Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

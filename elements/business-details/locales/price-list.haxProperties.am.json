@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "የዋጋ ዝርዝር",
+    "description": "ነገሮችና ዋጋቸው፣ እንደታተመ ምናሌ የተደረደሩ።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ርዕስ",
+        "description": "የዚህ የዝርዝሩ ክፍል ስም፣ ለምሳሌ ፒዛ።",
+        "property": "heading"
+      },
+      {
+        "title": "ከርዕሱ በታች ያለ መስመር",
+        "description": "በውስጡ ላለ ሁሉ እውነት የሆነ ነገር፣ ለምሳሌ ሁሉም ፒዛዎች 14 ኢንች ናቸው።",
+        "property": "intro"
+      },
+      {
+        "title": "አምዶች",
+        "description": "በሰፊ ማያ ገጾች ላይ ሁለት አምዶች።",
+        "options": {
+          "1": "አንድ",
+          "2": "ሁለት"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

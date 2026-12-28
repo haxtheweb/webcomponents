@@ -56,8 +56,19 @@
   "folderFlagged": "Duba",
   "folderFlaggedLabel": "shafukan da ba sa cikin babban fayil mai suna",
   "noFolders": "Babu shafukan da za a haɗa rukuni tukuna.",
-  "laterTitle": "Daga baya, tare da mai samar da fahimta a gefen sabar",
-  "laterHistory": "Sakamako da tarihi da aka ajiye",
-  "laterSchedule": "Sake dubawa da aka tsara",
-  "laterCli": "Rahoto iri ɗaya daga layin umarni"
+  "laterTitle": "Daga baya",
+  "laterHistory": "Binciken baya",
+  "laterSchedule": "Sake bincike da kansa",
+  "laterCli": "Rahoto iri ɗaya daga layin umarni",
+  "needsServer": "Yana buƙatar sabar",
+  "pastScans": "Binciken baya",
+  "pastScansHint": "Jimillar kowane binciken gidan yanar gizo gaba ɗaya, ɗaya a rana",
+  "measureScore": "Lafiyar gidan yanar gizo",
+  "measureFix": "Duba shafi: don gyarawa",
+  "rescanLabel": "Sake bincike",
+  "rescanHelp": "Yana aiki a bayan fage idan wani ya buɗe wannan gidan yanar gizo don gyara shi kuma binciken ƙarshe ya kai wannan tsufa.",
+  "rescanOff": "Sai na nema kaɗai",
+  "rescanDay": "Bayan kwana ɗaya",
+  "rescanWeek": "Bayan mako ɗaya",
+  "rescanMonth": "Bayan kwanaki 30"
 }

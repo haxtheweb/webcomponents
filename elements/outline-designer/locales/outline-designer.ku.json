@@ -138,5 +138,7 @@
   "undoAction": "Vegerîne: {action}",
   "undone": "Hate vegerandin: {action}",
   "unlockedPage": "Kilîta {title} hate vekirin",
-  "withSubpages": "bi {count} binrûpelan"
+  "withSubpages": "bi {count} binrûpelan",
+  "pageCountOne": "1 rûpel",
+  "unpublished": "Neweşandî"
 }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "ശീർഷകം"
+        "title": "ശീർഷകം",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "ആരംഭ തീയതി"
+        "title": "ആരംഭ തീയതി",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "അവസാന തീയതി (ഓപ്ഷണൽ)"
+        "title": "അവസാന തീയതി (ഓപ്ഷണൽ)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "ബന്ധപ്പെട്ട കഴിവുകൾ",
-        "description": "കഴിവുകൾ ചേർക്കാൻ തുടങ്ങാൻ + ബട്ടൺ തിരഞ്ഞെടുക്കുക"
+        "description": "കഴിവുകൾ ചേർക്കാൻ തുടങ്ങാൻ + ബട്ടൺ തിരഞ്ഞെടുക്കുക",
+        "properties": [
+          {
+            "title": "വൈദഗ്ധ്യം",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

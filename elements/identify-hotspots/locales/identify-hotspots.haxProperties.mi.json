@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Atahanga",
-        "description": "Te pikitia e rapua ana e ngā ākonga."
+        "description": "Te pikitia e rapua ana e ngā ākonga.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Kuputuhi kē",
-        "description": "Ka whakaahua i te pikitia mō te hunga kāore e kite. Kāore rawa e whakaaturia hei taitara."
+        "description": "Ka whakaahua i te pikitia mō te hunga kāore e kite. Kāore rawa e whakaaturia hei taitara.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Taitara",
-        "description": "He taitara poto e kitea ana i runga ake i te pikitia."
+        "description": "He taitara poto e kitea ana i runga ake i te pikitia.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Pātai",
-        "description": "Te mea e tonoa ana ngā ākonga kia kimihia i te pikitia."
+        "description": "Te mea e tonoa ana ngā ākonga kia kimihia i te pikitia.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Ngā whakautu",
-        "description": "He porotītaha whai ingoa ia whakautu i te pikitia. Ko te tūranga me te rahi he ōrau o te pikitia, ka inea mai i tōna kokonga mauī o runga. I te wā whakatika, ka tāhuhia ia whakautu i te pikitia."
+        "description": "He porotītaha whai ingoa ia whakautu i te pikitia. Ko te tūranga me te rahi he ōrau o te pikitia, ka inea mai i tōna kokonga mauī o runga. I te wā whakatika, ka tāhuhia ia whakautu i te pikitia.",
+        "properties": [
+          {
+            "title": "Ingoa",
+            "description": "Ka pānuitia ina kitea, ina tīpakohia rānei tēnei wāhi e te ākonga.",
+            "property": "label"
+          },
+          {
+            "title": "Mauī (%)",
+            "description": "Tapa mauī o te wāhi.",
+            "property": "x"
+          },
+          {
+            "title": "Runga (%)",
+            "description": "Tapa runga o te wāhi.",
+            "property": "y"
+          },
+          {
+            "title": "Whānui (%)",
+            "description": "Te whānui o te wāhi.",
+            "property": "width"
+          },
+          {
+            "title": "Teitei (%)",
+            "description": "Te teitei o te wāhi.",
+            "property": "height"
+          },
+          {
+            "title": "Wāhi wera hei kimi",
+            "description": "Kā: me kimi ngā ākonga i tēnei wāhi. Weto: he maunu whai ingoa ka kīia he hapa.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Ngā ngana",
-        "description": "E hia ngā wā ka taea e te ākonga te ngana. Ko te 0 te tikanga kāore he tepe."
+        "description": "E hia ngā wā ka taea e te ākonga te ngana. Ko te 0 te tikanga kāore he tepe.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Ngā hapa e whakaaetia ana",
-        "description": "E hia ngā hapa ka whakamutu i tētahi ngana. Ko te 0 te tikanga kāore he tepe, ā, ka whiwhi ngā ākonga i tētahi pātene Whakaoti."
+        "description": "E hia ngā hapa ka whakamutu i tētahi ngana. Ko te 0 te tikanga kāore he tepe, ā, ka whiwhi ngā ākonga i tētahi pātene Whakaoti.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Ka taea te kōpaki",
-        "description": "Whakaaturia tēnei pātai hei rārangi ka tuwhera, ka kati hoki. Ka kati te whakatuwhera i tētahi i ētahi atu pātai kōpaki i tōna taha."
+        "description": "Whakaaturia tēnei pātai hei rārangi ka tuwhera, ka kati hoki. Ka kati te whakatuwhera i tētahi i ētahi atu pātai kōpaki i tōna taha.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Tīmata kua kōpakina",
-        "description": "Ina taea te kōpaki, tīmata hei rārangi kua kati e whakaatu ana i te pātai me tōna tūnga anake."
+        "description": "Ina taea te kōpaki, tīmata hei rārangi kua kati e whakaatu ana i te pātai me tōna tūnga anake.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Hōputu kōeke",
-        "description": "OER Schema: hōputu kōeke mō tēnei aromatawai (hei tauira, ngā piro, te reta, te ōrau, te whakaoti)."
+        "description": "OER Schema: hōputu kōeke mō tēnei aromatawai (hei tauira, ngā piro, te reta, te ōrau, te whakaoti).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Whāinga ako",
-        "description": "OER Schema: te whāinga ako e hāngai ana ki tēnei aromatawai."
+        "description": "OER Schema: te whāinga ako e hāngai ana ki tēnei aromatawai.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ingoa o te pātaitai",
-        "description": "Te ingoa pātaitai ka tukuna mō te whakamahi i ngā taiao e akiakina ana e xAPI hei tautohu i tēnei tūemi"
+        "description": "Te ingoa pātaitai ka tukuna mō te whakamahi i ngā taiao e akiakina ana e xAPI hei tautohu i tēnei tūemi",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Akoranga",
-        "description": "OER Schema: te akoranga e whakaritea ana tēnei aromatawai."
+        "description": "OER Schema: te akoranga e whakaritea ana tēnei aromatawai.",
+        "property": "forCourse"
       }
     ]
   }

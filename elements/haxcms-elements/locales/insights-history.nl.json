@@ -1,0 +1,11 @@
+{
+  "noScans": "Nog geen scans opgeslagen. Scan de hele site om de eerste op te slaan.",
+  "oneScan": "Eerste scan opgeslagen op {date}. Veranderingen verschijnen na een scan op een andere dag.",
+  "since": "sinds {date}",
+  "noChange": "Geen verandering",
+  "better": "beter",
+  "worse": "slechter",
+  "table": "Elke opgeslagen scan",
+  "tableRecent": "De laatste {n} opgeslagen scans",
+  "date": "Datum"
+}

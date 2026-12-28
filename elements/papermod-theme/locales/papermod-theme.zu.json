@@ -8,5 +8,18 @@
   "search": "Sesha",
   "toggleDarkMode": "Guqula imodi emnyama",
   "pageNavigation": "Ukuzulazula kwekhasi",
-  "lastUpdated": "Kubuyekezwe okokugcina"
+  "lastUpdated": "Kubuyekezwe okokugcina",
+  "viewFullPhoto": "Buka isithombe esigcwele",
+  "moreFrom": "Okunye okuvela ku-{title}",
+  "filterLinks": "Hlunga izixhumanisi",
+  "noMatches": "Azikho izixhumanisi ezifanayo.",
+  "slideLeft": "Isilayidi esandulele",
+  "slideRight": "Isilayidi esilandelayo",
+  "slideUp": "Khuphuka izinga",
+  "slideDown": "Yehla izinga",
+  "slideCount": "Isilayidi {at} kwezingu-{of}",
+  "linkedFrom": "Kuxhunyaniswe kusuka ku-",
+  "linksTo": "Ixhumanisa ku-",
+  "noLinks": "Akukho lutho okwamanje.",
+  "connections": "Ukuxhumana"
 }

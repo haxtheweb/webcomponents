@@ -21,5 +21,6 @@
   "demoSaved": "{region} wedi'i gadw yn y demo hwn. Does dim byd yn cael ei anfon.",
   "saveFailed": "Ni chafodd {region} ei gadw: {reason}",
   "nameRequired": "Mae angen enw ar bob darn o gynnwys.",
-  "hiddenUnreadable": "doedd dim modd darllen cynnwys nad yw'r dudalen hon yn ei ddangos i gadw ei le"
+  "hiddenUnreadable": "doedd dim modd darllen cynnwys nad yw'r dudalen hon yn ei ddangos i gadw ei le",
+  "noConnection": "doedd dim modd cyrraedd y gweinydd. Gwiriwch eich cysylltiad, yna cadwch eto."
 }

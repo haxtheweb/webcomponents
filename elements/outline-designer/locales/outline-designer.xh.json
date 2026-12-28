@@ -138,5 +138,7 @@
   "undoAction": "Buyisela umva: {action}",
   "undone": "Kubuyiselwe umva: {action}",
   "unlockedPage": "Kuvulwe {title}",
-  "withSubpages": "namaphepha angaphantsi angu-{count}"
+  "withSubpages": "namaphepha angaphantsi angu-{count}",
+  "pageCountOne": "Iphepha eli-1",
+  "unpublished": "Ayipapashwanga"
 }

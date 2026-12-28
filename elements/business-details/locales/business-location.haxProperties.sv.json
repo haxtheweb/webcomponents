@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Företagets plats",
+    "description": "Adressen, en länk till vägbeskrivning och en karta. Följer blocket med företagsuppgifter."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Rubrik",
+        "description": "Visas ovanför adressen.",
+        "property": "heading"
+      },
+      {
+        "title": "Utelämna kartan",
+        "description": "Visa bara adressen och vägbeskrivningen.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

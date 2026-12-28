@@ -152,6 +152,8 @@
   "typeForQuickActions": "Укуцајте '/' за брзе радње",
   "addBlockHere": "Додај блок овде (/)",
   "leaveEditingHint": "Уређивање. Tab увлачи текст. Да напустите област уређивања, притисните Escape, па Tab.",
+  "blockAdded": "Додат блок: {block}",
+  "blocksAdded": "Додато блокова: {count}",
   "uploadSuccessful": "Отпремање је успело!",
   "cantHandleLinkType": "Нажалост, HAX још не зна како да обради тај тип везе.",
   "pickHowToPresent": "Изаберите како да прикажете овај {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Шаблон „{title}“ је сачуван са 1 датотеком ({where})",
   "templateSavedInWithFiles": "Шаблон „{title}“ је сачуван, број датотека: {count} ({where})",
   "templateSavedInWithoutFiles": "Шаблон „{title}“ је сачуван ({where}), али не и његове датотеке: {message}",
-  "uploadTooLarge": "датотека има {size} MB, а овај сајт прихвата датотеке до {max} MB"
+  "uploadTooLarge": "датотека има {size} MB, а овај сајт прихвата датотеке до {max} MB",
+  "whatShouldHappenWithImages": "Шта урадити са овим сликама?",
+  "imagesDropCancelled": "Слике су отпремљене у датотеке вашег сајта, али нису постављене на страницу.",
+  "noBlocksMatch": "Ниједан блок не одговара појму \"{text}\"",
+  "blocksShown": "Приказано блокова: {count}",
+  "openFolderTitle": "Отвори фасциклу",
+  "openFolder": "Отвори фасциклу {name}",
+  "folderEmpty": "Ова фасцикла је празна. Превуците датотеке изнад да бисте их отпремили овде.",
+  "folderFiles": "{n} датотека",
+  "uploadToFolder": "Отпреми у фасциклу"
 }

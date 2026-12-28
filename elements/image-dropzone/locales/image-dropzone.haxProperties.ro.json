@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Imagine",
-        "description": "Imaginea pe care cursanții plasează etichete."
+        "description": "Imaginea pe care cursanții plasează etichete.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Text alternativ",
-        "description": "Descrie imaginea pentru persoanele care nu o pot vedea. Nu dezvăluiți unde merg etichetele."
+        "description": "Descrie imaginea pentru persoanele care nu o pot vedea. Nu dezvăluiți unde merg etichetele.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Titlul imaginii",
-        "description": "Un titlu scurt vizibil pentru imagine, afișat deasupra ei."
+        "description": "Un titlu scurt vizibil pentru imagine, afișat deasupra ei.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Întrebare",
-        "description": "Ce li se cere cursanților să facă cu etichetele."
+        "description": "Ce li se cere cursanților să facă cu etichetele.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Etichete și zone",
-        "description": "Fiecare element este o etichetă pe care cursanții o pot plasa. Dați unei etichete un nume de zonă pentru a-i pune zona pe imagine; o etichetă fără nume de zonă este în plus și nu aparține nicăieri. Numerele zonelor sunt procente din imagine."
+        "description": "Fiecare element este o etichetă pe care cursanții o pot plasa. Dați unei etichete un nume de zonă pentru a-i pune zona pe imagine; o etichetă fără nume de zonă este în plus și nu aparține nicăieri. Numerele zonelor sunt procente din imagine.",
+        "properties": [
+          {
+            "title": "Etichetă",
+            "description": "Textul pe care îl plasează cursanții.",
+            "property": "label"
+          },
+          {
+            "title": "Numele zonei",
+            "description": "Cum numesc cititoarele de ecran zona acestei etichete, de exemplu Banda de sus. Descrie unde se află, nu ce se pune acolo. Lasă gol pentru o etichetă în plus.",
+            "property": "zone"
+          },
+          {
+            "title": "Stânga (%)",
+            "description": "Distanța zonei față de marginea din stânga a imaginii.",
+            "property": "x"
+          },
+          {
+            "title": "Sus (%)",
+            "description": "Distanța zonei față de marginea de sus a imaginii.",
+            "property": "y"
+          },
+          {
+            "title": "Lățime (%)",
+            "description": "Lățimea zonei.",
+            "property": "width"
+          },
+          {
+            "title": "Înălțime (%)",
+            "description": "Înălțimea zonei.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Legendă",
-        "description": "Legendă opțională afișată sub imagine."
+        "description": "Legendă opțională afișată sub imagine.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Încercări",
-        "description": "De câte ori poate verifica un cursant. 0 înseamnă nelimitat."
+        "description": "De câte ori poate verifica un cursant. 0 înseamnă nelimitat.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Amestecați etichetele",
-        "description": "Afișați etichetele în altă ordine la fiecare vizită."
+        "description": "Afișați etichetele în altă ordine la fiecare vizită.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "Pliabil",
-        "description": "Afișați această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea."
+        "description": "Afișați această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Începeți restrâns",
-        "description": "Când este pliabilă, începe ca un rând închis care arată doar întrebarea și starea."
+        "description": "Când este pliabilă, începe ca un rând închis care arată doar întrebarea și starea.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format de notare",
-        "description": "OER Schema: formatul de notare pentru această evaluare (de ex. puncte, literă, procent, finalizare)."
+        "description": "OER Schema: formatul de notare pentru această evaluare (de ex. puncte, literă, procent, finalizare).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Obiectiv de învățare",
-        "description": "OER Schema: obiectivul de învățare asociat acestei evaluări."
+        "description": "OER Schema: obiectivul de învățare asociat acestei evaluări.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Numele testului",
-        "description": "Numele testului folosit pentru identificarea xAPI în sistemele de analiză."
+        "description": "Numele testului folosit pentru identificarea xAPI în sistemele de analiză.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Curs",
-        "description": "OER Schema: cursul căruia îi este destinată această evaluare."
+        "description": "OER Schema: cursul căruia îi este destinată această evaluare.",
+        "property": "forCourse"
       }
     ]
   }

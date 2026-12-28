@@ -152,6 +152,8 @@
   "typeForQuickActions": "تڪڙن عملن لاءِ '/' ٽائيپ ڪريو",
   "addBlockHere": "هتي بلاڪ شامل ڪريو (/)",
   "leaveEditingHint": "ايڊٽنگ. Tab متن کي اندر ڪري ٿو. ايڊٽنگ واري علائقي مان نڪرڻ لاءِ Escape دٻايو، پوءِ Tab.",
+  "blockAdded": "{block} شامل ٿيو",
+  "blocksAdded": "شامل ٿيل بلاڪ: {count}",
   "uploadSuccessful": "اپلوڊ ڪامياب!",
   "cantHandleLinkType": "معاف ڪجو، HAX اڃا نٿو ڄاڻي ته هن قسم جي لنڪ کي ڪيئن سنڀالجي.",
   "pickHowToPresent": "چونڊيو ته هي {type} ڪيئن پيش ڪجي",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "ٽيمپليٽ \"{title}\" 1 فائل سان محفوظ ٿيو ({where})",
   "templateSavedInWithFiles": "ٽيمپليٽ \"{title}\" {count} فائلن سان محفوظ ٿيو ({where})",
   "templateSavedInWithoutFiles": "ٽيمپليٽ \"{title}\" محفوظ ٿيو ({where})، پر ان جون فائلون نه: {message}",
-  "uploadTooLarge": "فائل {size} MB آهي، ۽ هيءَ سائيٽ {max} MB تائين فائلون وٺي ٿي"
+  "uploadTooLarge": "فائل {size} MB آهي، ۽ هيءَ سائيٽ {max} MB تائين فائلون وٺي ٿي",
+  "whatShouldHappenWithImages": "انهن تصويرن سان ڇا ڪيو وڃي؟",
+  "imagesDropCancelled": "تصويرون توهان جي سائيٽ جي فائلن ۾ اپلوڊ ٿيون پر صفحي تي نه رکيون ويون.",
+  "noBlocksMatch": "ڪو به بلاڪ \"{text}\" سان نٿو ملي",
+  "blocksShown": "ڏيکاريل بلاڪ: {count}",
+  "openFolderTitle": "فولڊر کوليو",
+  "openFolder": "فولڊر {name} کوليو",
+  "folderEmpty": "هي فولڊر خالي آهي. هتي اپلوڊ ڪرڻ لاءِ فائلون مٿي ڇڏيو.",
+  "folderFiles": "{n} فائلون",
+  "uploadToFolder": "فولڊر ۾ اپلوڊ ڪريو"
 }

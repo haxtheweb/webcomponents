@@ -152,6 +152,8 @@
   "typeForQuickActions": "Patohia te '/' mō ngā mahi tere",
   "addBlockHere": "Tāpiri paraka ki konei (/)",
   "leaveEditingHint": "E whakatika ana. Ka whakatauwehe te Tab i te kuputuhi. Hei wehe i te wāhi whakatika, pēhia te Escape, kātahi te Tab.",
+  "blockAdded": "Kua tāpirihia a {block}",
+  "blocksAdded": "Ngā paraka kua tāpirihia: {count}",
   "uploadSuccessful": "I angitu te tukuake!",
   "cantHandleLinkType": "Aroha mai, kāore anō a HAX kia mōhio me pēhea te whakahaere i taua momo hono.",
   "pickHowToPresent": "Kōwhiria me pēhea te whakaatu i tēnei {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Kua tiakina te tauira \"{title}\" me te kōnae 1 ({where})",
   "templateSavedInWithFiles": "Kua tiakina te tauira \"{title}\" me ngā kōnae {count} ({where})",
   "templateSavedInWithoutFiles": "Kua tiakina te tauira \"{title}\" ({where}), engari kāore ōna kōnae: {message}",
-  "uploadTooLarge": "he {size} MB te kōnae, ā, ka whakaae tēnei pae ki ngā kōnae tae noa ki te {max} MB"
+  "uploadTooLarge": "he {size} MB te kōnae, ā, ka whakaae tēnei pae ki ngā kōnae tae noa ki te {max} MB",
+  "whatShouldHappenWithImages": "Me aha ēnei whakaahua?",
+  "imagesDropCancelled": "I tukuake ngā whakaahua ki ngā kōnae o tō pae engari kāore i whakanohoia ki te whārangi.",
+  "noBlocksMatch": "Kāore he paraka e ōrite ana ki \"{text}\"",
+  "blocksShown": "Ngā paraka e whakaaturia ana: {count}",
+  "openFolderTitle": "Huakina te kōpaki",
+  "openFolder": "Huakina te kōpaki {name}",
+  "folderEmpty": "Kei te piako tēnei kōpaki. Tukuna ngā kōnae ki runga ake hei tukuake ki konei.",
+  "folderFiles": "{n} kōnae",
+  "uploadToFolder": "Tukuake ki te kōpaki"
 }

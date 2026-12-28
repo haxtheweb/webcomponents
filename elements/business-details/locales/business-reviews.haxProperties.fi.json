@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Yrityksen arvostelut",
+    "description": "Asiakkaiden palaute rinnakkain ja linkki kaikkiin arvosteluihin. Perustuu Yrityksen tiedot -lohkoon."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Otsikko",
+        "description": "Näytetään arvostelujen yläpuolella.",
+        "property": "heading"
+      }
+    ]
+  }
+}

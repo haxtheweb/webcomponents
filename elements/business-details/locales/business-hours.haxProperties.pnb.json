@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "کاروباری ویلا",
+    "description": "ہن کھلا اے کہ نہیں، تے پورا ہفتہ۔ کاروبار دی تفصیل والے بلاک مطابق چلدا اے۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "سرخی",
+        "description": "اوقات دے اُتے وکھائی جاندی اے۔",
+        "property": "heading"
+      },
+      {
+        "title": "صرف ہن کھلا یا بند",
+        "description": "ہفتہ چھڈ دیو۔",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

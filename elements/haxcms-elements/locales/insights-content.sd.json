@@ -63,5 +63,10 @@
   "comingSoon": "جلد اچي رهيو آهي",
   "trendsTitle": "رجحان",
   "trendsBody": "وقت سان گڏ لفظ ۽ صفحا، ۽ آخري اسڪين کان پوءِ ڇا بدليو.",
-  "byTopPageHint": "خاڪي جي چوٽي تي صفحا، انهن هيٺ هر شيءِ سميت"
+  "byTopPageHint": "خاڪي جي چوٽي تي صفحا، انهن هيٺ هر شيءِ سميت",
+  "needsServer": "سرور گهرجي",
+  "trendsHint": "سڄي سائيٽ جي اسڪينن وچ ۾ تبديليون، روزانو هڪ",
+  "measurePages": "صفحا",
+  "measureWords": "لفظ",
+  "measureParagraphs": "پيراگراف"
 }

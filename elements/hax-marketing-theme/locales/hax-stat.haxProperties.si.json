@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "ගණන් කළ යුතු අංකය"
+        "title": "ගණන් කළ යුතු අංකය",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "අංකයට පෙර"
+        "title": "අංකයට පෙර",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "අංකයට පසු"
+        "title": "අංකයට පසු",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "අංකයක් වෙනුවට වචන"
+        "title": "දහස් වෙන්කරණය (උදාහරණයක් ලෙස කොමාවක්)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "එය ගණන් කරන දේ"
+        "title": "අංකයක් වෙනුවට වචන",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud හි කතා ලිපිනය (stories/ee450a19)"
+        "title": "එය ගණන් කරන දේ",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud හි කතා ලිපිනය (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

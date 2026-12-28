@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Термин",
-        "description": "Окурмандар аныктамасын көрүү үчүн баса турган сөз же сөз айкашы."
+        "description": "Окурмандар аныктамасын көрүү үчүн баса турган сөз же сөз айкашы.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Аныктама",
-        "description": "Термин басылганда көрсөтүлгөн аныктама."
+        "description": "Термин басылганда көрсөтүлгөн аныктама.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Калкыма терезе",
-        "description": "Аныктаманы сап ичинде эмес, калкыма терезеде көрсөтүү."
+        "description": "Аныктаманы сап ичинде эмес, калкыма терезеде көрсөтүү.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Шилтемелер",
-        "description": "Бул терминге байланыштуу кошумча шилтемелердин тизмеси."
+        "description": "Бул терминге байланыштуу кошумча шилтемелердин тизмеси.",
+        "properties": [
+          {
+            "title": "Шилтеменин аталышы",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

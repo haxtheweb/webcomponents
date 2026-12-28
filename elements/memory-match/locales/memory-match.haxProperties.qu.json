@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Suti",
-        "description": "Uma siq'ipi rikuchisqa mañakuy, kayhina: Simita llamk'ayninwan tupachiy."
+        "description": "Uma siq'ipi rikuchisqa mañakuy, kayhina: Simita llamk'ayninwan tupachiy.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Yanantinkuna",
-        "description": "Sapa yanantin kuska kaq iskay tarjetakuna, sapa kutilla huk simi sut'inchayninwan. Huk ladoqa qillqata, rikch'ata utaq iskayninta munan."
+        "description": "Sapa yanantin kuska kaq iskay tarjetakuna, sapa kutilla huk simi sut'inchayninwan. Huk ladoqa qillqata, rikch'ata utaq iskayninta munan.",
+        "properties": [
+          {
+            "title": "Ñawpaq tarjetapa qillqan",
+            "description": "Kayhina simi.",
+            "property": "a"
+          },
+          {
+            "title": "Ñawpaq tarjetapa rikch'an",
+            "description": "Munaspa uchuy rikch'a.",
+            "property": "aImage"
+          },
+          {
+            "title": "Ñawpaq tarjeta rikch'apa willakuynin",
+            "description": "Rikch'apaq hukniray qillqa. Tarjetapa mana qillqan kaptin munasqa.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Iskay kaq tarjetapa qillqan",
+            "description": "Kayhina ima niyta munasqan.",
+            "property": "b"
+          },
+          {
+            "title": "Iskay kaq tarjetapa rikch'an",
+            "description": "Munaspa uchuy rikch'a.",
+            "property": "bImage"
+          },
+          {
+            "title": "Iskay kaq tarjeta rikch'apa willakuynin",
+            "description": "Rikch'apaq hukniray qillqa. Tarjetapa mana qillqan kaptin munasqa.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Sapaqchay llimp'i",
-        "description": "Uma siq'i chip, tarjetakunap qhipan, ñit'inapaq munaspa churana llimp'i."
+        "description": "Uma siq'i chip, tarjetakunap qhipan, ñit'inapaq munaspa churana llimp'i.",
+        "property": "accentColor"
       }
     ]
   }

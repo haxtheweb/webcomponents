@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Слика",
-        "description": "Додајте слику уз препоруку."
+        "description": "Додајте слику уз препоруку.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Пуно име",
-        "description": "Име особе која даје препоруку."
+        "description": "Име особе која даје препоруку.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Позиција или звање",
-        "description": "Позиција или звање особе."
+        "description": "Позиција или звање особе.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Цитат",
-        "description": "Цитат аутора препоруке."
+        "description": "Цитат аутора препоруке.",
+        "slot": ""
+      },
+      {
+        "title": "Звездице",
+        "description": "Звездице које је особа дала, од 1 до 5. Оставите празно ако их нема.",
+        "property": "rating"
+      },
+      {
+        "title": "Одакле потиче",
+        "description": "Сајт или лист из ког је цитат.",
+        "property": "source"
+      },
+      {
+        "title": "Веза ка оригиналу",
+        "description": "Адреса цитата тамо где је први пут објављен.",
+        "property": "link"
       }
     ]
   }

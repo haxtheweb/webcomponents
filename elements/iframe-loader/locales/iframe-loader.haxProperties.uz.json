@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Resurs URL",
-        "description": "Joylashtiriladigan veb-sahifa manzili."
+        "description": "Joylashtiriladigan veb-sahifa manzili.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Balandlik",
-        "description": "Joylashtirilgan sahifaning balandligi."
+        "description": "Joylashtirilgan sahifaning balandligi.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Kenglik",
-        "description": "Joylashtirilgan sahifaning kengligi."
+        "description": "Joylashtirilgan sahifaning kengligi.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Laboratoriya taʼminotchisi fayli",
+        "description": "Brauzer laboratoriyasi uchun: taʼminotchi fayli, /.well-known/lab-supplier.json bilan tugaydigan manzil. Keyin birini tanlash uchun blokdagi Laboratoriyalarni tekshirish tugmasidan foydalaning. Oʻquvchilar laboratoriyaga nima kerakligini koʻradi va uni oʻzlari boshlaydi.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laboratoriya",
+        "description": "Blokda laboratoriya tanlaganingizda toʻldiriladi.",
+        "property": "lab"
+      },
+      {
+        "title": "Laboratoriya versiyasi",
+        "description": "Laboratoriyani bitta versiyada saqlang, masalan 1.2.0. Joriy versiyasi uchun boʻsh qoldiring.",
+        "property": "version"
+      },
+      {
         "title": "Formalarga ruxsat berish",
-        "description": "Joylashtirilgan sahifaga formalarni yuborishga ruxsat berish."
+        "description": "Joylashtirilgan sahifaga formalarni yuborishga ruxsat berish.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Qalqib chiquvchi oynalarga ruxsat berish",
-        "description": "Joylashtirilgan sahifaga qalqib chiquvchi oynalar va yangi varaqlarni ochishga ruxsat berish."
+        "description": "Joylashtirilgan sahifaga qalqib chiquvchi oynalar va yangi varaqlarni ochishga ruxsat berish.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Dialoglarga ruxsat berish",
-        "description": "Joylashtirilgan sahifaga ogohlantirish, tasdiqlash va chop etish dialoglarini ko‘rsatishga ruxsat berish."
+        "description": "Joylashtirilgan sahifaga ogohlantirish, tasdiqlash va chop etish dialoglarini ko‘rsatishga ruxsat berish.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Yuklab olishlarga ruxsat berish",
-        "description": "Joylashtirilgan sahifaga fayllarni yuklab olishga ruxsat berish."
+        "description": "Joylashtirilgan sahifaga fayllarni yuklab olishga ruxsat berish.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Bu kompyuterdagi ilovalarga ruxsat berish",
-        "description": "Joylashtirilgan sahifaga tashrif buyuruvchining o‘z kompyuteri yoki tarmog‘idagi ilovalarga, masalan, mahalliy sun’iy intellektga murojaat qilishni so‘rashga ruxsat berish. Brauzer avval tashrif buyuruvchidan so‘raydi."
+        "description": "Joylashtirilgan sahifaga tashrif buyuruvchining o‘z kompyuteri yoki tarmog‘idagi ilovalarga, masalan, mahalliy sun’iy intellektga murojaat qilishni so‘rashga ruxsat berish. Brauzer avval tashrif buyuruvchidan so‘raydi.",
+        "property": "localNetwork"
       }
     ]
   }

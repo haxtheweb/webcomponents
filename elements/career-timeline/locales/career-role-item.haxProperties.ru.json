@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Название"
+        "title": "Название",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Дата начала"
+        "title": "Дата начала",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Дата окончания (необязательно)"
+        "title": "Дата окончания (необязательно)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Связанные навыки",
-        "description": "Нажмите кнопку +, чтобы начать добавлять навыки"
+        "description": "Нажмите кнопку +, чтобы начать добавлять навыки",
+        "properties": [
+          {
+            "title": "Навык",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

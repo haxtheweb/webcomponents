@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Sayılacak sayı"
+        "title": "Sayılacak sayı",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Sayıdan önce"
+        "title": "Sayıdan önce",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Sayıdan sonra"
+        "title": "Sayıdan sonra",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Sayı yerine kelimeler"
+        "title": "Binlik ayırıcı (örneğin virgül)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Neyi saydığı"
+        "title": "Sayı yerine kelimeler",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud üzerindeki hikâye adresi (stories/ee450a19)"
+        "title": "Neyi saydığı",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud üzerindeki hikâye adresi (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

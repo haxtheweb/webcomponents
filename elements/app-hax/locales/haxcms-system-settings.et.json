@@ -89,7 +89,7 @@
   "info": "Teave",
   "comingSoon": "Tulekul",
   "systemSettings": "Süsteemi seaded",
-  "systemSettingsDescription": "Süsteemitaseme juhtelemendid käituskeskkonna oleku, komplektide, teemade, lubatud plokkide, integratsioonide, meedia vaikeväärtuste, seadistuse vaikeväärtuste ja globaalse kohandatud koodi jaoks.",
+  "systemSettingsDescription": "Süsteemitaseme juhtimine: käitusolek, komplektid, teemad, lubatud plokid, meedia vaikeväärtused, seadistuse vaikeväärtused ja üldine kohandatud kood.",
   "loadingSkeletonOptions": "Komplektivalikute laadimine…",
   "dragDropSkeleton": "Lohista komplekti JSON-fail siia, et lisada see kasutaja komplektide hulka.",
   "uploadEndpointUnavailable": "Selle taustsüsteemi jaoks pole üleslaadimise lõpp-punkt saadaval.",

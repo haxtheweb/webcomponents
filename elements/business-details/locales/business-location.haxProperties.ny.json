@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Malo a bizinesi",
+    "description": "Adiresi, ulalo wa malangizo a njira ndi mapu. Imatsatira gawo la Zambiri za bizinesi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Mutu",
+        "description": "Umaonetsedwa pamwamba pa adiresi.",
+        "property": "heading"
+      },
+      {
+        "title": "Siyani mapu",
+        "description": "Onetsani adiresi ndi malangizo a njira okha.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

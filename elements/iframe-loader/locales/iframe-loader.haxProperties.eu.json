@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Baliabidearen URLa",
-        "description": "Kapsulatu beharreko web-orriaren helbidea."
+        "description": "Kapsulatu beharreko web-orriaren helbidea.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Altuera",
-        "description": "Kapsulatutako orriaren altuera."
+        "description": "Kapsulatutako orriaren altuera.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Zabalera",
-        "description": "Kapsulatutako orriaren zabalera."
+        "description": "Kapsulatutako orriaren zabalera.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Laborategi-hornitzailearen fitxategia",
+        "description": "Nabigatzaileko laborategi baterako: hornitzailearen fitxategia, /.well-known/lab-supplier.json amaierako helbidea. Ondoren erabili blokeko Egiaztatu laborategiak bat aukeratzeko. Ikasleek laborategiak zer behar duen ikusten dute eta beraiek hasten dute.",
+        "property": "manifest"
+      },
+      {
+        "title": "Laborategia",
+        "description": "Blokean laborategi bat aukeratzean betetzen da.",
+        "property": "lab"
+      },
+      {
+        "title": "Laborategiaren bertsioa",
+        "description": "Mantendu laborategia bertsio batean, adibidez 1.2.0. Utzi hutsik uneko bertsiorako.",
+        "property": "version"
+      },
+      {
         "title": "Baimendu inprimakiak",
-        "description": "Utzi txertatutako orriari inprimakiak bidaltzen."
+        "description": "Utzi txertatutako orriari inprimakiak bidaltzen.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Baimendu laster-leihoak",
-        "description": "Utzi txertatutako orriari laster-leihoak eta fitxa berriak irekitzen."
+        "description": "Utzi txertatutako orriari laster-leihoak eta fitxa berriak irekitzen.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Baimendu elkarrizketa-koadroak",
-        "description": "Utzi txertatutako orriari alerta, berrespen eta inprimatze koadroak erakusten."
+        "description": "Utzi txertatutako orriari alerta, berrespen eta inprimatze koadroak erakusten.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Baimendu deskargak",
-        "description": "Utzi txertatutako orriari fitxategiak deskargatzen."
+        "description": "Utzi txertatutako orriari fitxategiak deskargatzen.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Baimendu ordenagailu honetako aplikazioak",
-        "description": "Utzi txertatutako orriari bisitariaren ordenagailuko edo sareko aplikazioetara iristeko eskatzen, hala nola AA lokal bat. Nabigatzaileak bisitariari galdetzen dio lehenik."
+        "description": "Utzi txertatutako orriari bisitariaren ordenagailuko edo sareko aplikazioetara iristeko eskatzen, hala nola AA lokal bat. Nabigatzaileak bisitariari galdetzen dio lehenik.",
+        "property": "localNetwork"
       }
     ]
   }

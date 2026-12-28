@@ -101,5 +101,14 @@
   "result": "Resultat",
   "noProblems": "All gepréiften externe Link huet geäntwert.",
   "noOutsideToCheck": "Keng extern Linken ze préiwen.",
-  "linkFindingsHint": "Vun de Linken op all Säit an den Adressen vun de Säite vum Site"
+  "linkFindingsHint": "Vun de Linken op all Säit an den Adressen vun de Säite vum Site",
+  "needsServer": "Brauch e Server",
+  "recheckLabel": "Extern Linken nach eng Kéier préiwen",
+  "recheckHelp": "Leeft am Hannergrond, wann een, deen dëse Site ännere kann, en opmécht. Linken, déi fonctionéiert hunn an opgehalen hunn, ginn an der Klack op der Iwwersiicht ugewisen.",
+  "recheckOff": "Ni",
+  "recheck7": "All Woch",
+  "recheck30": "All Mount",
+  "recheck90": "All 3 Méint",
+  "lastChecked": "Fir d'lescht gepréift {date}",
+  "stoppedOn": "Funktionéiert net méi zanter {date}"
 }

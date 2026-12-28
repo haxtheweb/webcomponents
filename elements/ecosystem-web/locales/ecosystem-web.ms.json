@@ -37,6 +37,7 @@
   "schema": "Kontrak skema",
   "rel": "Hubungan",
   "dragHint": "Seret untuk menggerakkan · cubit atau Ctrl + tatal untuk zum",
+  "tileKeys": "Kekunci anak panah bergerak dari jubin ke jubin",
   "prerelease": "Pra-keluaran",
   "planned": "Dirancang",
   "gap": "Jurang",

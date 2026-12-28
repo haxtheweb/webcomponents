@@ -1,0 +1,11 @@
+{
+  "noScans": "Palibe kuunika kosungidwa panobe. Unikani webusayiti yonse kuti musunge koyamba.",
+  "oneScan": "Kuunika koyamba kunasungidwa {date}. Kusintha kumaoneka pambuyo pounika tsiku lina.",
+  "since": "kuyambira {date}",
+  "noChange": "Palibe kusintha",
+  "better": "bwino kuposa kale",
+  "worse": "moipa kuposa kale",
+  "table": "Kuunika kulikonse kosungidwa",
+  "tableRecent": "Kuunika {n} komaliza kosungidwa",
+  "date": "Tsiku"
+}

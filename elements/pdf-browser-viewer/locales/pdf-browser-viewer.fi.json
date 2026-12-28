@@ -6,5 +6,7 @@
   "exitFullScreen": "Poistu koko näytön tilasta",
   "notSupported": "Näyttää siltä, ettei selaintasi ole määritetty näyttämään PDF-tiedostoja. Ei hätää, voit vain",
   "notSupportedLink": "napsauttaa tästä ladataksesi PDF-tiedoston.",
-  "download": "Lataa"
+  "download": "Lataa",
+  "opensOutside": "Tämä PDF avautuu omalle sivulleen.",
+  "openPdf": "Avaa PDF"
 }

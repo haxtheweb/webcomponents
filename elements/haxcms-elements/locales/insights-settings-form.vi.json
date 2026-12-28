@@ -1,0 +1,9 @@
+{
+  "save": "Lưu",
+  "saving": "Đang lưu…",
+  "useDefaults": "Dùng mặc định",
+  "saved": "Đã lưu",
+  "saveFailed": "Không lưu được các cài đặt này.",
+  "wholeNumber": "{label}: số nguyên từ {min} đến {max}",
+  "daysOption": "{n} ngày"
+}

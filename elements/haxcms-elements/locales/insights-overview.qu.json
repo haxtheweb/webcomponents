@@ -56,8 +56,19 @@
   "folderFlagged": "Qhawariy",
   "folderFlaggedLabel": "sutiyuq carpetapi mana kaq panqakuna",
   "noFolders": "Manaraq huñunapaq panqakuna kanchu.",
-  "laterTitle": "Qhipaman, servidorpi yuyaykuna quqwan",
-  "laterHistory": "Waqaychasqa tukusqakuna willakuypas",
-  "laterSchedule": "Pachachasqa hukmanta qhawariykuna",
-  "laterCli": "Kikin willay kamachiy siq'imanta"
+  "laterTitle": "Qhipaman",
+  "laterHistory": "Ñawpaq escaneokuna",
+  "laterSchedule": "Kikinmanta hukmanta escaneay",
+  "laterCli": "Kikin willay kamachiy siq'imanta",
+  "needsServer": "Huk servidorta munan",
+  "pastScans": "Ñawpaq escaneokuna",
+  "pastScansHint": "Sapa llapan kiti escaneopa llapan yupaynin, sapa p'unchaw huk",
+  "measureScore": "Kitipa qhali kaynin",
+  "measureFix": "Panqa qhawariy: allichana",
+  "rescanLabel": "Hukmanta escaneay",
+  "rescanHelp": "Huk runa kay kitita allichanapaq kichaptin, qhipa escaneo kayhina mawk'a kaptin, qhipapi purin.",
+  "rescanOff": "Mañakuptiyllam",
+  "rescanDay": "Huk p'unchaw qhipaman",
+  "rescanWeek": "Huk semana qhipaman",
+  "rescanMonth": "30 p'unchaw qhipaman"
 }

@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Larawan",
-        "description": "Magdagdag ng larawan sa testimonial."
+        "description": "Magdagdag ng larawan sa testimonial.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Buong Pangalan",
-        "description": "Pangalan ng taong nagbibigay ng testimonial."
+        "description": "Pangalan ng taong nagbibigay ng testimonial.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Posisyon o Titulo sa Trabaho",
-        "description": "Posisyon o titulo sa trabaho ng tao."
+        "description": "Posisyon o titulo sa trabaho ng tao.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Sipi",
-        "description": "Sipi mula sa may-akda ng testimonial."
+        "description": "Sipi mula sa may-akda ng testimonial.",
+        "slot": ""
+      },
+      {
+        "title": "Mga bituin",
+        "description": "Mga bituing ibinigay ng tao, mula 1 hanggang 5. Iwang blangko kung wala.",
+        "property": "rating"
+      },
+      {
+        "title": "Saan ito galing",
+        "description": "Ang site o pahayagang pinagmulan ng sipi.",
+        "property": "source"
+      },
+      {
+        "title": "Link sa orihinal",
+        "description": "Address ng sipi kung saan ito unang inilathala.",
+        "property": "link"
       }
     ]
   }

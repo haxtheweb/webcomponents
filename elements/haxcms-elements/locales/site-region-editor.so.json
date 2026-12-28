@@ -21,5 +21,6 @@
   "demoSaved": "{region} waa lagu kaydiyay bandhigan. Waxba lama dirayo.",
   "saveFailed": "{region} lama kaydin: {reason}",
   "nameRequired": "Qayb kasta oo nuxur ah waxay u baahan tahay magac.",
-  "hiddenUnreadable": "nuxurka uusan boggani muujin lama akhrin karin si loo ilaaliyo booskiisa"
+  "hiddenUnreadable": "nuxurka uusan boggani muujin lama akhrin karin si loo ilaaliyo booskiisa",
+  "noConnection": "server-ka lama gaari karin. Hubi xiriirkaaga, kadibna mar kale kaydi."
 }

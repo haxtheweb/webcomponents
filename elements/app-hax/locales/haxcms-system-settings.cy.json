@@ -89,7 +89,7 @@
   "info": "Gwybodaeth",
   "comingSoon": "Yn dod yn fuan",
   "systemSettings": "Gosodiadau'r system",
-  "systemSettingsDescription": "Rheolyddion lefel system ar gyfer statws amser rhedeg, Pecynnau, themâu, blociau a ganiateir, integreiddiadau, rhagosodiadau cyfryngau, rhagosodiadau ffurfweddu, a chod personol byd-eang.",
+  "systemSettingsDescription": "Rheolyddion lefel system ar gyfer statws amser rhedeg, Pecynnau, themâu, blociau a ganiateir, rhagosodiadau cyfryngau, rhagosodiadau ffurfweddu, a chod addasedig cyffredinol.",
   "loadingSkeletonOptions": "Wrthi'n llwytho opsiynau'r Pecynnau…",
   "dragDropSkeleton": "Llusgwch a gollwng ffeil JSON Pecyn i'w hychwanegu at Becynnau defnyddwyr.",
   "uploadEndpointUnavailable": "Nid yw'r pwynt terfyn llwytho i fyny ar gael ar gyfer yr ôl-wyneb hwn.",

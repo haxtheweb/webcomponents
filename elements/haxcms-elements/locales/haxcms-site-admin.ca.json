@@ -108,5 +108,6 @@
   "stay": "Queda't",
   "discardAndLeave": "Descarta i surt",
   "saveAndLeave": "Desa i surt",
-  "toolbar": "Barra d'eines"
+  "toolbar": "Barra d'eines",
+  "pluginScreenDescription": "Afegit per un connector d'aquest lloc"
 }

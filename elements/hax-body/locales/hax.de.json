@@ -152,6 +152,8 @@
   "typeForQuickActions": "„/“ eingeben für Schnellaktionen",
   "addBlockHere": "Hier einen Block hinzufügen (/)",
   "leaveEditingHint": "Bearbeitung. Tab rückt Text ein. Um den Bearbeitungsbereich zu verlassen, drücke Escape und dann Tab.",
+  "blockAdded": "{block} hinzugefügt",
+  "blocksAdded": "Hinzugefügte Blöcke: {count}",
   "uploadSuccessful": "Upload erfolgreich!",
   "cantHandleLinkType": "Leider weiß HAX noch nicht, wie dieser Linktyp zu behandeln ist.",
   "pickHowToPresent": "Wähle, wie dieses {type} dargestellt werden soll",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Vorlage „{title}“ mit 1 Datei gespeichert ({where})",
   "templateSavedInWithFiles": "Vorlage „{title}“ mit {count} Dateien gespeichert ({where})",
   "templateSavedInWithoutFiles": "Vorlage „{title}“ gespeichert ({where}), aber nicht ihre Dateien: {message}",
-  "uploadTooLarge": "die Datei ist {size} MB groß, und diese Website nimmt Dateien bis {max} MB an"
+  "uploadTooLarge": "die Datei ist {size} MB groß, und diese Website nimmt Dateien bis {max} MB an",
+  "whatShouldHappenWithImages": "Was soll mit diesen Bildern geschehen?",
+  "imagesDropCancelled": "Die Bilder wurden in deine Website-Dateien hochgeladen, aber nicht auf der Seite platziert.",
+  "noBlocksMatch": "Keine Blöcke passen zu „{text}“",
+  "blocksShown": "Angezeigte Blöcke: {count}",
+  "openFolderTitle": "Ordner öffnen",
+  "openFolder": "Ordner {name} öffnen",
+  "folderEmpty": "Dieser Ordner ist leer. Ziehe Dateien nach oben, um sie hier hochzuladen.",
+  "folderFiles": "{n} Dateien",
+  "uploadToFolder": "In Ordner hochladen"
 }

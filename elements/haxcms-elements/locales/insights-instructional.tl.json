@@ -59,8 +59,20 @@
   "showFewer": "Magpakita ng mas kaunti",
   "comingSoon": "Malapit na",
   "thresholds": "Mga threshold",
-  "thresholdsTitle": "Nakapirmi muna ang mga threshold sa ngayon.",
+  "thresholdsTitle": "Ano ang itinuturing na masyadong mahaba, masyadong manipis o masyadong luma",
   "thresholdsInUse": "Ang pader ng teksto ay may higit {perHeading} talata bawat pamuhatan; ang mahabang pahina ay may {longPage} o higit pang talata; ang manipis na pahina ay may wala pang {thinWords} salita.",
   "thresholdsBody": "Maaayos ang mga ito bawat site.",
-  "noWeeks": "Walang seksyong pinangalanang linggo."
+  "noWeeks": "Walang seksyong pinangalanang linggo.",
+  "needsServer": "Kailangan ng server",
+  "changeThresholds": "Baguhin",
+  "perHeadingLabel": "Mga talata bawat heading",
+  "perHeadingHelp": "Higit pa rito ay pader na ng teksto",
+  "longPageLabel": "Mga talata sa mahabang pahina",
+  "longPageHelp": "Ganito karami o higit pa",
+  "thinLabel": "Mga salita sa manipis na pahina",
+  "thinHelp": "Mas kaunti rito",
+  "oldLabel": "Mga taon bago maging luma ang pahina",
+  "oldHelp": "Ginagamit sa Pagiging bago",
+  "veryOldLabel": "Mga taon bago maging napakaluma ang pahina",
+  "veryOldHelp": "Hindi mas maaga kaysa sa luma"
 }

@@ -6,6 +6,9 @@
   "next": "Berikutnya",
   "nextSites": "Situs berikutnya",
   "viewNextSites": "Lihat situs berikutnya di korsel",
+  "sitesShown": "Situs ditampilkan: {count}",
+  "sitesFailed": "Situs Anda tidak dapat dimuat.",
+  "tryAgain": "Coba lagi",
   "noResults": "Tidak ada hasil",
   "noResultsCreateNewSite": "Tidak ada hasil, buat situs baru!",
   "noArchivedSites": "Tidak ada situs yang diarsipkan"

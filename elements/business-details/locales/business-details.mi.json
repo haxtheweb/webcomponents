@@ -1,0 +1,15 @@
+{
+  "hours": "Ngā hāora",
+  "visit": "Toro mai",
+  "contact": "Whakapā mai",
+  "openUntil": "Tuwhera tae noa ki {time}",
+  "opensToday": "Kua kati, ka tuwhera ā te {time}",
+  "opensTomorrow": "Kua kati, ka tuwhera āpōpō ā te {time}",
+  "opensOn": "Kua kati, ka tuwhera te {day} ā te {time}",
+  "closed": "Kua kati",
+  "getDirections": "Tikina ngā tohutohu haere",
+  "mapOf": "Mahere o {place}",
+  "nothingYet": "Tāpirihia tētahi paraka Taipitopito pakihi ki tēnei whārangi, ki te hiku rānei, ā, ka puta ōna taipitopito ki konei.",
+  "readReviews": "Pānuitia ā mātou arotake",
+  "readReviewsOn": "Pānuitia ā mātou arotake i {site}"
+}

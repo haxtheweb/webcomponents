@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Pukyu URL",
-        "description": "Ukhunman churana web panqap direccionnin."
+        "description": "Ukhunman churana web panqap direccionnin.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Sayaynin",
-        "description": "Ukhunman churasqa panqap sayaynin."
+        "description": "Ukhunman churasqa panqap sayaynin.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Kinraynin",
-        "description": "Ukhunman churasqa panqap kinraynin."
+        "description": "Ukhunman churasqa panqap kinraynin.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Lab quqpa willañiqin",
+        "description": "Navegador labpaq: quqpa willañiqin, /.well-known/lab-supplier.json nisqapi tukuq tiyana. Chaymanta bloquepi Labkunata qhawariy nisqata llamk'achiy huk akllanapaq. Yachakuqkuna lab ima munasqanta rikunku, kikinkutaq qallarinku.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Bloquepi labta akllaptiyki hunt'achisqa.",
+        "property": "lab"
+      },
+      {
+        "title": "Lab versión",
+        "description": "Labta huk versiónpi hap'iy, kayhina 1.2.0. Kunan versionninpaq ch'usaqta saqiy.",
+        "property": "version"
+      },
+      {
         "title": "Formulariokunata saqiy",
-        "description": "Ukhuman churasqa p'anqata formulariokunata kachananpaq saqiy."
+        "description": "Ukhuman churasqa p'anqata formulariokunata kachananpaq saqiy.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Pop-upkunata saqiy",
-        "description": "Ukhuman churasqa p'anqata pop-upkunata musuq pestañakunatapas kichananpaq saqiy."
+        "description": "Ukhuman churasqa p'anqata pop-upkunata musuq pestañakunatapas kichananpaq saqiy.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Dialogokunata saqiy",
-        "description": "Ukhuman churasqa p'anqata alerta, takyachiy, imprimiy dialogokunata rikuchinanpaq saqiy."
+        "description": "Ukhuman churasqa p'anqata alerta, takyachiy, imprimiy dialogokunata rikuchinanpaq saqiy.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Uraykachiykunata saqiy",
-        "description": "Ukhuman churasqa p'anqata archivokunata uraykachinanpaq saqiy."
+        "description": "Ukhuman churasqa p'anqata archivokunata uraykachinanpaq saqiy.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Kay computadorapi appkunata saqiy",
-        "description": "Ukhuman churasqa p'anqata watukuqpa kikin computadoranpi utaq redninpi appkunaman chayayta mañakunanpaq saqiy, ahinataq huk local AI. Browserqa ñawpaqta watukuqta tapun."
+        "description": "Ukhuman churasqa p'anqata watukuqpa kikin computadoranpi utaq redninpi appkunaman chayayta mañakunanpaq saqiy, ahinataq huk local AI. Browserqa ñawpaqta watukuqta tapun.",
+        "property": "localNetwork"
       }
     ]
   }

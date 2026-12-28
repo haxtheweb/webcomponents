@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Buang perubahan watak anda?",
   "discardCharacterMessage": "Watak anda mempunyai perubahan yang belum disimpan. Menutup sekarang akan membiarkannya seperti asal.",
   "discardChanges": "Buang perubahan",
-  "keepEditing": "Teruskan menyunting"
+  "keepEditing": "Teruskan menyunting",
+  "language": "Bahasa",
+  "workbenchLanguage": "Bahasa meja kerja",
+  "languageHelp": "Meja kerja mengikut bahasa pelayar anda melainkan anda memilih satu di sini. Setiap laman mengekalkan bahasanya sendiri, yang ditetapkan dalam tetapan SEO-nya.",
+  "languageFollowing": "Mengikut bahasa pelayar anda.",
+  "useBrowserLanguage": "Gunakan bahasa pelayar saya"
 }

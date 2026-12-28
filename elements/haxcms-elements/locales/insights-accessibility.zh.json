@@ -107,5 +107,8 @@
   "wcagChecksHint": "对已保存页面和站点设置的检查",
   "wcag22Caption": "WCAG 2.2 AA 成功标准",
   "fileMissing": "文件缺失",
-  "fileMissingReason": "在此地址找不到图片文件。请在“文件”中上传，或修正页面上的地址。"
+  "fileMissingReason": "在此地址找不到图片文件。请在“文件”中上传，或修正页面上的地址。",
+  "captionsYoutubeNote": "个视频带字幕；请检查自动生成的字幕",
+  "captionsNotAsked": "个尚未查询",
+  "noYoutube": "没有可查询的 YouTube 视频"
 }

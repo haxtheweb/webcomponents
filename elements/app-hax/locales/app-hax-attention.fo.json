@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Niðurtøkan av heimasíðuni steðgaði",
   "jobProgress": "{title}: framgongd",
   "nothingShownHidden": "Einki krevur tína ans ({count} fjald)",
-  "onlyNews": "Einki krevur tína ans. Nýtt í Hvat er nýtt: {count}"
+  "onlyNews": "Einki krevur tína ans. Nýtt í Hvat er nýtt: {count}",
+  "stalePages": "{count} síður ikki goymdar í {days} dagar",
+  "stalePagesOne": "1 síða ikki goymd í {days} dagar",
+  "brokenLinks": "{count} uttanhýsis leinki virka ikki longur",
+  "brokenLinksOne": "1 uttanhýsis leinki virkar ikki longur"
 }

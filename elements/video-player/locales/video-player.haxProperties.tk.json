@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Çeşme",
-        "description": "Bu media üçin URL."
+        "description": "Bu media üçin URL.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Ady",
-        "description": "Wideonyň aşagynda görkezilýän at."
+        "description": "Wideonyň aşagynda görkezilýän at.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Poster suraty",
-        "description": "Poster suratynyň URL-i."
+        "description": "Poster suratynyň URL-i.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Ýapyk subtitrler",
+        "description": "Subtitr faýlynyň URL salgysy. Has köp dil goşmak üçin muny arassalaň, wideony täzeden saýlaň we Tekst ýollary bölüminde ähli faýllary görkeziň.",
+        "property": "track"
+      },
+      {
         "title": "Tekst ýollary",
-        "description": "Wideo üçin ýapyk ýazgylar, subtitrler, düşündirişler we beýleki tekst ýollary."
+        "description": "Wideo üçin ýapyk ýazgylar, subtitrler, düşündirişler we beýleki tekst ýollary.",
+        "properties": [
+          {
+            "title": "Ýol faýly",
+            "description": "Ýol faýlynyň URL salgysy (WebVTT formaty).",
+            "property": "src"
+          },
+          {
+            "title": "Bellik",
+            "description": "Ýoluň belligi (meselem, 'Iňlis dili', 'Ispan dili', 'Sesli düşündiriş').",
+            "property": "label"
+          },
+          {
+            "title": "Dil kody",
+            "description": "Iki harply dil kody (meselem, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Ýoluň görnüşi",
+            "description": "Tekst ýolunyň görnüşi.",
+            "options": {
+              "subtitles": "Subtitrler",
+              "captions": "Subtitrler",
+              "descriptions": "Düşündirişler",
+              "chapters": "Bölümler",
+              "metadata": "Metamaglumatlar"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Başlangyç wagty",
-        "description": "Wideony belli bir wagtdan başla (sekunt)."
+        "description": "Wideony belli bir wagtdan başla (sekunt).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Gutaryş wagty",
-        "description": "Wideony belli bir wagtda gutar (sekunt), başlangyç wagty talap edilýär."
+        "description": "Wideony belli bir wagtda gutar (sekunt), başlangyç wagty talap edilýär.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Okuw tertibini işjeňleşdir",
-        "description": "Çalt öňe we yza aýlamagy öçürýär."
+        "description": "Çalt öňe we yza aýlamagy öçürýär.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube-da aç düwmesini aýyr",
-        "description": "Wideony YouTube-da açmak düwmesini aýyrýar."
+        "description": "Wideony YouTube-da açmak düwmesini aýyrýar.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Paýlaşmak salgysy goşulsynmy?",
-        "description": "Wideony paýlaşmak üçin salgy berýär."
+        "description": "Wideony paýlaşmak üçin salgy berýär.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Wagt belliklerini gizle",
-        "description": "Transkriptdäki wagt belliklerini gizle."
+        "description": "Transkriptdäki wagt belliklerini gizle.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Transkripti gizle",
-        "description": "Transkripti deslapky ýagdaýda gizle."
+        "description": "Transkripti deslapky ýagdaýda gizle.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Sesli düşündiriş ýoly",
-        "description": "Wizual elementleri beýan edýän sesli düşündiriş ýolunyň (MP3 faýly) URL salgysy."
+        "description": "Wizual elementleri beýan edýän sesli düşündiriş ýolunyň (MP3 faýly) URL salgysy.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Aksent reňki",
-        "description": "(könelişen) Pleýer üçin aksent reňkini saýlaň."
+        "description": "(könelişen) Pleýer üçin aksent reňkini saýlaň.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS ulanylmalydygyny görkezýär.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Fonda oýnatmaga rugsat ber",
-        "description": "Brauzer goýmajy fokusy ýitirende oýnamagy dowam et."
+        "description": "Brauzer goýmajy fokusy ýitirende oýnamagy dowam et.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Transkript üçin garaňky tema",
-        "description": "Transkript üçin garaňky temany işjeňleşdir."
+        "description": "Transkript üçin garaňky temany işjeňleşdir.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Interaktiwligi öçür",
-        "description": "Transkripti basylýan edýän interaktiw tertibi öçür."
+        "description": "Transkripti basylýan edýän interaktiw tertibi öçür.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Dil",
-        "description": "Medianyň dili."
+        "description": "Medianyň dili.",
+        "property": "lang"
       }
     ]
   }

@@ -6,6 +6,9 @@
   "next": "ຕໍ່ໄປ",
   "nextSites": "ເວັບໄຊຖັດໄປ",
   "viewNextSites": "ເບິ່ງເວັບໄຊຖັດໄປໃນຄາຣູເຊວ",
+  "sitesShown": "ເວັບໄຊທີ່ສະແດງ: {count}",
+  "sitesFailed": "ບໍ່ສາມາດໂຫຼດເວັບໄຊຂອງທ່ານໄດ້.",
+  "tryAgain": "ລອງອີກຄັ້ງ",
   "noResults": "ບໍ່ມີຜົນ",
   "noResultsCreateNewSite": "ບໍ່ມີຜົນ, ສ້າງເວັບໄຊໃໝ່ເລີຍ!",
   "noArchivedSites": "ບໍ່ມີເວັບໄຊທີ່ເກັບຖາວອນ"

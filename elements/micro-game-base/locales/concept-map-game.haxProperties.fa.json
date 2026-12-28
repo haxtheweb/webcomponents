@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "عنوان مأموریت"
+        "title": "عنوان مأموریت",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "مأموریت",
-        "description": "پیامی که در صفحه شروع نشان داده می‌شود. به بازیکن بگو این سفر برای چیست."
+        "description": "پیامی که در صفحه شروع نشان داده می‌شود. به بازیکن بگو این سفر برای چیست.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "مفهوم‌ها",
-        "description": "هر مفهوم یک کاشی روی نقشه است."
+        "description": "هر مفهوم یک کاشی روی نقشه است.",
+        "properties": [
+          {
+            "title": "نام",
+            "property": "label"
+          },
+          {
+            "title": "حروف کاشی",
+            "description": "حداکثر ۳ نویسه روی کاشی. برای استفاده از حرف اول، خالی بگذارید.",
+            "property": "glyph"
+          },
+          {
+            "title": "عبارت کوتاهی که پس از پیدا شدن نمایش داده می‌شود",
+            "property": "link"
+          },
+          {
+            "title": "چیستی آن",
+            "description": "یک یا دو جمله که وقتی شخصیت آن را لمس می‌کند نمایش داده می‌شود.",
+            "property": "text"
+          },
+          {
+            "title": "پیوند بیشتر بدانید",
+            "description": "اختیاری. نشانی وبی که با https:// یا / آغاز می‌شود",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "برچسب مرکز",
-        "description": "ایده‌ای که همه مفهوم‌ها در مجموع به آن می‌رسند."
+        "description": "ایده‌ای که همه مفهوم‌ها در مجموع به آن می‌رسند.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "بعد از بازی",
-        "description": "اختیاری. به‌جای کادر کپی پرامپت در پنل پایان، محتوای خودت را می‌گذارد، مثلاً گام بعدی یا یک پیوند."
+        "description": "اختیاری. به‌جای کادر کپی پرامپت در پنل پایان، محتوای خودت را می‌گذارد، مثلاً گام بعدی یا یک پیوند.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "دکمه‌های اضافی بعد از بازی",
-        "description": "اختیاری. دکمه‌ها یا پیوندهایی که کنار «بازی دوباره» در پنل پایان نشان داده می‌شوند."
+        "description": "اختیاری. دکمه‌ها یا پیوندهایی که کنار «بازی دوباره» در پنل پایان نشان داده می‌شوند.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "بذر شخصیت",
-        "description": "هر متنی. یک بذر همیشه یک شخصیت یکسان می‌سازد. این همان بذری است که آواتار HAX استفاده می‌کند."
+        "description": "هر متنی. یک بذر همیشه یک شخصیت یکسان می‌سازد. این همان بذری است که آواتار HAX استفاده می‌کند.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "از شخصیت فرد واردشده استفاده کن",
-        "description": "وقتی کسی در HAX وارد شده باشد، شخصیت شبیه آواتار خودش است. بقیه بذر بالا را می‌بینند."
+        "description": "وقتی کسی در HAX وارد شده باشد، شخصیت شبیه آواتار خودش است. بقیه بذر بالا را می‌بینند.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "کلاه شخصیت",
         "options": {
           "none": "هیچ",
@@ -62,37 +86,38 @@
           "party": "جشن",
           "pirate": "دزد دریایی",
           "watermelon": "هندوانه"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "عنوان پایان"
+        "title": "عنوان پایان",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "پیام پایان"
+        "title": "پیام پایان",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "خط بالای پرامپت",
-        "description": "برای خط پیش‌فرض خالی بگذار."
+        "description": "برای خط پیش‌فرض خالی بگذار.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "پرامپت برای کپی",
-        "description": "در پنل پایان با دکمه کپی نشان داده می‌شود. برای پنهان کردن کادر، پاکش کن."
+        "description": "در پنل پایان با دکمه کپی نشان داده می‌شود. برای پنهان کردن کادر، پاکش کن.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "نام بازی",
-        "description": "این بازی را در رویدادهای پیشرفت و نشانه‌گذاری OER Schema نام‌گذاری می‌کند."
+        "description": "این بازی را در رویدادهای پیشرفت و نشانه‌گذاری OER Schema نام‌گذاری می‌کند.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "شناسه بازی",
-        "description": "اختیاری. در رویدادهای پیشرفت، این بازی را از بازی‌های دیگر صفحه جدا می‌کند."
+        "description": "اختیاری. در رویدادهای پیشرفت، این بازی را از بازی‌های دیگر صفحه جدا می‌کند.",
+        "property": "gameId"
       }
     ]
   }

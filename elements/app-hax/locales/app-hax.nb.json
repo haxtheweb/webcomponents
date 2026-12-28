@@ -188,5 +188,7 @@
   "selectedOnSave": "Valgt, brukes når du lagrer",
   "nothingAtAddressBefore": "Det finnes ingen nettsted eller side på",
   "nothingAtAddressAfter": ". Den kan være feilskrevet, eller nettstedet kan være arkivert. Nettstedene dine er nedenfor.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Endre adressen til et nettsted …",
+  "changeASiteAddressName": "Endre adressen til et nettsted"
 }

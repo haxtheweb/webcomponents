@@ -107,5 +107,8 @@
   "wcagChecksHint": "Waqaychasqa p'anqakunapa kiti churanakunapa qhawariynin",
   "wcag22Caption": "WCAG 2.2 AA atipay kamachikuna",
   "fileMissing": "Willañiqi chinkasqa",
-  "fileMissingReason": "Siq'i willañiqiqa kay tiyanapi mana tarikurqanchu. Willañiqikunapi wichachiy utaq p'anqapi tiyanata allichay."
+  "fileMissingReason": "Siq'i willañiqiqa kay tiyanapi mana tarikurqanchu. Willañiqikunapi wichachiy utaq p'anqapi tiyanata allichay.",
+  "captionsYoutubeNote": "subtituloyuq videokuna; kikinmanta ruwasqakunata qhawariy",
+  "captionsNotAsked": "manaraq maskasqachu",
+  "noYoutube": "mana YouTube videokuna maskanapaq"
 }

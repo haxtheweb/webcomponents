@@ -6,5 +6,7 @@
   "exitFullScreen": "Kilépés a teljes képernyőből",
   "notSupported": "Úgy tűnik, a böngésződ nincs beállítva PDF-fájlok megjelenítésére. Semmi gond, csak",
   "notSupportedLink": "kattints ide a PDF-fájl letöltéséhez.",
-  "download": "Letöltés"
+  "download": "Letöltés",
+  "opensOutside": "Ez a PDF külön oldalon nyílik meg.",
+  "openPdf": "PDF megnyitása"
 }

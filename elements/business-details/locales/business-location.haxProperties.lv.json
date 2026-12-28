@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Uzņēmuma atrašanās vieta",
+    "description": "Adrese, maršruta saite un karte. Seko blokam „Uzņēmuma informācija”."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Virsraksts",
+        "description": "Tiek rādīts virs adreses.",
+        "property": "heading"
+      },
+      {
+        "title": "Nerādīt karti",
+        "description": "Rādīt tikai adresi un maršrutu.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

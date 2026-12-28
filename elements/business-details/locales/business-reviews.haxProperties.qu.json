@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Negocio rimasqakuna",
+    "description": "Rantiqkuna ima nisqanku, kuska kuskanpi, llapan rimasqakunaman t'inkiyuq. Negocio sut'inchay bloqueta qatin."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Uma siq'i",
+        "description": "Rimasqakunapa hawanpi rikuchikun.",
+        "property": "heading"
+      }
+    ]
+  }
+}

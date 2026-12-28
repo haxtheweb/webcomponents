@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Broj do kojeg se broji"
+        "title": "Broj do kojeg se broji",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Prije broja"
+        "title": "Prije broja",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Nakon broja"
+        "title": "Nakon broja",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Riječi umjesto broja"
+        "title": "Razdjelnik tisućica (npr. zarez)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Što broji"
+        "title": "Riječi umjesto broja",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adresa priče na hax.cloud (stories/ee450a19)"
+        "title": "Što broji",
+        "property": "label"
+      },
+      {
+        "title": "Adresa priče na hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

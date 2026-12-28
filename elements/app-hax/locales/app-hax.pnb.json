@@ -188,5 +188,7 @@
   "selectedOnSave": "چُݨیا ہویا، محفوظ کرن تے لاگو ہووے گا",
   "nothingAtAddressBefore": "کوئی سائٹ یا صفحہ موجود نہیں ایس پتے اُتے",
   "nothingAtAddressAfter": ". ہو سکدا اے غلط ٹائپ ہویا ہووے، یا سائٹ آرکائیو ہووے۔ تہاڈیاں سائٹاں تھلے نیں۔",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "سائٹ دا پتہ بدلو…",
+  "changeASiteAddressName": "سائٹ دا پتہ بدلو"
 }

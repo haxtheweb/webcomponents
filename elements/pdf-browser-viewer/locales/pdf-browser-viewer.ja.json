@@ -6,5 +6,7 @@
   "exitFullScreen": "全画面表示を終了",
   "notSupported": "お使いのウェブブラウザーはPDFファイルを表示するように設定されていないようです。ご心配なく、",
   "notSupportedLink": "こちらをクリックしてPDFファイルをダウンロードしてください。",
-  "download": "ダウンロード"
+  "download": "ダウンロード",
+  "opensOutside": "この PDF は専用のページで開きます。",
+  "openPdf": "PDF を開く"
 }

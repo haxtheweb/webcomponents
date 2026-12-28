@@ -1,0 +1,15 @@
+{
+  "hours": "Nā hola",
+  "visit": "E kipa mai",
+  "contact": "E hoʻokaʻaʻike mai",
+  "openUntil": "Wehe a hiki i {time}",
+  "opensToday": "Pani ʻia, wehe ma {time}",
+  "opensTomorrow": "Pani ʻia, wehe ʻapōpō ma {time}",
+  "opensOn": "Pani ʻia, wehe i ka {day} ma {time}",
+  "closed": "Pani ʻia",
+  "getDirections": "E ʻimi i ke ala",
+  "mapOf": "Palapala ʻāina o {place}",
+  "nothingYet": "E hoʻokomo i kahi poloka Nā kikoʻī ʻoihana i kēia ʻaoʻao a i ʻole i ka wāwae, a e hōʻike ʻia kona mau kikoʻī ma ʻaneʻi.",
+  "readReviews": "E heluhelu i nā loiloi no mākou",
+  "readReviewsOn": "E heluhelu i nā loiloi no mākou ma {site}"
+}

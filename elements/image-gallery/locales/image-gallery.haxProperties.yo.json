@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Àkójọ Àwòrán",
-    "description": "Àkójọ tí ó ń fi àwọn àwòrán hàn ní ìtò àwọ̀n, ògiri, tàbí àfihàn-sílàìdì."
+    "description": "Ibi àfihàn àwòrán tí ó ń gbé àwòrán kalẹ̀ ní gírídì, masonry, ìlà kíkún, tàbí àfihàn sílàìdì."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Ipò ìfihàn",
         "description": "Bí a ó ṣe fi àwọn àwòrán hàn nínú àkójọ náà.",
         "options": {
           "grid": "Àwọ̀n",
           "masonry": "Ògiri",
+          "rows": "Àwọn ìlà kíkún",
           "gallery": "Àkójọ àwòrán"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Atọ́ka tí ń ṣiṣẹ́",
-        "description": "Atọ́ka àwòrán tí a ó fi bẹ̀rẹ̀ ní ipò àkójọ àwòrán."
+        "description": "Atọ́ka àwòrán tí a ó fi bẹ̀rẹ̀ ní ipò àkójọ àwòrán.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Àwọn àwòrán",
-        "description": "Àwọn àwòrán inú àkójọ àwòrán. A kì í ṣàtúnṣe rẹ̀ níbí: ìlapa ojú-ìwé ń lò ó láti mọ àwọn búlọ́ọ̀kù tí a lè jù sínú rẹ̀."
+        "description": "Àwọn àwòrán inú àkójọ àwòrán. A kì í ṣàtúnṣe rẹ̀ níbí: ìlapa ojú-ìwé ń lò ó láti mọ àwọn búlọ́ọ̀kù tí a lè jù sínú rẹ̀.",
+        "slot": ""
       }
     ]
   }

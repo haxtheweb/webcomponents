@@ -138,5 +138,7 @@
   "undoAction": "Yzyna gaýtar: {action}",
   "undone": "Yzyna gaýtaryldy: {action}",
   "unlockedPage": "{title} gulpy açyldy",
-  "withSubpages": "{count} kiçi sahypa bilen"
+  "withSubpages": "{count} kiçi sahypa bilen",
+  "pageCountOne": "1 sahypa",
+  "unpublished": "Çap edilmedik"
 }

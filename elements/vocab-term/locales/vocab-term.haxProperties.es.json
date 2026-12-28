@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Término",
-        "description": "La palabra o frase en la que los lectores hacen clic para ver su definición."
+        "description": "La palabra o frase en la que los lectores hacen clic para ver su definición.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definición",
-        "description": "Definición que se muestra al hacer clic en el término."
+        "description": "Definición que se muestra al hacer clic en el término.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Ventana emergente",
-        "description": "Mostrar la definición en una ventana emergente en lugar de en línea."
+        "description": "Mostrar la definición en una ventana emergente en lugar de en línea.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Enlaces",
-        "description": "Lista de enlaces complementarios asociados a este término."
+        "description": "Lista de enlaces complementarios asociados a este término.",
+        "properties": [
+          {
+            "title": "Título del enlace",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

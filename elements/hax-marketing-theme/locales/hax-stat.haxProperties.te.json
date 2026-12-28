@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "లెక్కించాల్సిన సంఖ్య"
+        "title": "లెక్కించాల్సిన సంఖ్య",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "సంఖ్యకు ముందు"
+        "title": "సంఖ్యకు ముందు",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "సంఖ్య తర్వాత"
+        "title": "సంఖ్య తర్వాత",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "సంఖ్యకు బదులుగా పదాలు"
+        "title": "వేల విభాజకం (ఉదాహరణకు కామా)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "అది ఏమి లెక్కిస్తుంది"
+        "title": "సంఖ్యకు బదులుగా పదాలు",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloudలో కథ చిరునామా (stories/ee450a19)"
+        "title": "అది ఏమి లెక్కిస్తుంది",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloudలో కథ చిరునామా (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

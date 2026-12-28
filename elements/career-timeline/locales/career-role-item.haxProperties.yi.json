@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "טיטל"
+        "title": "טיטל",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "אָנהייב־דאַטע"
+        "title": "אָנהייב־דאַטע",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "סוף־דאַטע (אָפּציאָנעל)"
+        "title": "סוף־דאַטע (אָפּציאָנעל)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "פֿאַרבונדענע פֿעיִקייטן",
-        "description": "קלײַב דאָס + קנעפּל צו אָנהייבן צולייגן פֿעיִקייטן"
+        "description": "קלײַב דאָס + קנעפּל צו אָנהייבן צולייגן פֿעיִקייטן",
+        "properties": [
+          {
+            "title": "פֿעיִקייט",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

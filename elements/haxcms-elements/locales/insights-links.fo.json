@@ -101,5 +101,14 @@
   "result": "Úrslit",
   "noProblems": "Hvørt kannað leinki út svaraði.",
   "noOutsideToCheck": "Eingi leinki út at kanna.",
-  "linkFindingsHint": "Úr leinkjunum á hvørji síðu og adressunum á síðunum á heimasíðuni"
+  "linkFindingsHint": "Úr leinkjunum á hvørji síðu og adressunum á síðunum á heimasíðuni",
+  "needsServer": "Hevur brúk fyri einum ambætara",
+  "recheckLabel": "Kanna uttanhýsis leinki aftur",
+  "recheckHelp": "Koyrir í bakgrundini, tá onkur, sum kann broyta hesa heimasíðu, letur hana upp. Leinki, sum virkaðu, men ikki longur gera tað, síggjast í klokkuni á stýriborðinum.",
+  "recheckOff": "Ongantíð",
+  "recheck7": "Hvørja viku",
+  "recheck30": "Hvønn mánað",
+  "recheck90": "Triðja hvønn mánað",
+  "lastChecked": "Seinast kannað {date}",
+  "stoppedOn": "Helt uppat at virka {date}"
 }

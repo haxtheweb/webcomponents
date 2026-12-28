@@ -59,8 +59,20 @@
   "showFewer": "Pisita rikuchiy",
   "comingSoon": "Ñaqhallam hamunqa",
   "thresholds": "Patakuna",
-  "thresholdsTitle": "Kunanqa patakuna mana tikraqmi.",
+  "thresholdsTitle": "Imataq nisyu suni, nisyu pisi utaq nisyu mawk'a nisqa",
   "thresholdsInUse": "Qillqa pirqaqa sapa umalliqpi {perHeading} parrafokunamanta aswanniyuq; suni panqaqa {longPage} utaq aswan parrafoyuq; pisi panqaqa {thinWords} simikunamanta pisiyuq.",
   "thresholdsBody": "Sapa kitipaq tikrachiyta atikunqa.",
-  "noWeeks": "Manam ima t'aqapas semanakuna hina sutichasqachu."
+  "noWeeks": "Manam ima t'aqapas semanakuna hina sutichasqachu.",
+  "needsServer": "Huk servidorta munan",
+  "changeThresholds": "Tikray",
+  "perHeadingLabel": "Sapa uma siq'ipi parrafokuna",
+  "perHeadingHelp": "Kaymanta aswanqa qillqa pirqam",
+  "longPageLabel": "Suni panqapi parrafokuna",
+  "longPageHelp": "Kayhina achka utaq aswan",
+  "thinLabel": "Pisi panqapi simikuna",
+  "thinHelp": "Kaymanta pisi",
+  "oldLabel": "Panqa mawk'a kanankama watakuna",
+  "oldHelp": "Musuq kaypi llamk'achisqa",
+  "veryOldLabel": "Panqa nisyu mawk'a kanankama watakuna",
+  "veryOldHelp": "Mawk'amanta manaraq ñawpaqchu"
 }

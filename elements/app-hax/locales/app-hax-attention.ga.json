@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Stopadh íoslódáil an tsuímh",
   "jobProgress": "{title}: dul chun cinn",
   "nothingShownHidden": "Níl aon rud ag teastáil uait ({count} i bhfolach)",
-  "onlyNews": "Níl aon rud ag teastáil uait. Nua in Cad atá nua: {count}"
+  "onlyNews": "Níl aon rud ag teastáil uait. Nua in Cad atá nua: {count}",
+  "stalePages": "{count} leathanach nár sábháladh le {days} lá",
+  "stalePagesOne": "1 leathanach nár sábháladh le {days} lá",
+  "brokenLinks": "Stop {count} nasc seachtrach d'obair",
+  "brokenLinksOne": "Stop 1 nasc seachtrach d'obair"
 }

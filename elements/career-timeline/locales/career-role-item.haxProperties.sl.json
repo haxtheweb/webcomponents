@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Naslov"
+        "title": "Naslov",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Datum začetka"
+        "title": "Datum začetka",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Datum konca (neobvezno)"
+        "title": "Datum konca (neobvezno)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Povezane veščine",
-        "description": "Izberite gumb +, da začnete dodajati veščine"
+        "description": "Izberite gumb +, da začnete dodajati veščine",
+        "properties": [
+          {
+            "title": "Spretnost",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

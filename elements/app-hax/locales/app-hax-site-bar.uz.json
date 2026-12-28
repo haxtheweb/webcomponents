@@ -56,5 +56,7 @@
   "siteArchived": "Sayt arxivlandi: {title}",
   "restoreSiteTitle": "{title} tiklansinmi?",
   "restoreSiteMessage": "{title} faol saytlaringizga qaytadi.",
-  "restoreSiteConfirm": "Saytni tiklash"
+  "restoreSiteConfirm": "Saytni tiklash",
+  "changeAddress": "Manzilni oʻzgartirish",
+  "siteAddressChanged": "Manzil oʻzgartirildi: {title}"
 }

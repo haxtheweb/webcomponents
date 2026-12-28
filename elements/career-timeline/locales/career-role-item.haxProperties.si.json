@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "මාතෘකාව"
+        "title": "මාතෘකාව",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "ආරම්භක දිනය"
+        "title": "ආරම්භක දිනය",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "අවසන් දිනය (විකල්ප)"
+        "title": "අවසන් දිනය (විකල්ප)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "සම්බන්ධිත කුසලතා",
-        "description": "කුසලතා එක් කිරීම ආරම්භ කිරීමට + බොත්තම තෝරන්න"
+        "description": "කුසලතා එක් කිරීම ආරම්භ කිරීමට + බොත්තම තෝරන්න",
+        "properties": [
+          {
+            "title": "කුසලතාව",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

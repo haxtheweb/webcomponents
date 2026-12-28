@@ -87,5 +87,13 @@
   "remindersText": "Herinneringen foar siden dy't yn {days} dagen net oanrekke binne.",
   "remindersTextYear": "Herinneringen foar siden dy't yn in jier net oanrekke binne.",
   "timelineDatesHint": "Fan wannear't elke side makke en foar it lêst feroare is",
-  "noDatedChanges": "Noch gjin datearre feroarings"
+  "noDatedChanges": "Noch gjin datearre feroarings",
+  "needsServer": "Hat in server nedich",
+  "remindersHelp": "De bel op jo Wurkbank lit it witte as publisearre siden sa lang net bewarre binne.",
+  "remindLabel": "Herinnerje my oan siden dy't net bewarre binne foar",
+  "remindOff": "Nea",
+  "remind90": "3 moannen",
+  "remind180": "6 moannen",
+  "remind365": "In jier",
+  "remind730": "2 jier"
 }

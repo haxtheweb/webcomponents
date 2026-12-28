@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Názov"
+        "title": "Názov",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Dátum začiatku"
+        "title": "Dátum začiatku",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Dátum ukončenia (voliteľné)"
+        "title": "Dátum ukončenia (voliteľné)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Súvisiace zručnosti",
-        "description": "Výberom tlačidla + začnete pridávať zručnosti"
+        "description": "Výberom tlačidla + začnete pridávať zručnosti",
+        "properties": [
+          {
+            "title": "Zručnosť",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

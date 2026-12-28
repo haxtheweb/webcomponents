@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Kichwa cha rekodi ya matukio",
-        "description": "Kichwa cha ratiba ya matukio."
+        "description": "Kichwa cha ratiba ya matukio.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Maelezo ya Ratiba ya Matukio",
-        "description": "Maandishi ya hiari yanayoeleza ratiba ya matukio."
+        "description": "Maandishi ya hiari yanayoeleza ratiba ya matukio.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Matukio ya Ratiba",
-        "description": "Matukio katika ratiba ya matukio"
+        "description": "Matukio katika ratiba ya matukio",
+        "properties": [
+          {
+            "title": "Kichwa cha tukio",
+            "description": "Kichwa cha habari cha tukio.",
+            "property": "heading"
+          },
+          {
+            "title": "Maelezo ya tukio",
+            "description": "Maandishi makuu yenye maelezo ya tukio.",
+            "property": "details"
+          },
+          {
+            "title": "Picha ya tukio",
+            "description": "Njia ya picha.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Maandishi mbadala ya picha ya tukio",
+            "description": "Maandishi mbadala ya picha (kwa ajili ya ufikivu).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Rangi ya Msisitizo",
-        "description": "Rangi ya msisitizo ya hiari."
+        "description": "Rangi ya msisitizo ya hiari.",
+        "property": "accentColor"
       }
     ]
   }

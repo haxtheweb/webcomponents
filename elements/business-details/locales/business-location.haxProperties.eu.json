@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Negozioaren kokalekua",
+    "description": "Helbidea, jarraibideen esteka bat eta mapa bat. Negozioaren xehetasunak blokeari jarraitzen dio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Izenburua",
+        "description": "Helbidearen gainean erakusten da.",
+        "property": "heading"
+      },
+      {
+        "title": "Utzi mapa kanpoan",
+        "description": "Erakutsi helbidea eta jarraibideak bakarrik.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

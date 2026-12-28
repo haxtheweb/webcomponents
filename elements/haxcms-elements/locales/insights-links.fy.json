@@ -101,5 +101,14 @@
   "result": "Resultaat",
   "noProblems": "Elke kontrolearre eksterne keppeling joech antwurd.",
   "noOutsideToCheck": "Gjin eksterne keppelings om te kontrolearjen.",
-  "linkFindingsHint": "Ut de keppelings op elke side en de adressen fan de siden fan de side"
+  "linkFindingsHint": "Ut de keppelings op elke side en de adressen fan de siden fan de side",
+  "needsServer": "Hat in server nedich",
+  "recheckLabel": "Eksterne keppelings nochris kontrolearje",
+  "recheckHelp": "Draait op de eftergrûn as immen dy't dizze webstek bewurkje kin him iepenet. Keppelings dy't wurken en ophâlden binne, ferskine by de bel op it dashboerd.",
+  "recheckOff": "Nea",
+  "recheck7": "Elke wike",
+  "recheck30": "Elke moanne",
+  "recheck90": "Elke 3 moannen",
+  "lastChecked": "Lêst kontrolearre op {date}",
+  "stoppedOn": "Wurket net mear sûnt {date}"
 }

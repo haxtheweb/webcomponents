@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "A szám, ameddig számol"
+        "title": "A szám, ameddig számol",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "A szám előtt"
+        "title": "A szám előtt",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "A szám után"
+        "title": "A szám után",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Szavak szám helyett"
+        "title": "Ezres elválasztó (például vessző)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Mit számol"
+        "title": "Szavak szám helyett",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Történet címe a hax.cloud oldalon (stories/ee450a19)"
+        "title": "Mit számol",
+        "property": "label"
+      },
+      {
+        "title": "Történet címe a hax.cloud oldalon (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

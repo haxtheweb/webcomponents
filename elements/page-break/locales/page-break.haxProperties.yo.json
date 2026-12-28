@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Àkọlé",
-        "description": "Àkọlé tí a fi hàn nínú àkòrí àti àkọlé àkọ́kọ́."
+        "description": "Àkọlé tí a fi hàn nínú àkòrí àti àkọlé àkọ́kọ́.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Irú",
         "description": "Àmì-orúkọ àyíká ojú-ìwé tí a lè rí.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Ṣèwádìí",
           "watch": "Wò",
           "write": "Kọ̀wé"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tágì",
-        "description": "Àtòjọ tágì tí a fi kọ́mà yà sọ́tọ̀."
+        "description": "Àtòjọ tágì tí a fi kọ́mà yà sọ́tọ̀.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL ìjápọ̀",
-        "description": "URL àtúndarí tí a fi hàn dípò àkóónú ojú-ìwé."
+        "description": "URL àtúndarí tí a fi hàn dípò àkóónú ojú-ìwé.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Ibi-àfojúsùn ìjápọ̀",
         "description": "Ṣí àwọn ìjápọ̀ nínú fèrèsé kan náà tàbí fèrèsé tuntun.",
         "options": {
           "_self": "Fèrèsé kan náà",
           "_blank": "Fèrèsé tuntun"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Tí a tẹ̀jáde",
-        "description": "Àwọn ojú-ìwé tí a ti tẹ̀jáde nìkan ni àwọn àlejò ń rí. Yíyọ ìtẹ̀jáde kúrò ń fi ojú-ìwé yìí àti gbogbo ojú-ìwé tó wà lábẹ́ rẹ̀ pamọ́ fún àwọn àlejò, títí kan inú àkójọ aṣàyàn; àwọn olóòtú tó ti wọlé ṣì ń rí i."
+        "description": "Àwọn ojú-ìwé tí a ti tẹ̀jáde nìkan ni àwọn àlejò ń rí. Yíyọ ìtẹ̀jáde kúrò ń fi ojú-ìwé yìí àti gbogbo ojú-ìwé tó wà lábẹ́ rẹ̀ pamọ́ fún àwọn àlejò, títí kan inú àkójọ aṣàyàn; àwọn olóòtú tó ti wọlé ṣì ń rí i.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Fi pamọ́ nínú àkójọ",
-        "description": "Yọ ojú-ìwé yìí kúrò nínú àwọn àkójọ àti ìlọ-kiri. Kò dà bí yíyọ ìtẹ̀jáde kúrò, ojú-ìwé náà ṣì wà ní gbangba, ó sì ń ṣí fún ẹnikẹ́ni tí ó ní URL rẹ̀."
+        "description": "Yọ ojú-ìwé yìí kúrò nínú àwọn àkójọ àti ìlọ-kiri. Kò dà bí yíyọ ìtẹ̀jáde kúrò, ojú-ìwé náà ṣì wà ní gbangba, ó sì ń ṣí fún ẹnikẹ́ni tí ó ní URL rẹ̀.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Tì ojú-ìwé pa",
-        "description": "Dá àwọn àyípadà sí ojú-ìwé yìí dúró (àkóónú, ipò ìtẹ̀jáde, píparẹ́) títí a ó fi ṣí i. Kò yí ẹni tó lè rí i padà."
+        "description": "Dá àwọn àyípadà sí ojú-ìwé yìí dúró (àkóónú, ipò ìtẹ̀jáde, píparẹ́) títí a ó fi ṣí i. Kò yí ẹni tó lè rí i padà.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Borí slug aládàáṣe",
-        "description": "Tì slug náà kúrò lọ́wọ́ àwọn àtúnṣe aládàáṣe tí ó dá lórí àkọlé tàbí òbí."
+        "description": "Tì slug náà kúrò lọ́wọ́ àwọn àtúnṣe aládàáṣe tí ó dá lórí àkọlé tàbí òbí.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Ipa-ọ̀nà",
-        "description": "Slug URL fún ojú-ìwé yìí."
+        "description": "Slug URL fún ojú-ìwé yìí.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Àpèjúwe",
-        "description": "Àpèjúwe tí a ń lò nínú àwọn àkójọpọ̀ àti ìmúdára ẹ̀rọ ìwádìí."
+        "description": "Àpèjúwe tí a ń lò nínú àwọn àkójọpọ̀ àti ìmúdára ẹ̀rọ ìwádìí.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Mídíà",
-        "description": "Mídíà tí ó dúró fún ojú-ìwé náà, tí a lò nínú àwọn àkòrí àti ìwò kan."
+        "description": "Mídíà tí ó dúró fún ojú-ìwé náà, tí a lò nínú àwọn àkòrí àti ìwò kan.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Fi àkọlé ojú-ìwé pamọ́",
-        "description": "Àkọlé ojú-ìwé ń hàn ní àìyípadà. Fi pamọ́ nígbà tí ojú-ìwé bá bẹ̀rẹ̀ pẹ̀lú àkọlé tirẹ̀, bíi hero."
-      },
-      {
-        "property": "icon",
-        "title": "Àmì",
-        "description": "Àmì tó so mọ́ ojú-ìwé yìí nínú sáìtì náà."
-      },
-      {
-        "property": "accentColor",
-        "title": "Àwọ̀ ìtẹnumọ́",
-        "description": "Àwọ̀ tó so mọ́ ojú-ìwé yìí nínú sáìtì náà."
-      },
-      {
-        "property": "noderefs",
-        "title": "Àkóónú tó jọra",
-        "description": "Àwọn ojú-ìwé tó jọ ojú-ìwé yìí."
-      },
-      {
-        "property": "parent",
-        "title": "Òbí",
-        "description": "Ipa-ọ̀nà ojú-ìwé òbí."
-      },
-      {
-        "property": "imageFraming",
         "title": "Ètò fírémù àsíá",
-        "description": "Bí mídíà ṣe jókòó nínú àsíá àkòrí ní ìwọ̀n ojú-ìbojú kọ̀ọ̀kan, nínú àwọn àkòrí tí ó ń fi hàn bí àsíá."
+        "description": "Bí mídíà ṣe jókòó nínú àsíá àkòrí ní ìwọ̀n ojú-ìbojú kọ̀ọ̀kan, nínú àwọn àkòrí tí ó ń fi hàn bí àsíá.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Fi àkọlé ojú-ìwé pamọ́",
+        "description": "Àkọlé ojú-ìwé ń hàn ní àìyípadà. Fi pamọ́ nígbà tí ojú-ìwé bá bẹ̀rẹ̀ pẹ̀lú àkọlé tirẹ̀, bíi hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Àmì",
+        "description": "Àmì tó so mọ́ ojú-ìwé yìí nínú sáìtì náà.",
+        "property": "icon"
+      },
+      {
+        "title": "Àwọ̀ ìtẹnumọ́",
+        "description": "Àwọ̀ tó so mọ́ ojú-ìwé yìí nínú sáìtì náà.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Àkóónú tó jọra",
+        "description": "Àwọn ojú-ìwé tó jọ ojú-ìwé yìí.",
+        "properties": [
+          {
+            "title": "Ojú-ìwé",
+            "description": "Ojú-ìwé tó jọmọ́ ọn.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Irú Ẹ̀ka",
         "description": "Ojú-ìwé ni àtilẹ̀wá àyàfi tí a bá ṣètò rẹ̀ ní ọ̀nà mìíràn.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Ìpínsísọ̀rí",
           "taxonomyTerm": "Ọ̀rọ̀ ìpínsísọ̀rí",
           "region": "Agbègbè"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Àkòrí ojú-ìwé",
-        "description": "Borí àkòrí fún ojú-ìwé yìí nìkan."
+        "description": "Borí àkòrí fún ojú-ìwé yìí nìkan.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Òǹkọ̀wé",
-        "description": "Orúkọ olùlò ẹni tí ó ṣàtúnṣe ojú-ìwé yìí kẹ́yìn."
-      },
-      {
-        "property": "description",
-        "title": "Àpèjúwe",
-        "description": "Àpèjúwe tí a lò nínú àwọn àkójọpọ̀ àti fún SEO."
-      },
-      {
-        "property": "icon",
-        "title": "Àmì",
-        "description": "Àmì tí ó jẹmọ́ ojú-ìwé yìí nínú ojú-òpó."
-      },
-      {
-        "property": "accentColor",
-        "title": "Àwọ̀ ìtẹnumọ́",
-        "description": "Àwọ̀ tí ó jẹmọ́ ojú-ìwé yìí nínú ojú-òpó."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Fi pamọ́ nínú àkójọ-àṣàyàn",
-        "description": "Fi ojú-ìwé yìí pamọ́ nínú àwọn àkójọ-àṣàyàn ṣùgbọ́n pa URL rẹ̀ mọ́."
-      },
-      {
-        "property": "order",
-        "title": "Ètò-ìtẹ̀léra",
-        "description": "Ètò-ìtẹ̀léra ní ìbámu pẹ̀lú àwọn ojú-ìwé ẹgbẹ́ rẹ̀."
+        "description": "Orúkọ olùlò ẹni tí ó ṣàtúnṣe ojú-ìwé yìí kẹ́yìn.",
+        "property": "author"
       }
     ]
   }

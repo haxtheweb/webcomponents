@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Íomhá",
-        "description": "An pictiúr a chuardaíonn foghlaimeoirí."
+        "description": "An pictiúr a chuardaíonn foghlaimeoirí.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Téacs malartach",
-        "description": "Déanann sé cur síos ar an bpictiúr do dhaoine nach féidir leo é a fheiceáil. Ní thaispeántar choíche é mar an teideal."
+        "description": "Déanann sé cur síos ar an bpictiúr do dhaoine nach féidir leo é a fheiceáil. Ní thaispeántar choíche é mar an teideal.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Teideal",
-        "description": "Teideal gearr infheicthe a thaispeántar os cionn an phictiúir."
+        "description": "Teideal gearr infheicthe a thaispeántar os cionn an phictiúir.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Ceist",
-        "description": "An rud a iarrtar ar fhoghlaimeoirí a aimsiú sa phictiúr."
+        "description": "An rud a iarrtar ar fhoghlaimeoirí a aimsiú sa phictiúr.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Freagraí",
-        "description": "Is ubhchruth ainmnithe ar an bpictiúr gach freagra. Is céatadáin den phictiúr iad suíomh agus méid, tomhaiste óna chúinne uachtair ar chlé. Le linn eagarthóireachta, tá imlíne ar gach freagra ar an bpictiúr."
+        "description": "Is ubhchruth ainmnithe ar an bpictiúr gach freagra. Is céatadáin den phictiúr iad suíomh agus méid, tomhaiste óna chúinne uachtair ar chlé. Le linn eagarthóireachta, tá imlíne ar gach freagra ar an bpictiúr.",
+        "properties": [
+          {
+            "title": "Ainm",
+            "description": "Fógraítear é nuair a aimsíonn nó a roghnaíonn foghlaimeoir an limistéar seo.",
+            "property": "label"
+          },
+          {
+            "title": "Ar chlé (%)",
+            "description": "Imeall clé an limistéir.",
+            "property": "x"
+          },
+          {
+            "title": "Barr (%)",
+            "description": "Imeall uachtair an limistéir.",
+            "property": "y"
+          },
+          {
+            "title": "Leithead (%)",
+            "description": "Cé chomh leathan is atá an limistéar.",
+            "property": "width"
+          },
+          {
+            "title": "Airde (%)",
+            "description": "Cé chomh hard is atá an limistéar.",
+            "property": "height"
+          },
+          {
+            "title": "Spota te le haimsiú",
+            "description": "Ar siúl: ní mór d'fhoghlaimeoirí an limistéar seo a aimsiú. As: limistéar bréige ainmnithe a chomhairtear mar iomrall.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Iarrachtaí",
-        "description": "Cé mhéad uair is féidir le foghlaimeoir triail a bhaint as. Ciallaíonn 0 gan teorainn."
+        "description": "Cé mhéad uair is féidir le foghlaimeoir triail a bhaint as. Ciallaíonn 0 gan teorainn.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Seachráin ceadaithe",
-        "description": "Cé mhéad seachrán a chríochnaíonn iarracht. Ciallaíonn 0 gan teorainn, agus faigheann foghlaimeoirí cnaipe Críochnaigh."
+        "description": "Cé mhéad seachrán a chríochnaíonn iarracht. Ciallaíonn 0 gan teorainn, agus faigheann foghlaimeoirí cnaipe Críochnaigh.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "In-laghdaithe",
-        "description": "Taispeáin an cheist seo mar ró a osclaíonn agus a dhúnann. Dúnann oscailt ceann amháin na ceisteanna in-laghdaithe eile in aice leis."
+        "description": "Taispeáin an cheist seo mar ró a osclaíonn agus a dhúnann. Dúnann oscailt ceann amháin na ceisteanna in-laghdaithe eile in aice leis.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Tosaigh laghdaithe",
-        "description": "Nuair atá sé in-laghdaithe, tosaigh mar ró dúnta nach dtaispeánann ach an cheist agus a stádas."
+        "description": "Nuair atá sé in-laghdaithe, tosaigh mar ró dúnta nach dtaispeánann ach an cheist agus a stádas.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formáid ghrádaithe",
-        "description": "OER Schema: formáid ghrádaithe don mheasúnú seo (m.sh. pointí, litir, céatadán, críochnú)."
+        "description": "OER Schema: formáid ghrádaithe don mheasúnú seo (m.sh. pointí, litir, céatadán, críochnú).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cuspóir foghlama",
-        "description": "OER Schema: cuspóir foghlama a bhaineann leis an measúnú seo."
+        "description": "OER Schema: cuspóir foghlama a bhaineann leis an measúnú seo.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ainm an tráth na gceist",
-        "description": "Ainm an tráth na gceist a chuirtear isteach le húsáid i dtimpeallachtaí faoi stiúir xAPI chun an mhír seo a aithint"
+        "description": "Ainm an tráth na gceist a chuirtear isteach le húsáid i dtimpeallachtaí faoi stiúir xAPI chun an mhír seo a aithint",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cúrsa",
-        "description": "OER Schema: an cúrsa a bhfuil an measúnú seo beartaithe dó."
+        "description": "OER Schema: an cúrsa a bhfuil an measúnú seo beartaithe dó.",
+        "property": "forCourse"
       }
     ]
   }

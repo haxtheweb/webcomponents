@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Kundenbewertungen",
+    "description": "Was Kunden gesagt haben, nebeneinander, mit einem Link zu allen deinen Bewertungen. Folgt dem Block „Geschäftsdaten“."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Überschrift",
+        "description": "Wird über den Bewertungen angezeigt.",
+        "property": "heading"
+      }
+    ]
+  }
+}

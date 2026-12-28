@@ -1,0 +1,15 @@
+{
+  "hours": "Orarii",
+  "visit": "Visitateci",
+  "contact": "Cuntattu",
+  "openUntil": "Apertu fin’à {time}",
+  "opensToday": "Chjosu, apre à {time}",
+  "opensTomorrow": "Chjosu, apre dumane à {time}",
+  "opensOn": "Chjosu, apre {day} à {time}",
+  "closed": "Chjosu",
+  "getDirections": "Ottene l’itinerariu",
+  "mapOf": "Carta di {place}",
+  "nothingYet": "Aghjunghjite un bloccu Dettagli di l’impresa à sta pagina o à u pede di pagina, è i so dettagli cumpariscenu quì.",
+  "readReviews": "Leghje i nostri pareri",
+  "readReviewsOn": "Leghje i nostri pareri nant’à {site}"
+}

@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Jautājums",
-        "description": "Jautājuma virsraksts."
+        "description": "Jautājuma virsraksts.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Izkārtojums",
         "description": "Saraksts: atbildes izkārtotas rindās cita zem citas. Attēlu kartītes: kartīšu rinda, kas pārnesas nākamajā rindā; katrai ir savs attēls un pogas pārvietošanai agrāk / vēlāk.",
         "options": {
           "": "Saraksts",
           "cards": "Attēlu kartītes"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Atbildes",
-        "description": "Atbilžu kārtība nosaka pareizo secību."
+        "description": "Atbilžu kārtība nosaka pareizo secību.",
+        "properties": [
+          {
+            "title": "Atbilde",
+            "property": "label"
+          },
+          {
+            "title": "Attēls",
+            "description": "Attēls, ko rāda kopā ar šo atbildi.",
+            "property": "image"
+          },
+          {
+            "title": "Attēla alternatīvais teksts",
+            "description": "Attēla alternatīvais teksts.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Salokāms",
-        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, tiek aizvērti pārējie blakus esošie salokāmie jautājumi."
+        "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, tiek aizvērti pārējie blakus esošie salokāmie jautājumi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Sākt salocītu",
-        "description": "Kad ir salokāms, sākt kā aizvērtu rindu, kurā redzams tikai jautājums un tā statuss."
+        "description": "Kad ir salokāms, sākt kā aizvērtu rindu, kurā redzams tikai jautājums un tā statuss.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Vērtēšanas formāts",
-        "description": "OER Schema: šī vērtējuma formāts (piem., punkti, burts, procenti, izpilde)."
+        "description": "OER Schema: šī vērtējuma formāts (piem., punkti, burts, procenti, izpilde).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Mācību mērķis",
-        "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis."
+        "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testa nosaukums",
-        "description": "Testa nosaukums, ko izmanto xAPI identifikācijai analītikas sistēmās."
+        "description": "Testa nosaukums, ko izmanto xAPI identifikācijai analītikas sistēmās.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurss",
-        "description": "OER Schema: kurss, kuram paredzēts šis vērtējums."
+        "description": "OER Schema: kurss, kuram paredzēts šis vērtējums.",
+        "property": "forCourse"
       }
     ]
   }

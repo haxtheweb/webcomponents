@@ -152,6 +152,8 @@
   "typeForQuickActions": "Escribe '/' para accións rápidas",
   "addBlockHere": "Engadir un bloque aquí (/)",
   "leaveEditingHint": "Editando. Tab sangra o texto. Para saír da área de edición, preme Escape e despois Tab.",
+  "blockAdded": "Engadiuse {block}",
+  "blocksAdded": "Bloques engadidos: {count}",
   "uploadSuccessful": "Carga realizada correctamente!",
   "cantHandleLinkType": "Sentímolo, HAX aínda non sabe xestionar ese tipo de ligazón.",
   "pickHowToPresent": "Escolle como presentar este {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Modelo \"{title}\" gardado con 1 ficheiro ({where})",
   "templateSavedInWithFiles": "Modelo \"{title}\" gardado con {count} ficheiros ({where})",
   "templateSavedInWithoutFiles": "Modelo \"{title}\" gardado ({where}), pero non os seus ficheiros: {message}",
-  "uploadTooLarge": "o ficheiro ocupa {size} MB e este sitio admite ficheiros de ata {max} MB"
+  "uploadTooLarge": "o ficheiro ocupa {size} MB e este sitio admite ficheiros de ata {max} MB",
+  "whatShouldHappenWithImages": "Que facer con estas imaxes?",
+  "imagesDropCancelled": "As imaxes subíronse aos ficheiros do sitio, pero non se colocaron na páxina.",
+  "noBlocksMatch": "Ningún bloque coincide con «{text}»",
+  "blocksShown": "Bloques mostrados: {count}",
+  "openFolderTitle": "Abrir o cartafol",
+  "openFolder": "Abrir o cartafol {name}",
+  "folderEmpty": "Este cartafol está baleiro. Solta ficheiros arriba para subilos aquí.",
+  "folderFiles": "{n} ficheiros",
+  "uploadToFolder": "Subir ao cartafol"
 }

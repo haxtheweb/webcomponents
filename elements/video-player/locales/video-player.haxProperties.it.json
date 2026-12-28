@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Origine",
-        "description": "URL di questo contenuto multimediale."
+        "description": "URL di questo contenuto multimediale.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titolo",
-        "description": "Titolo mostrato sotto il video."
+        "description": "Titolo mostrato sotto il video.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Immagine di anteprima",
-        "description": "URL dell'immagine di anteprima."
+        "description": "URL dell'immagine di anteprima.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Sottotitoli per non udenti",
+        "description": "L’URL del file dei sottotitoli. Per aggiungere altre lingue, svuota questo campo, seleziona di nuovo il video ed elenca tutti i file in Tracce di testo.",
+        "property": "track"
+      },
+      {
         "title": "Tracce di testo",
-        "description": "Sottotitoli per non udenti, sottotitoli, descrizioni e altre tracce di testo per il video."
+        "description": "Sottotitoli per non udenti, sottotitoli, descrizioni e altre tracce di testo per il video.",
+        "properties": [
+          {
+            "title": "File della traccia",
+            "description": "URL del file della traccia (formato WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Etichetta",
+            "description": "Etichetta della traccia (ad es. 'Inglese', 'Spagnolo', 'Audiodescrizione').",
+            "property": "label"
+          },
+          {
+            "title": "Codice lingua",
+            "description": "Codice lingua di due lettere (ad es. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Tipo di traccia",
+            "description": "Il tipo di traccia di testo.",
+            "options": {
+              "subtitles": "Sottotitoli",
+              "captions": "Sottotitoli per non udenti",
+              "descriptions": "Descrizioni",
+              "chapters": "Capitoli",
+              "metadata": "Metadati"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Ora di inizio",
-        "description": "Avvia il video a un momento specifico (secondi)."
+        "description": "Avvia il video a un momento specifico (secondi).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Ora di fine",
-        "description": "Termina il video a un momento specifico (secondi); richiede un'ora di inizio."
+        "description": "Termina il video a un momento specifico (secondi); richiede un'ora di inizio.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Attiva modalità apprendimento",
-        "description": "Disattiva avanzamento e riavvolgimento rapidi."
+        "description": "Disattiva avanzamento e riavvolgimento rapidi.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Rimuovi il pulsante Apri su YouTube",
-        "description": "Rimuove il pulsante per aprire il video su YouTube."
+        "description": "Rimuove il pulsante per aprire il video su YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Includere un link di condivisione?",
-        "description": "Fornisce un link per condividere il video."
+        "description": "Fornisce un link per condividere il video.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Nascondi indicazioni temporali",
-        "description": "Nasconde le indicazioni temporali nella trascrizione."
+        "description": "Nasconde le indicazioni temporali nella trascrizione.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Nascondi trascrizione",
-        "description": "Nasconde la trascrizione per impostazione predefinita."
+        "description": "Nasconde la trascrizione per impostazione predefinita.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Traccia di audiodescrizione",
-        "description": "URL di una traccia di audiodescrizione (file MP3) che fornisce la narrazione degli elementi visivi."
+        "description": "URL di una traccia di audiodescrizione (file MP3) che fornisce la narrazione degli elementi visivi.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Colore di accento",
-        "description": "(obsoleto) Seleziona il colore di risalto per il lettore."
+        "description": "(obsoleto) Seleziona il colore di risalto per il lettore.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Indica se usare CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Consenti riproduzione in background",
-        "description": "Continua la riproduzione quando la scheda del browser perde il focus."
+        "description": "Continua la riproduzione quando la scheda del browser perde il focus.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Tema scuro per la trascrizione",
-        "description": "Attiva il tema scuro per la trascrizione."
+        "description": "Attiva il tema scuro per la trascrizione.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Disattiva interattività",
-        "description": "Disattiva la modalità interattiva che rende cliccabile la trascrizione."
+        "description": "Disattiva la modalità interattiva che rende cliccabile la trascrizione.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Lingua",
-        "description": "Lingua del contenuto multimediale."
+        "description": "Lingua del contenuto multimediale.",
+        "property": "lang"
       }
     ]
   }

@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Jijjiirama amala keetii gatuu?",
   "discardCharacterMessage": "Amalli kee jijjiirama hin olkaa'amne qaba. Amma cufuun akkuma ture isa dhiisa.",
   "discardChanges": "Jijjiirama gati",
-  "keepEditing": "Gulaaluu itti fufi"
+  "keepEditing": "Gulaaluu itti fufi",
+  "language": "Afaan",
+  "workbenchLanguage": "Afaan bakka hojii",
+  "languageHelp": "Ati asitti yoo filachuu baatte bakki hojii afaan biraawzara keetii hordofa. Marsariitiin hundi afaan mataa isaa qaba, kunis qindaa'ina SEO isaa keessatti qindaa'a.",
+  "languageFollowing": "Afaan biraawzara keetii hordofaa jira.",
+  "useBrowserLanguage": "Afaan biraawzara kootii fayyadami"
 }

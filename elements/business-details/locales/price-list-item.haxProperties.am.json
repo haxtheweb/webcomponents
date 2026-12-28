@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "የዋጋ ዝርዝር ንጥል",
+    "description": "አንድ ነገርና ዋጋው።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ስም",
+        "description": "የሚጠራበት ስም።",
+        "property": "name"
+      },
+      {
+        "title": "ዋጋ",
+        "description": "መነበብ እንዳለበት፦ $14፣ ከ$30 ጀምሮ፣ $4 / $6።",
+        "property": "price"
+      },
+      {
+        "title": "ማስታወሻ",
+        "description": "ከስሙ በኋላ የሚመጡ አጭር ቃላት፣ ለምሳሌ የአትክልት ወይም ቅመም የበዛበት።",
+        "property": "note"
+      },
+      {
+        "title": "ተሽጦ አልቋል",
+        "description": "ተሰርዞ በዝርዝሩ ላይ ቦታውን ይይዛል።",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

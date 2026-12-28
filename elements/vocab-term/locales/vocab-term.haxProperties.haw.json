@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Huaʻōlelo",
-        "description": "Ka hua ʻōlelo a i ʻole māmalaʻōlelo a nā mea heluhelu e kaomi ai e ʻike i kona wehewehe."
+        "description": "Ka hua ʻōlelo a i ʻole māmalaʻōlelo a nā mea heluhelu e kaomi ai e ʻike i kona wehewehe.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Wehewehe",
-        "description": "Wehewehe i hōʻike ʻia ke kōmi ʻia ka huaʻōlelo."
+        "description": "Wehewehe i hōʻike ʻia ke kōmi ʻia ka huaʻōlelo.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Puka ʻōlali",
-        "description": "E hōʻike i ka wehewehe ma kekahi puka ʻōlali ma kahi o ka laina."
+        "description": "E hōʻike i ka wehewehe ma kekahi puka ʻōlali ma kahi o ka laina.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Nā Loulou",
-        "description": "Papa o nā loulou kākoʻo e pili ana i kēia huaʻōlelo."
+        "description": "Papa o nā loulou kākoʻo e pili ana i kēia huaʻōlelo.",
+        "properties": [
+          {
+            "title": "Poʻo inoa loulou",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

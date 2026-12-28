@@ -108,5 +108,6 @@
   "stay": "Остаться",
   "discardAndLeave": "Отменить и уйти",
   "saveAndLeave": "Сохранить и уйти",
-  "toolbar": "Панель инструментов"
+  "toolbar": "Панель инструментов",
+  "pluginScreenDescription": "Добавлено плагином на этом сайте"
 }

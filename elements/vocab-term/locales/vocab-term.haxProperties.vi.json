@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Thuật ngữ",
-        "description": "Từ hoặc cụm từ người đọc nhấp vào để xem định nghĩa."
+        "description": "Từ hoặc cụm từ người đọc nhấp vào để xem định nghĩa.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Định nghĩa",
-        "description": "Định nghĩa hiển thị khi nhấp vào thuật ngữ."
+        "description": "Định nghĩa hiển thị khi nhấp vào thuật ngữ.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Hộp bật lên",
-        "description": "Hiển thị định nghĩa trong hộp bật lên thay vì nội tuyến."
+        "description": "Hiển thị định nghĩa trong hộp bật lên thay vì nội tuyến.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Liên kết",
-        "description": "Danh sách các liên kết bổ sung gắn với thuật ngữ này."
+        "description": "Danh sách các liên kết bổ sung gắn với thuật ngữ này.",
+        "properties": [
+          {
+            "title": "Tiêu đề liên kết",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Elementu di a lista di prezzi",
+    "description": "Una cosa è quantu costa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Nome",
+        "description": "Cumu si chjama.",
+        "property": "name"
+      },
+      {
+        "title": "Prezzu",
+        "description": "Cum’è si deve leghje: $14, da $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Nota",
+        "description": "Parolle corte dopu à u nome, cum’è vegetarianu o piccante.",
+        "property": "note"
+      },
+      {
+        "title": "Esauritu",
+        "description": "Guarda u so locu in a lista, barratu.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

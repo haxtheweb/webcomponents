@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Artikull i listës së çmimeve",
+    "description": "Një gjë dhe sa kushton."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Emri",
+        "description": "Si quhet.",
+        "property": "name"
+      },
+      {
+        "title": "Çmimi",
+        "description": "Siç duhet lexuar: $14, nga $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Shënim",
+        "description": "Fjalë të shkurtra pas emrit, si vegjetariane ose pikante.",
+        "property": "note"
+      },
+      {
+        "title": "E shitur e gjitha",
+        "description": "E ruan vendin në listë, me vizë përsipër.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

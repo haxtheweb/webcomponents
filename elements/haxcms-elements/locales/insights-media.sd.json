@@ -59,5 +59,13 @@
   "titleGeneric": "عام",
   "titleOk": "ٺيڪ لڳي ٿو",
   "filesList": "سائيٽ جي فائلن جي فهرست",
-  "inFilesList": "سائيٽ جي فائلن جي فهرست ۾"
+  "inFilesList": "سائيٽ جي فائلن جي فهرست ۾",
+  "rebuilding": "ٻيهر ٺهي رهيو آهي…",
+  "rebuildDone": "ٻيهر ٺهيو. {n} صفحا بدليا.",
+  "rebuildDoneOne": "ٻيهر ٺهيو. 1 صفحو بدليو.",
+  "rebuildSame": "هر صفحي جي فهرست اڳ ئي صحيح هئي.",
+  "rebuildFailed": "انڊيڪس ٻيهر ٺهي نه سگهيو.",
+  "minutesNote": "{total} مان {n} YouTube وڊيوز",
+  "minutesNotAsked": "YouTube وڊيوز اڃا ڳوليا نه ويا",
+  "noYoutube": "ڳولڻ لاءِ ڪي YouTube وڊيوز ناهن"
 }

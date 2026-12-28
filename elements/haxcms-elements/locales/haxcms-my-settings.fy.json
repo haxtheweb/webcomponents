@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Feroarings oan jo personaazje fuortsmite?",
   "discardCharacterMessage": "Jo personaazje hat feroarings dy't net bewarre binne. As jo no slute, bliuwt it sa't it wie.",
   "discardChanges": "Feroarings fuortsmite",
-  "keepEditing": "Fierder bewurkje"
+  "keepEditing": "Fierder bewurkje",
+  "language": "Taal",
+  "workbenchLanguage": "Taal fan de Wurkbank",
+  "languageHelp": "De Wurkbank folget de taal fan jo browser, útsein as jo hjir in taal kieze. Elke webstek hâldt in eigen taal, ynsteld yn de SEO-ynstellingen.",
+  "languageFollowing": "Folget de taal fan jo browser.",
+  "useBrowserLanguage": "De taal fan myn browser brûke"
 }

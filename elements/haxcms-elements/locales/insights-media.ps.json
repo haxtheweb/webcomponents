@@ -59,5 +59,13 @@
   "titleGeneric": "عمومي",
   "titleOk": "سم ښکاري",
   "filesList": "د سایټ د فایلونو لېست",
-  "inFilesList": "د سایټ د فایلونو په لېست کې"
+  "inFilesList": "د سایټ د فایلونو په لېست کې",
+  "rebuilding": "بیا جوړېږي…",
+  "rebuildDone": "بیا جوړ شو. {n} پاڼې بدلې شوې.",
+  "rebuildDoneOne": "بیا جوړ شو. ۱ پاڼه بدله شوه.",
+  "rebuildSame": "د هرې پاڼې لېست له مخکې سم و.",
+  "rebuildFailed": "شاخص بیا جوړ نه شو.",
+  "minutesNote": "د {total} څخه {n} د YouTube ویډیوګانې",
+  "minutesNotAsked": "د YouTube ویډیوګانې لا نه دي لټول شوې",
+  "noYoutube": "د لټولو لپاره د YouTube ویډیو نشته"
 }

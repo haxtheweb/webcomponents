@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Negocio maypi",
+    "description": "Tiyana, ñan pusaq t'inki, mapapas. Negocio sut'inchay bloqueta qatin."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Uma siq'i",
+        "description": "Tiyanapa hawanpi rikuchikun.",
+        "property": "heading"
+      },
+      {
+        "title": "Mapata hawapi saqiy",
+        "description": "Tiyanata, ñan pusaykunallata rikuchiy.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

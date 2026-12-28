@@ -1,0 +1,9 @@
+{
+  "save": "Gorde",
+  "saving": "Gordetzen…",
+  "useDefaults": "Erabili lehenetsiak",
+  "saved": "Gordeta",
+  "saveFailed": "Ezin izan dira ezarpen hauek gorde.",
+  "wholeNumber": "{label}: {min} eta {max} arteko zenbaki osoa",
+  "daysOption": "{n} egun"
+}

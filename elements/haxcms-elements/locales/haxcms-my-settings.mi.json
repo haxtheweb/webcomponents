@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Whakarere i ngā panonitanga ki tō kiripuaki?",
   "discardCharacterMessage": "He panonitanga kāore anō kia tiakina kei tō kiripuaki. Mēnā ka kati ināianei, ka noho ia pērā i mua.",
   "discardChanges": "Whakarere panonitanga",
-  "keepEditing": "Whakatika tonu"
+  "keepEditing": "Whakatika tonu",
+  "language": "Reo",
+  "workbenchLanguage": "Reo o te tēpu mahi",
+  "languageHelp": "Ka whai te tēpu mahi i te reo o tō pūtirotiro, ki te kore koe e kōwhiri i tētahi ki konei. Ka pupuri ia pae i tōna ake reo, kua whakaritea i ōna tautuhinga SEO.",
+  "languageFollowing": "E whai ana i te reo o tō pūtirotiro.",
+  "useBrowserLanguage": "Whakamahia te reo o taku pūtirotiro"
 }

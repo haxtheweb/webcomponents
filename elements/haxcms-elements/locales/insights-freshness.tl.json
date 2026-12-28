@@ -87,5 +87,13 @@
   "remindersText": "Mga paalala para sa mga pahinang hindi nagalaw sa loob ng {days} araw.",
   "remindersTextYear": "Mga paalala para sa mga pahinang hindi nagalaw sa loob ng isang taon.",
   "timelineDatesHint": "Mula sa kung kailan ginawa at huling binago ang bawat pahina",
-  "noDatedChanges": "Wala pang pagbabagong may petsa"
+  "noDatedChanges": "Wala pang pagbabagong may petsa",
+  "needsServer": "Kailangan ng server",
+  "remindersHelp": "Sinasabi sa iyo ng kampana sa iyong workbench kapag ganito katagal nang hindi na-save ang mga naka-publish na pahina.",
+  "remindLabel": "Paalalahanan ako tungkol sa mga pahinang hindi na-save sa loob ng",
+  "remindOff": "Huwag kailanman",
+  "remind90": "3 buwan",
+  "remind180": "6 na buwan",
+  "remind365": "Isang taon",
+  "remind730": "2 taon"
 }

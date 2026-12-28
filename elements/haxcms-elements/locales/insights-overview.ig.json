@@ -56,8 +56,19 @@
   "folderFlagged": "Lelee",
   "folderFlaggedLabel": "ibe na-anọghị na folda nwere aha",
   "noFolders": "Ọ dịbeghị ibe a ga-achịkọta.",
-  "laterTitle": "Ma emechaa, site n'aka onye na-enye nghọta n'akụkụ sava",
-  "laterHistory": "Nsonaazụ e chekwara na akụkọ ihe mere eme",
-  "laterSchedule": "Nyocha ọzọ a haziri ahazi",
-  "laterCli": "Otu akụkọ ahụ site na ahịrị iwu"
+  "laterTitle": "Ma emechaa",
+  "laterHistory": "Nnyocha gara aga",
+  "laterSchedule": "Ịnyocha ọzọ n'onwe ya",
+  "laterCli": "Otu akụkọ ahụ site na ahịrị iwu",
+  "needsServer": "Chọrọ sava",
+  "pastScans": "Nnyocha gara aga",
+  "pastScansHint": "Mkpokọta nnyocha saịtị dum ọ bụla, otu n'ụbọchị",
+  "measureScore": "Ahụike saịtị",
+  "measureFix": "Nlele ibe: ndị a ga-edozi",
+  "rescanLabel": "Nyochaa ọzọ",
+  "rescanHelp": "Na-arụ n'azụ mgbe mmadụ mepere saịtị a iji dezie ya, nnyocha ikpeazụ agaala ogologo oge a.",
+  "rescanOff": "Naanị mgbe m rịọrọ",
+  "rescanDay": "Mgbe otu ụbọchị gachara",
+  "rescanWeek": "Mgbe otu izu gachara",
+  "rescanMonth": "Mgbe ụbọchị 30 gachara"
 }

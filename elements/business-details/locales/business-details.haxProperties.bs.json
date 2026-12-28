@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Podaci o firmi",
+    "description": "Radno vrijeme, adresa, telefon i link za narudžbe male firme. Postavite ga jednom u podnožje i prikazivat će se na svakoj stranici."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Naziv firme",
+        "description": "Naziv na natpisu.",
+        "property": "name"
+      },
+      {
+        "title": "Vrsta djelatnosti",
+        "description": "Govori pretraživačima šta je to.",
+        "options": {
+          "LocalBusiness": "Lokalna firma",
+          "Restaurant": "Restoran",
+          "CafeOrCoffeeShop": "Kafić ili kafeterija",
+          "Bakery": "Pekara",
+          "BarOrPub": "Bar ili pab",
+          "Store": "Prodavnica",
+          "HairSalon": "Frizerski salon ili brijačnica",
+          "AutoRepair": "Auto servis",
+          "ExerciseGym": "Teretana ili studio",
+          "HomeAndConstructionBusiness": "Kućne usluge",
+          "ProfessionalService": "Stručne usluge"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Radno vrijeme",
+        "description": "Dani, zatim vrijeme, s tačkom-zarezom između unosa: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Za dva termina otvaranja u danu koristite zarez.",
+        "property": "hours"
+      },
+      {
+        "title": "Vremenska zona",
+        "description": "Mjesto po kojem se računa radno vrijeme, npr. America/New_York. Koristi se za prikaz da li je trenutno otvoreno.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Telefon",
+        "description": "Prikazuje se kako je napisan, a dodirom se poziva.",
+        "property": "phone"
+      },
+      {
+        "title": "E-pošta",
+        "description": "Adresa na koju ljudi mogu pisati.",
+        "property": "email"
+      },
+      {
+        "title": "Ulica i broj",
+        "description": "Ulica i kućni broj.",
+        "property": "street"
+      },
+      {
+        "title": "Grad",
+        "description": "Grad ili mjesto.",
+        "property": "city"
+      },
+      {
+        "title": "Država ili pokrajina",
+        "description": "Kako se piše na pošti.",
+        "property": "region"
+      },
+      {
+        "title": "Poštanski broj",
+        "description": "ZIP ili poštanski broj.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Link za narudžbu ili rezervaciju",
+        "description": "Gdje ljudi naručuju ili rezervišu.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Tekst dugmeta za narudžbu",
+        "description": "Npr. Naruči online ili Rezerviši stol.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Link za recenzije",
+        "description": "Gdje ljudi čitaju i ostavljaju recenzije o vama, npr. vaša stranica na Googleu.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Sajt s recenzijama",
+        "description": "Kako se taj sajt zove, npr. Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

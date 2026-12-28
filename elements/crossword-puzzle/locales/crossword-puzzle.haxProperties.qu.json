@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Suti",
-        "description": "Chimpanakuq simikunap hanaqninpi rikuchisqa suti utaq tapuy."
+        "description": "Chimpanakuq simikunap hanaqninpi rikuchisqa suti utaq tapuy.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Simikuna",
-        "description": "Sapa simi yanapayninwan. Mallaqa kay listamanta paqarichisqa: aswan suni simim ñawpaqta churakun, hukkunataq rakinakusqa siq'ikunapi chimpanku."
+        "description": "Sapa simi yanapayninwan. Mallaqa kay listamanta paqarichisqa: aswan suni simim ñawpaqta churakun, hukkunataq rakinakusqa siq'ikunapi chimpanku.",
+        "properties": [
+          {
+            "title": "Simi",
+            "description": "Kutichiy. Ch'usaqkuna, puntokunapas manam rejillapi churakunchu.",
+            "property": "label"
+          },
+          {
+            "title": "Yanapa",
+            "description": "Yachakuqkuna simita tarinankupaq ñawinchasqanku.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Ruraykuykuna",
-        "description": "Huk yachaqaq hayk'a kutitam qhawanman. 0 niyta munan mana saywayuq."
+        "description": "Huk yachaqaq hayk'a kutitam qhawanman. 0 niyta munan mana saywayuq.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Sapaqchay llimp'i",
-        "description": "Uma siq'i chip, kuyuq simi, ruray ñit'inakunapaq munaspa churana llimp'i."
+        "description": "Uma siq'i chip, kuyuq simi, ruray ñit'inakunapaq munaspa churana llimp'i.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "K'uyunalla",
-        "description": "Kay chimpanakuq simikunata kichakuq wichq'akuq siq'i hina rikuchiy. Hukta kichayqa waqtanpi kaq huk k'uyunalla tapuykunata wichq'an."
+        "description": "Kay chimpanakuq simikunata kichakuq wichq'akuq siq'i hina rikuchiy. Hukta kichayqa waqtanpi kaq huk k'uyunalla tapuykunata wichq'an.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "K'uyusqa qallariy",
-        "description": "K'uyunalla kaptinqa, sutillanta kaqnintawan rikuchiq wichq'asqa siq'i hina qallariy."
+        "description": "K'uyunalla kaptinqa, sutillanta kaqnintawan rikuchiq wichq'asqa siq'i hina qallariy.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Chaninchay laya",
-        "description": "OER Schema: kay chaninchaypa chaninchay layan (kayhina puntokuna, siq'i, porcentaje, tukuchay)."
+        "description": "OER Schema: kay chaninchaypa chaninchay layan (kayhina puntokuna, siq'i, porcentaje, tukuchay).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Yachay munay",
-        "description": "OER Schema: kay chaninchaywan t'inkisqa yachay munay."
+        "description": "OER Schema: kay chaninchaywan t'inkisqa yachay munay.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Tapukuyp sutin",
-        "description": "Análisis sistemakunapi xAPI riqsinapaq llamk'achisqa tapukuy suti."
+        "description": "Análisis sistemakunapi xAPI riqsinapaq llamk'achisqa tapukuy suti.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Yachaqay",
-        "description": "OER Schema: kay chaninchay maymanchus rinan yachaqay."
+        "description": "OER Schema: kay chaninchay maymanchus rinan yachaqay.",
+        "property": "forCourse"
       }
     ]
   }

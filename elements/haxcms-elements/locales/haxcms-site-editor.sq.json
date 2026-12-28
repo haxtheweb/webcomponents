@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Redaktimet që ky shfletues mbajti për {title} do të hiqen. Faqja e ruajtur mbetet siç është.",
   "keptEditsDiscarded": "U hodhën poshtë redaktimet e paruajtura të {title}",
   "pageNotSaved": "Kjo faqe nuk u ruajt: serveri nuk mundi ta ruante. Redaktimet tuaja mbahen në këtë shfletues.",
-  "pageNotSavedReason": "Kjo faqe nuk u ruajt: {reason} Redaktimet tuaja mbahen në këtë shfletues."
+  "pageNotSavedReason": "Kjo faqe nuk u ruajt: {reason} Redaktimet tuaja mbahen në këtë shfletues.",
+  "createdPages": "{count} faqe u krijuan",
+  "pageMovedUp": "Faqja u lëviz lart",
+  "pageMovedDown": "Faqja u lëviz poshtë",
+  "pageMovedIn": "Faqja u zhvendos një nivel brenda",
+  "pageMovedOut": "Faqja u zhvendos një nivel jashtë",
+  "pageMoved": "Faqja u zhvendos",
+  "regionsNotShown": "{theme} nuk i shfaq këto rajone: {regions}. Përmbajtja e tyre ruhet dhe shfaqet përsëri në një temë që i ka.",
+  "seeRegions": "Shiko rajonet"
 }

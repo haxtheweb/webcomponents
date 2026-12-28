@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "የድረ ገጹ ማውረድ ቆሟል",
   "jobProgress": "{title}፦ ሂደት",
   "nothingShownHidden": "ትኩረትዎን የሚፈልግ ምንም የለም ({count} ተደብቀዋል)",
-  "onlyNews": "ትኩረትዎን የሚፈልግ ምንም የለም። በአዲስ ነገሮች ውስጥ አዲስ፦ {count}"
+  "onlyNews": "ትኩረትዎን የሚፈልግ ምንም የለም። በአዲስ ነገሮች ውስጥ አዲስ፦ {count}",
+  "stalePages": "{count} ገጾች ለ{days} ቀናት አልተቀመጡም",
+  "stalePagesOne": "1 ገጽ ለ{days} ቀናት አልተቀመጠም",
+  "brokenLinks": "{count} ውጫዊ አገናኞች መሥራት አቁመዋል",
+  "brokenLinksOne": "1 ውጫዊ አገናኝ መሥራት አቁሟል"
 }

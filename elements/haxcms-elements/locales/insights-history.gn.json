@@ -1,0 +1,11 @@
+{
+  "noScans": "Ndaipóri gueteri jehechapa ñongatupyre. Ehechapa tenda tuichakue eñongatu hag̃ua peteĩha.",
+  "oneScan": "Jehechapa peteĩha oñeñongatu {date}. Ñemoambue ojehechauka ambue árape jehechapa rire.",
+  "since": "{date} guive",
+  "noChange": "Ndaipóri ñemoambue",
+  "better": "iporãve",
+  "worse": "ivaive",
+  "table": "Opaite jehechapa ñongatupyre",
+  "tableRecent": "Umi {n} jehechapa ñongatupyre pahague",
+  "date": "Arange"
+}

@@ -36,5 +36,9 @@
   "close": "סגירה",
   "levelInfo": "מידע",
   "levelWarn": "אזהרה",
-  "levelError": "שגיאה"
+  "levelError": "שגיאה",
+  "leaveTitle": "לצאת עם שינויים שלא נשמרו?",
+  "leaveText": "מה ששיניתם במסך הזה לא נשמר.",
+  "stay": "להישאר",
+  "discardAndLeave": "ביטול השינויים"
 }

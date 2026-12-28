@@ -188,5 +188,7 @@
   "selectedOnSave": "Selektearre, jildt as jo bewarje",
   "nothingAtAddressBefore": "Der is gjin side op",
   "nothingAtAddressAfter": ". It kin ferkeard typt wêze, of de side is argivearre. Jo siden steane hjirûnder.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "It adres fan in webstek feroarje…",
+  "changeASiteAddressName": "It adres fan in webstek feroarje"
 }

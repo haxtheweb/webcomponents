@@ -8,5 +8,18 @@
   "search": "Soek",
   "toggleDarkMode": "Wissel donker modus",
   "pageNavigation": "Bladsynavigasie",
-  "lastUpdated": "Laas opgedateer"
+  "lastUpdated": "Laas opgedateer",
+  "viewFullPhoto": "Bekyk volledige foto",
+  "moreFrom": "Meer van {title}",
+  "filterLinks": "Filtreer skakels",
+  "noMatches": "Geen skakels pas nie.",
+  "slideLeft": "Vorige skyfie",
+  "slideRight": "Volgende skyfie",
+  "slideUp": "Een vlak op",
+  "slideDown": "Een vlak af",
+  "slideCount": "Skyfie {at} van {of}",
+  "linkedFrom": "Geskakel vanaf",
+  "linksTo": "Skakel na",
+  "noLinks": "Nog niks nie.",
+  "connections": "Verbindings"
 }

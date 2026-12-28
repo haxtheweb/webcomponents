@@ -1,0 +1,15 @@
+{
+  "hours": "영업시간",
+  "visit": "방문하기",
+  "contact": "문의하기",
+  "openUntil": "{time}까지 영업",
+  "opensToday": "영업 종료, {time}에 영업 시작",
+  "opensTomorrow": "영업 종료, 내일 {time}에 영업 시작",
+  "opensOn": "영업 종료, {day} {time}에 영업 시작",
+  "closed": "영업 종료",
+  "getDirections": "길찾기",
+  "mapOf": "{place} 지도",
+  "nothingYet": "이 페이지나 바닥글에 '업체 정보' 블록을 추가하면 그 내용이 여기에 표시됩니다.",
+  "readReviews": "리뷰 보기",
+  "readReviewsOn": "{site}에서 리뷰 보기"
+}

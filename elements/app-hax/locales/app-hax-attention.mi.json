@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Kua mutu te tikiake i te pae",
   "jobProgress": "{title}: ahunga whakamua",
   "nothingShownHidden": "Kāore he mea e hiahia ana ki tō aro ({count} kua hunaia)",
-  "onlyNews": "Kāore he mea e hiahia ana ki tō aro. He hou i Ngā mea hou: {count}"
+  "onlyNews": "Kāore he mea e hiahia ana ki tō aro. He hou i Ngā mea hou: {count}",
+  "stalePages": "Kāore e {count} ngā whārangi i tiakina i ngā rā {days}",
+  "stalePagesOne": "Kāore e 1 whārangi i tiakina i ngā rā {days}",
+  "brokenLinks": "Kua mutu te mahi a ngā hononga ā-waho e {count}",
+  "brokenLinksOne": "Kua mutu te mahi a tētahi hononga ā-waho"
 }

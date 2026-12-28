@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Gwero",
-        "description": "URL ya zofalitsa izi."
+        "description": "URL ya zofalitsa izi.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Mutu",
-        "description": "Mutu woonetsedwa pansi pa kanema."
+        "description": "Mutu woonetsedwa pansi pa kanema.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Chithunzi cha chikwangwani",
-        "description": "URL ya chithunzi cha chikwangwani."
+        "description": "URL ya chithunzi cha chikwangwani.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Mawu otsatira kanema",
+        "description": "URL ya fayilo ya mawu olembedwa. Kuti muwonjezere zilankhulo zina, chotsani iyi, sankhaninso vidiyo ndipo lembani fayilo iliyonse mu Text tracks.",
+        "property": "track"
+      },
+      {
         "title": "Mizere ya malemba",
-        "description": "Mawu olembedwa pansi, matanthauzidwe, mafotokozedwe, ndi mizere ina ya malemba ya kanema."
+        "description": "Mawu olembedwa pansi, matanthauzidwe, mafotokozedwe, ndi mizere ina ya malemba ya kanema.",
+        "properties": [
+          {
+            "title": "Fayilo ya mzere",
+            "description": "URL ya fayilo ya mzere (mtundu wa WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Chizindikiro",
+            "description": "Chizindikiro cha mzere (mwachitsanzo, 'Chingerezi', 'Chisipanishi', 'Kufotokoza ndi mawu').",
+            "property": "label"
+          },
+          {
+            "title": "Khodi ya chilankhulo",
+            "description": "Khodi ya chilankhulo ya zilembo ziwiri (mwachitsanzo, 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Mtundu wa mzere",
+            "description": "Mtundu wa mzere wa malemba.",
+            "options": {
+              "subtitles": "Matanthauzidwe olembedwa",
+              "captions": "Mawu olembedwa pansi",
+              "descriptions": "Mafotokozedwe",
+              "chapters": "Machaputala",
+              "metadata": "Metadata"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Nthawi yoyambira",
-        "description": "Yambitsani kanema pa nthawi inayake (masekondi)."
+        "description": "Yambitsani kanema pa nthawi inayake (masekondi).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Nthawi yomaliza",
-        "description": "Malizitsani kanema pa nthawi inayake (masekondi), pamafunika nthawi yoyambira."
+        "description": "Malizitsani kanema pa nthawi inayake (masekondi), pamafunika nthawi yoyambira.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Yatsani njira yophunzirira",
-        "description": "Imazimitsa kupititsa patsogolo ndi kubweza m'mbuyo."
+        "description": "Imazimitsa kupititsa patsogolo ndi kubweza m'mbuyo.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Chotsani batani lotsegula pa YouTube",
-        "description": "Imachotsa batani lotsegula kanema pa YouTube."
+        "description": "Imachotsa batani lotsegula kanema pa YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Phatikizani ulalo wogawana?",
-        "description": "Imapereka ulalo wogawana kanema."
+        "description": "Imapereka ulalo wogawana kanema.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Bisani nthawi",
-        "description": "Bisani nthawi pa zolembedwa."
+        "description": "Bisani nthawi pa zolembedwa.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Bisani Zolembedwa",
-        "description": "Bisani zolembedwa mwachisawawa."
+        "description": "Bisani zolembedwa mwachisawawa.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Mzere wa kufotokoza ndi mawu",
-        "description": "URL ya mzere wa kufotokoza ndi mawu (fayilo ya MP3) yomwe imafotokoza zinthu zowoneka."
+        "description": "URL ya mzere wa kufotokoza ndi mawu (fayilo ya MP3) yomwe imafotokoza zinthu zowoneka.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Mtundu wowonjezera",
-        "description": "(chachikale) Sankhani mtundu wowonjezera wa chosewerera."
+        "description": "(chachikale) Sankhani mtundu wowonjezera wa chosewerera.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Imasonyeza ngati mugwiritse ntchito CORS.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Lolani kusewera kumbuyo",
-        "description": "Pitirizani kusewera tabu ya msakatuli ikasiya kusankhidwa."
+        "description": "Pitirizani kusewera tabu ya msakatuli ikasiya kusankhidwa.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Mawonekedwe amdima a zolembedwa",
-        "description": "Yatsani mawonekedwe amdima a zolembedwa."
+        "description": "Yatsani mawonekedwe amdima a zolembedwa.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Zimitsani Kuchita Nawo",
-        "description": "Zimitsani njira yochita nawo yomwe imapangitsa zolembedwa kudinika."
+        "description": "Zimitsani njira yochita nawo yomwe imapangitsa zolembedwa kudinika.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Chilankhulo",
-        "description": "Chilankhulo cha zofalitsa."
+        "description": "Chilankhulo cha zofalitsa.",
+        "property": "lang"
       }
     ]
   }

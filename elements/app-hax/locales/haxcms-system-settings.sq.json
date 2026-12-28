@@ -89,7 +89,7 @@
   "info": "Info",
   "comingSoon": "Së shpejti",
   "systemSettings": "Cilësimet e sistemit",
-  "systemSettingsDescription": "Kontrolle në nivel sistemi për gjendjen e ekzekutimit, kompletet, temat, blloqet e lejuara, integrimet, parazgjedhjet e medias, parazgjedhjet e konfigurimit dhe kodin global të personalizuar.",
+  "systemSettingsDescription": "Kontrolle në nivel sistemi për gjendjen e ekzekutimit, Kompletet, temat, blloqet e lejuara, parazgjedhjet e medias, parazgjedhjet e konfigurimit dhe kodin global të personalizuar.",
   "loadingSkeletonOptions": "Duke ngarkuar opsionet e kompleteve…",
   "dragDropSkeleton": "Tërhiq dhe lësho një skedar JSON kompleti për ta shtuar te kompletet e përdoruesit.",
   "uploadEndpointUnavailable": "Pika fundore e ngarkimit nuk është e disponueshme për këtë backend.",

@@ -101,5 +101,14 @@
   "result": "Resultat",
   "noProblems": "Alle sjekkede eksterne lenker svarte.",
   "noOutsideToCheck": "Ingen eksterne lenker å sjekke.",
-  "linkFindingsHint": "Fra lenkene på hver side og adressene til nettstedets sider"
+  "linkFindingsHint": "Fra lenkene på hver side og adressene til nettstedets sider",
+  "needsServer": "Krever en server",
+  "recheckLabel": "Sjekk eksterne lenker på nytt",
+  "recheckHelp": "Kjører i bakgrunnen når noen som kan redigere dette nettstedet, åpner det. Lenker som har virket og sluttet å virke, vises i bjellen på kontrollpanelet.",
+  "recheckOff": "Aldri",
+  "recheck7": "Hver uke",
+  "recheck30": "Hver måned",
+  "recheck90": "Hver 3. måned",
+  "lastChecked": "Sist sjekket {date}",
+  "stoppedOn": "Sluttet å virke {date}"
 }

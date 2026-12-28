@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Nọ́mbà tí a ó kà dé"
+        "title": "Nọ́mbà tí a ó kà dé",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Ṣáájú nọ́mbà náà"
+        "title": "Ṣáájú nọ́mbà náà",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Lẹ́yìn nọ́mbà náà"
+        "title": "Lẹ́yìn nọ́mbà náà",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Ọ̀rọ̀ dípò nọ́mbà"
+        "title": "Ohun ìpín ẹgbẹ̀rún (fún àpẹẹrẹ kọ́mà)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Ohun tí ó ń kà"
+        "title": "Ọ̀rọ̀ dípò nọ́mbà",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Àdírẹ́sì ìtàn lórí hax.cloud (stories/ee450a19)"
+        "title": "Ohun tí ó ń kà",
+        "property": "label"
+      },
+      {
+        "title": "Àdírẹ́sì ìtàn lórí hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

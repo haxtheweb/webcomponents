@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Vraag",
-        "description": "Wat leerlingen wordt gevraagd. Schrijf een variabelenaam tussen accolades, zoals {d}, om de waarde te tonen."
+        "description": "Wat leerlingen wordt gevraagd. Schrijf een variabelenaam tussen accolades, zoals {d}, om de waarde te tonen.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Eenheid",
-        "description": "Getoond als tekst naast het antwoordveld, bijvoorbeeld km/u."
+        "description": "Getoond als tekst naast het antwoordveld, bijvoorbeeld km/u.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Antwoord",
-        "description": "Het juiste getal. Laat leeg als een formule het antwoord berekent."
+        "description": "Het juiste getal. Laat leeg als een formule het antwoord berekent.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formule",
-        "description": "Berekent het antwoord uit de variabelen, bijvoorbeeld d / (t / 60). Kan + - * / ^, haakjes, sqrt() en abs() gebruiken. Wordt in plaats van het antwoord gebruikt als die is ingesteld."
+        "description": "Berekent het antwoord uit de variabelen, bijvoorbeeld d / (t / 60). Kan + - * / ^, haakjes, sqrt() en abs() gebruiken. Wordt in plaats van het antwoord gebruikt als die is ingesteld.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Variabelen",
-        "description": "Getallen die de formule en de vraag gebruiken. Elk krijgt een waarde tussen het laagste en het hoogste, in stappen."
+        "description": "Getallen die de formule en de vraag gebruiken. Elk krijgt een waarde tussen het laagste en het hoogste, in stappen.",
+        "properties": [
+          {
+            "title": "Naam",
+            "description": "Letters, cijfers en onderstrepingstekens, te beginnen met een letter.",
+            "property": "name"
+          },
+          {
+            "title": "Laagste",
+            "property": "min"
+          },
+          {
+            "title": "Hoogste",
+            "property": "max"
+          },
+          {
+            "title": "Stap",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolerantie",
-        "description": "Hoe ver van het exacte antwoord nog telt. 0 betekent exact, of afgerond op de decimalen hieronder."
+        "description": "Hoe ver van het exacte antwoord nog telt. 0 betekent exact, of afgerond op de decimalen hieronder.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Type tolerantie",
         "description": "Absoluut: plus of min de tolerantie. Percentage: plus of min dat percentage van het exacte antwoord.",
         "options": {
           "absolute": "Absoluut",
           "percent": "Percentage"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Decimalen",
-        "description": "Leerlingen moeten afronden op dit aantal decimalen, en het antwoord wordt zo afgerond getoond. Laat leeg voor geen afronding."
+        "description": "Leerlingen moeten afronden op dit aantal decimalen, en het antwoord wordt zo afgerond getoond. Laat leeg voor geen afronding.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Pogingen",
-        "description": "Hoe vaak een leerling kan controleren. 0 betekent onbeperkt."
+        "description": "Hoe vaak een leerling kan controleren. 0 betekent onbeperkt.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nieuwe getallen bij elke poging",
-        "description": "Kies nieuwe waarden voor de variabelen telkens als een leerling het opnieuw probeert. Het eerdere antwoord wordt dan niet getoond als ze terugkomen, alleen of het goed was."
+        "description": "Kies nieuwe waarden voor de variabelen telkens als een leerling het opnieuw probeert. Het eerdere antwoord wordt dan niet getoond als ze terugkomen, alleen of het goed was.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Inklapbaar",
-        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
+        "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Ingeklapt beginnen",
-        "description": "Als ze inklapbaar is, begin dan als een gesloten rij die alleen de vraag en de status toont."
+        "description": "Als ze inklapbaar is, begin dan als een gesloten rij die alleen de vraag en de status toont.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naam van de quiz",
-        "description": "Quiznaam voor xAPI-identificatie in analysesystemen."
+        "description": "Quiznaam voor xAPI-identificatie in analysesystemen.",
+        "property": "quizName"
       }
     ]
   }

@@ -6,5 +6,7 @@
   "exitFullScreen": "Ukončit celou obrazovku",
   "notSupported": "Zdá se, že váš webový prohlížeč není nastaven k zobrazení souborů PDF. Nevadí, stačí",
   "notSupportedLink": "kliknout sem a stáhnout soubor PDF.",
-  "download": "Stáhnout"
+  "download": "Stáhnout",
+  "opensOutside": "Tento PDF se otevírá na samostatné stránce.",
+  "openPdf": "Otevřít PDF"
 }

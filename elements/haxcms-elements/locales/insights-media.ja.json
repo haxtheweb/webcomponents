@@ -59,5 +59,13 @@
   "titleGeneric": "一般的",
   "titleOk": "問題なさそうです",
   "filesList": "サイトのファイル一覧",
-  "inFilesList": "サイトのファイル一覧内"
+  "inFilesList": "サイトのファイル一覧内",
+  "rebuilding": "再構築中…",
+  "rebuildDone": "再構築しました。{n} ページが変更されました。",
+  "rebuildDoneOne": "再構築しました。1 ページが変更されました。",
+  "rebuildSame": "すべてのページの一覧はすでに正しい状態でした。",
+  "rebuildFailed": "索引を再構築できませんでした。",
+  "minutesNote": "YouTube 動画 {total} 本中 {n} 本",
+  "minutesNotAsked": "未調査の YouTube 動画",
+  "noYoutube": "調べる YouTube 動画はありません"
 }

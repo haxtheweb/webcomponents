@@ -36,5 +36,9 @@
   "close": "Tutup",
   "levelInfo": "Maklumat",
   "levelWarn": "Amaran",
-  "levelError": "Ralat"
+  "levelError": "Ralat",
+  "leaveTitle": "Tinggalkan dengan perubahan yang belum disimpan?",
+  "leaveText": "Perubahan anda pada skrin ini belum disimpan.",
+  "stay": "Kekal",
+  "discardAndLeave": "Buang perubahan"
 }

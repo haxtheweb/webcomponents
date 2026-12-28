@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Galdera",
-        "description": "Ikasleei galdetzen zaiena. Idatzi aldagai baten izena giltzen artean, {d} bezala, haren balioa erakusteko."
+        "description": "Ikasleei galdetzen zaiena. Idatzi aldagai baten izena giltzen artean, {d} bezala, haren balioa erakusteko.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Unitatea",
-        "description": "Erantzun-eremuaren ondoan testu gisa erakusten da, adibidez km/h."
+        "description": "Erantzun-eremuaren ondoan testu gisa erakusten da, adibidez km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Erantzuna",
-        "description": "Zenbaki zuzena. Utzi hutsik formula batek erantzuna kalkulatzen duenean."
+        "description": "Zenbaki zuzena. Utzi hutsik formula batek erantzuna kalkulatzen duenean.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formula",
-        "description": "Erantzuna aldagaietatik kalkulatzen du, adibidez d / (t / 60). + - * / ^, parentesiak, sqrt() eta abs() erabil ditzake. Ezarrita dagoenean erantzunaren ordez erabiltzen da."
+        "description": "Erantzuna aldagaietatik kalkulatzen du, adibidez d / (t / 60). + - * / ^, parentesiak, sqrt() eta abs() erabil ditzake. Ezarrita dagoenean erantzunaren ordez erabiltzen da.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Aldagaiak",
-        "description": "Formulak eta galderak erabiltzen dituzten zenbakiak. Bakoitzak bere txikienaren eta handienaren arteko balio bat hartzen du, urratsetan."
+        "description": "Formulak eta galderak erabiltzen dituzten zenbakiak. Bakoitzak bere txikienaren eta handienaren arteko balio bat hartzen du, urratsetan.",
+        "properties": [
+          {
+            "title": "Izena",
+            "description": "Letrak, digituak eta azpimarrak, letra batez hasita.",
+            "property": "name"
+          },
+          {
+            "title": "Txikiena",
+            "property": "min"
+          },
+          {
+            "title": "Handiena",
+            "property": "max"
+          },
+          {
+            "title": "Urratsa",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Tolerantzia",
-        "description": "Erantzun zehatzetik zenbateraino onartzen den oraindik. 0k zehatza esan nahi du, edo beheko hamartarretara biribildua."
+        "description": "Erantzun zehatzetik zenbateraino onartzen den oraindik. 0k zehatza esan nahi du, edo beheko hamartarretara biribildua.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Tolerantzia mota",
         "description": "Absolutua: tolerantzia gehi edo ken. Ehunekoa: erantzun zehatzaren ehuneko hori gehi edo ken.",
         "options": {
           "absolute": "Absolutua",
           "percent": "Ehunekoa"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Hamartarrak",
-        "description": "Ikasleei hainbeste hamartarretara biribiltzeko eskatzen zaie, eta erantzuna horretara biribilduta erakusten da. Utzi hutsik biribiltzerik ez izateko."
+        "description": "Ikasleei hainbeste hamartarretara biribiltzeko eskatzen zaie, eta erantzuna horretara biribilduta erakusten da. Utzi hutsik biribiltzerik ez izateko.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Saiakerak",
-        "description": "Zenbat aldiz egiazta dezakeen ikasle batek. 0k mugagabea esan nahi du."
+        "description": "Zenbat aldiz egiazta dezakeen ikasle batek. 0k mugagabea esan nahi du.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Zenbaki berriak saiakera bakoitzean",
-        "description": "Sortu aldagai-balio berriak ikasle bat berriro saiatzen den bakoitzean. Itzultzean ez da haren aurreko erantzuna erakusten, zuzen egin zuen ala ez soilik."
+        "description": "Sortu aldagai-balio berriak ikasle bat berriro saiatzen den bakoitzean. Itzultzean ez da haren aurreko erantzuna erakusten, zuzen egin zuen ala ez soilik.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Tolesgarria",
-        "description": "Erakutsi galdera hau ireki eta ixten den errenkada gisa. Bat irekitzeak ondoko beste galdera tolesgarriak ixten ditu."
+        "description": "Erakutsi galdera hau ireki eta ixten den errenkada gisa. Bat irekitzeak ondoko beste galdera tolesgarriak ixten ditu.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Hasi tolestuta",
-        "description": "Tolesgarria denean, hasi galdera eta haren egoera soilik erakusten dituen errenkada itxi gisa."
+        "description": "Tolesgarria denean, hasi galdera eta haren egoera soilik erakusten dituen errenkada itxi gisa.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Galdetegiaren izena",
-        "description": "Analitika-sistemetan xAPI identifikaziorako erabiltzen den galdetegiaren izena."
+        "description": "Analitika-sistemetan xAPI identifikaziorako erabiltzen den galdetegiaren izena.",
+        "property": "quizName"
       }
     ]
   }

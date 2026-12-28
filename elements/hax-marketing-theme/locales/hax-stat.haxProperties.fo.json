@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Tal at telja upp til"
+        "title": "Tal at telja upp til",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Undan talinum"
+        "title": "Undan talinum",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Aftan á talið"
+        "title": "Aftan á talið",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Orð í staðin fyri eitt tal"
+        "title": "Túsundskilmerki (t.d. komma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Hvat tað telur"
+        "title": "Orð í staðin fyri eitt tal",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Søgubústaður á hax.cloud (stories/ee450a19)"
+        "title": "Hvat tað telur",
+        "property": "label"
+      },
+      {
+        "title": "Søgubústaður á hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

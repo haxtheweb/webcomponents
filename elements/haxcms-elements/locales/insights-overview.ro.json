@@ -56,8 +56,19 @@
   "folderFlagged": "Verifică",
   "folderFlaggedLabel": "pagini care nu sunt într-un folder denumit",
   "noFolders": "Încă nu există pagini de grupat.",
-  "laterTitle": "Mai târziu, cu un furnizor de analize pe server",
-  "laterHistory": "Rezultate salvate și istoric",
-  "laterSchedule": "Rescanări programate",
-  "laterCli": "Același raport din linia de comandă"
+  "laterTitle": "Mai târziu",
+  "laterHistory": "Scanări anterioare",
+  "laterSchedule": "Scanare automată din nou",
+  "laterCli": "Același raport din linia de comandă",
+  "needsServer": "Necesită un server",
+  "pastScans": "Scanări anterioare",
+  "pastScansHint": "Totalurile fiecărei scanări a întregului site, una pe zi",
+  "measureScore": "Sănătatea site-ului",
+  "measureFix": "Verificarea paginilor: de corectat",
+  "rescanLabel": "Scanează din nou",
+  "rescanHelp": "Rulează în fundal când cineva deschide acest site pentru editare, iar ultima scanare are deja această vechime.",
+  "rescanOff": "Doar când cer eu",
+  "rescanDay": "După o zi",
+  "rescanWeek": "După o săptămână",
+  "rescanMonth": "După 30 de zile"
 }

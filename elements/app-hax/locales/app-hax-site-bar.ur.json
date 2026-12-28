@@ -56,5 +56,7 @@
   "siteArchived": "سائٹ آرکائیو ہو گئی: {title}",
   "restoreSiteTitle": "{title} بحال کریں؟",
   "restoreSiteMessage": "{title} آپ کی فعال سائٹس میں واپس چلی جائے گی۔",
-  "restoreSiteConfirm": "سائٹ بحال کریں"
+  "restoreSiteConfirm": "سائٹ بحال کریں",
+  "changeAddress": "پتہ بدلیں",
+  "siteAddressChanged": "پتہ بدل گیا: {title}"
 }

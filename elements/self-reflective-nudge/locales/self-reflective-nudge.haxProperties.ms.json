@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Jenis input",
         "description": "Cara pelajar melaporkan prestasi mereka. Kedua-duanya menggunakan skala 0 hingga 4 (gred: F=0, D=1, C=2, B=3, A=4; emosi: sangat rendah=0 hingga hebat=4).",
         "options": {
           "grade": "Gred huruf",
           "mood": "Emosi"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Soalan",
-        "description": "Soalan untuk pelajar. Biarkan kosong untuk menggunakan nilai lalai bagi jenis input."
+        "description": "Soalan untuk pelajar. Biarkan kosong untuk menggunakan nilai lalai bagi jenis input.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Dorongan",
-        "description": "Maklum balas yang dipaparkan untuk julat respons. Julat pertama yang sepadan digunakan."
+        "description": "Maklum balas yang dipaparkan untuk julat respons. Julat pertama yang sepadan digunakan.",
+        "properties": [
+          {
+            "title": "Nilai minimum",
+            "description": "Respons terendah (0 hingga 4) yang dikenakan dorongan ini. Biarkan kosong untuk tiada had bawah.",
+            "property": "minValue"
+          },
+          {
+            "title": "Nilai maksimum",
+            "description": "Respons tertinggi (0 hingga 4) yang dikenakan dorongan ini. Biarkan kosong untuk tiada had atas.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Dorongan",
+            "description": "Maklum balas atau cadangan yang ditunjukkan kepada pelajar.",
+            "property": "nudge"
+          },
+          {
+            "title": "Pautan",
+            "description": "Halaman pilihan untuk diulang kaji, seperti node/15 atau URL penuh.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

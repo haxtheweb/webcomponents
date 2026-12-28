@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Rārangi utu",
+    "description": "Ngā mea me ō rātou utu, kua whakaritea pērā i te tahua kai kua tāia."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Upoko",
+        "description": "Te ingoa o tēnei wāhanga o te rārangi, pēnei i te Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Rārangi i raro i te upoko",
+        "description": "He mea pono mō ngā mea katoa o roto, pēnei i te 14 īnihi ngā pizza katoa.",
+        "property": "intro"
+      },
+      {
+        "title": "Ngā tīwae",
+        "description": "E rua ngā tīwae i ngā mata whānui.",
+        "options": {
+          "1": "Kotahi",
+          "2": "E rua"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

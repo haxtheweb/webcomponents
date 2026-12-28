@@ -63,5 +63,10 @@
   "comingSoon": "Tez orada",
   "trendsTitle": "Tendensiyalar",
   "trendsBody": "Vaqt oʻtishi bilan soʻzlar va sahifalar hamda oxirgi skanerlashdan beri nima oʻzgargani.",
-  "byTopPageHint": "Tuzilmaning yuqorisidagi sahifalar, ularning ostidagi hamma narsa bilan"
+  "byTopPageHint": "Tuzilmaning yuqorisidagi sahifalar, ularning ostidagi hamma narsa bilan",
+  "needsServer": "Server talab qiladi",
+  "trendsHint": "Butun sayt skanerlashlari orasidagi oʻzgarishlar, kuniga bitta",
+  "measurePages": "Sahifalar",
+  "measureWords": "So‘zlar",
+  "measureParagraphs": "Xatboshilar"
 }

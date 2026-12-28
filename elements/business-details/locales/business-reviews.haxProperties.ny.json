@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ndemanga za bizinesi",
+    "description": "Zimene makasitomala ananena, moyandikana, ndi ulalo wa ndemanga zanu zonse. Imatsatira gawo la Zambiri za bizinesi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Mutu",
+        "description": "Umaonetsedwa pamwamba pa ndemanga.",
+        "property": "heading"
+      }
+    ]
+  }
+}

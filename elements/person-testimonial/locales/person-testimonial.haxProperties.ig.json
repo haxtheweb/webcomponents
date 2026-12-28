@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Onyonyo",
-        "description": "Tinye onyonyo na akaebe ahụ."
+        "description": "Tinye onyonyo na akaebe ahụ.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Aha Zuru Ezu",
-        "description": "Aha onye na-enye akaebe ahụ."
+        "description": "Aha onye na-enye akaebe ahụ.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Ọkwa ma ọ bụ Aha Ọrụ",
-        "description": "Ọkwa ma ọ bụ aha ọrụ onye ahụ."
+        "description": "Ọkwa ma ọ bụ aha ọrụ onye ahụ.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Nhota",
-        "description": "Nhota sitere n'aka onye nyere akaebe ahụ."
+        "description": "Nhota sitere n'aka onye nyere akaebe ahụ.",
+        "slot": ""
+      },
+      {
+        "title": "Kpakpando",
+        "description": "Kpakpando onye ahụ nyere, site na 1 ruo 5. Hapụ ya efu maka enweghị.",
+        "property": "rating"
+      },
+      {
+        "title": "Ebe o si bịa",
+        "description": "Saịtị ma ọ bụ akwụkwọ akụkọ okwu ahụ si na ya.",
+        "property": "source"
+      },
+      {
+        "title": "Njikọ gaa na nke mbụ",
+        "description": "Adreesị okwu ahụ ebe e biputere ya nke mbụ.",
+        "property": "link"
       }
     ]
   }

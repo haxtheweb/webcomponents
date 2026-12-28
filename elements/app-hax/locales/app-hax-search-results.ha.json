@@ -6,6 +6,9 @@
   "next": "Na gaba",
   "nextSites": "Gidajen yanar gizo na gaba",
   "viewNextSites": "Duba gidajen yanar gizo na gaba a cikin carousel",
+  "sitesShown": "Gidajen yanar gizon da aka nuna: {count}",
+  "sitesFailed": "Ba a iya loda gidajen yanar gizonka ba.",
+  "tryAgain": "Sake gwadawa",
   "noResults": "Babu sakamako",
   "noResultsCreateNewSite": "Babu sakamako, Ƙirƙiri sabon gidan yanar gizo!",
   "noArchivedSites": "Babu gidajen yanar gizo da aka adana"

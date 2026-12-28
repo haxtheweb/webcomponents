@@ -36,5 +36,9 @@
   "close": "Cau",
   "levelInfo": "Gwybodaeth",
   "levelWarn": "Rhybudd",
-  "levelError": "Gwall"
+  "levelError": "Gwall",
+  "leaveTitle": "Gadael gyda newidiadau heb eu cadw?",
+  "leaveText": "Dydy'r hyn a newidiwyd gennych ar y sgrin hon ddim wedi'i gadw.",
+  "stay": "Aros",
+  "discardAndLeave": "Taflu newidiadau"
 }

@@ -1,0 +1,11 @@
+{
+  "noScans": "Encara no hi ha cap anàlisi desada. Analitza tot el lloc per desar la primera.",
+  "oneScan": "Primera anàlisi desada el {date}. Els canvis es mostren després d'una anàlisi en un altre dia.",
+  "since": "des del {date}",
+  "noChange": "Cap canvi",
+  "better": "millor",
+  "worse": "pitjor",
+  "table": "Totes les anàlisis desades",
+  "tableRecent": "Les darreres {n} anàlisis desades",
+  "date": "Data"
+}

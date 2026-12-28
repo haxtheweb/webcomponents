@@ -149,5 +149,10 @@
   "yesterday": "Kuehe",
   "restoreRecordedMessage": "Kuatiarogue versión oñemyengovia: {title}, versión {when} rehegua",
   "savedWithOtherPages": "Oñeñongatu ambue kuatiarogue ñemoambue ndive",
-  "pageNotInSite": "Peteĩ kuatiarogue ndaiporivéima ñanduti rendápe"
+  "pageNotInSite": "Peteĩ kuatiarogue ndaiporivéima ñanduti rendápe",
+  "opFile": "Marandurenda ñemoambue",
+  "addedWordsOne": "+1 ñe'ẽ",
+  "removedWordsOne": "−1 ñe'ẽ",
+  "addedLinesOne": "+1 haipy",
+  "removedLinesOne": "−1 haipy"
 }

@@ -59,8 +59,20 @@
   "showFewer": "Rādīt mazāk",
   "comingSoon": "Drīzumā",
   "thresholds": "Sliekšņi",
-  "thresholdsTitle": "Pagaidām sliekšņi ir fiksēti.",
+  "thresholdsTitle": "Kas tiek uzskatīts par pārāk garu, pārāk trūcīgu vai pārāk vecu",
   "thresholdsInUse": "Teksta sienā uz vienu virsrakstu ir vairāk nekā {perHeading} rindkopas; garā lapā ir {longPage} vai vairāk rindkopu; saturā nabadzīgā lapā ir mazāk par {thinWords} vārdiem.",
   "thresholdsBody": "Tos varēs pielāgot katrai vietnei.",
-  "noWeeks": "Neviena sadaļa nav nosaukta kā nedēļa."
+  "noWeeks": "Neviena sadaļa nav nosaukta kā nedēļa.",
+  "needsServer": "Nepieciešams serveris",
+  "changeThresholds": "Mainīt",
+  "perHeadingLabel": "Rindkopas uz vienu virsrakstu",
+  "perHeadingHelp": "Vairāk par šo ir teksta siena",
+  "longPageLabel": "Rindkopas garā lapā",
+  "longPageHelp": "Tik vai vairāk",
+  "thinLabel": "Vārdi trūcīgā lapā",
+  "thinHelp": "Mazāk par šo",
+  "oldLabel": "Gadi, līdz lapa ir veca",
+  "oldHelp": "Izmanto sadaļā „Aktualitāte”",
+  "veryOldLabel": "Gadi, līdz lapa ir ļoti veca",
+  "veryOldHelp": "Ne agrāk kā veca"
 }

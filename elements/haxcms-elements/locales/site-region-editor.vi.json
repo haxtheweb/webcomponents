@@ -21,5 +21,6 @@
   "demoSaved": "Đã lưu {region} trong bản demo này. Không có gì được gửi đi.",
   "saveFailed": "Chưa lưu {region}: {reason}",
   "nameRequired": "Mỗi phần nội dung cần có tên.",
-  "hiddenUnreadable": "không thể đọc nội dung mà trang này không hiển thị để giữ vị trí của nó"
+  "hiddenUnreadable": "không thể đọc nội dung mà trang này không hiển thị để giữ vị trí của nó",
+  "noConnection": "không kết nối được với máy chủ. Hãy kiểm tra kết nối rồi lưu lại."
 }

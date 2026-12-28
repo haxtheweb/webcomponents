@@ -8,5 +8,18 @@
   "search": "Maskay",
   "toggleDarkMode": "Tutayaq laya tikray",
   "pageNavigation": "P'anqap puriynin",
-  "lastUpdated": "Qhipa musuqchay"
+  "lastUpdated": "Qhipa musuqchay",
+  "viewFullPhoto": "Hunt'asqa rikch'ata qhaway",
+  "moreFrom": "{title}-manta aswan",
+  "filterLinks": "T'inkikunata akllay",
+  "noMatches": "Manam tupaq t'inkikuna kanchu.",
+  "slideLeft": "Ñawpaq diapositiva",
+  "slideRight": "Qatiq diapositiva",
+  "slideUp": "Huk pata hanayman",
+  "slideDown": "Huk pata urayman",
+  "slideCount": "{of}-manta {at} diapositiva",
+  "linkedFrom": "Kaymanta t'inkisqa",
+  "linksTo": "Kayman t'inkin",
+  "noLinks": "Manaraq ima kanchu.",
+  "connections": "T'inkiykuna"
 }

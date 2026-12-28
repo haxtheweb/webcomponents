@@ -6,5 +6,7 @@
   "exitFullScreen": "Zamknij pełny ekran",
   "notSupported": "Wygląda na to, że Twoja przeglądarka nie jest skonfigurowana do wyświetlania plików PDF. Bez obaw, po prostu",
   "notSupportedLink": "kliknij tutaj, aby pobrać plik PDF.",
-  "download": "Pobierz"
+  "download": "Pobierz",
+  "opensOutside": "Ten PDF otwiera się na osobnej stronie.",
+  "openPdf": "Otwórz PDF"
 }

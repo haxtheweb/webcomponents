@@ -13,5 +13,10 @@
   "sendHelpSite": "Obre una incidència nova al repositori d'aquest lloc. La pots revisar abans d'enviar-la.",
   "sendHelpHax": "Obre una incidència nova a haxtheweb/issues. La pots revisar abans d'enviar-la.",
   "already": "Ja s'ha informat?",
-  "picked": "Triat: {what}"
+  "picked": "Triat: {what}",
+  "move": "Mou aquest tauler",
+  "moveHelp": "Arrossega per moure. Les fletxes també el mouen; Inici el torna al seu lloc.",
+  "collapse": "Replega aquest tauler",
+  "expand": "Desplega aquest tauler",
+  "lensesOff": "Les lents estan desactivades, així que la pàgina funciona com sempre. Activa les lents per triar parts de la pàgina."
 }

@@ -59,8 +59,20 @@
   "showFewer": "Visa färre",
   "comingSoon": "Kommer snart",
   "thresholds": "Tröskelvärden",
-  "thresholdsTitle": "Tröskelvärdena är fasta tills vidare.",
+  "thresholdsTitle": "Vad som räknas som för långt, för tunt eller för gammalt",
   "thresholdsInUse": "En textvägg har fler än {perHeading} stycken per rubrik; en lång sida har {longPage} stycken eller fler; en tunn sida har under {thinWords} ord.",
   "thresholdsBody": "De kommer att kunna justeras per webbplats.",
-  "noWeeks": "Inga avsnitt är namngivna som veckor."
+  "noWeeks": "Inga avsnitt är namngivna som veckor.",
+  "needsServer": "Kräver en server",
+  "changeThresholds": "Ändra",
+  "perHeadingLabel": "Stycken per rubrik",
+  "perHeadingHelp": "Fler än så här är en textvägg",
+  "longPageLabel": "Stycken på en lång sida",
+  "longPageHelp": "Så här många eller fler",
+  "thinLabel": "Ord på en tunn sida",
+  "thinHelp": "Färre än så här",
+  "oldLabel": "År tills en sida är gammal",
+  "oldHelp": "Används i Aktualitet",
+  "veryOldLabel": "År tills en sida är mycket gammal",
+  "veryOldHelp": "Inte tidigare än gammal"
 }

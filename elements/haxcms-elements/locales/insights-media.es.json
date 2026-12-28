@@ -59,5 +59,13 @@
   "titleGeneric": "Genérico",
   "titleOk": "Parece correcto",
   "filesList": "La lista de archivos del sitio",
-  "inFilesList": "En la lista de archivos del sitio"
+  "inFilesList": "En la lista de archivos del sitio",
+  "rebuilding": "Reconstruyendo…",
+  "rebuildDone": "Reconstruido. Se cambiaron {n} páginas.",
+  "rebuildDoneOne": "Reconstruido. Se cambió 1 página.",
+  "rebuildSame": "La lista de cada página ya era correcta.",
+  "rebuildFailed": "No se pudo reconstruir el índice.",
+  "minutesNote": "{n} de {total} vídeos de YouTube",
+  "minutesNotAsked": "Vídeos de YouTube aún sin consultar",
+  "noYoutube": "No hay vídeos de YouTube que consultar"
 }

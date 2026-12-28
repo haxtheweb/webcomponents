@@ -13,5 +13,10 @@
   "sendHelpSite": "Ka whakatuwhera i tētahi take hou ki te pūkete o tēnei pae. Ka taea e koe te arotake i mua i te tukunga.",
   "sendHelpHax": "Ka whakatuwhera i tētahi take hou ki haxtheweb/issues. Ka taea e koe te arotake i mua i te tukunga.",
   "already": "Kua pūrongotia kē?",
-  "picked": "Kua kōwhiria: {what}"
+  "picked": "Kua kōwhiria: {what}",
+  "move": "Nuku i tēnei paewhiri",
+  "moveHelp": "Tōia hei nuku. Ka nukuhia hoki e ngā pātene pere; ka whakahokia e Home.",
+  "collapse": "Whakakopa i tēnei paewhiri",
+  "expand": "Whakawhānui i tēnei paewhiri",
+  "lensesOff": "Kei te weto ngā arotahi, nō reira ka mahi te whārangi pērā i te nuinga o te wā. Whakakāhia ngā arotahi ki te kōwhiri wāhanga o te whārangi."
 }

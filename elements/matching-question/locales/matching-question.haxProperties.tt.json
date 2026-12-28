@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Сорау",
-        "description": "Кулланучылар өчен сорау. Ташлау урыннарын билгеләгез, аннары киләсе урынга кадәр җавапларны санап чыгыгыз."
+        "description": "Кулланучылар өчен сорау. Ташлау урыннарын билгеләгез, аннары киләсе урынга кадәр җавапларны санап чыгыгыз.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Җаваплар"
+        "title": "Җаваплар",
+        "properties": [
+          {
+            "title": "Максат",
+            "property": "correct"
+          },
+          {
+            "title": "Билге",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Җыела торган",
-        "description": "Бу соралуны ачыла һәм ябыла торган юл итеп күрсәтегез. Берсен ачу янындагы башка җыела торган сорауларны ябып куя."
+        "description": "Бу соралуны ачыла һәм ябыла торган юл итеп күрсәтегез. Берсен ачу янындагы башка җыела торган сорауларны ябып куя.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Җыелган килеш башлау",
-        "description": "Җыела торган булганда, бары тик сорауны һәм аның хәлен күрсәтүче ябык юл итеп башлагыз."
+        "description": "Җыела торган булганда, бары тик сорауны һәм аның хәлен күрсәтүче ябык юл итеп башлагыз.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Бәяләү форматы",
-        "description": "OER Schema: бу бәяләүнең бәяләү форматы (мәс., баллар, хәреф, процент, үтәлү)."
+        "description": "OER Schema: бу бәяләүнең бәяләү форматы (мәс., баллар, хәреф, процент, үтәлү).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Уку максаты",
-        "description": "OER Schema: бу бәяләү белән бәйле уку максаты."
+        "description": "OER Schema: бу бәяләү белән бәйле уку максаты.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Тест исеме",
-        "description": "Аналитика системаларында xAPI аша танып белү өчен кулланыла торган тест исеме."
+        "description": "Аналитика системаларында xAPI аша танып белү өчен кулланыла торган тест исеме.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: бу бәяләү билгеләнгән курс."
+        "description": "OER Schema: бу бәяләү билгеләнгән курс.",
+        "property": "forCourse"
       }
     ]
   }

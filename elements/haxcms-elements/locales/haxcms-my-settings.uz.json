@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Personaj oʻzgarishlari bekor qilinsinmi?",
   "discardCharacterMessage": "Personajingizda saqlanmagan oʻzgarishlar bor. Hozir yopsangiz, u avvalgidek qoladi.",
   "discardChanges": "Oʻzgarishlarni bekor qilish",
-  "keepEditing": "Tahrirlashni davom ettirish"
+  "keepEditing": "Tahrirlashni davom ettirish",
+  "language": "Til",
+  "workbenchLanguage": "Ustaxona tili",
+  "languageHelp": "Bu yerda til tanlamasangiz, ustaxona brauzeringiz tiliga ergashadi. Har bir sayt SEO sozlamalarida belgilangan oʻz tilini saqlaydi.",
+  "languageFollowing": "Brauzeringiz tiliga ergashilmoqda.",
+  "useBrowserLanguage": "Brauzerim tilidan foydalanish"
 }

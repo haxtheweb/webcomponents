@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Mabadiliko ambayo kivinjari hiki kilihifadhi kwa {title} yataondolewa. Ukurasa uliohifadhiwa unabaki kama ulivyo.",
   "keptEditsDiscarded": "Mabadiliko ambayo hayajahifadhiwa ya {title} yametupwa",
   "pageNotSaved": "Ukurasa huu haukuhifadhiwa: seva haikuweza kuuhifadhi. Mabadiliko yako yamehifadhiwa kwenye kivinjari hiki.",
-  "pageNotSavedReason": "Ukurasa huu haukuhifadhiwa: {reason} Mabadiliko yako yamehifadhiwa kwenye kivinjari hiki."
+  "pageNotSavedReason": "Ukurasa huu haukuhifadhiwa: {reason} Mabadiliko yako yamehifadhiwa kwenye kivinjari hiki.",
+  "createdPages": "Kurasa {count} zimeundwa",
+  "pageMovedUp": "Ukurasa umesogezwa juu",
+  "pageMovedDown": "Ukurasa umesogezwa chini",
+  "pageMovedIn": "Ukurasa umeingizwa kiwango kimoja ndani",
+  "pageMovedOut": "Ukurasa umetolewa kiwango kimoja nje",
+  "pageMoved": "Ukurasa umesogezwa",
+  "regionsNotShown": "{theme} hayaonyeshi maeneo haya: {regions}. Kilichomo ndani yake kimehifadhiwa, na kinaonekana tena katika mandhari yenye maeneo hayo.",
+  "seeRegions": "Tazama maeneo"
 }

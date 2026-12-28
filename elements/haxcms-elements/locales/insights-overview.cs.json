@@ -56,8 +56,19 @@
   "folderFlagged": "Zkontrolovat",
   "folderFlaggedLabel": "stránky mimo pojmenovanou složku",
   "noFolders": "Zatím žádné stránky k seskupení.",
-  "laterTitle": "Později, se serverovým poskytovatelem přehledů",
-  "laterHistory": "Uložené výsledky a historie",
-  "laterSchedule": "Plánovaná opakovaná prohledání",
-  "laterCli": "Stejná zpráva z příkazového řádku"
+  "laterTitle": "Později",
+  "laterHistory": "Dřívější kontroly",
+  "laterSchedule": "Samočinná opakovaná kontrola",
+  "laterCli": "Stejná zpráva z příkazového řádku",
+  "needsServer": "Vyžaduje server",
+  "pastScans": "Dřívější kontroly",
+  "pastScansHint": "Součty z každé kontroly celého webu, jedna denně",
+  "measureScore": "Stav webu",
+  "measureFix": "Kontrola stránek: k opravě",
+  "rescanLabel": "Zkontrolovat znovu",
+  "rescanHelp": "Spustí se na pozadí, když někdo otevře web k úpravám a poslední kontrola je takto stará.",
+  "rescanOff": "Jen když o to požádám",
+  "rescanDay": "Po jednom dni",
+  "rescanWeek": "Po týdnu",
+  "rescanMonth": "Po 30 dnech"
 }

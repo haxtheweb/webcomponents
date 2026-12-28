@@ -6,73 +6,105 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Billede",
-        "description": "Billedet, deltagerne søger i."
+        "description": "Billedet, deltagerne søger i.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Alternativ tekst",
-        "description": "Beskriver billedet for personer, der ikke kan se det. Vises aldrig som titel."
+        "description": "Beskriver billedet for personer, der ikke kan se det. Vises aldrig som titel.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Titel",
-        "description": "En kort synlig titel vist over billedet."
+        "description": "En kort synlig titel vist over billedet.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Spørgsmål",
-        "description": "Hvad deltagerne bliver bedt om at finde på billedet."
+        "description": "Hvad deltagerne bliver bedt om at finde på billedet.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Svar",
-        "description": "Hvert svar er en navngivet oval på billedet. Placering og størrelse er procenter af billedet, målt fra dets øverste venstre hjørne. Under redigering er hvert svar markeret med omrids på billedet."
+        "description": "Hvert svar er en navngivet oval på billedet. Placering og størrelse er procenter af billedet, målt fra dets øverste venstre hjørne. Under redigering er hvert svar markeret med omrids på billedet.",
+        "properties": [
+          {
+            "title": "Navn",
+            "description": "Læses op, når en lærende finder eller vælger dette område.",
+            "property": "label"
+          },
+          {
+            "title": "Venstre (%)",
+            "description": "Områdets venstre kant.",
+            "property": "x"
+          },
+          {
+            "title": "Top (%)",
+            "description": "Områdets øverste kant.",
+            "property": "y"
+          },
+          {
+            "title": "Bredde (%)",
+            "description": "Hvor bredt området er.",
+            "property": "width"
+          },
+          {
+            "title": "Højde (%)",
+            "description": "Hvor højt området er.",
+            "property": "height"
+          },
+          {
+            "title": "Hotspot, der skal findes",
+            "description": "Til: de lærende skal finde dette område. Fra: en navngivet fælde, der tæller som en fejl.",
+            "property": "correct"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Forsøg",
-        "description": "Hvor mange gange en deltager kan prøve. 0 betyder ubegrænset."
+        "description": "Hvor mange gange en deltager kan prøve. 0 betyder ubegrænset.",
+        "property": "maxAttempts"
       },
       {
-        "property": "maxMisses",
         "title": "Tilladte forbiskud",
-        "description": "Hvor mange forbiskud der afslutter et forsøg. 0 betyder ubegrænset, og deltagerne får en Afslut-knap."
+        "description": "Hvor mange forbiskud der afslutter et forsøg. 0 betyder ubegrænset, og deltagerne får en Afslut-knap.",
+        "property": "maxMisses"
       },
       {
-        "property": "collapsible",
         "title": "Sammenklappelig",
-        "description": "Vis dette spørgsmål som en række, der åbner og lukker. Når ét åbnes, lukkes de andre sammenklappelige spørgsmål ved siden af."
+        "description": "Vis dette spørgsmål som en række, der åbner og lukker. Når ét åbnes, lukkes de andre sammenklappelige spørgsmål ved siden af.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Start sammenklappet",
-        "description": "Når det er sammenklappeligt, startes det som en lukket række, der kun viser spørgsmålet og dets status."
+        "description": "Når det er sammenklappeligt, startes det som en lukket række, der kun viser spørgsmålet og dets status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bedømmelsesformat",
-        "description": "OER Schema: bedømmelsesformat for denne opgave (f.eks. point, bogstavkarakter, procent, gennemførelse)."
+        "description": "OER Schema: bedømmelsesformat for denne opgave (f.eks. point, bogstavkarakter, procent, gennemførelse).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Læringsmål",
-        "description": "OER Schema: læringsmål knyttet til denne opgave."
+        "description": "OER Schema: læringsmål knyttet til denne opgave.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Quizzens navn",
-        "description": "Quiznavn, der videregives til brug i xAPI-drevne miljøer til identifikation af dette element"
+        "description": "Quiznavn, der videregives til brug i xAPI-drevne miljøer til identifikation af dette element",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kursus",
-        "description": "OER Schema: det kursus, denne opgave er beregnet til."
+        "description": "OER Schema: det kursus, denne opgave er beregnet til.",
+        "property": "forCourse"
       }
     ]
   }

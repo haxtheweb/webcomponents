@@ -21,5 +21,6 @@
   "demoSaved": "{region} tallennettu tässä demossa. Mitään ei lähetetä.",
   "saveFailed": "{region} ei tallentunut: {reason}",
   "nameRequired": "Jokainen sisältö tarvitsee nimen.",
-  "hiddenUnreadable": "sisältöä, jota tämä sivu ei näytä, ei voitu lukea sen paikan säilyttämiseksi"
+  "hiddenUnreadable": "sisältöä, jota tämä sivu ei näytä, ei voitu lukea sen paikan säilyttämiseksi",
+  "noConnection": "palvelimeen ei saatu yhteyttä. Tarkista yhteytesi ja tallenna sitten uudelleen."
 }

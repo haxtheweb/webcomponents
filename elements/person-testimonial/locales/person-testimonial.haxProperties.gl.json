@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Imaxe",
-        "description": "Engade unha imaxe ao testemuño."
+        "description": "Engade unha imaxe ao testemuño.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Nome completo",
-        "description": "Nome da persoa que dá o testemuño."
+        "description": "Nome da persoa que dá o testemuño.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Cargo ou posto de traballo",
-        "description": "Cargo ou posto de traballo da persoa."
+        "description": "Cargo ou posto de traballo da persoa.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Cita",
-        "description": "Cita do autor do testemuño."
+        "description": "Cita do autor do testemuño.",
+        "slot": ""
+      },
+      {
+        "title": "Estrelas",
+        "description": "Estrelas que deu a persoa, de 1 a 5. Déixao baleiro se non hai ningunha.",
+        "property": "rating"
+      },
+      {
+        "title": "De onde vén",
+        "description": "O sitio ou xornal do que vén a cita.",
+        "property": "source"
+      },
+      {
+        "title": "Ligazón ao orixinal",
+        "description": "Enderezo onde se publicou a cita por primeira vez.",
+        "property": "link"
       }
     ]
   }

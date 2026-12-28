@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Pryslys",
+    "description": "Dinge en wat hulle kos, geset soos ’n gedrukte spyskaart."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Opskrif",
+        "description": "Die naam van hierdie deel van die lys, soos Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Reël onder die opskrif",
+        "description": "Iets wat waar is van alles daarin, soos Alle pizzas is 14 duim.",
+        "property": "intro"
+      },
+      {
+        "title": "Kolomme",
+        "description": "Twee kolomme op breë skerms.",
+        "options": {
+          "1": "Een",
+          "2": "Twee"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

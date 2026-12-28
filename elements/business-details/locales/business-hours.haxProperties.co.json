@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Orarii d’apertura",
+    "description": "S’è hè apertu avà, è a settimana. Seguita u bloccu Dettagli di l’impresa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Titulu",
+        "description": "Mustratu sopra à l’orarii.",
+        "property": "heading"
+      },
+      {
+        "title": "Solu apertu o chjosu avà",
+        "description": "Ùn mustrà micca a settimana.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

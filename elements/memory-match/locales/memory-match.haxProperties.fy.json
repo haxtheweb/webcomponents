@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titel",
-        "description": "De opdracht yn de koptekst, bygelyks: Keppelje de term oan syn taak."
+        "description": "De opdracht yn de koptekst, bygelyks: Keppelje de term oan syn taak.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pearen",
-        "description": "Elk pear is twa kaarten dy't by elkoar hearre, meastal in term en syn betsjutting. In kant hat tekst, in ôfbylding of beide nedich."
+        "description": "Elk pear is twa kaarten dy't by elkoar hearre, meastal in term en syn betsjutting. In kant hat tekst, in ôfbylding of beide nedich.",
+        "properties": [
+          {
+            "title": "Tekst fan de earste kaart",
+            "description": "Bygelyks de term.",
+            "property": "a"
+          },
+          {
+            "title": "Ofbylding fan de earste kaart",
+            "description": "Opsjonele lytse ôfbylding.",
+            "property": "aImage"
+          },
+          {
+            "title": "Beskriuwing fan de ôfbylding op de earste kaart",
+            "description": "Alternative tekst foar de ôfbylding. Nedich as de kaart gjin tekst hat.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Tekst fan de twadde kaart",
+            "description": "Bygelyks de betsjutting.",
+            "property": "b"
+          },
+          {
+            "title": "Ofbylding fan de twadde kaart",
+            "description": "Opsjonele lytse ôfbylding.",
+            "property": "bImage"
+          },
+          {
+            "title": "Beskriuwing fan de ôfbylding op de twadde kaart",
+            "description": "Alternative tekst foar de ôfbylding. Nedich as de kaart gjin tekst hat.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Aksintkleur",
-        "description": "Opsjonele kleur foar it kopteksttsjip, de efterkant fan de kaarten en de knop."
+        "description": "Opsjonele kleur foar it kopteksttsjip, de efterkant fan de kaarten en de knop.",
+        "property": "accentColor"
       }
     ]
   }

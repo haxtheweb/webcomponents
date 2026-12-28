@@ -107,5 +107,8 @@
   "wcagChecksHint": "Ngā arowhai o ngā whārangi kua tiakina me ngā tautuhinga pae",
   "wcag22Caption": "Ngā paearu angitu WCAG 2.2 AA",
   "fileMissing": "Kua ngaro te kōnae",
-  "fileMissingReason": "Kāore i kitea te kōnae atahanga i tēnei wāhitau. Tukuake ki Ngā kōnae, whakatikaina rānei te wāhitau i te whārangi."
+  "fileMissingReason": "Kāore i kitea te kōnae atahanga i tēnei wāhitau. Tukuake ki Ngā kōnae, whakatikaina rānei te wāhitau i te whārangi.",
+  "captionsYoutubeNote": "ataata whai kupu hauraro; arowhaitia ngā mea aunoa",
+  "captionsNotAsked": "kāore anō kia rapua",
+  "noYoutube": "kāore he ataata YouTube hei rapu"
 }

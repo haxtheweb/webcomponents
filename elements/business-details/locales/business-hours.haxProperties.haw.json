@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Nā hola ʻoihana",
+    "description": "Inā wehe ʻia i kēia manawa, a me ka pule. Hahai i ka poloka Nā kikoʻī ʻoihana."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Poʻo",
+        "description": "Hōʻike ʻia ma luna o nā hola.",
+        "property": "heading"
+      },
+      {
+        "title": "Wehe a pani paha i kēia manawa wale nō",
+        "description": "E haʻalele i ka pule.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

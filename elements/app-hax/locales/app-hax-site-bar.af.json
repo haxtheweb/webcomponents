@@ -56,5 +56,7 @@
   "siteArchived": "Werf geargiveer: {title}",
   "restoreSiteTitle": "Herstel {title}?",
   "restoreSiteMessage": "{title} gaan terug na jou aktiewe werwe.",
-  "restoreSiteConfirm": "Herstel werf"
+  "restoreSiteConfirm": "Herstel werf",
+  "changeAddress": "Verander adres",
+  "siteAddressChanged": "Adres verander: {title}"
 }

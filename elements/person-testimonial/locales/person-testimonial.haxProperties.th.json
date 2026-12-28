@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "รูปภาพ",
-        "description": "เพิ่มรูปภาพให้กับคำรับรอง"
+        "description": "เพิ่มรูปภาพให้กับคำรับรอง",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "ชื่อเต็ม",
-        "description": "ชื่อของบุคคลที่ให้คำรับรอง"
+        "description": "ชื่อของบุคคลที่ให้คำรับรอง",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "ตำแหน่งหรือชื่อตำแหน่งงาน",
-        "description": "ตำแหน่งหรือชื่อตำแหน่งงานของบุคคล"
+        "description": "ตำแหน่งหรือชื่อตำแหน่งงานของบุคคล",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "คำพูด",
-        "description": "คำพูดจากผู้ให้คำรับรอง"
+        "description": "คำพูดจากผู้ให้คำรับรอง",
+        "slot": ""
+      },
+      {
+        "title": "ดาว",
+        "description": "จำนวนดาวที่บุคคลนั้นให้ ตั้งแต่ 1 ถึง 5 เว้นว่างไว้หากไม่มี",
+        "property": "rating"
+      },
+      {
+        "title": "แหล่งที่มา",
+        "description": "เว็บไซต์หรือหนังสือพิมพ์ที่นำคำพูดมา",
+        "property": "source"
+      },
+      {
+        "title": "ลิงก์ไปยังต้นฉบับ",
+        "description": "ที่อยู่ของคำพูดที่โพสต์ครั้งแรก",
+        "property": "link"
       }
     ]
   }

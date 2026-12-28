@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "وسيلي جو URL",
-        "description": "ايمبيڊ ڪرڻ لاءِ ويب صفحي جو پتو."
+        "description": "ايمبيڊ ڪرڻ لاءِ ويب صفحي جو پتو.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "اوچائي",
-        "description": "ايمبيڊ ٿيل صفحي جي اوچائي."
+        "description": "ايمبيڊ ٿيل صفحي جي اوچائي.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "ويڪر",
-        "description": "ايمبيڊ ٿيل صفحي جي ويڪر."
+        "description": "ايمبيڊ ٿيل صفحي جي ويڪر.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "ليب فراهم ڪندڙ جي فائل",
+        "description": "برائوزر ليب لاءِ: فراهم ڪندڙ جي فائل، اهو پتو جيڪو /.well-known/lab-supplier.json تي ختم ٿئي. پوءِ هڪ چونڊڻ لاءِ بلاڪ ۾ ”ليب جانچيو“ استعمال ڪريو. سکيا وٺندڙ ڏسن ٿا ته ليب کي ڇا گهرجي ۽ ان کي پاڻ شروع ڪن ٿا.",
+        "property": "manifest"
+      },
+      {
+        "title": "ليب",
+        "description": "جڏهن توهان بلاڪ ۾ ليب چونڊيو ٿا ته ڀرجي وڃي ٿو.",
+        "property": "lab"
+      },
+      {
+        "title": "ليب جو ورزن",
+        "description": "ليب کي هڪ ورزن تي رکو، جهڙوڪ 1.2.0. ان جي موجوده ورزن لاءِ خالي ڇڏيو.",
+        "property": "version"
+      },
+      {
         "title": "فارمن جي اجازت ڏيو",
-        "description": "ايمبيڊ ٿيل صفحي کي فارم جمع ڪرائڻ ڏيو."
+        "description": "ايمبيڊ ٿيل صفحي کي فارم جمع ڪرائڻ ڏيو.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "پاپ اپس جي اجازت ڏيو",
-        "description": "ايمبيڊ ٿيل صفحي کي پاپ اپس ۽ نيون ٽيبون کولڻ ڏيو."
+        "description": "ايمبيڊ ٿيل صفحي کي پاپ اپس ۽ نيون ٽيبون کولڻ ڏيو.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "ڊائلاگز جي اجازت ڏيو",
-        "description": "ايمبيڊ ٿيل صفحي کي الرٽ، تصديق ۽ پرنٽ ڊائلاگ ڏيکارڻ ڏيو."
+        "description": "ايمبيڊ ٿيل صفحي کي الرٽ، تصديق ۽ پرنٽ ڊائلاگ ڏيکارڻ ڏيو.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "ڊائون لوڊ جي اجازت ڏيو",
-        "description": "ايمبيڊ ٿيل صفحي کي فائلون ڊائون لوڊ ڪرڻ ڏيو."
+        "description": "ايمبيڊ ٿيل صفحي کي فائلون ڊائون لوڊ ڪرڻ ڏيو.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "هن ڪمپيوٽر تي ايپس جي اجازت ڏيو",
-        "description": "ايمبيڊ ٿيل صفحي کي گهمڻ واري جي پنهنجي ڪمپيوٽر يا نيٽ ورڪ تي ايپس تائين پهچڻ جي درخواست ڪرڻ ڏيو، جهڙوڪ مقامي AI. برائوزر پهريان گهمڻ واري کان پڇي ٿو."
+        "description": "ايمبيڊ ٿيل صفحي کي گهمڻ واري جي پنهنجي ڪمپيوٽر يا نيٽ ورڪ تي ايپس تائين پهچڻ جي درخواست ڪرڻ ڏيو، جهڙوڪ مقامي AI. برائوزر پهريان گهمڻ واري کان پڇي ٿو.",
+        "property": "localNetwork"
       }
     ]
   }

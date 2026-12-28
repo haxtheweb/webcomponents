@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Ìgbàsílẹ̀ ojú-òpó náà dúró",
   "jobProgress": "{title}: ìlọsíwájú",
   "nothingShownHidden": "Kò sí ohun tí ó nílò àfiyèsí rẹ ({count} ní ìpamọ́)",
-  "onlyNews": "Kò sí ohun tí ó nílò àfiyèsí rẹ. Tuntun nínú Kí ló jẹ́ tuntun: {count}"
+  "onlyNews": "Kò sí ohun tí ó nílò àfiyèsí rẹ. Tuntun nínú Kí ló jẹ́ tuntun: {count}",
+  "stalePages": "A kò fi ojú-ìwé {count} pamọ́ láàárín ọjọ́ {days}",
+  "stalePagesOne": "A kò fi ojú-ìwé 1 pamọ́ láàárín ọjọ́ {days}",
+  "brokenLinks": "Ìjápọ̀ òde {count} ti dẹ́kun iṣẹ́",
+  "brokenLinksOne": "Ìjápọ̀ òde 1 ti dẹ́kun iṣẹ́"
 }

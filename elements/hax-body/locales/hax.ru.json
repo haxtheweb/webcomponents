@@ -152,6 +152,8 @@
   "typeForQuickActions": "Введите «/» для быстрых действий",
   "addBlockHere": "Добавить блок здесь (/)",
   "leaveEditingHint": "Редактирование. Tab делает отступ в тексте. Чтобы выйти из области редактирования, нажмите Escape, затем Tab.",
+  "blockAdded": "Добавлено: {block}",
+  "blocksAdded": "Добавлено блоков: {count}",
   "uploadSuccessful": "Загрузка выполнена!",
   "cantHandleLinkType": "Извините, HAX пока не умеет обрабатывать такой тип ссылки.",
   "pickHowToPresent": "Выберите, как представить этот {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Шаблон «{title}» сохранён с 1 файлом ({where})",
   "templateSavedInWithFiles": "Шаблон «{title}» сохранён, файлов: {count} ({where})",
   "templateSavedInWithoutFiles": "Шаблон «{title}» сохранён ({where}), но без файлов: {message}",
-  "uploadTooLarge": "размер файла {size} МБ, а этот сайт принимает файлы до {max} МБ"
+  "uploadTooLarge": "размер файла {size} МБ, а этот сайт принимает файлы до {max} МБ",
+  "whatShouldHappenWithImages": "Что сделать с этими изображениями?",
+  "imagesDropCancelled": "Изображения загружены в файлы сайта, но не размещены на странице.",
+  "noBlocksMatch": "Нет блоков по запросу «{text}»",
+  "blocksShown": "Показано блоков: {count}",
+  "openFolderTitle": "Открыть папку",
+  "openFolder": "Открыть папку {name}",
+  "folderEmpty": "Эта папка пуста. Перетащите файлы выше, чтобы загрузить их сюда.",
+  "folderFiles": "Файлов: {n}",
+  "uploadToFolder": "Загрузить в папку"
 }

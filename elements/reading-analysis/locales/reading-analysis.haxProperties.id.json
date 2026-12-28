@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pertanyaan",
-        "description": "Apa yang diminta untuk ditemukan pelajar dalam bacaan."
+        "description": "Apa yang diminta untuk ditemukan pelajar dalam bacaan.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Aktivitas",
         "description": "Tandai bukti: pelajar menempelkan setiap bendera di samping buktinya. Pilih satu: pelajar memilih satu bagian yang paling tepat menjawab pertanyaan.",
         "options": {
           "flag": "Tandai bukti",
           "one": "Pilih satu"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Pelajar memilih",
         "description": "Apa yang ditunjuk pelajar dalam bacaan. Gambar selalu dapat dipilih.",
         "options": {
           "sentence": "Kalimat",
           "paragraph": "Paragraf",
           "figure": "Hanya gambar"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Bendera",
-        "description": "Label yang ditempatkan pelajar. Gunakan Tandai jawaban di menu blok untuk memilih tempat masing-masing."
+        "description": "Label yang ditempatkan pelajar. Gunakan Tandai jawaban di menu blok untuk memilih tempat masing-masing.",
+        "properties": [
+          {
+            "title": "Penanda",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Bacaan",
-        "description": "Bacaan tempat pelajar bekerja. HTML apa pun: judul, paragraf, daftar, dan gambar."
+        "description": "Bacaan tempat pelajar bekerja. HTML apa pun: judul, paragraf, daftar, dan gambar.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Percobaan",
-        "description": "Berapa kali pelajar dapat memeriksa. 0 berarti tidak terbatas."
+        "description": "Berapa kali pelajar dapat memeriksa. 0 berarti tidak terbatas.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Dapat diciutkan",
-        "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu pertanyaan akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya."
+        "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu pertanyaan akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Mulai dalam keadaan diciutkan",
-        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya."
+        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format penilaian",
-        "description": "OER Schema: format penilaian untuk asesmen ini (mis. poin, huruf, persen, penyelesaian)."
+        "description": "OER Schema: format penilaian untuk asesmen ini (mis. poin, huruf, persen, penyelesaian).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tujuan pembelajaran",
-        "description": "OER Schema: tujuan pembelajaran yang terkait dengan asesmen ini."
+        "description": "OER Schema: tujuan pembelajaran yang terkait dengan asesmen ini.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nama kuis",
-        "description": "Nama kuis yang diteruskan untuk digunakan di lingkungan berbasis xAPI guna mengidentifikasi item ini"
+        "description": "Nama kuis yang diteruskan untuk digunakan di lingkungan berbasis xAPI guna mengidentifikasi item ini",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Mata kuliah",
-        "description": "OER Schema: mata kuliah yang dituju oleh asesmen ini."
+        "description": "OER Schema: mata kuliah yang dituju oleh asesmen ini.",
+        "property": "forCourse"
       }
     ]
   }

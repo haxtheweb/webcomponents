@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Íomhá",
-        "description": "Cuir íomhá leis an teistiméireacht."
+        "description": "Cuir íomhá leis an teistiméireacht.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Ainm Iomlán",
-        "description": "Ainm an duine a thugann an teistiméireacht."
+        "description": "Ainm an duine a thugann an teistiméireacht.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Post nó Teideal Poist",
-        "description": "Post nó teideal poist an duine."
+        "description": "Post nó teideal poist an duine.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Athfhriotal",
-        "description": "Athfhriotal ó údar na teistiméireachta."
+        "description": "Athfhriotal ó údar na teistiméireachta.",
+        "slot": ""
+      },
+      {
+        "title": "Réaltaí",
+        "description": "Réaltaí a thug an duine, ó 1 go 5. Fág folamh mura bhfuil aon cheann.",
+        "property": "rating"
+      },
+      {
+        "title": "Cá as ar tháinig sé",
+        "description": "An suíomh nó an nuachtán arb as an t-athfhriotal.",
+        "property": "source"
+      },
+      {
+        "title": "Nasc leis an mbunleagan",
+        "description": "Seoladh an athfhriotail san áit ar postáladh ar dtús é.",
+        "property": "link"
       }
     ]
   }

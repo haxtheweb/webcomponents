@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Dumanda",
-        "description": "Ciò chì i studienti devenu truvà in a lettura."
+        "description": "Ciò chì i studienti devenu truvà in a lettura.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Attività",
         "description": "Marcà e prove: i studienti appiccicanu ogni bandiera accantu à a so prova. Selezziunà unu: i studienti sceglienu l'unicu passaghju chì risponde u megliu à a dumanda.",
         "options": {
           "flag": "Signalà e pruve",
           "one": "Selezziunà ne una"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "I studienti selezziunanu",
         "description": "Ciò chì un studiente indetta in a lettura. E figure si ponu sempre selezziunà.",
         "options": {
           "sentence": "Frasi",
           "paragraph": "Paragrafi",
           "figure": "Figure solu"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Bandiere",
-        "description": "L'etichette chì i studienti ponenu. Aduprate Marcà e risposte in u menu di u bloccu per sceglie induve và ognuna."
+        "description": "L'etichette chì i studienti ponenu. Aduprate Marcà e risposte in u menu di u bloccu per sceglie induve và ognuna.",
+        "properties": [
+          {
+            "title": "Segnalazione",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Lettura",
-        "description": "A lettura induve travaglianu i studienti. Ogni HTML: tituli, paragrafi, liste è figure."
+        "description": "A lettura induve travaglianu i studienti. Ogni HTML: tituli, paragrafi, liste è figure.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Tentativi",
-        "description": "Quante volte un studiente pò verificà. 0 vole dì senza limite."
+        "description": "Quante volte un studiente pò verificà. 0 vole dì senza limite.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Pieghevule",
-        "description": "Mostra sta dumanda cum'è una riga chì s'apre è si chjude. Apre una chjude l'altre dumande pieghevuli vicine."
+        "description": "Mostra sta dumanda cum'è una riga chì s'apre è si chjude. Apre una chjude l'altre dumande pieghevuli vicine.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Principià piegatu",
-        "description": "Quandu hè pieghevule, principia cum'è una riga chjusa chì mostra solu a dumanda è u so statu."
+        "description": "Quandu hè pieghevule, principia cum'è una riga chjusa chì mostra solu a dumanda è u so statu.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Furmatu di nutazione",
-        "description": "OER Schema: furmatu di nutazione di sta valutazione (per esempiu punti, lettera, percentuale, cumpimentu)."
+        "description": "OER Schema: furmatu di nutazione di sta valutazione (per esempiu punti, lettera, percentuale, cumpimentu).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ughjettivu d'amparera",
-        "description": "OER Schema: ughjettivu d'amparera assuciatu à sta valutazione."
+        "description": "OER Schema: ughjettivu d'amparera assuciatu à sta valutazione.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nome di u quiz",
-        "description": "Nome di u quiz trasmessu per identificà st'elementu in l'ambienti basati nant'à xAPI"
+        "description": "Nome di u quiz trasmessu per identificà st'elementu in l'ambienti basati nant'à xAPI",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Corsu",
-        "description": "OER Schema: corsu per u quale hè destinata sta valutazione."
+        "description": "OER Schema: corsu per u quale hè destinata sta valutazione.",
+        "property": "forCourse"
       }
     ]
   }

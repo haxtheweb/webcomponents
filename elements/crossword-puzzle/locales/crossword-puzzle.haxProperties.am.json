@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "ርዕስ",
-        "description": "ከቃላት እንቆቅልሹ በላይ የሚታይ ርዕስ ወይም ጥያቄ።"
+        "description": "ከቃላት እንቆቅልሹ በላይ የሚታይ ርዕስ ወይም ጥያቄ።",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "ቃላት",
-        "description": "እያንዳንዱ ቃል እና ፍንጩ። ፍርግርጉ ከዚህ ዝርዝር ይፈጠራል፦ ረጅሙ ቃል መጀመሪያ ይቀመጣል እና ሌሎቹ በጋራ ፊደላት ላይ ያቋርጡታል።"
+        "description": "እያንዳንዱ ቃል እና ፍንጩ። ፍርግርጉ ከዚህ ዝርዝር ይፈጠራል፦ ረጅሙ ቃል መጀመሪያ ይቀመጣል እና ሌሎቹ በጋራ ፊደላት ላይ ያቋርጡታል።",
+        "properties": [
+          {
+            "title": "ቃል",
+            "description": "መልሱ። ክፍተቶችና ሥርዓተ ነጥቦች ከፍርግርጉ ይቀራሉ።",
+            "property": "label"
+          },
+          {
+            "title": "ፍንጭ",
+            "description": "ተማሪዎች ቃሉን ለማወቅ የሚያነቡት።",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "ሙከራዎች",
-        "description": "አንድ ተማሪ ስንት ጊዜ መፈተሽ እንደሚችል። 0 ማለት ያልተገደበ ማለት ነው።"
+        "description": "አንድ ተማሪ ስንት ጊዜ መፈተሽ እንደሚችል። 0 ማለት ያልተገደበ ማለት ነው።",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "የማድመቂያ ቀለም",
-        "description": "ለራስጌ ቺፕ፣ ለንቁው ቃል እና ለተግባር አዝራሮች አማራጭ ቀለም።"
+        "description": "ለራስጌ ቺፕ፣ ለንቁው ቃል እና ለተግባር አዝራሮች አማራጭ ቀለም።",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "ሊታጠፍ የሚችል",
-        "description": "ይህን የቃላት እንቆቅልሽ የሚከፈት እና የሚዘጋ ረድፍ አድርገህ አሳይ። አንዱን መክፈት ከጎኑ ያሉትን ሌሎች ሊታጠፉ የሚችሉ ጥያቄዎችን ይዘጋል።"
+        "description": "ይህን የቃላት እንቆቅልሽ የሚከፈት እና የሚዘጋ ረድፍ አድርገህ አሳይ። አንዱን መክፈት ከጎኑ ያሉትን ሌሎች ሊታጠፉ የሚችሉ ጥያቄዎችን ይዘጋል።",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ታጥፎ ይጀምር",
-        "description": "ሊታጠፍ የሚችል ሲሆን ርዕሱን እና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።"
+        "description": "ሊታጠፍ የሚችል ሲሆን ርዕሱን እና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "የውጤት አሰጣጥ ቅርጸት",
-        "description": "OER Schema፦ ለዚህ ምዘና የውጤት አሰጣጥ ቅርጸት (ለምሳሌ ነጥቦች፣ ፊደል፣ በመቶ፣ ማጠናቀቅ)።"
+        "description": "OER Schema፦ ለዚህ ምዘና የውጤት አሰጣጥ ቅርጸት (ለምሳሌ ነጥቦች፣ ፊደል፣ በመቶ፣ ማጠናቀቅ)።",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "የመማር ዓላማ",
-        "description": "OER Schema፦ ከዚህ ምዘና ጋር የተያያዘ የመማር ዓላማ።"
+        "description": "OER Schema፦ ከዚህ ምዘና ጋር የተያያዘ የመማር ዓላማ።",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "የፈተናው ስም",
-        "description": "በትንታኔ ስርዓቶች ውስጥ ለ xAPI መለያ የሚያገለግል የፈተና ስም።"
+        "description": "በትንታኔ ስርዓቶች ውስጥ ለ xAPI መለያ የሚያገለግል የፈተና ስም።",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "ኮርስ",
-        "description": "OER Schema፦ ይህ ምዘና የታሰበለት ኮርስ።"
+        "description": "OER Schema፦ ይህ ምዘና የታሰበለት ኮርስ።",
+        "property": "forCourse"
       }
     ]
   }

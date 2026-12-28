@@ -149,5 +149,10 @@
   "yesterday": "Vakar",
   "restoreRecordedMessage": "Puslapio versija atkurta: {title}, versija nuo {when}",
   "savedWithOtherPages": "Išsaugota kartu su kitų puslapių pakeitimais",
-  "pageNotInSite": "Puslapis, kurio svetainėje nebėra"
+  "pageNotInSite": "Puslapis, kurio svetainėje nebėra",
+  "opFile": "Failo pakeitimas",
+  "addedWordsOne": "+1 žodis",
+  "removedWordsOne": "−1 žodis",
+  "addedLinesOne": "+1 eilutė",
+  "removedLinesOne": "−1 eilutė"
 }

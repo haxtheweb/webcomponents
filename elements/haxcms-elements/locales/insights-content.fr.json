@@ -63,5 +63,10 @@
   "comingSoon": "Bientôt disponible",
   "trendsTitle": "Tendances",
   "trendsBody": "Mots et pages au fil du temps, et ce qui a changé depuis la dernière analyse.",
-  "byTopPageHint": "Pages au sommet du plan, avec tout ce qui se trouve en dessous"
+  "byTopPageHint": "Pages au sommet du plan, avec tout ce qui se trouve en dessous",
+  "needsServer": "Nécessite un serveur",
+  "trendsHint": "Évolution entre les analyses du site entier, une par jour",
+  "measurePages": "Pages",
+  "measureWords": "Mots",
+  "measureParagraphs": "Paragraphes"
 }

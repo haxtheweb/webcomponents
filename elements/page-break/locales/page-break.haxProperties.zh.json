@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "标题",
-        "description": "显示在主题和第一个标题中的标题。"
+        "description": "显示在主题和第一个标题中的标题。",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "类型",
         "description": "页面的视觉情境标签。",
         "options": {
@@ -41,98 +40,100 @@
           "research": "研究",
           "watch": "观看",
           "write": "写作"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "标签",
-        "description": "以逗号分隔的标签列表。"
+        "description": "以逗号分隔的标签列表。",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "链接 URL",
-        "description": "替代页面内容显示的重定向 URL。"
+        "description": "替代页面内容显示的重定向 URL。",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "链接目标",
         "description": "在同一窗口或新窗口中打开链接。",
         "options": {
           "_self": "同一窗口",
           "_blank": "新窗口"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "已发布",
-        "description": "访客只能看到已发布的页面。取消发布会对访客隐藏此页面及其下的所有页面，菜单中也不显示；已登录的编辑者仍可看到。"
+        "description": "访客只能看到已发布的页面。取消发布会对访客隐藏此页面及其下的所有页面，菜单中也不显示；已登录的编辑者仍可看到。",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "在菜单中隐藏",
-        "description": "不在菜单和导航中显示此页面。与取消发布不同，该页面仍然公开，任何拥有其 URL 的人都可以打开。"
+        "description": "不在菜单和导航中显示此页面。与取消发布不同，该页面仍然公开，任何拥有其 URL 的人都可以打开。",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "锁定页面",
-        "description": "在解锁之前，禁止更改此页面（内容、发布状态、删除）。不影响谁可以查看。"
+        "description": "在解锁之前，禁止更改此页面（内容、发布状态、删除）。不影响谁可以查看。",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "覆盖自动别名",
-        "description": "锁定别名，使其不再根据标题或父页面自动更新。"
+        "description": "锁定别名，使其不再根据标题或父页面自动更新。",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "路径",
-        "description": "此页面的 URL 别名。"
+        "description": "此页面的 URL 别名。",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "描述",
-        "description": "用于合集和搜索引擎优化的描述。"
+        "description": "用于合集和搜索引擎优化的描述。",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "媒体",
-        "description": "代表此页面的媒体，用于某些主题和视图。"
+        "description": "代表此页面的媒体，用于某些主题和视图。",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "隐藏页面标题",
-        "description": "页面标题默认显示。当页面以自己的标题（例如主视觉横幅）开头时，可将其隐藏。"
-      },
-      {
-        "property": "icon",
-        "title": "图标",
-        "description": "站点中与此页面关联的图标。"
-      },
-      {
-        "property": "accentColor",
-        "title": "强调色",
-        "description": "站点中与此页面关联的颜色。"
-      },
-      {
-        "property": "noderefs",
-        "title": "相关内容",
-        "description": "与此页面相关的页面。"
-      },
-      {
-        "property": "parent",
-        "title": "父页面",
-        "description": "父页面的路径。"
-      },
-      {
-        "property": "imageFraming",
         "title": "横幅取景",
-        "description": "在以横幅显示媒体的主题中，媒体在各屏幕尺寸下于主题横幅中的位置。"
+        "description": "在以横幅显示媒体的主题中，媒体在各屏幕尺寸下于主题横幅中的位置。",
+        "property": "imageFraming"
+      },
+      {
+        "title": "隐藏页面标题",
+        "description": "页面标题默认显示。当页面以自己的标题（例如主视觉横幅）开头时，可将其隐藏。",
+        "property": "hideTitle"
+      },
+      {
+        "title": "图标",
+        "description": "站点中与此页面关联的图标。",
+        "property": "icon"
+      },
+      {
+        "title": "强调色",
+        "description": "站点中与此页面关联的颜色。",
+        "property": "accentColor"
+      },
+      {
+        "title": "相关内容",
+        "description": "与此页面相关的页面。",
+        "properties": [
+          {
+            "title": "页面",
+            "description": "相关页面。",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "实体类型",
         "description": "除非另行设置，默认为页面。",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "分类法",
           "taxonomyTerm": "分类术语",
           "region": "区域"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "页面主题",
-        "description": "仅覆盖此页面的主题。"
+        "description": "仅覆盖此页面的主题。",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "作者",
-        "description": "最后修改此页面的用户名。"
-      },
-      {
-        "property": "description",
-        "title": "描述",
-        "description": "用于集合和搜索引擎优化的描述。"
-      },
-      {
-        "property": "icon",
-        "title": "图标",
-        "description": "站点中与此页面关联的图标。"
-      },
-      {
-        "property": "accentColor",
-        "title": "强调色",
-        "description": "站点中与此页面关联的颜色。"
-      },
-      {
-        "property": "hideInMenu",
-        "title": "在菜单中隐藏",
-        "description": "在菜单中隐藏此页面，但保留其 URL。"
-      },
-      {
-        "property": "order",
-        "title": "顺序",
-        "description": "相对于同级页面的顺序。"
+        "description": "最后修改此页面的用户名。",
+        "property": "author"
       }
     ]
   }

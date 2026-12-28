@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Gaaffii",
-        "description": "Waan barattoonni gaafataman. Gatii isaa agarsiisuuf maqaa jijjiiramaa gooroo keessatti barreessi, kan akka {d}."
+        "description": "Waan barattoonni gaafataman. Gatii isaa agarsiisuuf maqaa jijjiiramaa gooroo keessatti barreessi, kan akka {d}.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Safartuu",
-        "description": "Bakka deebii cinaatti akka barreeffamaatti mul'ata, fakkeenyaaf km/h."
+        "description": "Bakka deebii cinaatti akka barreeffamaatti mul'ata, fakkeenyaaf km/h.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Deebii",
-        "description": "Lakkoofsa sirrii. Yoo foormulaan deebii herrege duwwaa dhiisi."
+        "description": "Lakkoofsa sirrii. Yoo foormulaan deebii herrege duwwaa dhiisi.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Foormulaa",
-        "description": "Jijjiiramoota irraa deebii herrega, fakkeenyaaf d / (t / 60). + - * / ^, gooroo, sqrt() fi abs() fayyadamuu danda'a. Yeroo kaa'amu deebii bakka bu'ee fayyada."
+        "description": "Jijjiiramoota irraa deebii herrega, fakkeenyaaf d / (t / 60). + - * / ^, gooroo, sqrt() fi abs() fayyadamuu danda'a. Yeroo kaa'amu deebii bakka bu'ee fayyada.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Jijjiiramoota",
-        "description": "Lakkoofsota foormulaa fi gaaffiin fayyadaman. Tokkoon tokkoon gatii gadi aanaa fi ol aanaa isaa gidduu, tarkaanfiidhaan fudhata."
+        "description": "Lakkoofsota foormulaa fi gaaffiin fayyadaman. Tokkoon tokkoon gatii gadi aanaa fi ol aanaa isaa gidduu, tarkaanfiidhaan fudhata.",
+        "properties": [
+          {
+            "title": "Maqaa",
+            "description": "Qubeewwan, lakkoofsota fi sarara jalaa, qubeen kan jalqabu.",
+            "property": "name"
+          },
+          {
+            "title": "Kan gadi aanaa",
+            "property": "min"
+          },
+          {
+            "title": "Kan ol aanaa",
+            "property": "max"
+          },
+          {
+            "title": "Tarkaanfii",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Daangaa obsaa",
-        "description": "Deebii sirrii irraa hagam fagaatee ammallee fudhatama. 0 jechuun sirrii, ykn bakka desimaala armaan gadiitti geeffame."
+        "description": "Deebii sirrii irraa hagam fagaatee ammallee fudhatama. 0 jechuun sirrii, ykn bakka desimaala armaan gadiitti geeffame.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Gosa daangaa obsaa",
         "description": "Guutuu: daangaa obsaa ida'ama ykn hir'ama. Dhibbeentaa: dhibbeentaa sana deebii sirrii irraa ida'ama ykn hir'ama.",
         "options": {
           "absolute": "Guutuu",
           "percent": "Dhibbeentaa"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Bakka desimaalaa",
-        "description": "Barattoonni bakka kana hammaatti akka geessan gaafatamu, deebiinis kanatti geeffamee mul'ata. Geessuu malee duwwaa dhiisi."
+        "description": "Barattoonni bakka kana hammaatti akka geessan gaafatamu, deebiinis kanatti geeffamee mul'ata. Geessuu malee duwwaa dhiisi.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Yaaliiwwan",
-        "description": "Barataan si'a meeqa sakatta'uu danda'a. 0 jechuun daangaa malee."
+        "description": "Barataan si'a meeqa sakatta'uu danda'a. 0 jechuun daangaa malee.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Yaalii hunda irratti lakkoofsota haaraa",
-        "description": "Yeroo barataan irra deebi'ee yaalu hunda gatii jijjiiramootaa haaraa fidi. Yeroo deebi'an deebiin isaanii duraa hin mul'atu, sirrii ta'uu isaa qofatu mul'ata."
+        "description": "Yeroo barataan irra deebi'ee yaalu hunda gatii jijjiiramootaa haaraa fidi. Yeroo deebi'an deebiin isaanii duraa hin mul'atu, sirrii ta'uu isaa qofatu mul'ata.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Kan cufamu",
-        "description": "Gaaffii kana akka tarree banamuu fi cufamuutti agarsiisi. Tokko banuun gaaffiiwwan cufaman biroo cinaa isaa jiran cufa."
+        "description": "Gaaffii kana akka tarree banamuu fi cufamuutti agarsiisi. Tokko banuun gaaffiiwwan cufaman biroo cinaa isaa jiran cufa.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Cufamee jalqabi",
-        "description": "Yeroo cufamu ta'u, akka tarree cufamaa gaaffii fi haala isaa qofa agarsiisuutti jalqabi."
+        "description": "Yeroo cufamu ta'u, akka tarree cufamaa gaaffii fi haala isaa qofa agarsiisuutti jalqabi.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Maqaa qormaata gabaabaa",
-        "description": "Maqaa qormaata gabaabaa sirnoota xiinxalaa keessatti adda baafannaa xAPI'f fayyadu."
+        "description": "Maqaa qormaata gabaabaa sirnoota xiinxalaa keessatti adda baafannaa xAPI'f fayyadu.",
+        "property": "quizName"
       }
     ]
   }

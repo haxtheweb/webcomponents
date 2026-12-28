@@ -107,5 +107,8 @@
   "wcagChecksHint": "A mentett oldalak és webhelybeállítások ellenőrzése",
   "wcag22Caption": "WCAG 2.2 AA sikerkritériumok",
   "fileMissing": "Hiányzó fájl",
-  "fileMissingReason": "A képfájl nem található ezen a címen. Töltse fel a Fájlok között, vagy javítsa a címet az oldalon."
+  "fileMissingReason": "A képfájl nem található ezen a címen. Töltse fel a Fájlok között, vagy javítsa a címet az oldalon.",
+  "captionsYoutubeNote": "feliratos videó; az automatikusakat ellenőrizze",
+  "captionsNotAsked": "még nincs lekérdezve",
+  "noYoutube": "nincs lekérdezendő YouTube-videó"
 }

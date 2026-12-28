@@ -89,7 +89,7 @@
   "info": "Macluumaad",
   "comingSoon": "Dhowaan ayuu imanayaa",
   "systemSettings": "Dejimaha nidaamka",
-  "systemSettingsDescription": "Kontaroollada heerka nidaamka ee xaaladda wakhti-shaqaynta, Xirmooyinka, theme-yada, qaybaha la oggol yahay, isku-xidhka, caadiyada warbaahinta, caadiyada habaynta, iyo koodhka gaarka ah ee guud.",
+  "systemSettingsDescription": "Kontaroolada heerka nidaamka ee xaaladda socodsiinta, Xirmooyinka, mawduucyada, baloogyada la oggol yahay, dejimaha warbaahinta ee caadiga ah, dejimaha habaynta ee caadiga ah, iyo koodhka gaarka ah ee guud.",
   "loadingSkeletonOptions": "Ikhtiyaarrada Xirmooyinka waa la soo rarayaa…",
   "dragDropSkeleton": "Jiid oo dhig fayl JSON oo Xirmo ah si aad ugu darto Xirmooyinka isticmaalaha.",
   "uploadEndpointUnavailable": "Barta soo rarka lagama heli karo backend-kan.",

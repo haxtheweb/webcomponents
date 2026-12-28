@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "የሚቆጠርበት ቁጥር"
+        "title": "የሚቆጠርበት ቁጥር",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "ከቁጥሩ በፊት"
+        "title": "ከቁጥሩ በፊት",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "ከቁጥሩ በኋላ"
+        "title": "ከቁጥሩ በኋላ",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "ከቁጥር ይልቅ ቃላት"
+        "title": "የሺዎች መለያያ (ለምሳሌ ነጠላ ሰረዝ)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "የሚቆጥረው"
+        "title": "ከቁጥር ይልቅ ቃላት",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "በhax.cloud ላይ ያለ የታሪክ አድራሻ (stories/ee450a19)"
+        "title": "የሚቆጥረው",
+        "property": "label"
+      },
+      {
+        "title": "በhax.cloud ላይ ያለ የታሪክ አድራሻ (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

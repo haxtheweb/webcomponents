@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Taitara"
+        "title": "Taitara",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Rā Tīmata"
+        "title": "Rā Tīmata",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Rā Mutunga (Kōwhiringa)"
+        "title": "Rā Mutunga (Kōwhiringa)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Ngā Pūkenga Hono",
-        "description": "Tīpakohia te pātene + hei tīmata ki te tāpiri pūkenga"
+        "description": "Tīpakohia te pātene + hei tīmata ki te tāpiri pūkenga",
+        "properties": [
+          {
+            "title": "Pūkenga",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

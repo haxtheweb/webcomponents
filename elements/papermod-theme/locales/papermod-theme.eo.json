@@ -8,5 +8,18 @@
   "search": "Serĉi",
   "toggleDarkMode": "Baskuligi malhelan reĝimon",
   "pageNavigation": "Paĝa navigado",
-  "lastUpdated": "Laste ĝisdatigita"
+  "lastUpdated": "Laste ĝisdatigita",
+  "viewFullPhoto": "Vidi la tutan foton",
+  "moreFrom": "Pli el {title}",
+  "filterLinks": "Filtri ligilojn",
+  "noMatches": "Neniuj ligiloj kongruas.",
+  "slideLeft": "Antaŭa lumbildo",
+  "slideRight": "Sekva lumbildo",
+  "slideUp": "Supren je unu nivelo",
+  "slideDown": "Malsupren je unu nivelo",
+  "slideCount": "Lumbildo {at} el {of}",
+  "linkedFrom": "Ligita de",
+  "linksTo": "Ligas al",
+  "noLinks": "Ankoraŭ nenio.",
+  "connections": "Ligoj"
 }

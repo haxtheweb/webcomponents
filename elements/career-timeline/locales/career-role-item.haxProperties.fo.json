@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Heiti"
+        "title": "Heiti",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Byrjanardagur"
+        "title": "Byrjanardagur",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Endadagur (valfrítt)"
+        "title": "Endadagur (valfrítt)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Tilknýttir førleikar",
-        "description": "Vel +-knøttin fyri at byrja at leggja førleikar afturat"
+        "description": "Vel +-knøttin fyri at byrja at leggja førleikar afturat",
+        "properties": [
+          {
+            "title": "Førleiki",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

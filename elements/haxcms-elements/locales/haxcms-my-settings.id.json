@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Buang perubahan karakter Anda?",
   "discardCharacterMessage": "Karakter Anda memiliki perubahan yang belum disimpan. Menutup sekarang akan membiarkannya seperti semula.",
   "discardChanges": "Buang perubahan",
-  "keepEditing": "Lanjutkan mengedit"
+  "keepEditing": "Lanjutkan mengedit",
+  "language": "Bahasa",
+  "workbenchLanguage": "Bahasa meja kerja",
+  "languageHelp": "Meja kerja mengikuti bahasa peramban Anda kecuali Anda memilih satu di sini. Setiap situs menyimpan bahasanya sendiri, diatur di pengaturan SEO-nya.",
+  "languageFollowing": "Mengikuti bahasa peramban Anda.",
+  "useBrowserLanguage": "Gunakan bahasa peramban saya"
 }

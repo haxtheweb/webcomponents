@@ -6,6 +6,9 @@
   "next": "Volgende",
   "nextSites": "Volgende webwerwe",
   "viewNextSites": "Bekyk volgende webwerwe in die karrousel",
+  "sitesShown": "Werwe gewys: {count}",
+  "sitesFailed": "Jou werwe kon nie gelaai word nie.",
+  "tryAgain": "Probeer weer",
   "noResults": "Geen resultate nie",
   "noResultsCreateNewSite": "Geen resultate nie, skep 'n nuwe webwerf!",
   "noArchivedSites": "Geen geargiveerde werwe nie"

@@ -6,36 +6,42 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Taitara",
-        "description": "Te mea e tonoa ana ngā ākonga kia kimihia, ka whakaaturia ki te pane."
+        "description": "Te mea e tonoa ana ngā ākonga kia kimihia, ka whakaaturia ki te pane.",
+        "property": "title"
       },
       {
-        "property": "words",
         "title": "Ngā kupu",
-        "description": "Ngā kupu hei huna. Ka waiho ngā mokowā me ngā tohutuhi ki waho o te mātiti. Ko ngā kupu kāore e uru ka whakarārangitia i a koe e whakatika ana, ā, ka waiho ki waho mō ngā ākonga."
+        "description": "Ngā kupu hei huna. Ka waiho ngā mokowā me ngā tohutuhi ki waho o te mātiti. Ko ngā kupu kāore e uru ka whakarārangitia i a koe e whakatika ana, ā, ka waiho ki waho mō ngā ākonga.",
+        "properties": [
+          {
+            "title": "Kupu",
+            "property": "word"
+          }
+        ],
+        "property": "words"
       }
     ],
     "advanced": [
       {
-        "property": "size",
         "title": "Rahi mātiti",
-        "description": "Ngā pū mō ia taha, 4 ki te 16. Waiho kia wātea kia uru te kupu roa rawa (tae atu ki te 12). Ki te nui ake i te 12 ka panuku whakatahā i te waea."
+        "description": "Ngā pū mō ia taha, 4 ki te 16. Waiho kia wātea kia uru te kupu roa rawa (tae atu ki te 12). Ki te nui ake i te 12 ka panuku whakatahā i te waea.",
+        "property": "size"
       },
       {
-        "property": "diagonal",
         "title": "Ngā kupu hauroki",
-        "description": "Hunaia hoki ngā kupu ā-hauroki. He uaua ake."
+        "description": "Hunaia hoki ngā kupu ā-hauroki. He uaua ake.",
+        "property": "diagonal"
       },
       {
-        "property": "backwards",
         "title": "Ngā kupu whakamuri",
-        "description": "Hunaia hoki ngā kupu kua tuhia whakamuri. He uaua ake."
+        "description": "Hunaia hoki ngā kupu kua tuhia whakamuri. He uaua ake.",
+        "property": "backwards"
       },
       {
-        "property": "accentColor",
         "title": "Tae arotahi",
-        "description": "He tae kōwhiri mō te maramara pane, te pū tuatahi kua kōwhiria me te pātene."
+        "description": "He tae kōwhiri mō te maramara pane, te pū tuatahi kua kōwhiria me te pātene.",
+        "property": "accentColor"
       }
     ]
   }

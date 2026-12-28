@@ -36,5 +36,9 @@
   "close": "Sulge",
   "levelInfo": "Teave",
   "levelWarn": "Hoiatus",
-  "levelError": "Viga"
+  "levelError": "Viga",
+  "leaveTitle": "Kas lahkuda salvestamata muudatustega?",
+  "leaveText": "Sellel ekraanil tehtud muudatusi pole salvestatud.",
+  "stay": "Jää",
+  "discardAndLeave": "Loobu muudatustest"
 }

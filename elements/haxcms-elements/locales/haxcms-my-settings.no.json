@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Forkaste endringene i karakteren din?",
   "discardCharacterMessage": "Karakteren din har endringer som ikke er lagret. Lukker du nå, forblir den som den var.",
   "discardChanges": "Forkast endringer",
-  "keepEditing": "Fortsett å redigere"
+  "keepEditing": "Fortsett å redigere",
+  "language": "Språk",
+  "workbenchLanguage": "Språk på arbeidsbenken",
+  "languageHelp": "Arbeidsbenken følger språket i nettleseren din med mindre du velger et her. Hvert nettsted beholder sitt eget språk, som angis i SEO-innstillingene.",
+  "languageFollowing": "Følger språket i nettleseren din.",
+  "useBrowserLanguage": "Bruk språket i nettleseren min"
 }

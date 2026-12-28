@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Jam operasional",
+    "description": "Apakah sedang buka, dan jadwal seminggu. Mengikuti blok Detail usaha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Judul",
+        "description": "Ditampilkan di atas jam buka.",
+        "property": "heading"
+      },
+      {
+        "title": "Hanya status buka atau tutup saat ini",
+        "description": "Jangan tampilkan jadwal seminggu.",
+        "property": "nowOnly"
+      }
+    ]
+  }
+}

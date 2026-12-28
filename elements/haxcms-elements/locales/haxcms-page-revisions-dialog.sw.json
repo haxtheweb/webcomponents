@@ -149,5 +149,10 @@
   "yesterday": "Jana",
   "restoreRecordedMessage": "Toleo la ukurasa limerejeshwa: {title}, toleo la {when}",
   "savedWithOtherPages": "Imehifadhiwa pamoja na mabadiliko ya kurasa nyingine",
-  "pageNotInSite": "Ukurasa ambao haupo tena kwenye tovuti"
+  "pageNotInSite": "Ukurasa ambao haupo tena kwenye tovuti",
+  "opFile": "Badiliko la faili",
+  "addedWordsOne": "Neno +1",
+  "removedWordsOne": "Neno −1",
+  "addedLinesOne": "Mstari +1",
+  "removedLinesOne": "Mstari −1"
 }

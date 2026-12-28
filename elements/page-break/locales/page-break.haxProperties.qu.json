@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Sutichay",
-        "description": "Temapi ñawpaq uma qillqapipas rikukuq sutichay."
+        "description": "Temapi ñawpaq uma qillqapipas rikukuq sutichay.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Laya",
         "description": "Rapipa rikukuq sutichaynin.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Maskay",
           "watch": "Qhaway",
           "write": "Qillqay"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tagkuna",
-        "description": "Comawan t'aqasqa tagkunapa listan."
+        "description": "Comawan t'aqasqa tagkunapa listan.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "T'inki URL",
-        "description": "Rapipi kaqpa rantinpi rikukuq pusay URL."
+        "description": "Rapipi kaqpa rantinpi rikukuq pusay URL.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "T'inki maypi",
         "description": "T'inkikunata kikin ventanapi utaq musuq ventanapi kichay.",
         "options": {
           "_self": "Kikin ventana",
           "_blank": "Musuq ventana"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Rikuchisqa",
-        "description": "Watukuqkunaqa uyaychasqa panqakunallatam rikunku. Uyaychayta qichuyqa kay panqata, uranpi llapan panqakunatapas watukuqkunamanta pakan, menukunapipas; yaykusqa editorkunaqa rikunkuraqmi."
+        "description": "Watukuqkunaqa uyaychasqa panqakunallatam rikunku. Uyaychayta qichuyqa kay panqata, uranpi llapan panqakunatapas watukuqkunamanta pakan, menukunapipas; yaykusqa editorkunaqa rikunkuraqmi.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Menúpi pakay",
-        "description": "Kay p'anqata menúkunamanta puriymantawan hurquy. Mana uyarichiymanta hina, p'anqaqa llapapaqmi qhipakun, URL-niyuq pipaqpas kicharikun."
+        "description": "Kay p'anqata menúkunamanta puriymantawan hurquy. Mana uyarichiymanta hina, p'anqaqa llapapaqmi qhipakun, URL-niyuq pipaqpas kicharikun.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Rapita wichq'ay",
-        "description": "Kay panqapi tikraykunata hark'ay (ukhunpi kaq, uyaychay kaynin, qulluy) kichasqa kanankama. Pi rikuyta atisqanqa manam tikrakunchu."
+        "description": "Kay panqapi tikraykunata hark'ay (ukhunpi kaq, uyaychay kaynin, qulluy) kichasqa kanankama. Pi rikuyta atisqanqa manam tikrakunchu.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Kikinmanta slugta rantiy",
-        "description": "Slugta wichq'ay, sutichaymanta utaq tayta rapimanta kikinmanta musuqyachinanta hark'anapaq."
+        "description": "Slugta wichq'ay, sutichaymanta utaq tayta rapimanta kikinmanta musuqyachinanta hark'anapaq.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Ñan",
-        "description": "Kay rapipa URL slugnin."
+        "description": "Kay rapipa URL slugnin.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Willakuy",
-        "description": "Huñukunapi maskanakunapaq allinchaypi (SEO) llamk'achisqa willakuy."
+        "description": "Huñukunapi maskanakunapaq allinchaypi (SEO) llamk'achisqa willakuy.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Media",
-        "description": "Rapita rikuchiq media, wakin temakunapi qhawaykunapipas llamk'achisqa."
+        "description": "Rapita rikuchiq media, wakin temakunapi qhawaykunapipas llamk'achisqa.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "P'anqapa sutinta pakay",
-        "description": "P'anqapa sutinqa ñawpaqmantapacha rikukun. P'anqa kikin umalliywan qallariptin pakay, ahinataq hero."
-      },
-      {
-        "property": "icon",
-        "title": "Unancha",
-        "description": "Sitiopi kay p'anqawan tinkisqa unancha."
-      },
-      {
-        "property": "accentColor",
-        "title": "Sut'inchaq llimpi",
-        "description": "Sitiopi kay p'anqawan tinkisqa llimpi."
-      },
-      {
-        "property": "noderefs",
-        "title": "Tinkisqa willakuy",
-        "description": "Kay p'anqawan tinkisqa p'anqakuna."
-      },
-      {
-        "property": "parent",
-        "title": "Tayta",
-        "description": "Tayta rapipa ñannin."
-      },
-      {
-        "property": "imageFraming",
         "title": "Banner sayachiy",
-        "description": "Imaynatam medio tema nisqapa banner-ninpi tiyan sapa pantalla hatun kaypi, banner hina rikuchiq temakunapi."
+        "description": "Imaynatam medio tema nisqapa banner-ninpi tiyan sapa pantalla hatun kaypi, banner hina rikuchiq temakunapi.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "P'anqapa sutinta pakay",
+        "description": "P'anqapa sutinqa ñawpaqmantapacha rikukun. P'anqa kikin umalliywan qallariptin pakay, ahinataq hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Unancha",
+        "description": "Sitiopi kay p'anqawan tinkisqa unancha.",
+        "property": "icon"
+      },
+      {
+        "title": "Sut'inchaq llimpi",
+        "description": "Sitiopi kay p'anqawan tinkisqa llimpi.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Tinkisqa willakuy",
+        "description": "Kay p'anqawan tinkisqa p'anqakuna.",
+        "properties": [
+          {
+            "title": "Rapi",
+            "description": "Tupaq panqa.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Entidad laya",
         "description": "Mana hukta churaqtinqa, rapim kanqa.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taxonomía",
           "taxonomyTerm": "Taxonomía simi",
           "region": "Suyu"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Rapi tema",
-        "description": "Kay rapillapaq temata rantiy."
+        "description": "Kay rapillapaq temata rantiy.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Qillqaq",
-        "description": "Kay rapita qhipa kutipi tikraq runapa ruraq sutin."
-      },
-      {
-        "property": "description",
-        "title": "Willakuy",
-        "description": "Huñukunapi maskana motorkunapaq allinchaypipas llamk'achisqa willakuy."
-      },
-      {
-        "property": "icon",
-        "title": "Unancha",
-        "description": "Sitiopi kay rapiwan t'inkisqa unancha."
-      },
-      {
-        "property": "accentColor",
-        "title": "Rikchachiq llimpi",
-        "description": "Sitiopi kay rapiwan t'inkisqa llimpi."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Menúpi pakay",
-        "description": "Kay rapita menúkunamanta pakay, URL-nin qhipakuspa."
-      },
-      {
-        "property": "order",
-        "title": "Siqi",
-        "description": "Wawqi rapikunawan tupachisqa siqi."
+        "description": "Kay rapita qhipa kutipi tikraq runapa ruraq sutin.",
+        "property": "author"
       }
     ]
   }

@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Bilaketaren izenburua"
+        "title": "Bilaketaren izenburua",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Bilaketa",
-        "description": "Hasierako pantailan erakusten den prompta. Esan jokalariari zertarako den bidaia."
+        "description": "Hasierako pantailan erakusten den prompta. Esan jokalariari zertarako den bidaia.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Kontzeptuak",
-        "description": "Kontzeptu bakoitza mapako lauza bat da."
+        "description": "Kontzeptu bakoitza mapako lauza bat da.",
+        "properties": [
+          {
+            "title": "Izena",
+            "property": "label"
+          },
+          {
+            "title": "Fitxako letrak",
+            "description": "Gehienez 3 karaktere fitxan. Utzi hutsik lehen letra erabiltzeko.",
+            "property": "glyph"
+          },
+          {
+            "title": "Aurkitu ondoren erakusten den esaldi laburra",
+            "property": "link"
+          },
+          {
+            "title": "Zer den",
+            "description": "Pertsonaiak ukitzean erakusten den esaldi bat edo bi.",
+            "property": "text"
+          },
+          {
+            "title": "Informazio gehiagorako esteka",
+            "description": "Aukerakoa. https:// edo / bidez hasten den web-helbidea",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Erdiko etiketa",
-        "description": "Kontzeptu guztiek osatzen duten ideia."
+        "description": "Kontzeptu guztiek osatzen duten ideia.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Jokoaren ondoren",
-        "description": "Aukerakoa. Amaierako panelean prompta kopiatzeko koadroa ordezkatzen du zure edukiarekin, adibidez hurrengo urratsarekin edo esteka batekin."
+        "description": "Aukerakoa. Amaierako panelean prompta kopiatzeko koadroa ordezkatzen du zure edukiarekin, adibidez hurrengo urratsarekin edo esteka batekin.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Jokoaren ondoko botoi gehigarriak",
-        "description": "Aukerakoa. Amaierako panelean Jokatu berriro botoiaren ondoan erakusten diren botoiak edo estekak."
+        "description": "Aukerakoa. Amaierako panelean Jokatu berriro botoiaren ondoan erakusten diren botoiak edo estekak.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Pertsonaiaren hazia",
-        "description": "Edozein testu. Hazi berak beti pertsonaia bera sortzen du. HAX avatarrak erabiltzen duen hazi bera da."
+        "description": "Edozein testu. Hazi berak beti pertsonaia bera sortzen du. HAX avatarrak erabiltzen duen hazi bera da.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Erabili saioa hasita duen pertsonaren pertsonaia",
-        "description": "Norbait HAX-en saioa hasita dagoenean, pertsonaiak bere avatarraren itxura du. Gainerakoek goiko hazia ikusten dute."
+        "description": "Norbait HAX-en saioa hasita dagoenean, pertsonaiak bere avatarraren itxura du. Gainerakoek goiko hazia ikusten dute.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Pertsonaiaren txapela",
         "options": {
           "none": "Bat ere ez",
@@ -62,37 +86,38 @@
           "party": "Festa",
           "pirate": "Piratea",
           "watermelon": "Sandia"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Amaierako izenburua"
+        "title": "Amaierako izenburua",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Amaierako mezua"
+        "title": "Amaierako mezua",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Promptaren gaineko lerroa",
-        "description": "Utzi hutsik lehenetsitako lerrorako."
+        "description": "Utzi hutsik lehenetsitako lerrorako.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Kopiatzeko prompta",
-        "description": "Amaierako panelean kopiatzeko botoiarekin erakusten da. Garbitu koadroa ezkutatzeko."
+        "description": "Amaierako panelean kopiatzeko botoiarekin erakusten da. Garbitu koadroa ezkutatzeko.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Jokoaren izena",
-        "description": "Joko honi izena ematen dio aurrerapen-gertaeretan eta OER Schema markaketan."
+        "description": "Joko honi izena ematen dio aurrerapen-gertaeretan eta OER Schema markaketan.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "Jokoaren IDa",
-        "description": "Aukerakoa. Orrialdeko beste jokoetatik bereizten du joko hau aurrerapen-gertaeretan."
+        "description": "Aukerakoa. Orrialdeko beste jokoetatik bereizten du joko hau aurrerapen-gertaeretan.",
+        "property": "gameId"
       }
     ]
   }

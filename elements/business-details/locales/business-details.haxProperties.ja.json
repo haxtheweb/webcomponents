@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "店舗情報",
+    "description": "小規模なお店の営業時間、住所、電話番号、注文リンク。フッターに一度配置すると、すべてのページに表示されます。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "店名",
+        "description": "看板に書かれている名前です。",
+        "property": "name"
+      },
+      {
+        "title": "業種",
+        "description": "検索エンジンに業種を伝えます。",
+        "options": {
+          "LocalBusiness": "地域のお店",
+          "Restaurant": "レストラン",
+          "CafeOrCoffeeShop": "カフェ・喫茶店",
+          "Bakery": "ベーカリー",
+          "BarOrPub": "バー・パブ",
+          "Store": "小売店",
+          "HairSalon": "美容室・理髪店",
+          "AutoRepair": "自動車修理",
+          "ExerciseGym": "ジム・スタジオ",
+          "HomeAndConstructionBusiness": "住宅サービス",
+          "ProfessionalService": "専門サービス"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "営業時間",
+        "description": "曜日、時間の順に入力し、項目はセミコロンで区切ります: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed。1日に2回営業する場合はカンマを使います。",
+        "property": "hours"
+      },
+      {
+        "title": "タイムゾーン",
+        "description": "営業時間の基準となるタイムゾーン（例: America/New_York）。現在営業中かどうかの判定に使います。",
+        "property": "timeZone"
+      },
+      {
+        "title": "電話",
+        "description": "入力どおりに表示され、タップすると発信します。",
+        "property": "phone"
+      },
+      {
+        "title": "メールアドレス",
+        "description": "連絡を受け付けるアドレスです。",
+        "property": "email"
+      },
+      {
+        "title": "番地",
+        "description": "番地と通りの名前。",
+        "property": "street"
+      },
+      {
+        "title": "市区町村",
+        "description": "市区町村名。",
+        "property": "city"
+      },
+      {
+        "title": "都道府県",
+        "description": "郵便物に書くとおりに入力します。",
+        "property": "region"
+      },
+      {
+        "title": "郵便番号",
+        "description": "郵便番号を入力します。",
+        "property": "postalCode"
+      },
+      {
+        "title": "注文・予約リンク",
+        "description": "注文や予約ができる場所です。",
+        "property": "orderLink"
+      },
+      {
+        "title": "注文ボタンの文言",
+        "description": "例:「オンラインで注文」「席を予約」。",
+        "property": "orderLabel"
+      },
+      {
+        "title": "レビューのリンク",
+        "description": "お店のレビューを読んだり投稿したりできる場所（Google のページなど）。",
+        "property": "reviewLink"
+      },
+      {
+        "title": "レビューサイト",
+        "description": "そのサイトの名前（例: Google）。",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

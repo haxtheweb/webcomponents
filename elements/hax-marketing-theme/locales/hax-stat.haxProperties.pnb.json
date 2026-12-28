@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "جس نمبر تک گننا اے"
+        "title": "جس نمبر تک گننا اے",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "نمبر توں پہلاں"
+        "title": "نمبر توں پہلاں",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "نمبر توں بعد"
+        "title": "نمبر توں بعد",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "نمبر دی تھاں لفظ"
+        "title": "ہزاراں نوں وکھرا کرن والا نشان (مثال لئی کامہ)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "ایہہ کیہ گندا اے"
+        "title": "نمبر دی تھاں لفظ",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "hax.cloud اُتے کہاݨی دا پتہ (stories/ee450a19)"
+        "title": "ایہہ کیہ گندا اے",
+        "property": "label"
+      },
+      {
+        "title": "hax.cloud اُتے کہاݨی دا پتہ (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

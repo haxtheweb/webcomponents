@@ -8,5 +8,18 @@
   "search": "Поиск",
   "toggleDarkMode": "Переключить тёмный режим",
   "pageNavigation": "Навигация по странице",
-  "lastUpdated": "Последнее обновление"
+  "lastUpdated": "Последнее обновление",
+  "viewFullPhoto": "Посмотреть фото целиком",
+  "moreFrom": "Ещё из раздела «{title}»",
+  "filterLinks": "Фильтр ссылок",
+  "noMatches": "Подходящих ссылок нет.",
+  "slideLeft": "Предыдущий слайд",
+  "slideRight": "Следующий слайд",
+  "slideUp": "На уровень выше",
+  "slideDown": "На уровень ниже",
+  "slideCount": "Слайд {at} из {of}",
+  "linkedFrom": "Ссылаются отсюда",
+  "linksTo": "Ссылается на",
+  "noLinks": "Пока ничего нет.",
+  "connections": "Связи"
 }

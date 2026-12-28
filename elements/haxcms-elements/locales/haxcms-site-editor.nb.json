@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Endringene denne nettleseren tok vare på for {title}, fjernes. Den lagrede siden forblir som den er.",
   "keptEditsDiscarded": "Forkastet de ulagrede endringene i {title}",
   "pageNotSaved": "Denne siden ble ikke lagret: serveren kunne ikke lagre den. Endringene dine er tatt vare på i denne nettleseren.",
-  "pageNotSavedReason": "Denne siden ble ikke lagret: {reason} Endringene dine er tatt vare på i denne nettleseren."
+  "pageNotSavedReason": "Denne siden ble ikke lagret: {reason} Endringene dine er tatt vare på i denne nettleseren.",
+  "createdPages": "{count} sider opprettet",
+  "pageMovedUp": "Siden er flyttet opp",
+  "pageMovedDown": "Siden er flyttet ned",
+  "pageMovedIn": "Siden er flyttet ett nivå inn",
+  "pageMovedOut": "Siden er flyttet ett nivå ut",
+  "pageMoved": "Siden er flyttet",
+  "regionsNotShown": "{theme} viser ikke disse regionene: {regions}. Innholdet i dem beholdes og vises igjen i et tema som har dem.",
+  "seeRegions": "Se regioner"
 }

@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Frage",
-        "description": "Frage, auf die Benutzer antworten sollen."
+        "description": "Frage, auf die Benutzer antworten sollen.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Mögliche Antworten"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Name des Quiz",
-        "description": "Quizname, der in xAPI-gesteuerten Umgebungen zur Identifizierung dieses Elements übergeben wird"
+        "title": "Mögliche Antworten",
+        "properties": [
+          {
+            "title": "Antwort",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Einklappbar",
-        "description": "Zeigt diese Frage als Zeile an, die sich öffnen und schließen lässt. Das Öffnen einer Frage schließt die anderen einklappbaren Fragen daneben."
-      },
-      {
-        "property": "collapsed",
-        "title": "Eingeklappt starten",
-        "description": "Wenn einklappbar, wird zunächst eine geschlossene Zeile angezeigt, die nur die Frage und ihren Status enthält."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Antworten in der Seite verbergen",
-        "description": "Nur zum Üben. Speichert jede Antwort als Hash, damit sie nicht im Seitenquelltext steht. Lernende können Antworten aus einer kleinen Auswahl dennoch erraten, daher nie für bewertete Aufgaben verwenden. Gespeicherte Antworten erscheinen im Editor als Punkte; geben Sie eine neue Antwort ein, um eine zu ersetzen."
+        "description": "Nur zum Üben. Speichert jede Antwort als Hash, damit sie nicht im Seitenquelltext steht. Lernende können Antworten aus einer kleinen Auswahl dennoch erraten, daher nie für bewertete Aufgaben verwenden. Gespeicherte Antworten erscheinen im Editor als Punkte; geben Sie eine neue Antwort ein, um eine zu ersetzen.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Einklappbar",
+        "description": "Zeigt diese Frage als Zeile an, die sich öffnen und schließen lässt. Das Öffnen einer Frage schließt die anderen einklappbaren Fragen daneben.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Eingeklappt starten",
+        "description": "Wenn einklappbar, wird zunächst eine geschlossene Zeile angezeigt, die nur die Frage und ihren Status enthält.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Name des Quiz",
+        "description": "Quizname, der in xAPI-gesteuerten Umgebungen zur Identifizierung dieses Elements übergeben wird",
+        "property": "quizName"
       }
     ]
   }

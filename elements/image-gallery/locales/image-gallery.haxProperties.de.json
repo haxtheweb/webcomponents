@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Bildergalerie",
-    "description": "Eine Galerie, die Bilder als Raster, Mauerwerk oder Diashow darstellt."
+    "description": "Eine Galerie, die Bilder als Raster, Masonry, ganze Zeilen oder Diashow darstellt."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Anzeigemodus",
         "description": "Wie die Bilder in der Galerie dargestellt werden.",
         "options": {
           "grid": "Raster",
           "masonry": "Mauerwerk",
+          "rows": "Ganze Zeilen",
           "gallery": "Galerie"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktiver Index",
-        "description": "Index des aktiven Bildes, mit dem im Galeriemodus begonnen wird."
+        "description": "Index des aktiven Bildes, mit dem im Galeriemodus begonnen wird.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Bilder",
-        "description": "Die Bilder in der Galerie. Werden hier nicht bearbeitet: Die Seitenstruktur nutzt sie, um zu wissen, welche Blöcke abgelegt werden können."
+        "description": "Die Bilder in der Galerie. Werden hier nicht bearbeitet: Die Seitenstruktur nutzt sie, um zu wissen, welche Blöcke abgelegt werden können.",
+        "slot": ""
       }
     ]
   }

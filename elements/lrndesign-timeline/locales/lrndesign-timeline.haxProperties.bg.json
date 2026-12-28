@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Заглавие на хронологията",
-        "description": "Заглавие за времевата линия."
+        "description": "Заглавие за времевата линия.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Описание на времевата линия",
-        "description": "Незадължителен текст, описващ времевата линия."
+        "description": "Незадължителен текст, описващ времевата линия.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Събития във времевата линия",
-        "description": "Събитията във времевата линия"
+        "description": "Събитията във времевата линия",
+        "properties": [
+          {
+            "title": "Заглавие на събитието",
+            "description": "Заглавието на събитието.",
+            "property": "heading"
+          },
+          {
+            "title": "Подробности за събитието",
+            "description": "Основният текст с подробности за събитието.",
+            "property": "details"
+          },
+          {
+            "title": "Изображение на събитието",
+            "description": "Пътят до изображението.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Алтернативен текст на изображението на събитието",
+            "description": "Алтернативният текст на изображението (за достъпност).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Акцентен цвят",
-        "description": "Незадължителен акцентен цвят."
+        "description": "Незадължителен акцентен цвят.",
+        "property": "accentColor"
       }
     ]
   }

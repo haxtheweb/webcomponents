@@ -56,8 +56,19 @@
   "folderFlagged": "Tarisa",
   "folderFlaggedLabel": "mapeji asiri mufoda ine zita",
   "noFolders": "Hapana mapeji ekuunganidza parizvino.",
-  "laterTitle": "Gare gare, nemupi weongororo ari paseva",
-  "laterHistory": "Zvabuda zvakachengetedzwa nenhoroondo",
-  "laterSchedule": "Kuongorora zvakare kwakarongwa",
-  "laterCli": "Mushumo mumwe chete kubva pamutsara wemirairo"
+  "laterTitle": "Gare gare",
+  "laterHistory": "Ongororo dzakapfuura",
+  "laterSchedule": "Kuongorora zvakare pachayo",
+  "laterCli": "Mushumo mumwe chete kubva pamutsara wemirairo",
+  "needsServer": "Inoda seva",
+  "pastScans": "Ongororo dzakapfuura",
+  "pastScansHint": "Huwandu hwekuongorora saiti yose kwega kwega, kamwe pazuva",
+  "measureScore": "Hutano hwesaiti",
+  "measureFix": "Kutarisa peji: zvekugadzirisa",
+  "rescanLabel": "Ongorora zvakare",
+  "rescanHelp": "Inoshanda pachivande kana mumwe munhu avhura saiti iyi kuti aigadzirise uye ongororo yekupedzisira yava nezera iri.",
+  "rescanOff": "Kana ndakumbira chete",
+  "rescanDay": "Mushure mezuva",
+  "rescanWeek": "Mushure mevhiki",
+  "rescanMonth": "Mushure memazuva 30"
 }

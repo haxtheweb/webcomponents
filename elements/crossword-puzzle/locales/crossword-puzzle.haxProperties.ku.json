@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Sernav",
-        "description": "Sernav an pirsa ku li jora xaçepirsê tê nîşandan."
+        "description": "Sernav an pirsa ku li jora xaçepirsê tê nîşandan.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Peyv",
-        "description": "Her peyv û nîşana wê. Tor ji vê lîsteyê tê çêkirin: peyva herî dirêj pêşî tê bicihkirin û yên din li ser tîpên hevpar wê dibirin."
+        "description": "Her peyv û nîşana wê. Tor ji vê lîsteyê tê çêkirin: peyva herî dirêj pêşî tê bicihkirin û yên din li ser tîpên hevpar wê dibirin.",
+        "properties": [
+          {
+            "title": "Peyv",
+            "description": "Bersiv. Valahî û xalbendî di torê de nayên nivîsîn.",
+            "property": "label"
+          },
+          {
+            "title": "Îpûc",
+            "description": "Tiştê ku xwendekar dixwînin da ku peyvê bibînin.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Hewl",
-        "description": "Fêrxwazek çend caran dikare kontrol bike. 0 tê wateya bêsînor."
+        "description": "Fêrxwazek çend caran dikare kontrol bike. 0 tê wateya bêsînor.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Rengê balkêş",
-        "description": "Rengê vebijarkî ji bo çîpa serî, peyva çalak û bişkokên çalakiyê."
+        "description": "Rengê vebijarkî ji bo çîpa serî, peyva çalak û bişkokên çalakiyê.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Qatbar",
-        "description": "Vê xaçepirsê wekî rêzeke ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên qatbar ên li kêleka wê digire."
+        "description": "Vê xaçepirsê wekî rêzeke ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên qatbar ên li kêleka wê digire.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Qatkirî dest pê bike",
-        "description": "Dema qatbar be, wekî rêzeke girtî dest pê bike ku tenê sernav û rewşa wê nîşan dide."
+        "description": "Dema qatbar be, wekî rêzeke girtî dest pê bike ku tenê sernav û rewşa wê nîşan dide.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formata notkirinê",
-        "description": "OER Schema: formata notkirinê ji bo vê nirxandinê (wek puan, tîp, ji sedî, temamkirin)."
+        "description": "OER Schema: formata notkirinê ji bo vê nirxandinê (wek puan, tîp, ji sedî, temamkirin).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Armanca fêrbûnê",
-        "description": "OER Schema: armanca fêrbûnê ya bi vê nirxandinê ve girêdayî."
+        "description": "OER Schema: armanca fêrbûnê ya bi vê nirxandinê ve girêdayî.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navê quizê",
-        "description": "Navê quizê ji bo naskirina xAPI di pergalên analîtîkê de."
+        "description": "Navê quizê ji bo naskirina xAPI di pergalên analîtîkê de.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Ders",
-        "description": "OER Schema: dersa ku ev nirxandin jê re ye."
+        "description": "OER Schema: dersa ku ev nirxandin jê re ye.",
+        "property": "forCourse"
       }
     ]
   }

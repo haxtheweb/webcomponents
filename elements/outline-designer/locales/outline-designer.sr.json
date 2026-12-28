@@ -138,5 +138,7 @@
   "undoAction": "Опозови: {action}",
   "undone": "Опозвано: {action}",
   "unlockedPage": "Откључано: {title}",
-  "withSubpages": "са подстраницама ({count})"
+  "withSubpages": "са подстраницама ({count})",
+  "pageCountOne": "1 страница",
+  "unpublished": "Необјављено"
 }

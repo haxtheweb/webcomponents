@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "ຕົວເລກທີ່ຈະນັບຂຶ້ນໄປຫາ"
+        "title": "ຕົວເລກທີ່ຈະນັບຂຶ້ນໄປຫາ",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "ກ່ອນຕົວເລກ"
+        "title": "ກ່ອນຕົວເລກ",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "ຫຼັງຕົວເລກ"
+        "title": "ຫຼັງຕົວເລກ",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "ຄຳແທນຕົວເລກ"
+        "title": "ຕົວຂັ້ນຫຼັກພັນ (ຕົວຢ່າງ ຈຸດ)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "ມັນນັບຫຍັງ"
+        "title": "ຄຳແທນຕົວເລກ",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "ທີ່ຢູ່ເລື່ອງໃນ hax.cloud (stories/ee450a19)"
+        "title": "ມັນນັບຫຍັງ",
+        "property": "label"
+      },
+      {
+        "title": "ທີ່ຢູ່ເລື່ອງໃນ hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

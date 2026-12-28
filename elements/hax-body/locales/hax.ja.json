@@ -152,6 +152,8 @@
   "typeForQuickActions": "「/」を入力するとクイックアクションを表示",
   "addBlockHere": "ここにブロックを追加（/）",
   "leaveEditingHint": "編集中。Tab でテキストをインデントします。編集エリアから出るには Esc を押してから Tab を押します。",
+  "blockAdded": "{block} を追加しました",
+  "blocksAdded": "追加したブロック: {count}",
   "uploadSuccessful": "アップロードに成功しました!",
   "cantHandleLinkType": "申し訳ありません。HAX はその種類のリンクをまだ処理できません。",
   "pickHowToPresent": "この {type} の表示方法を選択",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "テンプレート「{title}」をファイル 1 件とともに保存しました（{where}）",
   "templateSavedInWithFiles": "テンプレート「{title}」をファイル {count} 件とともに保存しました（{where}）",
   "templateSavedInWithoutFiles": "テンプレート「{title}」を保存しましたが（{where}）、ファイルは保存できませんでした: {message}",
-  "uploadTooLarge": "ファイルは {size} MB ですが、このサイトが受け付けるのは {max} MB までです"
+  "uploadTooLarge": "ファイルは {size} MB ですが、このサイトが受け付けるのは {max} MB までです",
+  "whatShouldHappenWithImages": "これらの画像をどうしますか?",
+  "imagesDropCancelled": "画像はサイトのファイルにアップロードされましたが、ページには配置されていません。",
+  "noBlocksMatch": "「{text}」に一致するブロックはありません",
+  "blocksShown": "表示中のブロック: {count}",
+  "openFolderTitle": "フォルダーを開く",
+  "openFolder": "フォルダー {name} を開く",
+  "folderEmpty": "このフォルダーは空です。上にファイルをドロップすると、ここにアップロードされます。",
+  "folderFiles": "{n} ファイル",
+  "uploadToFolder": "フォルダーにアップロード"
 }

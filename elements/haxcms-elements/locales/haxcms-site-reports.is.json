@@ -19,5 +19,7 @@
   "noScreen": "Þessi skjár er ekki tiltækur enn.",
   "scannedKept": "Skannaði {pages} síður í vafranum þínum {when}. Þessi skýrsla er ekki geymd; vefspjaldið þitt heldur síðuathuguninni.",
   "scannedOneKept": "Skannaði 1 síðu í vafranum þínum {when}. Þessi skýrsla er ekki geymd; vefspjaldið þitt heldur síðuathuguninni.",
-  "pageCheckTotals": "Síðuathugun þessara síðna, sem vefspjaldið þitt telur: {fix} til að laga, {check} til að yfirfara"
+  "pageCheckTotals": "Síðuathugun þessara síðna, sem vefspjaldið þitt telur: {fix} til að laga, {check} til að yfirfara",
+  "scannedSaved": "{pages} síður skannaðar í vafranum þínum {when}. Heildartölurnar eru vistaðar með fyrri skönnunum vefsins.",
+  "scannedOneSaved": "1 síða skönnuð í vafranum þínum {when}. Heildartölurnar eru vistaðar með fyrri skönnunum vefsins."
 }

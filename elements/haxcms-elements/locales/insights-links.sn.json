@@ -101,5 +101,14 @@
   "result": "Zvabuda",
   "noProblems": "Chinongedzo chimwe nechimwe chekunze chakatariswa chakapindura.",
   "noOutsideToCheck": "Hapana zvinongedzo zvekunze zvekutarisa.",
-  "linkFindingsHint": "Kubva kumalink ari papeji imwe neimwe nemakero emapeji esaiti"
+  "linkFindingsHint": "Kubva kumalink ari papeji imwe neimwe nemakero emapeji esaiti",
+  "needsServer": "Inoda seva",
+  "recheckLabel": "Tarisa zvinongedzo zvekunze zvakare",
+  "recheckHelp": "Inoshanda pachivande kana mumwe munhu anogona kugadzirisa saiti iyi aivhura. Zvinongedzo zvaishanda zvikamira zvinooneka mubhero rapadhashibhodhi.",
+  "recheckOff": "Kwete",
+  "recheck7": "Vhiki roga roga",
+  "recheck30": "Mwedzi woga woga",
+  "recheck90": "Mwedzi 3 yega yega",
+  "lastChecked": "Kwekupedzisira kutariswa {date}",
+  "stoppedOn": "Chakamira kushanda {date}"
 }

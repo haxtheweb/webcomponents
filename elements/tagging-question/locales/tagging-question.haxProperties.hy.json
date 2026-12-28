@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Հարց",
-        "description": "Հարց, որին պետք է պատասխանեն օգտատերերը։"
+        "description": "Հարց, որին պետք է պատասխանեն օգտատերերը։",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Պատասխաններ"
+        "title": "Պատասխաններ",
+        "properties": [
+          {
+            "title": "Ճիշտ",
+            "description": "Արդյոք այս պատասխանը ճիշտ է։",
+            "property": "correct"
+          },
+          {
+            "title": "Պատասխան",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Ծալվող",
-        "description": "Ցույց տվեք այս հարցը որպես բացվող և փակվող տող։ Մեկը բացելիս մոտակա մյուս ծալվող հարցերը փակվում են։"
+        "description": "Ցույց տվեք այս հարցը որպես բացվող և փակվող տող։ Մեկը բացելիս մոտակա մյուս ծալվող հարցերը փակվում են։",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Սկսել ծալված",
-        "description": "Ծալվող լինելու դեպքում սկսվում է որպես փակ տող, որը ցույց է տալիս միայն հարցը և դրա կարգավիճակը։"
+        "description": "Ծալվող լինելու դեպքում սկսվում է որպես փակ տող, որը ցույց է տալիս միայն հարցը և դրա կարգավիճակը։",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Գնահատման ձևաչափ",
-        "description": "OER Schema՝ այս գնահատման ձևաչափը (օր.՝ միավորներ, տառ, տոկոս, ավարտվածություն)։"
+        "description": "OER Schema՝ այս գնահատման ձևաչափը (օր.՝ միավորներ, տառ, տոկոս, ավարտվածություն)։",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Ուսումնական նպատակ",
-        "description": "OER Schema՝ այս գնահատման հետ կապված ուսումնական նպատակը։"
+        "description": "OER Schema՝ այս գնահատման հետ կապված ուսումնական նպատակը։",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Թեստի անվանում",
-        "description": "Թեստի անվանում, որն օգտագործվում է վերլուծական համակարգերում xAPI նույնականացման համար։"
+        "description": "Թեստի անվանում, որն օգտագործվում է վերլուծական համակարգերում xAPI նույնականացման համար։",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Դասընթաց",
-        "description": "OER Schema՝ դասընթացը, որի համար նախատեսված է այս գնահատումը։"
+        "description": "OER Schema՝ դասընթացը, որի համար նախատեսված է այս գնահատումը։",
+        "property": "forCourse"
       }
     ]
   }

@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Gosa galmee",
         "description": "Barataan akkamitti akka jiru akkamitti gabaasa. Lamaanuu sikeelii 0 hanga 4 fayyadamu (qabxii: F=0, D=1, C=2, B=3, A=4; miira: baay'ee gad aanaa=0 hanga baay'ee gaarii=4).",
         "options": {
           "grade": "Qabxii mallattoo",
           "mood": "Miira"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Gaaffii",
-        "description": "Gaaffii barataaf. Gosa galmee sanaaf kan durtii fayyadamuuf duwwaa dhiisi."
+        "description": "Gaaffii barataaf. Gosa galmee sanaaf kan durtii fayyadamuuf duwwaa dhiisi.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Gorsawwan",
-        "description": "Yaada deebii garaagaraaf agarsiifamu. Daangaan jalqabaa wal simu ni fayyadama."
+        "description": "Yaada deebii garaagaraaf agarsiifamu. Daangaan jalqabaa wal simu ni fayyadama.",
+        "properties": [
+          {
+            "title": "Gatii xiqqaa",
+            "description": "Deebii gadi aanaa (0 hanga 4) yaadachiisni kun ilaallatu. Daangaan gadii yoo hin jirre duwwaa dhiisi.",
+            "property": "minValue"
+          },
+          {
+            "title": "Gatii guddaa",
+            "description": "Deebii ol aanaa (0 hanga 4) yaadachiisni kun ilaallatu. Daangaan gubbaa yoo hin jirre duwwaa dhiisi.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Yaadachiisa",
+            "description": "Duub deebii ykn yaada barataatti agarsiifamu.",
+            "property": "nudge"
+          },
+          {
+            "title": "Hidhoo",
+            "description": "Fuula irra deebiin ilaalamu, filannoo, kan akka node/15 ykn URL guutuu.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

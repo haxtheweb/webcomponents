@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "مشن جو عنوان"
+        "title": "مشن جو عنوان",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "مشن",
-        "description": "شروعاتي اسڪرين تي پرامپٽ."
+        "description": "شروعاتي اسڪرين تي پرامپٽ.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "تصور",
-        "description": "سٺا پڪڙجن ٿا، خراب مٿان ٽپجي ٿو."
+        "description": "سٺا پڪڙجن ٿا، خراب مٿان ٽپجي ٿو.",
+        "properties": [
+          {
+            "title": "نالو",
+            "property": "label"
+          },
+          {
+            "title": "سٺو يا خراب",
+            "options": {
+              "good": "سٺو",
+              "bad": "خراب"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "اهو سٺو يا خراب ڇو آهي",
+            "description": "جڏهن ڪردار ان سان ملي ۽ ٻيهر خلاصي ۾ ڏيکاريو وڃي ٿو.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "ڊوڙ جو ڊگهائي سيڪنڊن ۾",
-        "description": "عام رفتار تي ڊوڙ تقريبن ڪيتري وقت هلندي."
+        "description": "عام رفتار تي ڊوڙ تقريبن ڪيتري وقت هلندي.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "راند کانپوءِ",
-        "description": "اختياري. ختم ٿيڻ واري پينل تي پرامپٽ نقل ڪرڻ واري دٻي جي جاءِ تي پنهنجو مواد رکي ٿو، جهڙوڪ ايندڙ قدم يا لنڪ."
+        "description": "اختياري. ختم ٿيڻ واري پينل تي پرامپٽ نقل ڪرڻ واري دٻي جي جاءِ تي پنهنجو مواد رکي ٿو، جهڙوڪ ايندڙ قدم يا لنڪ.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "راند کانپوءِ اضافي بٽڻ",
-        "description": "اختياري. ختم ٿيڻ واري پينل تي ٻيهر کيڏو جي ڀرسان ڏيکاريل بٽڻ يا لنڪ."
+        "description": "اختياري. ختم ٿيڻ واري پينل تي ٻيهر کيڏو جي ڀرسان ڏيکاريل بٽڻ يا لنڪ.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "ڪردار جو سيڊ",
-        "description": "ڪو به متن. ساڳيو سيڊ هميشه ساڳيو ڪردار ٺاهي ٿو. هي اهو ئي سيڊ آهي جيڪو HAX اواتار استعمال ڪري ٿو."
+        "description": "ڪو به متن. ساڳيو سيڊ هميشه ساڳيو ڪردار ٺاهي ٿو. هي اهو ئي سيڊ آهي جيڪو HAX اواتار استعمال ڪري ٿو.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "سائن ان ٿيل شخص جو ڪردار استعمال ڪريو",
-        "description": "جڏهن ڪو HAX ۾ سائن ان هجي ٿو، ڪردار سندس پنهنجي اواتار جهڙو لڳندو آهي. ٻيا سڀ مٿيون سيڊ ڏسندا آهن."
+        "description": "جڏهن ڪو HAX ۾ سائن ان هجي ٿو، ڪردار سندس پنهنجي اواتار جهڙو لڳندو آهي. ٻيا سڀ مٿيون سيڊ ڏسندا آهن.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "ڪردار جي ٽوپي",
         "options": {
           "none": "ڪا به نه",
@@ -62,40 +80,41 @@
           "party": "پارٽي",
           "pirate": "قزاق",
           "watermelon": "تربوز"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "پاس ٿيڻ جو اسڪور",
-        "description": "0 کان 1 تائين هڪ انگ. مڪمل ٿيل ترقي جي واقعي سان ڪاميابيءَ جي حد طور موڪليو ويندو آهي."
+        "description": "0 کان 1 تائين هڪ انگ. مڪمل ٿيل ترقي جي واقعي سان ڪاميابيءَ جي حد طور موڪليو ويندو آهي.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "ختم ٿيڻ جو عنوان"
+        "title": "ختم ٿيڻ جو عنوان",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "ختم ٿيڻ جو پيغام"
+        "title": "ختم ٿيڻ جو پيغام",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "پرامپٽ مٿان لڪير"
+        "title": "پرامپٽ مٿان لڪير",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "نقل ڪرڻ لاءِ پرامپٽ"
+        "title": "نقل ڪرڻ لاءِ پرامپٽ",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "راند جو نالو",
-        "description": "هن راند کي ترقي جي واقعن ۽ OER Schema مارڪ اپ ۾ نالو ڏئي ٿو."
+        "description": "هن راند کي ترقي جي واقعن ۽ OER Schema مارڪ اپ ۾ نالو ڏئي ٿو.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "راند جي ID",
-        "description": "اختياري. ترقي جي واقعن ۾ هن راند کي صفحي جي ٻين رانديون کان الڳ ڪري ٿو."
+        "description": "اختياري. ترقي جي واقعن ۾ هن راند کي صفحي جي ٻين رانديون کان الڳ ڪري ٿو.",
+        "property": "gameId"
       }
     ]
   }

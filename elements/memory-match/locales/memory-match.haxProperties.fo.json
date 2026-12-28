@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Heiti",
-        "description": "Uppgávan víst í høvdinum, til dømis: Para hugtakið við uppgávu síni."
+        "description": "Uppgávan víst í høvdinum, til dømis: Para hugtakið við uppgávu síni.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pør",
-        "description": "Hvørt par er tvey kort, sum hoyra saman, vanliga eitt hugtak og týdningur tess. Ein síða krevur tekst, mynd ella bæði."
+        "description": "Hvørt par er tvey kort, sum hoyra saman, vanliga eitt hugtak og týdningur tess. Ein síða krevur tekst, mynd ella bæði.",
+        "properties": [
+          {
+            "title": "Tekstur á fyrsta korti",
+            "description": "Til dømis hugtakið.",
+            "property": "a"
+          },
+          {
+            "title": "Mynd á fyrsta korti",
+            "description": "Valfrí lítil mynd.",
+            "property": "aImage"
+          },
+          {
+            "title": "Lýsing av myndini á fyrsta korti",
+            "description": "Alternativur tekstur til myndina. Neyðugur, tá kortið hevur ongan tekst.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Tekstur á øðrum korti",
+            "description": "Til dømis týdningurin.",
+            "property": "b"
+          },
+          {
+            "title": "Mynd á øðrum korti",
+            "description": "Valfrí lítil mynd.",
+            "property": "bImage"
+          },
+          {
+            "title": "Lýsing av myndini á øðrum korti",
+            "description": "Alternativur tekstur til myndina. Neyðugur, tá kortið hevur ongan tekst.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Áherðslulitur",
-        "description": "Valfríur litur til høvuðsmerkið, bakið á kortunum og knøttin."
+        "description": "Valfríur litur til høvuðsmerkið, bakið á kortunum og knøttin.",
+        "property": "accentColor"
       }
     ]
   }

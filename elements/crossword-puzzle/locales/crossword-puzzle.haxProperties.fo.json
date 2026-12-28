@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Heiti",
-        "description": "Heitið ella spurningurin víst omanfyri krossorðagátuna."
+        "description": "Heitið ella spurningurin víst omanfyri krossorðagátuna.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Orð",
-        "description": "Hvørt orð og vísbending tess. Netið verður gjørt úr hesum listanum: longsta orðið verður sett fyrst, og hini krossa tað á felags bókstavum."
+        "description": "Hvørt orð og vísbending tess. Netið verður gjørt úr hesum listanum: longsta orðið verður sett fyrst, og hini krossa tað á felags bókstavum.",
+        "properties": [
+          {
+            "title": "Orð",
+            "description": "Svarið. Millumrúm og teknseting verða ikki tikin við í talvuna.",
+            "property": "label"
+          },
+          {
+            "title": "Leiðbending",
+            "description": "Tað, næmingar lesa fyri at finna orðið.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Royndir",
-        "description": "Hvussu nógvar ferðir ein lesandi kann kanna. 0 merkir óavmarkað."
+        "description": "Hvussu nógvar ferðir ein lesandi kann kanna. 0 merkir óavmarkað.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Áherðslulitur",
-        "description": "Valfríur litur til høvuðsmerkið, virkna orðið og gerðarknøttarnar."
+        "description": "Valfríur litur til høvuðsmerkið, virkna orðið og gerðarknøttarnar.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Kann leggjast saman",
-        "description": "Vís hesa krossorðagátuna sum eina røð, ið letst upp og aftur. At lata eina upp letur hinar samanleggjandi spurningarnar við síðuna av aftur."
+        "description": "Vís hesa krossorðagátuna sum eina røð, ið letst upp og aftur. At lata eina upp letur hinar samanleggjandi spurningarnar við síðuna av aftur.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Byrja samanlagt",
-        "description": "Tá ið hon kann leggjast saman, byrja sum ein afturlatin røð, ið bert vísir heitið og støðuna."
+        "description": "Tá ið hon kann leggjast saman, byrja sum ein afturlatin røð, ið bert vísir heitið og støðuna.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Metingarsnið",
-        "description": "OER Schema: metingarsnið fyri hesa meting (t.d. stig, bókstavur, prosent, liðugt)."
+        "description": "OER Schema: metingarsnið fyri hesa meting (t.d. stig, bókstavur, prosent, liðugt).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lærumál",
-        "description": "OER Schema: lærumál, sum hoyrir til hesa meting."
+        "description": "OER Schema: lærumál, sum hoyrir til hesa meting.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navn á spurnarkappingini",
-        "description": "Navn á spurnarkapping, brúkt til xAPI-eyðmerking í greiningarkervum."
+        "description": "Navn á spurnarkapping, brúkt til xAPI-eyðmerking í greiningarkervum.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Skeið",
-        "description": "OER Schema: skeiðið, sum henda metingin er ætlað til."
+        "description": "OER Schema: skeiðið, sum henda metingin er ætlað til.",
+        "property": "forCourse"
       }
     ]
   }

@@ -1,0 +1,15 @@
+{
+  "gizmo": {
+    "title": "Ressenyes del negoci",
+    "description": "El que han dit els clients, en paral·lel, amb un enllaç a totes les teves ressenyes. Segueix el bloc de dades del negoci."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Encapçalament",
+        "description": "Es mostra sobre les ressenyes.",
+        "property": "heading"
+      }
+    ]
+  }
+}

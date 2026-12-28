@@ -138,5 +138,7 @@
   "undoAction": "Võta tagasi: {action}",
   "undone": "Tagasi võetud: {action}",
   "unlockedPage": "{title} lukust avatud",
-  "withSubpages": "koos {count} alamlehega"
+  "withSubpages": "koos {count} alamlehega",
+  "pageCountOne": "1 leht",
+  "unpublished": "Avaldamata"
 }

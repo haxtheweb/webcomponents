@@ -6,5 +6,7 @@
   "exitFullScreen": "Ji dîmenê tevahî derkeve",
   "notSupported": "Xuya ye geroka te ji bo nîşandana pelên PDF nehatiye mîhengkirin. Tiştek nine, tenê",
   "notSupportedLink": "ji bo daxistina pelê PDF li vir bikirtîne.",
-  "download": "Daxe"
+  "download": "Daxe",
+  "opensOutside": "Ev PDF li rûpela xwe vedibe.",
+  "openPdf": "PDF-ê veke"
 }

@@ -6,78 +6,110 @@
   "settings": {
     "configure": [
       {
-        "property": "src",
         "title": "Íomhá",
-        "description": "An íomhá a gcuireann foghlaimeoirí lipéid uirthi."
+        "description": "An íomhá a gcuireann foghlaimeoirí lipéid uirthi.",
+        "property": "src"
       },
       {
-        "property": "alt",
         "title": "Téacs malartach",
-        "description": "Déanann sé cur síos ar an íomhá do dhaoine nach féidir leo í a fheiceáil. Ná sceith cá dtéann na lipéid."
+        "description": "Déanann sé cur síos ar an íomhá do dhaoine nach féidir leo í a fheiceáil. Ná sceith cá dtéann na lipéid.",
+        "property": "alt"
       },
       {
-        "property": "mediaTitle",
         "title": "Teideal na híomhá",
-        "description": "Teideal gearr infheicthe don íomhá, taispeánta os a cionn."
+        "description": "Teideal gearr infheicthe don íomhá, taispeánta os a cionn.",
+        "property": "mediaTitle"
       },
       {
-        "property": "question",
         "title": "Ceist",
-        "description": "An rud a iarrtar ar fhoghlaimeoirí a dhéanamh leis na lipéid."
+        "description": "An rud a iarrtar ar fhoghlaimeoirí a dhéanamh leis na lipéid.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Lipéid agus criosanna",
-        "description": "Is lipéad gach mír is féidir le foghlaimeoirí a chur. Tabhair ainm crios do lipéad chun a chrios a chur ar an íomhá; is lipéad breise nach mbaineann áit ar bith é lipéad gan ainm crios. Is céatadáin den íomhá iad uimhreacha na gcriosanna."
+        "description": "Is lipéad gach mír is féidir le foghlaimeoirí a chur. Tabhair ainm crios do lipéad chun a chrios a chur ar an íomhá; is lipéad breise nach mbaineann áit ar bith é lipéad gan ainm crios. Is céatadáin den íomhá iad uimhreacha na gcriosanna.",
+        "properties": [
+          {
+            "title": "Lipéad",
+            "description": "An téacs a chuireann foghlaimeoirí ina áit.",
+            "property": "label"
+          },
+          {
+            "title": "Ainm an chreasa",
+            "description": "An t-ainm a thugann léitheoirí scáileáin ar chrios an lipéid seo, amhail Banda barr. Déan cur síos ar an áit a bhfuil sé, ní ar a dtéann ann. Fág folamh le haghaidh lipéad breise.",
+            "property": "zone"
+          },
+          {
+            "title": "Ar chlé (%)",
+            "description": "Fad an chreasa ó imeall clé na híomhá.",
+            "property": "x"
+          },
+          {
+            "title": "Barr (%)",
+            "description": "Fad an chreasa ó imeall uachtair na híomhá.",
+            "property": "y"
+          },
+          {
+            "title": "Leithead (%)",
+            "description": "Leithead an chreasa.",
+            "property": "width"
+          },
+          {
+            "title": "Airde (%)",
+            "description": "Airde an chreasa.",
+            "property": "height"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "caption",
         "title": "Fotheideal",
-        "description": "Fotheideal roghnach a thaispeántar faoin íomhá."
+        "description": "Fotheideal roghnach a thaispeántar faoin íomhá.",
+        "slot": "caption"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Iarrachtaí",
-        "description": "Cé mhéad uair is féidir le foghlaimeoir seiceáil. Ciallaíonn 0 gan teorainn."
+        "description": "Cé mhéad uair is féidir le foghlaimeoir seiceáil. Ciallaíonn 0 gan teorainn.",
+        "property": "maxAttempts"
       },
       {
-        "property": "randomize",
         "title": "Suaith na lipéid",
-        "description": "Taispeáin na lipéid in ord difriúil ar gach cuairt."
+        "description": "Taispeáin na lipéid in ord difriúil ar gach cuairt.",
+        "property": "randomize"
       },
       {
-        "property": "collapsible",
         "title": "In-laghdaithe",
-        "description": "Taispeáin an cheist seo mar ró a osclaíonn agus a dhúnann. Dúnann oscailt ceann amháin na ceisteanna in-laghdaithe eile in aice leis."
+        "description": "Taispeáin an cheist seo mar ró a osclaíonn agus a dhúnann. Dúnann oscailt ceann amháin na ceisteanna in-laghdaithe eile in aice leis.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Tosaigh laghdaithe",
-        "description": "Nuair atá sé in-laghdaithe, tosaigh mar ró dúnta nach dtaispeánann ach an cheist agus a stádas."
+        "description": "Nuair atá sé in-laghdaithe, tosaigh mar ró dúnta nach dtaispeánann ach an cheist agus a stádas.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Formáid ghrádaithe",
-        "description": "OER Schema: formáid ghrádaithe don mheasúnú seo (m.sh. pointí, litir, céatadán, críochnú)."
+        "description": "OER Schema: formáid ghrádaithe don mheasúnú seo (m.sh. pointí, litir, céatadán, críochnú).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cuspóir foghlama",
-        "description": "OER Schema: cuspóir foghlama a bhaineann leis an measúnú seo."
+        "description": "OER Schema: cuspóir foghlama a bhaineann leis an measúnú seo.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Ainm an tráth na gceist",
-        "description": "Ainm an tráth na gceist a úsáidtear le haghaidh aitheantais xAPI i gcórais anailísíochta."
+        "description": "Ainm an tráth na gceist a úsáidtear le haghaidh aitheantais xAPI i gcórais anailísíochta.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cúrsa",
-        "description": "OER Schema: an cúrsa a bhfuil an measúnú seo beartaithe dó."
+        "description": "OER Schema: an cúrsa a bhfuil an measúnú seo beartaithe dó.",
+        "property": "forCourse"
       }
     ]
   }

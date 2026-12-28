@@ -56,8 +56,19 @@
   "folderFlagged": "확인",
   "folderFlaggedLabel": "이름 있는 폴더에 속하지 않은 페이지",
   "noFolders": "아직 그룹으로 묶을 페이지가 없습니다.",
-  "laterTitle": "향후 서버 측 인사이트 제공자와 함께 제공",
-  "laterHistory": "저장된 결과 및 기록",
-  "laterSchedule": "예약된 재검사",
-  "laterCli": "명령줄에서 같은 보고서"
+  "laterTitle": "나중",
+  "laterHistory": "지난 검사",
+  "laterSchedule": "자동 재검사",
+  "laterCli": "명령줄에서 같은 보고서",
+  "needsServer": "서버 필요",
+  "pastScans": "지난 검사",
+  "pastScansHint": "하루에 한 번 하는 전체 사이트 검사의 합계",
+  "measureScore": "사이트 상태",
+  "measureFix": "페이지 점검: 수정 필요",
+  "rescanLabel": "다시 검사",
+  "rescanHelp": "누군가 이 사이트를 편집하려고 열었을 때 마지막 검사가 이만큼 지났으면 백그라운드에서 실행됩니다.",
+  "rescanOff": "요청할 때만",
+  "rescanDay": "하루 후",
+  "rescanWeek": "일주일 후",
+  "rescanMonth": "30일 후"
 }

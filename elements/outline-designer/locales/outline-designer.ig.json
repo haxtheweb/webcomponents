@@ -138,5 +138,7 @@
   "undoAction": "Mezie: {action}",
   "undone": "E mezigharịrị: {action}",
   "unlockedPage": "E kpọghere {title}",
-  "withSubpages": "ya na ibe nwa {count}"
+  "withSubpages": "ya na ibe nwa {count}",
+  "pageCountOne": "Ibe 1",
+  "unpublished": "Ebipụtaghị"
 }

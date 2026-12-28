@@ -59,5 +59,13 @@
   "titleGeneric": "Bendrinis",
   "titleOk": "Atrodo gerai",
   "filesList": "Svetainės failų sąrašas",
-  "inFilesList": "Svetainės failų sąraše"
+  "inFilesList": "Svetainės failų sąraše",
+  "rebuilding": "Atkuriama…",
+  "rebuildDone": "Atkurta. Pakeista puslapių: {n}.",
+  "rebuildDoneOne": "Atkurta. Pakeistas 1 puslapis.",
+  "rebuildSame": "Kiekvieno puslapio sąrašas jau buvo teisingas.",
+  "rebuildFailed": "Nepavyko atkurti rodyklės.",
+  "minutesNote": "{n} iš {total} YouTube vaizdo įrašų",
+  "minutesNotAsked": "YouTube vaizdo įrašų dar neieškota",
+  "noYoutube": "Nėra YouTube vaizdo įrašų, kurių ieškoti"
 }

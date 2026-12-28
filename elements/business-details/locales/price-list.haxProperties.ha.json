@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Jerin farashi",
+    "description": "Abubuwa da kuɗinsu, an tsara su kamar menu da aka buga."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Kanun labari",
+        "description": "Sunan wannan ɓangaren jerin, kamar Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Layin ƙarƙashin kanun labari",
+        "description": "Wani abu da yake gaskiya ga duk abin da ke ciki, kamar Duk pizza inci 14 ne.",
+        "property": "intro"
+      },
+      {
+        "title": "Ginshiƙai",
+        "description": "Ginshiƙai biyu a manyan allo.",
+        "options": {
+          "1": "Ɗaya",
+          "2": "Biyu"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

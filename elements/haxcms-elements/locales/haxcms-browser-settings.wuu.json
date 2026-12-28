@@ -87,5 +87,11 @@
   "value_default": "默认",
   "value_roomy": "宽敞",
   "value_html": "HTML",
-  "value_markdown": "Markdown"
+  "value_markdown": "Markdown",
+  "pref_app_hax_attention_hidden": "侬关脱个通知",
+  "pref_hax_language": "工作台语言",
+  "pref_reading_bionic": "词头加粗",
+  "pref_reading_voice": "朗读个声音",
+  "pref_reading_autoNext": "接牢读下一页",
+  "pref_hax_upload_field_folders": "上趟上传用个文件夹"
 }

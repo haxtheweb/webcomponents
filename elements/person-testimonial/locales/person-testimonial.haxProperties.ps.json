@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "انځور",
-        "description": "شاهدۍ ته انځور ورزیات کړئ."
+        "description": "شاهدۍ ته انځور ورزیات کړئ.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "بشپړ نوم",
-        "description": "د هغه کس نوم چې شاهدي ورکوي."
+        "description": "د هغه کس نوم چې شاهدي ورکوي.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "منصب یا دنده",
-        "description": "د کس منصب یا دنده."
+        "description": "د کس منصب یا دنده.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "اقتباس",
-        "description": "د شاهدۍ د لیکوال اقتباس."
+        "description": "د شاهدۍ د لیکوال اقتباس.",
+        "slot": ""
+      },
+      {
+        "title": "ستوري",
+        "description": "هغه ستوري چې شخص ورکړي، له ۱ تر ۵. د هېڅ لپاره یې خالي پرېږدئ.",
+        "property": "rating"
+      },
+      {
+        "title": "له کومه راغلی",
+        "description": "هغه سایټ یا ورځپاڼه چې نقل قول ترې دی.",
+        "property": "source"
+      },
+      {
+        "title": "اصلي ته لینک",
+        "description": "د نقل قول پته چې لومړی ځل هلته خپور شوی.",
+        "property": "link"
       }
     ]
   }

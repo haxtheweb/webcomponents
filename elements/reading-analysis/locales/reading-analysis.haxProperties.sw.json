@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Swali",
-        "description": "Kile wanafunzi wanachoombwa kupata katika usomaji."
+        "description": "Kile wanafunzi wanachoombwa kupata katika usomaji.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Shughuli",
         "description": "Weka bendera kwenye ushahidi: wanafunzi huweka kila bendera kando ya ushahidi wake. Chagua kimoja: wanafunzi huchagua kifungu kimoja kinachojibu swali vizuri zaidi.",
         "options": {
           "flag": "Weka alama kwenye ushahidi",
           "one": "Chagua moja"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Wanafunzi huchagua",
         "description": "Kile mwanafunzi anachoelekeza katika usomaji. Picha zinaweza kuchaguliwa kila wakati.",
         "options": {
           "sentence": "Sentensi",
           "paragraph": "Aya",
           "figure": "Picha na michoro pekee"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Bendera",
-        "description": "Lebo ambazo wanafunzi huweka. Tumia Weka alama kwenye majibu katika menyu ya kizuizi kuchagua mahali kila moja inapostahili."
+        "description": "Lebo ambazo wanafunzi huweka. Tumia Weka alama kwenye majibu katika menyu ya kizuizi kuchagua mahali kila moja inapostahili.",
+        "properties": [
+          {
+            "title": "Bendera",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Usomaji",
-        "description": "Usomaji ambao wanafunzi hufanyia kazi. HTML yoyote: vichwa, aya, orodha na picha."
+        "description": "Usomaji ambao wanafunzi hufanyia kazi. HTML yoyote: vichwa, aya, orodha na picha.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Majaribio",
-        "description": "Mara ngapi mwanafunzi anaweza kukagua. 0 inamaanisha bila kikomo."
+        "description": "Mara ngapi mwanafunzi anaweza kukagua. 0 inamaanisha bila kikomo.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Inayokunjika",
-        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika yaliyo kando yake."
+        "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika yaliyo kando yake.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Anza ikiwa imekunjwa",
-        "description": "Inapokunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee."
+        "description": "Inapokunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Muundo wa kupanga alama",
-        "description": "OER Schema: muundo wa kupanga alama wa tathmini hii (k.m. pointi, herufi, asilimia, ukamilishaji)."
+        "description": "OER Schema: muundo wa kupanga alama wa tathmini hii (k.m. pointi, herufi, asilimia, ukamilishaji).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lengo la kujifunza",
-        "description": "OER Schema: lengo la kujifunza linalohusiana na tathmini hii."
+        "description": "OER Schema: lengo la kujifunza linalohusiana na tathmini hii.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Jina la jaribio",
-        "description": "Jina la jaribio linalopitishwa kwa matumizi katika mazingira yanayoendeshwa na xAPI ili kutambulisha kipengee hiki"
+        "description": "Jina la jaribio linalopitishwa kwa matumizi katika mazingira yanayoendeshwa na xAPI ili kutambulisha kipengee hiki",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kozi",
-        "description": "OER Schema: kozi ambayo tathmini hii imekusudiwa."
+        "description": "OER Schema: kozi ambayo tathmini hii imekusudiwa.",
+        "property": "forCourse"
       }
     ]
   }

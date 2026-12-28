@@ -59,8 +59,20 @@
   "showFewer": "Kêmtir nîşan bide",
   "comingSoon": "Di demeke nêzîk de",
   "thresholds": "Sînor",
-  "thresholdsTitle": "Sînor niha sabit in.",
+  "thresholdsTitle": "Çi pir dirêj, pir zirav an pir kevn tê hesibandin",
   "thresholdsInUse": "Dîwarekî nivîsê zêdetirî {perHeading} paragraf ji bo her sernivîsê heye; rûpeleke dirêj {longPage} an zêdetir paragraf heye; rûpeleke tenik di bin {thinWords} peyvan de ye.",
   "thresholdsBody": "Ew ê ji bo her malperê bên mîhengkirin.",
-  "noWeeks": "Tu beş wek hefte nehatine binavkirin."
+  "noWeeks": "Tu beş wek hefte nehatine binavkirin.",
+  "needsServer": "Pêdiviya wê bi serverê heye",
+  "changeThresholds": "Biguherîne",
+  "perHeadingLabel": "Paragraf li her sernavî",
+  "perHeadingHelp": "Ji vê zêdetir dîwarekî nivîsê ye",
+  "longPageLabel": "Paragraf li rûpeleke dirêj",
+  "longPageHelp": "Ev qas an zêdetir",
+  "thinLabel": "Peyv li rûpeleke zirav",
+  "thinHelp": "Ji vê kêmtir",
+  "oldLabel": "Sal heta ku rûpel kevn bibe",
+  "oldHelp": "Di Nûbûnê de tê bikaranîn",
+  "veryOldLabel": "Sal heta ku rûpel pir kevn bibe",
+  "veryOldHelp": "Ne berî kevnbûnê"
 }

@@ -8,5 +8,18 @@
   "search": "খুঁজুন",
   "toggleDarkMode": "ডার্ক মোড টগল করুন",
   "pageNavigation": "পাতা নেভিগেশন",
-  "lastUpdated": "সর্বশেষ আপডেট"
+  "lastUpdated": "সর্বশেষ আপডেট",
+  "viewFullPhoto": "পুরো ছবি দেখুন",
+  "moreFrom": "{title} থেকে আরও",
+  "filterLinks": "লিংক ফিল্টার করুন",
+  "noMatches": "কোনো লিংক মেলেনি।",
+  "slideLeft": "আগের স্লাইড",
+  "slideRight": "পরের স্লাইড",
+  "slideUp": "এক স্তর উপরে",
+  "slideDown": "এক স্তর নিচে",
+  "slideCount": "স্লাইড {at} / {of}",
+  "linkedFrom": "যেখান থেকে লিংক করা",
+  "linksTo": "যেখানে লিংক করে",
+  "noLinks": "এখনও কিছু নেই।",
+  "connections": "সংযোগ"
 }

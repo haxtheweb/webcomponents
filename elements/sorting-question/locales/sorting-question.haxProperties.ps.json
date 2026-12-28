@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "پوښتنه",
-        "description": "د پوښتنې سرلیک."
+        "description": "د پوښتنې سرلیک.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "ترتیب",
         "description": "لیست: ځوابونه په قطارونو کې یو پر بل. انځوریز کارتونه: د کارتونو یو قطار چې بلې کرښې ته اوړي، هر یو د خپل انځور او د مخکې / وروسته خوځولو تڼیو سره.",
         "options": {
           "": "لیست",
           "cards": "انځوریز کارتونه"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "ځوابونه",
-        "description": "د ځوابونو ترتیب سم ترتیب ټاکي."
+        "description": "د ځوابونو ترتیب سم ترتیب ټاکي.",
+        "properties": [
+          {
+            "title": "ځواب",
+            "property": "label"
+          },
+          {
+            "title": "انځور",
+            "description": "هغه انځور چې له دې ځواب سره ښودل کېږي.",
+            "property": "image"
+          },
+          {
+            "title": "د انځور alt متن",
+            "description": "د انځور لپاره بدیل متن.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "د ټولیدو وړ",
-        "description": "دا پوښتنه د داسې قطار په توګه وښایاست چې خلاصیږي او بندیږي. یو خلاصول د هغه ترڅنګ نورې د ټولیدو وړ پوښتنې بندوي."
+        "description": "دا پوښتنه د داسې قطار په توګه وښایاست چې خلاصیږي او بندیږي. یو خلاصول د هغه ترڅنګ نورې د ټولیدو وړ پوښتنې بندوي.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "ټول شوی پیل کړئ",
-        "description": "کله چې د ټولیدو وړ وي، د بند قطار په توګه پیل کړئ چې یوازې پوښتنه او د هغې حالت ښیي."
+        "description": "کله چې د ټولیدو وړ وي، د بند قطار په توګه پیل کړئ چې یوازې پوښتنه او د هغې حالت ښیي.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "د نمرو بڼه",
-        "description": "OER Schema: د دې ارزونې د نمرو بڼه (لکه نمرې، توری، سلنه، بشپړتیا)."
+        "description": "OER Schema: د دې ارزونې د نمرو بڼه (لکه نمرې، توری، سلنه، بشپړتیا).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "د زده کړې موخه",
-        "description": "OER Schema: د دې ارزونې پورې تړلې د زده کړې موخه."
+        "description": "OER Schema: د دې ارزونې پورې تړلې د زده کړې موخه.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "د ازموینې نوم",
-        "description": "د ازموینې نوم چې د تحلیلي سیسټمونو په xAPI پېژندنه کې کارول کېږي."
+        "description": "د ازموینې نوم چې د تحلیلي سیسټمونو په xAPI پېژندنه کې کارول کېږي.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "کورس",
-        "description": "OER Schema: هغه کورس چې دا ارزونه ورته ټاکل شوې."
+        "description": "OER Schema: هغه کورس چې دا ارزونه ورته ټاکل شوې.",
+        "property": "forCourse"
       }
     ]
   }

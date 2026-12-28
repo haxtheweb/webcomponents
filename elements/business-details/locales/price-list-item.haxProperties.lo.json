@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ລາຍການໃນບັນຊີລາຄາ",
+    "description": "ສິ່ງໜຶ່ງ ແລະ ລາຄາຂອງມັນ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ຊື່",
+        "description": "ມັນເອີ້ນວ່າຫຍັງ.",
+        "property": "name"
+      },
+      {
+        "title": "ລາຄາ",
+        "description": "ຂຽນຕາມທີ່ຕ້ອງການໃຫ້ອ່ານ: $14, ເລີ່ມຕົ້ນ $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "ໝາຍເຫດ",
+        "description": "ຄຳສັ້ນໆຫຼັງຊື່, ເຊັ່ນ ມັງສະວິລັດ ຫຼື ເຜັດ.",
+        "property": "note"
+      },
+      {
+        "title": "ຂາຍໝົດແລ້ວ",
+        "description": "ຍັງຄົງຢູ່ໃນລາຍການ, ໂດຍຖືກຂີດຂ້າ.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

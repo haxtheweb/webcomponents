@@ -6,40 +6,56 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Manîfesta pêşkêşiyê",
-        "description": "Pelekî .pptx bavêje û ew bixweber dibe komeke slaytan. Ev qad li ser rêça deck.json a encam tê danîn."
+        "description": "Pelekî .pptx bavêje û ew bixweber dibe komeke slaytan. Ev qad li ser rêça deck.json a encam tê danîn.",
+        "property": "source"
       },
       {
-        "property": "narration",
         "title": "Vegotin",
-        "description": "Tiştê ku tu li ser her slaytê dibêjî tomar bike an bar bike, bi pelê binnivîsan ê WebVTT yê vebijarkî. Slaytekê ku xwe rave dike vala bihêle."
+        "description": "Tiştê ku tu li ser her slaytê dibêjî tomar bike an bar bike, bi pelê binnivîsan ê WebVTT yê vebijarkî. Slaytekê ku xwe rave dike vala bihêle.",
+        "properties": [
+          {
+            "title": "Slayt",
+            "property": "title"
+          },
+          {
+            "title": "Deng",
+            "description": "Li vir tomar bike an mp3 barke.",
+            "property": "audio"
+          },
+          {
+            "title": "Pelê binnivîsan (WebVTT)",
+            "description": "Vebijarkî: binnivîsên bi dem ji pelekî .vtt.",
+            "property": "captions"
+          }
+        ],
+        "property": "narration"
       },
       {
-        "property": "silentSeconds",
         "title": "Çirke li ser slaytên bê vegotin",
-        "description": "Dema ders tê lêdan, slaytek ku tiştek lê nehatiye tomarkirin çiqas dimîne. Heke vala bimîne 10."
+        "description": "Dema ders tê lêdan, slaytek ku tiştek lê nehatiye tomarkirin çiqas dimîne. Heke vala bimîne 10.",
+        "property": "silentSeconds"
       },
       {
-        "property": "narrationLayout",
         "title": "Rêkxistina vegotinê",
         "description": "Lêdera vegotinê li ku ye: li jêr slaytê, an li kêleka wê li ser ekranên fireh û di ekrana tije de. Fêrxwaz dikarin wê ji Rêkxistinê biguherînin.",
         "options": {
           "below": "Li jêr slaytê",
           "side": "Li kêleka slaytê"
-        }
+        },
+        "property": "narrationLayout"
       },
       {
-        "property": "deckId",
         "title": "Nasnameya destê slaytan",
-        "description": "Tenê dema rûpelek ji yek destê slaytan zêdetir digire pêwîst e, da ku girêdanên slaytan ji hev cuda bimînin"
+        "description": "Tenê dema rûpelek ji yek destê slaytan zêdetir digire pêwîst e, da ku girêdanên slaytan ji hev cuda bimînin",
+        "property": "deckId"
       }
     ],
     "advanced": [
       {
-        "property": "downloadable",
         "title": "Daxistinê destûr bide",
-        "description": "Di kontrolên lêderê de bişkokek daxistinê ji bo pelê PowerPoint ê orîjînal nîşan bide"
+        "description": "Di kontrolên lêderê de bişkokek daxistinê ji bo pelê PowerPoint ê orîjînal nîşan bide",
+        "property": "downloadable"
       }
     ]
   }

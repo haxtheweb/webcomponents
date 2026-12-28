@@ -15,5 +15,10 @@
   "discardCharacterTitle": "放弃你对角色的更改？",
   "discardCharacterMessage": "你的角色有未保存的更改。现在关闭将保持其原样。",
   "discardChanges": "放弃更改",
-  "keepEditing": "继续编辑"
+  "keepEditing": "继续编辑",
+  "language": "语言",
+  "workbenchLanguage": "工作台语言",
+  "languageHelp": "除非你在此处选择语言，否则工作台将跟随浏览器的语言。每个站点保留自己的语言，在其 SEO 设置中指定。",
+  "languageFollowing": "正在跟随浏览器的语言。",
+  "useBrowserLanguage": "使用浏览器的语言"
 }

@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "د پلټنې سرلیک"
+        "title": "د پلټنې سرلیک",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "پلټنه",
-        "description": "د پیل پر پرده پرامپټ."
+        "description": "د پیل پر پرده پرامپټ.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "مفهومونه",
-        "description": "ښه نيول کېږي، بد پرېښودل کېږي."
+        "description": "ښه نيول کېږي، بد پرېښودل کېږي.",
+        "properties": [
+          {
+            "title": "نوم",
+            "property": "label"
+          },
+          {
+            "title": "ښه که بد",
+            "options": {
+              "good": "ښه",
+              "bad": "بد"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "ولې ښه یا بد دی",
+            "description": "کله چې کرکټر ورسره مخ شي او بیا په لنډیز کې ښودل کېږي.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "د منډې اوږدوالی په ثانیو کې",
-        "description": "په نورمال سرعت د منډې د دوام نږدې موده."
+        "description": "په نورمال سرعت د منډې د دوام نږدې موده.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "د لوبې وروسته",
-        "description": "اختیاري. د پای په پینل کې د پرامپټ کاپي بکس ستاسو د خپلو منځپانګې سره بدلوي، لکه بل ګام یا لینک."
+        "description": "اختیاري. د پای په پینل کې د پرامپټ کاپي بکس ستاسو د خپلو منځپانګې سره بدلوي، لکه بل ګام یا لینک.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "د لوبې وروسته اضافي تڼۍ",
-        "description": "اختیاري. تڼۍ یا لینکونه چې د پای په پینل کې د بیا لوبه وکړئ سره ښکاري."
+        "description": "اختیاري. تڼۍ یا لینکونه چې د پای په پینل کې د بیا لوبه وکړئ سره ښکاري.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "د کرکټر تخم",
-        "description": "هر متن. ورته تخم تل ورته کرکټر جوړوي. دا همغه تخم دی چې HAX اوتار یې کاروي."
+        "description": "هر متن. ورته تخم تل ورته کرکټر جوړوي. دا همغه تخم دی چې HAX اوتار یې کاروي.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "د ننوتلي کس کرکټر وکاروئ",
-        "description": "کله چې څوک HAX ته ننوتلی وي، کرکټر د هغه د خپل اوتار په څېر ښکاري. نور ټول پورتنی تخم ګوري."
+        "description": "کله چې څوک HAX ته ننوتلی وي، کرکټر د هغه د خپل اوتار په څېر ښکاري. نور ټول پورتنی تخم ګوري.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "د کرکټر خولۍ",
         "options": {
           "none": "هیڅ",
@@ -62,40 +80,41 @@
           "party": "محفل",
           "pirate": "سمندري ډاکو",
           "watermelon": "تربوز"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "د بریالیتوب نمره",
-        "description": "له ۰ څخه تر ۱ پورې یو شمیره. د بشپړ شوي پرمختګ پېښې سره د بریا حد په توګه لېږل کېږي."
+        "description": "له ۰ څخه تر ۱ پورې یو شمیره. د بشپړ شوي پرمختګ پېښې سره د بریا حد په توګه لېږل کېږي.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "د پای سرلیک"
+        "title": "د پای سرلیک",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "د پای پیغام"
+        "title": "د پای پیغام",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "د پرامپټ پورتنۍ کرښه"
+        "title": "د پرامپټ پورتنۍ کرښه",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "د کاپي کولو پرامپټ"
+        "title": "د کاپي کولو پرامپټ",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "د لوبې نوم",
-        "description": "دا لوبه د پرمختګ پېښو او د OER Schema مارک اپ کې نومولو لپاره."
+        "description": "دا لوبه د پرمختګ پېښو او د OER Schema مارک اپ کې نومولو لپاره.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "د لوبې ID",
-        "description": "اختیاري. دا لوبه د پرمختګ په پېښو کې د پاڼې له نورو لوبو جلا کوي."
+        "description": "اختیاري. دا لوبه د پرمختګ په پېښو کې د پاڼې له نورو لوبو جلا کوي.",
+        "property": "gameId"
       }
     ]
   }

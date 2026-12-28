@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Fro",
-        "description": "Froen-Iwwerschrëft."
+        "description": "Froen-Iwwerschrëft.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Layout",
         "description": "Lëscht: Äntwerten an Zeilen openeen. Billerkaarten: eng Rei vu Kaarten, déi ëmbrécht, all eenzel mat sengem Bild a Knäppercher fir méi fréi / méi spéit ze réckelen.",
         "options": {
           "": "Lëscht",
           "cards": "Billerkaarten"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Äntwerten",
-        "description": "D'Reiefolleg vun den Äntwerten definéiert déi richteg Sequenz."
+        "description": "D'Reiefolleg vun den Äntwerten definéiert déi richteg Sequenz.",
+        "properties": [
+          {
+            "title": "Äntwert",
+            "property": "label"
+          },
+          {
+            "title": "Bild",
+            "description": "Bild, dat bei dëser Äntwert ugewise gëtt.",
+            "property": "image"
+          },
+          {
+            "title": "Alt-Text vum Bild",
+            "description": "Alternativen Text fir d'Bild.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Zesummeklappbar",
-        "description": "Weis dës Fro als Zeil, déi sech opmaacht an zougeet. Wann eng opgemaach gëtt, ginn déi aner zesummeklappbar Froen niewendrun zougemaach."
+        "description": "Weis dës Fro als Zeil, déi sech opmaacht an zougeet. Wann eng opgemaach gëtt, ginn déi aner zesummeklappbar Froen niewendrun zougemaach.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Zesummegeklappt starten",
-        "description": "Wann zesummeklappbar, fänkt et als zougemaachten Zeil un, déi nëmmen d'Fro an hire Status weist."
+        "description": "Wann zesummeklappbar, fänkt et als zougemaachten Zeil un, déi nëmmen d'Fro an hire Status weist.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bewäertungsformat",
-        "description": "OER Schema: Bewäertungsformat fir dës Bewäertung (z. B. Punkten, Buschtaf, Prozent, Ofschloss)."
+        "description": "OER Schema: Bewäertungsformat fir dës Bewäertung (z. B. Punkten, Buschtaf, Prozent, Ofschloss).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Léierzil",
-        "description": "OER Schema: Léierzil, dat mat dëser Bewäertung verbonnen ass."
+        "description": "OER Schema: Léierzil, dat mat dëser Bewäertung verbonnen ass.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Numm vum Quiz",
-        "description": "Quiznumm fir d'xAPI-Identifikatioun an Analysesystemer."
+        "description": "Quiznumm fir d'xAPI-Identifikatioun an Analysesystemer.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cours",
-        "description": "OER Schema: Cours, fir deen dës Bewäertung geduecht ass."
+        "description": "OER Schema: Cours, fir deen dës Bewäertung geduecht ass.",
+        "property": "forCourse"
       }
     ]
   }

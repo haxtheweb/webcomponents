@@ -36,5 +36,9 @@
   "close": "Yopish",
   "levelInfo": "Ma’lumot",
   "levelWarn": "Ogohlantirish",
-  "levelError": "Xato"
+  "levelError": "Xato",
+  "leaveTitle": "Saqlanmagan oʻzgarishlar bilan chiqilsinmi?",
+  "leaveText": "Bu ekranda oʻzgartirganlaringiz saqlanmadi.",
+  "stay": "Qolish",
+  "discardAndLeave": "O‘zgarishlarni bekor qilish"
 }

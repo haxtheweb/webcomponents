@@ -19,5 +19,7 @@
   "noScreen": "Ihuenyo a adịbeghị.",
   "scannedKept": "Enyochara ibe {pages} n'ihe nchọgharị gị {when}. Edebeghị akụkọ a; kaadị saịtị gị na-edebe nlele ibe ya.",
   "scannedOneKept": "Enyochara otu ibe n'ihe nchọgharị gị {when}. Edebeghị akụkọ a; kaadị saịtị gị na-edebe nlele ibe ya.",
-  "pageCheckTotals": "Nlele ibe nke ibe ndị a, nke kaadị saịtị gị na-agụ: {fix} ịdozi, {check} inyocha"
+  "pageCheckTotals": "Nlele ibe nke ibe ndị a, nke kaadị saịtị gị na-agụ: {fix} ịdozi, {check} inyocha",
+  "scannedSaved": "Enyochara ibe {pages} n'ihe nchọgharị gị {when}. Echekwara mkpokọta ya na nnyocha gara aga nke saịtị a.",
+  "scannedOneSaved": "Enyochara ibe 1 n'ihe nchọgharị gị {when}. Echekwara mkpokọta ya na nnyocha gara aga nke saịtị a."
 }

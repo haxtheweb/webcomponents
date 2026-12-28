@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Stopiodd llwytho'r wefan i lawr",
   "jobProgress": "{title}: cynnydd",
   "nothingShownHidden": "Does dim angen eich sylw ({count} wedi'u cuddio)",
-  "onlyNews": "Does dim angen eich sylw. Newydd yn Beth sy'n newydd: {count}"
+  "onlyNews": "Does dim angen eich sylw. Newydd yn Beth sy'n newydd: {count}",
+  "stalePages": "{count} tudalen heb eu cadw ers {days} diwrnod",
+  "stalePagesOne": "1 dudalen heb ei chadw ers {days} diwrnod",
+  "brokenLinks": "Mae {count} dolen allanol wedi stopio gweithio",
+  "brokenLinksOne": "Mae 1 ddolen allanol wedi stopio gweithio"
 }

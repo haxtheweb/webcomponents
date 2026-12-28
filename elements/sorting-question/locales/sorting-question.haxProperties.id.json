@@ -6,57 +6,73 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Pertanyaan",
-        "description": "Judul pertanyaan."
+        "description": "Judul pertanyaan.",
+        "property": "question"
       },
       {
-        "property": "layout",
         "title": "Tata letak",
         "description": "Daftar: jawaban ditumpuk dalam baris. Kartu gambar: deretan kartu yang berpindah ke baris berikutnya, masing-masing dengan gambarnya dan tombol pindah lebih awal / lebih akhir.",
         "options": {
           "": "Daftar",
           "cards": "Kartu gambar"
-        }
+        },
+        "property": "layout"
       },
       {
-        "property": "answers",
         "title": "Jawaban",
-        "description": "Urutan jawaban menentukan urutan yang benar."
+        "description": "Urutan jawaban menentukan urutan yang benar.",
+        "properties": [
+          {
+            "title": "Jawaban",
+            "property": "label"
+          },
+          {
+            "title": "Gambar",
+            "description": "Gambar yang ditampilkan bersama jawaban ini.",
+            "property": "image"
+          },
+          {
+            "title": "Teks alt gambar",
+            "description": "Teks alternatif untuk gambar.",
+            "property": "alt"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Dapat diciutkan",
-        "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu pertanyaan akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya."
+        "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu pertanyaan akan menutup pertanyaan lain yang dapat diciutkan di sebelahnya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Mulai dalam keadaan diciutkan",
-        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya."
+        "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format penilaian",
-        "description": "OER Schema: format penilaian untuk asesmen ini (mis. poin, huruf, persen, penyelesaian)."
+        "description": "OER Schema: format penilaian untuk asesmen ini (mis. poin, huruf, persen, penyelesaian).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Tujuan pembelajaran",
-        "description": "OER Schema: tujuan pembelajaran yang terkait dengan asesmen ini."
+        "description": "OER Schema: tujuan pembelajaran yang terkait dengan asesmen ini.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nama kuis",
-        "description": "Nama kuis yang digunakan untuk identifikasi xAPI dalam sistem analitik."
+        "description": "Nama kuis yang digunakan untuk identifikasi xAPI dalam sistem analitik.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Mata kuliah",
-        "description": "OER Schema: mata kuliah yang dituju oleh asesmen ini."
+        "description": "OER Schema: mata kuliah yang dituju oleh asesmen ini.",
+        "property": "forCourse"
       }
     ]
   }

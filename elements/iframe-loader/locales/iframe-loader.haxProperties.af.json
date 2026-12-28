@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Hulpbron-URL",
-        "description": "Adres van die webblad om in te bed."
+        "description": "Adres van die webblad om in te bed.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Hoogte",
-        "description": "Hoogte van die ingebedde bladsy."
+        "description": "Hoogte van die ingebedde bladsy.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Breedte",
-        "description": "Breedte van die ingebedde bladsy."
+        "description": "Breedte van die ingebedde bladsy.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Lab-verskafferlêer",
+        "description": "Vir ’n blaaierlab: die verskaffer se lêer, ’n adres wat op /.well-known/lab-supplier.json eindig. Gebruik dan Kontroleer die labs in die blok om een te kies. Leerders sien wat die lab benodig en begin dit self.",
+        "property": "manifest"
+      },
+      {
+        "title": "Lab",
+        "description": "Word ingevul wanneer jy ’n lab in die blok kies.",
+        "property": "lab"
+      },
+      {
+        "title": "Lab-weergawe",
+        "description": "Hou die lab by een weergawe, soos 1.2.0. Laat leeg vir sy huidige weergawe.",
+        "property": "version"
+      },
+      {
         "title": "Laat vorms toe",
-        "description": "Laat die ingebedde bladsy vorms indien."
+        "description": "Laat die ingebedde bladsy vorms indien.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Laat opspringers toe",
-        "description": "Laat die ingebedde bladsy opspringers en nuwe oortjies oopmaak."
+        "description": "Laat die ingebedde bladsy opspringers en nuwe oortjies oopmaak.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Laat dialoë toe",
-        "description": "Laat die ingebedde bladsy waarskuwing-, bevestiging- en drukdialoë wys."
+        "description": "Laat die ingebedde bladsy waarskuwing-, bevestiging- en drukdialoë wys.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Laat aflaaie toe",
-        "description": "Laat die ingebedde bladsy lêers aflaai."
+        "description": "Laat die ingebedde bladsy lêers aflaai.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Laat toepassings op hierdie rekenaar toe",
-        "description": "Laat die ingebedde bladsy vra om toepassings op die besoeker se eie rekenaar of netwerk te bereik, soos 'n plaaslike KI. Die blaaier vra die besoeker eers."
+        "description": "Laat die ingebedde bladsy vra om toepassings op die besoeker se eie rekenaar of netwerk te bereik, soos 'n plaaslike KI. Die blaaier vra die besoeker eers.",
+        "property": "localNetwork"
       }
     ]
   }

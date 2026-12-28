@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Naslov",
-        "description": "Naslov ili pitanje prikazano iznad ukrštenice."
+        "description": "Naslov ili pitanje prikazano iznad ukrštenice.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Riječi",
-        "description": "Svaka riječ i njen pojam. Mreža se generiše iz ove liste: najduža riječ se postavlja prva, a ostale je ukrštaju na zajedničkim slovima."
+        "description": "Svaka riječ i njen pojam. Mreža se generiše iz ove liste: najduža riječ se postavlja prva, a ostale je ukrštaju na zajedničkim slovima.",
+        "properties": [
+          {
+            "title": "Riječ",
+            "description": "Odgovor. Razmaci i interpunkcija se izostavljaju iz mreže.",
+            "property": "label"
+          },
+          {
+            "title": "Trag",
+            "description": "Ono što učenici čitaju da bi otkrili riječ.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Pokušaji",
-        "description": "Koliko puta učenik može provjeriti. 0 znači neograničeno."
+        "description": "Koliko puta učenik može provjeriti. 0 znači neograničeno.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Akcentna boja",
-        "description": "Opcionalna boja za oznaku u zaglavlju, aktivnu riječ i dugmad za radnje."
+        "description": "Opcionalna boja za oznaku u zaglavlju, aktivnu riječ i dugmad za radnje.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Sklopivo",
-        "description": "Prikaži ovu ukrštenicu kao red koji se otvara i zatvara. Otvaranje jednog zatvara druga sklopiva pitanja pored njega."
+        "description": "Prikaži ovu ukrštenicu kao red koji se otvara i zatvara. Otvaranje jednog zatvara druga sklopiva pitanja pored njega.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Počni sklopljeno",
-        "description": "Kad je sklopivo, počni kao zatvoreni red koji prikazuje samo naslov i status."
+        "description": "Kad je sklopivo, počni kao zatvoreni red koji prikazuje samo naslov i status.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Format ocjenjivanja",
-        "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovo, postotak, završenost)."
+        "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovo, postotak, završenost).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Cilj učenja",
-        "description": "OER Schema: cilj učenja povezan s ovom procjenom."
+        "description": "OER Schema: cilj učenja povezan s ovom procjenom.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Naziv kviza",
-        "description": "Naziv kviza koji se koristi za xAPI identifikaciju u analitičkim sistemima."
+        "description": "Naziv kviza koji se koristi za xAPI identifikaciju u analitičkim sistemima.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: kurs kojem je ova procjena namijenjena."
+        "description": "OER Schema: kurs kojem je ova procjena namijenjena.",
+        "property": "forCourse"
       }
     ]
   }

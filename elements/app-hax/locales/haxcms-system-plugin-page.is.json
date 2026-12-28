@@ -36,5 +36,9 @@
   "close": "Loka",
   "levelInfo": "Upplýsingar",
   "levelWarn": "Viðvörun",
-  "levelError": "Villa"
+  "levelError": "Villa",
+  "leaveTitle": "Fara með óvistaðar breytingar?",
+  "leaveText": "Breytingarnar sem þú gerðir á þessum skjá hafa ekki verið vistaðar.",
+  "stay": "Vera kyrr",
+  "discardAndLeave": "Henda breytingum"
 }

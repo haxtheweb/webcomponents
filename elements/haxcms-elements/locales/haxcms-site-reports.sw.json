@@ -19,5 +19,7 @@
   "noScreen": "Skrini hii bado haipatikani.",
   "scannedKept": "Kurasa {pages} zimechanganuliwa kwenye kivinjari chako {when}. Ripoti hii haihifadhiwi; kadi ya tovuti yako inahifadhi ukaguzi wake wa kurasa.",
   "scannedOneKept": "Ukurasa 1 umechanganuliwa kwenye kivinjari chako {when}. Ripoti hii haihifadhiwi; kadi ya tovuti yako inahifadhi ukaguzi wake wa kurasa.",
-  "pageCheckTotals": "Ukaguzi wa kurasa hizi, unaohesabiwa na kadi ya tovuti yako: {fix} za kurekebisha, {check} za kukagua"
+  "pageCheckTotals": "Ukaguzi wa kurasa hizi, unaohesabiwa na kadi ya tovuti yako: {fix} za kurekebisha, {check} za kukagua",
+  "scannedSaved": "Kurasa {pages} zilichanganuliwa katika kivinjari chako {when}. Majumuisho yamehifadhiwa kwenye changanuzi za awali za tovuti hii.",
+  "scannedOneSaved": "Ukurasa 1 ulichanganuliwa katika kivinjari chako {when}. Majumuisho yamehifadhiwa kwenye changanuzi za awali za tovuti hii."
 }

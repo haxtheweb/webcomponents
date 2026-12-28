@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Savol",
-        "description": "Foydalanuvchilar uchun savol. Tashlash nishonlarini belgilang, soʻng keyingi nishongacha javoblarni sanab oʻting."
+        "description": "Foydalanuvchilar uchun savol. Tashlash nishonlarini belgilang, soʻng keyingi nishongacha javoblarni sanab oʻting.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Javoblar"
+        "title": "Javoblar",
+        "properties": [
+          {
+            "title": "Nishon",
+            "property": "correct"
+          },
+          {
+            "title": "Yorliq",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Yig‘iladigan",
-        "description": "Bu savolni ochiladigan va yopiladigan qator sifatida ko‘rsating. Bittasini ochish yonidagi boshqa yig‘iladigan savollarni yopadi."
+        "description": "Bu savolni ochiladigan va yopiladigan qator sifatida ko‘rsating. Bittasini ochish yonidagi boshqa yig‘iladigan savollarni yopadi.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Yig‘ilgan holda boshlash",
-        "description": "Yig‘iladigan bo‘lsa, faqat savol va uning holatini ko‘rsatadigan yopiq qator sifatida boshlansin."
+        "description": "Yig‘iladigan bo‘lsa, faqat savol va uning holatini ko‘rsatadigan yopiq qator sifatida boshlansin.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Baholash formati",
-        "description": "OER Schema: ushbu baholash uchun baholash formati (masalan, ball, harf, foiz, bajarilganlik)."
+        "description": "OER Schema: ushbu baholash uchun baholash formati (masalan, ball, harf, foiz, bajarilganlik).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Oʻquv maqsadi",
-        "description": "OER Schema: ushbu baholash bilan bogʻliq oʻquv maqsadi."
+        "description": "OER Schema: ushbu baholash bilan bogʻliq oʻquv maqsadi.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Test nomi",
-        "description": "Analitika tizimlarida xAPI identifikatsiyasi uchun ishlatiladigan test nomi."
+        "description": "Analitika tizimlarida xAPI identifikatsiyasi uchun ishlatiladigan test nomi.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Kurs",
-        "description": "OER Schema: ushbu baholash moʻljallangan kurs."
+        "description": "OER Schema: ushbu baholash moʻljallangan kurs.",
+        "property": "forCourse"
       }
     ]
   }

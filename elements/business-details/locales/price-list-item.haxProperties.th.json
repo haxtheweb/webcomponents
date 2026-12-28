@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "รายการในรายการราคา",
+    "description": "สิ่งหนึ่งอย่างและราคา"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "ชื่อ",
+        "description": "ชื่อเรียกของสิ่งนั้น",
+        "property": "name"
+      },
+      {
+        "title": "ราคา",
+        "description": "เขียนตามที่ต้องการให้อ่าน: $14, เริ่มต้น $30, $4 / $6",
+        "property": "price"
+      },
+      {
+        "title": "หมายเหตุ",
+        "description": "คำสั้นๆ ต่อท้ายชื่อ เช่น มังสวิรัติ หรือ เผ็ด",
+        "property": "note"
+      },
+      {
+        "title": "ขายหมดแล้ว",
+        "description": "ยังคงอยู่ในรายการ โดยขีดฆ่าไว้",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

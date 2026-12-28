@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Quelle",
-        "description": "URL dieses Mediums."
+        "description": "URL dieses Mediums.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titel",
-        "description": "Unter dem Video angezeigter Titel."
+        "description": "Unter dem Video angezeigter Titel.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Posterbild",
-        "description": "URL des Posterbilds."
+        "description": "URL des Posterbilds.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Untertitel",
+        "description": "Die URL der Untertiteldatei. Um weitere Sprachen hinzuzufügen, leere dieses Feld, wähle das Video erneut aus und trage jede Datei unter „Textspuren“ ein.",
+        "property": "track"
+      },
+      {
         "title": "Textspuren",
-        "description": "Untertitel für Hörgeschädigte, Untertitel, Beschreibungen und andere Textspuren für das Video."
+        "description": "Untertitel für Hörgeschädigte, Untertitel, Beschreibungen und andere Textspuren für das Video.",
+        "properties": [
+          {
+            "title": "Spurdatei",
+            "description": "URL der Spurdatei (WebVTT-Format).",
+            "property": "src"
+          },
+          {
+            "title": "Beschriftung",
+            "description": "Bezeichnung der Spur (z. B. 'Englisch', 'Spanisch', 'Audiodeskription').",
+            "property": "label"
+          },
+          {
+            "title": "Sprachcode",
+            "description": "Zweibuchstabiger Sprachcode (z. B. 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Spurtyp",
+            "description": "Der Typ der Textspur.",
+            "options": {
+              "subtitles": "Untertitel",
+              "captions": "Untertitel",
+              "descriptions": "Beschreibungen",
+              "chapters": "Kapitel",
+              "metadata": "Metadaten"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Startzeit",
-        "description": "Video zu einer bestimmten Zeit starten (Sekunden)."
+        "description": "Video zu einer bestimmten Zeit starten (Sekunden).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Endzeit",
-        "description": "Video zu einer bestimmten Zeit beenden (Sekunden), erfordert eine Startzeit."
+        "description": "Video zu einer bestimmten Zeit beenden (Sekunden), erfordert eine Startzeit.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Lernmodus aktivieren",
-        "description": "Deaktiviert Vor- und Zurückspulen."
+        "description": "Deaktiviert Vor- und Zurückspulen.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Button „Auf YouTube öffnen“ entfernen",
-        "description": "Entfernt den Button zum Öffnen des Videos auf YouTube."
+        "description": "Entfernt den Button zum Öffnen des Videos auf YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Freigabelink einfügen?",
-        "description": "Stellt einen Link zum Teilen des Videos bereit."
+        "description": "Stellt einen Link zum Teilen des Videos bereit.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Zeitstempel ausblenden",
-        "description": "Die Zeitstempel im Transkript ausblenden."
+        "description": "Die Zeitstempel im Transkript ausblenden.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Transkript ausblenden",
-        "description": "Transkript standardmäßig ausblenden."
+        "description": "Transkript standardmäßig ausblenden.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Audiodeskriptionsspur",
-        "description": "URL zu einer Audiodeskriptionsspur (MP3-Datei), die visuelle Elemente beschreibt."
+        "description": "URL zu einer Audiodeskriptionsspur (MP3-Datei), die visuelle Elemente beschreibt.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Akzentfarbe",
-        "description": "(veraltet) Wähle die Akzentfarbe für den Player."
+        "description": "(veraltet) Wähle die Akzentfarbe für den Player.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Gibt an, ob CORS verwendet werden soll.",
         "options": {
+          "": "",
           "anonymous": "anonymous",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Wiedergabe im Hintergrund erlauben",
-        "description": "Weiter abspielen, wenn der Browser-Tab den Fokus verliert."
+        "description": "Weiter abspielen, wenn der Browser-Tab den Fokus verliert.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Dunkles Theme für das Transkript",
-        "description": "Dunkles Theme für das Transkript aktivieren."
+        "description": "Dunkles Theme für das Transkript aktivieren.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Interaktivität deaktivieren",
-        "description": "Interaktiven Modus deaktivieren, der das Transkript anklickbar macht."
+        "description": "Interaktiven Modus deaktivieren, der das Transkript anklickbar macht.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Sprache",
-        "description": "Sprache des Mediums."
+        "description": "Sprache des Mediums.",
+        "property": "lang"
       }
     ]
   }

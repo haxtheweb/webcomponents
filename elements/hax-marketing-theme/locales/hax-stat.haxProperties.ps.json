@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "هغه شمېره چې تر هغې پورې شمېرل کېږي"
+        "title": "هغه شمېره چې تر هغې پورې شمېرل کېږي",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "له شمېرې مخکې"
+        "title": "له شمېرې مخکې",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "له شمېرې وروسته"
+        "title": "له شمېرې وروسته",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "د شمېرې پر ځای کلمې"
+        "title": "د زرګونو بېلوونکی (د بېلګې په توګه کامه)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "څه شمېري"
+        "title": "د شمېرې پر ځای کلمې",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "په hax.cloud کې د کیسې پته (stories/ee450a19)"
+        "title": "څه شمېري",
+        "property": "label"
+      },
+      {
+        "title": "په hax.cloud کې د کیسې پته (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

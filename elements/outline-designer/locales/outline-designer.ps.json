@@ -138,5 +138,7 @@
   "undoAction": "بېرته کول: {action}",
   "undone": "بېرته شو: {action}",
   "unlockedPage": "د {title} قلف خلاص شو",
-  "withSubpages": "له {count} فرعي پاڼو سره"
+  "withSubpages": "له {count} فرعي پاڼو سره",
+  "pageCountOne": "۱ پاڼه",
+  "unpublished": "نه خپره شوې"
 }

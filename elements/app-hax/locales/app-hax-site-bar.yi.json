@@ -56,5 +56,7 @@
   "siteArchived": "וועבזײַטל אַרכיווירט: {title}",
   "restoreSiteTitle": "צוריקשטעלן {title}?",
   "restoreSiteMessage": "{title} קומט צוריק צו אײַערע אַקטיווע וועבזײַטלעך.",
-  "restoreSiteConfirm": "צוריקשטעלן וועבזײַטל"
+  "restoreSiteConfirm": "צוריקשטעלן וועבזײַטל",
+  "changeAddress": "בײַטן אַדרעס",
+  "siteAddressChanged": "אַדרעס געביטן: {title}"
 }

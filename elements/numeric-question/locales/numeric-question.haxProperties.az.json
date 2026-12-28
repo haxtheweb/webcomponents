@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Sual",
-        "description": "Öyrənənlərdən nə soruşulur. Dəyişənin qiymətini göstərmək üçün onun adını fiqurlu mötərizədə yazın, məsələn {d}."
+        "description": "Öyrənənlərdən nə soruşulur. Dəyişənin qiymətini göstərmək üçün onun adını fiqurlu mötərizədə yazın, məsələn {d}.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Vahid",
-        "description": "Cavab sahəsinin yanında mətn kimi göstərilir, məsələn km/saat."
+        "description": "Cavab sahəsinin yanında mətn kimi göstərilir, məsələn km/saat.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Cavab",
-        "description": "Düzgün ədəd. Cavabı düstur hesablayırsa boş saxlayın."
+        "description": "Düzgün ədəd. Cavabı düstur hesablayırsa boş saxlayın.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Düstur",
-        "description": "Cavabı dəyişənlərdən hesablayır, məsələn d / (t / 60). + - * / ^, mötərizələr, sqrt() və abs() istifadə edə bilər. Təyin edildikdə cavab əvəzinə istifadə olunur."
+        "description": "Cavabı dəyişənlərdən hesablayır, məsələn d / (t / 60). + - * / ^, mötərizələr, sqrt() və abs() istifadə edə bilər. Təyin edildikdə cavab əvəzinə istifadə olunur.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Dəyişənlər",
-        "description": "Düsturun və sualın istifadə etdiyi ədədlər. Hər biri ən kiçik və ən böyük arasında addımlarla qiymət alır."
+        "description": "Düsturun və sualın istifadə etdiyi ədədlər. Hər biri ən kiçik və ən böyük arasında addımlarla qiymət alır.",
+        "properties": [
+          {
+            "title": "Ad",
+            "description": "Hərflər, rəqəmlər və alt xətlər; hərflə başlamalıdır.",
+            "property": "name"
+          },
+          {
+            "title": "Ən kiçik",
+            "property": "min"
+          },
+          {
+            "title": "Ən böyük",
+            "property": "max"
+          },
+          {
+            "title": "Addım",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Dözümlülük",
-        "description": "Dəqiq cavabdan nə qədər uzaqlığın hələ qəbul edildiyi. 0 dəqiq və ya aşağıdakı onluq rəqəmlərə yuvarlaqlaşdırılmış deməkdir."
+        "description": "Dəqiq cavabdan nə qədər uzaqlığın hələ qəbul edildiyi. 0 dəqiq və ya aşağıdakı onluq rəqəmlərə yuvarlaqlaşdırılmış deməkdir.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Dözümlülük növü",
         "description": "Mütləq: üstəgəl və ya çıx dözümlülük. Faiz: dəqiq cavabın üstəgəl və ya çıx həmin faizi.",
         "options": {
           "absolute": "Mütləq",
           "percent": "Faiz"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Onluq rəqəmlər",
-        "description": "Öyrənənlərdən bu qədər rəqəmə yuvarlaqlaşdırmaq tələb olunur və cavab ona yuvarlaqlaşdırılmış göstərilir. Yuvarlaqlaşdırma olmaması üçün boş saxlayın."
+        "description": "Öyrənənlərdən bu qədər rəqəmə yuvarlaqlaşdırmaq tələb olunur və cavab ona yuvarlaqlaşdırılmış göstərilir. Yuvarlaqlaşdırma olmaması üçün boş saxlayın.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Cəhdlər",
-        "description": "Öyrənənin neçə dəfə yoxlaya biləcəyi. 0 limitsiz deməkdir."
+        "description": "Öyrənənin neçə dəfə yoxlaya biləcəyi. 0 limitsiz deməkdir.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Hər cəhddə yeni ədədlər",
-        "description": "Öyrənən hər dəfə yenidən cəhd etdikdə yeni dəyişən qiymətləri seç. Onlar qayıtdıqda əvvəlki cavabları göstərilmir, yalnız düz olub-olmadığı."
+        "description": "Öyrənən hər dəfə yenidən cəhd etdikdə yeni dəyişən qiymətləri seç. Onlar qayıtdıqda əvvəlki cavabları göstərilmir, yalnız düz olub-olmadığı.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Yığıla bilən",
-        "description": "Bu sualı açılıb-bağlanan sətir kimi göstər. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır."
+        "description": "Bu sualı açılıb-bağlanan sətir kimi göstər. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Yığılmış başla",
-        "description": "Yığıla bilən olduqda yalnız sualı və statusunu göstərən bağlı sətir kimi başla."
+        "description": "Yığıla bilən olduqda yalnız sualı və statusunu göstərən bağlı sətir kimi başla.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Testin adı",
-        "description": "Analitika sistemlərində xAPI identifikasiyası üçün istifadə olunan test adı."
+        "description": "Analitika sistemlərində xAPI identifikasiyası üçün istifadə olunan test adı.",
+        "property": "quizName"
       }
     ]
   }

@@ -36,5 +36,9 @@
   "close": "Vala",
   "levelInfo": "Ulwazi",
   "levelWarn": "Isexwayiso",
-  "levelError": "Iphutha"
+  "levelError": "Iphutha",
+  "leaveTitle": "Uyahamba nezinguquko ezingalondoloziwe?",
+  "leaveText": "Lokho okushintshile kulesi sikrini akulondolozwanga.",
+  "stay": "Hlala",
+  "discardAndLeave": "Lahla izinguquko"
 }

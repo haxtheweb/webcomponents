@@ -152,6 +152,8 @@
   "typeForQuickActions": "দ্রুত কাজের জন্য '/' টাইপ করুন",
   "addBlockHere": "এখানে একটি ব্লক যোগ করুন (/)",
   "leaveEditingHint": "সম্পাদনা চলছে। Tab টেক্সট ইনডেন্ট করে। সম্পাদনা এলাকা ছাড়তে Esc চাপুন, তারপর Tab।",
+  "blockAdded": "{block} যোগ করা হয়েছে",
+  "blocksAdded": "যোগ করা ব্লক: {count}",
   "uploadSuccessful": "আপলোড সফল হয়েছে!",
   "cantHandleLinkType": "দুঃখিত, HAX এখনো এই ধরনের লিংক কীভাবে সামলাতে হয় জানে না।",
   "pickHowToPresent": "এই {type} কীভাবে উপস্থাপন করবেন বেছে নিন",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "টেমপ্লেট \"{title}\" ১টি ফাইলসহ সংরক্ষিত হয়েছে ({where})",
   "templateSavedInWithFiles": "টেমপ্লেট \"{title}\" {count}টি ফাইলসহ সংরক্ষিত হয়েছে ({where})",
   "templateSavedInWithoutFiles": "টেমপ্লেট \"{title}\" সংরক্ষিত হয়েছে ({where}), কিন্তু এর ফাইলগুলো হয়নি: {message}",
-  "uploadTooLarge": "ফাইলটি {size} MB, আর এই সাইট সর্বোচ্চ {max} MB পর্যন্ত ফাইল নেয়"
+  "uploadTooLarge": "ফাইলটি {size} MB, আর এই সাইট সর্বোচ্চ {max} MB পর্যন্ত ফাইল নেয়",
+  "whatShouldHappenWithImages": "এই ছবিগুলো নিয়ে কী করা হবে?",
+  "imagesDropCancelled": "ছবিগুলো আপনার সাইটের ফাইলে আপলোড হয়েছে, কিন্তু পৃষ্ঠায় বসানো হয়নি।",
+  "noBlocksMatch": "“{text}”-এর সঙ্গে কোনো ব্লক মেলে না",
+  "blocksShown": "দেখানো ব্লক: {count}",
+  "openFolderTitle": "ফোল্ডার খুলুন",
+  "openFolder": "{name} ফোল্ডার খুলুন",
+  "folderEmpty": "এই ফোল্ডারটি খালি। এখানে আপলোড করতে উপরে ফাইল ছেড়ে দিন।",
+  "folderFiles": "{n}টি ফাইল",
+  "uploadToFolder": "ফোল্ডারে আপলোড করুন"
 }

@@ -6,77 +6,96 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Soalan",
-        "description": "Apa yang ditanya kepada pelajar. Tulis nama pemboleh ubah dalam kurungan kerinting, seperti {d}, untuk menunjukkan nilainya."
+        "description": "Apa yang ditanya kepada pelajar. Tulis nama pemboleh ubah dalam kurungan kerinting, seperti {d}, untuk menunjukkan nilainya.",
+        "property": "question"
       },
       {
-        "property": "unit",
         "title": "Unit",
-        "description": "Dipaparkan sebagai teks di sebelah medan jawapan, contohnya km/j."
+        "description": "Dipaparkan sebagai teks di sebelah medan jawapan, contohnya km/j.",
+        "property": "unit"
       },
       {
-        "property": "answer",
         "title": "Jawapan",
-        "description": "Nombor yang betul. Biarkan kosong apabila formula mengira jawapannya."
+        "description": "Nombor yang betul. Biarkan kosong apabila formula mengira jawapannya.",
+        "property": "answer"
       },
       {
-        "property": "formula",
         "title": "Formula",
-        "description": "Mengira jawapan daripada pemboleh ubah, contohnya d / (t / 60). Boleh menggunakan + - * / ^, kurungan, sqrt() dan abs(). Digunakan dan bukannya jawapan apabila ditetapkan."
+        "description": "Mengira jawapan daripada pemboleh ubah, contohnya d / (t / 60). Boleh menggunakan + - * / ^, kurungan, sqrt() dan abs(). Digunakan dan bukannya jawapan apabila ditetapkan.",
+        "property": "formula"
       },
       {
-        "property": "variables",
         "title": "Pemboleh ubah",
-        "description": "Nombor yang digunakan oleh formula dan soalan. Setiap satu mengambil nilai antara terendah dan tertingginya, mengikut langkah."
+        "description": "Nombor yang digunakan oleh formula dan soalan. Setiap satu mengambil nilai antara terendah dan tertingginya, mengikut langkah.",
+        "properties": [
+          {
+            "title": "Nama",
+            "description": "Huruf, digit dan garis bawah, bermula dengan huruf.",
+            "property": "name"
+          },
+          {
+            "title": "Terendah",
+            "property": "min"
+          },
+          {
+            "title": "Tertinggi",
+            "property": "max"
+          },
+          {
+            "title": "Langkah",
+            "property": "step"
+          }
+        ],
+        "property": "variables"
       }
     ],
     "advanced": [
       {
-        "property": "tolerance",
         "title": "Toleransi",
-        "description": "Sejauh mana daripada jawapan tepat yang masih dikira. 0 bermaksud tepat, atau dibundarkan kepada tempat perpuluhan di bawah."
+        "description": "Sejauh mana daripada jawapan tepat yang masih dikira. 0 bermaksud tepat, atau dibundarkan kepada tempat perpuluhan di bawah.",
+        "property": "tolerance"
       },
       {
-        "property": "toleranceType",
         "title": "Jenis toleransi",
         "description": "Mutlak: tambah atau tolak toleransi. Peratus: tambah atau tolak peratus itu daripada jawapan tepat.",
         "options": {
           "absolute": "Mutlak",
           "percent": "Peratus"
-        }
+        },
+        "property": "toleranceType"
       },
       {
-        "property": "decimals",
         "title": "Tempat perpuluhan",
-        "description": "Pelajar diminta membundarkan kepada sebanyak ini tempat, dan jawapan dipaparkan dibundarkan kepadanya. Biarkan kosong untuk tiada pembundaran."
+        "description": "Pelajar diminta membundarkan kepada sebanyak ini tempat, dan jawapan dipaparkan dibundarkan kepadanya. Biarkan kosong untuk tiada pembundaran.",
+        "property": "decimals"
       },
       {
-        "property": "maxAttempts",
         "title": "Cubaan",
-        "description": "Berapa kali pelajar boleh menyemak. 0 bermaksud tanpa had."
+        "description": "Berapa kali pelajar boleh menyemak. 0 bermaksud tanpa had.",
+        "property": "maxAttempts"
       },
       {
-        "property": "reroll",
         "title": "Nombor baharu pada setiap cubaan",
-        "description": "Hasilkan nilai pemboleh ubah baharu setiap kali pelajar mencuba lagi. Jawapan mereka yang terdahulu tidak dipaparkan apabila mereka kembali, hanya sama ada mereka betul."
+        "description": "Hasilkan nilai pemboleh ubah baharu setiap kali pelajar mencuba lagi. Jawapan mereka yang terdahulu tidak dipaparkan apabila mereka kembali, hanya sama ada mereka betul.",
+        "property": "reroll"
       },
       {
-        "property": "collapsible",
         "title": "Boleh dilipat",
-        "description": "Tunjukkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya."
+        "description": "Tunjukkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Mula dalam keadaan dilipat",
-        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya."
+        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya.",
+        "property": "collapsed"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Nama kuiz",
-        "description": "Nama kuiz yang digunakan untuk pengenalan xAPI dalam sistem analitik."
+        "description": "Nama kuiz yang digunakan untuk pengenalan xAPI dalam sistem analitik.",
+        "property": "quizName"
       }
     ]
   }

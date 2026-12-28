@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Taken manufa"
+        "title": "Taken manufa",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Manufa",
-        "description": "Umarnin da ke allon farawa."
+        "description": "Umarnin da ke allon farawa.",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "Ra'ayoyi",
-        "description": "Ana ɗaukar masu kyau, ana tsallake marasa kyau."
+        "description": "Ana ɗaukar masu kyau, ana tsallake marasa kyau.",
+        "properties": [
+          {
+            "title": "Suna",
+            "property": "label"
+          },
+          {
+            "title": "Nagari ko mara kyau",
+            "options": {
+              "good": "Nagari",
+              "bad": "Mara kyau"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "Dalilin da ya sa yake nagari ko mara kyau",
+            "description": "Ana nuna shi idan ɗan wasan ya haɗu da shi da kuma sake a taƙaitawa.",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "Tsawon gudu da daƙiƙa",
-        "description": "Kusan tsawon lokacin da gudun yake ɗauka da saurin da aka saba."
+        "description": "Kusan tsawon lokacin da gudun yake ɗauka da saurin da aka saba.",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "Bayan wasa",
-        "description": "Zaɓi ne. Yana maye gurbin akwatin kwafar umarni a allon ƙarshe da naka abun cikin, kamar mataki na gaba ko hanyar haɗi."
+        "description": "Zaɓi ne. Yana maye gurbin akwatin kwafar umarni a allon ƙarshe da naka abun cikin, kamar mataki na gaba ko hanyar haɗi.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Ƙarin maɓallai bayan wasa",
-        "description": "Zaɓi ne. Maɓallai ko hanyoyin haɗi da ake nunawa kusa da Sake wasa a allon ƙarshe."
+        "description": "Zaɓi ne. Maɓallai ko hanyoyin haɗi da ake nunawa kusa da Sake wasa a allon ƙarshe.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Iri na halitta",
-        "description": "Kowane rubutu. Iri ɗaya yana haifar da halitta ɗaya koyaushe. Wannan iri ɗaya ne da avatar na HAX yake amfani da shi."
+        "description": "Kowane rubutu. Iri ɗaya yana haifar da halitta ɗaya koyaushe. Wannan iri ɗaya ne da avatar na HAX yake amfani da shi.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Yi amfani da halittar mutumin da ya shiga",
-        "description": "Idan wani ya shiga HAX, halittar tana kama da avatar ɗinsa. Sauran mutane suna ganin irin da ke sama."
+        "description": "Idan wani ya shiga HAX, halittar tana kama da avatar ɗinsa. Sauran mutane suna ganin irin da ke sama.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Hular halitta",
         "options": {
           "none": "Babu",
@@ -62,40 +80,41 @@
           "party": "Biki",
           "pirate": "Ɗan fashin teku",
           "watermelon": "Kankana"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "Makin cin nasara",
-        "description": "Lamba daga 0 zuwa 1. Ana aika shi tare da abin da ya kammala ci gaba a matsayin iyakar nasara."
+        "description": "Lamba daga 0 zuwa 1. Ana aika shi tare da abin da ya kammala ci gaba a matsayin iyakar nasara.",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "Taken ƙarshe"
+        "title": "Taken ƙarshe",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Saƙon ƙarshe"
+        "title": "Saƙon ƙarshe",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "Layi a saman umarni"
+        "title": "Layi a saman umarni",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "Umarnin da za a kwafa"
+        "title": "Umarnin da za a kwafa",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Sunan wasa",
-        "description": "Yana sanya wa wannan wasan suna a abubuwan ci gaba da alamar OER Schema."
+        "description": "Yana sanya wa wannan wasan suna a abubuwan ci gaba da alamar OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID na wasa",
-        "description": "Zaɓi ne. Yana bambanta wannan wasan da sauran a shafin cikin abubuwan ci gaba."
+        "description": "Zaɓi ne. Yana bambanta wannan wasan da sauran a shafin cikin abubuwan ci gaba.",
+        "property": "gameId"
       }
     ]
   }

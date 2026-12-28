@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "عنوان",
-        "description": "تھیم تے پہلی سرخی وچ وکھایا جاوݨ والا عنوان۔"
+        "description": "تھیم تے پہلی سرخی وچ وکھایا جاوݨ والا عنوان۔",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "قسم",
         "description": "صفحے دے بصری سیاق دا لیبل۔",
         "options": {
@@ -41,98 +40,100 @@
           "research": "تحقیق",
           "watch": "ویکھو",
           "write": "لکھو"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "ٹیگ",
-        "description": "کامے نال وکھرے کیتے ٹیگاں دی لسٹ۔"
+        "description": "کامے نال وکھرے کیتے ٹیگاں دی لسٹ۔",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "لنک URL",
-        "description": "صفحے دے مواد دی تھاں وکھایا جاوݨ والا ری ڈائریکٹ URL۔"
+        "description": "صفحے دے مواد دی تھاں وکھایا جاوݨ والا ری ڈائریکٹ URL۔",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "لنک ٹارگٹ",
         "description": "لنک ایسے ونڈو یا نویں ونڈو وچ کھولو۔",
         "options": {
           "_self": "ایہو ونڈو",
           "_blank": "نویں ونڈو"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "شائع شدہ",
-        "description": "آؤن والے صرف شائع صفحے ویکھدے نیں۔ شائع حالت ہٹاؤن نال ایہہ صفحہ تے ایہدے تھلے دے سارے صفحے، مینیو سمیت، آؤن والیاں توں لُک جاندے نیں؛ لاگ ان ایڈیٹر فیر وی ویکھدے نیں۔"
+        "description": "آؤن والے صرف شائع صفحے ویکھدے نیں۔ شائع حالت ہٹاؤن نال ایہہ صفحہ تے ایہدے تھلے دے سارے صفحے، مینیو سمیت، آؤن والیاں توں لُک جاندے نیں؛ لاگ ان ایڈیٹر فیر وی ویکھدے نیں۔",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "مینیو وچ لکاؤ",
-        "description": "ایس صفحے نوں مینیوآں تے نیویگیشن توں باہر رکھو۔ اَن پبلش کرن دے الٹ، صفحہ پبلک رہندا اے تے ایہدے URL والے ہر کسے لئی کھلدا اے۔"
+        "description": "ایس صفحے نوں مینیوآں تے نیویگیشن توں باہر رکھو۔ اَن پبلش کرن دے الٹ، صفحہ پبلک رہندا اے تے ایہدے URL والے ہر کسے لئی کھلدا اے۔",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "صفحہ لاک کرو",
-        "description": "تالا کھلن تیکر ایس صفحے وچ تبدیلیاں (مواد، شائع حالت، مٹاؤنا) روکو۔ ایہدے نال ایہہ نئیں بدلدا کہ صفحہ کون ویکھ سکدا اے۔"
+        "description": "تالا کھلن تیکر ایس صفحے وچ تبدیلیاں (مواد، شائع حالت، مٹاؤنا) روکو۔ ایہدے نال ایہہ نئیں بدلدا کہ صفحہ کون ویکھ سکدا اے۔",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "خودکار سلگ بدلو",
-        "description": "عنوان یا پیرنٹ دی بنیاد تے خودکار اپڈیٹاں توں سلگ لاک کرو۔"
+        "description": "عنوان یا پیرنٹ دی بنیاد تے خودکار اپڈیٹاں توں سلگ لاک کرو۔",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "راہ",
-        "description": "ایس صفحے دا URL سلگ۔"
+        "description": "ایس صفحے دا URL سلگ۔",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "تفصیل",
-        "description": "کلیکشناں تے سرچ انجن آپٹیمائزیشن وچ ورتیا جان والا ویروا۔"
+        "description": "کلیکشناں تے سرچ انجن آپٹیمائزیشن وچ ورتیا جان والا ویروا۔",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "میڈیا",
-        "description": "صفحے دی نمائندگی کرن والا میڈیا، کجھ تھیماں تے ویوز وچ ورتیا جاندا اے۔"
+        "description": "صفحے دی نمائندگی کرن والا میڈیا، کجھ تھیماں تے ویوز وچ ورتیا جاندا اے۔",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "صفحے دا سرناواں لُکاؤ",
-        "description": "صفحے دا سرناواں ڈیفالٹ طور تے وکھائی دیندا اے۔ جدوں صفحہ اپنی سرخی، جیویں ہیرو، نال شروع ہووے تے ایہنوں لُکاؤ۔"
-      },
-      {
-        "property": "icon",
-        "title": "آئیکن",
-        "description": "سائٹ وچ ایس صفحے نال جُڑیا آئیکن۔"
-      },
-      {
-        "property": "accentColor",
-        "title": "ایکسنٹ رنگ",
-        "description": "سائٹ وچ ایس صفحے نال جُڑیا رنگ۔"
-      },
-      {
-        "property": "noderefs",
-        "title": "متعلقہ مواد",
-        "description": "ایس صفحے نال متعلقہ صفحے۔"
-      },
-      {
-        "property": "parent",
-        "title": "پیرنٹ",
-        "description": "پیرنٹ صفحے دا راہ۔"
-      },
-      {
-        "property": "imageFraming",
         "title": "بینر فریمنگ",
-        "description": "جنہاں تھیماں وچ میڈیا بینر وانگ وکھایا جاندا اے، اوہناں وچ ہر سکرین سائز تے میڈیا تھیم دے بینر وچ کیویں بیٹھدا اے۔"
+        "description": "جنہاں تھیماں وچ میڈیا بینر وانگ وکھایا جاندا اے، اوہناں وچ ہر سکرین سائز تے میڈیا تھیم دے بینر وچ کیویں بیٹھدا اے۔",
+        "property": "imageFraming"
+      },
+      {
+        "title": "صفحے دا سرناواں لُکاؤ",
+        "description": "صفحے دا سرناواں ڈیفالٹ طور تے وکھائی دیندا اے۔ جدوں صفحہ اپنی سرخی، جیویں ہیرو، نال شروع ہووے تے ایہنوں لُکاؤ۔",
+        "property": "hideTitle"
+      },
+      {
+        "title": "آئیکن",
+        "description": "سائٹ وچ ایس صفحے نال جُڑیا آئیکن۔",
+        "property": "icon"
+      },
+      {
+        "title": "ایکسنٹ رنگ",
+        "description": "سائٹ وچ ایس صفحے نال جُڑیا رنگ۔",
+        "property": "accentColor"
+      },
+      {
+        "title": "متعلقہ مواد",
+        "description": "ایس صفحے نال متعلقہ صفحے۔",
+        "properties": [
+          {
+            "title": "صفحہ",
+            "description": "جڑیا صفحہ۔",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "اکائی دی قسم",
         "description": "جے ہور کجھ مقرر نہ ہووے تے صفحہ ہوندا اے۔",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "درجہ بندی",
           "taxonomyTerm": "درجہ بندی دی اصطلاح",
           "region": "علاقہ"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "صفحے دا تھیم",
-        "description": "صرف ایس صفحے لئی تھیم بدلو۔"
+        "description": "صرف ایس صفحے لئی تھیم بدلو۔",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "لکھاری",
-        "description": "ایس صفحے نوں آخری واری بدلن والے بندے دا یوزر ناں۔"
-      },
-      {
-        "property": "description",
-        "title": "وضاحت",
-        "description": "مجموعیاں تے سرچ انجن آپٹیمائزیشن (SEO) وچ ورتی جاوݨ والی وضاحت۔"
-      },
-      {
-        "property": "icon",
-        "title": "آئیکن",
-        "description": "سائٹ وچ ایس صفحے نال جڑیا آئیکن۔"
-      },
-      {
-        "property": "accentColor",
-        "title": "نمایاں رنگ",
-        "description": "سائٹ وچ ایس صفحے نال جڑیا رنگ۔"
-      },
-      {
-        "property": "hideInMenu",
-        "title": "مینیو وچ لکاؤ",
-        "description": "ایہہ صفحہ مینیواں توں لکاؤ پر اوہدا URL رکھو۔"
-      },
-      {
-        "property": "order",
-        "title": "ترتیب",
-        "description": "بھین بھرا صفحیاں دے مقابلے وچ ترتیب۔"
+        "description": "ایس صفحے نوں آخری واری بدلن والے بندے دا یوزر ناں۔",
+        "property": "author"
       }
     ]
   }

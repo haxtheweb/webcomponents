@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Gunearen deskarga gelditu egin da",
   "jobProgress": "{title}: aurrerapena",
   "nothingShownHidden": "Ez dago zure arreta behar duenik ({count} ezkutatuta)",
-  "onlyNews": "Ez dago zure arreta behar duenik. Berritasunak atalean berri: {count}"
+  "onlyNews": "Ez dago zure arreta behar duenik. Berritasunak atalean berri: {count}",
+  "stalePages": "{count} orri gorde gabe {days} egunean",
+  "stalePagesOne": "Orri 1 gorde gabe {days} egunean",
+  "brokenLinks": "Kanpoko {count} estekak funtzionatzeari utzi diote",
+  "brokenLinksOne": "Kanpoko esteka 1ek funtzionatzeari utzi dio"
 }

@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Taitara",
-        "description": "Te tohu ka whakaaturia ki te pane, hei tauira: Whakahāngaitia te kupu ki tōna mahi."
+        "description": "Te tohu ka whakaaturia ki te pane, hei tauira: Whakahāngaitia te kupu ki tōna mahi.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Ngā takirua",
-        "description": "E rua ngā kāri o ia takirua e hāngai ana ki a rāua anō, ko te nuinga he kupu me tōna tikanga. Me whai kuputuhi, atahanga, ērā e rua rānei tētahi taha."
+        "description": "E rua ngā kāri o ia takirua e hāngai ana ki a rāua anō, ko te nuinga he kupu me tōna tikanga. Me whai kuputuhi, atahanga, ērā e rua rānei tētahi taha.",
+        "properties": [
+          {
+            "title": "Kuputuhi o te kāri tuatahi",
+            "description": "Hei tauira, te kupu.",
+            "property": "a"
+          },
+          {
+            "title": "Whakaahua o te kāri tuatahi",
+            "description": "Whakaahua iti, kei a koe te tikanga.",
+            "property": "aImage"
+          },
+          {
+            "title": "Whakaahuatanga whakaahua o te kāri tuatahi",
+            "description": "Kupu kē mō te whakaahua. E hiahiatia ana ina kāore he kuputuhi o te kāri.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Kuputuhi o te kāri tuarua",
+            "description": "Hei tauira, te tikanga.",
+            "property": "b"
+          },
+          {
+            "title": "Whakaahua o te kāri tuarua",
+            "description": "Whakaahua iti, kei a koe te tikanga.",
+            "property": "bImage"
+          },
+          {
+            "title": "Whakaahuatanga whakaahua o te kāri tuarua",
+            "description": "Kupu kē mō te whakaahua. E hiahiatia ana ina kāore he kuputuhi o te kāri.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Tae arotahi",
-        "description": "He tae kōwhiri mō te maramara pane, ngā tuarā kāri me te pātene."
+        "description": "He tae kōwhiri mō te maramara pane, ngā tuarā kāri me te pātene.",
+        "property": "accentColor"
       }
     ]
   }

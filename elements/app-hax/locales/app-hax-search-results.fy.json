@@ -6,6 +6,9 @@
   "next": "Folgjende",
   "nextSites": "Folgjende websteeën",
   "viewNextSites": "Folgjende websteeën yn de karrousel besjen",
+  "sitesShown": "Toande webstekken: {count}",
+  "sitesFailed": "Jo webstekken koene net laden wurde.",
+  "tryAgain": "Nochris besykje",
   "noResults": "Gjin resultaten",
   "noResultsCreateNewSite": "Gjin resultaten, meitsje in nije webstee!",
   "noArchivedSites": "Gjin argivearre websteeën"

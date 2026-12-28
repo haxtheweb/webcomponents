@@ -56,5 +56,7 @@
   "siteArchived": "Website archiviert: {title}",
   "restoreSiteTitle": "{title} wiederherstellen?",
   "restoreSiteMessage": "{title} kommt zurück zu deinen aktiven Websites.",
-  "restoreSiteConfirm": "Website wiederherstellen"
+  "restoreSiteConfirm": "Website wiederherstellen",
+  "changeAddress": "Adresse ändern",
+  "siteAddressChanged": "Adresse geändert: {title}"
 }

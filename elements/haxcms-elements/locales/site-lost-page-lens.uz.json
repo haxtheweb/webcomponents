@@ -13,5 +13,10 @@
   "sendHelpSite": "Bu saytning repozitoriyasida yangi muammo ochadi. Yuborishdan oldin uni ko‘rib chiqishingiz mumkin.",
   "sendHelpHax": "haxtheweb/issues da yangi muammo ochadi. Yuborishdan oldin uni ko‘rib chiqishingiz mumkin.",
   "already": "Allaqachon xabar berilganmi?",
-  "picked": "Tanlangan: {what}"
+  "picked": "Tanlangan: {what}",
+  "move": "Bu panelni koʻchirish",
+  "moveHelp": "Koʻchirish uchun torting. Strelka tugmalari ham suradi; Home uni joyiga qaytaradi.",
+  "collapse": "Bu panelni yigʻish",
+  "expand": "Bu panelni yoyish",
+  "lensesOff": "Linzalar oʻchiq, shuning uchun sahifa odatdagidek ishlaydi. Sahifa qismlarini tanlash uchun linzalarni yoqing."
 }

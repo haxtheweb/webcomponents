@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Сайтны йөкләп алу туктады",
   "jobProgress": "{title}: барыш",
   "nothingShownHidden": "Игътибарыгызны таләп иткән нәрсә юк ({count} яшерелгән)",
-  "onlyNews": "Игътибарыгызны таләп иткән нәрсә юк. Яңалыкларда яңа: {count}"
+  "onlyNews": "Игътибарыгызны таләп иткән нәрсә юк. Яңалыкларда яңа: {count}",
+  "stalePages": "{count} бит {days} көн буе сакланмаган",
+  "stalePagesOne": "1 бит {days} көн буе сакланмаган",
+  "brokenLinks": "{count} тышкы сылтама эшләми башлаган",
+  "brokenLinksOne": "1 тышкы сылтама эшләми башлаган"
 }

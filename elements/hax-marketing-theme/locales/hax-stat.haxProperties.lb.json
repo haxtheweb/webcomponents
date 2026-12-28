@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Zuel, bis wou gezielt gëtt"
+        "title": "Zuel, bis wou gezielt gëtt",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Virun der Zuel"
+        "title": "Virun der Zuel",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "No der Zuel"
+        "title": "No der Zuel",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Wierder amplaz vun enger Zuel"
+        "title": "Dausendertrenner (zum Beispill e Komma)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Wat se zielt"
+        "title": "Wierder amplaz vun enger Zuel",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Adress vun der Geschicht op hax.cloud (stories/ee450a19)"
+        "title": "Wat se zielt",
+        "property": "label"
+      },
+      {
+        "title": "Adress vun der Geschicht op hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

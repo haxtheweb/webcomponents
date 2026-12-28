@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "పదం",
-        "description": "పాఠకులు దాని నిర్వచనాన్ని చూడటానికి క్లిక్ చేసే పదం లేదా పదబంధం."
+        "description": "పాఠకులు దాని నిర్వచనాన్ని చూడటానికి క్లిక్ చేసే పదం లేదా పదబంధం.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "నిర్వచనం",
-        "description": "పదాన్ని క్లిక్ చేసినప్పుడు చూపబడే నిర్వచనం."
+        "description": "పదాన్ని క్లిక్ చేసినప్పుడు చూపబడే నిర్వచనం.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "పాప్‌ఓవర్",
-        "description": "నిర్వచనాన్ని ఇన్‌లైన్‌కు బదులుగా పాప్‌ఓవర్‌లో ప్రదర్శించండి."
+        "description": "నిర్వచనాన్ని ఇన్‌లైన్‌కు బదులుగా పాప్‌ఓవర్‌లో ప్రదర్శించండి.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "లింక్‌లు",
-        "description": "ఈ పదంతో అనుబంధించిన అనుబంధ లింక్‌ల జాబితా."
+        "description": "ఈ పదంతో అనుబంధించిన అనుబంధ లింక్‌ల జాబితా.",
+        "properties": [
+          {
+            "title": "లింక్ శీర్షిక",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

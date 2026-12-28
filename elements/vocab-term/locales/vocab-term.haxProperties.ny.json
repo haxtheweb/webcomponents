@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Liwu",
-        "description": "Liwu kapena mawu omwe owerenga amadina kuti awone tanthauzo lake."
+        "description": "Liwu kapena mawu omwe owerenga amadina kuti awone tanthauzo lake.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Tanthauzo",
-        "description": "Tanthauzo lowonetsedwa liwu likadindidwa."
+        "description": "Tanthauzo lowonetsedwa liwu likadindidwa.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Zenera lotuluka",
-        "description": "Onetsani tanthauzo pazenera lotuluka m'malo mwa mkati mwa mawu."
+        "description": "Onetsani tanthauzo pazenera lotuluka m'malo mwa mkati mwa mawu.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Maulalo",
-        "description": "Mndandanda wa maulalo owonjezera okhudzana ndi liwu ili."
+        "description": "Mndandanda wa maulalo owonjezera okhudzana ndi liwu ili.",
+        "properties": [
+          {
+            "title": "Mutu wa ulalo",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

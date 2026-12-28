@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "اصطلاح",
-        "description": "اوہ لفظ یا جملہ جیہدے تے پڑھن والے اوہدی تعریف ویکھن لئی کلک کردے نیں۔"
+        "description": "اوہ لفظ یا جملہ جیہدے تے پڑھن والے اوہدی تعریف ویکھن لئی کلک کردے نیں۔",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "تعریف",
-        "description": "اصطلاح اُتے کلک ہوݨ تے وکھائی جاوݨ والی تعریف۔"
+        "description": "اصطلاح اُتے کلک ہوݨ تے وکھائی جاوݨ والی تعریف۔",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "پاپ اوور",
-        "description": "تعریف نوں ان لائن دی تھاں پاپ اوور وچ وکھاؤ۔"
+        "description": "تعریف نوں ان لائن دی تھاں پاپ اوور وچ وکھاؤ۔",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "لنک",
-        "description": "ایس اصطلاح نال جڑے اضافی لنکاں دی لسٹ۔"
+        "description": "ایس اصطلاح نال جڑے اضافی لنکاں دی لسٹ۔",
+        "properties": [
+          {
+            "title": "لنک دا عنوان",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

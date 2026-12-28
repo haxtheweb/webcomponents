@@ -1,0 +1,9 @@
+{
+  "save": "Spremi",
+  "saving": "Spremanje…",
+  "useDefaults": "Koristi zadane vrijednosti",
+  "saved": "Spremljeno",
+  "saveFailed": "Ove postavke nije bilo moguće spremiti.",
+  "wholeNumber": "{label}: cijeli broj od {min} do {max}",
+  "daysOption": "{n} dana"
+}

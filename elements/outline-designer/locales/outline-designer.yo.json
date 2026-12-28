@@ -138,5 +138,7 @@
   "undoAction": "Dá padà: {action}",
   "undone": "A ti dá padà: {action}",
   "unlockedPage": "A ti ṣí {title}",
-  "withSubpages": "pẹ̀lú ojú-ìwé abẹ́ {count}"
+  "withSubpages": "pẹ̀lú ojú-ìwé abẹ́ {count}",
+  "pageCountOne": "Ojú-ìwé 1",
+  "unpublished": "A kò tíì tẹ̀ ẹ́ jáde"
 }

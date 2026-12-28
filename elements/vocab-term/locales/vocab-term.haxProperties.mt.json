@@ -6,26 +6,36 @@
   "settings": {
     "configure": [
       {
-        "property": "term",
         "title": "Terminu",
-        "description": "Il-kelma jew il-frażi li l-qarrejja jikklikkjaw biex jaraw id-definizzjoni tagħha."
+        "description": "Il-kelma jew il-frażi li l-qarrejja jikklikkjaw biex jaraw id-definizzjoni tagħha.",
+        "property": "term"
       },
       {
-        "property": "information",
         "title": "Definizzjoni",
-        "description": "Definizzjoni murija meta jiġi kklikkjat it-terminu."
+        "description": "Definizzjoni murija meta jiġi kklikkjat it-terminu.",
+        "property": "information"
       },
       {
-        "property": "popoverMode",
         "title": "Popover",
-        "description": "Uri d-definizzjoni f'popover minflok inline."
+        "description": "Uri d-definizzjoni f'popover minflok inline.",
+        "property": "popoverMode"
       }
     ],
     "advanced": [
       {
-        "property": "links",
         "title": "Links",
-        "description": "Lista ta' links supplimentari assoċjati ma' dan it-terminu."
+        "description": "Lista ta' links supplimentari assoċjati ma' dan it-terminu.",
+        "properties": [
+          {
+            "title": "Titolu tal-link",
+            "property": "title"
+          },
+          {
+            "title": "URL",
+            "property": "href"
+          }
+        ],
+        "property": "links"
       }
     ]
   }

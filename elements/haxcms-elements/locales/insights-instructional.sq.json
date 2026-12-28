@@ -59,8 +59,20 @@
   "showFewer": "Shfaq më pak",
   "comingSoon": "Së shpejti",
   "thresholds": "Pragjet",
-  "thresholdsTitle": "Pragjet janë të fiksuara tani për tani.",
+  "thresholdsTitle": "Çfarë quhet tepër e gjatë, tepër e varfër ose tepër e vjetër",
   "thresholdsInUse": "Një mur teksti ka më shumë se {perHeading} paragrafë për titull seksioni; një faqe e gjatë ka {longPage} ose më shumë paragrafë; një faqe e hollë ka nën {thinWords} fjalë.",
   "thresholdsBody": "Do të mund të rregullohen për çdo sajt.",
-  "noWeeks": "Asnjë seksion nuk është emërtuar si javë."
+  "noWeeks": "Asnjë seksion nuk është emërtuar si javë.",
+  "needsServer": "Kërkon një server",
+  "changeThresholds": "Ndrysho",
+  "perHeadingLabel": "Paragrafë për titull",
+  "perHeadingHelp": "Më shumë se kaq është një mur teksti",
+  "longPageLabel": "Paragrafë në një faqe të gjatë",
+  "longPageHelp": "Kaq ose më shumë",
+  "thinLabel": "Fjalë në një faqe me pak përmbajtje",
+  "thinHelp": "Më pak se kaq",
+  "oldLabel": "Vite derisa një faqe të quhet e vjetër",
+  "oldHelp": "Përdoret te Freskia",
+  "veryOldLabel": "Vite derisa një faqe të quhet shumë e vjetër",
+  "veryOldHelp": "Jo më herët se e vjetër"
 }

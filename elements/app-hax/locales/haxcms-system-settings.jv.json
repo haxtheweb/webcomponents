@@ -89,7 +89,7 @@
   "info": "Info",
   "comingSoon": "Enggal teka",
   "systemSettings": "Setelan sistem",
-  "systemSettingsDescription": "Kontrol tingkat sistem kanggo status runtime, Paket, tema, blok sing diidini, integrasi, gawan media, gawan konfigurasi, lan kode kustom global.",
+  "systemSettingsDescription": "Kontrol tingkat sistem kanggo status runtime, Paket, tema, blok sing diidinake, gawan media, gawan konfigurasi, lan kode kustom global.",
   "loadingSkeletonOptions": "Ngemot pilihan Paket…",
   "dragDropSkeleton": "Seret lan selehake berkas JSON Paket kanggo nambahake menyang Paket pangguna.",
   "uploadEndpointUnavailable": "Endpoint unggahan ora kasedhiya kanggo backend iki.",

@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "ڪاروبار جو هنڌ",
+    "description": "پتو، رستي جو لنڪ ۽ نقشو. ڪاروبار جي تفصيلن واري بلاڪ موجب هلي ٿو."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "سرخي",
+        "description": "پتي مٿان ڏيکاريو وڃي ٿو.",
+        "property": "heading"
+      },
+      {
+        "title": "نقشو ڇڏي ڏيو",
+        "description": "صرف پتو ۽ رستو ڏيکاريو.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

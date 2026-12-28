@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Isihloko sohambo"
+        "title": "Isihloko sohambo",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Uhambo",
-        "description": "Isikhuthazo esiboniswa esikrinini sokuqala. Tshela umdlali ukuthi uhambo luyini."
+        "description": "Isikhuthazo esiboniswa esikrinini sokuqala. Tshela umdlali ukuthi uhambo luyini.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Imiqondo",
-        "description": "Umqondo ngamunye uyithayela emephwini."
+        "description": "Umqondo ngamunye uyithayela emephwini.",
+        "properties": [
+          {
+            "title": "Igama",
+            "property": "label"
+          },
+          {
+            "title": "Izinhlamvu zethayela",
+            "description": "Kufika ezinhlamvini ezi-3 ethayeleni. Shiya kungenalutho ukuze kusetshenziswe uhlamvu lokuqala.",
+            "property": "glyph"
+          },
+          {
+            "title": "Ibinzana elifushane eliboniswa ngemva kokuba kutholakele",
+            "property": "link"
+          },
+          {
+            "title": "Kuyini",
+            "description": "Umusho owodwa noma emibili eboniswa lapho umlingiswa ekuthinta.",
+            "property": "text"
+          },
+          {
+            "title": "Isixhumanisi sokufunda kabanzi",
+            "description": "Uyazikhethela. Ikheli lewebhu eliqala ngo-https:// noma /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Ilebula esenkabeni",
-        "description": "Umbono ohlanganiswa yiyo yonke imiqondo."
+        "description": "Umbono ohlanganiswa yiyo yonke imiqondo.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Ngemuva komdlalo",
-        "description": "Akuphoqelekile. Kufaka esikhundleni sebhokisi lokukopisha isikhuthazo kuphaneli yokuphela okuqukethwe kwakho, njengesinyathelo esilandelayo noma isixhumanisi."
+        "description": "Akuphoqelekile. Kufaka esikhundleni sebhokisi lokukopisha isikhuthazo kuphaneli yokuphela okuqukethwe kwakho, njengesinyathelo esilandelayo noma isixhumanisi.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Izinkinobho eziyisengezo ngemuva komdlalo",
-        "description": "Akuphoqelekile. Izinkinobho noma izixhumanisi eziboniswa eduze kokuthi Dlala futhi kuphaneli yokuphela."
+        "description": "Akuphoqelekile. Izinkinobho noma izixhumanisi eziboniswa eduze kokuthi Dlala futhi kuphaneli yokuphela.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Imbewu yesiqephu",
-        "description": "Noma yimuphi umbhalo. Imbewu efanayo njalo yenza isiqephu esifanayo. Le yimbewu efanayo esetshenziswa yi-avatar ye-HAX."
+        "description": "Noma yimuphi umbhalo. Imbewu efanayo njalo yenza isiqephu esifanayo. Le yimbewu efanayo esetshenziswa yi-avatar ye-HAX.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Sebenzisa isiqephu somuntu ongenile",
-        "description": "Uma othile engene ku-HAX, isiqephu sibukeka njenge-avatar yakhe. Abanye bonke bayabona imbewu engenhla."
+        "description": "Uma othile engene ku-HAX, isiqephu sibukeka njenge-avatar yakhe. Abanye bonke bayabona imbewu engenhla.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Isigqoko sesiqephu",
         "options": {
           "none": "Lutho",
@@ -62,37 +86,38 @@
           "party": "Ipati",
           "pirate": "Umphangi wolwandle",
           "watermelon": "Ikhabe"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Isihloko sokuphela"
+        "title": "Isihloko sokuphela",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Umlayezo wokuphela"
+        "title": "Umlayezo wokuphela",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Umugqa ngenhla kwesikhuthazo",
-        "description": "Yiyeke ize ukuze uthole umugqa ozenzakalelayo."
+        "description": "Yiyeke ize ukuze uthole umugqa ozenzakalelayo.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Isikhuthazo sokukopisha",
-        "description": "Siboniswa kuphaneli yokuphela nenkinobho yokukopisha. Sula ukuze ufihle ibhokisi."
+        "description": "Siboniswa kuphaneli yokuphela nenkinobho yokukopisha. Sula ukuze ufihle ibhokisi.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Igama lomdlalo",
-        "description": "Kubiza lo mdlalo ezehlakalweni zenqubekelaphambili nasekumakeni kwe-OER Schema."
+        "description": "Kubiza lo mdlalo ezehlakalweni zenqubekelaphambili nasekumakeni kwe-OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "I-ID yomdlalo",
-        "description": "Akuphoqelekile. Kwehlukanisa lo mdlalo nabanye kusiqephu ezehlakalweni zenqubekelaphambili."
+        "description": "Akuphoqelekile. Kwehlukanisa lo mdlalo nabanye kusiqephu ezehlakalweni zenqubekelaphambili.",
+        "property": "gameId"
       }
     ]
   }

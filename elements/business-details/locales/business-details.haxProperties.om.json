@@ -1,0 +1,93 @@
+{
+  "gizmo": {
+    "title": "Bal'ina daldalaa",
+    "description": "Sa'aatii hojii, teessoo, bilbila fi geessituu ajaja daldala xiqqaa. Miila fuulaatti yeroo tokko galchi, fuula hunda irrattis ni mul'ata."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Maqaa daldalaa",
+        "description": "Maqaa gabatee beeksisaa irra jiru.",
+        "property": "name"
+      },
+      {
+        "title": "Gosa daldalaa",
+        "description": "Maal akka ta'e maashinoota barbaacha'aatti hima.",
+        "options": {
+          "LocalBusiness": "Daldala naannoo",
+          "Restaurant": "Mana nyaataa",
+          "CafeOrCoffeeShop": "Kaaffee ykn mana bunaa",
+          "Bakery": "Mana daabboo",
+          "BarOrPub": "Mana dhugaatii",
+          "Store": "Suuqii",
+          "HairSalon": "Saaloonii rifeensaa ykn mana qoqqorsaa",
+          "AutoRepair": "Suphaa konkolaataa",
+          "ExerciseGym": "Jiimii ykn istuudiyoo",
+          "HomeAndConstructionBusiness": "Tajaajila manaa",
+          "ProfessionalService": "Tajaajila ogummaa"
+        },
+        "property": "kind"
+      },
+      {
+        "title": "Sa'aatii hojii",
+        "description": "Guyyoota, itti aansee sa'aatiiwwan, gidduu galmee hundaatti mallattoo (;): Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Guyyaa tokko keessatti yeroo lama banuuf qoodduu (,) fayyadami.",
+        "property": "hours"
+      },
+      {
+        "title": "Naannoo sa'aatii",
+        "description": "Bakka sa'aatiin itti eegamu, fakkeenyaaf America/New_York. Amma banaa ta'uu isaa himuuf fayyada.",
+        "property": "timeZone"
+      },
+      {
+        "title": "Bilbila",
+        "description": "Akkuma barreeffametti agarsiifama, yeroo tuqamus ni bilbila.",
+        "property": "phone"
+      },
+      {
+        "title": "Imeelii",
+        "description": "Teessoo namoonni itti barreessuu danda'an.",
+        "property": "email"
+      },
+      {
+        "title": "Teessoo karaa",
+        "description": "Lakkoofsa fi karaa.",
+        "property": "street"
+      },
+      {
+        "title": "Magaalaa",
+        "description": "Magaalaa xiqqaa ykn guddaa.",
+        "property": "city"
+      },
+      {
+        "title": "Naannoo ykn kutaa biyyaa",
+        "description": "Akka xalayaa irratti barreeffamutti.",
+        "property": "region"
+      },
+      {
+        "title": "Koodii poostaa",
+        "description": "ZIP ykn koodii poostaa.",
+        "property": "postalCode"
+      },
+      {
+        "title": "Geessituu ajajaa ykn bakka qabachuu",
+        "description": "Iddoo namoonni itti ajajan ykn bakka qabatan.",
+        "property": "orderLink"
+      },
+      {
+        "title": "Barreeffama furtuu ajajaa",
+        "description": "Kan akka Toora irratti ajaji ykn Minjaala qabadhu.",
+        "property": "orderLabel"
+      },
+      {
+        "title": "Geessituu yaada maamiltootaa",
+        "description": "Iddoo namoonni yaada waa'ee kee itti dubbisanii fi dhiisan, kan akka fuula kee Google irraa.",
+        "property": "reviewLink"
+      },
+      {
+        "title": "Marsariitii yaada maamiltootaa",
+        "description": "Maqaa marsariitii sanaa, kan akka Google.",
+        "property": "reviewSite"
+      }
+    ]
+  }
+}

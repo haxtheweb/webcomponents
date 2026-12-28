@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "가격표 항목",
+    "description": "항목 하나와 그 가격입니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "이름",
+        "description": "항목의 이름입니다.",
+        "property": "name"
+      },
+      {
+        "title": "가격",
+        "description": "표시할 그대로 입력하세요: $14, $30부터, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "메모",
+        "description": "이름 뒤에 붙는 짧은 말입니다(예: 채식, 매운맛).",
+        "property": "note"
+      },
+      {
+        "title": "품절",
+        "description": "목록에 자리는 남기고 취소선을 긋습니다.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

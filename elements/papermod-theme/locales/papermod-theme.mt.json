@@ -8,5 +8,18 @@
   "search": "Fittex",
   "toggleDarkMode": "Aqleb il-modalità skura",
   "pageNavigation": "Navigazzjoni tal-paġna",
-  "lastUpdated": "L-aħħar aġġornament"
+  "lastUpdated": "L-aħħar aġġornament",
+  "viewFullPhoto": "Ara r-ritratt sħiħ",
+  "moreFrom": "Aktar minn {title}",
+  "filterLinks": "Iffiltra l-links",
+  "noMatches": "L-ebda link ma jaqbel.",
+  "slideLeft": "Slide preċedenti",
+  "slideRight": "Slide li jmiss",
+  "slideUp": "Livell 'il fuq",
+  "slideDown": "Livell ’l isfel",
+  "slideCount": "Slajd {at} minn {of}",
+  "linkedFrom": "Illinkjat minn",
+  "linksTo": "Links lejn",
+  "noLinks": "Għad m’hemm xejn.",
+  "connections": "Konnessjonijiet"
 }

@@ -8,5 +8,18 @@
   "search": "Maghanap",
   "toggleDarkMode": "I-toggle ang dark mode",
   "pageNavigation": "Nabigasyon ng pahina",
-  "lastUpdated": "Huling na-update"
+  "lastUpdated": "Huling na-update",
+  "viewFullPhoto": "Tingnan ang buong larawan",
+  "moreFrom": "Higit pa mula sa {title}",
+  "filterLinks": "Salain ang mga link",
+  "noMatches": "Walang tumutugmang link.",
+  "slideLeft": "Nakaraang slide",
+  "slideRight": "Susunod na slide",
+  "slideUp": "Isang antas pataas",
+  "slideDown": "Isang antas pababa",
+  "slideCount": "Slide {at} sa {of}",
+  "linkedFrom": "Naka-link mula sa",
+  "linksTo": "Nagli-link sa",
+  "noLinks": "Wala pa.",
+  "connections": "Mga koneksyon"
 }

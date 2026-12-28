@@ -6,47 +6,58 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Запитання",
-        "description": "Запитання, на яке мають відповісти користувачі."
+        "description": "Запитання, на яке мають відповісти користувачі.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Відповіді"
+        "title": "Відповіді",
+        "properties": [
+          {
+            "title": "Правильно",
+            "description": "Чи правильна ця відповідь.",
+            "property": "correct"
+          },
+          {
+            "title": "Відповідь",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "Згортний",
-        "description": "Показувати це запитання як рядок, що відкривається й закривається. Відкриття одного закриває інші згортні запитання поруч."
+        "description": "Показувати це запитання як рядок, що відкривається й закривається. Відкриття одного закриває інші згортні запитання поруч.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Починати згорнутим",
-        "description": "Якщо запитання згортне, починати із закритого рядка, у якому видно лише запитання та його статус."
+        "description": "Якщо запитання згортне, починати із закритого рядка, у якому видно лише запитання та його статус.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Формат оцінювання",
-        "description": "OER Schema: формат оцінювання для цього завдання (напр. бали, літера, відсоток, виконання)."
+        "description": "OER Schema: формат оцінювання для цього завдання (напр. бали, літера, відсоток, виконання).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Навчальна мета",
-        "description": "OER Schema: навчальна мета, пов'язана з цим завданням."
+        "description": "OER Schema: навчальна мета, пов'язана з цим завданням.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Назва тесту",
-        "description": "Назва тесту для ідентифікації xAPI в аналітичних системах."
+        "description": "Назва тесту для ідентифікації xAPI в аналітичних системах.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Курс",
-        "description": "OER Schema: курс, для якого призначене це завдання."
+        "description": "OER Schema: курс, для якого призначене це завдання.",
+        "property": "forCourse"
       }
     ]
   }

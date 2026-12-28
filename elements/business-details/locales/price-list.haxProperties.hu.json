@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "Árlista",
+    "description": "Dolgok és áraik, nyomtatott étlapként elrendezve."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Címsor",
+        "description": "A lista e részének neve, például Pizza.",
+        "property": "heading"
+      },
+      {
+        "title": "Sor a címsor alatt",
+        "description": "Valami, ami mindenre igaz benne, például Minden pizza 14 hüvelykes.",
+        "property": "intro"
+      },
+      {
+        "title": "Oszlopok",
+        "description": "Két oszlop széles képernyőkön.",
+        "options": {
+          "1": "Egy",
+          "2": "Kettő"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

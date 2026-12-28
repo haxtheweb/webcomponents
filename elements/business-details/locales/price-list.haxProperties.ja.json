@@ -1,0 +1,29 @@
+{
+  "gizmo": {
+    "title": "価格表",
+    "description": "品物と価格を、印刷されたメニューのように表示します。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "見出し",
+        "description": "一覧のこの部分の名前（例: ピザ）。",
+        "property": "heading"
+      },
+      {
+        "title": "見出しの下の一文",
+        "description": "この中のすべてに当てはまること（例: ピザはすべて14インチです）。",
+        "property": "intro"
+      },
+      {
+        "title": "列",
+        "description": "広い画面では2列になります。",
+        "options": {
+          "1": "1列",
+          "2": "2列"
+        },
+        "property": "columns"
+      }
+    ]
+  }
+}

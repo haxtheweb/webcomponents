@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Poʻo inoa o ka moʻolelo",
-        "description": "He poʻo inoa no ka laina manawa."
+        "description": "He poʻo inoa no ka laina manawa.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Wehewehe laina manawa",
-        "description": "Kikokikona koho e wehewehe ana i ka laina manawa."
+        "description": "Kikokikona koho e wehewehe ana i ka laina manawa.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Nā hanana laina manawa",
-        "description": "Nā hanana ma ka laina manawa"
+        "description": "Nā hanana ma ka laina manawa",
+        "properties": [
+          {
+            "title": "Poʻo o ka hanana",
+            "description": "Ke poʻo no ka hanana.",
+            "property": "heading"
+          },
+          {
+            "title": "Nā kikoʻī o ka hanana",
+            "description": "Ke kikokikona kino me nā kikoʻī no ka hanana.",
+            "property": "details"
+          },
+          {
+            "title": "Kiʻi o ka hanana",
+            "description": "Ke ala o ke kiʻi.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Kikokikona pani o ke kiʻi hanana",
+            "description": "Ke kikokikona pani o ke kiʻi (no ke komo ʻana).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Waihoʻoluʻu Kiko",
-        "description": "He waihoʻoluʻu kiko koho."
+        "description": "He waihoʻoluʻu kiko koho.",
+        "property": "accentColor"
       }
     ]
   }

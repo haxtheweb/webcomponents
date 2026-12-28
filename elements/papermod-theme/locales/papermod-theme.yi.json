@@ -8,5 +8,18 @@
   "search": "זוכן",
   "toggleDarkMode": "אָן/אויס טונקל־מאָדוס",
   "pageNavigation": "בלאַט־נאַװיגאַציע",
-  "lastUpdated": "לעצט דערהײַנטיקט"
+  "lastUpdated": "לעצט דערהײַנטיקט",
+  "viewFullPhoto": "זען דאָס גאַנצע בילד",
+  "moreFrom": "מער פֿון {title}",
+  "filterLinks": "פֿילטרירן לינקען",
+  "noMatches": "קיין לינקען פּאַסן נישט.",
+  "slideLeft": "פֿריִערדיקער סלײַד",
+  "slideRight": "קומענדיקער סלײַד",
+  "slideUp": "אַרויף אַ שטאַפּל",
+  "slideDown": "אַראָפּ אַ שטאַפּל",
+  "slideCount": "סלײַד {at} פֿון {of}",
+  "linkedFrom": "געלינקט פֿון",
+  "linksTo": "לינקט צו",
+  "noLinks": "נאָך גאָרנישט.",
+  "connections": "פֿאַרבינדונגען"
 }

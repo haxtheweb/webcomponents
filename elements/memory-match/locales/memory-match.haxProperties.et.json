@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Pealkiri",
-        "description": "Päises kuvatav ülesanne, näiteks: Seo mõiste selle ülesandega."
+        "description": "Päises kuvatav ülesanne, näiteks: Seo mõiste selle ülesandega.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Paarid",
-        "description": "Iga paar on kaks kokku kuuluvat kaarti, tavaliselt mõiste ja selle tähendus. Poolel peab olema tekst, pilt või mõlemad."
+        "description": "Iga paar on kaks kokku kuuluvat kaarti, tavaliselt mõiste ja selle tähendus. Poolel peab olema tekst, pilt või mõlemad.",
+        "properties": [
+          {
+            "title": "Esimese kaardi tekst",
+            "description": "Näiteks mõiste.",
+            "property": "a"
+          },
+          {
+            "title": "Esimese kaardi pilt",
+            "description": "Valikuline väike pilt.",
+            "property": "aImage"
+          },
+          {
+            "title": "Esimese kaardi pildi kirjeldus",
+            "description": "Pildi alternatiivtekst. Vajalik, kui kaardil pole teksti.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Teise kaardi tekst",
+            "description": "Näiteks tähendus.",
+            "property": "b"
+          },
+          {
+            "title": "Teise kaardi pilt",
+            "description": "Valikuline väike pilt.",
+            "property": "bImage"
+          },
+          {
+            "title": "Teise kaardi pildi kirjeldus",
+            "description": "Pildi alternatiivtekst. Vajalik, kui kaardil pole teksti.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Rõhuvärv",
-        "description": "Valikuline värv päise sildile, kaartide tagakülgedele ja nupule."
+        "description": "Valikuline värv päise sildile, kaartide tagakülgedele ja nupule.",
+        "property": "accentColor"
       }
     ]
   }

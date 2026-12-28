@@ -149,5 +149,10 @@
   "yesterday": "Nehinei",
   "restoreRecordedMessage": "Ua hoʻihoʻi ʻia ka mana ʻaoʻao: {title}, ka mana mai {when}",
   "savedWithOtherPages": "Mālama pū ʻia me nā loli i nā ʻaoʻao ʻē aʻe",
-  "pageNotInSite": "He ʻaoʻao ʻaʻole ma ke kahua hou"
+  "pageNotInSite": "He ʻaoʻao ʻaʻole ma ke kahua hou",
+  "opFile": "Loli faila",
+  "addedWordsOne": "+1 huaʻōlelo",
+  "removedWordsOne": "−1 huaʻōlelo",
+  "addedLinesOne": "+1 lālani",
+  "removedLinesOne": "−1 lālani"
 }

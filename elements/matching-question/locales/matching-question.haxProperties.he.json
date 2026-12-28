@@ -6,47 +6,57 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "שאלה",
-        "description": "שאלה למשתמשים. סמנו יעדי שחרור, ולאחר מכן רשמו תשובות עד ליעד הבא."
+        "description": "שאלה למשתמשים. סמנו יעדי שחרור, ולאחר מכן רשמו תשובות עד ליעד הבא.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "תשובות"
+        "title": "תשובות",
+        "properties": [
+          {
+            "title": "יעד",
+            "property": "correct"
+          },
+          {
+            "title": "תווית",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
         "title": "ניתן לכיווץ",
-        "description": "הצג שאלה זו כשורה שנפתחת ונסגרת. פתיחת שאלה אחת סוגרת את שאר השאלות הניתנות לכיווץ שלצדה."
+        "description": "הצג שאלה זו כשורה שנפתחת ונסגרת. פתיחת שאלה אחת סוגרת את שאר השאלות הניתנות לכיווץ שלצדה.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "התחל מכווץ",
-        "description": "כשניתן לכיווץ, השאלה תתחיל כשורה סגורה שמציגה רק את השאלה ואת הסטטוס שלה."
+        "description": "כשניתן לכיווץ, השאלה תתחיל כשורה סגורה שמציגה רק את השאלה ואת הסטטוס שלה.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "פורמט ציון",
-        "description": "OER Schema: פורמט הציון להערכה זו (למשל נקודות, אות, אחוז, השלמה)."
+        "description": "OER Schema: פורמט הציון להערכה זו (למשל נקודות, אות, אחוז, השלמה).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "מטרת למידה",
-        "description": "OER Schema: מטרת הלמידה המשויכת להערכה זו."
+        "description": "OER Schema: מטרת הלמידה המשויכת להערכה זו.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "שם הבוחן",
-        "description": "שם הבוחן המשמש לזיהוי ב-xAPI במערכות אנליטיקה."
+        "description": "שם הבוחן המשמש לזיהוי ב-xAPI במערכות אנליטיקה.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "קורס",
-        "description": "OER Schema: הקורס שעבורו מיועדת הערכה זו."
+        "description": "OER Schema: הקורס שעבורו מיועדת הערכה זו.",
+        "property": "forCourse"
       }
     ]
   }

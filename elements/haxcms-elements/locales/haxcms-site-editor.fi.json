@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Tämän selaimen sivulle {title} säilyttämät muokkaukset poistetaan. Tallennettu sivu pysyy ennallaan.",
   "keptEditsDiscarded": "Sivun {title} tallentamattomat muokkaukset hylätty",
   "pageNotSaved": "Tätä sivua ei tallennettu: palvelin ei voinut tallentaa sitä. Muokkauksesi säilytetään tässä selaimessa.",
-  "pageNotSavedReason": "Tätä sivua ei tallennettu: {reason} Muokkauksesi säilytetään tässä selaimessa."
+  "pageNotSavedReason": "Tätä sivua ei tallennettu: {reason} Muokkauksesi säilytetään tässä selaimessa.",
+  "createdPages": "{count} sivua luotu",
+  "pageMovedUp": "Sivu siirretty ylöspäin",
+  "pageMovedDown": "Sivu siirretty alaspäin",
+  "pageMovedIn": "Sivu siirretty tasoa sisemmäs",
+  "pageMovedOut": "Sivu siirretty tasoa ulommas",
+  "pageMoved": "Sivu siirretty",
+  "regionsNotShown": "{theme} ei näytä näitä alueita: {regions}. Niiden sisältö säilytetään, ja se näkyy taas teemassa, jossa nämä alueet ovat.",
+  "seeRegions": "Näytä alueet"
 }

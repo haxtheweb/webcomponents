@@ -21,5 +21,6 @@
   "demoSaved": "{region} salvestatud selles demos. Midagi ei saadeta.",
   "saveFailed": "{region} jäi salvestamata: {reason}",
   "nameRequired": "Igal sisuosal peab olema nimi.",
-  "hiddenUnreadable": "sisu, mida see leht ei kuva, ei õnnestunud lugeda, et selle koht säilitada"
+  "hiddenUnreadable": "sisu, mida see leht ei kuva, ei õnnestunud lugeda, et selle koht säilitada",
+  "noConnection": "serveriga ei õnnestunud ühendust saada. Kontrolli ühendust ja salvesta siis uuesti."
 }

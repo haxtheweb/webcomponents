@@ -87,5 +87,13 @@
   "remindersText": "Podsjetnici za stranice koje nisu dirane {days} dana.",
   "remindersTextYear": "Podsjetnici za stranice koje nisu dirane godinu dana.",
   "timelineDatesHint": "Prema tome kada je svaka stranica napravljena i posljednji put izmijenjena",
-  "noDatedChanges": "Još nema datiranih izmjena"
+  "noDatedChanges": "Još nema datiranih izmjena",
+  "needsServer": "Potreban je server",
+  "remindersHelp": "Zvono na vašem radnom stolu javlja vam kada objavljene stranice nisu sačuvane ovoliko dugo.",
+  "remindLabel": "Podsjeti me na stranice koje nisu sačuvane",
+  "remindOff": "Nikada",
+  "remind90": "3 mjeseca",
+  "remind180": "6 mjeseci",
+  "remind365": "Godinu dana",
+  "remind730": "2 godine"
 }

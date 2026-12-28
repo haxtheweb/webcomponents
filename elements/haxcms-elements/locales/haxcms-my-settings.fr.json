@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Abandonner les modifications de votre personnage ?",
   "discardCharacterMessage": "Votre personnage a des modifications non enregistrées. Fermer maintenant le laisse tel qu’il était.",
   "discardChanges": "Abandonner les modifications",
-  "keepEditing": "Continuer à modifier"
+  "keepEditing": "Continuer à modifier",
+  "language": "Langue",
+  "workbenchLanguage": "Langue de l’établi",
+  "languageHelp": "L’établi suit la langue de votre navigateur, sauf si vous en choisissez une ici. Chaque site garde sa propre langue, définie dans ses paramètres SEO.",
+  "languageFollowing": "La langue de votre navigateur est utilisée.",
+  "useBrowserLanguage": "Utiliser la langue de mon navigateur"
 }

@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Soalan",
-        "description": "Soalan untuk dijawab oleh pengguna."
+        "description": "Soalan untuk dijawab oleh pengguna.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Jawapan Yang Mungkin"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Nama kuiz",
-        "description": "Nama kuiz yang dihantar untuk digunakan dalam persekitaran dipacu xAPI bagi mengenal pasti item ini"
+        "title": "Jawapan Yang Mungkin",
+        "properties": [
+          {
+            "title": "Jawapan",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Boleh dilipat",
-        "description": "Paparkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya."
-      },
-      {
-        "property": "collapsed",
-        "title": "Mula dalam keadaan dilipat",
-        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Sembunyikan jawapan dalam halaman",
-        "description": "Untuk latihan sahaja. Menyimpan setiap jawapan sebagai cincang supaya ia tiada dalam sumber halaman. Pelajar masih boleh meneka jawapan daripada set kecil, jadi jangan sekali-kali gunakan ini untuk kerja yang dinilai. Jawapan yang disimpan dipaparkan sebagai titik dalam editor; taip jawapan baharu untuk menggantikannya."
+        "description": "Untuk latihan sahaja. Menyimpan setiap jawapan sebagai cincang supaya ia tiada dalam sumber halaman. Pelajar masih boleh meneka jawapan daripada set kecil, jadi jangan sekali-kali gunakan ini untuk kerja yang dinilai. Jawapan yang disimpan dipaparkan sebagai titik dalam editor; taip jawapan baharu untuk menggantikannya.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Boleh dilipat",
+        "description": "Paparkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Mula dalam keadaan dilipat",
+        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Nama kuiz",
+        "description": "Nama kuiz yang dihantar untuk digunakan dalam persekitaran dipacu xAPI bagi mengenal pasti item ini",
+        "property": "quizName"
       }
     ]
   }

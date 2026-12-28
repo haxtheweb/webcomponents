@@ -6,28 +6,32 @@
   "settings": {
     "configure": [
       {
-        "property": "end",
-        "title": "Inombolo okufanele kubalwe kuze kufike kuyo"
+        "title": "Inombolo okufanele kubalwe kuze kufike kuyo",
+        "property": "end"
       },
       {
-        "property": "prefix",
-        "title": "Ngaphambi kwenombolo"
+        "title": "Ngaphambi kwenombolo",
+        "property": "prefix"
       },
       {
-        "property": "suffix",
-        "title": "Ngemva kwenombolo"
+        "title": "Ngemva kwenombolo",
+        "property": "suffix"
       },
       {
-        "property": "value",
-        "title": "Amagama esikhundleni senombolo"
+        "title": "Isihlukanisi sezinkulungwane (isibonelo ukhefana)",
+        "property": "separator"
       },
       {
-        "property": "label",
-        "title": "Lokho ekubalayo"
+        "title": "Amagama esikhundleni senombolo",
+        "property": "value"
       },
       {
-        "property": "story",
-        "title": "Ikheli lendaba ku-hax.cloud (stories/ee450a19)"
+        "title": "Lokho ekubalayo",
+        "property": "label"
+      },
+      {
+        "title": "Ikheli lendaba ku-hax.cloud (stories/ee450a19)",
+        "property": "story"
       }
     ]
   }

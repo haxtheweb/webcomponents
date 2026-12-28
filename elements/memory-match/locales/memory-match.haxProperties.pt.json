@@ -6,21 +6,53 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Título",
-        "description": "O enunciado mostrado no cabeçalho, por exemplo: Associe o termo à sua função."
+        "description": "O enunciado mostrado no cabeçalho, por exemplo: Associe o termo à sua função.",
+        "property": "title"
       },
       {
-        "property": "pairs",
         "title": "Pares",
-        "description": "Cada par são duas cartas que combinam, geralmente um termo e seu significado. Um lado precisa de texto, imagem ou ambos."
+        "description": "Cada par são duas cartas que combinam, geralmente um termo e seu significado. Um lado precisa de texto, imagem ou ambos.",
+        "properties": [
+          {
+            "title": "Texto do primeiro cartão",
+            "description": "Por exemplo, o termo.",
+            "property": "a"
+          },
+          {
+            "title": "Imagem do primeiro cartão",
+            "description": "Imagem pequena opcional.",
+            "property": "aImage"
+          },
+          {
+            "title": "Descrição da imagem do primeiro cartão",
+            "description": "Texto alternativo da imagem. Necessário quando o cartão não tem texto.",
+            "property": "aAlt"
+          },
+          {
+            "title": "Texto do segundo cartão",
+            "description": "Por exemplo, o significado.",
+            "property": "b"
+          },
+          {
+            "title": "Imagem do segundo cartão",
+            "description": "Imagem pequena opcional.",
+            "property": "bImage"
+          },
+          {
+            "title": "Descrição da imagem do segundo cartão",
+            "description": "Texto alternativo da imagem. Necessário quando o cartão não tem texto.",
+            "property": "bAlt"
+          }
+        ],
+        "property": "pairs"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Cor de destaque",
-        "description": "Cor opcional para o chip do cabeçalho, o verso das cartas e o botão."
+        "description": "Cor opcional para o chip do cabeçalho, o verso das cartas e o botão.",
+        "property": "accentColor"
       }
     ]
   }

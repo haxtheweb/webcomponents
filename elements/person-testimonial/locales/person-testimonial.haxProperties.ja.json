@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "画像",
-        "description": "推薦の言葉に画像を追加します。"
+        "description": "推薦の言葉に画像を追加します。",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "氏名",
-        "description": "推薦の言葉を述べる人の名前。"
+        "description": "推薦の言葉を述べる人の名前。",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "役職または肩書き",
-        "description": "その人の役職または肩書き。"
+        "description": "その人の役職または肩書き。",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "引用",
-        "description": "推薦者による引用。"
+        "description": "推薦者による引用。",
+        "slot": ""
+      },
+      {
+        "title": "星の数",
+        "description": "本人が付けた星の数（1～5）。空欄なら表示しません。",
+        "property": "rating"
+      },
+      {
+        "title": "引用元",
+        "description": "引用元のサイトや新聞。",
+        "property": "source"
+      },
+      {
+        "title": "元の投稿へのリンク",
+        "description": "引用が最初に投稿された場所のアドレス。",
+        "property": "link"
       }
     ]
   }

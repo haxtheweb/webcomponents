@@ -21,5 +21,6 @@
   "demoSaved": "{region} bewarre yn dizze demo. Der wurdt neat ferstjoerd.",
   "saveFailed": "{region} is net bewarre: {reason}",
   "nameRequired": "Elk stik ynhâld hat in namme nedich.",
-  "hiddenUnreadable": "ynhâld dy't dizze side net toant koe net lêzen wurde om syn plak te behâlden"
+  "hiddenUnreadable": "ynhâld dy't dizze side net toant koe net lêzen wurde om syn plak te behâlden",
+  "noConnection": "de server koe net berikt wurde. Kontrolearje jo ferbining en bewarje dan nochris."
 }

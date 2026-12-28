@@ -6,77 +6,83 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Spurningur",
-        "description": "Hvat næmingar verða biðnir um at finna í tekstinum."
+        "description": "Hvat næmingar verða biðnir um at finna í tekstinum.",
+        "property": "question"
       },
       {
-        "property": "mode",
         "title": "Virksemi",
         "description": "Flagga prógv: næmingar festa hvørt flagg við prógvið fyri tí. Vel eitt: næmingar velja tann eina partin, sum best svarar spurninginum.",
         "options": {
           "flag": "Merk prógv",
           "one": "Vel eitt"
-        }
+        },
+        "property": "mode"
       },
       {
-        "property": "unit",
         "title": "Næmingar velja",
         "description": "Tað, ið ein næmingur peikar á í tekstinum. Myndir kunnu altíð veljast.",
         "options": {
           "sentence": "Setningar",
           "paragraph": "Greinar",
           "figure": "Bert myndir"
-        }
+        },
+        "property": "unit"
       },
       {
-        "property": "answers",
         "title": "Fløgg",
-        "description": "Merkini, sum næmingar seta. Brúka Merk svar í blokkvalmyndini fyri at velja, hvar hvørt hoyrir heima."
+        "description": "Merkini, sum næmingar seta. Brúka Merk svar í blokkvalmyndini fyri at velja, hvar hvørt hoyrir heima.",
+        "properties": [
+          {
+            "title": "Merki",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       },
       {
-        "slot": "",
         "title": "Tekstur",
-        "description": "Teksturin, sum næmingar arbeiða í. Hvør sum helst HTML: yvirskriftir, stykki, listar og myndir."
+        "description": "Teksturin, sum næmingar arbeiða í. Hvør sum helst HTML: yvirskriftir, stykki, listar og myndir.",
+        "slot": ""
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Royndir",
-        "description": "Hvussu nógvar ferðir ein næmingur kann kanna. 0 merkir óavmarkað."
+        "description": "Hvussu nógvar ferðir ein næmingur kann kanna. 0 merkir óavmarkað.",
+        "property": "maxAttempts"
       },
       {
-        "property": "collapsible",
         "title": "Fellandi",
-        "description": "Vís hesa spurningin sum eina røð, ið letur seg upp og aftur. Tá ein verður latin upp, verða hinar fellandi spurningarnar við síðuna latnar aftur."
+        "description": "Vís hesa spurningin sum eina røð, ið letur seg upp og aftur. Tá ein verður latin upp, verða hinar fellandi spurningarnar við síðuna latnar aftur.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Byrja saman fellað",
-        "description": "Tá spurningurin er fellandi, byrjar hann sum ein afturlatin røð, ið bert vísir spurningin og støðu hansara."
+        "description": "Tá spurningurin er fellandi, byrjar hann sum ein afturlatin røð, ið bert vísir spurningin og støðu hansara.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Einkunnasnið",
-        "description": "OER Schema: einkunnasnið til hesa metingina (t.d. stig, bókstavur, prosent, fullførd)."
+        "description": "OER Schema: einkunnasnið til hesa metingina (t.d. stig, bókstavur, prosent, fullførd).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Lærumál",
-        "description": "OER Schema: lærumál knýtt at hesi metingini."
+        "description": "OER Schema: lærumál knýtt at hesi metingini.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Navn á spurnakappingini",
-        "description": "Navn á spurnakappingini, sum verður latið inn til brúks í xAPI-stýrdum umhvørvum at eyðmerkja henda lutin"
+        "description": "Navn á spurnakappingini, sum verður latið inn til brúks í xAPI-stýrdum umhvørvum at eyðmerkja henda lutin",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Skeið",
-        "description": "OER Schema: skeið, sum henda metingin er ætlað til."
+        "description": "OER Schema: skeið, sum henda metingin er ætlað til.",
+        "property": "forCourse"
       }
     ]
   }

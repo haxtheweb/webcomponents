@@ -107,5 +107,8 @@
   "wcagChecksHint": "Prüfungen der gespeicherten Seiten und Website-Einstellungen",
   "wcag22Caption": "WCAG-2.2-AA-Erfolgskriterien",
   "fileMissing": "Datei fehlt",
-  "fileMissingReason": "Die Bilddatei wurde unter dieser Adresse nicht gefunden. Lade sie unter „Dateien“ hoch oder korrigiere die Adresse auf der Seite."
+  "fileMissingReason": "Die Bilddatei wurde unter dieser Adresse nicht gefunden. Lade sie unter „Dateien“ hoch oder korrigiere die Adresse auf der Seite.",
+  "captionsYoutubeNote": "Videos mit Untertiteln; prüfe die automatischen",
+  "captionsNotAsked": "noch nicht abgerufen",
+  "noYoutube": "keine YouTube-Videos zum Abrufen"
 }

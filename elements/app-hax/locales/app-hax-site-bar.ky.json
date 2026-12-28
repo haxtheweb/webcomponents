@@ -56,5 +56,7 @@
   "siteArchived": "Сайт архивделди: {title}",
   "restoreSiteTitle": "{title} калыбына келтирилсинби?",
   "restoreSiteMessage": "{title} активдүү сайттарыңызга кайтат.",
-  "restoreSiteConfirm": "Сайтты калыбына келтирүү"
+  "restoreSiteConfirm": "Сайтты калыбына келтирүү",
+  "changeAddress": "Даректи өзгөртүү",
+  "siteAddressChanged": "Дарек өзгөртүлдү: {title}"
 }

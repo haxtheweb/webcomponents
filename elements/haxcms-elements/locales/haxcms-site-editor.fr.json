@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Les modifications conservées par ce navigateur pour {title} seront supprimées. La page enregistrée reste telle quelle.",
   "keptEditsDiscarded": "Modifications non enregistrées de {title} abandonnées",
   "pageNotSaved": "Cette page n’a pas été enregistrée : le serveur n’a pas pu l’enregistrer. Vos modifications sont conservées dans ce navigateur.",
-  "pageNotSavedReason": "Cette page n’a pas été enregistrée : {reason} Vos modifications sont conservées dans ce navigateur."
+  "pageNotSavedReason": "Cette page n’a pas été enregistrée : {reason} Vos modifications sont conservées dans ce navigateur.",
+  "createdPages": "{count} pages créées",
+  "pageMovedUp": "Page montée",
+  "pageMovedDown": "Page descendue",
+  "pageMovedIn": "Page rentrée d’un niveau",
+  "pageMovedOut": "Page sortie d’un niveau",
+  "pageMoved": "Page déplacée",
+  "regionsNotShown": "{theme} n’affiche pas ces régions : {regions}. Leur contenu est conservé et réapparaît avec un thème qui les possède.",
+  "seeRegions": "Voir les régions"
 }

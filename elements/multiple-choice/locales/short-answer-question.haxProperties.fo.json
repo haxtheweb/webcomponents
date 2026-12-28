@@ -6,37 +6,43 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Spurningur",
-        "description": "Spurningur, sum brúkarar skulu svara."
+        "description": "Spurningur, sum brúkarar skulu svara.",
+        "property": "question"
       },
       {
-        "property": "answers",
-        "title": "Møgulig svar"
-      }
-    ],
-    "developer": [
-      {
-        "property": "quizName",
-        "title": "Navn á spurnakappingini",
-        "description": "Navn á spurnakappingini, sum verður latið inn til brúks í xAPI-stýrdum umhvørvum at eyðmerkja henda lutin"
+        "title": "Møgulig svar",
+        "properties": [
+          {
+            "title": "Svar",
+            "property": "label"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "collapsible",
-        "title": "Fellandi",
-        "description": "Vís hesa spurningin sum eina røð, ið letur seg upp og aftur. Tá ein verður latin upp, verða hinar fellandi spurningarnar við síðuna latnar aftur."
-      },
-      {
-        "property": "collapsed",
-        "title": "Byrja saman fellað",
-        "description": "Tá spurningurin er fellandi, byrjar hann sum ein afturlatin røð, ið bert vísir spurningin og støðu hansara."
-      },
-      {
-        "property": "hashedAnswers",
         "title": "Fjal svar á síðuni",
-        "description": "Bert til venjing. Goymir hvørt svar sum eitt hash, so tað ikki er í keldukotuni á síðuni. Lærandi kunnu framvegis gita svar úr einum lítlum úrvali, so brúka hetta ongantíð til mett arbeiði. Goymd svar síggjast sum prikkar í ritlinum; skriva eitt nýtt svar fyri at skifta eitt út."
+        "description": "Bert til venjing. Goymir hvørt svar sum eitt hash, so tað ikki er í keldukotuni á síðuni. Lærandi kunnu framvegis gita svar úr einum lítlum úrvali, so brúka hetta ongantíð til mett arbeiði. Goymd svar síggjast sum prikkar í ritlinum; skriva eitt nýtt svar fyri at skifta eitt út.",
+        "property": "hashedAnswers"
+      },
+      {
+        "title": "Fellandi",
+        "description": "Vís hesa spurningin sum eina røð, ið letur seg upp og aftur. Tá ein verður latin upp, verða hinar fellandi spurningarnar við síðuna latnar aftur.",
+        "property": "collapsible"
+      },
+      {
+        "title": "Byrja saman fellað",
+        "description": "Tá spurningurin er fellandi, byrjar hann sum ein afturlatin røð, ið bert vísir spurningin og støðu hansara.",
+        "property": "collapsed"
+      }
+    ],
+    "developer": [
+      {
+        "title": "Navn á spurnakappingini",
+        "description": "Navn á spurnakappingini, sum verður latið inn til brúks í xAPI-stýrdum umhvørvum at eyðmerkja henda lutin",
+        "property": "quizName"
       }
     ]
   }

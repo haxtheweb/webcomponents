@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Ettevõtte asukoht",
+    "description": "Aadress, juhiste link ja kaart. Lähtub plokist Ettevõtte andmed."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Pealkiri",
+        "description": "Kuvatakse aadressi kohal.",
+        "property": "heading"
+      },
+      {
+        "title": "Jäta kaart välja",
+        "description": "Näita ainult aadressi ja juhiseid.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

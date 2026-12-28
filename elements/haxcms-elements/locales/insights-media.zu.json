@@ -59,5 +59,13 @@
   "titleGeneric": "Kujwayelekile",
   "titleOk": "Kubukeka kulungile",
   "filesList": "Uhlu lwamafayela esayithi",
-  "inFilesList": "Ohlwini lwamafayela esayithi"
+  "inFilesList": "Ohlwini lwamafayela esayithi",
+  "rebuilding": "Iyakha kabusha…",
+  "rebuildDone": "Kwakhiwe kabusha. Amakhasi angu-{n} ashintshile.",
+  "rebuildDoneOne": "Kwakhiwe kabusha. Ikhasi eli-1 lishintshile.",
+  "rebuildSame": "Uhlu lwekhasi ngalinye belusevele lulungile.",
+  "rebuildFailed": "Inkomba ayikwazanga ukwakhiwa kabusha.",
+  "minutesNote": "{n} kumavidiyo e-YouTube angu-{total}",
+  "minutesNotAsked": "Amavidiyo e-YouTube angakabhekwa",
+  "noYoutube": "Awekho amavidiyo e-YouTube okufanele abhekwe"
 }

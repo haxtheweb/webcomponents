@@ -2,6 +2,7 @@
   "keyNumbers": "Fő számok",
   "flow": "Folyam",
   "flowNote": "az öt részből, {n} leckén át",
+  "flowNoteOne": "az öt részből, 1 leckében",
   "cadences": "Lezáruló leckék",
   "cadencesNote": "autentikus zárlattal végződnek",
   "rests": "Szünetek",

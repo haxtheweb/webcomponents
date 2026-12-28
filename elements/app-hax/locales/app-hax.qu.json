@@ -188,5 +188,7 @@
   "selectedOnSave": "Akllasqa, waqaychaqtiyki churakunqa",
   "nothingAtAddressBefore": "Manam kitipas p'anqapas kanchu kaypi:",
   "nothingAtAddressAfter": ". Panta qillqasqa kanman, utaq kitiqa waqaychasqa kanman. Kitiykikuna uraypi kachkan.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Huk kitipa tiyananta tikray…",
+  "changeASiteAddressName": "Huk kitipa tiyananta tikray"
 }

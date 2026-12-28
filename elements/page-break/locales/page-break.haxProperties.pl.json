@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Tytuł",
-        "description": "Tytuł wyświetlany w motywie i jako pierwszy nagłówek."
+        "description": "Tytuł wyświetlany w motywie i jako pierwszy nagłówek.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Typ",
         "description": "Wizualna etykieta kontekstu strony.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Badaj",
           "watch": "Oglądaj",
           "write": "Pisz"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Tagi",
-        "description": "Lista tagów oddzielonych przecinkami."
+        "description": "Lista tagów oddzielonych przecinkami.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL linku",
-        "description": "URL przekierowania wyświetlany zamiast zawartości strony."
+        "description": "URL przekierowania wyświetlany zamiast zawartości strony.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Cel linku",
         "description": "Otwieraj linki w tym samym lub nowym oknie.",
         "options": {
           "_self": "To samo okno",
           "_blank": "Nowe okno"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Opublikowana",
-        "description": "Odwiedzający widzą tylko opublikowane strony. Cofnięcie publikacji ukrywa przed nimi tę stronę i wszystkie strony podrzędne, także w menu; zalogowani redaktorzy nadal ją widzą."
+        "description": "Odwiedzający widzą tylko opublikowane strony. Cofnięcie publikacji ukrywa przed nimi tę stronę i wszystkie strony podrzędne, także w menu; zalogowani redaktorzy nadal ją widzą.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Ukryj w menu",
-        "description": "Pomiń tę stronę w menu i nawigacji. W przeciwieństwie do cofnięcia publikacji strona pozostaje publiczna i otwiera się każdemu, kto ma jej URL."
+        "description": "Pomiń tę stronę w menu i nawigacji. W przeciwieństwie do cofnięcia publikacji strona pozostaje publiczna i otwiera się każdemu, kto ma jej URL.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Zablokuj stronę",
-        "description": "Wstrzymaj zmiany na tej stronie (treść, stan publikacji, usuwanie) do czasu jej odblokowania. Nie zmienia to, kto może ją zobaczyć."
+        "description": "Wstrzymaj zmiany na tej stronie (treść, stan publikacji, usuwanie) do czasu jej odblokowania. Nie zmienia to, kto może ją zobaczyć.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Zastąp automatyczny slug",
-        "description": "Zablokuj slug przed automatyczną aktualizacją na podstawie tytułu lub strony nadrzędnej."
+        "description": "Zablokuj slug przed automatyczną aktualizacją na podstawie tytułu lub strony nadrzędnej.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Ścieżka",
-        "description": "Slug URL tej strony."
+        "description": "Slug URL tej strony.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Opis",
-        "description": "Opis używany w kolekcjach i do optymalizacji pod kątem wyszukiwarek."
+        "description": "Opis używany w kolekcjach i do optymalizacji pod kątem wyszukiwarek.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Multimedia",
-        "description": "Multimedia reprezentujące stronę, używane w niektórych motywach i widokach."
+        "description": "Multimedia reprezentujące stronę, używane w niektórych motywach i widokach.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Ukryj tytuł strony",
-        "description": "Tytuł strony jest domyślnie wyświetlany. Ukryj go, gdy strona zaczyna się od własnego nagłówka, np. sekcji hero."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ikona powiązana z tą stroną w witrynie."
-      },
-      {
-        "property": "accentColor",
-        "title": "Kolor akcentu",
-        "description": "Kolor powiązany z tą stroną w witrynie."
-      },
-      {
-        "property": "noderefs",
-        "title": "Powiązane treści",
-        "description": "Strony powiązane z tą stroną."
-      },
-      {
-        "property": "parent",
-        "title": "Strona nadrzędna",
-        "description": "Ścieżka strony nadrzędnej."
-      },
-      {
-        "property": "imageFraming",
         "title": "Kadrowanie banera",
-        "description": "Jak multimedia układają się w banerze motywu przy każdym rozmiarze ekranu, w motywach, które wyświetlają je jako baner."
+        "description": "Jak multimedia układają się w banerze motywu przy każdym rozmiarze ekranu, w motywach, które wyświetlają je jako baner.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Ukryj tytuł strony",
+        "description": "Tytuł strony jest domyślnie wyświetlany. Ukryj go, gdy strona zaczyna się od własnego nagłówka, np. sekcji hero.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Ikona",
+        "description": "Ikona powiązana z tą stroną w witrynie.",
+        "property": "icon"
+      },
+      {
+        "title": "Kolor akcentu",
+        "description": "Kolor powiązany z tą stroną w witrynie.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Powiązane treści",
+        "description": "Strony powiązane z tą stroną.",
+        "properties": [
+          {
+            "title": "Strona",
+            "description": "Powiązana strona.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Typ encji",
         "description": "Domyślnie strona, chyba że ustawiono inaczej.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Taksonomia",
           "taxonomyTerm": "Termin taksonomii",
           "region": "Region"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Motyw strony",
-        "description": "Zastąp motyw tylko dla tej strony."
+        "description": "Zastąp motyw tylko dla tej strony.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Autor",
-        "description": "Nazwa użytkownika osoby, która ostatnio modyfikowała tę stronę."
-      },
-      {
-        "property": "description",
-        "title": "Opis",
-        "description": "Opis używany w kolekcjach i do optymalizacji pod kątem wyszukiwarek."
-      },
-      {
-        "property": "icon",
-        "title": "Ikona",
-        "description": "Ikona powiązana z tą stroną w witrynie."
-      },
-      {
-        "property": "accentColor",
-        "title": "Kolor akcentu",
-        "description": "Kolor powiązany z tą stroną w witrynie."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Ukryj w menu",
-        "description": "Ukryj tę stronę w menu, zachowując jej URL."
-      },
-      {
-        "property": "order",
-        "title": "Kolejność",
-        "description": "Kolejność względem stron na tym samym poziomie."
+        "description": "Nazwa użytkownika osoby, która ostatnio modyfikowała tę stronę.",
+        "property": "author"
       }
     ]
   }

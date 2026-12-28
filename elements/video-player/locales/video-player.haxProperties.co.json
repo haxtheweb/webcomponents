@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Fonte",
-        "description": "URL di stu media."
+        "description": "URL di stu media.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Titulu",
-        "description": "Titulu mustratu sottu à u video."
+        "description": "Titulu mustratu sottu à u video.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Imagine d'affissu",
-        "description": "URL di l'imagine d'affissu."
+        "description": "URL di l'imagine d'affissu.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Sottutituli per sordi",
+        "description": "L’URL di u schedariu di sottutituli. Per aghjunghje altre lingue, viutate stu campu, selezziunate torna a video è elencate ogni schedariu in Piste di testu.",
+        "property": "track"
+      },
+      {
         "title": "Piste di testu",
-        "description": "Sottutituli, discrizzioni è altre piste di testu per u video."
+        "description": "Sottutituli, discrizzioni è altre piste di testu per u video.",
+        "properties": [
+          {
+            "title": "Schedariu di a pista",
+            "description": "URL di u schedariu di a pista (furmatu WebVTT).",
+            "property": "src"
+          },
+          {
+            "title": "Etichetta",
+            "description": "Etichetta di a pista (per esempiu 'Inglese', 'Spagnolu', 'Discrizzione audio').",
+            "property": "label"
+          },
+          {
+            "title": "Codice di lingua",
+            "description": "Codice di lingua à duie lettere (per esempiu 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Tipu di pista",
+            "description": "U tipu di pista di testu.",
+            "options": {
+              "subtitles": "Sottutituli",
+              "captions": "Sottutituli per sordi",
+              "descriptions": "Discrizzioni",
+              "chapters": "Capituli",
+              "metadata": "Metadati"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Ora d'iniziu",
-        "description": "Cumincià u video à un mumentu precisu (seconde)."
+        "description": "Cumincià u video à un mumentu precisu (seconde).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Ora di fine",
-        "description": "Finisce u video à un mumentu precisu (seconde), esige un'ora d'iniziu."
+        "description": "Finisce u video à un mumentu precisu (seconde), esige un'ora d'iniziu.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Attivà u modu d'apprendimentu",
-        "description": "Disattiva l'avanzata è a ritornata rapide."
+        "description": "Disattiva l'avanzata è a ritornata rapide.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "Caccià u buttone Apre nant'à YouTube",
-        "description": "Caccia u buttone per apre u video nant'à YouTube."
+        "description": "Caccia u buttone per apre u video nant'à YouTube.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Include un ligame di spartera?",
-        "description": "Furnisce un ligame per sparte u video."
+        "description": "Furnisce un ligame per sparte u video.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Piattà l'indicazioni d'ora",
-        "description": "Piattà l'indicazioni d'ora nant'à a trascrizzione."
+        "description": "Piattà l'indicazioni d'ora nant'à a trascrizzione.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Piattà a trascrizzione",
-        "description": "Piattà a trascrizzione per difettu."
+        "description": "Piattà a trascrizzione per difettu.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Pista di discrizzione audio",
-        "description": "URL di una pista di discrizzione audio (schedariu MP3) chì narra l'elementi visivi."
+        "description": "URL di una pista di discrizzione audio (schedariu MP3) chì narra l'elementi visivi.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Culore d'accentu",
-        "description": "(obsoletu) Selezziunate u culore d'accentu di u lettore."
+        "description": "(obsoletu) Selezziunate u culore d'accentu di u lettore.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "Indica s'è CORS deve esse adupratu.",
         "options": {
+          "": "",
           "anonymous": "anonimu",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Permette a lettura in fondu",
-        "description": "Cuntinuà à ghjucà quandu l'unghjetta di u navigatore perde u focu."
+        "description": "Cuntinuà à ghjucà quandu l'unghjetta di u navigatore perde u focu.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Tema bughju per a trascrizzione",
-        "description": "Attivà u tema bughju per a trascrizzione."
+        "description": "Attivà u tema bughju per a trascrizzione.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Disattivà l'interattività",
-        "description": "Disattivà u modu interattivu chì rende a trascrizzione cliccabile."
+        "description": "Disattivà u modu interattivu chì rende a trascrizzione cliccabile.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Lingua",
-        "description": "Lingua di u media."
+        "description": "Lingua di u media.",
+        "property": "lang"
       }
     ]
   }

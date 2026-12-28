@@ -13,5 +13,10 @@
   "sendHelpSite": "Yana buɗe sabon issue a ma'ajiyar wannan shafin. Za ka iya duba shi kafin a aika.",
   "sendHelpHax": "Yana buɗe sabon issue a haxtheweb/issues. Za ka iya duba shi kafin a aika.",
   "already": "An riga an ba da rahoto?",
-  "picked": "An zaɓa: {what}"
+  "picked": "An zaɓa: {what}",
+  "move": "Matsar da wannan ɓangaren",
+  "moveHelp": "Ja don matsarwa. Maɓallan kibiya ma suna matsar da shi; Home yana mayar da shi.",
+  "collapse": "Naɗe wannan ɓangaren",
+  "expand": "Buɗe wannan ɓangaren",
+  "lensesOff": "An kashe tabarau, don haka shafin yana aiki kamar yadda aka saba. Kunna tabarau don zaɓar sassan shafin."
 }

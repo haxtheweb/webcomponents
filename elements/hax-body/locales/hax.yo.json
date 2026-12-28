@@ -152,6 +152,8 @@
   "typeForQuickActions": "Tẹ '/' fún àwọn ìgbésẹ̀ kíákíá",
   "addBlockHere": "Ṣàfikún búlọ́ọ̀kù níbí (/)",
   "leaveEditingHint": "Ó ń ṣàtúnṣe. Tab ń sún ọ̀rọ̀ wọlé. Láti kúrò ní agbègbè àtúnṣe, tẹ Escape, lẹ́yìn náà Tab.",
+  "blockAdded": "A ti fi {block} kún un",
+  "blocksAdded": "Àwọn búlọ́ọ̀kù tí a fi kún un: {count}",
   "uploadSuccessful": "Ìgbéjáde ṣàṣeyọrí!",
   "cantHandleLinkType": "Má bínú, HAX kò tíì mọ bí a ṣe ń bójútó irú ìjápọ̀ yẹn.",
   "pickHowToPresent": "Yan bí o ṣe fẹ́ ṣàfihàn {type} yìí",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "A ti fi àwòṣe \"{title}\" pamọ́ pẹ̀lú fáìlì 1 ({where})",
   "templateSavedInWithFiles": "A ti fi àwòṣe \"{title}\" pamọ́ pẹ̀lú fáìlì {count} ({where})",
   "templateSavedInWithoutFiles": "A ti fi àwòṣe \"{title}\" pamọ́ ({where}), ṣùgbọ́n kì í ṣe àwọn fáìlì rẹ̀: {message}",
-  "uploadTooLarge": "fáìlì náà jẹ́ {size} MB, ojú-òpó yìí sì ń gba fáìlì títí dé {max} MB"
+  "uploadTooLarge": "fáìlì náà jẹ́ {size} MB, ojú-òpó yìí sì ń gba fáìlì títí dé {max} MB",
+  "whatShouldHappenWithImages": "Kí ni kí a ṣe sí àwọn àwòrán wọ̀nyí?",
+  "imagesDropCancelled": "A gbé àwọn àwòrán náà sí àwọn fáìlì ojú-òpó rẹ ṣùgbọ́n a kò fi wọ́n sórí ojú-ìwé.",
+  "noBlocksMatch": "Kò sí búlọ́ọ̀kù tó bá \"{text}\" mu",
+  "blocksShown": "Àwọn búlọ́ọ̀kù tí a fi hàn: {count}",
+  "openFolderTitle": "Ṣí fódà",
+  "openFolder": "Ṣí fódà {name}",
+  "folderEmpty": "Fódà yìí ṣófo. Ju àwọn fáìlì sókè láti gbé wọn síbí.",
+  "folderFiles": "fáìlì {n}",
+  "uploadToFolder": "Gbé sókè sí fódà"
 }

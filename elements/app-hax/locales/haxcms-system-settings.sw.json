@@ -89,7 +89,7 @@
   "info": "Taarifa",
   "comingSoon": "Inakuja hivi karibuni",
   "systemSettings": "Mipangilio ya mfumo",
-  "systemSettingsDescription": "Vidhibiti vya kiwango cha mfumo kwa hali ya utekelezaji, vifurushi, mandhari, vizuizi vinavyoruhusiwa, miunganisho, chaguomsingi za media, chaguomsingi za usanidi, na msimbo maalum wa jumla.",
+  "systemSettingsDescription": "Vidhibiti vya kiwango cha mfumo kwa hali ya uendeshaji, Vifurushi, mandhari, vizuizi vinavyoruhusiwa, chaguomsingi za midia, chaguomsingi za usanidi, na msimbo maalum wa jumla.",
   "loadingSkeletonOptions": "Inapakia chaguo za vifurushi…",
   "dragDropSkeleton": "Buruta na udondoshe faili ya JSON ya kifurushi ili kuiongeza kwenye vifurushi vya watumiaji.",
   "uploadEndpointUnavailable": "Sehemu ya mwisho ya kupakia haipatikani kwa backend hii.",

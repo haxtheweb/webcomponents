@@ -188,5 +188,7 @@
   "selectedOnSave": "Ընտրված է, կկիրառվի պահպանելիս",
   "nothingAtAddressBefore": "Կայք կամ էջ չկա այս հասցեով՝",
   "nothingAtAddressAfter": "։ Հնարավոր է՝ սխալ է մուտքագրված, կամ կայքը արխիվացված է։ Ձեր կայքերը ներքևում են։",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Փոխել կայքի հասցեն…",
+  "changeASiteAddressName": "Փոխել կայքի հասցեն"
 }

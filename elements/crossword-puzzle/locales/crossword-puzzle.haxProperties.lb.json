@@ -6,58 +6,70 @@
   "settings": {
     "configure": [
       {
-        "property": "question",
         "title": "Titel",
-        "description": "Den Titel oder d'Fro iwwer dem Kräizwuerträtsel."
+        "description": "Den Titel oder d'Fro iwwer dem Kräizwuerträtsel.",
+        "property": "question"
       },
       {
-        "property": "answers",
         "title": "Wierder",
-        "description": "All Wuert a säin Hiweis. D'Gitter gëtt aus dëser Lëscht generéiert: dat längste Wuert gëtt als éischt placéiert, an déi aner kräizen et op gemeinsame Buschtawen."
+        "description": "All Wuert a säin Hiweis. D'Gitter gëtt aus dëser Lëscht generéiert: dat längste Wuert gëtt als éischt placéiert, an déi aner kräizen et op gemeinsame Buschtawen.",
+        "properties": [
+          {
+            "title": "Wuert",
+            "description": "D'Äntwert. Espacen a Satzzeeche ginn net an d'Gitter iwwerholl.",
+            "property": "label"
+          },
+          {
+            "title": "Hiweis",
+            "description": "Wat d'Léierend liesen, fir d'Wuert erauszefannen.",
+            "property": "clue"
+          }
+        ],
+        "property": "answers"
       }
     ],
     "advanced": [
       {
-        "property": "maxAttempts",
         "title": "Versich",
-        "description": "Wéi oft e Léierende kontrolléiere kann. 0 heescht onbegrenzt."
+        "description": "Wéi oft e Léierende kontrolléiere kann. 0 heescht onbegrenzt.",
+        "property": "maxAttempts"
       },
       {
-        "property": "accentColor",
         "title": "Akzentfaarf",
-        "description": "Optional Faarf fir de Kapp-Chip, dat aktiivt Wuert an d'Aktiounsknäppercher."
+        "description": "Optional Faarf fir de Kapp-Chip, dat aktiivt Wuert an d'Aktiounsknäppercher.",
+        "property": "accentColor"
       },
       {
-        "property": "collapsible",
         "title": "Zouklappbar",
-        "description": "Dëst Kräizwuerträtsel als Zeil weisen, déi op- an zougeet. Wann een opgeet, ginn déi aner zouklappbar Froen dernieft zou."
+        "description": "Dëst Kräizwuerträtsel als Zeil weisen, déi op- an zougeet. Wann een opgeet, ginn déi aner zouklappbar Froen dernieft zou.",
+        "property": "collapsible"
       },
       {
-        "property": "collapsed",
         "title": "Zougeklappt ufänken",
-        "description": "Wann zouklappbar, als zou Zeil ufänken, déi just den Titel a säi Status weist."
+        "description": "Wann zouklappbar, als zou Zeil ufänken, déi just den Titel a säi Status weist.",
+        "property": "collapsed"
       },
       {
-        "property": "gradingFormat",
         "title": "Bewäertungsformat",
-        "description": "OER Schema: Bewäertungsformat fir dës Evaluatioun (z. B. Punkten, Buschtaf, Prozent, Ofschloss)."
+        "description": "OER Schema: Bewäertungsformat fir dës Evaluatioun (z. B. Punkten, Buschtaf, Prozent, Ofschloss).",
+        "property": "gradingFormat"
       },
       {
-        "property": "hasLearningObjective",
         "title": "Léierzil",
-        "description": "OER Schema: Léierzil, dat mat dëser Evaluatioun verbonnen ass."
+        "description": "OER Schema: Léierzil, dat mat dëser Evaluatioun verbonnen ass.",
+        "property": "hasLearningObjective"
       }
     ],
     "developer": [
       {
-        "property": "quizName",
         "title": "Numm vum Quiz",
-        "description": "Quiznumm fir d'xAPI-Identifikatioun an Analysesystemer."
+        "description": "Quiznumm fir d'xAPI-Identifikatioun an Analysesystemer.",
+        "property": "quizName"
       },
       {
-        "property": "forCourse",
         "title": "Cours",
-        "description": "OER Schema: Cours, fir deen dës Evaluatioun geduecht ass."
+        "description": "OER Schema: Cours, fir deen dës Evaluatioun geduecht ass.",
+        "property": "forCourse"
       }
     ]
   }

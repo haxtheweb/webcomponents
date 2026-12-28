@@ -138,5 +138,7 @@
   "undoAction": "元に戻す: {action}",
   "undone": "元に戻しました: {action}",
   "unlockedPage": "{title} のロックを解除しました",
-  "withSubpages": "サブページ {count} 件を含む"
+  "withSubpages": "サブページ {count} 件を含む",
+  "pageCountOne": "1 ページ",
+  "unpublished": "非公開"
 }

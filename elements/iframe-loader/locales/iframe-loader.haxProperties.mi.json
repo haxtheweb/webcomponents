@@ -6,46 +6,61 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "URL Rauemi",
-        "description": "Te wāhitau o te whārangi tukutuku hei tāmau."
+        "description": "Te wāhitau o te whārangi tukutuku hei tāmau.",
+        "property": "source"
       },
       {
-        "property": "height",
         "title": "Teitei",
-        "description": "Te teitei o te whārangi kua tāmaua."
+        "description": "Te teitei o te whārangi kua tāmaua.",
+        "property": "height"
       },
       {
-        "property": "width",
         "title": "Whānui",
-        "description": "Te whānui o te whārangi kua tāmaua."
+        "description": "Te whānui o te whārangi kua tāmaua.",
+        "property": "width"
       }
     ],
     "advanced": [
       {
-        "property": "allowForms",
+        "title": "Kōnae kaiwhakarato taiwhanga",
+        "description": "Mō tētahi taiwhanga pūtirotiro: te kōnae a te kaiwhakarato, he wāhitau ka mutu ki /.well-known/lab-supplier.json. Kātahi ka whakamahi i te Arowhaitia ngā taiwhanga i te paraka hei kōwhiri i tētahi. Ka kite ngā ākonga i ngā hiahia o te taiwhanga, ā, mā rātou anō e tīmata.",
+        "property": "manifest"
+      },
+      {
+        "title": "Taiwhanga",
+        "description": "Ka whakakīia ina kōwhiria e koe tētahi taiwhanga i te paraka.",
+        "property": "lab"
+      },
+      {
+        "title": "Putanga taiwhanga",
+        "description": "Puritia te taiwhanga ki tētahi putanga kotahi, pēnei i te 1.2.0. Waiho kia piako mō tōna putanga o nāianei.",
+        "property": "version"
+      },
+      {
         "title": "Whakaaetia ngā puka",
-        "description": "Tukua te whārangi kua tāmau kia tuku puka."
+        "description": "Tukua te whārangi kua tāmau kia tuku puka.",
+        "property": "allowForms"
       },
       {
-        "property": "allowPopups",
         "title": "Whakaaetia ngā matapihi puta ake",
-        "description": "Tukua te whārangi kua tāmau kia whakatuwhera matapihi puta ake me ngā ripa hou."
+        "description": "Tukua te whārangi kua tāmau kia whakatuwhera matapihi puta ake me ngā ripa hou.",
+        "property": "allowPopups"
       },
       {
-        "property": "allowModals",
         "title": "Whakaaetia ngā kōrerorero",
-        "description": "Tukua te whārangi kua tāmau kia whakaatu kōrerorero whakatūpato, whakaū, tā hoki."
+        "description": "Tukua te whārangi kua tāmau kia whakaatu kōrerorero whakatūpato, whakaū, tā hoki.",
+        "property": "allowModals"
       },
       {
-        "property": "allowDownloads",
         "title": "Whakaaetia ngā tikiake",
-        "description": "Tukua te whārangi kua tāmau kia tikiake kōnae."
+        "description": "Tukua te whārangi kua tāmau kia tikiake kōnae.",
+        "property": "allowDownloads"
       },
       {
-        "property": "localNetwork",
         "title": "Whakaaetia ngā taupānga ki tēnei rorohiko",
-        "description": "Tukua te whārangi kua tāmau kia tono ki te toro atu ki ngā taupānga i te rorohiko, i te whatunga rānei o te manuhiri, pērā i tētahi AI ā-rohe. Ka pātai tuatahi te pūtirotiro ki te manuhiri."
+        "description": "Tukua te whārangi kua tāmau kia tono ki te toro atu ki ngā taupānga i te rorohiko, i te whatunga rānei o te manuhiri, pērā i tētahi AI ā-rohe. Ka pātai tuatahi te pūtirotiro ki te manuhiri.",
+        "property": "localNetwork"
       }
     ]
   }

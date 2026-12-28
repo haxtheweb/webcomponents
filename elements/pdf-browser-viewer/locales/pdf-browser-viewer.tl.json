@@ -6,5 +6,7 @@
   "exitFullScreen": "Lumabas sa full screen",
   "notSupported": "Mukhang hindi naka-configure ang iyong Web browser para magpakita ng mga PDF file. Walang problema, basta",
   "notSupportedLink": "i-click ito para i-download ang PDF file.",
-  "download": "I-download"
+  "download": "I-download",
+  "opensOutside": "Bumubukas ang PDF na ito sa sarili nitong pahina.",
+  "openPdf": "Buksan ang PDF"
 }

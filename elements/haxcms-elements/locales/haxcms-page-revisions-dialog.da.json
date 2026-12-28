@@ -149,5 +149,10 @@
   "yesterday": "I går",
   "restoreRecordedMessage": "Sideversion gendannet: {title}, versionen fra {when}",
   "savedWithOtherPages": "Gemt sammen med ændringer af andre sider",
-  "pageNotInSite": "En side, der ikke længere er på webstedet"
+  "pageNotInSite": "En side, der ikke længere er på webstedet",
+  "opFile": "Filændring",
+  "addedWordsOne": "+1 ord",
+  "removedWordsOne": "−1 ord",
+  "addedLinesOne": "+1 linje",
+  "removedLinesOne": "−1 linje"
 }

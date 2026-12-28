@@ -37,6 +37,7 @@
   "schema": "Eskema-kontratuak",
   "rel": "Harremanak",
   "dragHint": "Arrastatu mugitzeko · atximurkatu edo Ctrl + korritu zoom egiteko",
+  "tileKeys": "Gezi-teklak fitxaz fitxa mugitzen dira",
   "prerelease": "Aurre-bertsioa",
   "planned": "Aurreikusia",
   "gap": "Hutsunea",

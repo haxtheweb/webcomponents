@@ -36,5 +36,9 @@
   "close": "关脱",
   "levelInfo": "信息",
   "levelWarn": "警告",
-  "levelError": "错误"
+  "levelError": "错误",
+  "leaveTitle": "改动还呒没保存，要走𠲎？",
+  "leaveText": "侬辣搿个画面浪改个物事还呒没保存。",
+  "stay": "留下",
+  "discardAndLeave": "放弃改动"
 }

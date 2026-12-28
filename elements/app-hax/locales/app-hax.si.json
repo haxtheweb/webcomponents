@@ -188,5 +188,7 @@
   "selectedOnSave": "තෝරා ඇත, ඔබ සුරකින විට යෙදේ",
   "nothingAtAddressBefore": "මෙහි අඩවියක් හෝ පිටුවක් නැත:",
   "nothingAtAddressAfter": ". එය වැරදියට ටයිප් කර තිබිය හැක, නැතහොත් අඩවිය සංරක්ෂණය කර තිබිය හැක. ඔබේ අඩවි පහතින් ඇත.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "අඩවියක ලිපිනය වෙනස් කරන්න…",
+  "changeASiteAddressName": "අඩවියක ලිපිනය වෙනස් කරන්න"
 }

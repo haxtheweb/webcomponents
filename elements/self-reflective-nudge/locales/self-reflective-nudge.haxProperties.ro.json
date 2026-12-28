@@ -6,23 +6,45 @@
   "settings": {
     "configure": [
       {
-        "property": "input",
         "title": "Tip de intrare",
         "description": "Cum raportează studentul cum se descurcă. Ambele folosesc o scară de la 0 la 4 (notă: F=0, D=1, C=2, B=3, A=4; stare: foarte slabă=0 până la excelentă=4).",
         "options": {
           "grade": "Notă cu litere",
           "mood": "Stare de spirit"
-        }
+        },
+        "property": "input"
       },
       {
-        "property": "prompt",
         "title": "Întrebare",
-        "description": "Întrebare pentru student. Lasă gol pentru a folosi valoarea implicită pentru tipul de intrare."
+        "description": "Întrebare pentru student. Lasă gol pentru a folosi valoarea implicită pentru tipul de intrare.",
+        "property": "prompt"
       },
       {
-        "property": "nudges",
         "title": "Impulsuri",
-        "description": "Feedback afișat pentru un interval de răspunsuri. Se folosește primul interval care se potrivește."
+        "description": "Feedback afișat pentru un interval de răspunsuri. Se folosește primul interval care se potrivește.",
+        "properties": [
+          {
+            "title": "Valoare minimă",
+            "description": "Cel mai mic răspuns (0 – 4) căruia i se aplică acest îndemn. Lasă gol pentru a nu avea limită inferioară.",
+            "property": "minValue"
+          },
+          {
+            "title": "Valoare maximă",
+            "description": "Cel mai mare răspuns (0 – 4) căruia i se aplică acest îndemn. Lasă gol pentru a nu avea limită superioară.",
+            "property": "maxValue"
+          },
+          {
+            "title": "Îndemn",
+            "description": "Feedback sau sugestie afișată elevului.",
+            "property": "nudge"
+          },
+          {
+            "title": "Link",
+            "description": "Pagină opțională de revăzut, de exemplu node/15 sau un URL complet.",
+            "property": "link"
+          }
+        ],
+        "property": "nudges"
       }
     ]
   }

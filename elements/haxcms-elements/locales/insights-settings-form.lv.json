@@ -1,0 +1,9 @@
+{
+  "save": "Saglabāt",
+  "saving": "Saglabā…",
+  "useDefaults": "Izmantot noklusējumus",
+  "saved": "Saglabāts",
+  "saveFailed": "Šos iestatījumus neizdevās saglabāt.",
+  "wholeNumber": "{label}: vesels skaitlis no {min} līdz {max}",
+  "daysOption": "Dienas: {n}"
+}

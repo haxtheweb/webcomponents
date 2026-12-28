@@ -152,6 +152,8 @@
   "typeForQuickActions": "빠른 작업은 '/'를 입력하세요",
   "addBlockHere": "여기에 블록 추가(/)",
   "leaveEditingHint": "편집 중입니다. Tab은 텍스트를 들여씁니다. 편집 영역을 벗어나려면 Escape를 누른 다음 Tab을 누르세요.",
+  "blockAdded": "{block} 추가됨",
+  "blocksAdded": "추가된 블록: {count}",
   "uploadSuccessful": "업로드 성공!",
   "cantHandleLinkType": "죄송합니다. HAX가 아직 이 유형의 링크를 처리할 수 없습니다.",
   "pickHowToPresent": "이 {type}을(를) 표시할 방법 선택",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "템플릿 \"{title}\"이(가) 파일 1개와 함께 저장됨({where})",
   "templateSavedInWithFiles": "템플릿 \"{title}\"이(가) 파일 {count}개와 함께 저장됨({where})",
   "templateSavedInWithoutFiles": "템플릿 \"{title}\"은(는) 저장되었지만({where}) 파일은 저장되지 않음: {message}",
-  "uploadTooLarge": "파일 크기는 {size} MB이며, 이 사이트는 최대 {max} MB까지 받습니다"
+  "uploadTooLarge": "파일 크기는 {size} MB이며, 이 사이트는 최대 {max} MB까지 받습니다",
+  "whatShouldHappenWithImages": "이 이미지들을 어떻게 할까요?",
+  "imagesDropCancelled": "이미지가 사이트 파일에 업로드되었지만 페이지에는 배치되지 않았습니다.",
+  "noBlocksMatch": "\"{text}\"와(과) 일치하는 블록이 없습니다",
+  "blocksShown": "표시된 블록: {count}",
+  "openFolderTitle": "폴더 열기",
+  "openFolder": "{name} 폴더 열기",
+  "folderEmpty": "이 폴더는 비어 있습니다. 위에 파일을 끌어다 놓으면 여기에 업로드됩니다.",
+  "folderFiles": "파일 {n}개",
+  "uploadToFolder": "폴더에 업로드"
 }

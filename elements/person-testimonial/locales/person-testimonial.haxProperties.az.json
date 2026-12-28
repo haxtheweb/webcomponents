@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Şəkil",
-        "description": "Rəyə şəkil əlavə et."
+        "description": "Rəyə şəkil əlavə et.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Tam ad",
-        "description": "Rəy verən şəxsin adı."
+        "description": "Rəy verən şəxsin adı.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Vəzifə və ya iş adı",
-        "description": "Şəxsin vəzifəsi və ya iş adı."
+        "description": "Şəxsin vəzifəsi və ya iş adı.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Sitat",
-        "description": "Rəy müəllifindən sitat."
+        "description": "Rəy müəllifindən sitat.",
+        "slot": ""
+      },
+      {
+        "title": "Ulduzlar",
+        "description": "Şəxsin verdiyi ulduzlar, 1-dən 5-ə qədər. Ulduz yoxdursa, boş saxlayın.",
+        "property": "rating"
+      },
+      {
+        "title": "Haradan götürülüb",
+        "description": "Sitatın götürüldüyü sayt və ya qəzet.",
+        "property": "source"
+      },
+      {
+        "title": "Orijinala keçid",
+        "description": "Sitatın ilk dəfə dərc olunduğu ünvan.",
+        "property": "link"
       }
     ]
   }

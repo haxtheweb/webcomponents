@@ -56,5 +56,7 @@
   "siteArchived": "Side argivearre: {title}",
   "restoreSiteTitle": "{title} weromsette?",
   "restoreSiteMessage": "{title} giet werom nei jo aktive siden.",
-  "restoreSiteConfirm": "Side weromsette"
+  "restoreSiteConfirm": "Side weromsette",
+  "changeAddress": "Adres feroarje",
+  "siteAddressChanged": "Adres feroare: {title}"
 }

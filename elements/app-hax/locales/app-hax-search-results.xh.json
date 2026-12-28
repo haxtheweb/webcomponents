@@ -6,6 +6,9 @@
   "next": "Okulandelayo",
   "nextSites": "Iisayithi ezilandelayo",
   "viewNextSites": "Jonga iisayithi ezilandelayo kwikharusele",
+  "sitesShown": "Iisayithi eziboniswayo: {count}",
+  "sitesFailed": "Iisayithi zakho azikwazanga ukulayishwa.",
+  "tryAgain": "Zama kwakhona",
   "noResults": "Akukho ziphumo",
   "noResultsCreateNewSite": "Akukho ziphumo, Yenza isayithi entsha!",
   "noArchivedSites": "Akukho ziza zigciniweyo kuvimba"

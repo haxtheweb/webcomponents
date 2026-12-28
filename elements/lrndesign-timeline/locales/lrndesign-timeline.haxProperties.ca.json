@@ -6,26 +6,48 @@
   "settings": {
     "configure": [
       {
-        "property": "timelineTitle",
         "title": "Títol de la cronologia",
-        "description": "Un títol per a la cronologia."
+        "description": "Un títol per a la cronologia.",
+        "property": "timelineTitle"
       },
       {
-        "slot": "",
         "title": "Descripció de la cronologia",
-        "description": "Text opcional que descriu la cronologia."
+        "description": "Text opcional que descriu la cronologia.",
+        "slot": ""
       },
       {
-        "property": "events",
         "title": "Esdeveniments de la cronologia",
-        "description": "Els esdeveniments de la cronologia"
+        "description": "Els esdeveniments de la cronologia",
+        "properties": [
+          {
+            "title": "Encapçalament de l'esdeveniment",
+            "description": "L'encapçalament de l'esdeveniment.",
+            "property": "heading"
+          },
+          {
+            "title": "Detalls de l'esdeveniment",
+            "description": "El text principal amb els detalls de l'esdeveniment.",
+            "property": "details"
+          },
+          {
+            "title": "Imatge de l'esdeveniment",
+            "description": "El camí de la imatge.",
+            "property": "imagesrc"
+          },
+          {
+            "title": "Text alternatiu de la imatge de l'esdeveniment",
+            "description": "El text alternatiu de la imatge (per a l'accessibilitat).",
+            "property": "imagealt"
+          }
+        ],
+        "property": "events"
       }
     ],
     "advanced": [
       {
-        "property": "accentColor",
         "title": "Color d'accent",
-        "description": "Un color d'accent opcional."
+        "description": "Un color d'accent opcional.",
+        "property": "accentColor"
       }
     ]
   }

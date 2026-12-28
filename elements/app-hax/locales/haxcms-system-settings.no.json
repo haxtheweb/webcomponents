@@ -89,7 +89,7 @@
   "info": "Info",
   "comingSoon": "Kommer snart",
   "systemSettings": "Systeminnstillinger",
-  "systemSettingsDescription": "Kontroller på systemnivå for kjøretidsstatus, sett, temaer, tillatte blokker, integrasjoner, mediestandarder, konfigurasjonsstandarder og global egendefinert kode.",
+  "systemSettingsDescription": "Styring på systemnivå for driftsstatus, sett, temaer, tillatte blokker, standarder for medier, standardkonfigurasjon og global egendefinert kode.",
   "loadingSkeletonOptions": "Laster alternativer for sett…",
   "dragDropSkeleton": "Dra og slipp en JSON-fil for et sett for å legge det til i brukersettene.",
   "uploadEndpointUnavailable": "Endepunkt for opplasting er utilgjengelig for denne backenden.",

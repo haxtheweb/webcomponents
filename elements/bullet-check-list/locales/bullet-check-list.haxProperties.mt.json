@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titlu",
-        "description": "Isem il-lista. Jinqara b'leħen għoli bħala t-tikketta tal-grupp ta' kaxxi tal-immarkar."
+        "description": "Isem il-lista. Jinqara b'leħen għoli bħala t-tikketta tal-grupp ta' kaxxi tal-immarkar.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Elementi",
-        "description": "Kull element huwa kaxxa tal-immarkar. Elementi mmarkati jew diżattivati ma jistgħux jinbidlu mill-qarrejja."
+        "description": "Kull element huwa kaxxa tal-immarkar. Elementi mmarkati jew diżattivati ma jistgħux jinbidlu mill-qarrejja.",
+        "properties": [
+          {
+            "title": "Tikketta",
+            "property": "label"
+          },
+          {
+            "title": "Diġà mmarkat",
+            "description": "Jidher bħala lest u msakkar.",
+            "property": "checked"
+          },
+          {
+            "title": "Diżattivat",
+            "description": "Jidher iżda l-qarrejja ma jistgħux jibdluh.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Numerata",
-        "description": "Uri lista numerata minflok waħda b'bullets."
+        "description": "Uri lista numerata minflok waħda b'bullets.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Status",
         "description": "Jibdel il-kuluri biex jaqblu ma' stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Konferma",
           "warning": "Twissija",
           "stop": "Waqfa"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID tal-ħażna",
-        "description": "ID uniku użat biex jiftakar il-progress tal-qarrej fuq l-apparat tiegħu. Iġġenerat awtomatikament; ibdlu biss biex taqsam il-progress bejn listi jew biex tibda mill-ġdid."
+        "description": "ID uniku użat biex jiftakar il-progress tal-qarrej fuq l-apparat tiegħu. Iġġenerat awtomatikament; ibdlu biss biex taqsam il-progress bejn listi jew biex tibda mill-ġdid.",
+        "property": "storageId"
       }
     ]
   }

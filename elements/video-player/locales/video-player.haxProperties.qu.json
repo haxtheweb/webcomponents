@@ -6,102 +6,137 @@
   "settings": {
     "configure": [
       {
-        "property": "source",
         "title": "Pukyu",
-        "description": "Kay mediap URL-nin."
+        "description": "Kay mediap URL-nin.",
+        "property": "source"
       },
       {
-        "property": "mediaTitle",
         "title": "Suti",
-        "description": "Video urayninpi rikuchisqa suti."
+        "description": "Video urayninpi rikuchisqa suti.",
+        "property": "mediaTitle"
       },
       {
-        "property": "thumbnailSrc",
         "title": "Poster siq'i",
-        "description": "Poster siq'ip URL-nin."
+        "description": "Poster siq'ip URL-nin.",
+        "property": "thumbnailSrc"
       },
       {
-        "property": "tracks",
+        "title": "Subtitulokuna",
+        "description": "Subtitulo willañiqipa URL. Aswan simikunata yapanapaq, kayta pichay, videota yapamanta akllay, Qillqa pistakuna nisqapi sapa willañiqita churay.",
+        "property": "track"
+      },
+      {
         "title": "Qillqa pistakuna",
-        "description": "Videopaq pakasqa subtítulokuna, subtítulokuna, willakuykuna hinallataq huk qillqa pistakuna."
+        "description": "Videopaq pakasqa subtítulokuna, subtítulokuna, willakuykuna hinallataq huk qillqa pistakuna.",
+        "properties": [
+          {
+            "title": "Pista archivo",
+            "description": "Pista archivopa URL (WebVTT formato).",
+            "property": "src"
+          },
+          {
+            "title": "Etiqueta",
+            "description": "Pistapa etiquetan (kayhina: 'Inglés', 'Español', 'Uyarina willakuy').",
+            "property": "label"
+          },
+          {
+            "title": "Simi código",
+            "description": "Iskay sanampayuq simi código (kayhina: 'en', 'es', 'fr').",
+            "property": "srclang"
+          },
+          {
+            "title": "Pista laya",
+            "description": "Qillqa pistapa layan.",
+            "options": {
+              "subtitles": "Subtítulokuna",
+              "captions": "Pakasqa subtítulokuna",
+              "descriptions": "Willakuykuna",
+              "chapters": "Capítulokuna",
+              "metadata": "Metadatokuna"
+            },
+            "property": "kind"
+          }
+        ],
+        "property": "tracks"
       }
     ],
     "advanced": [
       {
-        "property": "startTime",
         "title": "Qallariy pacha",
-        "description": "Videota huk pachapi qallarichiy (segundokuna)."
+        "description": "Videota huk pachapi qallarichiy (segundokuna).",
+        "property": "startTime"
       },
       {
-        "property": "endTime",
         "title": "Tukukuy pacha",
-        "description": "Videota huk pachapi tukuchiy (segundokuna), qallariy pachatam mañan."
+        "description": "Videota huk pachapi tukuchiy (segundokuna), qallariy pachatam mañan.",
+        "property": "endTime"
       },
       {
-        "property": "learningMode",
         "title": "Yachay kayta hap'ichiy",
-        "description": "Utqaylla ñawpaqman qhipaman puriyta wañuchin."
+        "description": "Utqaylla ñawpaqman qhipaman puriyta wañuchin.",
+        "property": "learningMode"
       },
       {
-        "property": "hideYoutubeLink",
         "title": "YouTube-pi kichay botonta hurquy",
-        "description": "Videota YouTube-pi kichana botonta hurqun."
+        "description": "Videota YouTube-pi kichana botonta hurqun.",
+        "property": "hideYoutubeLink"
       },
       {
-        "property": "linkable",
         "title": "Rakinakuy t'inkita yapankichu?",
-        "description": "Videota rakinakunapaq t'inkita qun."
+        "description": "Videota rakinakunapaq t'inkita qun.",
+        "property": "linkable"
       },
       {
-        "property": "hideTimestamps",
         "title": "Pacha unanchakunata pakay",
-        "description": "Qillqasqapi pacha unanchakunata pakay."
+        "description": "Qillqasqapi pacha unanchakunata pakay.",
+        "property": "hideTimestamps"
       },
       {
-        "property": "hideTranscript",
         "title": "Qillqasqata Pakay",
-        "description": "Qillqasqata kikinmanta pakay."
+        "description": "Qillqasqata kikinmanta pakay.",
+        "property": "hideTranscript"
       },
       {
-        "property": "audioDescriptionSource",
         "title": "Uyarina willakuy pista",
-        "description": "Uyarina willakuy pistapa URL (MP3 archivo), rikuna kaqkunata willakun."
+        "description": "Uyarina willakuy pistapa URL (MP3 archivo), rikuna kaqkunata willakun.",
+        "property": "audioDescriptionSource"
       },
       {
-        "property": "accentColor",
         "title": "Rikchachiq llimpi",
-        "description": "(mañaña llamk'achinachu) Puklachiqpaq accent llimpita akllay."
+        "description": "(mañaña llamk'achinachu) Puklachiqpaq accent llimpita akllay.",
+        "property": "accentColor"
       }
     ],
     "developer": [
       {
-        "property": "crossorigin",
         "title": "Crossorigin",
         "description": "CORS llamk'achinachus kasqanta willan.",
         "options": {
+          "": "",
           "anonymous": "mana sutiyuq",
           "use-credentials": "use-credentials"
-        }
+        },
+        "property": "crossorigin"
       },
       {
-        "property": "allowBackgroundPlay",
         "title": "Qhipapi puklachiyta saqiy",
-        "description": "Navegador pestaña mana akllasqa kaptinpas puklachkallay."
+        "description": "Navegador pestaña mana akllasqa kaptinpas puklachkallay.",
+        "property": "allowBackgroundPlay"
       },
       {
-        "property": "darkTranscript",
         "title": "Qillqasqapaq tuta rikch'ay",
-        "description": "Qillqasqapaq tuta rikch'ayta hap'ichiy."
+        "description": "Qillqasqapaq tuta rikch'ayta hap'ichiy.",
+        "property": "darkTranscript"
       },
       {
-        "property": "disableInteractive",
         "title": "Kuyuqta Wañuchiy",
-        "description": "Qillqasqata ñit'inalla ruraq kuyuq kayta wañuchiy."
+        "description": "Qillqasqata ñit'inalla ruraq kuyuq kayta wañuchiy.",
+        "property": "disableInteractive"
       },
       {
-        "property": "lang",
         "title": "Simi",
-        "description": "Mediap simin."
+        "description": "Mediap simin.",
+        "property": "lang"
       }
     ]
   }

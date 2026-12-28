@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Lutur á prísalista",
+    "description": "Ein lutur og hvat hann kostar."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Navn",
+        "description": "Hvat hann eitur.",
+        "property": "name"
+      },
+      {
+        "title": "Prísur",
+        "description": "Sum tað skal lesast: $14, frá $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Nota",
+        "description": "Stutt orð aftan á navnið, t.d. vegetarmatur ella sterkur.",
+        "property": "note"
+      },
+      {
+        "title": "Útselt",
+        "description": "Verður standandi á listanum, yvirstrikaður.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

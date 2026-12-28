@@ -6,5 +6,7 @@
   "exitFullScreen": "ከሙሉ ማያ ውጣ",
   "notSupported": "የድር አሳሽዎ PDF ፋይሎችን ለማሳየት እንዳልተዋቀረ ይመስላል። ችግር የለም፣ ብቻ",
   "notSupportedLink": "የPDF ፋይሉን ለማውረድ እዚህ ጠቅ ያድርጉ።",
-  "download": "አውርድ"
+  "download": "አውርድ",
+  "opensOutside": "ይህ PDF በራሱ ገጽ ይከፈታል።",
+  "openPdf": "PDFን ክፈት"
 }

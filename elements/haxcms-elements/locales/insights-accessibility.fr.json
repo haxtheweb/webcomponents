@@ -107,5 +107,8 @@
   "wcagChecksHint": "Vérifications des pages enregistrées et des paramètres du site",
   "wcag22Caption": "Critères de succès WCAG 2.2 AA",
   "fileMissing": "Fichier manquant",
-  "fileMissingReason": "Le fichier image est introuvable à cette adresse. Téléversez-le dans Fichiers ou corrigez l’adresse sur la page."
+  "fileMissingReason": "Le fichier image est introuvable à cette adresse. Téléversez-le dans Fichiers ou corrigez l’adresse sur la page.",
+  "captionsYoutubeNote": "vidéos avec sous-titres ; vérifiez les sous-titres automatiques",
+  "captionsNotAsked": "pas encore consultées",
+  "noYoutube": "aucune vidéo YouTube à consulter"
 }

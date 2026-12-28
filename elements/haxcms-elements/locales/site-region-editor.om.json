@@ -21,5 +21,6 @@
   "demoSaved": "{region} agarsiisa kana keessatti olkaa'ameera. Homtuu hin ergamu.",
   "saveFailed": "{region} hin olkaa'amne: {reason}",
   "nameRequired": "Qabiyyeen hundi maqaa barbaada.",
-  "hiddenUnreadable": "qabiyyee fuulli kun hin agarsiisne bakka isaa eeguuf dubbifamuu hin dandeenye"
+  "hiddenUnreadable": "qabiyyee fuulli kun hin agarsiisne bakka isaa eeguuf dubbifamuu hin dandeenye",
+  "noConnection": "sarvarii bira ga'uun hin danda'amne. Walqunnamtii kee mirkaneessi, sana booda irra deebi'ii olkaa'i."
 }

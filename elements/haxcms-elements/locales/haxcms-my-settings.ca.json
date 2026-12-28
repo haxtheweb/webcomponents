@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Voleu descartar els canvis del personatge?",
   "discardCharacterMessage": "El vostre personatge té canvis sense desar. Si el tanqueu ara, es quedarà com estava.",
   "discardChanges": "Descarta els canvis",
-  "keepEditing": "Continua editant"
+  "keepEditing": "Continua editant",
+  "language": "Idioma",
+  "workbenchLanguage": "Idioma del banc de treball",
+  "languageHelp": "El banc de treball segueix l'idioma del teu navegador si no en tries un aquí. Cada lloc conserva el seu propi idioma, definit a la seva configuració de SEO.",
+  "languageFollowing": "Se segueix l'idioma del teu navegador.",
+  "useBrowserLanguage": "Fes servir l'idioma del meu navegador"
 }

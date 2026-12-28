@@ -36,5 +36,9 @@
   "close": "Emboty",
   "levelInfo": "Marandu",
   "levelWarn": "Kyhyjerã",
-  "levelError": "Jejavy"
+  "levelError": "Jejavy",
+  "leaveTitle": "Esẽpa ñemoambue noñeñongatúi reheve?",
+  "leaveText": "Remoambueva'ekue ko pantalla-pe noñeñongatúi.",
+  "stay": "Epyta",
+  "discardAndLeave": "Emboyke moambue"
 }

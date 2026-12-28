@@ -152,6 +152,8 @@
   "typeForQuickActions": "พิมพ์ '/' เพื่อดูการดำเนินการด่วน",
   "addBlockHere": "เพิ่มบล็อกที่นี่ (/)",
   "leaveEditingHint": "กำลังแก้ไข Tab ใช้ย่อหน้าข้อความ หากต้องการออกจากพื้นที่แก้ไข ให้กด Escape แล้วกด Tab",
+  "blockAdded": "เพิ่ม {block} แล้ว",
+  "blocksAdded": "บล็อกที่เพิ่ม: {count}",
   "uploadSuccessful": "อัปโหลดสำเร็จ!",
   "cantHandleLinkType": "ขออภัย HAX ยังไม่รู้วิธีจัดการลิงก์ประเภทนั้น",
   "pickHowToPresent": "เลือกวิธีนำเสนอ {type} นี้",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "บันทึกเทมเพลต \"{title}\" พร้อม 1 ไฟล์แล้ว ({where})",
   "templateSavedInWithFiles": "บันทึกเทมเพลต \"{title}\" พร้อม {count} ไฟล์แล้ว ({where})",
   "templateSavedInWithoutFiles": "บันทึกเทมเพลต \"{title}\" แล้ว ({where}) แต่ไม่ได้บันทึกไฟล์: {message}",
-  "uploadTooLarge": "ไฟล์มีขนาด {size} MB และไซต์นี้รับไฟล์ได้สูงสุด {max} MB"
+  "uploadTooLarge": "ไฟล์มีขนาด {size} MB และไซต์นี้รับไฟล์ได้สูงสุด {max} MB",
+  "whatShouldHappenWithImages": "ต้องการให้ทำอะไรกับรูปภาพเหล่านี้",
+  "imagesDropCancelled": "อัปโหลดรูปภาพไปยังไฟล์ของไซต์แล้ว แต่ยังไม่ได้วางบนหน้า",
+  "noBlocksMatch": "ไม่มีบล็อกที่ตรงกับ “{text}”",
+  "blocksShown": "บล็อกที่แสดง: {count}",
+  "openFolderTitle": "เปิดโฟลเดอร์",
+  "openFolder": "เปิดโฟลเดอร์ {name}",
+  "folderEmpty": "โฟลเดอร์นี้ว่างอยู่ วางไฟล์ด้านบนเพื่ออัปโหลดมาที่นี่",
+  "folderFiles": "{n} ไฟล์",
+  "uploadToFolder": "อัปโหลดไปยังโฟลเดอร์"
 }

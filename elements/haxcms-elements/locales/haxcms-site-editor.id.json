@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Editan yang disimpan browser ini untuk {title} akan dihapus. Halaman yang tersimpan tetap seperti adanya.",
   "keptEditsDiscarded": "Editan yang belum disimpan pada {title} dibuang",
   "pageNotSaved": "Halaman ini tidak disimpan: server tidak dapat menyimpannya. Editan Anda disimpan di browser ini.",
-  "pageNotSavedReason": "Halaman ini tidak disimpan: {reason} Editan Anda disimpan di browser ini."
+  "pageNotSavedReason": "Halaman ini tidak disimpan: {reason} Editan Anda disimpan di browser ini.",
+  "createdPages": "{count} halaman dibuat",
+  "pageMovedUp": "Halaman dipindahkan ke atas",
+  "pageMovedDown": "Halaman dipindahkan ke bawah",
+  "pageMovedIn": "Halaman dipindahkan masuk satu tingkat",
+  "pageMovedOut": "Halaman dipindahkan keluar satu tingkat",
+  "pageMoved": "Halaman dipindahkan",
+  "regionsNotShown": "{theme} tidak menampilkan wilayah ini: {regions}. Isinya tetap disimpan, dan tampil lagi di tema yang memilikinya.",
+  "seeRegions": "Lihat wilayah"
 }

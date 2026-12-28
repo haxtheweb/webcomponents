@@ -87,5 +87,13 @@
   "remindersText": "Lời nhắc cho các trang không được động đến trong {days} ngày.",
   "remindersTextYear": "Lời nhắc cho các trang không được động đến trong một năm.",
   "timelineDatesHint": "Dựa trên thời điểm mỗi trang được tạo và thay đổi gần nhất",
-  "noDatedChanges": "Chưa có thay đổi nào có ngày"
+  "noDatedChanges": "Chưa có thay đổi nào có ngày",
+  "needsServer": "Cần máy chủ",
+  "remindersHelp": "Chuông trên bàn làm việc báo cho bạn khi các trang đã xuất bản không được lưu trong thời gian dài như vậy.",
+  "remindLabel": "Nhắc tôi về các trang không được lưu trong",
+  "remindOff": "Không bao giờ",
+  "remind90": "3 tháng",
+  "remind180": "6 tháng",
+  "remind365": "Một năm",
+  "remind730": "2 năm"
 }

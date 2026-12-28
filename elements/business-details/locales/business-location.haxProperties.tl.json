@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Lokasyon ng negosyo",
+    "description": "Ang address, link ng direksyon at mapa. Sumusunod sa bloke na Mga detalye ng negosyo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Heading",
+        "description": "Ipinapakita sa itaas ng address.",
+        "property": "heading"
+      },
+      {
+        "title": "Huwag isama ang mapa",
+        "description": "Ipakita lang ang address at direksyon.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

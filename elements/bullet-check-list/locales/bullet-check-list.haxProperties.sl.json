@@ -6,22 +6,37 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Naslov",
-        "description": "Ime seznama. Prebere se na glas kot oznaka skupine potrditvenih polj."
+        "description": "Ime seznama. Prebere se na glas kot oznaka skupine potrditvenih polj.",
+        "property": "title"
       },
       {
-        "property": "items",
         "title": "Elementi",
-        "description": "Vsak element je potrditveno polje. Odkljukanih ali onemogočenih elementov bralci ne morejo spreminjati."
+        "description": "Vsak element je potrditveno polje. Odkljukanih ali onemogočenih elementov bralci ne morejo spreminjati.",
+        "properties": [
+          {
+            "title": "Oznaka",
+            "property": "label"
+          },
+          {
+            "title": "Že označeno",
+            "description": "Prikazano kot opravljeno in zaklenjeno.",
+            "property": "checked"
+          },
+          {
+            "title": "Onemogočeno",
+            "description": "Prikazano, vendar bralci tega ne morejo spremeniti.",
+            "property": "disabled"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "ordered",
         "title": "Oštevilčeno",
-        "description": "Prikaži oštevilčen seznam namesto seznama z oznakami."
+        "description": "Prikaži oštevilčen seznam namesto seznama z oznakami.",
+        "property": "ordered"
       },
       {
-        "property": "status",
         "title": "Stanje",
         "description": "Spremeni barve, da se ujemajo s stop-note.",
         "options": {
@@ -29,14 +44,15 @@
           "success": "Potrditev",
           "warning": "Opozorilo",
           "stop": "Ustavi"
-        }
+        },
+        "property": "status"
       }
     ],
     "developer": [
       {
-        "property": "storageId",
         "title": "ID shrambe",
-        "description": "Enolični ID za pomnjenje napredka bralca na njegovi napravi. Ustvari se samodejno; spremenite ga le za deljenje napredka med seznami ali za začetek na novo."
+        "description": "Enolični ID za pomnjenje napredka bralca na njegovi napravi. Ustvari se samodejno; spremenite ga le za deljenje napredka med seznami ali za začetek na novo.",
+        "property": "storageId"
       }
     ]
   }

@@ -56,5 +56,7 @@
   "siteArchived": "เก็บถาวรไซต์แล้ว: {title}",
   "restoreSiteTitle": "กู้คืน {title} หรือไม่",
   "restoreSiteMessage": "{title} จะกลับไปอยู่ในไซต์ที่ใช้งานอยู่",
-  "restoreSiteConfirm": "กู้คืนไซต์"
+  "restoreSiteConfirm": "กู้คืนไซต์",
+  "changeAddress": "เปลี่ยนที่อยู่",
+  "siteAddressChanged": "เปลี่ยนที่อยู่แล้ว: {title}"
 }

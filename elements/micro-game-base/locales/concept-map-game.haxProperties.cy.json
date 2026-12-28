@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Pennawd y daith"
+        "title": "Pennawd y daith",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Taith",
-        "description": "Yr anogwr a ddangosir ar y sgrin gychwyn. Dywedwch wrth y chwaraewr beth yw pwrpas y daith."
+        "description": "Yr anogwr a ddangosir ar y sgrin gychwyn. Dywedwch wrth y chwaraewr beth yw pwrpas y daith.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Cysyniadau",
-        "description": "Mae pob cysyniad yn deilsen ar y map."
+        "description": "Mae pob cysyniad yn deilsen ar y map.",
+        "properties": [
+          {
+            "title": "Enw",
+            "property": "label"
+          },
+          {
+            "title": "Llythrennau'r deilsen",
+            "description": "Hyd at 3 nod ar y deilsen. Gadewch yn wag i ddefnyddio'r llythyren gyntaf.",
+            "property": "glyph"
+          },
+          {
+            "title": "Ymadrodd byr a ddangosir ar ôl dod o hyd iddo",
+            "property": "link"
+          },
+          {
+            "title": "Beth ydyw",
+            "description": "Un neu ddwy frawddeg a ddangosir pan fydd y cymeriad yn ei gyffwrdd.",
+            "property": "text"
+          },
+          {
+            "title": "Dolen i ddysgu mwy",
+            "description": "Dewisol. Cyfeiriad gwe sy'n dechrau â https:// neu /",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Label y canol",
-        "description": "Y syniad y mae'r holl gysyniadau'n arwain ato."
+        "description": "Y syniad y mae'r holl gysyniadau'n arwain ato.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Ar ôl y gêm",
-        "description": "Dewisol. Yn disodli'r blwch copïo anogwr ar y panel gorffen gyda'ch cynnwys eich hun, fel cam nesaf neu ddolen."
+        "description": "Dewisol. Yn disodli'r blwch copïo anogwr ar y panel gorffen gyda'ch cynnwys eich hun, fel cam nesaf neu ddolen.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Botymau ychwanegol ar ôl y gêm",
-        "description": "Dewisol. Botymau neu ddolenni a ddangosir wrth ymyl Chwarae eto ar y panel gorffen."
+        "description": "Dewisol. Botymau neu ddolenni a ddangosir wrth ymyl Chwarae eto ar y panel gorffen.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Hedyn y cymeriad",
-        "description": "Unrhyw destun. Mae'r un hedyn bob amser yn creu'r un cymeriad. Dyma'r un hedyn ag y mae afatar HAX yn ei ddefnyddio."
+        "description": "Unrhyw destun. Mae'r un hedyn bob amser yn creu'r un cymeriad. Dyma'r un hedyn ag y mae afatar HAX yn ei ddefnyddio.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Defnyddio cymeriad y person sydd wedi mewngofnodi",
-        "description": "Pan fydd rhywun wedi mewngofnodi i HAX, mae'r cymeriad yn edrych fel eu hafatar eu hunain. Mae pawb arall yn gweld yr hedyn uchod."
+        "description": "Pan fydd rhywun wedi mewngofnodi i HAX, mae'r cymeriad yn edrych fel eu hafatar eu hunain. Mae pawb arall yn gweld yr hedyn uchod.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Het y cymeriad",
         "options": {
           "none": "Dim",
@@ -62,37 +86,38 @@
           "party": "Parti",
           "pirate": "Môr-leidr",
           "watermelon": "Melon dŵr"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Pennawd y diwedd"
+        "title": "Pennawd y diwedd",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Neges y diwedd"
+        "title": "Neges y diwedd",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Llinell uwchben yr anogwr",
-        "description": "Gadewch yn wag am y llinell ddiofyn."
+        "description": "Gadewch yn wag am y llinell ddiofyn.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Anogwr i'w gopïo",
-        "description": "Yn cael ei ddangos ar y panel gorffen gyda botwm copïo. Cliriwch ef i guddio'r blwch."
+        "description": "Yn cael ei ddangos ar y panel gorffen gyda botwm copïo. Cliriwch ef i guddio'r blwch.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Enw'r gêm",
-        "description": "Yn enwi'r gêm hon mewn digwyddiadau cynnydd a marcio OER Schema."
+        "description": "Yn enwi'r gêm hon mewn digwyddiadau cynnydd a marcio OER Schema.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID y gêm",
-        "description": "Dewisol. Yn gwahaniaethu'r gêm hon oddi wrth eraill ar y dudalen mewn digwyddiadau cynnydd."
+        "description": "Dewisol. Yn gwahaniaethu'r gêm hon oddi wrth eraill ar y dudalen mewn digwyddiadau cynnydd.",
+        "property": "gameId"
       }
     ]
   }

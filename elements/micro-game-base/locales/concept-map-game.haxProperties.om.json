@@ -6,48 +6,72 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "Mataduree imala"
+        "title": "Mataduree imala",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "Imala",
-        "description": "Ajajni fuula jalqabaa irratti agarsiifamu. Imalli kun maaliif akka ta'e taphataadhaaf himi."
+        "description": "Ajajni fuula jalqabaa irratti agarsiifamu. Imalli kun maaliif akka ta'e taphataadhaaf himi.",
+        "property": "quest"
       },
       {
-        "property": "nodes",
         "title": "Yaadota",
-        "description": "Yaadni tokkoon tokkoon kaartaa irratti tayilii tokko."
+        "description": "Yaadni tokkoon tokkoon kaartaa irratti tayilii tokko.",
+        "properties": [
+          {
+            "title": "Maqaa",
+            "property": "label"
+          },
+          {
+            "title": "Qubeewwan xaayilii",
+            "description": "Xaayilii irratti hanga arfiilee 3. Qubee jalqabaa fayyadamuuf duwwaa dhiisi.",
+            "property": "glyph"
+          },
+          {
+            "title": "Gaalee gabaabaa erga argamee booda agarsiifamu",
+            "property": "link"
+          },
+          {
+            "title": "Maal akka ta'e",
+            "description": "Himoota tokko ykn lama yeroo taphataan tuqu agarsiifaman.",
+            "property": "text"
+          },
+          {
+            "title": "Geessituu dabalata baruu",
+            "description": "Filannoo. Teessoo weebii https:// ykn / dhaan jalqabu",
+            "property": "url"
+          }
+        ],
+        "property": "nodes"
       },
       {
-        "property": "hubLabel",
         "title": "Mallattoo gidduu",
-        "description": "Yaada yaadonni hundi walitti qabamanii uuman."
+        "description": "Yaada yaadonni hundi walitti qabamanii uuman.",
+        "property": "hubLabel"
       },
       {
-        "slot": "finish",
         "title": "Erga taphni xumuramee booda",
-        "description": "Filannoo. Saanduqa ajaja waraabuu paanela xumuraa irratti qabiyyee keetiin bakka buusa, fakkeenyaaf tarkaanfii itti aanu ykn hidhaa."
+        "description": "Filannoo. Saanduqa ajaja waraabuu paanela xumuraa irratti qabiyyee keetiin bakka buusa, fakkeenyaaf tarkaanfii itti aanu ykn hidhaa.",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "Qabduuwwan dabalataa erga taphni xumuramee booda",
-        "description": "Filannoo. Qabduuwwan ykn hidhaawwan paanela xumuraa irratti \"Irra deebi'ii taphadhu\" biratti agarsiifaman."
+        "description": "Filannoo. Qabduuwwan ykn hidhaawwan paanela xumuraa irratti \"Irra deebi'ii taphadhu\" biratti agarsiifaman.",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "Sanyii amala",
-        "description": "Barreeffama kamiyyuu. Sanyiin tokkoon yeroo hunda amala tokko uuma. Kun sanyii avatar HAX itti fayyadamu sana."
+        "description": "Barreeffama kamiyyuu. Sanyiin tokkoon yeroo hunda amala tokko uuma. Kun sanyii avatar HAX itti fayyadamu sana.",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "Amala nama seene fayyadami",
-        "description": "Yeroo namni tokko HAX seenu, amalichi avatar isaa fakkaata. Warri kaan sanyii gubbaa ni argu."
+        "description": "Yeroo namni tokko HAX seenu, amalichi avatar isaa fakkaata. Warri kaan sanyii gubbaa ni argu.",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "Gonfoo amalaa",
         "options": {
           "none": "Hin jiru",
@@ -62,37 +86,38 @@
           "party": "Cidha",
           "pirate": "Saamtuu galaanaa",
           "watermelon": "Habbabbuu"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "finishTitle",
-        "title": "Mataduree xumuraa"
+        "title": "Mataduree xumuraa",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "Ergaa xumuraa"
+        "title": "Ergaa xumuraa",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
         "title": "Sarara ajaja gubbaa",
-        "description": "Sarara durtii argachuuf duwwaa dhiisi."
+        "description": "Sarara durtii argachuuf duwwaa dhiisi.",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
         "title": "Ajaja waraabamu",
-        "description": "Paanela xumuraa irratti qabduu waraabuu wajjin agarsiifama. Saanduqa dhoksuuf haqi."
+        "description": "Paanela xumuraa irratti qabduu waraabuu wajjin agarsiifama. Saanduqa dhoksuuf haqi.",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "Maqaa taphaa",
-        "description": "Taphicha kana taateewwan adeemsaa fi mallattoo OER Schema keessatti moggaasa."
+        "description": "Taphicha kana taateewwan adeemsaa fi mallattoo OER Schema keessatti moggaasa.",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "ID taphaa",
-        "description": "Filannoo. Taateewwan adeemsaa keessatti taphicha kana kan fuula irra jiran kaan irraa addaan baasa."
+        "description": "Filannoo. Taateewwan adeemsaa keessatti taphicha kana kan fuula irra jiran kaan irraa addaan baasa.",
+        "property": "gameId"
       }
     ]
   }

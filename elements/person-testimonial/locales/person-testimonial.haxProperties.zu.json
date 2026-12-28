@@ -6,24 +6,39 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
         "title": "Isithombe",
-        "description": "Engeza isithombe ebufakazini."
+        "description": "Engeza isithombe ebufakazini.",
+        "property": "image"
       },
       {
-        "property": "name",
         "title": "Igama Eliphelele",
-        "description": "Igama lomuntu onikeza ubufakazi."
+        "description": "Igama lomuntu onikeza ubufakazi.",
+        "property": "name"
       },
       {
-        "property": "position",
         "title": "Isikhundla noma Isihloko Somsebenzi",
-        "description": "Isikhundla noma isihloko somsebenzi somuntu."
+        "description": "Isikhundla noma isihloko somsebenzi somuntu.",
+        "property": "position"
       },
       {
-        "slot": "",
         "title": "Ingcaphuno",
-        "description": "Ingcaphuno evela kumbhali wobufakazi."
+        "description": "Ingcaphuno evela kumbhali wobufakazi.",
+        "slot": ""
+      },
+      {
+        "title": "Izinkanyezi",
+        "description": "Izinkanyezi ezinikezwe umuntu, kusuka ku-1 kuya ku-5. Shiya kungenalutho uma zingekho.",
+        "property": "rating"
+      },
+      {
+        "title": "Lapho ivela khona",
+        "description": "Isayithi noma iphepha okuthathwe kulo isicaphuno.",
+        "property": "source"
+      },
+      {
+        "title": "Isixhumanisi sokwasekuqaleni",
+        "description": "Ikheli lesicaphuno lapho saqala ukushicilelwa khona.",
+        "property": "link"
       }
     ]
   }

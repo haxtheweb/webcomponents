@@ -152,6 +152,8 @@
   "typeForQuickActions": "Sláðu inn '/' fyrir flýtiaðgerðir",
   "addBlockHere": "Bæta við kubbi hér (/)",
   "leaveEditingHint": "Í breytingu. Tab inndregur texta. Til að fara út af breytingasvæðinu, ýttu á Esc og svo á Tab.",
+  "blockAdded": "{block} bætt við",
+  "blocksAdded": "Kubbum bætt við: {count}",
   "uploadSuccessful": "Upphleðsla tókst!",
   "cantHandleLinkType": "Því miður veit HAX ekki enn hvernig á að meðhöndla þessa tegund tengils.",
   "pickHowToPresent": "Veldu hvernig á að birta þetta: {type}",
@@ -504,5 +506,14 @@
   "templateSavedInWithOneFile": "Sniðmátið „{title}“ vistað með 1 skrá ({where})",
   "templateSavedInWithFiles": "Sniðmátið „{title}“ vistað með {count} skrám ({where})",
   "templateSavedInWithoutFiles": "Sniðmátið „{title}“ vistað ({where}), en ekki skrárnar: {message}",
-  "uploadTooLarge": "skráin er {size} MB, og þessi vefur tekur við skrám allt að {max} MB"
+  "uploadTooLarge": "skráin er {size} MB, og þessi vefur tekur við skrám allt að {max} MB",
+  "whatShouldHappenWithImages": "Hvað á að gera við þessar myndir?",
+  "imagesDropCancelled": "Myndunum var hlaðið upp í skrár vefsins en þær voru ekki settar á síðuna.",
+  "noBlocksMatch": "Engir kubbar passa við „{text}“",
+  "blocksShown": "Kubbar sýndir: {count}",
+  "openFolderTitle": "Opna möppu",
+  "openFolder": "Opna möppuna {name}",
+  "folderEmpty": "Þessi mappa er tóm. Slepptu skrám hér fyrir ofan til að hlaða þeim upp hingað.",
+  "folderFiles": "{n} skrár",
+  "uploadToFolder": "Hlaða upp í möppu"
 }

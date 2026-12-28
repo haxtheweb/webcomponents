@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "Za a cire gyare-gyaren da wannan burauza ta riƙe don {title}. Shafin da aka ajiye zai zauna yadda yake.",
   "keptEditsDiscarded": "An watsar da gyare-gyaren da ba a ajiye ba na {title}",
   "pageNotSaved": "Ba a ajiye wannan shafi ba: sabar ta kasa ajiye shi. Gyare-gyarenka suna nan a wannan burauza.",
-  "pageNotSavedReason": "Ba a ajiye wannan shafi ba: {reason} Gyare-gyarenka suna nan a wannan burauza."
+  "pageNotSavedReason": "Ba a ajiye wannan shafi ba: {reason} Gyare-gyarenka suna nan a wannan burauza.",
+  "createdPages": "An ƙirƙiri shafuka {count}",
+  "pageMovedUp": "An matsar da shafi sama",
+  "pageMovedDown": "An matsar da shafi ƙasa",
+  "pageMovedIn": "An shigar da shafi mataki ɗaya ciki",
+  "pageMovedOut": "An fitar da shafi mataki ɗaya waje",
+  "pageMoved": "An matsar da shafi",
+  "regionsNotShown": "{theme} ba ya nuna waɗannan yankuna: {regions}. An adana abin da ke cikinsu, kuma zai sake bayyana a jigon da yake da su.",
+  "seeRegions": "Duba yankuna"
 }

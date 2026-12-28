@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Téra"
+        "title": "Téra",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Ñepyrũ Arange"
+        "title": "Ñepyrũ Arange",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Paha Arange (Ojeporavokuaáva)"
+        "title": "Paha Arange (Ojeporavokuaáva)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Katupyry Ojoajúva",
-        "description": "Eiporavo votõ + reñepyrũ hag̃ua rembojoapy katupyry"
+        "description": "Eiporavo votõ + reñepyrũ hag̃ua rembojoapy katupyry",
+        "properties": [
+          {
+            "title": "Katupyry",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

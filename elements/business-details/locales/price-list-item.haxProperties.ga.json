@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Mír phraghasliosta",
+    "description": "Rud amháin agus a chostas."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Ainm",
+        "description": "An t-ainm atá air.",
+        "property": "name"
+      },
+      {
+        "title": "Praghas",
+        "description": "Mar ba chóir é a léamh: $14, ó $30, $4 / $6.",
+        "property": "price"
+      },
+      {
+        "title": "Nóta",
+        "description": "Focail ghearra i ndiaidh an ainm, amhail veigeatórach nó spíosrach.",
+        "property": "note"
+      },
+      {
+        "title": "Díolta amach",
+        "description": "Coinníonn sé a áit ar an liosta, agus líne tríd.",
+        "property": "soldOut"
+      }
+    ]
+  }
+}

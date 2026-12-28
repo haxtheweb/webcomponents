@@ -188,5 +188,7 @@
   "selectedOnSave": "ເລືອກແລ້ວ, ຈະນຳໃຊ້ເມື່ອທ່ານບັນທຶກ",
   "nothingAtAddressBefore": "ບໍ່ມີເວັບໄຊ ຫຼື ໜ້າໃດຢູ່ທີ່",
   "nothingAtAddressAfter": ". ອາດພິມຜິດ, ຫຼື ເວັບໄຊອາດຖືກເກັບໄວ້. ເວັບໄຊຂອງທ່ານຢູ່ດ້ານລຸ່ມ.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "ປ່ຽນທີ່ຢູ່ຂອງເວັບໄຊ…",
+  "changeASiteAddressName": "ປ່ຽນທີ່ຢູ່ຂອງເວັບໄຊ"
 }

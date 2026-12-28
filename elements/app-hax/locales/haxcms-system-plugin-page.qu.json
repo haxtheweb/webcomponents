@@ -36,5 +36,9 @@
   "close": "Wichq'ay",
   "levelInfo": "Willakuy",
   "levelWarn": "Paqtataq",
-  "levelError": "Pantay"
+  "levelError": "Pantay",
+  "leaveTitle": "Mana waqaychasqa tikraykunawan lluqsinkichu?",
+  "leaveText": "Kay pantallapi tikrasqaykiqa mana waqaychasqachu.",
+  "stay": "Qhipakuy",
+  "discardAndLeave": "Tikraykunata wikch'uy"
 }

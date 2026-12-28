@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Hale Kiʻi",
-    "description": "He hale kiʻi e hōʻike ana i nā kiʻi ma ka hoʻonohonoho mākala, pōhaku, a hōʻike paheʻe paha."
+    "description": "He hale kiʻi e hōʻike ana i nā kiʻi ma ke ʻano pakuhi, pōhaku hale, lālani piha a hōʻike paheʻe paha."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "ʻAno hōʻike",
         "description": "Pehea e hōʻike ai i nā kiʻi ma ka hale kiʻi.",
         "options": {
           "grid": "Mākala",
           "masonry": "Pōhaku",
+          "rows": "Nā lālani piha",
           "gallery": "Hale kiʻi"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Kuhi hana",
-        "description": "Ka helu kuhi o ke kiʻi e hoʻomaka ai ma ke ʻano hale kiʻi."
+        "description": "Ka helu kuhi o ke kiʻi e hoʻomaka ai ma ke ʻano hale kiʻi.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Nā kiʻi",
-        "description": "Nā kiʻi i loko o ka hale kiʻi. ʻAʻole hoʻoponopono ʻia ma ʻaneʻi: hoʻohana ka hōʻike o ka ʻaoʻao iā ia e ʻike ai i nā poloka hiki ke hoʻokuʻu ʻia i loko."
+        "description": "Nā kiʻi i loko o ka hale kiʻi. ʻAʻole hoʻoponopono ʻia ma ʻaneʻi: hoʻohana ka hōʻike o ka ʻaoʻao iā ia e ʻike ai i nā poloka hiki ke hoʻokuʻu ʻia i loko.",
+        "slot": ""
       }
     ]
   }

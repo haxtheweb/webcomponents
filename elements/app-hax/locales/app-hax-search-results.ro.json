@@ -6,6 +6,9 @@
   "next": "Următorul",
   "nextSites": "Site-urile următoare",
   "viewNextSites": "Vezi site-urile următoare din carusel",
+  "sitesShown": "Site-uri afișate: {count}",
+  "sitesFailed": "Site-urile tale nu au putut fi încărcate.",
+  "tryAgain": "Încearcă din nou",
   "noResults": "Niciun rezultat",
   "noResultsCreateNewSite": "Niciun rezultat. Creează un site nou!",
   "noArchivedSites": "Niciun site arhivat"

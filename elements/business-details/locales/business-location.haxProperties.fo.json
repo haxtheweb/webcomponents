@@ -1,0 +1,20 @@
+{
+  "gizmo": {
+    "title": "Staðseting hjá fyritøkuni",
+    "description": "Adressan, eitt leinki til vegvísing og eitt kort. Fylgir blokkinum við fyritøkuupplýsingum."
+  },
+  "settings": {
+    "configure": [
+      {
+        "title": "Yvirskrift",
+        "description": "Víst omanfyri adressuna.",
+        "property": "heading"
+      },
+      {
+        "title": "Lat kortið vera burtur",
+        "description": "Vís bert adressuna og vegvísing.",
+        "property": "noMap"
+      }
+    ]
+  }
+}

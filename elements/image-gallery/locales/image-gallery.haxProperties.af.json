@@ -1,33 +1,34 @@
 {
   "gizmo": {
     "title": "Prentgalery",
-    "description": "'n Galery wat prente in rooster-, messelwerk- of skyfievertoning-uitlegte aanbied."
+    "description": "’n Galery wat prente in rooster-, messelwerk-, volry- of skyfievertoning-uitlegte wys."
   },
   "settings": {
     "configure": [
       {
-        "property": "mode",
         "title": "Vertoonmodus",
         "description": "Hoe om die prente in die galery aan te bied.",
         "options": {
           "grid": "Rooster",
           "masonry": "Messelwerk",
+          "rows": "Vol rye",
           "gallery": "Galery"
-        }
+        },
+        "property": "mode"
       }
     ],
     "advanced": [
       {
-        "property": "activeIndex",
         "title": "Aktiewe indeks",
-        "description": "Indeks van die aktiewe prent om mee te begin in galerymodus."
+        "description": "Indeks van die aktiewe prent om mee te begin in galerymodus.",
+        "property": "activeIndex"
       }
     ],
     "developer": [
       {
-        "slot": "",
         "title": "Beelde",
-        "description": "Die beelde in die galery. Nie hier geredigeer nie: die bladsyoorsig gebruik dit om te weet watter blokke daarin gelaat kan word."
+        "description": "Die beelde in die galery. Nie hier geredigeer nie: die bladsyoorsig gebruik dit om te weet watter blokke daarin gelaat kan word.",
+        "slot": ""
       }
     ]
   }

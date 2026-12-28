@@ -26,5 +26,9 @@
   "jobSiteDownloadFailed": "Saidi allalaadimine katkes",
   "jobProgress": "{title}: edenemine",
   "nothingShownHidden": "Miski ei vaja sinu tähelepanu ({count} peidetud)",
-  "onlyNews": "Miski ei vaja sinu tähelepanu. Uut jaotises Mis on uut: {count}"
+  "onlyNews": "Miski ei vaja sinu tähelepanu. Uut jaotises Mis on uut: {count}",
+  "stalePages": "{count} lehte pole {days} päeva jooksul salvestatud",
+  "stalePagesOne": "1 lehte pole {days} päeva jooksul salvestatud",
+  "brokenLinks": "{count} välislinki lakkas töötamast",
+  "brokenLinksOne": "1 välislink lakkas töötamast"
 }

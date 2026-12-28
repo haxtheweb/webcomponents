@@ -56,5 +56,7 @@
   "siteArchived": "Կայքը արխիվացվեց՝ {title}",
   "restoreSiteTitle": "Վերականգնե՞լ {title}-ը",
   "restoreSiteMessage": "{title}-ը վերադառնում է ձեր ակտիվ կայքեր։",
-  "restoreSiteConfirm": "Վերականգնել կայքը"
+  "restoreSiteConfirm": "Վերականգնել կայքը",
+  "changeAddress": "Փոխել հասցեն",
+  "siteAddressChanged": "Հասցեն փոխվեց՝ {title}"
 }

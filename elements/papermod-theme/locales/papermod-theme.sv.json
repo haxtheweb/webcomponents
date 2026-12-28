@@ -8,5 +8,18 @@
   "search": "Sök",
   "toggleDarkMode": "Växla mörkt läge",
   "pageNavigation": "Sidnavigering",
-  "lastUpdated": "Senast uppdaterad"
+  "lastUpdated": "Senast uppdaterad",
+  "viewFullPhoto": "Visa hela fotot",
+  "moreFrom": "Mer från {title}",
+  "filterLinks": "Filtrera länkar",
+  "noMatches": "Inga länkar matchar.",
+  "slideLeft": "Föregående bild",
+  "slideRight": "Nästa bild",
+  "slideUp": "Upp en nivå",
+  "slideDown": "Ned en nivå",
+  "slideCount": "Bild {at} av {of}",
+  "linkedFrom": "Länkad från",
+  "linksTo": "Länkar till",
+  "noLinks": "Inget än.",
+  "connections": "Kopplingar"
 }

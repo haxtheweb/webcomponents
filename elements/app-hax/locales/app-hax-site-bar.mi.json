@@ -56,5 +56,7 @@
   "siteArchived": "Kua pūrangatia te pae: {title}",
   "restoreSiteTitle": "Whakahoki i a {title}?",
   "restoreSiteMessage": "Ka hoki a {title} ki ō pae hohe.",
-  "restoreSiteConfirm": "Whakahoki pae"
+  "restoreSiteConfirm": "Whakahoki pae",
+  "changeAddress": "Hurihia te wāhitau",
+  "siteAddressChanged": "Kua hurihia te wāhitau: {title}"
 }

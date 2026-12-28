@@ -6,12 +6,11 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
         "title": "Titill",
-        "description": "Titill sem birtist í þemanu og fyrstu fyrirsögn."
+        "description": "Titill sem birtist í þemanu og fyrstu fyrirsögn.",
+        "property": "title"
       },
       {
-        "property": "pageType",
         "title": "Tegund",
         "description": "Sjónrænt samhengismerki síðu.",
         "options": {
@@ -41,98 +40,100 @@
           "research": "Rannsaka",
           "watch": "Horfa",
           "write": "Skrifa"
-        }
+        },
+        "property": "pageType"
       },
       {
-        "property": "tags",
         "title": "Merki",
-        "description": "Kommuaðgreindur listi af merkjum."
+        "description": "Kommuaðgreindur listi af merkjum.",
+        "property": "tags"
       },
       {
-        "property": "linkUrl",
         "title": "URL tengils",
-        "description": "Áframsendingar-URL sem birtist í stað efnis síðunnar."
+        "description": "Áframsendingar-URL sem birtist í stað efnis síðunnar.",
+        "property": "linkUrl"
       },
       {
-        "property": "linkTarget",
         "title": "Markmið tengils",
         "description": "Opna tengla í sama glugga eða nýjum glugga.",
         "options": {
           "_self": "Sami gluggi",
           "_blank": "Nýr gluggi"
-        }
+        },
+        "property": "linkTarget"
       }
     ],
     "advanced": [
       {
-        "property": "published",
         "title": "Birt",
-        "description": "Gestir sjá aðeins birtar síður. Ef birting er tekin af felur það þessa síðu og allar undirsíður hennar fyrir gestum, einnig í valmyndum; innskráðir ritstjórar sjá hana áfram."
+        "description": "Gestir sjá aðeins birtar síður. Ef birting er tekin af felur það þessa síðu og allar undirsíður hennar fyrir gestum, einnig í valmyndum; innskráðir ritstjórar sjá hana áfram.",
+        "property": "published"
       },
       {
-        "property": "hideInMenu",
         "title": "Fela í valmynd",
-        "description": "Halda þessari síðu utan valmynda og leiðsagnar. Ólíkt því að taka úr birtingu er síðan áfram opinber og opnast fyrir hvern sem er með URL-slóð hennar."
+        "description": "Halda þessari síðu utan valmynda og leiðsagnar. Ólíkt því að taka úr birtingu er síðan áfram opinber og opnast fyrir hvern sem er með URL-slóð hennar.",
+        "property": "hideInMenu"
       },
       {
-        "property": "locked",
         "title": "Læsa síðu",
-        "description": "Koma í veg fyrir breytingar á þessari síðu (efni, birtingarstaða, eyðing) þar til hún er aflæst. Breytir ekki hverjir geta séð hana."
+        "description": "Koma í veg fyrir breytingar á þessari síðu (efni, birtingarstaða, eyðing) þar til hún er aflæst. Breytir ekki hverjir geta séð hana.",
+        "property": "locked"
       },
       {
-        "property": "overridePathauto",
         "title": "Hnekkja sjálfvirkri slóð",
-        "description": "Læsa slóðinni gegn sjálfvirkum uppfærslum byggðum á titli eða yfirsíðu."
+        "description": "Læsa slóðinni gegn sjálfvirkum uppfærslum byggðum á titli eða yfirsíðu.",
+        "property": "overridePathauto"
       },
       {
-        "property": "slug",
         "title": "Slóð",
-        "description": "URL-slóð fyrir þessa síðu."
+        "description": "URL-slóð fyrir þessa síðu.",
+        "property": "slug"
       },
       {
-        "property": "description",
         "title": "Lýsing",
-        "description": "Lýsing sem notuð er í söfnum og leitarvélabestun."
+        "description": "Lýsing sem notuð er í söfnum og leitarvélabestun.",
+        "property": "description"
       },
       {
-        "property": "image",
         "title": "Miðill",
-        "description": "Miðill sem táknar síðuna, notaður í sumum þemum og yfirlitum."
+        "description": "Miðill sem táknar síðuna, notaður í sumum þemum og yfirlitum.",
+        "property": "image"
       },
       {
-        "property": "hideTitle",
-        "title": "Fela titil síðu",
-        "description": "Titill síðunnar birtist sjálfgefið. Feldu hann þegar síðan byrjar á eigin fyrirsögn, eins og hetjuborða."
-      },
-      {
-        "property": "icon",
-        "title": "Tákn",
-        "description": "Tákn tengt þessari síðu á vefnum."
-      },
-      {
-        "property": "accentColor",
-        "title": "Áherslulitur",
-        "description": "Litur tengdur þessari síðu á vefnum."
-      },
-      {
-        "property": "noderefs",
-        "title": "Tengt efni",
-        "description": "Síður tengdar þessari síðu."
-      },
-      {
-        "property": "parent",
-        "title": "Yfirsíða",
-        "description": "Slóð yfirsíðunnar."
-      },
-      {
-        "property": "imageFraming",
         "title": "Römmun borða",
-        "description": "Hvernig miðillinn situr í borða þemans við hverja skjástærð, í þemum sem sýna hann sem borða."
+        "description": "Hvernig miðillinn situr í borða þemans við hverja skjástærð, í þemum sem sýna hann sem borða.",
+        "property": "imageFraming"
+      },
+      {
+        "title": "Fela titil síðu",
+        "description": "Titill síðunnar birtist sjálfgefið. Feldu hann þegar síðan byrjar á eigin fyrirsögn, eins og hetjuborða.",
+        "property": "hideTitle"
+      },
+      {
+        "title": "Tákn",
+        "description": "Tákn tengt þessari síðu á vefnum.",
+        "property": "icon"
+      },
+      {
+        "title": "Áherslulitur",
+        "description": "Litur tengdur þessari síðu á vefnum.",
+        "property": "accentColor"
+      },
+      {
+        "title": "Tengt efni",
+        "description": "Síður tengdar þessari síðu.",
+        "properties": [
+          {
+            "title": "Síða",
+            "description": "Tengd síða.",
+            "property": "node"
+          }
+        ],
+        "property": "noderefs"
       }
     ],
     "developer": [
       {
-        "property": "entityType",
         "title": "Tegund einingar",
         "description": "Sjálfgefið síða nema annað sé stillt.",
         "options": {
@@ -140,42 +141,18 @@
           "taxonomy": "Flokkunarkerfi",
           "taxonomyTerm": "Flokkunarhugtak",
           "region": "Svæði"
-        }
+        },
+        "property": "entityType"
       },
       {
-        "property": "developerTheme",
         "title": "Þema síðu",
-        "description": "Hnekkja þema aðeins fyrir þessa síðu."
+        "description": "Hnekkja þema aðeins fyrir þessa síðu.",
+        "property": "developerTheme"
       },
       {
-        "property": "author",
         "title": "Höfundur",
-        "description": "Notandanafn þess sem breytti þessari síðu síðast."
-      },
-      {
-        "property": "description",
-        "title": "Lýsing",
-        "description": "Lýsing notuð í söfnum og leitarvélabestun."
-      },
-      {
-        "property": "icon",
-        "title": "Tákn",
-        "description": "Tákn tengt þessari síðu á vefsvæðinu."
-      },
-      {
-        "property": "accentColor",
-        "title": "Áherslulitur",
-        "description": "Litur tengdur þessari síðu á vefsvæðinu."
-      },
-      {
-        "property": "hideInMenu",
-        "title": "Fela í valmynd",
-        "description": "Fela þessa síðu í valmyndum en halda URL hennar."
-      },
-      {
-        "property": "order",
-        "title": "Röð",
-        "description": "Röð miðað við systursíður."
+        "description": "Notandanafn þess sem breytti þessari síðu síðast.",
+        "property": "author"
       }
     ]
   }

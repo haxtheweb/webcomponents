@@ -6,48 +6,66 @@
   "settings": {
     "configure": [
       {
-        "property": "questTitle",
-        "title": "የጉዞው ርዕስ"
+        "title": "የጉዞው ርዕስ",
+        "property": "questTitle"
       },
       {
-        "property": "quest",
         "title": "ጉዞ",
-        "description": "በመነሻ ማያ ላይ ያለው ጥያቄ።"
+        "description": "በመነሻ ማያ ላይ ያለው ጥያቄ።",
+        "property": "quest"
       },
       {
-        "property": "items",
         "title": "ጽንሰ-ሐሳቦች",
-        "description": "ጥሩዎቹ ይያዛሉ፣ መጥፎዎቹ ይዘለላሉ።"
+        "description": "ጥሩዎቹ ይያዛሉ፣ መጥፎዎቹ ይዘለላሉ።",
+        "properties": [
+          {
+            "title": "ስም",
+            "property": "label"
+          },
+          {
+            "title": "ጥሩ ወይም መጥፎ",
+            "options": {
+              "good": "ጥሩ",
+              "bad": "መጥፎ"
+            },
+            "property": "kind"
+          },
+          {
+            "title": "ለምን ጥሩ ወይም መጥፎ እንደሆነ",
+            "description": "ገጸ ባህሪው ሲያገኘውና በማጠቃለያው ላይ እንደገና ይታያል።",
+            "property": "text"
+          }
+        ],
+        "property": "items"
       },
       {
-        "property": "duration",
         "title": "የሩጫ ርዝመት በሰከንዶች",
-        "description": "በተለመደ ፍጥነት ሩጫው ምን ያህል እንደሚቆይ በግምት።"
+        "description": "በተለመደ ፍጥነት ሩጫው ምን ያህል እንደሚቆይ በግምት።",
+        "property": "duration"
       },
       {
-        "slot": "finish",
         "title": "ከጨዋታው በኋላ",
-        "description": "አማራጭ። በማጠናቀቂያ ፓነል ላይ ያለውን ጥያቄ የመቅዳት ሳጥን በራስዎ ይዘት ይተካል፣ ለምሳሌ ቀጣይ እርምጃ ወይም አገናኝ።"
+        "description": "አማራጭ። በማጠናቀቂያ ፓነል ላይ ያለውን ጥያቄ የመቅዳት ሳጥን በራስዎ ይዘት ይተካል፣ ለምሳሌ ቀጣይ እርምጃ ወይም አገናኝ።",
+        "slot": "finish"
       },
       {
-        "slot": "finish-actions",
         "title": "ከጨዋታው በኋላ ተጨማሪ አዝራሮች",
-        "description": "አማራጭ። በማጠናቀቂያ ፓነል ላይ ከእንደገና ተጫወት አጠገብ የሚታዩ አዝራሮች ወይም አገናኞች።"
+        "description": "አማራጭ። በማጠናቀቂያ ፓነል ላይ ከእንደገና ተጫወት አጠገብ የሚታዩ አዝራሮች ወይም አገናኞች።",
+        "slot": "finish-actions"
       }
     ],
     "advanced": [
       {
-        "property": "seed",
         "title": "የገጸ-ባህሪ ዘር",
-        "description": "ማንኛውም ጽሑፍ። ተመሳሳይ ዘር ሁልጊዜ ተመሳሳይ ገጸ-ባህሪ ይሠራል። የ HAX አምሳያ የሚጠቀመው ዘር ይህ ነው።"
+        "description": "ማንኛውም ጽሑፍ። ተመሳሳይ ዘር ሁልጊዜ ተመሳሳይ ገጸ-ባህሪ ይሠራል። የ HAX አምሳያ የሚጠቀመው ዘር ይህ ነው።",
+        "property": "seed"
       },
       {
-        "property": "seedFromUser",
         "title": "የገባውን ሰው ገጸ-ባህሪ ተጠቀም",
-        "description": "አንድ ሰው በ HAX ሲገባ ገጸ-ባህሪው እንደ ራሱ አምሳያ ይመስላል። ሌሎች ሁሉ ከላይ ያለውን ዘር ያያሉ።"
+        "description": "አንድ ሰው በ HAX ሲገባ ገጸ-ባህሪው እንደ ራሱ አምሳያ ይመስላል። ሌሎች ሁሉ ከላይ ያለውን ዘር ያያሉ።",
+        "property": "seedFromUser"
       },
       {
-        "property": "hat",
         "title": "የገጸ-ባህሪ ኮፍያ",
         "options": {
           "none": "ምንም",
@@ -62,40 +80,41 @@
           "party": "ድግስ",
           "pirate": "የባህር ወንበዴ",
           "watermelon": "ሀብሀብ"
-        }
+        },
+        "property": "hat"
       },
       {
-        "property": "passScore",
         "title": "የማለፊያ ነጥብ",
-        "description": "ከ0 እስከ 1 ያለ ቁጥር። ከተጠናቀቀው የሂደት ክስተት ጋር እንደ የስኬት ወሰን ይላካል።"
+        "description": "ከ0 እስከ 1 ያለ ቁጥር። ከተጠናቀቀው የሂደት ክስተት ጋር እንደ የስኬት ወሰን ይላካል።",
+        "property": "passScore"
       },
       {
-        "property": "finishTitle",
-        "title": "የማጠናቀቂያ ርዕስ"
+        "title": "የማጠናቀቂያ ርዕስ",
+        "property": "finishTitle"
       },
       {
-        "property": "finishText",
-        "title": "የማጠናቀቂያ መልዕክት"
+        "title": "የማጠናቀቂያ መልዕክት",
+        "property": "finishText"
       },
       {
-        "property": "finishLead",
-        "title": "ከጥያቄው በላይ ያለ መስመር"
+        "title": "ከጥያቄው በላይ ያለ መስመር",
+        "property": "finishLead"
       },
       {
-        "property": "prompt",
-        "title": "የሚቀዳ ጥያቄ"
+        "title": "የሚቀዳ ጥያቄ",
+        "property": "prompt"
       },
       {
-        "property": "gameTitle",
         "title": "የጨዋታ ስም",
-        "description": "በሂደት ክስተቶች እና በ OER Schema ምልክት ማድረጊያ ውስጥ ይህን ጨዋታ ይሰይማል።"
+        "description": "በሂደት ክስተቶች እና በ OER Schema ምልክት ማድረጊያ ውስጥ ይህን ጨዋታ ይሰይማል።",
+        "property": "gameTitle"
       }
     ],
     "developer": [
       {
-        "property": "gameId",
         "title": "የጨዋታ መለያ",
-        "description": "አማራጭ። በሂደት ክስተቶች ውስጥ ይህን ጨዋታ በገጹ ላይ ካሉ ሌሎች ይለያል።"
+        "description": "አማራጭ። በሂደት ክስተቶች ውስጥ ይህን ጨዋታ በገጹ ላይ ካሉ ሌሎች ይለያል።",
+        "property": "gameId"
       }
     ]
   }

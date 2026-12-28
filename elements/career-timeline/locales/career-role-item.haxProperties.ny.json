@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
-        "property": "title",
-        "title": "Mutu"
+        "title": "Mutu",
+        "property": "title"
       },
       {
-        "property": "startDate",
-        "title": "Tsiku Loyambira"
+        "title": "Tsiku Loyambira",
+        "property": "startDate"
       },
       {
-        "property": "endDate",
-        "title": "Tsiku Lomaliza (Losankha)"
+        "title": "Tsiku Lomaliza (Losankha)",
+        "property": "endDate"
       },
       {
-        "property": "skills",
         "title": "Maluso Ogwirizana",
-        "description": "Sankhani batani la + kuti muyambe kuonjezera maluso"
+        "description": "Sankhani batani la + kuti muyambe kuonjezera maluso",
+        "properties": [
+          {
+            "title": "Luso",
+            "property": "name"
+          }
+        ],
+        "property": "skills"
       }
     ]
   }

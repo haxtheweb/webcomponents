@@ -1,0 +1,9 @@
+{
+  "save": "保存",
+  "saving": "正在保存…",
+  "useDefaults": "使用默认值",
+  "saved": "已保存",
+  "saveFailed": "无法保存这些设置。",
+  "wholeNumber": "{label}：{min} 到 {max} 之间的整数",
+  "daysOption": "{n} 天"
+}

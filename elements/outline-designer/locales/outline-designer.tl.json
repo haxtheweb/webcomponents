@@ -138,5 +138,7 @@
   "undoAction": "I-undo: {action}",
   "undone": "Na-undo: {action}",
   "unlockedPage": "Na-unlock ang {title}",
-  "withSubpages": "kasama ang {count} sub-page"
+  "withSubpages": "kasama ang {count} sub-page",
+  "pageCountOne": "1 pahina",
+  "unpublished": "Hindi naka-publish"
 }

@@ -6,6 +6,9 @@
   "next": "Næsta",
   "nextSites": "Næstu vefir",
   "viewNextSites": "Skoða næstu vefi í hringekjunni",
+  "sitesShown": "Vefir sýndir: {count}",
+  "sitesFailed": "Ekki tókst að hlaða vefina þína.",
+  "tryAgain": "Reyna aftur",
   "noResults": "Engar niðurstöður",
   "noResultsCreateNewSite": "Engar niðurstöður, búðu til nýjan vef!",
   "noArchivedSites": "Engir vefir í safni"
