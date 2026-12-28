@@ -164,6 +164,12 @@ export class LrndesignSidenote extends DDD {
             var(--ddd-theme-default-white)
           );
         }
+        /* the Accent setting colours the header bar; always a light surface,
+           so the label takes its light mode colour */
+        :host([data-accent]) #header {
+          color-scheme: light;
+          background-color: var(--ddd-theme-accent);
+        }
         #content {
           display: block;
           padding-block: var(--ddd-spacing-3);

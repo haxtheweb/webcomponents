@@ -95,6 +95,10 @@ class MediaQuote extends I18NMixin(DDD) {
         :host([accent-color]:not([accent-color="grey"])) {
           --media-quote-rule-color: var(--simple-colors-default-theme-accent-7);
         }
+        /* Primary wins over Accent on the rule, as on block-quote */
+        :host([data-primary]) {
+          --media-quote-rule-color: var(--ddd-theme-primary);
+        }
 
         .media-quote-container {
           font-family: var(--ddd-font-primary);

@@ -4,7 +4,10 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css, nothing } from "lit";
-import { dddTypeSettings } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
+import {
+  dddTypeSettings,
+  DDDBlockColorStyles,
+} from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import {
   readPreference,
@@ -1191,7 +1194,6 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
         :host {
           display: block;
           font-family: var(--ddd-font-navigation);
-          color: var(--ddd-theme-primary);
         }
         /* full screen is the presentation alone: the header, the slide as
            large as it fits, and the narration below, beside or hidden */
@@ -1597,6 +1599,7 @@ export class SlideDeck extends DDDSuper(I18NMixin(LitElement)) {
         detail: ".notes",
         wrap: ".ddd-block",
       }),
+      DDDBlockColorStyles,
     ];
   }
 

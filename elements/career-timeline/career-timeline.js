@@ -69,6 +69,16 @@ export class CareerTimeline extends SchemaBehaviors(
           /* the frame takes the palette accent (data-palette) */
           border-color: var(--ddd-palette-accent, currentColor);
         }
+        :host([data-primary]) .wrapper {
+          border-color: var(--ddd-theme-primary);
+        }
+        /* an accent is a light surface in light and dark mode alike, so the
+           jobs on it take their light mode colours */
+        :host([data-accent]) .wrapper {
+          color-scheme: light;
+          background-color: var(--ddd-theme-accent);
+          color: var(--ddd-theme-default-coalyGray);
+        }
         /* the jobs set the body font themselves; a font picked for the
            timeline reaches them */
         :host([data-font-family]) ::slotted(*) {
