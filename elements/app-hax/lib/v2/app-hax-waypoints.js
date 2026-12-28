@@ -56,7 +56,44 @@ export const WAYPOINT_JOB_FINISHED = ["done", "failed", "cancelled"];
 
 const MODES = ["locked", "optional"];
 const SET_BY = ["install", "kit"];
-const NAME_PART = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+// waypoint-schema waypoint-supplier.schema.json: a supplier's machineName
+// (usually its domain) and a Waypoint's id within it. A Waypoint is named
+// <supplier machineName>#<id>.
+const SUPPLIER_NAME = /^[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?$/;
+const WAYPOINT_ID = /^[a-z0-9][a-z0-9-]{0,62}$/;
+// RFC 3339 date-time (JSON Schema format "date-time"), the form a job's
+// times take; ranges are checked in isDateTime
+const DATE_TIME =
+  /^(\d{4})-(\d{2})-(\d{2})[Tt](\d{2}):(\d{2}):(\d{2})(\.\d{1,9})?([Zz]|([+-])(\d{2}):(\d{2}))$/;
+
+/**
+ * Whether a value is an RFC 3339 date-time with real values: a month of
+ * 01-12, a day that month has, a time of day, and an offset of at most
+ * 23:59. Date.parse alone takes far more ("2026", "Dec 1"), and some of it
+ * differs between browsers.
+ * @param {*} value
+ */
+export function isDateTime(value) {
+  if (typeof value !== "string" || value.length > 64) {
+    return false;
+  }
+  const m = DATE_TIME.exec(value);
+  if (!m) {
+    return false;
+  }
+  const [year, month, day, hour, minute, second] = m.slice(1, 7).map(Number);
+  const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  if (month < 1 || month > 12 || day < 1 || day > days) {
+    return false;
+  }
+  if (hour > 23 || minute > 59 || second > 59) {
+    return false;
+  }
+  if (m[9] && (Number(m[10]) > 23 || Number(m[11]) > 59)) {
+    return false;
+  }
+  return !Number.isNaN(Date.parse(value));
+}
 
 function text(value, max) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -100,10 +137,10 @@ export function normalizeWaypoints(list) {
     if (!w || typeof w !== "object") {
       return;
     }
-    const id = text(w.id, 64);
-    const supplier = text(w.supplier, 64);
+    const id = text(w.id, 63);
+    const supplier = text(w.supplier, 253);
     const name = text(w.name, 80);
-    if (!NAME_PART.test(id) || !NAME_PART.test(supplier) || !name) {
+    if (!WAYPOINT_ID.test(id) || !SUPPLIER_NAME.test(supplier) || !name) {
       return;
     }
     if (MODES.indexOf(w.mode) === -1) {
@@ -205,14 +242,16 @@ export const WAYPOINT_SITE_STATUS = [
 const JOB_ID = /^[A-Za-z0-9_-]{1,128}$/;
 const ROW_SET_BY = ["install", "kit", "site"];
 
-/** `<supplier>#<id>`, each part as the site API takes it */
+/** `<supplier machineName>#<id>`, each part as waypoint-schema defines it */
 export function isWaypointName(value) {
-  if (typeof value !== "string" || value.length > 129) {
+  if (typeof value !== "string" || value.length > 317) {
     return false;
   }
   const parts = value.split("#");
   return (
-    parts.length === 2 && NAME_PART.test(parts[0]) && NAME_PART.test(parts[1])
+    parts.length === 2 &&
+    SUPPLIER_NAME.test(parts[0]) &&
+    WAYPOINT_ID.test(parts[1])
   );
 }
 
@@ -349,12 +388,7 @@ export function jobReport(kind, job) {
     status: null,
     address: null,
     job: job.id,
-    updated:
-      typeof job.finished === "string" &&
-      job.finished.length <= 64 &&
-      !Number.isNaN(Date.parse(job.finished))
-        ? job.finished
-        : new Date().toISOString(),
+    updated: isDateTime(job.finished) ? job.finished : new Date().toISOString(),
   };
   if (job.state !== "done") {
     return report;

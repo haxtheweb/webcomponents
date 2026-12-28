@@ -13,6 +13,8 @@ const {
   publishingOf,
   publishingUpdate,
   jobReport,
+  isDateTime,
+  isWaypointName,
   siteTokenOf,
   WAYPOINT_MAX,
 } = await import("../lib/v2/app-hax-waypoints.js");
@@ -779,6 +781,86 @@ describe("Waypoints: publishing settings, what a job reports", () => {
     expect(
       jobReport("broadcast", done({ url: "javascript:alert(1)" })).address,
     ).to.equal(null);
+  });
+});
+
+describe("Waypoints: names and times as waypoint-schema writes them", () => {
+  it("names a Waypoint <supplier machineName>#<id>, as the schema allows", () => {
+    [
+      "sites.example.edu#course",
+      "a#b",
+      "waypoint.example.edu#private-1",
+      `${"a".repeat(253)}#${"b".repeat(63)}`,
+    ].forEach((n) => expect(isWaypointName(n), n).to.equal(true));
+    [
+      "Sites.example.edu#course", // machineName is lower case
+      "sites.example.edu#Course",
+      "sites_example.edu#course",
+      "sites.example.edu#co_urse",
+      "sites.example.edu#co.urse", // no dots in an id
+      "-sites.example.edu#course",
+      "sites.example.edu.#course",
+      "sites.example.edu#-course",
+      `${"a".repeat(254)}#b`,
+      `a#${"b".repeat(64)}`,
+      "sites.example.edu",
+      "a#b#c",
+      "#b",
+      "a#",
+    ].forEach((n) => expect(isWaypointName(n), n).to.equal(false));
+  });
+
+  it("keeps a backend Waypoint only with a schema machineName and id", () => {
+    const one = (supplier, id) =>
+      normalizeWaypoints([{ ...WAYPOINTS[0], supplier, id }]).map((w) => w.key);
+    expect(one("sites.example.edu", "stage")).to.deep.equal([
+      "sites.example.edu#stage",
+    ]);
+    expect(one(`${"s".repeat(100)}.edu`, "stage")).to.have.length(1);
+    expect(one("Sites.example.edu", "stage")).to.deep.equal([]);
+    expect(one("sites.example.edu", "B_1")).to.deep.equal([]);
+  });
+
+  it("takes only an RFC 3339 date-time with real values", () => {
+    [
+      "2026-12-19T15:00:00Z",
+      "2026-12-19t15:00:00z",
+      "2026-12-19T15:00:00.123456Z",
+      "2026-12-19T15:00:00-05:00",
+      "2028-02-29T00:00:00+14:00",
+    ].forEach((v) => expect(isDateTime(v), v).to.equal(true));
+    [
+      "2026",
+      "2026-12-19",
+      "Dec 19, 2026",
+      "2026-12-19 15:00:00Z",
+      "2026-12-19T15:00:00",
+      "2026-13-01T00:00:00Z",
+      "2026-00-01T00:00:00Z",
+      "2026-02-29T00:00:00Z",
+      "2026-04-31T00:00:00Z",
+      "2026-12-19T24:00:00Z",
+      "2026-12-19T15:60:00Z",
+      "2026-12-19T15:00:61Z",
+      "2026-12-19T15:00:00+24:00",
+      "2026-12-19T15:00:00+05:60",
+      "2026-12-19T15:00:00.Z",
+      ` 2026-12-19T15:00:00Z`,
+      "１２０２６-12-19T15:00:00Z",
+      null,
+      1766156400000,
+    ].forEach((v) => expect(isDateTime(v), String(v)).to.equal(false));
+  });
+
+  it("reports the time now when a job's finish time isn't a date-time", () => {
+    const before = Date.now();
+    ["2026", "Dec 19, 2026", "2026-02-30T00:00:00Z", 5, undefined].forEach(
+      (finished) => {
+        const r = jobReport("beam", { id: "j1", state: "done", finished });
+        expect(isDateTime(r.updated), String(finished)).to.equal(true);
+        expect(Date.parse(r.updated)).to.be.at.least(before - 1000);
+      },
+    );
   });
 });
 
