@@ -2453,6 +2453,20 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     }
   }
   /**
+   * Where an app store element is imported from, or null when it may not be.
+   * A HAXcms plugin's block arrives as an absolute URL on this site
+   * (haxcms-plugins spec/07 8.3) and is imported as given.
+   * Security: the app store is JSON a site can point anywhere, so a
+   * cross-origin module only comes from an origin we trust (or that the app
+   * store explicitly opted into, see isAllowedExternalImport).
+   */
+  _elementImportPath(item, basePath) {
+    if (this.isExternalURLImport(item)) {
+      return this.isAllowedExternalImport(item) ? item : null;
+    }
+    return this.isSameOriginURLImport(item) ? item : `${basePath}${item}`;
+  }
+  /**
    * Handle all the dynamic imports of things told to autoload
    * This ensures we get the definitions quickly as far as
    * what is a safe / valid tag above but then we import in a way
@@ -2466,6 +2480,18 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       basePath = globalThis.WCGlobalBasePath;
     }
     this.__elementImportPaths = this.__elementImportPaths || {};
+    // start every download now; the loop below still waits for and registers
+    // them one at a time in the app store's order. Without this each element
+    // waited a full round trip for the one before it.
+    for (const i in items) {
+      if (!globalThis.customElements.get(i)) {
+        const early = this._elementImportPath(items[i], basePath);
+        if (early) {
+          // a failure is reported by the import in the loop
+          import(early).catch(() => {});
+        }
+      }
+    }
     for (let i in items) {
       // remember where each element came from so its package locales
       // can be found later (see _packageLocalesPath)
@@ -2493,24 +2519,12 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
           }
         }
       } else {
-        let importPath = `${basePath}${items[i]}`;
-        // a HAXcms plugin's block arrives as an absolute URL on this site
-        // (haxcms-plugins spec/07 8.3): import it as given
-        if (this.isSameOriginURLImport(items[i])) {
-          importPath = items[i];
-        }
-        // account for external app store reference on import
-        if (this.isExternalURLImport(items[i])) {
-          // security: the app store is JSON a site can point anywhere; only
-          // import cross-origin modules from origins we trust (or that the
-          // app store explicitly opted into, see isAllowedExternalImport)
-          if (!this.isAllowedExternalImport(items[i])) {
-            console.warn(
-              `hax-store: refusing to import ${i} from ${items[i]}; external origin is not allow-listed`,
-            );
-            continue;
-          }
-          importPath = items[i];
+        const importPath = this._elementImportPath(items[i], basePath);
+        if (!importPath) {
+          console.warn(
+            `hax-store: refusing to import ${i} from ${items[i]}; external origin is not allow-listed`,
+          );
+          continue;
         }
         // we have to import and then respond to it being imported by checking again
         await import(importPath)

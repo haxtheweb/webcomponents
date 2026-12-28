@@ -6,7 +6,7 @@ import "@haxtheweb/accent-card/accent-card.js";
 import "@haxtheweb/course-design/lib/block-quote.js";
 import "@haxtheweb/course-design/lib/learning-component.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
-import { sanitizeHTMLString } from "@haxtheweb/utils/utils.js";
+import { sanitizeHTMLString } from "@haxtheweb/utils/lib/sanitize.js";
 import {
   DDDBreakpoints,
   DDDContentWidths,

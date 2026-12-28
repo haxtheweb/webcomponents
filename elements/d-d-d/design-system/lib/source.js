@@ -9,8 +9,7 @@
  *   elements/d-d-d/lib/DDDStyles.js                 DDDVariables block
  *   elements/d-d-d/lib/DDDStatusTokens.js           DDDStatusTokens block
  *   elements/d-d-d/lib/DDDIndicator.js              DDDIndicatorTokens block
- *   elements/simple-colors-shared-styles/...js      SimpleColors palette (CSS)
- *   elements/simple-colors/simple-colors.js         SimpleColors :host([dark])
+ *   elements/simple-colors-shared-styles/...js      SimpleColorsTable
  */
 import fs from "fs";
 import path from "path";
@@ -137,40 +136,39 @@ export function splitLightDark(value) {
   };
 }
 
-/** SimpleColors: { hues: [...], shades: {hue: [12 hex]}, dark: {hue: [12 hex]} } */
+/**
+ * SimpleColors: { hues: [...], shades: {hue: [12 hex]}, dark: {hue: [12 hex]} }
+ * read from SimpleColorsTable, the one place the values are written. Dark is
+ * the same scale flipped, which is how simple-colors.js makes it.
+ */
 export function simpleColors() {
-  const css = read(
+  const src = read(
     "elements",
     "simple-colors-shared-styles",
     "simple-colors-shared-styles.js",
   );
-  const darkSrc = read("elements", "simple-colors", "simple-colors.js");
+  const start = src.indexOf("export const SimpleColorsTable");
+  const table = start === -1 ? "" : src.slice(start, src.indexOf("};", start));
   const hues = [];
   const shades = {};
-  const re =
-    /--simple-colors-fixed-theme-([a-z-]+)-(\d+):\s*(#[0-9a-fA-F]{6});/g;
-  let m;
-  while ((m = re.exec(css))) {
-    if (m[1] === "accent") continue;
-    if (!shades[m[1]]) {
-      shades[m[1]] = [];
-      hues.push(m[1]);
-    }
-    shades[m[1]][Number(m[2]) - 1] = m[3].toLowerCase();
-  }
-  const darkBlock = darkSrc.slice(
-    darkSrc.indexOf(":host([dark])"),
-    darkSrc.indexOf(":host {"),
-  );
   const dark = {};
-  for (const h of hues) {
-    dark[h] = [];
-    for (let i = 1; i <= 12; i++) {
-      const dm = new RegExp(
-        `--simple-colors-default-theme-${h}-${i}:\\s*(#[0-9a-fA-F]{6});`,
-      ).exec(darkBlock);
-      dark[h][i - 1] = dm ? dm[1].toLowerCase() : shades[h][12 - i];
+  for (const [, hue, list] of table.matchAll(
+    /"?([a-z-]+)"?:\s*\[([^\]]*)\]/g,
+  )) {
+    const values = list.match(/#[0-9a-fA-F]{6}/g) || [];
+    if (values.length !== 12) {
+      throw new Error(
+        `SimpleColorsTable: ${hue} has ${values.length} shades, not 12`,
+      );
     }
+    hues.push(hue);
+    shades[hue] = values.map((hex) => hex.toLowerCase());
+    dark[hue] = [...shades[hue]].reverse();
+  }
+  if (!hues.length) {
+    throw new Error(
+      "SimpleColorsTable not found in simple-colors-shared-styles",
+    );
   }
   return { hues, shades, dark };
 }

@@ -5,7 +5,7 @@
 import { LitElement, html, css } from "lit";
 import "@haxtheweb/h-a-x/h-a-x.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
-import { safeNavigateHref } from "@haxtheweb/utils/utils.js";
+import { safeNavigateHref } from "@haxtheweb/utils/lib/sanitize.js";
 /**
  * `cms-hax`
  * @element cms-hax

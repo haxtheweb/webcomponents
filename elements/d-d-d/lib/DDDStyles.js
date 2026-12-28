@@ -3481,13 +3481,12 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-3),
       var(--ddd-palette-text-color-4)
     );
-    --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-3),
-      #99cc00 /* futureLime */
-    );
+    /* #99cc00 is futureLime */
+    --ddd-palette-marker: light-dark(var(--ddd-palette-color-3), #99cc00);
+    /* #e98300 is inventOrange */
     --ddd-palette-secondary: light-dark(
       var(--simple-colors-fixed-theme-green-10),
-      #e98300 /* inventOrange */
+      #e98300
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-3),
@@ -3556,10 +3555,8 @@ export const DDDPaletteStyles = css`
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-3);
     --ddd-palette-marker: var(--simple-colors-fixed-theme-deep-orange-7);
     /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
-    --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-2),
-      #f2665e /* discoveryCoral */
-    );
+    /* #f2665e is discoveryCoral */
+    --ddd-palette-secondary: light-dark(var(--ddd-palette-color-2), #f2665e);
     --ddd-palette-chip: var(--ddd-palette-color-3);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-3);
     --ddd-palette-tint: light-dark(
@@ -3631,10 +3628,8 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-color-2),
       var(--ddd-palette-color-4)
     );
-    --ddd-palette-secondary: light-dark(
-      #3ea39e /* creekTeal */,
-      var(--ddd-palette-color-2)
-    );
+    /* #3ea39e is creekTeal */
+    --ddd-palette-secondary: light-dark(#3ea39e, var(--ddd-palette-color-2));
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-2),
       var(--ddd-palette-color-4)
@@ -3950,10 +3945,9 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-3),
       var(--ddd-palette-text-color-4)
     );
-    --ddd-palette-marker: light-dark(
-      #bc204b /* original87Pink */,
-      #f2665e /* discoveryCoral */
-    );
+    /* #bc204b is original87Pink */
+    /* #f2665e is discoveryCoral */
+    --ddd-palette-marker: light-dark(#bc204b, #f2665e);
     --ddd-palette-secondary: light-dark(
       var(--simple-colors-fixed-theme-lime-9),
       var(--simple-colors-fixed-theme-lime-5)
@@ -4094,10 +4088,9 @@ export const DDDPaletteStyles = css`
     --ddd-palette-accent: var(--ddd-palette-color-1);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-1);
     --ddd-palette-marker: #009cde; /* skyBlue */
-    --ddd-palette-secondary: light-dark(
-      #1e407c /* beaverBlue */,
-      #e98300 /* inventOrange */
-    );
+    /* #1e407c is beaverBlue */
+    /* #e98300 is inventOrange */
+    --ddd-palette-secondary: light-dark(#1e407c, #e98300);
     --ddd-palette-chip: var(--ddd-palette-color-1);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-1);
     --ddd-palette-tint: light-dark(
@@ -4164,11 +4157,11 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-2),
       var(--ddd-palette-text-color-3)
     );
-    --ddd-palette-marker: light-dark(
-      #491d70 /* wonderPurple */,
-      #ac8dce /* athertonViolet */
-    );
-    --ddd-palette-secondary: #b88965 /* shrineTan */;
+    /* #491d70 is wonderPurple */
+    /* #ac8dce is athertonViolet */
+    --ddd-palette-marker: light-dark(#491d70, #ac8dce);
+    /* #b88965 is shrineTan */
+    --ddd-palette-secondary: #b88965;
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-2),
       var(--ddd-palette-color-3)
@@ -4241,8 +4234,9 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-3),
       var(--ddd-palette-text-color-2)
     );
+    /* #6a3028 is landgrantBrown */
     --ddd-palette-marker: light-dark(
-      #6a3028 /* landgrantBrown */,
+      #6a3028,
       var(--simple-colors-fixed-theme-deep-orange-3)
     );
     --ddd-palette-secondary: light-dark(
@@ -4322,14 +4316,12 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-2),
       var(--ddd-palette-text-color-3)
     );
-    --ddd-palette-marker: light-dark(
-      #1e407c /* beaverBlue */,
-      #96bee6 /* pughBlue */
-    );
-    --ddd-palette-secondary: light-dark(
-      #001e44 /* nittanyNavy */,
-      #ffd100 /* keystoneYellow */
-    );
+    /* #1e407c is beaverBlue */
+    /* #96bee6 is pughBlue */
+    --ddd-palette-marker: light-dark(#1e407c, #96bee6);
+    /* #001e44 is nittanyNavy */
+    /* #ffd100 is keystoneYellow */
+    --ddd-palette-secondary: light-dark(#001e44, #ffd100);
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-2),
       var(--ddd-palette-color-3)

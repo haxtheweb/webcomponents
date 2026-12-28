@@ -36,7 +36,7 @@ import {
 } from "./lib/merlin-voice-match.js";
 import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
-import { KeyboardShortcutManagerInstance } from "@haxtheweb/utils/utils.js";
+import { KeyboardShortcutManagerInstance } from "@haxtheweb/utils/lib/keyboardShortcuts.js";
 import { voiceCommands as voiceCommandRegistry } from "@haxtheweb/voice-commands/lib/voice-command-registry.js";
 
 /**

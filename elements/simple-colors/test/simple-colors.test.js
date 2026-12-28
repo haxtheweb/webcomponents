@@ -3,7 +3,10 @@ import { LitElement, css } from "lit";
 
 import "../simple-colors.js";
 import { SimpleColorsSuper } from "../simple-colors.js";
-import { SimpleColorsSharedStylesGlobal } from "@haxtheweb/simple-colors-shared-styles/simple-colors-shared-styles.js";
+import {
+  SimpleColorsSharedStylesGlobal,
+  SimpleColorsTable,
+} from "@haxtheweb/simple-colors-shared-styles/simple-colors-shared-styles.js";
 
 // ---------------------------------------------------------------------------
 // a11y smoke test (kept from the original scaffold)
@@ -330,5 +333,27 @@ describe("SimpleColorsSuper mixin styles", () => {
     const styles = TestColorsNoSuperStyles.styles;
     expect(styles).to.be.an("array");
     expect(styles.length).to.equal(2);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// accent-color and dark, for every color in the table
+// ---------------------------------------------------------------------------
+describe("simple-colors accent and dark", () => {
+  const read = (el, name) =>
+    getComputedStyle(el).getPropertyValue(`--simple-colors-${name}`).trim();
+
+  it("sets the accent shades, and flips only the default ones when dark", async () => {
+    const el = await fixture(html` <simple-colors></simple-colors> `);
+    for (const [color, shades] of Object.entries(SimpleColorsTable)) {
+      el.setAttribute("accent-color", color);
+      el.removeAttribute("dark");
+      expect(read(el, "default-theme-accent-2")).to.equal(shades[1]);
+      expect(read(el, "fixed-theme-accent-2")).to.equal(shades[1]);
+      el.setAttribute("dark", "dark");
+      expect(read(el, "default-theme-accent-2")).to.equal(shades[10]);
+      expect(read(el, "fixed-theme-accent-2")).to.equal(shades[1]);
+      expect(read(el, `default-theme-${color}-1`)).to.equal(shades[11]);
+    }
   });
 });

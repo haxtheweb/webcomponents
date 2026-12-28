@@ -2,7 +2,7 @@
 // page's row in the site menu. A page with no row (deeper than the menu
 // shows, hidden from it, or a theme without the menu) offers them itself,
 // beside Page Actions, so every page can be managed.
-import { fixture, expect, html, aTimeout } from "@open-wc/testing";
+import { fixture, expect, html, aTimeout, waitUntil } from "@open-wc/testing";
 import { runInAction } from "mobx";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import "../page-break.js";
@@ -62,5 +62,18 @@ describe("page-break offers Outline Actions when no menu row has them", () => {
     await aTimeout(650);
     await el.updateComplete;
     expect(here(el)).to.equal(null);
+  });
+
+  it("only downloads them for someone signed in, even one who signs in late", async () => {
+    const visitor = await fixture(
+      html`<page-break item-id="deep" title="Deep page"></page-break>`,
+    );
+    await waitUntil(() => visitor._outlineActionsHere);
+    await visitor.updateComplete;
+    expect(Boolean(visitor.__pageOperationsLoaded)).to.equal(false);
+    visitor.isLoggedIn = true;
+    await visitor.updateComplete;
+    expect(visitor.__pageOperationsLoaded).to.equal(true);
+    expect(here(visitor)).to.not.equal(null);
   });
 });

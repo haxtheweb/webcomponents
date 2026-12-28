@@ -6,7 +6,7 @@ import { store } from "../haxcms-site-store.js";
 import {
   KeyboardShortcutManager,
   KeyboardShortcutManagerInstance,
-} from "@haxtheweb/utils/utils.js";
+} from "@haxtheweb/utils/lib/keyboardShortcuts.js";
 
 /**
  * HAXCMSKeyboardShortcuts

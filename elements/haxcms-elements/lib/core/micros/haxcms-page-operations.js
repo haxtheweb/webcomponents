@@ -10,7 +10,7 @@ import { toJS, autorun } from "mobx";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import { contextMenuShortcut } from "@haxtheweb/simple-fields/lib/simple-context-menu.js";
-import { KeyboardShortcutManagerInstance } from "@haxtheweb/utils/utils.js";
+import { KeyboardShortcutManagerInstance } from "@haxtheweb/utils/lib/keyboardShortcuts.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 

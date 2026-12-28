@@ -84,6 +84,8 @@ describe("HAXCMSReadingSettingsMixin", () => {
   it("clean-one's menu, the space below the page and My Learning take Sepia (#3542 I1)", async () => {
     const el = await fixture(html`<clean-one></clean-one>`);
     el.setReadingSetting("page", "sepia");
+    // the button loads after the page's content
+    await customElements.whenDefined("my-learning-button");
     await el.updateComplete;
     const bg = (node) => globalThis.getComputedStyle(node).backgroundColor;
     const hex = (h) =>

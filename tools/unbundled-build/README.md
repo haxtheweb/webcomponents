@@ -44,6 +44,9 @@ hax-unbundled-build minify <dir> [--root <dir>] [--config <file>] [--no-cache]
   whose `<script src>`, stylesheets and inline module scripts are followed.
 - `extraDependencies`: globs relative to the root that are always included.
   A leading `!` removes matches.
+- `replace`: `{ "path": "other path" }`, ships the first file with the second
+  one's content. For a package whose module entry is its development build:
+  importers and the output path stay the same.
 - `minify.exclude`: paths under the minified folder that are left as they
   are (vendor code that ships already minified).
 

@@ -4,7 +4,7 @@
  */
 import { LitElement, html, css } from "lit";
 import { SimpleFieldsBaseStyles } from "./simple-fields-ui.js";
-import { wipeSlot } from "@haxtheweb/utils/utils.js";
+import { wipeSlot } from "@haxtheweb/utils/lib/slot.js";
 import { sanitizeHTMLForImport } from "@haxtheweb/utils/lib/sanitize.js";
 
 class SimpleFieldsHtmlBlock extends LitElement {

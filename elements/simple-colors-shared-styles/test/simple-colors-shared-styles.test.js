@@ -3,6 +3,7 @@ import { fixture, expect, html } from "@open-wc/testing";
 import {
   SimpleColorsSharedStyles,
   SimpleColorsSharedStylesGlobal,
+  SimpleColorsTable,
 } from "../simple-colors-shared-styles.js";
 
 // ---------------------------------------------------------------------------
@@ -535,5 +536,38 @@ describe("SimpleColorsSharedStyles class", () => {
     expect(SimpleColorsSharedStyles.tag).to.equal(
       "simple-colors-shared-styles",
     );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The CSS is made from the color table
+// ---------------------------------------------------------------------------
+describe("SimpleColorsTable", () => {
+  it("has 12 shades for each of 19 colors", () => {
+    expect(Object.keys(SimpleColorsTable).length).to.equal(19);
+    Object.values(SimpleColorsTable).forEach((shades) => {
+      expect(shades.length).to.equal(12);
+      shades.forEach((hex) => expect(hex).to.match(/^#[0-9a-f]{6}$/i));
+    });
+  });
+
+  it("reaches the page as custom properties, default and fixed", () => {
+    const style = getComputedStyle(document.documentElement);
+    Object.entries(SimpleColorsTable).forEach(([color, shades]) => {
+      ["default", "fixed"].forEach((theme) => {
+        shades.forEach((hex, i) => {
+          expect(
+            style
+              .getPropertyValue(
+                `--simple-colors-${theme}-theme-${color}-${i + 1}`,
+              )
+              .trim(),
+          ).to.equal(hex);
+        });
+      });
+    });
+    expect(
+      style.getPropertyValue("--simple-colors-default-theme-accent-1").trim(),
+    ).to.equal(SimpleColorsTable.grey[0]);
   });
 });

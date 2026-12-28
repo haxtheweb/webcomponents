@@ -6,11 +6,13 @@ import { html, css } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import {
   sanitizeHTMLString,
-  sanitizeEmbeddableURL,
   isEventHandlerAttribute,
   isURLAttribute,
+} from "@haxtheweb/utils/lib/sanitize.js";
+import {
+  sanitizeEmbeddableURL,
   sanitizeURLValue,
-} from "@haxtheweb/utils/utils.js";
+} from "@haxtheweb/utils/lib/url.js";
 import { urlHostMatches } from "./urlHost.js";
 
 /**

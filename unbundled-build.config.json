@@ -88,6 +88,9 @@
     "!*.amd.js",
     "!*.es6.js"
   ],
+  "replace": {
+    "node_modules/mobx/dist/mobx.esm.js": "node_modules/mobx/dist/mobx.esm.production.min.js"
+  },
   "outDir": "build/es6",
   "target": ["chrome126", "edge126", "firefox128", "safari17.5"],
   "minify": {

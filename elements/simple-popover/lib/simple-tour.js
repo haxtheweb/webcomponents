@@ -7,7 +7,7 @@ import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import "./simple-popover-manager.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
-import { sanitizeHTMLString } from "@haxtheweb/utils/utils.js";
+import { sanitizeHTMLString } from "@haxtheweb/utils/lib/sanitize.js";
 
 class SimpleTour extends I18NMixin(LitElement) {
   constructor() {

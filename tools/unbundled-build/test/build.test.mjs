@@ -128,6 +128,59 @@ describe("--out", () => {
   });
 });
 
+describe("replace", () => {
+  const project = () => {
+    const proj = tmp("hub-replace-");
+    fs.writeFileSync(path.join(proj, "main.js"), "import './dev.js';\n");
+    fs.writeFileSync(path.join(proj, "dev.js"), "export const dev = 1;\n");
+    fs.writeFileSync(
+      path.join(proj, "prod.js"),
+      "import './helper.js';\nexport const dev = 0;\n",
+    );
+    fs.writeFileSync(path.join(proj, "helper.js"), "export {};\n");
+    return proj;
+  };
+  it("ships the second file under the first one's name", async () => {
+    const proj = project();
+    const r = await build({
+      root: proj,
+      config: normalizeConfig({
+        entrypoints: ["main.js"],
+        replace: { "dev.js": "prod.js" },
+      }),
+    });
+    assert.equal(
+      fs.readFileSync(path.join(r.outDir, "dev.js"), "utf8"),
+      fs.readFileSync(path.join(proj, "prod.js"), "utf8"),
+    );
+    assert.equal(
+      fs.readFileSync(path.join(r.outDir, "main.js"), "utf8"),
+      "import './dev.js';\n",
+    );
+    // the imports that count are the shipped file's
+    assert.ok(fs.existsSync(path.join(r.outDir, "helper.js")));
+    assert.equal(fs.existsSync(path.join(r.outDir, "prod.js")), false);
+  });
+  it("fails when the second file is gone", async () => {
+    await assert.rejects(
+      plan({
+        root: project(),
+        config: normalizeConfig({
+          entrypoints: ["main.js"],
+          replace: { "dev.js": "nope.js" },
+        }),
+      }),
+      /replace: file not found: nope\.js/,
+    );
+  });
+  it("wants an object of paths", () => {
+    assert.throws(
+      () => normalizeConfig({ entrypoints: ["a.js"], replace: ["a", "b"] }),
+      /replace must be an object of paths/,
+    );
+  });
+});
+
 describe("plan", () => {
   it("skips files outside the project with a warning", async () => {
     const dir = tmp("hub-outside-");

@@ -5,7 +5,7 @@
 import { css, html } from "lit";
 import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu-toggle.js";
 import { toJS, autorun } from "mobx";
-import { safeNavigateHref } from "@haxtheweb/utils/utils.js";
+import { safeNavigateHref } from "@haxtheweb/utils/lib/sanitize.js";
 import {
   PREFERENCE_EVENT,
   readPreference,
