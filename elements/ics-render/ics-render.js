@@ -4,7 +4,10 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css, nothing } from "lit";
-import { dddTypeSettings } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
+import {
+  dddTypeSettings,
+  DDDBlockColorStyles,
+} from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { IntersectionObserverMixin } from "@haxtheweb/intersection-element/lib/IntersectionObserverMixin.js";
@@ -217,6 +220,10 @@ export class IcsRender extends I18NMixin(IntersectionObserverMixin(DDD)) {
           letter-spacing: var(--ddd-label-letter-spacing, 0.06em);
           text-transform: uppercase;
         }
+        :host([data-primary]) .tile .month {
+          background-color: var(--ddd-theme-primary);
+          color: var(--ddd-theme-on-primary, var(--ddd-theme-default-white));
+        }
         .tile .date {
           display: block;
           padding-top: var(--ddd-spacing-1);
@@ -310,6 +317,7 @@ export class IcsRender extends I18NMixin(IntersectionObserverMixin(DDD)) {
         detail: ".meta .line, .ddd-block-footer",
         wrap: ".ddd-block, .rows, .row, .meta",
       }),
+      DDDBlockColorStyles,
     ];
   }
 

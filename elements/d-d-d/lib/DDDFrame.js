@@ -63,6 +63,27 @@ export const DDDHostPaddingStyles = css`
 `;
 
 /**
+ * Colors settings on a block with the DDD block header: Primary colours the
+ * chip, Accent the header. Add it after the element's own styles. Colours
+ * that carry a meaning (correct, warning, playing) are not touched.
+ */
+export const DDDBlockColorStyles = css`
+  :host([data-primary]) .ddd-block-chip {
+    background-color: var(--ddd-theme-primary);
+    color: var(--ddd-theme-on-primary, var(--ddd-theme-default-white));
+  }
+  /* an accent is a light surface in light and dark mode alike, so what sits
+     on it takes its light mode colours */
+  :host([data-accent]) .ddd-block-header {
+    color-scheme: light;
+    background-color: var(--ddd-theme-accent);
+    /* text and buttons that inherit, whose colour was worked out in the
+       page's scheme, not here */
+    color: var(--ddd-theme-default-coalyGray);
+  }
+`;
+
+/**
  * Type settings (data-font-size, data-font-family, data-font-weight) for
  * text an element styles itself. Main text takes the chosen size; details
  * stay a step smaller than it.

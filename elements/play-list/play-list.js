@@ -5,6 +5,7 @@
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { html, css, nothing } from "lit";
+import { DDDBlockColorStyles } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import "./lib/play-list-slide.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
@@ -458,6 +459,7 @@ class PlayList extends I18NMixin(DDD) {
           padding: var(--ddd-spacing-2, 16px);
         }
       `,
+      DDDBlockColorStyles,
     ];
   }
   /**

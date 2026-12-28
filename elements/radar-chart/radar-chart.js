@@ -4,7 +4,10 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css, svg } from "lit";
-import { dddTypeSettings } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
+import {
+  dddTypeSettings,
+  DDDBlockColorStyles,
+} from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { DDDBlockStyles } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
@@ -511,6 +514,7 @@ export class RadarChart extends DDDSuper(I18NMixin(LitElement)) {
         detail: "details.ddd-block-footer > summary",
         wrap: ".ddd-block, table, tbody, tr",
       }),
+      DDDBlockColorStyles,
     ];
   }
 

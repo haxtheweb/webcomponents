@@ -4,6 +4,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { html, css } from "lit";
+import { DDDBlockColorStyles } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { IntersectionObserverMixin } from "@haxtheweb/intersection-element/lib/IntersectionObserverMixin.js";
@@ -307,6 +308,7 @@ class SheetMusic extends IntersectionObserverMixin(I18NMixin(DDD)) {
           display: none;
         }
       `,
+      DDDBlockColorStyles,
     ];
   }
 
