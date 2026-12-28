@@ -457,6 +457,54 @@ describe("AppHaxUseCaseFilter pure logic", () => {
     });
   });
 
+  describe("quick create row while the Kits load", () => {
+    const pending = (el) =>
+      el.shadowRoot.querySelectorAll(".quick-create-pending");
+    const cards = (el) =>
+      el.shadowRoot.querySelectorAll(
+        ".quick-create-grid > div app-hax-use-case",
+      );
+    let el;
+    beforeEach(() => {
+      el = createFilter();
+      document.body.appendChild(el);
+    });
+    afterEach(() => {
+      el.remove();
+    });
+
+    it("holds the three Kits' places, out of reach, until they arrive", async () => {
+      el.items = [];
+      el.loading = true;
+      await el.updateComplete;
+      expect(pending(el).length).to.equal(3);
+      for (const place of pending(el)) {
+        expect(place.getAttribute("aria-hidden")).to.equal("true");
+        expect(place.inert).to.be.true;
+      }
+      const before = cards(el).length;
+      el.items = ["club-website", "online-course", "blog"].map(
+        (machineName) => ({
+          dataType: "skeleton",
+          machineName,
+          useCaseTitle: machineName,
+        }),
+      );
+      el.loading = false;
+      await el.updateComplete;
+      expect(pending(el).length).to.equal(0);
+      expect(cards(el).length, "the row keeps its size").to.equal(before);
+    });
+
+    it("holds nothing once loading ended without Kits", async () => {
+      el.items = [];
+      el.kitsAsked = true;
+      el.loading = false;
+      await el.updateComplete;
+      expect(pending(el).length).to.equal(0);
+    });
+  });
+
   describe("applyFilters", () => {
     let el;
     beforeEach(() => {

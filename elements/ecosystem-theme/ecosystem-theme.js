@@ -189,6 +189,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     /** the <ecosystem-web> the site placed in a region, once drawn */
     this._web = null;
     this._hasWeb = false;
+    this._expectsWeb = false;
     // the placed web and the network bar live in this theme's shadow root
     // (region content, the bar): their events reach the host, and only the
     // placed web steers the site (a web inside page content is a figure)
@@ -268,6 +269,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     if (super.willUpdate) super.willUpdate(changed);
     if (!this.hasUpdated && !this._web) {
       this._hasWeb = store.manifest?.metadata?.theme?.variables?.web === true;
+      this._expectsWeb = this._hasWeb;
     }
   }
 
@@ -361,6 +363,16 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     const place = web.closest(".site-region-wrapper") || web;
     const hide = this._standalone() || (this.embed && !eco);
     if (place.hidden !== hide) place.hidden = hide;
+  }
+
+  /**
+   * The web's place is held: the site places one, this page shows it, and it
+   * has not said where it is yet (it does once its data is in and drawn).
+   */
+  _holdsWebRoom() {
+    return (
+      this._expectsWeb && !this._trail && !this._standalone() && !this.embed
+    );
   }
 
   /** The placed web shows on this page. */
@@ -537,6 +549,9 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           --eco-gutter: var(--ddd-spacing-8);
           background-color: var(--eco-bg);
           color: var(--eco-fg);
+          /* the web's height on a full page: the screen under the network
+             bar and the breadcrumb */
+          --eco-web-room: calc(100vh - 118px);
           font-family: var(--ddd-font-primary);
           min-height: 100vh;
         }
@@ -753,7 +768,14 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         /* the web's place on the page until its code arrives */
         site-region ecosystem-web:not(:defined) {
           display: block;
-          min-height: 100vh;
+          min-height: var(--eco-web-room);
+        }
+        /* and until its data arrives: the region is drawn again and the web
+           starts as one line of text, which pulled the page up and then
+           pushed it back down */
+        site-region.webroom {
+          display: block;
+          min-height: var(--eco-web-room);
         }
         site-region ecosystem-web {
           --ddd-theme-primary: var(--ddd-theme-default-nittanyNavy);
@@ -855,6 +877,12 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         main {
           display: block;
           min-width: 0;
+        }
+        /* the regions and the page's content arrive one after the other:
+           main reaches the bottom of the screen from the first paint, so
+           the footer starts below the fold instead of being pushed there */
+        :host(:not([embed])) main {
+          min-height: var(--eco-web-room);
         }
         .layout {
           max-width: var(--eco-wrap);
@@ -1019,7 +1047,9 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
         }
         <site-region
           name="contentTop"
-          class="${this._standalone() ? "noweb" : ""}"
+          class="${
+            this._standalone() ? "noweb" : this._holdsWebRoom() ? "webroom" : ""
+          }"
         ></site-region>
         <div class="layout">
           ${

@@ -472,6 +472,16 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           flex: 0 0 auto;
         }
 
+        /* a Kit's place while the Kits load: a plain tile the size of the
+           card, which is there for its size only */
+        .quick-create-grid > .quick-create-pending {
+          background-color: var(--hax-ui-sunken);
+          border-radius: var(--hax-ui-radius-lg);
+        }
+        .quick-create-pending app-hax-use-case {
+          visibility: hidden;
+        }
+
         .template-group {
           width: 100%;
           box-sizing: border-box;
@@ -1442,6 +1452,11 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       ? this.items.filter((i) => i && i.dataType === "skeleton")
       : [];
     const quickSkeletons = this.quickKits(skeletons);
+    // three Kits lead the row; until they arrive their places are held, so
+    // the cards after them and the sites below do not move when they do
+    const kitsPending =
+      quickSkeletons.length === 0 &&
+      (this.loading || (!this.kitsAsked && !(this.items && this.items.length)));
 
     return html`
       <div class="contentSection">
@@ -1452,6 +1467,27 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             role="list"
             aria-label="${this.t.quickCreateOptions}"
           >
+            ${
+              kitsPending
+                ? [0, 1, 2].map(
+                    () => html`
+                      <div
+                        class="quick-create-pending"
+                        aria-hidden="true"
+                        inert
+                      >
+                        <app-hax-use-case
+                          .source=${""}
+                          .title=${""}
+                          .description=${""}
+                          .iconImage=${[]}
+                          ?dark="${this.dark}"
+                        ></app-hax-use-case>
+                      </div>
+                    `,
+                  )
+                : ""
+            }
             ${quickSkeletons.map(
               (item) => html`
                 <div role="listitem">

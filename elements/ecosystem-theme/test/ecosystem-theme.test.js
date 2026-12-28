@@ -199,6 +199,35 @@ describe("ecosystem-theme", function () {
     ).to.equal("Tours");
   });
 
+  it("holds the web's place until its data is in, where a site says it places one", async () => {
+    const region = (el) =>
+      el.shadowRoot.querySelector('site-region[name="contentTop"]');
+    // no theme.variables.web: nothing is held
+    expect(region(element).classList.contains("webroom")).to.be.false;
+    store.manifest = {
+      ...MANIFEST,
+      metadata: {
+        ...MANIFEST.metadata,
+        theme: { ...MANIFEST.metadata.theme, variables: { web: true } },
+      },
+    };
+    const el = await themed(html`<ecosystem-theme></ecosystem-theme>`);
+    expect(region(el).classList.contains("webroom")).to.be.true;
+    expect(getComputedStyle(region(el)).minHeight).to.equal(
+      globalThis.innerHeight - 118 + "px",
+    );
+    // the web says where it is once its data is in and drawn
+    el.shadowRoot.querySelector("ecosystem-web").dispatchEvent(
+      new CustomEvent("ecosystem-web-trail", {
+        bubbles: true,
+        composed: true,
+        detail: { trail: [{ label: "Ecosystem web", path: "/home" }] },
+      }),
+    );
+    await el.updateComplete;
+    expect(region(el).classList.contains("webroom")).to.be.false;
+  });
+
   it("shows a page that stands on its own without the web, with a way back to it", async () => {
     store.activeId = "growth";
     const r = element.shadowRoot;
@@ -426,6 +455,16 @@ describe("ecosystem-theme", function () {
       document.body.prepend(bar);
       expect(getComputedStyle(bar).display).to.equal("none");
       bar.remove();
+    });
+
+    it("only the full page reaches the bottom of the screen", () => {
+      const main = (theme) =>
+        getComputedStyle(theme.shadowRoot.querySelector("main")).minHeight;
+      const room = globalThis.innerHeight - 118 + "px";
+      expect(main(embedded)).to.not.equal(room);
+      embedded.removeAttribute("embed");
+      expect(main(embedded)).to.equal(room);
+      embedded.setAttribute("embed", "");
     });
 
     it("drops the site chrome and keeps the web, the content and a way back", () => {
