@@ -26,12 +26,27 @@ export const WORKBENCH_LANGUAGE_KEY = "hax.language";
 
 const isEnglish = (lang) => /^en(-|$)/i.test(lang || "");
 let latest = 0;
+let applying = null;
 
 /**
  * Put the workbench in the language picked, or the browser's
  * @returns {Promise<String>} the language it is in
  */
-export async function applyWorkbenchLanguage() {
+export function applyWorkbenchLanguage() {
+  applying = setWorkbenchLanguage();
+  return applying;
+}
+
+/** Resolves once the page says which language it is in; at once where nothing sets it. */
+export async function workbenchLanguageSet() {
+  try {
+    await applying;
+  } catch {
+    // the page keeps the language it had
+  }
+}
+
+async function setWorkbenchLanguage() {
   const root = globalThis.document.documentElement;
   const picked = readPreference(WORKBENCH_LANGUAGE_KEY, "");
   const browser = globalThis.navigator.languages || [

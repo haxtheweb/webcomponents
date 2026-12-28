@@ -4,6 +4,8 @@ globalThis.appSettings = {};
 
 const { store } = await import("../lib/v2/AppHaxStore.js");
 const { AppHaxBackendAPI } = await import("../lib/v2/AppHaxBackendAPI.js");
+const { MicroFrontendRegistry } =
+  await import("@haxtheweb/micro-frontend-registry/micro-frontend-registry.js");
 
 // Helper to create a fresh instance without the singleton side effects
 function createInstance() {
@@ -1285,6 +1287,56 @@ describe("AppHaxBackendAPI", () => {
       });
       const result = await el._validateConnection();
       expect(result).to.be.false;
+    });
+  });
+
+  describe("what plugins say about themselves", () => {
+    const root = globalThis.document.documentElement;
+    let el;
+    let calls;
+    let originalCall;
+    let originalHas;
+    let before;
+    beforeEach(() => {
+      el = createInstance();
+      calls = [];
+      before = root.getAttribute("lang");
+      originalCall = MicroFrontendRegistry.call;
+      originalHas = MicroFrontendRegistry.has;
+      MicroFrontendRegistry.has = () => true;
+      MicroFrontendRegistry.call = async (name, params, _cb, _by, addon) => {
+        calls.push([name, params.lang, addon]);
+        return { status: 200, data: [] };
+      };
+    });
+    afterEach(() => {
+      MicroFrontendRegistry.call = originalCall;
+      MicroFrontendRegistry.has = originalHas;
+      if (before === null) {
+        root.removeAttribute("lang");
+      } else {
+        root.setAttribute("lang", before);
+      }
+    });
+
+    it("is asked for in the workbench's language, in the address of a write too", async () => {
+      root.setAttribute("lang", "ja");
+      await el._makeSystemOperationCall("listSystemPlugins");
+      await el._makeSystemOperationCall("enableSystemPlugin", {
+        plugin: "log",
+      });
+      await el._makeSystemOperationCall("themesList");
+      expect(calls.map(([, lang, addon]) => [lang, addon])).to.deep.equal([
+        ["ja", ""],
+        [undefined, "?lang=ja"],
+        [undefined, ""],
+      ]);
+    });
+
+    it("is not asked for in English", async () => {
+      root.setAttribute("lang", "en");
+      await el._makeSystemOperationCall("listSystemPlugins");
+      expect(calls[0].slice(1)).to.deep.equal([undefined, ""]);
     });
   });
 

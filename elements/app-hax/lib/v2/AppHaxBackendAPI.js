@@ -9,6 +9,8 @@ import { toJS, autorun } from "mobx";
 import { licenseList } from "@haxtheweb/license-element/license-element.js";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { store } from "./AppHaxStore.js";
+import { workbenchLanguageSet } from "./workbench-language.js";
+import { pluginLanguage } from "@haxtheweb/haxcms-elements/lib/core/utils/haxcms-plugin-language.js";
 import { isHardDenial } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
 import {
   configureAppHAXSystemApiRegistry,
@@ -208,36 +210,44 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     operationId: "saveEnabledBlocksPatch",
     method: "PATCH",
   },
-  // the plugin registry (haxcms-nodejs / haxcms-php plugin platform)
+  // the plugin registry (haxcms-nodejs / haxcms-php plugin platform).
+  // inLanguage: the answer holds text plugins wrote, so the request says
+  // which language the workbench is shown in (?lang=)
   listSystemPlugins: {
     operationId: "listSystemPlugins",
     method: "GET",
+    inLanguage: true,
   },
   // what enabled plugins add to the dashboard, including the importer
   // plugins a person can pick (choices["import.platform"])
   getSystemPluginContributions: {
     operationId: "getSystemPluginContributions",
     method: "GET",
+    inLanguage: true,
   },
   enableSystemPlugin: {
     operationId: "enableSystemPlugin",
     method: "POST",
     pathParams: ["plugin"],
+    inLanguage: true,
   },
   disableSystemPlugin: {
     operationId: "disableSystemPlugin",
     method: "POST",
     pathParams: ["plugin"],
+    inLanguage: true,
   },
   getSystemPluginSettings: {
     operationId: "getSystemPluginSettings",
     method: "GET",
     pathParams: ["plugin"],
+    inLanguage: true,
   },
   saveSystemPluginSettings: {
     operationId: "saveSystemPluginSettings",
     method: "POST",
     pathParams: ["plugin"],
+    inLanguage: true,
   },
   haxiamAddUserAccess: {
     operationId: "haxiamAddUserAccess",
@@ -737,9 +747,26 @@ export class AppHaxBackendAPI extends LitElement {
       return {};
     }
     const payload = this._buildSystemOperationPayload(call, alias, data);
+    let addon = "";
+    if (alias.inLanguage) {
+      await workbenchLanguageSet();
+      const lang = pluginLanguage();
+      if (lang && alias.method === "GET") {
+        payload.lang = lang;
+      } else if (lang) {
+        // a write's own query values go in its address
+        addon = `?${new URLSearchParams({ lang })}`;
+      }
+    }
     let response = null;
     try {
-      response = await MicroFrontendRegistry.call(operationName, payload);
+      response = await MicroFrontendRegistry.call(
+        operationName,
+        payload,
+        null,
+        null,
+        addon,
+      );
     } catch {
       return {};
     }

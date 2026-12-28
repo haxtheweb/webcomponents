@@ -7621,6 +7621,18 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     if (!definition) {
       return;
     }
+    // a block from outside the HAX build (a plugin's) says itself where its
+    // labels are and which languages it has: the build's manifest lists only
+    // its own elements
+    const own = definition.haxPropertiesLocales;
+    if (own && own.localesPath && Array.isArray(own.locales)) {
+      I18NManagerStore.registerLocalization({
+        namespace: namespace,
+        localesPath: own.localesPath,
+        locales: [...own.locales],
+      });
+      return;
+    }
     let source;
     try {
       source = definition.haxProperties;

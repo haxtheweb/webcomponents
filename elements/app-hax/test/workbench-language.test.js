@@ -6,6 +6,7 @@ import {
 import {
   WORKBENCH_LANGUAGE_KEY,
   applyWorkbenchLanguage,
+  workbenchLanguageSet,
 } from "../lib/v2/workbench-language.js";
 
 describe("workbench language", () => {
@@ -45,6 +46,13 @@ describe("workbench language", () => {
     browser(["fr-CA", "en"]);
     expect(await applyWorkbenchLanguage()).to.equal("fr-CA");
     expect(root.lang).to.equal("fr-CA");
+  });
+
+  it("says when the page is in its language", async () => {
+    browser(["fr"]);
+    applyWorkbenchLanguage();
+    await workbenchLanguageSet();
+    expect(root.lang).to.equal("fr");
   });
 
   it("skips a browser language HAX is not translated into", async () => {

@@ -100,6 +100,57 @@ describe("haxcms-plugin-front-end", () => {
     expect(calls[0].init.method).to.equal("POST");
   });
 
+  describe("in another language", () => {
+    const root = globalThis.document.documentElement;
+    let before;
+    let context;
+    beforeEach(() => {
+      before = root.getAttribute("lang");
+      // not the demo page, whose stand-in answers for the site API
+      context = globalThis.HAXCMSContext;
+      globalThis.HAXCMSContext = "nodejs";
+    });
+    afterEach(() => {
+      globalThis.HAXCMSContext = context;
+      if (before === null) {
+        root.removeAttribute("lang");
+      } else {
+        root.setAttribute("lang", before);
+      }
+    });
+
+    it("asks for what plugins say about themselves in the page's language", async () => {
+      const { sitePluginsApi } =
+        await import("../lib/core/utils/haxcms-site-plugins-api.js");
+      root.setAttribute("lang", "fr-CA");
+      await loadPluginFrontEnd({ defineOption: () => {} });
+      const api = sitePluginsApi();
+      await api.makeCall("listSystemPlugins");
+      await api.makeCall("getSystemPluginSettings", { plugin: "demo" });
+      await api.makeCall("saveSystemPluginSettings", { plugin: "demo" });
+      await api.makeCall("enableSystemPlugin", { plugin: "demo" });
+      await api.makeCall("disableSystemPlugin", { plugin: "demo" });
+      expect(
+        calls.map((c) => c.url.replace(`${origin}/sites/demo/x/api/v1/`, "")),
+      ).to.deep.equal([
+        "plugins/contributions?lang=fr-CA",
+        "plugins?lang=fr-CA",
+        "plugins/demo/settings?lang=fr-CA",
+        "plugins/demo/settings?lang=fr-CA",
+        "plugins/demo/enable?lang=fr-CA",
+        "plugins/demo/disable?lang=fr-CA",
+      ]);
+    });
+
+    it("asks nothing more in English, or for a plugin's own route", async () => {
+      root.setAttribute("lang", "en-GB");
+      await loadPluginFrontEnd({ defineOption: () => {} });
+      root.setAttribute("lang", "fr");
+      await callSitePluginRoute("demo/things");
+      expect(calls.some((c) => c.url.includes("lang="))).to.equal(false);
+    });
+  });
+
   it("refuses a route that climbs out of /v1/plugins/", async () => {
     let failed = false;
     try {
