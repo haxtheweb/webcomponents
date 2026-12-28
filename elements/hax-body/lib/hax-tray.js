@@ -2711,12 +2711,15 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       // paths that skip setHaxProperties normalization. Without this guard the
       // iteration below throws "Cannot read properties of undefined (reading
       // 'forEach')". Default missing containers to [] and build a new settings
-      // object so the shared elementList entry is not mutated.
+      // object so the shared elementList entry is not mutated. Only these
+      // three are form groups: a schema may also declare settings.inline
+      // (vocab-term, lrn-vocab, a11y-footnote), which the text editor toolbar
+      // reads. It has no place in this form, and carrying it along made the
+      // value matching below throw, which left the previous block's form up.
       if (!props.settings) {
         props.settings = {};
       }
       props.settings = {
-        ...props.settings,
         configure: props.settings.configure || [],
         advanced: props.settings.advanced || [],
         developer: props.settings.developer || [],

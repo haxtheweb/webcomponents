@@ -81,6 +81,11 @@ class EditableTable extends editBehaviors(SchemaBehaviors(DDD)) {
   static get styles() {
     return [
       css`
+        /* spacing and width settings need a block-level host */
+        :host(:is([data-width], [data-margin], [data-padding])) {
+          display: block;
+        }
+
         :host([hidden]) {
           display: none !important;
           margin: var(--ddd-spacing-4) 0;

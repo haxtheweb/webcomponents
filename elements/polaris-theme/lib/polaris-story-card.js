@@ -70,6 +70,12 @@ class PolarisStoryCard extends I18NMixin(LitElement) {
           min-width: 0;
           max-width: 100%;
         }
+        /* center it: auto margins only center a block-level box, and this one is
+           inline by default */
+        :host([data-margin="center"]) {
+          display: flex;
+          width: fit-content;
+        }
 
         .link {
           display: flex;

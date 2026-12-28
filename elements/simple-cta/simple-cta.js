@@ -79,6 +79,12 @@ class SimpleCta extends DDDVocabulary(
           --component-background-color: var(--simple-cta-fill);
           --component-border-color: var(--component-color);
         }
+        /* center it: auto margins only center a block-level box, and this one is
+           inline by default */
+        :host([data-margin="center"]) {
+          display: block;
+          width: fit-content;
+        }
 
         /* a colour picked on the element (data-primary or data-accent)
           wins over the palette, and takes the whole pair with it so a

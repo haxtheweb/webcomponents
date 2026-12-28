@@ -48,6 +48,13 @@ class MeritBadge extends I18NMixin(SchemaBehaviors(LitElement)) {
     return [
       DDDBlockStyles,
       css`
+        /* the badge floats inside an inline host, so the host has no box for
+           the spacing settings to act on; it gets one when they are set */
+        :host(:is([data-margin], [data-padding])) {
+          display: flow-root;
+          width: fit-content;
+        }
+
         .container {
           display: flex;
           flex-direction: column;

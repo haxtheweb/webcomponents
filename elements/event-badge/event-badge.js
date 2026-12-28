@@ -62,6 +62,12 @@ class EventBadge extends SimpleColors {
              pin color-scheme so UA dark-mode adjustments leave it alone */
           color-scheme: light;
         }
+        /* center it: auto margins only center a block-level box, and this one is
+           inline by default */
+        :host([data-margin="center"]) {
+          display: flex;
+          width: fit-content;
+        }
         /* the name and details sit in fixed boxes in the drawing; text that
            grows (larger text spacing) runs past the box instead of being
            cut off (WCAG 1.4.12) */

@@ -132,6 +132,12 @@ class DateCard extends I18NMixin(DDD) {
             var(--ddd-theme-default-limestoneLight, #e4e5e7)
           );
         }
+        /* center it: auto margins only center a block-level box, and this one is
+           inline by default */
+        :host([data-margin="center"]) {
+          display: flex;
+          width: fit-content;
+        }
         /* light-blue is the colour every date-card starts with, so it reads
            as no accent chosen: the palette (data-palette) applies */
         :host([accent-color="light-blue"]) {

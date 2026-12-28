@@ -156,6 +156,12 @@ export class SimpleTag extends DDDVocabulary(SimpleTagLiteSuper(DDD)) {
           line-height: var(--simple-fields-line-height, 20px);
           vertical-align: middle;
         }
+        /* center it: auto margins only center a block-level box, and this one is
+           inline by default */
+        :host([data-margin="center"]) {
+          display: flex;
+          width: fit-content;
+        }
         simple-icon-button-lite {
           flex: none;
           width: 20px;
