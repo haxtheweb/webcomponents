@@ -129,6 +129,11 @@ export class PostCard extends I18NMixin(LitElement) {
         grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
         transition: all 0.35s ease-in-out;
       }
+      /* center it: auto margins only center a block-level box, and this one is
+         inline by default */
+      :host([data-margin="center"]) {
+        display: grid;
+      }
 
       /* a paper postcard stays light in dark mode: color-scheme light keeps
          light-dark() values (slotted content included) on their light side

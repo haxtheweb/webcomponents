@@ -47,6 +47,12 @@ export class PolarisTile extends I18NMixin(LitElement) {
       :host {
         display: inline-block;
       }
+      /* center it: auto margins only center a block-level box, and this one is
+         inline by default */
+      :host([data-margin="center"]) {
+        display: block;
+        width: fit-content;
+      }
 
       :host .button {
         position: absolute;

@@ -27,6 +27,12 @@ class AwesomeExplosion extends I18NMixin(DDDSuper(LitElement)) {
           cursor: pointer;
           transition: transform var(--ddd-duration-fast) var(--ddd-timing-ease);
         }
+        /* center it: auto margins only center a block-level box, and this one is
+           inline by default */
+        :host([data-margin="center"]) {
+          display: block;
+          width: fit-content;
+        }
         :host(:hover) {
           transform: scale(1.05);
         }

@@ -105,6 +105,12 @@ class A11yFigure extends A11yDetails {
             var(--ddd-theme-default-slateGray, #314d64)
           );
         }
+        /* center it: auto margins only center a block-level box, and this one is
+           inline by default */
+        :host([data-margin="center"]) {
+          display: block;
+          width: fit-content;
+        }
         :host([hidden]) {
           display: none;
         }

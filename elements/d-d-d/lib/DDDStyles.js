@@ -1278,20 +1278,47 @@ export const DDDGlobalStyles = css`
 /* Data Attributes used by HAX, in two parts around DDDSkeleton so the
    page-level sheet keeps the original rule order */
 const DDDDataAttributesStart = css`
-  /* basic width operation, not great but not terrible */
+  /* width: a share of the column, but never so wide that the block plus its
+     own side margins runs past it. --ddd-width-gutter is both side margins
+     together. The data-margin and data-float-position rules set it; it is
+     reset here because custom properties inherit, so a block never subtracts
+     the margin of the block it sits in. */
   @media (min-width: 600px) {
+    [data-width] {
+      --ddd-width-gutter: 0px;
+    }
     [data-width="25"] {
-      width: 25%;
+      width: min(25%, 100% - var(--ddd-width-gutter));
     }
     [data-width="50"] {
-      width: 50%;
+      width: min(50%, 100% - var(--ddd-width-gutter));
     }
     [data-width="75"] {
-      width: 75%;
+      width: min(75%, 100% - var(--ddd-width-gutter));
     }
     [data-width="100"] {
-      width: 100%;
+      width: calc(100% - var(--ddd-width-gutter));
     }
+    /* padding stays inside a full-width block that sizes by content box */
+    [data-width="100"][data-padding] {
+      box-sizing: border-box;
+    }
+  }
+
+  /* center takes no room, so unlike the other spacing it applies on small
+     screens too. Images and frames are inline, and auto margins only center a
+     block-level box; blocks that are inline by default do the same in their
+     own :host([data-margin="center"]) */
+  [data-float-position="center"] {
+    margin-inline: auto;
+  }
+  img[data-float-position="center"],
+  :is(img, iframe)[data-margin="center"] {
+    display: block;
+  }
+  /* simple-img writes display: inline-block in its own style attribute */
+  simple-img[data-margin="center"] {
+    display: block !important;
   }
 
   /* Float positioning for larger devices */
@@ -1299,10 +1326,12 @@ const DDDDataAttributesStart = css`
     [data-float-position="left"] {
       float: left;
       margin: var(--ddd-spacing-8) var(--ddd-spacing-8) 0 var(--ddd-spacing-4);
+      --ddd-width-gutter: calc(var(--ddd-spacing-8) + var(--ddd-spacing-4));
     }
     [data-float-position="right"] {
       float: right;
       margin: var(--ddd-spacing-8) var(--ddd-spacing-4) 0 var(--ddd-spacing-8);
+      --ddd-width-gutter: calc(var(--ddd-spacing-8) + var(--ddd-spacing-4));
     }
     [data-hax-ray][data-float-position]:focus-within::after,
     [data-hax-ray][data-float-position]:hover::after {
@@ -1754,6 +1783,12 @@ const DDDDataAttributesEnd = css`
   [data-font-size="type1-l"] {
     font-size: var(--ddd-font-size-type1-l);
   }
+  /* centered at every width */
+  [data-margin="center"] {
+    margin-left: auto;
+    margin-right: auto;
+    --ddd-width-gutter: 0px;
+  }
   /* padding spacing in content, only apply above small screens */
   @media (min-width: 600px) {
     [data-design-treatment="bg"][data-padding="xs"],
@@ -1787,24 +1822,25 @@ const DDDDataAttributesEnd = css`
       --ddd-instructional-pad-start: var(--ddd-spacing-16);
     }
     /* margin spacing */
-    [data-margin="center"] {
-      margin-left: auto;
-      margin-right: auto;
-    }
     [data-margin="xs"] {
       margin: var(--ddd-spacing-2);
+      --ddd-width-gutter: calc(2 * var(--ddd-spacing-2));
     }
     [data-margin="s"] {
       margin: var(--ddd-spacing-4);
+      --ddd-width-gutter: calc(2 * var(--ddd-spacing-4));
     }
     [data-margin="m"] {
       margin: var(--ddd-spacing-8);
+      --ddd-width-gutter: calc(2 * var(--ddd-spacing-8));
     }
     [data-margin="l"] {
       margin: var(--ddd-spacing-12);
+      --ddd-width-gutter: calc(2 * var(--ddd-spacing-12));
     }
     [data-margin="xl"] {
       margin: var(--ddd-spacing-16);
+      --ddd-width-gutter: calc(2 * var(--ddd-spacing-16));
     }
   }
   /* on small screens a block that draws a box (a fill, an accent, a border

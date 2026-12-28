@@ -16,6 +16,12 @@ export class ProductGlance extends SimpleColors {
           --product-glance-icon-width: 24px;
           --product-glance-icon-height: var(--product-glance-icon-width, 24px);
         }
+        /* center it: auto margins only center a block-level box, and this one is
+           inline by default */
+        :host([data-margin="center"]) {
+          display: block;
+          width: fit-content;
+        }
         /* one row card: icon tile, bold title, muted subtitle */
         .wrapper {
           box-sizing: border-box;

@@ -65,6 +65,13 @@ class A11yDetails extends I18NMixin(LitElement) {
           overflow: visible;
         }
 
+        /* center it: auto margins only center a block-level box, and this one
+           is inline by default */
+        :host([data-margin="center"]) {
+          display: flex;
+          width: fit-content;
+        }
+
         :host([hidden]) {
           display: none !important;
         }

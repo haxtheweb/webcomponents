@@ -115,6 +115,12 @@ class HaxStoryLink extends I18NMixin(DDD) {
             var(--ddd-theme-default-coalyGray)
           );
         }
+        /* center it: auto margins only center a block-level box, and this one is
+           inline by default */
+        :host([data-margin="center"]) {
+          display: block;
+          width: fit-content;
+        }
         a {
           display: inline-flex;
           align-items: center;
