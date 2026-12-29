@@ -4,7 +4,7 @@
 // editModeChanged hooks running twice when edit mode turned on during an
 // import. These pin the batched behaviour without changing what ends up
 // editable.
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../hax-body.js";
 import "@haxtheweb/grid-plate/grid-plate.js";
 import { HAXStore } from "../lib/hax-store.js";
@@ -171,5 +171,106 @@ describe("hax-body edit-mode entry does each thing once", () => {
     expect(body.querySelector("p").hasAttribute("data-hax-ray")).to.equal(true);
     body.editMode = false;
     await settle();
+  });
+});
+
+describe("hax-body edit-mode entry and the block to start at", () => {
+  // counts the times entering edit mode finished, so a test never guesses
+  // how long that takes
+  const watchEntry = (body) => {
+    const real = body._editModeChanged;
+    const seen = { entered: 0, left: 0 };
+    body._editModeChanged = async function (on, ...rest) {
+      const result = await real.call(this, on, ...rest);
+      seen[on ? "entered" : "left"]++;
+      return result;
+    };
+    return seen;
+  };
+  const page = async () => {
+    const body = await fixture(html`<hax-body></hax-body>`);
+    const ready = contentReady(body);
+    body.importContent(
+      '<h2>Top</h2><p>Filler</p><grid-plate layout="1-1"><p slot="col-1">In a column</p></grid-plate><p>Last</p>',
+    );
+    await ready;
+    await waitUntil(
+      () => !body._contentState.getState("importing"),
+      "the import is done",
+    );
+    return body;
+  };
+  // by its words: a failed comparison of whole elements never prints
+  const activeText = () =>
+    HAXStore.activeNode ? HAXStore.activeNode.textContent : null;
+  let savedTray;
+  beforeEach(() => {
+    savedTray = HAXStore.haxTray;
+    HAXStore.haxTray = { trayDetail: "", collapsed: false };
+  });
+  afterEach(() => {
+    HAXStore.haxTray = savedTray;
+    HAXStore.activeNode = null;
+  });
+
+  it("starts at the first block when nothing was chosen", async () => {
+    const body = await page();
+    const seen = watchEntry(body);
+    body.editMode = true;
+    await waitUntil(() => seen.entered === 1, "edit mode is on");
+    expect(activeText()).to.equal("Top");
+  });
+
+  it("stays at a block chosen before entry finished", async () => {
+    const body = await page();
+    const seen = watchEntry(body);
+    const last = [...body.querySelectorAll("p")].find(
+      (p) => p.textContent === "Last",
+    );
+    body.editMode = true;
+    // a click, or Page check going to what it found, while entry is under way
+    HAXStore.activeNode = last;
+    await waitUntil(() => seen.entered === 1, "edit mode is on");
+    expect(activeText()).to.equal("Last");
+    await waitUntil(
+      () => last.hasAttribute("data-hax-active"),
+      "the block shows as the active one",
+    );
+  });
+
+  it("stays at a chosen block inside a column", async () => {
+    const body = await page();
+    const seen = watchEntry(body);
+    const inside = body.querySelector("grid-plate p");
+    body.editMode = true;
+    HAXStore.activeNode = inside;
+    await waitUntil(() => seen.entered === 1, "edit mode is on");
+    expect(activeText()).to.equal("In a column");
+  });
+
+  it("does not count the block left selected from the last edit", async () => {
+    const body = await page();
+    const seen = watchEntry(body);
+    const last = [...body.querySelectorAll("p")].find(
+      (p) => p.textContent === "Last",
+    );
+    body.editMode = true;
+    await waitUntil(() => seen.entered === 1, "edit mode is on");
+    HAXStore.activeNode = last;
+    await waitUntil(() => body.activeNode === last, "the block is active");
+    body.editMode = false;
+    await waitUntil(() => seen.left === 1, "edit mode is off");
+    body.editMode = true;
+    await waitUntil(() => seen.entered === 2, "edit mode is on again");
+    expect(activeText()).to.equal("Top");
+  });
+
+  it("ignores an active node that is not in this page", async () => {
+    const body = await page();
+    const seen = watchEntry(body);
+    HAXStore.activeNode = document.createElement("p");
+    body.editMode = true;
+    await waitUntil(() => seen.entered === 1, "edit mode is on");
+    expect(activeText()).to.equal("Top");
   });
 });
