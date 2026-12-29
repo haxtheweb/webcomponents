@@ -1,8 +1,8 @@
 {
-  "theme": "تیم",
+  "theme": "بڼه",
   "palette": "رنګ‌پاڼه",
-  "themeDefault": "د تیم ډیفالټ",
+  "themeDefault": "د بڼې ډیفالټ",
   "designSystem": "د ډیزاین سیسټم",
   "designSystemDefault": "DDD (ډیفالټ)",
-  "designSystemUnavailable": "دا تیم خپل د ډیزاین سیسټم ساتي"
+  "designSystemUnavailable": "دا بڼه خپل د ډیزاین سیسټم ساتي"
 }

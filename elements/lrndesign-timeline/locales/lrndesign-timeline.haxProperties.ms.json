@@ -20,22 +20,22 @@
         "description": "Peristiwa dalam garis masa",
         "properties": [
           {
-            "title": "Tajuk acara",
-            "description": "Tajuk untuk acara itu.",
+            "title": "Tajuk peristiwa",
+            "description": "Tajuk untuk peristiwa itu.",
             "property": "heading"
           },
           {
-            "title": "Butiran acara",
-            "description": "Teks isi dengan butiran acara.",
+            "title": "Butiran peristiwa",
+            "description": "Teks isi dengan butiran peristiwa.",
             "property": "details"
           },
           {
-            "title": "Imej acara",
+            "title": "Imej peristiwa",
             "description": "Laluan imej.",
             "property": "imagesrc"
           },
           {
-            "title": "Teks alt imej acara",
+            "title": "Teks alt imej peristiwa",
             "description": "Teks alt imej (untuk kebolehcapaian).",
             "property": "imagealt"
           }

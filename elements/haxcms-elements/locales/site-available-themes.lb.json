@@ -1,6 +1,6 @@
 {
-  "failedToLoadThemes": "Themen konnten net geluede ginn: {error}",
-  "noThemesForView": "Keng Themen fir dës Usiicht disponibel.",
+  "failedToLoadThemes": "Themes konnten net geluede ginn: {error}",
+  "noThemesForView": "Keng Themes fir dës Usiicht disponibel.",
   "active": "Aktiv",
   "themeIsActive": "Theme {name} ass aktiv",
   "applyTheme": "Theme {name} applizéieren",
@@ -10,10 +10,10 @@
   "element": "Element",
   "description": "Beschreiwung",
   "action": "Aktioun",
-  "loadingThemes": "Themë gi gelueden...",
-  "themesShown": "{count} Themen ugewisen",
-  "themesShownDefaults": "{count} Themen ugewisen (app-hax-Standarden)",
-  "availableHaxcmsThemes": "Disponibel HAXcms-Themen",
+  "loadingThemes": "Themes gi gelueden...",
+  "themesShown": "{count} Themes ugewisen",
+  "themesShownDefaults": "{count} Themes ugewisen (app-hax-Standarden)",
+  "availableHaxcmsThemes": "Disponibel HAXcms-Themes",
   "gallery": "Galerie",
   "table": "Tabell"
 }

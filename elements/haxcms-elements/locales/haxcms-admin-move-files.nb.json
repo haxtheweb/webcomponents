@@ -20,7 +20,7 @@
   "usedOnOne": "1 side eller innstilling bruker disse filene:",
   "usedOnMany": "{count} sider og innstillinger bruker disse filene:",
   "locked": "låst",
-  "placeSite": "Nettstedinnstillinger",
+  "placeSite": "Nettstedsinnstillinger",
   "placeRegion": "Region: {title}",
   "placeTheme": "Temainnstillinger: {title}",
   "placeDeck": "Lysbildeserie: {title}",

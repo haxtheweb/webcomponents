@@ -22,7 +22,7 @@
       },
       {
         "slot": "",
-        "title": "Zdarzenia",
+        "title": "Wydarzenia",
         "description": "Lista z jednym punktem na wydarzenie. Zacznij każdy punkt od daty w elemencie time, potem nagłówek, a potem dowolny tekst lub obraz."
       }
     ],

@@ -22,8 +22,8 @@
       },
       {
         "slot": "footer",
-        "title": "Pied de tableau",
-        "description": "Un pied facultatif pour la carte."
+        "title": "Pied de carte",
+        "description": "Un pied de carte facultatif."
       },
       {
         "property": "imageSrc",

@@ -1,6 +1,6 @@
 {
   "palette": "Bảng màu",
-  "theme": "Chủ đề",
+  "theme": "Giao diện",
   "themeGroupDescription": "Chọn giao diện đang dùng cho trang web của bạn.",
   "themeFieldDescription": "Lớp thiết kế và trình bày cho trang web của bạn",
   "designSystem": "Hệ thống thiết kế",
@@ -22,7 +22,7 @@
   "iconDescription": "Biểu tượng đại diện cho trang web trong các giao diện có hỗ trợ",
   "unableToLoadAppearanceSettings": "Không thể tải cài đặt diện mạo.",
   "appearance": "Diện mạo",
-  "appearanceNote": "Cấu hình chủ đề, bảng màu và thương hiệu cho trang web của bạn.",
+  "appearanceNote": "Cấu hình giao diện, bảng màu và thương hiệu cho trang web của bạn.",
   "noAppearanceSettings": "Không có cài đặt diện mạo nào.",
   "themePreview": "Xem trước giao diện",
   "save": "Lưu",

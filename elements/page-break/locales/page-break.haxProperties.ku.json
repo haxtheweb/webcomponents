@@ -7,7 +7,7 @@
     "configure": [
       {
         "title": "Sernav",
-        "description": "Sernavê ku di mijarê û sernivîsa yekem de tê nîşandan.",
+        "description": "Sernavê ku di temayê û sernivîsa yekem de tê nîşandan.",
         "property": "title"
       },
       {
@@ -96,7 +96,7 @@
       },
       {
         "title": "Medya",
-        "description": "Medyaya ku rûpelê temsîl dike, di hin mijar û dîtinan de tê bikaranîn.",
+        "description": "Medyaya ku rûpelê temsîl dike, di hin tema û dîtinan de tê bikaranîn.",
         "property": "image"
       },
       {
@@ -145,8 +145,8 @@
         "property": "entityType"
       },
       {
-        "title": "Mijara rûpelê",
-        "description": "Mijarê tenê ji bo vê rûpelê biguherîne.",
+        "title": "Temaya rûpelê",
+        "description": "Temayê tenê ji bo vê rûpelê biguherîne.",
         "property": "developerTheme"
       },
       {

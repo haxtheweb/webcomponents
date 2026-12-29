@@ -7,7 +7,7 @@
     "configure": [
       {
         "title": "Mata-duree",
-        "description": "Mata-duree dhiyeessa fi mata-duree jalqabaa keessatti mul'atu.",
+        "description": "Mata-duree teemii fi mata-duree jalqabaa keessatti mul'atu.",
         "property": "title"
       },
       {
@@ -96,12 +96,12 @@
       },
       {
         "title": "Miidiyaa",
-        "description": "Miidiyaa fuula bakka bu'u, dhiyeessa fi mul'ata tokko tokko keessatti fayyadamu.",
+        "description": "Miidiyaa fuula bakka bu'u, teemii fi mul'ata tokko tokko keessatti fayyadamu.",
         "property": "image"
       },
       {
         "title": "Qindaa'ina baannarii",
-        "description": "Miidiyaan baannarii teemaa keessatti hamma iskiriinii hundaan akkamitti akka taa'u, teemota akka baannariitti agarsiisan keessatti.",
+        "description": "Miidiyaan baannarii teemii keessatti hamma iskiriinii hundaan akkamitti akka taa'u, teemiiwwan akka baannariitti agarsiisan keessatti.",
         "property": "imageFraming"
       },
       {
@@ -145,8 +145,8 @@
         "property": "entityType"
       },
       {
-        "title": "Dhiyeessa fuulaa",
-        "description": "Fuula kana qofaaf dhiyeessa bakka buusi.",
+        "title": "Teemii fuulaa",
+        "description": "Fuula kana qofaaf teemii bakka buusi.",
         "property": "developerTheme"
       },
       {

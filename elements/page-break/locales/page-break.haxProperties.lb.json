@@ -7,7 +7,7 @@
     "configure": [
       {
         "title": "Titel",
-        "description": "Titel, deen am Thema an als éischt Iwwerschrëft ugewise gëtt.",
+        "description": "Titel, deen am Theme an als éischt Iwwerschrëft ugewise gëtt.",
         "property": "title"
       },
       {
@@ -96,12 +96,12 @@
       },
       {
         "title": "Medien",
-        "description": "Medien, déi d'Säit representéieren, a verschiddenen Themen an Usiichte benotzt.",
+        "description": "Medien, déi d'Säit representéieren, a verschiddenen Themes an Usiichte benotzt.",
         "property": "image"
       },
       {
         "title": "Bannerausschnëtt",
-        "description": "Wéi d'Medien am Banner vum Thema op all Schiermgréisst sëtzen, an Themen, déi se als Banner weisen.",
+        "description": "Wéi d'Medien am Banner vum Theme op all Schiermgréisst sëtzen, an Themes, déi se als Banner weisen.",
         "property": "imageFraming"
       },
       {
@@ -145,8 +145,8 @@
         "property": "entityType"
       },
       {
-        "title": "Säitenthema",
-        "description": "Thema nëmme fir dës Säit iwwerschreiwen.",
+        "title": "Säitentheme",
+        "description": "Theme nëmme fir dës Säit iwwerschreiwen.",
         "property": "developerTheme"
       },
       {

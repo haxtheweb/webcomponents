@@ -1,5 +1,5 @@
 {
-  "event": "Gertaera",
+  "event": "Ekitaldi",
   "when": "Noiz",
   "where": "Non",
   "details": "Xehetasunak",
@@ -7,10 +7,10 @@
   "repeats": "Errepikatzen da",
   "loadingCalendar": "Egutegia kargatzen",
   "calendarUnavailable": "Egutegia ez dago erabilgarri",
-  "noEvents": "Ez dago gertaerarik egutegi honetan",
-  "eventCalendar": "Gertaera · Egutegia",
+  "noEvents": "Ez dago ekitaldirik egutegi honetan",
+  "eventCalendar": "Ekitaldi · Egutegia",
   "downloadCalendar": "Deskargatu egutegia (.ics)",
-  "oneEvent": "Gertaera 1",
-  "eventCount": "Gertaerak: {count}",
+  "oneEvent": "Ekitaldi 1",
+  "eventCount": "Ekitaldiak: {count}",
   "timesInYourZone": "orduak zure ordu-zonan ({zone})"
 }

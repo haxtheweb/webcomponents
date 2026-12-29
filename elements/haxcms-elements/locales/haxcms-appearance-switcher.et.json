@@ -1,8 +1,8 @@
 {
-  "theme": "Kujundus",
+  "theme": "Teema",
   "palette": "Palett",
-  "themeDefault": "Kujunduse vaikeväärtus",
+  "themeDefault": "Teema vaikeväärtus",
   "designSystem": "Disainisüsteem",
   "designSystemDefault": "DDD (vaikimisi)",
-  "designSystemUnavailable": "See kujundus säilitab oma disainisüsteemi"
+  "designSystemUnavailable": "See teema säilitab oma disainisüsteemi"
 }

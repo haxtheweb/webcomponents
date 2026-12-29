@@ -7,7 +7,7 @@
     "configure": [
       {
         "title": "Cinwaan",
-        "description": "Cinwaanka ka muuqda mawduuca iyo cinwaanka koowaad.",
+        "description": "Cinwaanka ka muuqda naqshadda iyo cinwaanka koowaad.",
         "property": "title"
       },
       {
@@ -96,12 +96,12 @@
       },
       {
         "title": "Warbaahin",
-        "description": "Warbaahinta matalaysa bogga, oo loo isticmaalo mawduucyada iyo muuqaallada qaar.",
+        "description": "Warbaahinta matalaysa bogga, oo loo isticmaalo naqshadaha iyo muuqaallada qaar.",
         "property": "image"
       },
       {
         "title": "Qaabeynta banner-ka",
-        "description": "Sida warbaahintu ugu fadhido banner-ka mawduuca cabbir kasta oo shaashadda ah, mawduucyada u muujiya banner ahaan.",
+        "description": "Sida warbaahintu ugu fadhido banner-ka naqshadda cabbir kasta oo shaashadda ah, naqshadaha u muujiya banner ahaan.",
         "property": "imageFraming"
       },
       {
@@ -145,8 +145,8 @@
         "property": "entityType"
       },
       {
-        "title": "Mawduuca bogga",
-        "description": "Beddel mawduuca boggan oo keliya.",
+        "title": "Naqshadda bogga",
+        "description": "Beddel naqshadda boggan oo keliya.",
         "property": "developerTheme"
       },
       {

@@ -20,7 +20,7 @@
       {
         "property": "color",
         "title": "Koloro",
-        "description": "Agordi la koloran temon de la eksplodo.",
+        "description": "Agordi la koloran etoson de la eksplodo.",
         "options": {
           "": "Defaŭlta",
           "red": "Ruĝa",

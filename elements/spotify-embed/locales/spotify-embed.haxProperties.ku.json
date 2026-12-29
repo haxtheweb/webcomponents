@@ -12,8 +12,8 @@
       },
       {
         "property": "theme",
-        "title": "Mijar",
-        "description": "Mijara rengê paşxanê ji bo lîstikvanê.",
+        "title": "Tema",
+        "description": "Temaya rengê paşxanê ji bo lîstikvanê.",
         "options": {
           "": "Xwerû",
           "0": "Reş"

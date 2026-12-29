@@ -1,5 +1,5 @@
 {
-  "event": "Үйл явдал",
+  "event": "Арга хэмжээ",
   "when": "Хэзээ",
   "where": "Хаана",
   "details": "Дэлгэрэнгүй",
@@ -7,7 +7,7 @@
   "repeats": "Давтагдана",
   "loadingCalendar": "Хуанли ачаалж байна",
   "calendarUnavailable": "Хуанли боломжгүй байна",
-  "noEvents": "Энэ хуанлид үйл явдал алга",
+  "noEvents": "Энэ хуанлид арга хэмжээ алга",
   "eventCalendar": "Арга хэмжээ · Хуанли",
   "downloadCalendar": "Хуанли татах (.ics)",
   "oneEvent": "1 арга хэмжээ",

@@ -1,7 +1,7 @@
 {
   "gizmo": {
-    "title": "कार्यक्रम ब्याज",
-    "description": "फोटो, नाम र संस्थासहितको सम्मेलन शैलीको नाम ब्याज।"
+    "title": "इभेन्ट ब्याच",
+    "description": "फोटो, नाम र संस्थासहितको सम्मेलन शैलीको नाम ब्याच।"
   },
   "settings": {
     "configure": [
@@ -13,17 +13,17 @@
       {
         "property": "logo",
         "title": "लोगो",
-        "description": "ब्याजको कुनामा देखाइने लोगो।"
+        "description": "ब्याचको कुनामा देखाइने लोगो।"
       },
       {
         "property": "title",
         "title": "शीर्षक",
-        "description": "ब्याजको माथि देखाइने शीर्षक।"
+        "description": "ब्याचको माथि देखाइने शीर्षक।"
       },
       {
         "property": "name",
         "title": "नाम",
-        "description": "ब्याजमा देखाइने नाम।"
+        "description": "ब्याचमा देखाइने नाम।"
       },
       {
         "property": "position",

@@ -12,8 +12,8 @@
       },
       {
         "attribute": "data-theme",
-        "title": "Temo",
-        "description": "Hela aŭ malhela temo por X-afiŝoj.",
+        "title": "Etoso",
+        "description": "Hela aŭ malhela etoso por X-afiŝoj.",
         "options": {
           "light": "Hela",
           "dark": "Malhela"

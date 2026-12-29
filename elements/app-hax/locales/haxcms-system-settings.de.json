@@ -113,7 +113,7 @@
   "deleteSkeletonNamed": "Kit {machineName} löschen",
   "loadingThemeOptions": "Theme-Optionen werden geladen…",
   "preview": "Vorschau",
-  "theme": "Design",
+  "theme": "Theme",
   "noThemeOptions": "Es wurden keine Theme-Optionen zurückgegeben.",
   "themePreviewAlt": "Vorschau des Themes {theme}",
   "noPreview": "Keine Vorschau",

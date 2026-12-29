@@ -1,14 +1,14 @@
 {
   "gizmo": {
     "title": "Agenda",
-    "description": "Toon de afspraken in een agendabestand als datumkaarten, een tijdlijn, een tabel of een lijst."
+    "description": "Toon de evenementen in een agendabestand als datumkaarten, een tijdlijn, een tabel of een lijst."
   },
   "settings": {
     "configure": [
       {
         "property": "dataSource",
         "title": "Agendabestand",
-        "description": "Upload of kies een .ics-agendabestand. De afspraken worden in de browser gelezen."
+        "description": "Upload of kies een .ics-agendabestand. De evenementen worden in de browser gelezen."
       },
       {
         "property": "displayAs",
@@ -24,7 +24,7 @@
       {
         "property": "caption",
         "title": "Kop",
-        "description": "Wordt boven de afspraken getoond en als tabelbijschrift. Standaard de eigen naam van de agenda."
+        "description": "Wordt boven de evenementen getoond en als tabelbijschrift. Standaard de eigen naam van de agenda."
       }
     ]
   }

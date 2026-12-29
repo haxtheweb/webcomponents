@@ -1,7 +1,7 @@
 {
   "designSystem": "ລະບົບອອກແບບ",
   "defaultChoice": "{name} (ຄ່າເລີ່ມຕົ້ນ)",
-  "themeDefaultChoice": "{name} (ຄ່າເລີ່ມຕົ້ນຂອງທີມ)",
+  "themeDefaultChoice": "{name} (ຄ່າເລີ່ມຕົ້ນຂອງຊຸດຮູບແບບ)",
   "by": "{maker}",
   "official": "ລະບົບທາງການ",
   "haxOriginal": "ສ້າງໂດຍ HAX",

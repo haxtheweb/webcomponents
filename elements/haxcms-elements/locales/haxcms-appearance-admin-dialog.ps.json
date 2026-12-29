@@ -1,12 +1,12 @@
 {
   "palette": "د رنګونو ټولګه",
-  "theme": "تیم",
+  "theme": "بڼه",
   "themeGroupDescription": "د خپل سایټ لپاره فعاله بڼه وټاکئ.",
   "themeFieldDescription": "ستاسو د سایټ لپاره د ډیزاین او وړاندې کولو طبقه",
   "designSystem": "د ډیزاین سیسټم",
-  "designSystemDescription": "د دې تیم لپاره رنګ، لیکبڼه، کونجونه او ګڼوالی. تیم خپل ترتیب ساتي.",
+  "designSystemDescription": "د دې بڼې لپاره رنګ، لیکبڼه، کونجونه او ګڼوالی. بڼه خپل ترتیب ساتي.",
   "designSystemDefault": "DDD (ډیفالټ)",
-  "designSystemThemeDefault": "{name} (د تیم ډیفالټ)",
+  "designSystemThemeDefault": "{name} (د بڼې ډیفالټ)",
   "paletteGroupDescription": "د ټینګار رنګونه او د DDD رنګ ټولګې ټوکنونه کنټرول کړئ.",
   "accentColor": "تاکیدي رنګ",
   "accentColorDescription": "د ټینګار رنګ په هغو بڼو پلي کېږي چې یې پلي کوي",
@@ -29,8 +29,8 @@
   "accentNone": "هیڅ",
   "changed": "بدل شوی",
   "themeSettings": "د {name} امستنې",
-  "themeSettingsUnnamed": "د تیم امستنې",
-  "themeSettingsDescription": "هغه اختیارونه چې دا تیم یې وړاندې کوي. هر تیم خپل ساتي، نو د تیم بدلول او بېرته راتلل یې ساتي.",
-  "themeSettingsNotSaved": "د تیم امستنې خوندي نه شوې: {message}",
-  "paletteColorsDescription": "هغه رنګونه چې ټول تیم یې کاروي"
+  "themeSettingsUnnamed": "د بڼې تنظیمات",
+  "themeSettingsDescription": "هغه اختیارونه چې دا بڼه یې وړاندې کوي. هره بڼه خپل ساتي، نو د بڼې بدلول او بېرته راتلل یې ساتي.",
+  "themeSettingsNotSaved": "د بڼې تنظیمات خوندي نه شوې: {message}",
+  "paletteColorsDescription": "هغه رنګونه چې ټوله بڼه یې کاروي"
 }

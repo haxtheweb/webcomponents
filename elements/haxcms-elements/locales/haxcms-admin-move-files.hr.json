@@ -20,7 +20,7 @@
   "usedOnOne": "1 stranica ili postavka koristi ove datoteke:",
   "usedOnMany": "Stranice i postavke koje koriste ove datoteke ({count}):",
   "locked": "zaključano",
-  "placeSite": "Postavke mjesta",
+  "placeSite": "Postavke web-mjesta",
   "placeRegion": "Regija: {title}",
   "placeTheme": "Postavke teme: {title}",
   "placeDeck": "Prezentacija: {title}",

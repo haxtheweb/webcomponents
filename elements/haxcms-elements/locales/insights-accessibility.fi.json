@@ -104,7 +104,7 @@
   "descMissing": "Puuttuu",
   "descSet": "Asetettu",
   "wcag22Title": "WCAG 2.2 AA -tarkistukset",
-  "wcagChecksHint": "Tallennettujen sivujen ja sivustoasetusten tarkistukset",
+  "wcagChecksHint": "Tallennettujen sivujen ja sivuston asetusten tarkistukset",
   "wcag22Caption": "WCAG 2.2 AA -onnistumiskriteerit",
   "fileMissing": "Tiedosto puuttuu",
   "fileMissingReason": "Kuvatiedostoa ei löytynyt tästä osoitteesta. Lataa se kohdassa Tiedostot tai korjaa osoite sivulla.",

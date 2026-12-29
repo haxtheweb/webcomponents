@@ -12,8 +12,8 @@
       },
       {
         "property": "theme",
-        "title": "Evni",
-        "description": "Evni fyri bakgrundslit á spælaranum.",
+        "title": "Tema",
+        "description": "Tema fyri bakgrundslit á spælaranum.",
         "options": {
           "": "Standard",
           "0": "Svartur"

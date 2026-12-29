@@ -34,7 +34,7 @@
       {
         "property": "loginUrl",
         "title": "Prihlasovacia URL LTI",
-        "description": "Iba LTI 1.3: adresa iniciácie prihlásenia nástroja. S ňou, client ID a deployment ID tlačidlo namiesto otvorenia obyčajného odkazu odošle prihlasovaciu požiadavku LTI. Dokončenie spustenia vyžaduje službu LTI tejto stránky."
+        "description": "Iba LTI 1.3: adresa iniciácie prihlásenia nástroja. S ňou, client ID a ID nasadenia tlačidlo namiesto otvorenia obyčajného odkazu odošle prihlasovaciu požiadavku LTI. Dokončenie spustenia vyžaduje službu LTI tejto stránky."
       },
       {
         "property": "clientId",
@@ -44,7 +44,7 @@
       {
         "property": "deploymentId",
         "title": "LTI ID nasadenia",
-        "description": "Deployment ID, ktoré nástroj pridelil tejto stránke. Verejný identifikátor, nie tajomstvo."
+        "description": "ID nasadenia, ktoré nástroj pridelil tejto stránke. Verejný identifikátor, nie tajomstvo."
       },
       {
         "property": "issuer",
@@ -59,7 +59,7 @@
       {
         "property": "accentColor",
         "title": "Farba zvýraznenia",
-        "description": "Farba štítka v záhlaví a tlačidla. Ak chcete použiť motív, nechajte prázdne."
+        "description": "Farba štítka v záhlaví a tlačidla. Ak chcete použiť tému, nechajte prázdne."
       }
     ],
     "developer": [

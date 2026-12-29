@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "CTA Polaris",
-    "description": "Hiển thị nút kêu gọi hành động Polaris theo chủ đề."
+    "description": "Hiển thị nút kêu gọi hành động Polaris theo giao diện."
   },
   "settings": {
     "configure": [

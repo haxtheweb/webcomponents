@@ -23,7 +23,7 @@
       {
         "slot": "footer",
         "title": "바닥글",
-        "description": "카드의 선택적 푸터."
+        "description": "카드의 선택적 바닥글."
       },
       {
         "property": "imageSrc",

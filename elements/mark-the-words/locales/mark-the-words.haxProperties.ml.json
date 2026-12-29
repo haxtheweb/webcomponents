@@ -28,11 +28,11 @@
             "property": "label"
           },
           {
-            "title": "ഫീഡ്ബാക്ക്, തിരഞ്ഞെടുത്താൽ",
+            "title": "ഫീഡ്‌ബാക്ക്, തിരഞ്ഞെടുത്താൽ",
             "property": "selectedFeedback"
           },
           {
-            "title": "ഫീഡ്ബാക്ക്, തിരഞ്ഞെടുത്തില്ലെങ്കിൽ",
+            "title": "ഫീഡ്‌ബാക്ക്, തിരഞ്ഞെടുത്തില്ലെങ്കിൽ",
             "property": "unselectedFeedback"
           }
         ],

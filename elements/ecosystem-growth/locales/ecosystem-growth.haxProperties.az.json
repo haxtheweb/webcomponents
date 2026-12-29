@@ -15,7 +15,7 @@
         "title": "İlk görünüş",
         "description": "Hansı görünüşün ilk açılacağı.",
         "options": {
-          "themes": "Mövzular",
+          "themes": "Temalar",
           "elements": "Elementlər",
           "platforms": "Platformalar",
           "cache": "Sehrli skript",

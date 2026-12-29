@@ -1,5 +1,5 @@
 {
-  "event": "일정",
+  "event": "이벤트",
   "when": "일시",
   "where": "장소",
   "details": "세부 정보",
@@ -7,7 +7,7 @@
   "repeats": "반복",
   "loadingCalendar": "캘린더 불러오는 중",
   "calendarUnavailable": "캘린더를 사용할 수 없음",
-  "noEvents": "이 캘린더에 일정이 없습니다",
+  "noEvents": "이 캘린더에 이벤트가 없습니다",
   "eventCalendar": "이벤트 · 캘린더",
   "downloadCalendar": "캘린더 다운로드 (.ics)",
   "oneEvent": "이벤트 1개",

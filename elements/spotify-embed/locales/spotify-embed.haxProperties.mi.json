@@ -12,8 +12,8 @@
       },
       {
         "property": "theme",
-        "title": "Kaupapa",
-        "description": "Kaupapa tae papamuri mō te kaipurei.",
+        "title": "Kaupapa āhua",
+        "description": "Kaupapa āhua tae papamuri mō te kaipurei.",
         "options": {
           "": "Taunoa",
           "0": "Pango"

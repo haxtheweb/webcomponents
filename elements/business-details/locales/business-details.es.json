@@ -9,7 +9,7 @@
   "closed": "Cerrado",
   "getDirections": "Cómo llegar",
   "mapOf": "Mapa de {place}",
-  "nothingYet": "Añade un bloque de datos del negocio a esta página o al pie y sus datos aparecerán aquí.",
+  "nothingYet": "Añade un bloque de datos del negocio a esta página o al pie de página y sus datos aparecerán aquí.",
   "readReviews": "Lee nuestras reseñas",
   "readReviewsOn": "Lee nuestras reseñas en {site}"
 }

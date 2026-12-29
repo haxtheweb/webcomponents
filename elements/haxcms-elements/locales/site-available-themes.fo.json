@@ -1,6 +1,6 @@
 {
-  "failedToLoadThemes": "Kundi ikki innlesa tema: {error}",
-  "noThemesForView": "Eingi tema tøk til hesa vísingina.",
+  "failedToLoadThemes": "Kundi ikki innlesa temu: {error}",
+  "noThemesForView": "Eingi temu tøk til hesa vísingina.",
   "active": "Virkið",
   "themeIsActive": "Temað {name} er virkið",
   "applyTheme": "Nýt temað {name}",
@@ -10,10 +10,10 @@
   "element": "Element",
   "description": "Lýsing",
   "action": "Gerð",
-  "loadingThemes": "Innlesi tema...",
-  "themesShown": "{count} tema víst",
-  "themesShownDefaults": "{count} tema víst (app-hax sjálvsett)",
-  "availableHaxcmsThemes": "Tøk HAXcms-tema",
+  "loadingThemes": "Innlesi temu...",
+  "themesShown": "{count} temu víst",
+  "themesShownDefaults": "{count} temu víst (app-hax sjálvsett)",
+  "availableHaxcmsThemes": "Tøk HAXcms-temu",
   "gallery": "Myndasavn",
   "table": "Talva"
 }

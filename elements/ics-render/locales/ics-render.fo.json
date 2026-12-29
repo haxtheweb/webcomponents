@@ -8,9 +8,9 @@
   "loadingCalendar": "Heintar kalendara",
   "calendarUnavailable": "Kalendarin er ikki tøkur",
   "noEvents": "Eingi tiltøk í hesum kalendara",
-  "eventCalendar": "Hending · Kalendari",
+  "eventCalendar": "Tiltak · Kalendari",
   "downloadCalendar": "Heinta kalendara (.ics)",
-  "oneEvent": "1 hending",
-  "eventCount": "Hendingar: {count}",
+  "oneEvent": "1 tiltak",
+  "eventCount": "Tiltøk: {count}",
   "timesInYourZone": "tíðir í tíni tíðarsonu ({zone})"
 }

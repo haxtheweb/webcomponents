@@ -13,7 +13,7 @@
   "themeHelp": "Paigutus: menüü, päis, külgribad ja lehe piirkonnad.",
   "palette": "Palett",
   "paletteHelp": "Rõhuvärvid: täpid, tsitaatide servad, esiletõsteribad ja paleti värviga pealkirjad. Hoiatus- ja olekuvärvid ei muutu kunagi.",
-  "paletteThemeDefault": "Teema vaikimisi",
+  "paletteThemeDefault": "Teema vaikeväärtus",
   "paletteNumber": "Palett {number}",
   "designSystem": "Disainisüsteem",
   "designSystemHelp": "Iga ploki värv, kiri, nurgad, vahed ja tihedus. Enamiku neist on mõni organisatsioon loonud oma toodete jaoks.",

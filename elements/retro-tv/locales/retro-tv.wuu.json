@@ -38,7 +38,7 @@
   "blocksHelp": "方向键移动 · A 抢 · B 拿回来 · START 发布",
   "blocksMissed": "勿中！立到积木下头",
   "blocksBonk": "敲！P{n} 飞出去了",
-  "blocksRemixed": "再创作好了！",
+  "blocksRemixed": "改编好了！",
   "blocksNothing": "呒没物事好拿回来",
   "blocksTookBack": "拿回了 {block}",
   "blocksGrabFirst": "先抢一块积木",

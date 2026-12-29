@@ -12,7 +12,7 @@
       },
       {
         "property": "theme",
-        "title": "Design",
+        "title": "Theme",
         "description": "Farbdesign des Player-Hintergrunds.",
         "options": {
           "": "Standard",

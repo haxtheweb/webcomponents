@@ -154,6 +154,6 @@
   "unpublishedPages": "Pagini retrase din publicare: {count}.",
   "unpublishing": "Se retrage din publicare {done} din {count}…",
   "viewRevisionsOf": "Vezi reviziile pentru {title}",
-  "deleteOneToTrash": "„{title}” ajunge în Coșul de gunoi. O puteți restaura din Setări site, Conținut, Coș de gunoi timp de 30 de zile.",
-  "deleteManyToTrash": "{count} pagini selectate ajung în Coșul de gunoi. Le puteți restaura din Setări site, Conținut, Coș de gunoi timp de 30 de zile."
+  "deleteOneToTrash": "„{title}” ajunge în Coșul de gunoi. O puteți restaura din Setările site-ului, Conținut, Coș de gunoi timp de 30 de zile.",
+  "deleteManyToTrash": "{count} pagini selectate ajung în Coșul de gunoi. Le puteți restaura din Setările site-ului, Conținut, Coș de gunoi timp de 30 de zile."
 }

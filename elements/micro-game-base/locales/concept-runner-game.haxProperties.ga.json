@@ -85,7 +85,7 @@
       },
       {
         "title": "Scór pasála",
-        "description": "Uimhir ó 0 go 1. Seoltar é leis an bhfeidhm dul chun cinn chríochnaithe mar thairseach rathúlachta.",
+        "description": "Uimhir ó 0 go 1. Seoltar é leis an imeacht dul chun cinn críochnaithe mar thairseach rathúlachta.",
         "property": "passScore"
       },
       {
@@ -106,14 +106,14 @@
       },
       {
         "title": "Ainm an chluiche",
-        "description": "Ainmníonn sé an cluiche seo i bhfeidhmeanna dul chun cinn agus i marcáil OER Schema.",
+        "description": "Ainmníonn sé an cluiche seo in imeachtaí dul chun cinn agus i marcáil OER Schema.",
         "property": "gameTitle"
       }
     ],
     "developer": [
       {
         "title": "ID an chluiche",
-        "description": "Roghnach. Idirdhealaíonn sé an cluiche seo ó chluichí eile ar an leathanach i bhfeidhmeanna dul chun cinn.",
+        "description": "Roghnach. Idirdhealaíonn sé an cluiche seo ó chluichí eile ar an leathanach in imeachtaí dul chun cinn.",
         "property": "gameId"
       }
     ]

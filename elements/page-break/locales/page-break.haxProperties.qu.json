@@ -7,7 +7,7 @@
     "configure": [
       {
         "title": "Sutichay",
-        "description": "Temapi ñawpaq uma qillqapipas rikukuq sutichay.",
+        "description": "Rikch'aypi ñawpaq uma qillqapipas rikukuq sutichay.",
         "property": "title"
       },
       {
@@ -96,12 +96,12 @@
       },
       {
         "title": "Media",
-        "description": "Rapita rikuchiq media, wakin temakunapi qhawaykunapipas llamk'achisqa.",
+        "description": "Rapita rikuchiq media, wakin rikch'aykunapi qhawaykunapipas llamk'achisqa.",
         "property": "image"
       },
       {
         "title": "Banner sayachiy",
-        "description": "Imaynatam medio tema nisqapa banner-ninpi tiyan sapa pantalla hatun kaypi, banner hina rikuchiq temakunapi.",
+        "description": "Imaynatam medio rikch'ay nisqapa banner-ninpi tiyan sapa pantalla hatun kaypi, banner hina rikuchiq rikch'aykunapi.",
         "property": "imageFraming"
       },
       {
@@ -145,8 +145,8 @@
         "property": "entityType"
       },
       {
-        "title": "Rapi tema",
-        "description": "Kay rapillapaq temata rantiy.",
+        "title": "P'anqa rikch'ay",
+        "description": "Kay rapillapaq rikch'ayta rantiy.",
         "property": "developerTheme"
       },
       {

@@ -12,8 +12,8 @@
       },
       {
         "property": "theme",
-        "title": "Chủ đề",
-        "description": "Chủ đề màu nền cho trình phát.",
+        "title": "Giao diện",
+        "description": "Tông màu nền cho trình phát.",
         "options": {
           "": "Mặc định",
           "0": "Đen"

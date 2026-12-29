@@ -34,7 +34,7 @@
       {
         "property": "loginUrl",
         "title": "URL de login LTI",
-        "description": "Somente LTI 1.3: o endereço de início de login da ferramenta. Com ele, um client ID e um deployment ID, o botão envia uma solicitação de login LTI em vez de abrir um link simples. Concluir o lançamento requer o serviço LTI deste site."
+        "description": "Somente LTI 1.3: o endereço de início de login da ferramenta. Com ele, um client ID e um ID de implantação, o botão envia uma solicitação de login LTI em vez de abrir um link simples. Concluir o lançamento requer o serviço LTI deste site."
       },
       {
         "property": "clientId",
@@ -43,8 +43,8 @@
       },
       {
         "property": "deploymentId",
-        "title": "Deployment ID LTI",
-        "description": "O deployment ID que a ferramenta deu a este site. Um identificador público, não um segredo."
+        "title": "ID de implantação LTI",
+        "description": "O ID de implantação que a ferramenta deu a este site. Um identificador público, não um segredo."
       },
       {
         "property": "issuer",

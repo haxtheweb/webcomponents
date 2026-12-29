@@ -58,7 +58,7 @@
   "untitledTemplate": "Ikhithi Engenasihloko",
   "customizable": "Kuyenziwa ngokwezifiso",
   "untitledTheme": "Ithimu Engenasihloko",
-  "startWithBlankSiteUsingTheme": "Ikhithi engenalutho: le timu nekhasi elilodwa Lasekhaya elingenalutho",
+  "startWithBlankSiteUsingTheme": "Ikhithi engenalutho: le thimu nekhasi elilodwa Lasekhaya elingenalutho",
   "noTemplatesFound": "Awekho Amakhithi Atholakele",
   "failedToLoadData": "Kwehlulekile ukulayisha idatha: {error}",
   "templateMissingSkeletonUrl": "Le Khithi ayikalungiselelwa (i-URL yeKhithi ayikho).",
@@ -103,7 +103,7 @@
   "haxcmsImportTooltip": "Ukungenisa kwe-HAXcms",
   "haxcmsImportPrompt": "I-URL yesayithi ye-HAXcms",
   "haxcmsZipImportTitle": "Isayithi le-HAXcms",
-  "haxcmsZipImportDescription": "Ngenisa isayithi elilandwe ku-HAX (i-.zip ene-site.json) kusayithi elisha le-HAX, kanye netimu yalo, amafayela nezilungiselelo",
+  "haxcmsZipImportDescription": "Ngenisa isayithi elilandwe ku-HAX (i-.zip ene-site.json) kusayithi elisha le-HAX, kanye nethimu yalo, amafayela nezilungiselelo",
   "haxcmsZipImportTooltip": "Ukungenisa i-zip yesayithi le-HAXcms",
   "siteZipImportOff": "Le seva ayamukeli ama-zip esayithi. Umqhubi wayo angavula ukungenisa i-zip yesayithi.",
   "notionImportDescription": "Ngenisa i-repo ye-git ekhishwe ku-Notion",
@@ -136,7 +136,7 @@
   "cancel": "Khansela",
   "browseAllHelp": "Sesha futhi uhlunge ngesimo sokusetshenziswa, isakhiwo nohlelo lokuklama",
   "browseAllTemplates": "Phequlula wonke Amakhithi angu-{count}",
-  "browseAllThemes": "Phequlula wonke amatimu angu-{count}",
+  "browseAllThemes": "Phequlula wonke amathimu angu-{count}",
   "usedOnYourSites": "Kusetshenziswe kumasayithi akho",
   "beforeYouImport": "Ngaphambi kokuthi ungenise",
   "importSummaryIntro": "Nakhu okuzolethwa yilokhu kungenisa. Akukho lutho olungenisiwe okwamanje.",
@@ -162,5 +162,5 @@
   "archivedSitesHeading": "Amasayithi agciniwe",
   "homePageTitle": "Ikhaya",
   "homePageContent": "Hlela leli khasi ukuze uqale isayithi lakho le-HAX!",
-  "blankSiteDescriptionTheme": "Itimu ethi Clean One nekhasi Lekhaya elilodwa elingenalutho"
+  "blankSiteDescriptionTheme": "Ithimu ethi Clean One nekhasi Lekhaya elilodwa elingenalutho"
 }

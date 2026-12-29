@@ -154,6 +154,6 @@
   "unpublishedPages": "Se despublicaron {count} páginas.",
   "unpublishing": "Despublicando {done} de {count}…",
   "viewRevisionsOf": "Ver revisiones de {title}",
-  "deleteOneToTrash": "“{title}” va a la Papelera. Puedes restaurarla desde Ajustes del sitio, Contenido, Papelera durante 30 días.",
-  "deleteManyToTrash": "{count} páginas seleccionadas van a la Papelera. Puedes restaurarlas desde Ajustes del sitio, Contenido, Papelera durante 30 días."
+  "deleteOneToTrash": "“{title}” va a la Papelera. Puedes restaurarla desde Configuración del sitio, Contenido, Papelera durante 30 días.",
+  "deleteManyToTrash": "{count} páginas seleccionadas van a la Papelera. Puedes restaurarlas desde Configuración del sitio, Contenido, Papelera durante 30 días."
 }

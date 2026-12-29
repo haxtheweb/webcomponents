@@ -21,7 +21,7 @@
       },
       {
         "title": "Impulsos",
-        "description": "Comentaris que es mostren per a un interval de respostes. S'utilitza el primer interval coincident.",
+        "description": "Retroacció que es mostra per a un interval de respostes. S'utilitza el primer interval coincident.",
         "properties": [
           {
             "title": "Valor mínim",

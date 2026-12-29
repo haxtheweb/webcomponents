@@ -1,8 +1,8 @@
 {
-  "theme": "ערכת עיצוב",
+  "theme": "ערכת נושא",
   "palette": "פלטה",
-  "themeDefault": "ברירת המחדל של ערכת העיצוב",
+  "themeDefault": "ברירת המחדל של ערכת הנושא",
   "designSystem": "מערכת עיצוב",
   "designSystemDefault": "DDD (ברירת מחדל)",
-  "designSystemUnavailable": "ערכת עיצוב זו שומרת על מערכת העיצוב שלה"
+  "designSystemUnavailable": "ערכת נושא זו שומרת על מערכת העיצוב שלה"
 }

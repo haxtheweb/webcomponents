@@ -13,7 +13,7 @@
   "themeHelp": "Aspectul: meniu, antet, bare laterale și regiuni ale paginii.",
   "palette": "Paletă",
   "paletteHelp": "Culori de accent: buline, margini de citate, benzi de evidențiere și titluri setate la o culoare din paletă. Culorile de avertizare și de stare nu se schimbă niciodată.",
-  "paletteThemeDefault": "Implicit temei",
+  "paletteThemeDefault": "Implicit al temei",
   "paletteNumber": "Paleta {number}",
   "designSystem": "Sistem de design",
   "designSystemHelp": "Culoare, tipografie, colțuri, spațiere și densitate pentru fiecare bloc. Cele mai multe sunt create de o organizație pentru propriile produse.",

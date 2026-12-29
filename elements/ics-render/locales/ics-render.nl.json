@@ -1,5 +1,5 @@
 {
-  "event": "Afspraak",
+  "event": "Evenement",
   "when": "Wanneer",
   "where": "Waar",
   "details": "Details",
@@ -7,7 +7,7 @@
   "repeats": "Herhaalt",
   "loadingCalendar": "Agenda laden",
   "calendarUnavailable": "Agenda niet beschikbaar",
-  "noEvents": "Geen afspraken in deze agenda",
+  "noEvents": "Geen evenementen in deze agenda",
   "eventCalendar": "Evenement · Agenda",
   "downloadCalendar": "Agenda downloaden (.ics)",
   "oneEvent": "1 evenement",

@@ -4,8 +4,8 @@
   "sidebarSecond": "მეორე გვერდითი ზოლი",
   "contentTop": "შიგთავსის ზემოთ",
   "contentBottom": "შიგთავსის ქვემოთ",
-  "footerPrimary": "ქვედა ნაწილი",
-  "footerSecondary": "მეორე ქვედა ნაწილი",
+  "footerPrimary": "ქვედა კოლონტიტული",
+  "footerSecondary": "მეორე ქვედა კოლონტიტული",
   "editRegion": "რედაქტირება: {region}",
   "addToRegion": "დამატება: {region}"
 }

@@ -17,25 +17,25 @@
       },
       {
         "title": "Mga Pangyayari sa Timeline",
-        "description": "Ang mga kaganapan sa timeline",
+        "description": "Ang mga pangyayari sa timeline",
         "properties": [
           {
-            "title": "Heading ng kaganapan",
-            "description": "Ang heading para sa kaganapan.",
+            "title": "Heading ng pangyayari",
+            "description": "Ang heading para sa pangyayari.",
             "property": "heading"
           },
           {
-            "title": "Mga detalye ng kaganapan",
-            "description": "Ang pangunahing teksto na may mga detalye ng kaganapan.",
+            "title": "Mga detalye ng pangyayari",
+            "description": "Ang pangunahing teksto na may mga detalye ng pangyayari.",
             "property": "details"
           },
           {
-            "title": "Larawan ng kaganapan",
+            "title": "Larawan ng pangyayari",
             "description": "Ang path ng larawan.",
             "property": "imagesrc"
           },
           {
-            "title": "Alt text ng larawan ng kaganapan",
+            "title": "Alt text ng larawan ng pangyayari",
             "description": "Ang alt text ng larawan (para sa pagiging naa-access).",
             "property": "imagealt"
           }

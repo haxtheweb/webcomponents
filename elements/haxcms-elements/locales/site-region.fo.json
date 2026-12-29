@@ -4,8 +4,8 @@
   "sidebarSecond": "Onnur síðustong",
   "contentTop": "Omanfyri innihaldið",
   "contentBottom": "Niðanfyri innihaldið",
-  "footerPrimary": "Fótur",
-  "footerSecondary": "Annar fótur",
+  "footerPrimary": "Síðufótur",
+  "footerSecondary": "Annar síðufótur",
   "editRegion": "Rætta {region}",
   "addToRegion": "Legg afturat {region}"
 }

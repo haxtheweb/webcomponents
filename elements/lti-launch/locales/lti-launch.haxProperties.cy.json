@@ -34,7 +34,7 @@
       {
         "property": "loginUrl",
         "title": "URL mewngofnodi LTI",
-        "description": "LTI 1.3 yn unig: cyfeiriad cychwyn mewngofnodi'r offeryn. Gyda hwn, ID cleient ac ID defnyddio mae'r botwm yn anfon cais mewngofnodi LTI yn lle agor dolen blaen. Mae angen gwasanaeth LTI y wefan hon i orffen y lansiad."
+        "description": "LTI 1.3 yn unig: cyfeiriad cychwyn mewngofnodi'r offeryn. Gyda hwn, ID cleient ac ID lleoli mae'r botwm yn anfon cais mewngofnodi LTI yn lle agor dolen blaen. Mae angen gwasanaeth LTI y wefan hon i orffen y lansiad."
       },
       {
         "property": "clientId",
@@ -43,8 +43,8 @@
       },
       {
         "property": "deploymentId",
-        "title": "ID defnyddio LTI",
-        "description": "Yr ID defnyddio a roddodd yr offeryn i'r wefan hon. Dynodydd cyhoeddus, nid cyfrinach."
+        "title": "ID lleoli LTI",
+        "description": "Yr ID lleoli a roddodd yr offeryn i'r wefan hon. Dynodydd cyhoeddus, nid cyfrinach."
       },
       {
         "property": "issuer",

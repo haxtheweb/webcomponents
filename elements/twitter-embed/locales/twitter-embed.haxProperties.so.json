@@ -12,8 +12,8 @@
       },
       {
         "attribute": "data-theme",
-        "title": "Mawduuc",
-        "description": "Mawduuc iftiin ama madow oo tweet-yada X.",
+        "title": "Naqshad",
+        "description": "Naqshad iftiin ama mugdi ah oo tweet-yada X.",
         "options": {
           "light": "Iftiin",
           "dark": "Madow"

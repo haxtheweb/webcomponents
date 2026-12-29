@@ -101,7 +101,7 @@
       },
       {
         "title": "Khung banner",
-        "description": "Cách phương tiện nằm trong banner của chủ đề ở mỗi kích thước màn hình, trong các chủ đề hiển thị nó dưới dạng banner.",
+        "description": "Cách phương tiện nằm trong banner của giao diện ở mỗi kích thước màn hình, trong các giao diện hiển thị nó dưới dạng banner.",
         "property": "imageFraming"
       },
       {

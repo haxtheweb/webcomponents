@@ -1,5 +1,5 @@
 {
-  "event": "कार्यक्रम",
+  "event": "इवेंट",
   "when": "कब",
   "where": "कहाँ",
   "details": "विवरण",
@@ -7,7 +7,7 @@
   "repeats": "दोहराता है",
   "loadingCalendar": "कैलेंडर लोड हो रहा है",
   "calendarUnavailable": "कैलेंडर उपलब्ध नहीं है",
-  "noEvents": "इस कैलेंडर में कोई कार्यक्रम नहीं है",
+  "noEvents": "इस कैलेंडर में कोई इवेंट नहीं है",
   "eventCalendar": "इवेंट · कैलेंडर",
   "downloadCalendar": "कैलेंडर डाउनलोड करें (.ics)",
   "oneEvent": "1 इवेंट",

@@ -32,7 +32,7 @@
   "systemWideDefaults": "Valori predefiniti di u sistema",
   "defaultLanguageForNewSites": "Lingua predefinita per i siti novi",
   "globalCssAndJavaScript": "CSS è JavaScript glubali",
-  "statusPanelIntro": "Raportu di salute di u sistema basatu nant'à a tavula di statu d'amministrazione, cù chjave adatte à u backend per e implementazioni PHP è NodeJS.",
+  "statusPanelIntro": "Raportu di salute di u sistema basatu nant'à a tavula di statu d'amministrazione, cù chjave adatte à u backend per i dispiegamenti PHP è NodeJS.",
   "skeletonsPanelIntro": "Attivà o disattivà i kit scuperti da u puntu d'accessu di a lista di i kit.",
   "themesPanelIntro": "Attivà o disattivà i temi installabili scuperti da a fonte di a lista di i temi.",
   "blocksPanelIntro": "Sceglite i blocchi chì a ghjente pò aghjunghje in l'editore, nant'à tutti i siti. Ogni situ pò riduce sta lista per ellu stessu.",

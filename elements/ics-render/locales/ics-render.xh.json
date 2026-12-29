@@ -8,9 +8,9 @@
   "loadingCalendar": "Kulayishwa ikhalenda",
   "calendarUnavailable": "Ikhalenda ayifumaneki",
   "noEvents": "Akukho misitho kule khalenda",
-  "eventCalendar": "Isiganeko · Ikhalenda",
+  "eventCalendar": "Umsitho · Ikhalenda",
   "downloadCalendar": "Khuphela ikhalenda (.ics)",
-  "oneEvent": "isiganeko esi-1",
-  "eventCount": "Iziganeko: {count}",
+  "oneEvent": "umsitho o-1",
+  "eventCount": "Imisitho: {count}",
   "timesInYourZone": "amaxesha kwindawo yakho yexesha ({zone})"
 }

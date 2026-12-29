@@ -20,7 +20,7 @@
   "usedOnOne": "דף או הגדרה אחת משתמשים בקבצים האלה:",
   "usedOnMany": "{count} דפים והגדרות משתמשים בקבצים האלה:",
   "locked": "נעול",
-  "placeSite": "הגדרות אתר",
+  "placeSite": "הגדרות האתר",
   "placeRegion": "אזור: {title}",
   "placeTheme": "הגדרות ערכת נושא: {title}",
   "placeDeck": "מצגת שקופיות: {title}",

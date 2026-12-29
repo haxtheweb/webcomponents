@@ -1,6 +1,6 @@
 {
   "palette": "Litaspjald",
-  "theme": "Evni",
+  "theme": "Tema",
   "themeGroupDescription": "Vel virkna temað fyri vevstaðin hjá tær.",
   "themeFieldDescription": "Snið- og framsetingarlag fyri vevstaðin hjá tær",
   "designSystem": "Sniðgevingarkervi",
@@ -22,7 +22,7 @@
   "iconDescription": "Ikon, ið umboðar vevstaðin í tema, ið stuðla tí",
   "unableToLoadAppearanceSettings": "Kundi ikki innlesa útsjóndarstillingar.",
   "appearance": "Útsjónd",
-  "appearanceNote": "Set evni, litaval og merki fyri tína heimasíðu.",
+  "appearanceNote": "Set tema, litaval og merki fyri tína heimasíðu.",
   "noAppearanceSettings": "Ongar útsjóndarstillingar eru tøkar.",
   "themePreview": "Forsýning av tema",
   "save": "Goym",

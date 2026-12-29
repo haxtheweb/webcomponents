@@ -124,8 +124,8 @@
         "property": "allowBackgroundPlay"
       },
       {
-        "title": "Transkript üçün qaranlıq mövzu",
-        "description": "Transkript üçün qaranlıq mövzunu aktivləşdirin.",
+        "title": "Transkript üçün qaranlıq tema",
+        "description": "Transkript üçün qaranlıq temanı aktivləşdirin.",
         "property": "darkTranscript"
       },
       {

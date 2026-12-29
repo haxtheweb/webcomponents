@@ -8,9 +8,9 @@
   "loadingCalendar": "Kalender word gelaai",
   "calendarUnavailable": "Kalender nie beskikbaar nie",
   "noEvents": "Geen geleenthede in hierdie kalender nie",
-  "eventCalendar": "Gebeurtenis · Kalender",
+  "eventCalendar": "Geleentheid · Kalender",
   "downloadCalendar": "Laai kalender af (.ics)",
-  "oneEvent": "1 gebeurtenis",
-  "eventCount": "Gebeurtenisse: {count}",
+  "oneEvent": "1 geleentheid",
+  "eventCount": "Geleenthede: {count}",
   "timesInYourZone": "tye in jou tydsone ({zone})"
 }

@@ -20,7 +20,7 @@
       {
         "property": "color",
         "title": "Litur",
-        "description": "Set litaevnið á sprongjingini.",
+        "description": "Set litatemað á sprongjingini.",
         "options": {
           "": "Standard",
           "red": "Reyður",

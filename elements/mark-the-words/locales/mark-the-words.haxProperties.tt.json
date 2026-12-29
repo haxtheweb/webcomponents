@@ -28,11 +28,11 @@
             "property": "label"
           },
           {
-            "title": "Кире элемтә, сайланганда",
+            "title": "Кире бәйләнеш, сайланганда",
             "property": "selectedFeedback"
           },
           {
-            "title": "Кире элемтә, сайланмаганда",
+            "title": "Кире бәйләнеш, сайланмаганда",
             "property": "unselectedFeedback"
           }
         ],

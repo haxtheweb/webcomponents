@@ -22,7 +22,7 @@
       },
       {
         "slot": "",
-        "title": "Events",
+        "title": "Gebeurtenissen",
         "description": "Een lijst met één item per gebeurtenis. Begin elk item met een datum in een time-element, dan een kop, dan tekst of een afbeelding."
       }
     ],

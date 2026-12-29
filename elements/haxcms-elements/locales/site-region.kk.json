@@ -4,8 +4,8 @@
   "sidebarSecond": "Екінші бүйірлік панель",
   "contentTop": "Мазмұннан жоғары",
   "contentBottom": "Мазмұннан төмен",
-  "footerPrimary": "Төменгі бөлік",
-  "footerSecondary": "Екінші төменгі бөлік",
+  "footerPrimary": "Төменгі деректеме",
+  "footerSecondary": "Екінші төменгі деректеме",
   "editRegion": "{region} өңдеу",
   "addToRegion": "{region} ішіне қосу"
 }

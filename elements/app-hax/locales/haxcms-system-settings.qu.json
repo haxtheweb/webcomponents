@@ -89,7 +89,7 @@
   "info": "Willakuy",
   "comingSoon": "Qayllamuchkanña",
   "systemSettings": "Sistemap churanakunan",
-  "systemSettingsDescription": "Sistema patapi kamachiykuna: purichkaq kaynin, Q'ipikuna, temakuna, hayñisqa bloquekuna, media kikinmanta churasqakuna, churana kikinmanta kaqkuna, llapanpaq sapan kodigopas.",
+  "systemSettingsDescription": "Sistema patapi kamachiykuna: purichkaq kaynin, Q'ipikuna, rikch'aykuna, hayñisqa bloquekuna, media kikinmanta churasqakuna, churana kikinmanta kaqkuna, llapanpaq sapan kodigopas.",
   "loadingSkeletonOptions": "Q'ipi akllanakunata apamuchkan…",
   "dragDropSkeleton": "Q'ipi JSON willañiqita aysaspa kachariy ruraqkunap q'ipinkunaman yapanapaq.",
   "uploadEndpointUnavailable": "Kay backend-paqqa wichachiy endpoint mana kanchu.",
@@ -113,7 +113,7 @@
   "deleteSkeletonNamed": "{machineName} q'ipita qulluy",
   "loadingThemeOptions": "Rikch'ay akllanakunata apamuchkan…",
   "preview": "Ñawpaq qhaway",
-  "theme": "Tema",
+  "theme": "Rikch'ay",
   "noThemeOptions": "Mana rikch'ay akllanakuna kutimurqanchu.",
   "themePreviewAlt": "{theme} rikch'aypa qhawarichiynin",
   "noPreview": "Mana qhawarichiy kanchu",
@@ -254,5 +254,5 @@
   "pluginsIntro": "Pluginkunam HAXcms-man ruraykunata yapan. Hukta hap'ichispaqa munasqantapas hap'ichinmi; sapa tikraytam qhawanki manaraq waqaychakuchkaptin.",
   "suppliers": "Quqkuna",
   "suppliersDescription": "Confiakuna quqkunamanta churay",
-  "suppliersIntro": "Pluginkunata, Kitskunata, temakunatapas churanapaq confiakuna maykuna, ima qusqankupas."
+  "suppliersIntro": "Pluginkunata, Kitskunata, rikch'aykunatapas churanapaq confiakuna maykuna, ima qusqankupas."
 }

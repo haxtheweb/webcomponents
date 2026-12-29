@@ -24,7 +24,7 @@
   "serviceSends_google_maps": "Google Maps बाट नक्साहरू देखाउँछ। Google ले तपाईंको IP ठेगाना पाउँछ र कुकीहरू राख्न सक्छ।",
   "serviceSends_speech": "तपाईंको ब्राउजरले तपाईंकै उपकरणमा बोली बुझ्न नसक्दा, तपाईंको आवाज यसको स्पिच सेवा (Google, Apple वा Microsoft) मा जान्छ।",
   "serviceSends_github": "GitHub बाट रिपोजिटरी कार्डहरू र अन्य सामग्री देखाउँछ। GitHub ले तपाईंको IP ठेगाना पाउँछ र कुकीहरू राख्न सक्छ।",
-  "serviceSends_webstatus": "Google Chrome को परियोजना webstatus.dev बाट Baseline ब्राउजर समर्थन ब्याजहरू देखाउँछ। Google ले तपाईंको IP ठेगाना पाउँछ।",
+  "serviceSends_webstatus": "Google Chrome को परियोजना webstatus.dev बाट Baseline ब्राउजर समर्थन ब्याचहरू देखाउँछ। Google ले तपाईंको IP ठेगाना पाउँछ।",
   "serviceSends_aframe": "3D दृश्यहरू देखाउन aframe.io बाट A-Frame लाइब्रेरी लोड गर्छ। aframe.io ले तपाईंको IP ठेगाना पाउँछ।",
   "serviceSends_embed": "{host} बाट सामग्री देखाउँछ। {host} ले तपाईंको IP ठेगाना पाउँछ र कुकीहरू राख्न सक्छ।"
 }

@@ -154,6 +154,6 @@
   "unpublishedPages": "{count} panqakuna pakasqa.",
   "unpublishing": "Pakachkan {done} {count} manta…",
   "viewRevisionsOf": "{title} pa qhawapasqankunata qhaway",
-  "deleteOneToTrash": "“{title}” q'upa churanaman rin. 30 p'unchawkama Kiti Churanakuna, Ukhu, Q'upa churanamanta kutichiyta atinki.",
-  "deleteManyToTrash": "{count} akllasqa p'anqakuna q'upa churanaman rinku. 30 p'unchawkama Kiti Churanakuna, Ukhu, Q'upa churanamanta kutichiyta atinki."
+  "deleteOneToTrash": "“{title}” q'upa churanaman rin. 30 p'unchawkama Kitip churanakuna, Ukhu, Q'upa churanamanta kutichiyta atinki.",
+  "deleteManyToTrash": "{count} akllasqa p'anqakuna q'upa churanaman rinku. 30 p'unchawkama Kitip churanakuna, Ukhu, Q'upa churanamanta kutichiyta atinki."
 }

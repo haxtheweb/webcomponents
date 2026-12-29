@@ -7,7 +7,7 @@
     "configure": [
       {
         "title": "Teratee",
-        "description": "Teratee ojehechaukáva ñemohendápe ha moakãha peteĩhápe.",
+        "description": "Teratee ojehechaukáva jeguakahápe ha moakãha peteĩhápe.",
         "property": "title"
       },
       {
@@ -96,12 +96,12 @@
       },
       {
         "title": "Mba'erechapyrã",
-        "description": "Mba'erechapyrã ohechaukáva kuatiarogue, ojeporúva oĩ ñemohenda ha jehechaukápe.",
+        "description": "Mba'erechapyrã ohechaukáva kuatiarogue, ojeporúva oĩ jeguakaha ha jehechaukápe.",
         "property": "image"
       },
       {
         "title": "Banner ñemohenda",
-        "description": "Mba'éichapa pe medio oĩ tema banner-pe opaite pantalla tuichakuépe, umi tema ohechaukáva banner ramo.",
+        "description": "Mba'éichapa pe medio oĩ jeguakaha banner-pe opaite pantalla tuichakuépe, umi jeguakaha ohechaukáva banner ramo.",
         "property": "imageFraming"
       },
       {
@@ -145,8 +145,8 @@
         "property": "entityType"
       },
       {
-        "title": "Kuatiarogue ñemohenda",
-        "description": "Emyengovia ñemohenda ko kuatiaroguépe añoite.",
+        "title": "Kuatiarogue jeguakaha",
+        "description": "Emyengovia jeguakaha ko kuatiaroguépe añoite.",
         "property": "developerTheme"
       },
       {

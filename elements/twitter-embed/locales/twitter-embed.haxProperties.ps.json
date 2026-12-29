@@ -12,8 +12,8 @@
       },
       {
         "attribute": "data-theme",
-        "title": "تیم",
-        "description": "د X ټویټونو لپاره روښانه یا تیاره تیم.",
+        "title": "بڼه",
+        "description": "د X ټویټونو لپاره روښانه یا تیاره بڼه.",
         "options": {
           "light": "روښانه",
           "dark": "تیاره"

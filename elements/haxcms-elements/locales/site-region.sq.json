@@ -4,8 +4,8 @@
   "sidebarSecond": "Shiriti anësor i dytë",
   "contentTop": "Mbi përmbajtjen",
   "contentBottom": "Nën përmbajtjen",
-  "footerPrimary": "Fundi i faqes",
-  "footerSecondary": "Fundi i dytë i faqes",
+  "footerPrimary": "Fundfaqja",
+  "footerSecondary": "Fundfaqja e dytë",
   "editRegion": "Redakto {region}",
   "addToRegion": "Shto te {region}"
 }

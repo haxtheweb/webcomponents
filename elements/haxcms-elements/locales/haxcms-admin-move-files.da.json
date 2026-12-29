@@ -20,7 +20,7 @@
   "usedOnOne": "1 side eller indstilling bruger disse filer:",
   "usedOnMany": "{count} sider og indstillinger bruger disse filer:",
   "locked": "låst",
-  "placeSite": "Hjemmesideindstillinger",
+  "placeSite": "Webstedsindstillinger",
   "placeRegion": "Område: {title}",
   "placeTheme": "Temaindstillinger: {title}",
   "placeDeck": "Slideshow: {title}",

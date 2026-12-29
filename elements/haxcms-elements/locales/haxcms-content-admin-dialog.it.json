@@ -154,6 +154,6 @@
   "unpublishedPages": "Pubblicazione annullata per {count} pagine.",
   "unpublishing": "Annullamento pubblicazione {done} di {count}…",
   "viewRevisionsOf": "Visualizza le revisioni di {title}",
-  "deleteOneToTrash": "“{title}” va nel Cestino. Puoi ripristinarla da Impostazioni sito, Contenuti, Cestino per 30 giorni.",
-  "deleteManyToTrash": "{count} pagine selezionate vanno nel Cestino. Puoi ripristinarle da Impostazioni sito, Contenuti, Cestino per 30 giorni."
+  "deleteOneToTrash": "“{title}” va nel Cestino. Puoi ripristinarla da Impostazioni del sito, Contenuti, Cestino per 30 giorni.",
+  "deleteManyToTrash": "{count} pagine selezionate vanno nel Cestino. Puoi ripristinarle da Impostazioni del sito, Contenuti, Cestino per 30 giorni."
 }

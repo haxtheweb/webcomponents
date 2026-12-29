@@ -154,6 +154,6 @@
   "unpublishedPages": "Zrušené zverejnenie stránok: {count}.",
   "unpublishing": "Ruší sa zverejnenie {done} z {count}…",
   "viewRevisionsOf": "Zobraziť revízie: {title}",
-  "deleteOneToTrash": "„{title}“ sa presunie do Koša. Počas 30 dní ju môžete obnoviť v Nastaveniach stránky, Obsah, Kôš.",
-  "deleteManyToTrash": "Vybrané stránky ({count}) sa presunú do Koša. Počas 30 dní ich môžete obnoviť v Nastaveniach stránky, Obsah, Kôš."
+  "deleteOneToTrash": "„{title}“ sa presunie do Koša. Počas 30 dní ju môžete obnoviť v Nastaveniach webu, Obsah, Kôš.",
+  "deleteManyToTrash": "Vybrané stránky ({count}) sa presunú do Koša. Počas 30 dní ich môžete obnoviť v Nastaveniach webu, Obsah, Kôš."
 }

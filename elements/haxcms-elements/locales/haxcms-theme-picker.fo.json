@@ -1,5 +1,5 @@
 {
-  "theme": "Evni",
+  "theme": "Tema",
   "active": "Virkið",
   "selected": "Valt",
   "noPreview": "Eingin forsýning",
@@ -7,5 +7,5 @@
   "currentlyActive": "Núverandi virkið tema",
   "selectedToApplyOnSave": "Valt tema at nýta við goyming",
   "themeSelection": "Val av tema",
-  "noThemesAvailable": "Eingi tema tøk."
+  "noThemesAvailable": "Eingi temu tøk."
 }

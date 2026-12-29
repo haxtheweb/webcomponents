@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Kalender",
-    "description": "Vis hendelsene i en kalenderfil som datokort, en tidslinje, en tabell eller en liste."
+    "description": "Vis arrangementene i en kalenderfil som datokort, en tidslinje, en tabell eller en liste."
   },
   "settings": {
     "configure": [
@@ -24,7 +24,7 @@
       {
         "property": "caption",
         "title": "Overskrift",
-        "description": "Vises over hendelsene og som tabelltekst. Standard er kalenderens eget navn."
+        "description": "Vises over arrangementene og som tabelltekst. Standard er kalenderens eget navn."
       }
     ]
   }

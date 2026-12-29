@@ -38,7 +38,7 @@
   "blocksHelp": "方向键移动 · A 抓取 · B 收回 · START 发布",
   "blocksMissed": "没抓到！站到块下面",
   "blocksBonk": "砰！P{n} 飞出去了",
-  "blocksRemixed": "已重新混搭！",
+  "blocksRemixed": "已改编！",
   "blocksNothing": "没有可收回的",
   "blocksTookBack": "已收回 {block}",
   "blocksGrabFirst": "先抓一个块",

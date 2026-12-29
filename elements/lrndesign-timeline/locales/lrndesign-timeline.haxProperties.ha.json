@@ -20,22 +20,22 @@
         "description": "Abubuwan da suka faru a jadawalin lokaci",
         "properties": [
           {
-            "title": "Kanun labarin taron",
-            "description": "Kanun labari na taron.",
+            "title": "Kanun labarin abin da ya faru",
+            "description": "Kanun labari na abin da ya faru.",
             "property": "heading"
           },
           {
-            "title": "Bayanan taron",
-            "description": "Babban rubutu mai ɗauke da bayanan taron.",
+            "title": "Bayanan abin da ya faru",
+            "description": "Babban rubutu mai ɗauke da bayanan abin da ya faru.",
             "property": "details"
           },
           {
-            "title": "Hoton taron",
+            "title": "Hoton abin da ya faru",
             "description": "Hanyar hoton.",
             "property": "imagesrc"
           },
           {
-            "title": "Madadin rubutun hoton taron",
+            "title": "Madadin rubutun hoton abin da ya faru",
             "description": "Madadin rubutun hoton (don samun dama).",
             "property": "imagealt"
           }

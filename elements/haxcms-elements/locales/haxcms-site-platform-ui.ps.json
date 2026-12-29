@@ -32,7 +32,7 @@
   "siteManifestFeatureLabel": "د سایټ تنظیمات",
   "siteManifestFeatureDescription": "د جزیاتو، بلاکونو او سمونګر تنظیماتو لپاره د سایټ تنظیماتو برخې کنټرولوي.",
   "themeManifestFeatureLabel": "د بڼې تنظیمات",
-  "themeManifestFeatureDescription": "د سایټ په اداره کې د بڼې/تیم تنظیماتو برخه فعالوي.",
+  "themeManifestFeatureDescription": "د سایټ په اداره کې د ظاهر/بڼې تنظیماتو برخه فعالوي.",
   "paletteFeatureLabel": "رنګ‌ټولګه بدله کړئ",
   "paletteFeatureDescription": "د سایټ خاوندانو ته اجازه ورکوي چې د رنګونو ټولګه بدله کړي. د کټ ټاکلې رنګ‌ټولګې ساتلو لپاره یې بند کړئ.",
   "authorManifestFeatureLabel": "د لیکوال تنظیمات",

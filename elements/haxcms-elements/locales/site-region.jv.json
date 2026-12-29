@@ -4,8 +4,8 @@
   "sidebarSecond": "Bilah sisih kapindho",
   "contentTop": "Ing ndhuwur isi",
   "contentBottom": "Ing ngisor isi",
-  "footerPrimary": "Sikil",
-  "footerSecondary": "Sikil kapindho",
+  "footerPrimary": "Footer",
+  "footerSecondary": "Footer kapindho",
   "editRegion": "Sunting {region}",
   "addToRegion": "Tambahake menyang {region}"
 }

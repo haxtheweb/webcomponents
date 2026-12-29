@@ -1,8 +1,8 @@
 {
-  "theme": "Kaupapa",
+  "theme": "Kaupapa āhua",
   "palette": "Papatae",
-  "themeDefault": "Taunoa o te kaupapa",
+  "themeDefault": "Taunoa o te kaupapa āhua",
   "designSystem": "Pūnaha hoahoa",
   "designSystemDefault": "DDD (taunoa)",
-  "designSystemUnavailable": "Ka mau tonu tēnei kaupapa i tōna ake pūnaha hoahoa"
+  "designSystemUnavailable": "Ka mau tonu tēnei kaupapa āhua i tōna ake pūnaha hoahoa"
 }

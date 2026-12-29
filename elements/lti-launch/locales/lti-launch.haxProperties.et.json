@@ -59,7 +59,7 @@
       {
         "property": "accentColor",
         "title": "Rõhuvärv",
-        "description": "Päise sildi ja nupu värv. Jäta tühjaks, et järgida kujundust."
+        "description": "Päise sildi ja nupu värv. Jäta tühjaks, et järgida teemat."
       }
     ],
     "developer": [

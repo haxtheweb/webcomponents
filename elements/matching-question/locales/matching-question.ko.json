@@ -32,7 +32,7 @@
   "toggleEditingFeedbackBlocks": "피드백 블록 편집 전환",
   "close": "닫기",
   "matchItemTo": "{item}을(를) 다음과 연결:",
-  "possibleOptions": "-- 가능한 옵션 --",
+  "possibleOptions": "-- 가능한 선택지 --",
   "target": "대상",
   "match": "연결",
   "selectAllDirections": "해당하는 것을 모두 선택하세요. 완료되면 {checkAnswer}을(를) 누르세요. 답의 정답 여부와 다음 진행 방법을 알려 주는 피드백을 받게 됩니다.",

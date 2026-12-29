@@ -1,7 +1,7 @@
 {
   "theme": "Temă",
   "palette": "Paletă",
-  "themeDefault": "Implicit temă",
+  "themeDefault": "Implicit al temei",
   "designSystem": "Sistem de design",
   "designSystemDefault": "DDD (implicit)",
   "designSystemUnavailable": "Această temă își păstrează propriul sistem de design"

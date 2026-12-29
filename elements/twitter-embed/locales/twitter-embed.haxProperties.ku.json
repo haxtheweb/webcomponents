@@ -12,8 +12,8 @@
       },
       {
         "attribute": "data-theme",
-        "title": "Mijar",
-        "description": "Mijara ronî an tarî ji bo tweetên X.",
+        "title": "Tema",
+        "description": "Temaya ronî an tarî ji bo tweetên X.",
         "options": {
           "light": "Ronî",
           "dark": "Tarî"

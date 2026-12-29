@@ -98,6 +98,6 @@
   "pageMovedIn": "Səhifə bir səviyyə içəri köçürüldü",
   "pageMovedOut": "Səhifə bir səviyyə çölə köçürüldü",
   "pageMoved": "Səhifə köçürüldü",
-  "regionsNotShown": "{theme} bu bölgələri göstərmir: {regions}. Onların içindəkilər saxlanılır və bu bölgələri olan mövzuda yenidən görünür.",
+  "regionsNotShown": "{theme} bu bölgələri göstərmir: {regions}. Onların içindəkilər saxlanılır və bu bölgələri olan temada yenidən görünür.",
   "seeRegions": "Bölgələrə bax"
 }

@@ -12,8 +12,8 @@
       },
       {
         "property": "theme",
-        "title": "تیم",
-        "description": "د پلیر د شالید د رنګ تیم.",
+        "title": "بڼه",
+        "description": "د پلیر د شالید د رنګ بڼه.",
         "options": {
           "": "ډیفالټ",
           "0": "تور"

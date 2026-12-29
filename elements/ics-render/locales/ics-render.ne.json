@@ -1,5 +1,5 @@
 {
-  "event": "कार्यक्रम",
+  "event": "इभेन्ट",
   "when": "कहिले",
   "where": "कहाँ",
   "details": "विवरण",
@@ -7,10 +7,10 @@
   "repeats": "दोहोरिन्छ",
   "loadingCalendar": "पात्रो लोड हुँदैछ",
   "calendarUnavailable": "पात्रो उपलब्ध छैन",
-  "noEvents": "यो पात्रोमा कुनै कार्यक्रम छैन",
-  "eventCalendar": "कार्यक्रम · पात्रो",
+  "noEvents": "यो पात्रोमा कुनै इभेन्ट छैन",
+  "eventCalendar": "इभेन्ट · पात्रो",
   "downloadCalendar": "पात्रो डाउनलोड गर्नुहोस् (.ics)",
-  "oneEvent": "१ कार्यक्रम",
-  "eventCount": "कार्यक्रमहरू: {count}",
+  "oneEvent": "१ इभेन्ट",
+  "eventCount": "इभेन्टहरू: {count}",
   "timesInYourZone": "तपाईंको समय क्षेत्रमा समय ({zone})"
 }

@@ -20,22 +20,22 @@
         "description": "Prastawa ing linimasa",
         "properties": [
           {
-            "title": "Irah-irahan acara",
-            "description": "Irah-irahan kanggo acara kuwi.",
+            "title": "Irah-irahan prastawa",
+            "description": "Irah-irahan kanggo prastawa kuwi.",
             "property": "heading"
           },
           {
-            "title": "Rincian acara",
-            "description": "Teks isi sing ngemot rincian acara.",
+            "title": "Rincian prastawa",
+            "description": "Teks isi sing ngemot rincian prastawa.",
             "property": "details"
           },
           {
-            "title": "Gambar acara",
+            "title": "Gambar prastawa",
             "description": "Path gambar.",
             "property": "imagesrc"
           },
           {
-            "title": "Teks alt gambar acara",
+            "title": "Teks alt gambar prastawa",
             "description": "Teks alt gambar (kanggo aksesibilitas).",
             "property": "imagealt"
           }

@@ -34,7 +34,7 @@
       {
         "property": "loginUrl",
         "title": "LTI URL za prijavu",
-        "description": "Samo LTI 1.3: adresa alata za pokretanje prijave. Uz nju, client ID i deployment ID dugme šalje LTI zahtjev za prijavu umjesto otvaranja običnog linka. Za završetak pokretanja potrebna je LTI usluga ove stranice."
+        "description": "Samo LTI 1.3: adresa alata za pokretanje prijave. Uz nju, client ID i ID postavljanja dugme šalje LTI zahtjev za prijavu umjesto otvaranja običnog linka. Za završetak pokretanja potrebna je LTI usluga ovog sajta."
       },
       {
         "property": "clientId",
@@ -44,7 +44,7 @@
       {
         "property": "deploymentId",
         "title": "LTI ID postavljanja",
-        "description": "Deployment ID koji je alat dao ovoj stranici. Javni identifikator, ne tajna."
+        "description": "ID postavljanja koji je alat dao ovom sajtu. Javni identifikator, ne tajna."
       },
       {
         "property": "issuer",

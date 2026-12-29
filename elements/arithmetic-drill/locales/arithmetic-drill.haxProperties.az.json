@@ -57,7 +57,7 @@
       {
         "property": "accentColor",
         "title": "Vurğu rəngi",
-        "description": "Başlıq nişanının və düymələrin rəngi. Mövzuya uyğun olması üçün boş saxlayın."
+        "description": "Başlıq nişanının və düymələrin rəngi. Temaya uyğun olması üçün boş saxlayın."
       }
     ]
   }

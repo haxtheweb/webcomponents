@@ -20,7 +20,7 @@
   "usedOnOne": "1 síða eða stilling notar þessar skrár:",
   "usedOnMany": "{count} síður og stillingar nota þessar skrár:",
   "locked": "læst",
-  "placeSite": "Stillingar vefsins",
+  "placeSite": "Vefstillingar",
   "placeRegion": "Svæði: {title}",
   "placeTheme": "Þemastillingar: {title}",
   "placeDeck": "Glærusýning: {title}",

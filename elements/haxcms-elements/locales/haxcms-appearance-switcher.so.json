@@ -1,8 +1,8 @@
 {
-  "theme": "Muuqaal",
+  "theme": "Naqshad",
   "palette": "Midabo",
-  "themeDefault": "Caadiga theme-ka",
+  "themeDefault": "Caadiga naqshadda",
   "designSystem": "Nidaamka naqshadda",
   "designSystemDefault": "DDD (caadi)",
-  "designSystemUnavailable": "Theme-kan wuxuu hayaa nidaamkiisa naqshadda"
+  "designSystemUnavailable": "Naqshaddan waxay haysaa nidaamkeeda naqshadeed"
 }

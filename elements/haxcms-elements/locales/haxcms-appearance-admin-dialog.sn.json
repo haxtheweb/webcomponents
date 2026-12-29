@@ -4,9 +4,9 @@
   "themeGroupDescription": "Sarudza dingindira rinoshanda resaiti yako.",
   "themeFieldDescription": "Danho redhizaini nekuratidza resaiti yako",
   "designSystem": "Hurongwa hwedhizaini",
-  "designSystemDescription": "Ruvara, mavara, makona nekuwanda kwetheme iyi. Theme inochengeta marongerwo ayo.",
+  "designSystemDescription": "Ruvara, mavara, makona nekuwanda kwedingindira iri. Dingindira rinochengeta marongerwo aro.",
   "designSystemDefault": "DDD (yakajairwa)",
-  "designSystemThemeDefault": "{name} (yakajairwa netheme)",
+  "designSystemThemeDefault": "{name} (yakajairwa nedingindira)",
   "paletteGroupDescription": "Dzora mavara eaccent nematokeni epaleti yeDDD.",
   "accentColor": "Ruvara rwekusimbisa",
   "accentColorDescription": "Ruvara rweaccent runoshandiswa kumadingindira anoritsigira",
@@ -29,8 +29,8 @@
   "accentNone": "Hapana",
   "changed": "zvachinjwa",
   "themeSettings": "Zvirongwa zve{name}",
-  "themeSettingsUnnamed": "Zvirongwa zveteme",
-  "themeSettingsDescription": "Sarudzo dzinopiwa neteme iyi. Teme imwe neimwe inochengeta dzayo, saka kuchinja teme wodzoka kunodzichengeta.",
-  "themeSettingsNotSaved": "Zvirongwa zveteme hazvina kuchengetwa: {message}",
-  "paletteColorsDescription": "Mavara anoshandiswa neteme yese"
+  "themeSettingsUnnamed": "Zvigadziriso zvedingindira",
+  "themeSettingsDescription": "Sarudzo dzinopiwa nedingindira iri. Dingindira rimwe nerimwe rinochengeta dzaro, saka kuchinja dingindira wodzoka kunodzichengeta.",
+  "themeSettingsNotSaved": "Zvigadziriso zvedingindira hazvina kuchengetwa: {message}",
+  "paletteColorsDescription": "Mavara anoshandiswa nedingindira rese"
 }

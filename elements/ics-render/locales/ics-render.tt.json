@@ -1,5 +1,5 @@
 {
-  "event": "Вакыйга",
+  "event": "Чара",
   "when": "Кайчан",
   "where": "Кайда",
   "details": "Тулырак",
@@ -7,7 +7,7 @@
   "repeats": "Кабатлана",
   "loadingCalendar": "Календарь йөкләнә",
   "calendarUnavailable": "Календарь мөмкин түгел",
-  "noEvents": "Бу календарьда вакыйгалар юк",
+  "noEvents": "Бу календарьда чаралар юк",
   "eventCalendar": "Чара · Календарь",
   "downloadCalendar": "Календарьны йөкләп алу (.ics)",
   "oneEvent": "1 чара",

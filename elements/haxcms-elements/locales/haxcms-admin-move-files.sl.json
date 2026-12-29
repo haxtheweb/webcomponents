@@ -20,7 +20,7 @@
   "usedOnOne": "Te datoteke uporablja 1 stran ali nastavitev:",
   "usedOnMany": "Strani in nastavitve, ki uporabljajo te datoteke ({count}):",
   "locked": "zaklenjeno",
-  "placeSite": "Nastavitve spletišča",
+  "placeSite": "Nastavitve spletnega mesta",
   "placeRegion": "Območje: {title}",
   "placeTheme": "Nastavitve teme: {title}",
   "placeDeck": "Predstavitev: {title}",

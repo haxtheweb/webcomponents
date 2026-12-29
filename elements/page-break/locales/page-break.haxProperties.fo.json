@@ -7,7 +7,7 @@
     "configure": [
       {
         "title": "Heiti",
-        "description": "Heiti, sum verður víst í evninum og sum fyrsta yvirskrift.",
+        "description": "Heiti, sum verður víst í temanum og sum fyrsta yvirskrift.",
         "property": "title"
       },
       {
@@ -96,7 +96,7 @@
       },
       {
         "title": "Miðil",
-        "description": "Miðil, sum umboðar síðuna, nýttur í summum evnum og vísingum.",
+        "description": "Miðil, sum umboðar síðuna, nýttur í summum temum og vísingum.",
         "property": "image"
       },
       {
@@ -145,8 +145,8 @@
         "property": "entityType"
       },
       {
-        "title": "Síðuevni",
-        "description": "Nýt annað evni bert á hesi síðuni.",
+        "title": "Síðutema",
+        "description": "Nýt annað tema bert á hesi síðuni.",
         "property": "developerTheme"
       },
       {

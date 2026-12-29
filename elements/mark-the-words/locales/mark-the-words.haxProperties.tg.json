@@ -28,11 +28,11 @@
             "property": "label"
           },
           {
-            "title": "Посух, ҳангоми интихоб",
+            "title": "Бозхӯрд, ҳангоми интихоб",
             "property": "selectedFeedback"
           },
           {
-            "title": "Посух, ҳангоми интихоб нашудан",
+            "title": "Бозхӯрд, ҳангоми интихоб нашудан",
             "property": "unselectedFeedback"
           }
         ],

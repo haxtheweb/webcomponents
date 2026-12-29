@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Dades del negoci",
-    "description": "Horari, adreça, telèfon i enllaç de comandes d'un petit negoci. Posa'l una vegada al peu i es mostrarà a totes les pàgines."
+    "description": "Horari, adreça, telèfon i enllaç de comandes d'un petit negoci. Posa'l una vegada al peu de pàgina i es mostrarà a totes les pàgines."
   },
   "settings": {
     "configure": [

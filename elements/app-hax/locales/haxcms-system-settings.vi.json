@@ -113,7 +113,7 @@
   "deleteSkeletonNamed": "Xóa bộ mẫu {machineName}",
   "loadingThemeOptions": "Đang tải tùy chọn giao diện…",
   "preview": "Xem trước",
-  "theme": "Chủ đề",
+  "theme": "Giao diện",
   "noThemeOptions": "Không có tùy chọn giao diện nào được trả về.",
   "themePreviewAlt": "Xem trước giao diện {theme}",
   "noPreview": "Không có bản xem trước",

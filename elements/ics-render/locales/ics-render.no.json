@@ -1,5 +1,5 @@
 {
-  "event": "Hendelse",
+  "event": "Arrangement",
   "when": "Når",
   "where": "Hvor",
   "details": "Detaljer",
@@ -7,10 +7,10 @@
   "repeats": "Gjentas",
   "loadingCalendar": "Laster inn kalender",
   "calendarUnavailable": "Kalenderen er ikke tilgjengelig",
-  "noEvents": "Ingen hendelser i denne kalenderen",
-  "eventCalendar": "Hendelse · Kalender",
+  "noEvents": "Ingen arrangementer i denne kalenderen",
+  "eventCalendar": "Arrangement · Kalender",
   "downloadCalendar": "Last ned kalender (.ics)",
-  "oneEvent": "1 hendelse",
-  "eventCount": "Hendelser: {count}",
+  "oneEvent": "1 arrangement",
+  "eventCount": "Arrangementer: {count}",
   "timesInYourZone": "tider i din tidssone ({zone})"
 }

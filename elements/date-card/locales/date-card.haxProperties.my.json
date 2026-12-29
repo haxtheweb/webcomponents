@@ -23,12 +23,12 @@
       {
         "property": "title",
         "title": "ခေါင်းစဉ်",
-        "description": "အစီအစဉ်၏ အမည်။"
+        "description": "ပွဲ၏ အမည်။"
       },
       {
         "property": "location",
         "title": "တည်နေရာ",
-        "description": "အစီအစဉ်၏ တည်နေရာ။"
+        "description": "ပွဲ၏ တည်နေရာ။"
       },
       {
         "property": "startTime",

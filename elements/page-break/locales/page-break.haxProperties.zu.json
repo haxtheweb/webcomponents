@@ -7,7 +7,7 @@
     "configure": [
       {
         "title": "Isihloko",
-        "description": "Isihloko esiboniswa etimini nasesihlokweni sokuqala.",
+        "description": "Isihloko esiboniswa ethimini nasesihlokweni sokuqala.",
         "property": "title"
       },
       {
@@ -96,12 +96,12 @@
       },
       {
         "title": "Imidiya",
-        "description": "Imidiya emele ikhasi, esetshenziswa kwamanye amatimu nokubuka.",
+        "description": "Imidiya emele ikhasi, esetshenziswa kwamanye amathimu nokubuka.",
         "property": "image"
       },
       {
         "title": "Ukuhlela isibhengezo",
-        "description": "Ukuthi imidiya ihlala kanjani esibhengezweni setimu kusayizi ngamunye wesikrini, kumatimu ayibonisa njengesibhengezo.",
+        "description": "Ukuthi imidiya ihlala kanjani esibhengezweni sethimu kusayizi ngamunye wesikrini, kumathimu ayibonisa njengesibhengezo.",
         "property": "imageFraming"
       },
       {
@@ -145,8 +145,8 @@
         "property": "entityType"
       },
       {
-        "title": "Itimu yekhasi",
-        "description": "Dlula itimu yaleli khasi kuphela.",
+        "title": "Ithimu yekhasi",
+        "description": "Dlula ithimu yaleli khasi kuphela.",
         "property": "developerTheme"
       },
       {

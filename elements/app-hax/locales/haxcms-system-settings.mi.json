@@ -89,7 +89,7 @@
   "info": "Mōhiohio",
   "comingSoon": "Ākuanei",
   "systemSettings": "Tautuhinga pūnaha",
-  "systemSettingsDescription": "Ngā whakahaere taumata pūnaha mō te tūnga whakahaere, ngā Kete, ngā kaupapa, ngā paraka kua whakaaetia, ngā taunoa pāpāho, ngā taunoa whirihoranga me te waehere ritenga ā-ao.",
+  "systemSettingsDescription": "Ngā whakahaere taumata pūnaha mō te tūnga whakahaere, ngā Kete, ngā kaupapa āhua, ngā paraka kua whakaaetia, ngā taunoa pāpāho, ngā taunoa whirihoranga me te waehere ritenga ā-ao.",
   "loadingSkeletonOptions": "E uta ana i ngā kōwhiringa Kete…",
   "dragDropSkeleton": "Tōia, tukuna hoki tētahi kōnae JSON Kete hei tāpiri ki ngā Kete kaiwhakamahi.",
   "uploadEndpointUnavailable": "Kāore te pito tukuake i te wātea mō tēnei tuarongo.",
@@ -113,7 +113,7 @@
   "deleteSkeletonNamed": "Muku i te Kete {machineName}",
   "loadingThemeOptions": "E uta ana i ngā kōwhiringa kaupapa āhua…",
   "preview": "Arokite",
-  "theme": "Kaupapa",
+  "theme": "Kaupapa āhua",
   "noThemeOptions": "Kāore he kōwhiringa kaupapa āhua i whakahokia.",
   "themePreviewAlt": "Arokite o te kaupapa āhua {theme}",
   "noPreview": "Kāore he arokite",
@@ -200,7 +200,7 @@
   "expand": "Whakaroha",
   "expandMenu": "Whakarohaina te tahua",
   "filterSkeletons": "Tātarihia ngā Kete",
-  "filterThemes": "Tātarihia ngā āhua",
+  "filterThemes": "Tātarihia ngā kaupapa āhua",
   "hasUnsavedChanges": "He panonitanga kāore anō kia tiakina",
   "images": "Ngā whakaahua",
   "infoCount": "{count} mōhiohio",
@@ -237,7 +237,7 @@
   "stay": "Noho",
   "support": "Tautoko",
   "systemSettingsSections": "Ngā wāhanga tautuhinga pūnaha",
-  "themesIntro": "Ko ēhea āhua ka taea e te tangata te kōwhiri mō tētahi pae i tēnei tāutanga. Ka mau tonu ngā pae e whakamahi kē ana i tētahi āhua ka whakawetohia e koe.",
+  "themesIntro": "Ko ēhea āhua ka taea e te tangata te kōwhiri mō tētahi pae i tēnei tāutanga. Ka mau tonu ngā pae e whakamahi kē ana i tētahi kaupapa āhua ka whakawetohia e koe.",
   "turnedOff": "{name} kua weto",
   "turnedOn": "{name} kua kā",
   "unsavedChange": "1 panonitanga kāore anō kia tiakina",
@@ -254,5 +254,5 @@
   "pluginsIntro": "Ka tāpiri ngā mono i ngā āhuatanga ki HAXcms. Ki te whakakā koe i tētahi, ka kā hoki ngā mea e hiahiatia ana e ia; ka arotake koe i ia panoni i mua i tōna tiakitanga.",
   "suppliers": "Ngā kaiwhakarato",
   "suppliersDescription": "Tāuta mai i ngā kaiwhakarato whakawhirinaki",
-  "suppliersIntro": "Ngā wāhi whakawhirinaki hei tāuta i ngā mono, ngā Kete me ngā kaupapa, me ā rātou e tuku ana."
+  "suppliersIntro": "Ngā wāhi whakawhirinaki hei tāuta i ngā mono, ngā Kete me ngā kaupapa āhua, me ā rātou e tuku ana."
 }

@@ -22,15 +22,15 @@
   "iconDescription": "Lambang kanggo makili situs ing tema sing ndhukung",
   "unableToLoadAppearanceSettings": "Ora bisa ngemot setelan tampilan.",
   "appearance": "Tampilan",
-  "appearanceNote": "Atur téma, palet lan merek kanggo situs sampeyan.",
+  "appearanceNote": "Atur tema, palet lan merek kanggo situs sampeyan.",
   "noAppearanceSettings": "Ora ana setelan tampilan sing kasedhiya.",
   "themePreview": "Pratinjau Tema",
   "save": "Simpen",
   "accentNone": "Ora ana",
   "changed": "diowahi",
   "themeSettings": "Setelan {name}",
-  "themeSettingsUnnamed": "Setelan téma",
-  "themeSettingsDescription": "Pilihan sing ditawakaké téma iki. Saben téma nyimpen dhéwé, dadi ganti téma lan bali tetep njaga pilihané.",
-  "themeSettingsNotSaved": "Setelan téma ora disimpen: {message}",
-  "paletteColorsDescription": "Werna sing dianggo kabèh téma"
+  "themeSettingsUnnamed": "Setelan tema",
+  "themeSettingsDescription": "Pilihan sing ditawakaké tema iki. Saben tema nyimpen dhéwé, dadi ganti tema lan bali tetep njaga pilihané.",
+  "themeSettingsNotSaved": "Setelan tema ora disimpen: {message}",
+  "paletteColorsDescription": "Werna sing dianggo kabèh tema"
 }

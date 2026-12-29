@@ -21,7 +21,7 @@
       },
       {
         "title": "Empujones",
-        "description": "Comentarios que se muestran para un rango de respuestas. Se usa el primer rango que coincida.",
+        "description": "Retroalimentación que se muestra para un rango de respuestas. Se usa el primer rango que coincida.",
         "properties": [
           {
             "title": "Valor mínimo",
@@ -35,7 +35,7 @@
           },
           {
             "title": "Recordatorio",
-            "description": "Comentario o sugerencia que se muestra al estudiante.",
+            "description": "Retroalimentación o sugerencia que se muestra al estudiante.",
             "property": "nudge"
           },
           {
