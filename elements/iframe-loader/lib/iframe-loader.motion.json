@@ -164,8 +164,8 @@
           "desc": "Width of the embedded page."
         },
         {
-          "name": "allow-forms",
-          "desc": "Let the embedded page submit fo…"
+          "name": "version",
+          "desc": "Lab version"
         }
       ],
       "active": [
@@ -214,7 +214,7 @@
       "y": 368,
       "c": "code",
       "in": 12.4,
-      "s": "allow-forms=\"false\""
+      "s": "version=\"1.2.0\""
     },
     {
       "type": "text",
@@ -334,8 +334,8 @@
       "py": 518,
       "ex": 796,
       "ey": 570,
-      "label": "allow-forms",
-      "sub": "on or off",
+      "label": "version",
+      "sub": "\"1.2.0\"",
       "dir": 1,
       "in": 12.6,
       "out": 14.600000000000001
@@ -357,8 +357,8 @@
     {
       "t": 10,
       "out": 14.6,
-      "title": "Set width and allow forms",
-      "text": "Width of the embedded page. Let the embedded page submit forms."
+      "title": "Set width and lab version",
+      "text": "Width of the embedded page. Keep the lab at one version, such as 1.2.0."
     },
     {
       "t": 14.8,
@@ -372,7 +372,7 @@
     "line": "Embed external web content in an iframe.",
     "code": "<iframe-loader></iframe-loader>"
   },
-  "surfaceHash": "e6f3da75d1f2",
+  "surfaceHash": "090ea62c2573",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

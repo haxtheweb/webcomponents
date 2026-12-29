@@ -38,7 +38,7 @@
         },
         {
           "name": "hide-transcript",
-          "desc": "Turn the transcript off"
+          "desc": "Start with it hidden"
         }
       ],
       "active": [
@@ -222,7 +222,7 @@
       "t": 14.4,
       "out": 17.4,
       "title": "Tune the layout",
-      "text": "sticky-corner docks the player; hide-transcript removes the panel."
+      "text": "sticky-corner docks the player; hide-transcript starts with the panel hidden."
     }
   ],
   "end": {
@@ -232,7 +232,7 @@
   },
   "version": 1,
   "tag": "video-player",
-  "surfaceHash": "e796fecd60f2",
+  "surfaceHash": "3c1c0915bea3",
   "review": {
     "status": "draft",
     "notes": "Hand-written walkthrough. Needs human review before it is marked approved."

@@ -26,7 +26,7 @@
     },
     {
       "type": "text",
-      "s": "Image Blockquote",
+      "s": "Testimonial",
       "x": 104,
       "y": 251,
       "c": "rn",
@@ -118,7 +118,7 @@
       "in": 3.4000000000000004,
       "states": [
         [2.6, "— Coffee drinker"],
-        [7.4, "— bto-pro"]
+        [5, "— bto-pro"]
       ]
     },
     {
@@ -132,10 +132,6 @@
       "in": 4.6,
       "rows": [
         {
-          "name": "image",
-          "desc": "Add an image to the testimonial."
-        },
-        {
           "name": "name",
           "desc": "Full Name"
         },
@@ -144,8 +140,12 @@
           "desc": "Position or Job Title"
         },
         {
-          "name": "content",
-          "desc": "Quote"
+          "name": "image",
+          "desc": "Add an image to the testimonial."
+        },
+        {
+          "name": "rating",
+          "desc": "Stars"
         }
       ],
       "active": [
@@ -170,7 +170,7 @@
       "y": 272,
       "c": "code",
       "in": 5,
-      "s": "image=\"https://cdn.hax.cloud/…\""
+      "s": "name=\"bto-pro\""
     },
     {
       "type": "text",
@@ -178,7 +178,7 @@
       "y": 304,
       "c": "code",
       "in": 7.4,
-      "s": "name=\"bto-pro\""
+      "s": "position=\"Coffee drinker\""
     },
     {
       "type": "text",
@@ -186,7 +186,15 @@
       "y": 336,
       "c": "code",
       "in": 10,
-      "s": "position=\"Coffee drinker\""
+      "s": "image=\"https://cdn.hax.cloud/c…\""
+    },
+    {
+      "type": "text",
+      "x": 1022,
+      "y": 368,
+      "c": "code",
+      "in": 12.4,
+      "s": "rating=\"3\""
     },
     {
       "type": "text",
@@ -216,21 +224,20 @@
             "y": 368
           },
           0.4
+        ],
+        [
+          12.4,
+          {
+            "y": 400
+          },
+          0.4
         ]
       ]
     },
     {
       "type": "text",
-      "x": 1022,
-      "y": 400,
-      "c": "code",
-      "in": 12.4,
-      "s": "<p>I at times, enjoy…</p>"
-    },
-    {
-      "type": "text",
       "x": 1000,
-      "y": 336,
+      "y": 304,
       "c": "code",
       "in": 2.9,
       "s": "</person-testimonial>",
@@ -238,19 +245,26 @@
         [
           5,
           {
-            "y": 368
+            "y": 336
           },
           0.4
         ],
         [
           7.4,
           {
-            "y": 400
+            "y": 368
           },
           0.4
         ],
         [
           10,
+          {
+            "y": 400
+          },
+          0.4
+        ],
+        [
+          12.4,
           {
             "y": 432
           },
@@ -264,8 +278,8 @@
       "py": 428,
       "ex": 616,
       "ey": 480,
-      "label": "image",
-      "sub": "upload or link",
+      "label": "name",
+      "sub": "\"bto-pro\"",
       "dir": 1,
       "in": 5.2,
       "out": 7.2
@@ -276,8 +290,8 @@
       "py": 428,
       "ex": 796,
       "ey": 480,
-      "label": "name",
-      "sub": "\"bto-pro\"",
+      "label": "position",
+      "sub": "\"Coffee drinker\"",
       "dir": 1,
       "in": 7.6000000000000005,
       "out": 9.600000000000001
@@ -288,8 +302,8 @@
       "py": 428,
       "ex": 616,
       "ey": 480,
-      "label": "position",
-      "sub": "\"Coffee drinker\"",
+      "label": "image",
+      "sub": "upload or link",
       "dir": 1,
       "in": 10.2,
       "out": 12.2
@@ -300,8 +314,8 @@
       "py": 428,
       "ex": 796,
       "ey": 480,
-      "label": "content",
-      "sub": "\"Quote\"",
+      "label": "rating",
+      "sub": "a number",
       "dir": 1,
       "in": 12.6,
       "out": 14.600000000000001
@@ -311,20 +325,20 @@
     {
       "t": 0.3,
       "out": 4.6,
-      "title": "Add Image Blockquote",
-      "text": "Find Image Blockquote in the HAX blocks menu and drop it on the page."
+      "title": "Add Testimonial",
+      "text": "Find Testimonial in the HAX blocks menu and drop it on the page."
     },
     {
       "t": 4.8,
       "out": 9.8,
-      "title": "Set image and full name",
-      "text": "Add an image to the testimonial. Name of the person giving the testimonial."
+      "title": "Set full name",
+      "text": "Name of the person giving the testimonial. Position or job title of the person."
     },
     {
       "t": 10,
       "out": 14.6,
-      "title": "Set position or job title",
-      "text": "Position or job title of the person. Quote from the testimonial author."
+      "title": "Set image and stars",
+      "text": "Add an image to the testimonial. Stars the person gave, from 1 to 5."
     },
     {
       "t": 14.8,
@@ -338,7 +352,7 @@
     "line": "Stylized quote with an optional image.",
     "code": "<person-testimonial></person-testimonial>"
   },
-  "surfaceHash": "b404dacc55a4",
+  "surfaceHash": "7bf01405cb62",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

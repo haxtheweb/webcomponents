@@ -191,7 +191,7 @@
       "y": 272,
       "c": "code",
       "in": 5,
-      "s": "source=\"photo.jpg\""
+      "s": "source=\"file.h5p\""
     },
     {
       "type": "text",
@@ -265,7 +265,7 @@
     "line": "Plays H5P interactive content from an uploaded .h5p file, w…",
     "code": "<h5p-element>"
   },
-  "surfaceHash": "222878a53b6d",
+  "surfaceHash": "5acc507ee883",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",
