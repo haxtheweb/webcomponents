@@ -3,7 +3,7 @@
 <!-- GENERATED FILE: do not edit by hand. Run `yarn run elements-readme` -->
 <!-- Descriptions come from each element's package.json; edit them there. -->
 
-Every element in this monorepo (262 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
+Every element in this monorepo (267 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
 
 | Element | Description | Package | Demo |
 | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ Every element in this monorepo (262 packages). Browse them live with `yarn galle
 | [bootstrap-theme](./bootstrap-theme/) | Bootstrap 5 theme for HAXcms, built on the DDD-capable Bootstrap design system bridge | `@haxtheweb/bootstrap-theme` | [demo](./bootstrap-theme/demo/) |
 | [branching-scenario](./branching-scenario/) | A story where each choice leads to a different scene and ending | `@haxtheweb/branching-scenario` | [demo](./branching-scenario/demo/) |
 | [bullet-check-list](./bullet-check-list/) | Bulleted or numbered list of checkboxes whose state is remembered on this machine | `@haxtheweb/bullet-check-list` | [demo](./bullet-check-list/demo/) |
+| [business-details](./business-details/) | Hours, address, phone and price lists for a small business site, kept in one place. | `@haxtheweb/business-details` | [demo](./business-details/demo/) |
 | [carbon-theme](./carbon-theme/) | IBM Carbon theme for HAXcms, built on the DDD-capable Carbon design system bridge | `@haxtheweb/carbon-theme` | [demo](./carbon-theme/demo/) |
 | [career-timeline](./career-timeline/) | Webcomponent career-timeline following hax / open-wc recommendations | `@haxtheweb/career-timeline` | [demo](./career-timeline/demo/) |
 | [chamfer-theme](./chamfer-theme/) | Fixed-width HAXcms theme with a left navigation column and a chamfered top-left corner on the body area. | `@haxtheweb/chamfer-theme` | [demo](./chamfer-theme/demo/) |
@@ -128,6 +129,7 @@ Every element in this monorepo (262 packages). Browse them live with `yarn galle
 | [link-card-theme](./link-card-theme/) | HAXcms link-card theme for single-page personal profile and menu-link hubs | `@haxtheweb/link-card-theme` | [demo](./link-card-theme/demo/) |
 | [linkedin-embed](./linkedin-embed/) | Link to a LinkedIn profile (LinkedIn no longer serves embeddable profile badges) | `@haxtheweb/linkedin-embed` | [demo](./linkedin-embed/demo/) |
 | [lorem-data](./lorem-data/) | Generates placeholder text, images and data for demos and testing | `@haxtheweb/lorem-data` | [demo](./lorem-data/demo/) |
+| [loud-theme](./loud-theme/) | Loud: a HAXcms theme with its own design system. Neobrutalism: thick black outlines, hard shadows and flat bright color. | `@haxtheweb/loud-theme` | [demo](./loud-theme/demo/) |
 | [lrn-math](./lrn-math/) | MathJAX element with HAX capabilities baked in | `@haxtheweb/lrn-math` | [demo](./lrn-math/demo/) |
 | [lrn-table](./lrn-table/) | Accessibly render a HTML table from a csv file | `@haxtheweb/lrn-table` | [demo](./lrn-table/demo/) |
 | [lrn-vocab](./lrn-vocab/) | A simple vocabulary term highlighted with pop up for more details | `@haxtheweb/lrn-vocab` | [demo](./lrn-vocab/demo/) |
@@ -138,6 +140,7 @@ Every element in this monorepo (262 packages). Browse them live with `yarn galle
 | [lrs-elements](./lrs-elements/) | elements for interfacing with learning record stores | `@haxtheweb/lrs-elements` | [demo](./lrs-elements/demo/) |
 | [lti-launch](./lti-launch/) | A block that opens an external learning tool, as a plain link or an LTI 1.3 login request | `@haxtheweb/lti-launch` | [demo](./lti-launch/demo/) |
 | [lunr-search](./lunr-search/) | LunrJS search element | `@haxtheweb/lunr-search` | [demo](./lunr-search/demo/) |
+| [main-street-theme](./main-street-theme/) | Main Street: a HAXcms theme for a shop people walk into. A painted sign, a striped awning and an open or closed sign on the door. | `@haxtheweb/main-street-theme` | [demo](./main-street-theme/demo/) |
 | [map-menu](./map-menu/) | Hierarchical navigation menu built from a site outline | `@haxtheweb/map-menu` | [demo](./map-menu/demo/) |
 | [mark-the-words](./mark-the-words/) | Mark desired words in a sentence | `@haxtheweb/mark-the-words` | [demo](./mark-the-words/demo/) |
 | [matching-question](./matching-question/) | Match concepts question type | `@haxtheweb/matching-question` | [demo](./matching-question/demo/) |
@@ -168,11 +171,12 @@ Every element in this monorepo (262 packages). Browse them live with `yarn galle
 | [page-flag](./page-flag/) | visual flag for notes about a piece of content | `@haxtheweb/page-flag` | [demo](./page-flag/demo/) |
 | [page-section](./page-section/) | A well designed section of a page with many options for marketing purposes | `@haxtheweb/page-section` | [demo](./page-section/demo/) |
 | [paper-input-flagged](./paper-input-flagged/) | Text input that flags and gives feedback on what the user enters, such as alt text quality | `@haxtheweb/paper-input-flagged` | [demo](./paper-input-flagged/demo/) |
-| [papermod-theme](./papermod-theme/) | PaperMod and eleven more HAXcms themes paying homage to popular Hugo, Jekyll and Astro themes: single column and sidebar layouts from DDD tokens | `@haxtheweb/papermod-theme` | [demo](./papermod-theme/demo/) |
+| [papermod-theme](./papermod-theme/) | PaperMod and eighteen more HAXcms themes paying homage to popular open source themes: single column, sidebar, photo wall, news, board, slide and linked note layouts from DDD tokens | `@haxtheweb/papermod-theme` | [demo](./papermod-theme/demo/) |
 | [parallax-image](./parallax-image/) | Image with a parallax scrolling effect and title overlay | `@haxtheweb/parallax-image` | [demo](./parallax-image/demo/) |
 | [patternfly-theme](./patternfly-theme/) | PatternFly 6 theme for HAXcms, built on the DDD-capable PatternFly design system bridge | `@haxtheweb/patternfly-theme` | [demo](./patternfly-theme/demo/) |
 | [pdf-browser-viewer](./pdf-browser-viewer/) | Embeds a PDF using the browser's built-in viewer | `@haxtheweb/pdf-browser-viewer` | [demo](./pdf-browser-viewer/demo/) |
 | [person-testimonial](./person-testimonial/) | Quote / testimonial card with a person's photo, name and title | `@haxtheweb/person-testimonial` | [demo](./person-testimonial/demo/) |
+| [pixel-theme](./pixel-theme/) | Pixel: a HAXcms theme with its own design system. A homage to 8-bit consoles: pixel outlines, dialog boxes and a game menu. | `@haxtheweb/pixel-theme` | [demo](./pixel-theme/demo/) |
 | [place-holder](./place-holder/) | Drop target placeholder for media that has not been added yet | `@haxtheweb/place-holder` | [demo](./place-holder/demo/) |
 | [play-list](./play-list/) | scrollable component that accepts lightDom or data driven lists and generates a content player | `@haxtheweb/play-list` | [demo](./play-list/demo/) |
 | [pocket-theme](./pocket-theme/) | Phone-first app theme for HAXcms: bottom navigation, swipeable sections, numbered stops and one playlist of every audio file on the site | `@haxtheweb/pocket-theme` | [demo](./pocket-theme/demo/) |
@@ -228,6 +232,7 @@ Every element in this monorepo (262 packages). Browse them live with `yarn galle
 | [simple-toast](./simple-toast/) | A singular toast / message for conistency | `@haxtheweb/simple-toast` | [demo](./simple-toast/demo/) |
 | [simple-toolbar](./simple-toolbar/) | a customizable toolbar | `@haxtheweb/simple-toolbar` | [demo](./simple-toolbar/demo/) |
 | [simple-tooltip](./simple-tooltip/) | a simple tooltip forked with the same api | `@haxtheweb/simple-tooltip` | [demo](./simple-tooltip/demo/) |
+| [sketchbook-theme](./sketchbook-theme/) | Sketchbook: a HAXcms theme with its own design system. A notebook page: uneven hand-drawn outlines, pencil gray and paper. | `@haxtheweb/sketchbook-theme` | [demo](./sketchbook-theme/demo/) |
 | [slide-deck](./slide-deck/) | Present an imported PowerPoint deck slide by slide, with speaker notes | `@haxtheweb/slide-deck` | [demo](./slide-deck/demo/) |
 | [social-share-link](./social-share-link/) | a link to share content on social | `@haxtheweb/social-share-link` | [demo](./social-share-link/demo/) |
 | [sorting-question](./sorting-question/) | sorting questions to be in the right order when they are randomized. | `@haxtheweb/sorting-question` | [demo](./sorting-question/demo/) |

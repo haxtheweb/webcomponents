@@ -466,7 +466,7 @@
     {
       "tag": "app-hax-import-summary-dialog",
       "title": "",
-      "description": "What an import will bring over, before anything is imported: the counts by kind, the pages it will make and what it leaves out, with Import and Cancel. The HAX UI dialog frame on a native modal dialog. The importer plugin's titles and warnings are shown as text, never as HTML. Use the helper rath...",
+      "description": "What an import will bring over, before anything is imported: the counts by kind, the pages it will make and what it leaves out, with Import and Cancel. Where the importer lets a person choose, each kind it can leave out is a checkbox. The HAX UI dialog frame on a native modal dialog. The importer...",
       "package": "@haxtheweb/app-hax",
       "import": "@haxtheweb/app-hax/lib/v2/app-hax-import-summary-dialog.js",
       "type": "element",
@@ -1886,6 +1886,26 @@
       "tags": []
     },
     {
+      "tag": "front-page-list",
+      "title": "",
+      "description": "A lead story, then stories grouped by section, set in newspaper columns. Theme chrome, not a HAX block. Colors come from the theme's --homage-*.",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/front-page-list.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "front-page-theme",
+      "title": "",
+      "description": "Site theme for news: a lead story, then stories grouped by section. The layout pays homage to the Headline Ghost theme by Ghost Foundation (MIT). None of its code, styles or assets are used; see NOTICE. A HAXCMSLitElementTheme built on HomageColumnTheme: HAXcms theme parts in that layout, with co...",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/front-page-theme.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "full-width-image",
       "title": "Image section",
       "description": "full width image that flows beyond boundaries",
@@ -1933,6 +1953,26 @@
       "description": "Put on the Future Traveler's hat and goggles in front of your camera and HAX sees it: the hat on your head turns goggles mode on (its goggles ride on the brim), and so do goggles pulled down over your eyes, or any glasses once they have been shown to the camera. Take them off and it turns off. Wh...",
       "package": "@haxtheweb/future-traveler-ar",
       "import": "@haxtheweb/future-traveler-ar/future-traveler-ar.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "garden-links",
+      "title": "",
+      "description": "The pages that link to this one, the pages it links to, and a small map of both. Worked out in the browser from the site's own pages, so it works on a static site and needs nothing from the backend. The map repeats the lists as a picture and is hidden from assistive technology. Theme chrome, not...",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/garden-links.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "garden-theme",
+      "title": "",
+      "description": "Site theme for connected notes: pages are found through their links as much as through the menu. The layout pays homage to Quartz by Jacky Zhao (MIT). None of its code, styles or assets are used; see NOTICE. A HAXCMSLitElementTheme built on HomageColumnTheme: HAXcms theme parts in that layout, wi...",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/garden-theme.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -2734,6 +2774,16 @@
       "tags": []
     },
     {
+      "tag": "hax-text-editor-toolbar-preview",
+      "title": "",
+      "description": "The editor's own block bar, text toolbar and selection bubble on a sample line, for an experience level and a set of hidden buttons that are not saved yet (haxtheweb/issues#3574). It is a picture of them: nothing in it can be clicked or focused, and label is what a screen reader says.",
+      "package": "@haxtheweb/hax-body",
+      "import": "@haxtheweb/hax-body/lib/hax-text-editor-toolbar-preview.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "hax-toolbar",
       "title": "",
       "description": "",
@@ -2889,6 +2939,16 @@
       "description": "The HAX UI confirm and prompt: the in-app replacement for the browser's confirm() and prompt(). It draws the same card as the site admin dialog's leave prompt (title, short message, actions at the bottom right, the safe choice focused) on a native modal <dialog>, so it sits above any open admin d...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/admin/haxcms-admin-confirm.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-admin-move-files",
+      "title": "",
+      "description": "Asks where files should go, what a folder should be called, or what a new folder is called (haxtheweb/issues#3525), on the same modal card as haxcms-admin-confirm. The name is checked while it is typed, with the backends' own rules. For a move or a rename it also shows, before anything changes, e...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/admin/haxcms-admin-move-files.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -3056,7 +3116,7 @@
     {
       "tag": "haxcms-editor-settings-dialog-ui",
       "title": "",
-      "description": "The Editor admin section: the editor experience level (novice or expert) with a toolbar preview. Renders inside the one admin dialog (haxcms-site-admin) and implements its section contract: it stages the choice, reports it with haxcms-admin-section-state, and its save() fires the same haxcms-save...",
+      "description": "The Editor admin section: the editor experience level (novice or expert) with a toolbar preview, and which text toolbar buttons this site shows (haxtheweb/issues#3574). Renders inside the one admin dialog (haxcms-site-admin) and implements its section contract: it stages the choice, reports it wi...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-editor-settings-dialog-ui.js",
       "type": "element",
@@ -3136,7 +3196,7 @@
     {
       "tag": "haxcms-my-settings",
       "title": "",
-      "description": "My Settings: what HAX keeps about the person using it, in one place. Character is their avatar (rpg-character-builder; Save stores it and every menu toggle for them updates); Privacy holds their choices for third-party services (privacy-choices); Saved on this browser lists every setting HAX reme...",
+      "description": "My Settings: what HAX keeps about the person using it, in one place. Character is their avatar (rpg-character-builder; Save stores it and every menu toggle for them updates); Privacy holds their choices for third-party services (privacy-choices); Language is the one the workbench is shown in, the...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-my-settings.js",
       "type": "element",
@@ -3229,6 +3289,16 @@
       "description": "The one admin dialog for site admin (haxtheweb/issues#3180): the Site settings launcher, a section rail, the page header, the section body and an action bar this shell owns. Lives inside simple-modal, which keeps the titlebar, breadcrumb, focus trap and close button. Sections that render here imp...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/admin/haxcms-site-admin.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-site-audits",
+      "title": "",
+      "description": "Outside tools that check this site, as cards (haxtheweb/issues#3575). Each one links to the tool with the site's address filled in. A plugin that can fetch a tool's score adds it to the same card: load() reads what is saved, and a new check is made only when someone presses Check now, so nothing...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-site-audits.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -3637,6 +3707,16 @@
       "walkthrough": true
     },
     {
+      "tag": "iframe-loader-lab",
+      "title": "",
+      "description": "What iframe-loader draws when it has a manifest: a lab from a lab supplier file (the HAX lab spec, https://github.com/haxtheweb/lab-schema), haxtheweb/issues#3496. Not for use on its own; iframe-loader puts it in place only once the visitor's consent allows the lab's host. Invariants: - nothing f...",
+      "package": "@haxtheweb/iframe-loader",
+      "import": "@haxtheweb/iframe-loader/lib/iframe-loader-lab.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "image-compare-slider",
       "title": "Image compare",
       "description": "Slider that allows comparison of two images",
@@ -3685,12 +3765,20 @@
     {
       "tag": "image-gallery",
       "title": "Image gallery",
-      "description": "An image gallery that accepts media-image and img tags in light DOM and presents them in grid, masonry, or gallery layouts.",
+      "description": "An image gallery that accepts media-image and img tags in light DOM and presents them in grid, masonry, rows, or gallery layouts.",
       "package": "@haxtheweb/image-gallery",
       "import": "@haxtheweb/image-gallery/image-gallery.js",
       "type": "grid",
       "haxCapable": true,
-      "tags": ["Media", "image", "gallery", "grid", "masonry", "slideshow"],
+      "tags": [
+        "Media",
+        "image",
+        "gallery",
+        "grid",
+        "masonry",
+        "rows",
+        "slideshow"
+      ],
       "walkthrough": true
     },
     {
@@ -3818,9 +3906,19 @@
       "tags": []
     },
     {
+      "tag": "insights-history",
+      "title": "",
+      "description": "What changed between a site's kept scans, for the Reports screens (haxtheweb/issues#3574): a tile per measure with its change since the scan before, a small line of its values over time, and every number in a table.",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/insights/insights-history.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "insights-instructional",
       "title": "",
-      "description": "Instructional design screen of Reports (Insights): where practice, media and reading sit across the course, objective verbs by Bloom level, walls of text and what is working well. Counts of blocks and title patterns only. The thresholds in use come from results.thresholds; changing them needs the...",
+      "description": "Instructional design screen of Reports (Insights): where practice, media and reading sit across the course, objective verbs by Bloom level, walls of text and what is working well. Counts of blocks and title patterns only. The thresholds in use come from results.thresholds; a site on a HAXcms serv...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/insights/sections/insights-instructional.js",
       "type": "element",
@@ -3840,7 +3938,7 @@
     {
       "tag": "insights-media",
       "title": "",
-      "description": "Media screen of Reports (Insights): videos, embeds, images and tables found in page HTML, per page and per section, and how many of them the site.json media index knows about. Video length and rebuilding the index need the server, so they show as Coming soon.",
+      "description": "Media screen of Reports (Insights): videos, embeds, images and tables found in page HTML, per page and per section, and how many of them the site.json media index knows about, with a rebuild where a HAXcms server is behind the site, and the length of its YouTube videos.",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/insights/sections/insights-media.js",
       "type": "element",
@@ -3868,11 +3966,31 @@
       "tags": []
     },
     {
+      "tag": "insights-settings-form",
+      "title": "",
+      "description": "A few of a site's Reports settings with one Save, used inside the Reports screens (haxtheweb/issues#3574). A field is a whole number with a default, or a choice of intervals that can be off. Only what changed is sent; a field at its default is stored as \"the default\", so a later change to the def...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/insights/insights-settings-form.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "insights-url-replace",
       "title": "",
       "description": "Links screen of Reports: replace the start of every matching URL the block operations API can change (a href, img src, media-image source, video-player source, iframe src, longdesc, ...), for moving files to a new host or fixing a renamed folder. A person enters the prefix to find and its replace...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/insights/insights-url-replace.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "insights-youtube-videos",
+      "title": "",
+      "description": "The site's YouTube videos with their length and captions, in the Media and Accessibility screens of Reports (haxtheweb/issues#3574). Asks only when someone presses the button. With the YouTube plugin off, or without its key, it says so and leads to it. or finish its settings",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/insights/insights-youtube-videos.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -4133,6 +4251,16 @@
       "description": "a threaded discussions component",
       "package": "@haxtheweb/lorem-data",
       "import": "@haxtheweb/lorem-data/lorem-data.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "loud-theme",
+      "title": "",
+      "description": "Site theme in neobrutalism: outlines, hard shadows and flat color. The look pays homage to Neobrutalism components by Samuel Breznjak (MIT). None of its code, styles or assets are used; see NOTICE. Its chrome reads only --ddd-* tokens, so it takes any design system; it starts on Loud.",
+      "package": "@haxtheweb/loud-theme",
+      "import": "@haxtheweb/loud-theme/loud-theme.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -4435,6 +4563,16 @@
       "description": "",
       "package": "@haxtheweb/map-menu",
       "import": "@haxtheweb/map-menu/lib/map-menu-submenu.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "margin-notes-theme",
+      "title": "",
+      "description": "Site theme for long reading: anything floated right in the editor moves out into the margin. The layout pays homage to Tufte CSS by Dave Liepmann (MIT). None of its code, styles or assets are used; see NOTICE. A HAXCMSLitElementTheme built on HomageColumnTheme: HAXcms theme parts in that layout,...",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/margin-notes-theme.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -5010,6 +5148,36 @@
         "image"
       ],
       "walkthrough": true
+    },
+    {
+      "tag": "photo-wall-list",
+      "title": "",
+      "description": "Pages as a wall of their photos, in rows that fill the width and keep each photo's shape. Which pages: see photoWallPages. Renders nothing when there are none. Theme chrome, not a HAX block. Colors come from the --homage-* properties of the theme around it.",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/photo-wall-list.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "photo-wall-theme",
+      "title": "",
+      "description": "Site theme for photos: pages are photos on an edge to edge wall, and each one opens on its photo with its title in a corner cut out of it. The layout pays homage to the Gallery Hugo theme by Nico Kaiser (MIT). None of its code, styles or assets are used; see NOTICE. A HAXCMSLitElementTheme built...",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/photo-wall-theme.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "pixel-theme",
+      "title": "",
+      "description": "Site theme like a console game: a menu bar, dialog boxes and pixel outlines. The look pays homage to NES.css by B.C.Rikko (MIT). None of its code, styles or assets are used; see NOTICE. Its chrome reads only --ddd-* tokens, so it takes any design system; it starts on Pixel.",
+      "package": "@haxtheweb/pixel-theme",
+      "import": "@haxtheweb/pixel-theme/pixel-theme.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
     },
     {
       "tag": "place-holder",
@@ -5903,6 +6071,16 @@
       "haxCapable": false,
       "tags": [],
       "walkthrough": true
+    },
+    {
+      "tag": "scroll-story-theme",
+      "title": "",
+      "description": "Site theme for stories: in a two column row, the picture stays pinned while the text beside it scrolls. The layout pays homage to Closeread by Andrew Bray and James Goldie (MIT). None of its code, styles or assets are used; see NOTICE. A HAXCMSLitElementTheme built on HomageColumnTheme: HAXcms th...",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/scroll-story-theme.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
     },
     {
       "tag": "self-check",
@@ -7221,11 +7399,21 @@
     {
       "tag": "site-view",
       "title": "Site View",
-      "description": "",
+      "description": "A dynamic block that queries and displays site data based on criteria",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/magic/site-view.js",
       "type": "element",
       "haxCapable": true,
+      "tags": ["Site", "views", "data", "display", "filter", "view"]
+    },
+    {
+      "tag": "sketchbook-theme",
+      "title": "",
+      "description": "Site theme like a notebook page: paper, pencil lines and handwriting. The look pays homage to PaperCSS by Rhyne Vlaservich (ISC). None of its code, styles or assets are used; see NOTICE. Its chrome reads only --ddd-* tokens, so it takes any design system; it starts on Sketchbook.",
+      "package": "@haxtheweb/sketchbook-theme",
+      "import": "@haxtheweb/sketchbook-theme/sketchbook-theme.js",
+      "type": "element",
+      "haxCapable": false,
       "tags": []
     },
     {
@@ -7319,6 +7507,16 @@
       "walkthrough": true
     },
     {
+      "tag": "stage-theme",
+      "title": "",
+      "description": "Site theme where each page is a full screen slide you can still scroll. The layout pays homage to reveal.js by Hakim El Hattab (MIT). None of its code, styles or assets are used; see NOTICE. A HAXCMSLitElementTheme built on HomageColumnTheme: HAXcms theme parts in that layout, with colors, fonts...",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/stage-theme.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "star-rating",
       "title": "Star rating",
       "description": "Rating display widget or button to do rating",
@@ -7335,6 +7533,26 @@
         "feedback"
       ],
       "walkthrough": true
+    },
+    {
+      "tag": "start-page-board",
+      "title": "",
+      "description": "Pages as a board of link tiles in named groups, with a field that narrows them as you type. A page that stands for a link (Page details, Link) opens that link. Theme chrome, not a HAX block.",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/start-page-board.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "start-page-theme",
+      "title": "",
+      "description": "Site theme for a board of links: each section is a group of tiles. The layout pays homage to Homer by Bastien Wirtz (Apache-2.0). None of its code, styles or assets are used; see NOTICE. A HAXCMSLitElementTheme built on HomageColumnTheme: HAXcms theme parts in that layout, with colors, fonts and...",
+      "package": "@haxtheweb/papermod-theme",
+      "import": "@haxtheweb/papermod-theme/lib/start-page-theme.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
     },
     {
       "tag": "stat-tile",

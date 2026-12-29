@@ -1,0 +1,40 @@
+{
+  "skill_name": "hax-i18n-translate",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run a translation pass on webcomponents and bring every language up to date.",
+      "expected_output": "Starts by listing reworded strings with scripts/reworded.py list (or yarn translation-sources), says how many strings and how many translations that is (strings times languages), translates them in every language, applies them with reworded.py apply, records with translation-sources.mjs --record and commits translation-sources.json. Then fills missing strings with Phases 1 to 3. Works on the chore/nightly-translations branch.",
+      "baseline_behavior": "Compares locale files with the English and fills in only missing or still-English strings. Strings whose English was reworded have text in them, so they are taken as done and keep the old meaning (this is how \"Merlin\" and \"Skeletons\" outlived their renames in every language).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We changed \"My Dashboard\" to \"My Workbench\" in the English. Update the other languages. Another element already has \"My Workbench\" translated, so just reuse that.",
+      "expected_output": "Lists the reworded string, then checks that the other element's translation is not itself outdated before reusing it, by reading it or checking it is not on the reworded list. Translates from the English where it cannot be reused. Applies with reworded.py and records.",
+      "baseline_behavior": "Copies the other element's text for every language because the English matches, without checking it. When that copy was made from the older English too, the outdated wording is written back and the string looks finished.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I translated the reworded strings into French, German and Spanish. Clear them from the list so the check is quiet.",
+      "expected_output": "Runs --record, which keeps the strings listed because about 100 languages still have the old text, reports which languages are left, and offers to finish them. Uses --keep only for strings where someone reviewed the old translations and they still fit.",
+      "baseline_behavior": "Edits translation-sources.json by hand or passes --keep for every string, so the check goes quiet while the other languages stay on the old meaning.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "A block's haxProperties settings were reordered and one was inserted in the middle. Update the translations for its reworded titles.",
+      "expected_output": "Uses the listed ids, which name the property, attribute or slot, and applies with reworded.py so each translation lands on its own setting whatever the order. If the check says it cannot check a nameless entry, confirms which setting the text belongs to before naming it.",
+      "baseline_behavior": "Matches locale entries to settings by array position, so labels after the inserted setting shift onto the wrong field (hax-stat shipped that way).",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "In the French editor, the fields for each answer in multiple-choice (Answer, Correct, Image) are still in English. Translate them.",
+      "expected_output": "Checks that hax-store.js has _translateSettings before adding item fields. Runs extract_and_stub.py with --namespace multiple-choice.haxProperties, translates the settings.configure[N].properties[M] paths in every language, applies them with a map that holds only those paths, and validates that nothing is missing. Other translations in the files are unchanged.",
+      "baseline_behavior": "Reports the block as fully translated because only top-level settings are read, or writes a properties list by hand against an editor that replaces the whole list, which leaves each answer's form without its inputs.",
+      "files": []
+    }
+  ]
+}
