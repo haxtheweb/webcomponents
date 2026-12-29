@@ -4,8 +4,8 @@
   "sidebarSecond": "Երկրորդ կողային վահանակ",
   "contentTop": "Բովանդակությունից վերև",
   "contentBottom": "Բովանդակությունից ներքև",
-  "footerPrimary": "Ստորագիր",
-  "footerSecondary": "Երկրորդ ստորագիր",
+  "footerPrimary": "Էջատակ",
+  "footerSecondary": "Երկրորդ էջատակ",
   "editRegion": "Խմբագրել՝ {region}",
   "addToRegion": "Ավելացնել՝ {region}"
 }

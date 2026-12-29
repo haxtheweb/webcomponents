@@ -12,8 +12,8 @@
       },
       {
         "attribute": "data-theme",
-        "title": "Dhiyeessa",
-        "description": "Dhiyeessa ifaa ykn dukkanaa tiwiitii X tiif.",
+        "title": "Teemii",
+        "description": "Teemii ifaa ykn dukkanaa tiwiitii X tiif.",
         "options": {
           "light": "Ifaa",
           "dark": "Dukkana"

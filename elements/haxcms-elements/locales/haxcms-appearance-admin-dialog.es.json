@@ -29,8 +29,8 @@
   "accentNone": "Ninguno",
   "changed": "modificado",
   "themeSettings": "Ajustes de {name}",
-  "themeSettingsUnnamed": "Ajustes del tema",
+  "themeSettingsUnnamed": "Configuración del tema",
   "themeSettingsDescription": "Opciones que ofrece este tema. Cada tema guarda las suyas, así que se conservan al cambiar de tema y volver.",
-  "themeSettingsNotSaved": "Los ajustes del tema no se guardaron: {message}",
+  "themeSettingsNotSaved": "La configuración del tema no se guardó: {message}",
   "paletteColorsDescription": "Los colores que usa todo el tema"
 }

@@ -155,7 +155,7 @@
   "uploading": "Augšupielādē…",
   "renameFileTitle": "Pārdēvēt failu",
   "uploadTypesAccepted": "Šī vietne pieņem: {types}.",
-  "uploadTypesSetting": "Pieņemtie failu tipi tiek iestatīti sadaļā Sistēmas iestatījumi, Multivide, Pieņemtie failu formāti.",
+  "uploadTypesSetting": "Sistēmas administrators var mainīt, kuri failu tipi tiek pieņemti.",
   "scaleSkippedOne": "Nekas netika mērogots: attēls jau ir {size} vai mazāks",
   "scaleSkippedMany": "Nekas netika mērogots: {count} attēli jau ir {size} vai mazāki",
   "scaleSkippedSome": "{count} jau {size} vai mazāki, atstāti kā bija",

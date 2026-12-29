@@ -4,8 +4,8 @@
   "sidebarSecond": "Экинчи каптал панель",
   "contentTop": "Мазмундун үстүндө",
   "contentBottom": "Мазмундун астында",
-  "footerPrimary": "Астыңкы бөлүк",
-  "footerSecondary": "Экинчи астыңкы бөлүк",
+  "footerPrimary": "Төмөнкү колонтитул",
+  "footerSecondary": "Экинчи төмөнкү колонтитул",
   "editRegion": "{region} түзөтүү",
   "addToRegion": "{region} ичине кошуу"
 }

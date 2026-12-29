@@ -12,7 +12,7 @@
       },
       {
         "attribute": "data-theme",
-        "title": "Chủ đề",
+        "title": "Giao diện",
         "description": "Giao diện sáng hoặc tối cho tweet trên X.",
         "options": {
           "light": "Sáng",

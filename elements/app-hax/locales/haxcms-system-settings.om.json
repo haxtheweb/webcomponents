@@ -89,7 +89,7 @@
   "info": "Odeeffannoo",
   "comingSoon": "Dhiyootti ni dhufa",
   "systemSettings": "Qindaa'ina sirnaa",
-  "systemSettingsDescription": "To'annoowwan sadarkaa sirnaa haala hojii, Kiitiiwwan, dhimmoota bifaa, blokiiwwan hayyamaman, durtiiwwan miidiyaa, durtiiwwan qindaa'inaa fi koodii addaa waliigalaa.",
+  "systemSettingsDescription": "To'annoowwan sadarkaa sirnaa haala hojii, Kiitiiwwan, teemiiwwan, blokiiwwan hayyamaman, durtiiwwan miidiyaa, durtiiwwan qindaa'inaa fi koodii addaa waliigalaa.",
   "loadingSkeletonOptions": "Filannoowwan Kiitii fe'aa jira…",
   "dragDropSkeleton": "Kiitiiwwan fayyadamaa irratti dabaluuf faayila JSON Kiitii harkisii gadi lakkisi.",
   "uploadEndpointUnavailable": "Qabduun ol fe'iinsaa backend kanaaf hin jiru.",
@@ -113,7 +113,7 @@
   "deleteSkeletonNamed": "Kiitii {machineName} haqi",
   "loadingThemeOptions": "Filannoowwan teemii fe'aa jira…",
   "preview": "Dursa ilaali",
-  "theme": "Dhiyeessa",
+  "theme": "Teemii",
   "noThemeOptions": "Filannoon teemii tokkollee hin deebine.",
   "themePreviewAlt": "Agarsiisa duraa teemii {theme}",
   "noPreview": "Agarsiisni duraa hin jiru",
@@ -200,7 +200,7 @@
   "expand": "Bal'isi",
   "expandMenu": "Baafata bal'isi",
   "filterSkeletons": "Kiitiiwwan calali",
-  "filterThemes": "Bifoota calali",
+  "filterThemes": "Teemiiwwan calali",
   "hasUnsavedChanges": "Jijjiirama hin olkaa'amne qaba",
   "images": "Fakkiiwwan",
   "infoCount": "Odeeffannoo {count}",
@@ -237,7 +237,7 @@
   "stay": "Turi",
   "support": "Deeggarsa",
   "systemSettingsSections": "Kutaalee qindaa'ina sirnaa",
-  "themesIntro": "Bifoota namoonni fe'iinsa kana irratti marsariitiif filachuu danda'an. Marsariitiiwwan bifa ati dhaamsite fayyadamaa jiran ni eegatu.",
+  "themesIntro": "Teemiiwwan namoonni fe'iinsa kana irratti marsariitiif filachuu danda'an. Marsariitiiwwan teemii ati dhaamsite fayyadamaa jiran ni eegatu.",
   "turnedOff": "{name} dhaameera",
   "turnedOn": "{name} baneera",
   "unsavedChange": "Jijjiirama 1 hin olkaa'amne",
@@ -254,5 +254,5 @@
   "pluginsIntro": "Pilagiinonni HAXcms irratti amaloota dabalu. Tokko banuun waan inni barbaadus ni bana; jijjiirama hunda osoo hin olkaa'amin dura ni gamaaggamta.",
   "suppliers": "Dhiyeessitoota",
   "suppliersDescription": "Dhiyeessitoota amanamoo irraa dhaabi",
-  "suppliersIntro": "Bakkeewwan amanamoo pilagiinota, kiitiiwwan fi teemota irraa dhaabbatan, fi waan isaan dhiyeessan."
+  "suppliersIntro": "Bakkeewwan amanamoo pilagiinota, kiitiiwwan fi teemiiwwan irraa dhaabbatan, fi waan isaan dhiyeessan."
 }

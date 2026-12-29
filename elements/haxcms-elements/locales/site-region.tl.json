@@ -4,8 +4,8 @@
   "sidebarSecond": "Ikalawang sidebar",
   "contentTop": "Sa itaas ng nilalaman",
   "contentBottom": "Sa ibaba ng nilalaman",
-  "footerPrimary": "Paanan",
-  "footerSecondary": "Ikalawang paanan",
+  "footerPrimary": "Footer",
+  "footerSecondary": "Ikalawang footer",
   "editRegion": "I-edit ang {region}",
   "addToRegion": "Idagdag sa {region}"
 }

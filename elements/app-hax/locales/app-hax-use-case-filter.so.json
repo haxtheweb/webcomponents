@@ -58,7 +58,7 @@
   "untitledTemplate": "Xirmo aan cinwaan lahayn",
   "customizable": "La habayn karo",
   "untitledTheme": "Naqshad Aan Cinwaan Lahayn",
-  "startWithBlankSiteUsingTheme": "Xirmo bannaan: theme-kan iyo hal bog oo Hoyga ah oo bannaan",
+  "startWithBlankSiteUsingTheme": "Xirmo bannaan: naqshaddan iyo hal bog oo Hoyga ah oo bannaan",
   "noTemplatesFound": "Xirmooyin lama helin",
   "failedToLoadData": "Xogta lama soo rari karin: {error}",
   "templateMissingSkeletonUrl": "Xirmadan weli lama habayn (URL-ka Xirmada ayaa maqan).",
@@ -103,7 +103,7 @@
   "haxcmsImportTooltip": "Soo dejinta HAXcms",
   "haxcmsImportPrompt": "URL-ka goobta HAXcms",
   "haxcmsZipImportTitle": "Goobta HAXcms",
-  "haxcmsZipImportDescription": "Soo geli goob laga soo dejiyay HAX (.zip leh site.json) goob HAX cusub, oo ay la socdaan muuqaalkeeda, faylasheeda iyo dejinteeda",
+  "haxcmsZipImportDescription": "Soo geli goob laga soo dejiyay HAX (.zip leh site.json) goob HAX cusub, oo ay la socdaan naqshaddeeda, faylasheeda iyo dejinteeda",
   "haxcmsZipImportTooltip": "Soo gelinta zip-ka goobta HAXcms",
   "siteZipImportOff": "Server-kani ma aqbalo zip-yada goobta. Maamulihiisa ayaa shidi kara soo gelinta zip-ka goobta.",
   "notionImportDescription": "Soo deji kayd git ah oo Notion laga dhoofiyay",
@@ -162,5 +162,5 @@
   "archivedSitesHeading": "Goobaha kaydsan",
   "homePageTitle": "Bogga hore",
   "homePageContent": "Wax ka beddel boggan si aad u bilowdo goobtaada HAX!",
-  "blankSiteDescriptionTheme": "Muuqaalka Clean One iyo hal bog hore oo bannaan"
+  "blankSiteDescriptionTheme": "Naqshadda Clean One iyo hal bog hore oo bannaan"
 }

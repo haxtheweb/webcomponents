@@ -12,8 +12,8 @@
       },
       {
         "attribute": "data-theme",
-        "title": "Thema",
-        "description": "Hellt oder däischtert Thema fir Tweete vun X.",
+        "title": "Theme",
+        "description": "Hellt oder däischtert Theme fir Tweete vun X.",
         "options": {
           "light": "Hell",
           "dark": "Däischter"

@@ -23,12 +23,12 @@
       {
         "property": "title",
         "title": "ಶೀರ್ಷಿಕೆ",
-        "description": "ಕಾರ್ಯಕ್ರಮದ ಹೆಸರು."
+        "description": "ಈವೆಂಟ್‌ನ ಹೆಸರು."
       },
       {
         "property": "location",
         "title": "ಸ್ಥಳ",
-        "description": "ಕಾರ್ಯಕ್ರಮದ ಸ್ಥಳ."
+        "description": "ಈವೆಂಟ್‌ನ ಸ್ಥಳ."
       },
       {
         "property": "startTime",

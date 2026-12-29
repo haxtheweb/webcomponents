@@ -17,8 +17,8 @@
       },
       {
         "property": "footer",
-        "title": "Fótur",
-        "description": "Nota síðustu línu sem fót."
+        "title": "Síðufótur",
+        "description": "Nota síðustu línu sem töflufót."
       },
       {
         "property": "sort",

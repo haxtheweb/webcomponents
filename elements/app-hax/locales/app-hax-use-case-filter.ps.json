@@ -58,7 +58,7 @@
   "untitledTemplate": "بې سرلیکه کټ",
   "customizable": "د دودیز کېدو وړ",
   "untitledTheme": "بې سرلیکه بڼه",
-  "startWithBlankSiteUsingTheme": "تش کټ: دا تیم او یوه تشه کور پاڼه",
+  "startWithBlankSiteUsingTheme": "تش کټ: دا بڼه او یوه تشه کور پاڼه",
   "noTemplatesFound": "هېڅ کټ ونه موندل شو",
   "failedToLoadData": "د معلوماتو پورته کول ناکام شول: {error}",
   "templateMissingSkeletonUrl": "دا کټ لا تنظیم شوی نه دی (د کټ URL نشته).",
@@ -103,7 +103,7 @@
   "haxcmsImportTooltip": "د HAXcms واردول",
   "haxcmsImportPrompt": "د HAXcms سایټ لپاره URL",
   "haxcmsZipImportTitle": "HAXcms سایټ",
-  "haxcmsZipImportDescription": "له HAX څخه ښکته شوی سایټ (یو .zip د site.json سره) په یو نوي HAX سایټ کې د هغه د تیم، فایلونو او امستنو سره وارد کړئ",
+  "haxcmsZipImportDescription": "له HAX څخه ښکته شوی سایټ (یو .zip د site.json سره) په یو نوي HAX سایټ کې د هغه د بڼې، فایلونو او امستنو سره وارد کړئ",
   "haxcmsZipImportTooltip": "د HAXcms سایټ زیپ واردول",
   "siteZipImportOff": "دا سرور د سایټ زیپونه نه مني. د هغه چلوونکی کولای شي د سایټ زیپ واردول فعال کړي.",
   "notionImportDescription": "له Notion څخه صادر شوی git ریپو وارد کړئ",
@@ -162,5 +162,5 @@
   "archivedSitesHeading": "آرشیف شوي سایټونه",
   "homePageTitle": "کور",
   "homePageContent": "دا پاڼه سمه کړئ چې خپل HAX سایټ پیل کړئ!",
-  "blankSiteDescriptionTheme": "د Clean One تیم او یوه تشه کور پاڼه"
+  "blankSiteDescriptionTheme": "د Clean One بڼه او یوه تشه کور پاڼه"
 }

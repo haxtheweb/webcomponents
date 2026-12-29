@@ -1,8 +1,8 @@
 {
-  "theme": "Téma",
+  "theme": "Jeguakaha",
   "palette": "Paleta",
-  "themeDefault": "Téma ypy",
+  "themeDefault": "Jeguakaha ypy",
   "designSystem": "Ñembosako'i sistema",
   "designSystemDefault": "DDD (ojeiporavóva ypy)",
-  "designSystemUnavailable": "Ko téma oñongatu iñembosako'i sistema tee"
+  "designSystemUnavailable": "Ko jeguakaha oñongatu iñembosako'i sistema tee"
 }

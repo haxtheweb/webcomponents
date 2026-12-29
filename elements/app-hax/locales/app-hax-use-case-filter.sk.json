@@ -58,7 +58,7 @@
   "untitledTemplate": "Sada bez názvu",
   "customizable": "Prispôsobiteľné",
   "untitledTheme": "Téma bez názvu",
-  "startWithBlankSiteUsingTheme": "Prázdna sada: tento motív a jedna prázdna domovská stránka",
+  "startWithBlankSiteUsingTheme": "Prázdna sada: táto téma a jedna prázdna domovská stránka",
   "noTemplatesFound": "Nenašli sa žiadne sady",
   "failedToLoadData": "Nepodarilo sa načítať dáta: {error}",
   "templateMissingSkeletonUrl": "Táto sada ešte nie je nakonfigurovaná (chýba URL sady).",

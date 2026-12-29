@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Shaakala herregaa",
-    "description": "Rakkoolee herregaa ofumaan uumaman gabaabaa duubdeebii battalaa qaban. Hojiiwwan herregaa fi daangaa lakkoofsaa filadhu; marsaan hundi haaraa dha."
+    "description": "Rakkoolee herregaa ofumaan uumaman gabaabaa duub deebii battalaa qaban. Hojiiwwan herregaa fi daangaa lakkoofsaa filadhu; marsaan hundi haaraa dha."
   },
   "settings": {
     "configure": [
@@ -57,7 +57,7 @@
       {
         "property": "accentColor",
         "title": "Halluu calaqqee",
-        "description": "Halluu mallattoo mata-duree fi qabduuwwanii. Dhaabbii hordofuuf duwwaa dhiisi."
+        "description": "Halluu mallattoo mata-duree fi qabduuwwanii. Teemii hordofuuf duwwaa dhiisi."
       }
     ]
   }

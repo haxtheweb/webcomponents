@@ -154,6 +154,6 @@
   "unpublishedPages": "Tók útgávuna aftur av {count} síðum.",
   "unpublishing": "Tekur útgávu aftur {done} av {count}…",
   "viewRevisionsOf": "Vís útgávur av {title}",
-  "deleteOneToTrash": "„{title}“ fer í ruskspannina. Tú kanst endurstovna hana úr Stillingar fyri heimasíðu, Innihald, Ruskspann í 30 dagar.",
-  "deleteManyToTrash": "{count} valdar síður fara í ruskspannina. Tú kanst endurstovna tær úr Stillingar fyri heimasíðu, Innihald, Ruskspann í 30 dagar."
+  "deleteOneToTrash": "„{title}“ fer í ruskspannina. Tú kanst endurstovna hana úr Heimasíðustillingar, Innihald, Ruskspann í 30 dagar.",
+  "deleteManyToTrash": "{count} valdar síður fara í ruskspannina. Tú kanst endurstovna tær úr Heimasíðustillingar, Innihald, Ruskspann í 30 dagar."
 }

@@ -1,6 +1,6 @@
 {
   "palette": "Paleta rengan",
-  "theme": "Mijar",
+  "theme": "Tema",
   "themeGroupDescription": "Temaya çalak a malpera xwe hilbijêre.",
   "themeFieldDescription": "Qata sêwirandin û pêşkêşkirinê ya malpera te",
   "designSystem": "Pergala sêwiranê",
@@ -22,7 +22,7 @@
   "iconDescription": "Îkona ku malperê di temayên ku wê bi cih tînin de temsîl dike",
   "unableToLoadAppearanceSettings": "Mîhengên xuyangê nayên barkirin.",
   "appearance": "Xuyang",
-  "appearanceNote": "Rûkar, paleta reng û marqeya malpera xwe mîheng bike.",
+  "appearanceNote": "Tema, paleta reng û marqeya malpera xwe mîheng bike.",
   "noAppearanceSettings": "Tu mîhengên xuyangê berdest nînin.",
   "themePreview": "Pêşdîtina temayê",
   "save": "Tomar bike",

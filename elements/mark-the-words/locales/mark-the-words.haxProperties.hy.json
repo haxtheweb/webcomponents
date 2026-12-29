@@ -28,11 +28,11 @@
             "property": "label"
           },
           {
-            "title": "Արձագանք, եթե ընտրված է",
+            "title": "Հետադարձ կապ, եթե ընտրված է",
             "property": "selectedFeedback"
           },
           {
-            "title": "Արձագանք, եթե ընտրված չէ",
+            "title": "Հետադարձ կապ, եթե ընտրված չէ",
             "property": "unselectedFeedback"
           }
         ],

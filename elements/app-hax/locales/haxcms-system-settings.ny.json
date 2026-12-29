@@ -200,7 +200,7 @@
   "expand": "Tambasulani",
   "expandMenu": "Tambasulani menyu",
   "filterSkeletons": "Sefani Makiti",
-  "filterThemes": "Sefani makaonekedwe",
+  "filterThemes": "Sefani mawonekedwe",
   "hasUnsavedChanges": "Ili ndi zosintha zosasungidwa",
   "images": "Zithunzi",
   "infoCount": "Zidziwitso {count}",
@@ -237,7 +237,7 @@
   "stay": "Khalani",
   "support": "Chithandizo",
   "systemSettingsSections": "Zigawo za makhazikitsidwe a dongosolo",
-  "themesIntro": "Makaonekedwe omwe anthu angasankhe pa webusayiti pa kuyika uku. Mawebusayiti omwe akugwiritsa ntchito kaonekedwe komwe mwazimitsa amakusungabe.",
+  "themesIntro": "Mawonekedwe omwe anthu angasankhe pa webusayiti pa kuyika uku. Mawebusayiti omwe akugwiritsa ntchito mawonekedwe omwe mwazimitsa amawasungabe.",
   "turnedOff": "{name} yazimitsidwa",
   "turnedOn": "{name} yayatsidwa",
   "unsavedChange": "Kusintha 1 kosasungidwa",
@@ -254,5 +254,5 @@
   "pluginsIntro": "Mapulagini amawonjezera mbali ku HAXcms. Kuyatsa imodzi kumayatsanso zomwe ikufuna; mumaonanso kusintha kulikonse kusanasungidwe.",
   "suppliers": "Ogulitsa",
   "suppliersDescription": "Ikani kuchokera kwa ogulitsa odalirika",
-  "suppliersIntro": "Malo odalirika oikira mapulagini, ma Kit ndi mitu, ndi zomwe amapereka."
+  "suppliersIntro": "Malo odalirika oikira mapulagini, ma Kit ndi mawonekedwe, ndi zomwe amapereka."
 }

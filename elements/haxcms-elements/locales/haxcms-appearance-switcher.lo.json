@@ -1,8 +1,8 @@
 {
-  "theme": "ທີມ",
+  "theme": "ຊຸດຮູບແບບ",
   "palette": "ຈານສີ",
-  "themeDefault": "ຄ່າເລີ່ມຕົ້ນຂອງທີມ",
+  "themeDefault": "ຄ່າເລີ່ມຕົ້ນຂອງຊຸດຮູບແບບ",
   "designSystem": "ລະບົບການອອກແບບ",
   "designSystemDefault": "DDD (ຄ່າເລີ່ມຕົ້ນ)",
-  "designSystemUnavailable": "ທີມນີ້ຮັກສາລະບົບການອອກແບບຂອງມັນເອງ"
+  "designSystemUnavailable": "ຊຸດຮູບແບບນີ້ຮັກສາລະບົບການອອກແບບຂອງມັນເອງ"
 }

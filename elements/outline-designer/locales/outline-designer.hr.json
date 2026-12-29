@@ -119,7 +119,7 @@
   "nothingAbove": "Iznad {title} na njegovoj razini nema stranice u koju bi ga se moglo smjestiti.",
   "tooDeep": "Stranice se mogu ugnijezditi najviše {max} razina duboko.",
   "nudgeDone": "Premještanje je gotovo",
-  "options": "Mogućnosti",
+  "options": "Opcije",
   "outdented": "{title} pomaknuto razinu više",
   "pageCount": "Stranica: {count}",
   "pending": "Nije spremljeno: {list}",

@@ -1,5 +1,5 @@
 {
-  "event": "कार्यक्रम",
+  "event": "इव्हेंट",
   "when": "केव्हा",
   "where": "कुठे",
   "details": "तपशील",
@@ -7,10 +7,10 @@
   "repeats": "पुनरावृत्ती होते",
   "loadingCalendar": "कॅलेंडर लोड होत आहे",
   "calendarUnavailable": "कॅलेंडर उपलब्ध नाही",
-  "noEvents": "या कॅलेंडरमध्ये कोणतेही कार्यक्रम नाहीत",
-  "eventCalendar": "कार्यक्रम · दिनदर्शिका",
+  "noEvents": "या कॅलेंडरमध्ये कोणतेही इव्हेंट नाहीत",
+  "eventCalendar": "इव्हेंट · दिनदर्शिका",
   "downloadCalendar": "दिनदर्शिका डाउनलोड करा (.ics)",
-  "oneEvent": "1 कार्यक्रम",
-  "eventCount": "कार्यक्रम: {count}",
+  "oneEvent": "1 इव्हेंट",
+  "eventCount": "इव्हेंट: {count}",
   "timesInYourZone": "तुमच्या टाइम झोनमधील वेळा ({zone})"
 }

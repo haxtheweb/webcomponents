@@ -22,7 +22,7 @@
   "locked": "bloqueada",
   "placeSite": "Configuración del sitio",
   "placeRegion": "Región: {title}",
-  "placeTheme": "Ajustes del tema: {title}",
+  "placeTheme": "Configuración del tema: {title}",
   "placeDeck": "Presentación de diapositivas: {title}",
   "updateLinks": "Actualizarlos a la nueva ubicación",
   "leftAlone": "Seguirán apuntando a la ubicación anterior, donde los archivos ya no estarán.",

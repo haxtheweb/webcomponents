@@ -23,12 +23,12 @@
       {
         "property": "title",
         "title": "ਸਿਰਲੇਖ",
-        "description": "ਸਮਾਗਮ ਦਾ ਨਾਮ।"
+        "description": "ਇਵੈਂਟ ਦਾ ਨਾਮ।"
       },
       {
         "property": "location",
         "title": "ਸਥਾਨ",
-        "description": "ਸਮਾਗਮ ਦਾ ਸਥਾਨ।"
+        "description": "ਇਵੈਂਟ ਦਾ ਸਥਾਨ।"
       },
       {
         "property": "startTime",

@@ -34,7 +34,7 @@
       {
         "property": "loginUrl",
         "title": "URL di accesso LTI",
-        "description": "Solo LTI 1.3: l'indirizzo di avvio dell'accesso dello strumento. Con questo, un client ID e un deployment ID, il pulsante invia una richiesta di accesso LTI invece di aprire un semplice link. Per completare l'avvio serve il servizio LTI di questo sito."
+        "description": "Solo LTI 1.3: l'indirizzo di avvio dell'accesso dello strumento. Con questo, un client ID e un ID di distribuzione, il pulsante invia una richiesta di accesso LTI invece di aprire un semplice link. Per completare l'avvio serve il servizio LTI di questo sito."
       },
       {
         "property": "clientId",
@@ -43,8 +43,8 @@
       },
       {
         "property": "deploymentId",
-        "title": "Deployment ID LTI",
-        "description": "Il deployment ID che lo strumento ha fornito a questo sito. Un identificativo pubblico, non un segreto."
+        "title": "ID di distribuzione LTI",
+        "description": "L'ID di distribuzione che lo strumento ha fornito a questo sito. Un identificativo pubblico, non un segreto."
       },
       {
         "property": "issuer",

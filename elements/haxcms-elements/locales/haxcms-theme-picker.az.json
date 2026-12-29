@@ -3,9 +3,9 @@
   "active": "Aktiv",
   "selected": "Seçilib",
   "noPreview": "Önizləmə yoxdur",
-  "currentlyActiveAndSelected": "Hazırda aktiv və seçilmiş mövzu",
-  "currentlyActive": "Hazırda aktiv mövzu",
-  "selectedToApplyOnSave": "Yadda saxladıqda tətbiq ediləcək seçilmiş mövzu",
-  "themeSelection": "Mövzu seçimi",
-  "noThemesAvailable": "Mövcud mövzu yoxdur."
+  "currentlyActiveAndSelected": "Hazırda aktiv və seçilmiş tema",
+  "currentlyActive": "Hazırda aktiv tema",
+  "selectedToApplyOnSave": "Yadda saxladıqda tətbiq ediləcək seçilmiş tema",
+  "themeSelection": "Tema seçimi",
+  "noThemesAvailable": "Mövcud tema yoxdur."
 }

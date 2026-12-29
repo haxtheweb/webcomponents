@@ -5,7 +5,7 @@
   "designSystemHelp": "Culoare, tipografie, colțuri și focalizare. Tema își păstrează aspectul.",
   "designSystemFixed": "Această temă își păstrează propriul sistem de design.",
   "palette": "Paletă",
-  "themeDefault": "Implicit temă",
+  "themeDefault": "Implicit al temei",
   "paletteNumber": "Paleta {n}",
   "siteTheme": "{name} (tema acestui site)",
   "restyle": "Restilizați acest site",

@@ -28,7 +28,7 @@
   "haxControl": "HAX-Steuerelement",
   "attributes": "Attribute und Eigenschaften",
   "slots": "Slots",
-  "events": "Events",
+  "events": "Ereignisse",
   "none": "Keine",
   "demoMarkup": "Demo-Markup",
   "runLive": "Live-Demo hier ausführen",

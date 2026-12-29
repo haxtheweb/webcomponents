@@ -20,7 +20,7 @@
   "usedOnOne": "Tsamba kapena zokonda 1 zimagwiritsa ntchito mafayilo awa:",
   "usedOnMany": "Masamba ndi zokonda {count} zimagwiritsa ntchito mafayilo awa:",
   "locked": "latsekedwa",
-  "placeSite": "Makhalidwe a webusayiti",
+  "placeSite": "Zokonda za webusayiti",
   "placeRegion": "Dera: {title}",
   "placeTheme": "Zokonda za mawonekedwe: {title}",
   "placeDeck": "Mndandanda wa masilaidi: {title}",

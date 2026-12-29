@@ -7,7 +7,7 @@
     "configure": [
       {
         "title": "Titolo",
-        "description": "Titolo montrata en la temo kaj la unua titolo.",
+        "description": "Titolo montrata en la etoso kaj la unua titolo.",
         "property": "title"
       },
       {
@@ -96,7 +96,7 @@
       },
       {
         "title": "Aŭdvidaĵo",
-        "description": "Aŭdvidaĵo, kiu reprezentas la paĝon, uzata en kelkaj temoj kaj vidoj.",
+        "description": "Aŭdvidaĵo, kiu reprezentas la paĝon, uzata en kelkaj etosoj kaj vidoj.",
         "property": "image"
       },
       {
@@ -145,8 +145,8 @@
         "property": "entityType"
       },
       {
-        "title": "Paĝa temo",
-        "description": "Transpasi la temon nur por ĉi tiu paĝo.",
+        "title": "Paĝa etoso",
+        "description": "Transpasi la etoson nur por ĉi tiu paĝo.",
         "property": "developerTheme"
       },
       {

@@ -1,7 +1,7 @@
 {
   "designSystem": "د ډیزاین سیسټم",
   "defaultChoice": "{name} (ډیفالټ)",
-  "themeDefaultChoice": "{name} (د تیم ډیفالټ)",
+  "themeDefaultChoice": "{name} (د بڼې ډیفالټ)",
   "by": "{maker}",
   "official": "رسمي سیسټم",
   "haxOriginal": "د HAX لخوا جوړ شوی",

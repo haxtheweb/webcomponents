@@ -57,7 +57,7 @@
       {
         "property": "accentColor",
         "title": "Farba zvýraznenia",
-        "description": "Farba štítka v záhlaví a tlačidiel. Ak chcete použiť motív, nechajte prázdne."
+        "description": "Farba štítka v záhlaví a tlačidiel. Ak chcete použiť tému, nechajte prázdne."
       }
     ]
   }

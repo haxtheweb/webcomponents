@@ -12,7 +12,7 @@
       },
       {
         "attribute": "data-theme",
-        "title": "Design",
+        "title": "Theme",
         "description": "Helles oder dunkles Design für Tweets von X.",
         "options": {
           "light": "Hell",

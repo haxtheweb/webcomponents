@@ -1,6 +1,6 @@
 {
   "palette": "Paletro",
-  "theme": "Temo",
+  "theme": "Etoso",
   "themeGroupDescription": "Elektu la aktivan etoson por via retejo.",
   "themeFieldDescription": "Dezajna kaj prezenta tavolo por via retejo",
   "designSystem": "Dezajnsistemo",
@@ -22,7 +22,7 @@
   "iconDescription": "Piktogramo por reprezenti la retejon en etosoj, kiuj realigas ĝin",
   "unableToLoadAppearanceSettings": "Ne eblas ŝargi aspektajn agordojn.",
   "appearance": "Aspekto",
-  "appearanceNote": "Agordu temon, paletron kaj markon por via retejo.",
+  "appearanceNote": "Agordu etoson, paletron kaj markon por via retejo.",
   "noAppearanceSettings": "Neniuj aspektaj agordoj disponeblas.",
   "themePreview": "Antaŭrigardo de etoso",
   "save": "Konservi",

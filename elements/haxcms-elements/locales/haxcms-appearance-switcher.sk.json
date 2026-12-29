@@ -1,8 +1,8 @@
 {
-  "theme": "Motív",
+  "theme": "Téma",
   "palette": "Paleta",
-  "themeDefault": "Predvolené motívu",
+  "themeDefault": "Predvolené témou",
   "designSystem": "Dizajnový systém",
   "designSystemDefault": "DDD (predvolený)",
-  "designSystemUnavailable": "Tento motív si ponecháva vlastný dizajnový systém"
+  "designSystemUnavailable": "Táto téma si ponecháva vlastný dizajnový systém"
 }

@@ -12,8 +12,8 @@
       },
       {
         "property": "theme",
-        "title": "Thema",
-        "description": "Hannergrondfaarfthema fir de Player.",
+        "title": "Theme",
+        "description": "Hannergrondfaarftheme fir de Player.",
         "options": {
           "": "Standard",
           "0": "Schwaarz"

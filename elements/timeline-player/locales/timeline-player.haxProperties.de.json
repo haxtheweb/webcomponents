@@ -22,7 +22,7 @@
       },
       {
         "slot": "",
-        "title": "Events",
+        "title": "Ereignisse",
         "description": "Eine Liste mit einem Eintrag pro Ereignis. Beginne jeden Eintrag mit einem Datum in einem time-Element, dann eine Überschrift, dann beliebiger Text oder ein Bild."
       }
     ],

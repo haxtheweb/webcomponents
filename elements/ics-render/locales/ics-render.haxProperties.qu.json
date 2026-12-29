@@ -1,14 +1,14 @@
 {
   "gizmo": {
     "title": "Calendario",
-    "description": "Calendario archivopi ruwaykunata rikuchiy p'unchaw tarjetakunahina, pacha sinrihina, tablahina utaq sinrihina."
+    "description": "Calendario archivopi ruwakuykunata rikuchiy p'unchaw tarjetakunahina, pacha sinrihina, tablahina utaq sinrihina."
   },
   "settings": {
     "configure": [
       {
         "property": "dataSource",
         "title": "Calendario archivo",
-        "description": "Huk .ics calendario archivota churay utaq akllay. Ruwayninkunaqa navegadorpi ñawinchasqa kanku."
+        "description": "Huk .ics calendario archivota churay utaq akllay. Ruwakuyninkunaqa navegadorpi ñawinchasqa kanku."
       },
       {
         "property": "displayAs",
@@ -24,7 +24,7 @@
       {
         "property": "caption",
         "title": "Uma suti",
-        "description": "Ruwaykuna hawanpi rikukun, tablapa sutinhinapas. Mana churasqa kaqtinqa calendariopa kikin sutinta churan."
+        "description": "Ruwakuykuna hawanpi rikukun, tablapa sutinhinapas. Mana churasqa kaqtinqa calendariopa kikin sutinta churan."
       }
     ]
   }

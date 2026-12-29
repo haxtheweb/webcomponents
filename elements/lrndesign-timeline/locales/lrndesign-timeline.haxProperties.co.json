@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Cronulugia",
-    "description": "Una cronolugia d'eventi cù imagine è testu"
+    "description": "Una cronolugia d'avvenimenti cù imagine è testu"
   },
   "settings": {
     "configure": [
@@ -16,8 +16,8 @@
         "slot": ""
       },
       {
-        "title": "Eventi di a cronolugia",
-        "description": "L'eventi di a cronolugia",
+        "title": "Avvenimenti di a cronolugia",
+        "description": "L'avvenimenti di a cronolugia",
         "properties": [
           {
             "title": "Titulu di l’avvenimentu",

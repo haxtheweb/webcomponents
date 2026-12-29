@@ -23,12 +23,12 @@
       {
         "property": "title",
         "title": "ശീർഷകം",
-        "description": "പരിപാടിയുടെ പേര്."
+        "description": "ഇവന്റിന്റെ പേര്."
       },
       {
         "property": "location",
         "title": "സ്ഥലം",
-        "description": "പരിപാടിയുടെ സ്ഥലം."
+        "description": "ഇവന്റിന്റെ സ്ഥലം."
       },
       {
         "property": "startTime",

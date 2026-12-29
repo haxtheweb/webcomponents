@@ -8,9 +8,9 @@
   "loadingCalendar": "ກຳລັງໂຫຼດປະຕິທິນ",
   "calendarUnavailable": "ບໍ່ມີປະຕິທິນ",
   "noEvents": "ບໍ່ມີກິດຈະກຳໃນປະຕິທິນນີ້",
-  "eventCalendar": "ເຫດການ · ປະຕິທິນ",
+  "eventCalendar": "ກິດຈະກຳ · ປະຕິທິນ",
   "downloadCalendar": "ດາວໂຫຼດປະຕິທິນ (.ics)",
-  "oneEvent": "1 ເຫດການ",
-  "eventCount": "ເຫດການ: {count}",
+  "oneEvent": "1 ກິດຈະກຳ",
+  "eventCount": "ກິດຈະກຳ: {count}",
   "timesInYourZone": "ເວລາໃນເຂດເວລາຂອງທ່ານ ({zone})"
 }

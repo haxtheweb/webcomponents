@@ -1,8 +1,8 @@
 {
-  "theme": "Mövzu",
+  "theme": "Tema",
   "palette": "Palitra",
-  "themeDefault": "Mövzunun standartı",
+  "themeDefault": "Temanın standartı",
   "designSystem": "Dizayn sistemi",
   "designSystemDefault": "DDD (standart)",
-  "designSystemUnavailable": "Bu mövzu öz dizayn sistemini saxlayır"
+  "designSystemUnavailable": "Bu tema öz dizayn sistemini saxlayır"
 }

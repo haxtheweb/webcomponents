@@ -20,22 +20,22 @@
         "description": "Iziganeko kumgca wexesha",
         "properties": [
           {
-            "title": "Isihloko soMsitho",
-            "description": "Isihloko somsitho.",
+            "title": "Isihloko sesiganeko",
+            "description": "Isihloko sesiganeko.",
             "property": "heading"
           },
           {
-            "title": "Iinkcukacha zoMsitho",
-            "description": "Umbhalo ongundoqo oneenkcukacha zomsitho.",
+            "title": "Iinkcukacha zesiganeko",
+            "description": "Umbhalo ongundoqo oneenkcukacha zesiganeko.",
             "property": "details"
           },
           {
-            "title": "Umfanekiso woMsitho",
+            "title": "Umfanekiso wesiganeko",
             "description": "Indlela yomfanekiso.",
             "property": "imagesrc"
           },
           {
-            "title": "Umbhalo we-alt woMfanekiso woMsitho",
+            "title": "Umbhalo we-alt woMfanekiso wesiganeko",
             "description": "Umbhalo we-alt womfanekiso (ukuze ufikeleleke).",
             "property": "imagealt"
           }

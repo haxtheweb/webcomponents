@@ -21,7 +21,7 @@
       },
       {
         "title": "Estímulos",
-        "description": "Comentarios que se mostran para un intervalo de respostas. Úsase o primeiro intervalo que coincida.",
+        "description": "Retroalimentación que se mostra para un intervalo de respostas. Úsase o primeiro intervalo que coincida.",
         "properties": [
           {
             "title": "Valor mínimo",
@@ -35,7 +35,7 @@
           },
           {
             "title": "Suxestión",
-            "description": "Comentario ou suxestión que se mostra ao estudante.",
+            "description": "Retroalimentación ou suxestión que se mostra ao estudante.",
             "property": "nudge"
           },
           {

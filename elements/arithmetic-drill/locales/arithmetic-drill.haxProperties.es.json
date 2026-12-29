@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Práctica de aritmética",
-    "description": "Una breve serie de problemas aritméticos generados con respuesta inmediata. Elige las operaciones y el rango de números; cada ronda es nueva."
+    "description": "Una breve serie de problemas aritméticos generados con retroalimentación inmediata. Elige las operaciones y el rango de números; cada ronda es nueva."
   },
   "settings": {
     "configure": [

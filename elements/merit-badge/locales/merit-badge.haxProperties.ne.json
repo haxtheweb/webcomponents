@@ -1,34 +1,34 @@
 {
   "gizmo": {
-    "title": "योग्यता ब्याज",
-    "description": "सीप प्राप्ति जनाउने दृश्य ब्याज।"
+    "title": "योग्यता ब्याच",
+    "description": "सीप प्राप्ति जनाउने दृश्य ब्याच।"
   },
   "settings": {
     "configure": [
       {
         "property": "badgeTitle",
-        "title": "ब्याजको शीर्षक",
-        "description": "ब्याजमा देखाइने शीर्षक।"
+        "title": "ब्याचको शीर्षक",
+        "description": "ब्याचमा देखाइने शीर्षक।"
       },
       {
         "property": "badgeImage",
-        "title": "ब्याज छवि",
-        "description": "ब्याजको छवि URL।"
+        "title": "ब्याच छवि",
+        "description": "ब्याचको छवि URL।"
       },
       {
         "property": "badgeDetails",
-        "title": "ब्याज विवरण",
-        "description": "ब्याजबारे विवरण।"
+        "title": "ब्याच विवरण",
+        "description": "ब्याचबारे विवरण।"
       },
       {
         "property": "hyperLink",
         "title": "हाइपरलिङ्क",
-        "description": "ब्याजसँग सम्बद्ध लिङ्क।"
+        "description": "ब्याचसँग सम्बद्ध लिङ्क।"
       },
       {
         "property": "badgeSkills",
-        "title": "ब्याज सीपहरू",
-        "description": "ब्याजमा देखाइने सीपहरू।"
+        "title": "ब्याच सीपहरू",
+        "description": "ब्याचमा देखाइने सीपहरू।"
       },
       {
         "property": "skill",

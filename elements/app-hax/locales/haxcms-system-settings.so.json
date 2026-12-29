@@ -89,7 +89,7 @@
   "info": "Macluumaad",
   "comingSoon": "Dhowaan ayuu imanayaa",
   "systemSettings": "Dejimaha nidaamka",
-  "systemSettingsDescription": "Kontaroolada heerka nidaamka ee xaaladda socodsiinta, Xirmooyinka, mawduucyada, baloogyada la oggol yahay, dejimaha warbaahinta ee caadiga ah, dejimaha habaynta ee caadiga ah, iyo koodhka gaarka ah ee guud.",
+  "systemSettingsDescription": "Kontaroolada heerka nidaamka ee xaaladda socodsiinta, Xirmooyinka, naqshadaha, baloogyada la oggol yahay, dejimaha warbaahinta ee caadiga ah, dejimaha habaynta ee caadiga ah, iyo koodhka gaarka ah ee guud.",
   "loadingSkeletonOptions": "Ikhtiyaarrada Xirmooyinka waa la soo rarayaa…",
   "dragDropSkeleton": "Jiid oo dhig fayl JSON oo Xirmo ah si aad ugu darto Xirmooyinka isticmaalaha.",
   "uploadEndpointUnavailable": "Barta soo rarka lagama heli karo backend-kan.",
@@ -113,7 +113,7 @@
   "deleteSkeletonNamed": "Tirtir Xirmada {machineName}",
   "loadingThemeOptions": "Ikhtiyaarrada naqshadda waa la soo rarayaa…",
   "preview": "Hordhac",
-  "theme": "Mawduuc",
+  "theme": "Naqshad",
   "noThemeOptions": "Ikhtiyaarro naqshad lama soo celin.",
   "themePreviewAlt": "Hordhaca naqshadda {theme}",
   "noPreview": "Hordhac ma jiro",
@@ -254,5 +254,5 @@
   "pluginsIntro": "Kaabayaashu waxay HAXcms ku daraan sifooyin. Shidista mid waxay sidoo kale shidaa waxa uu u baahan yahay; adiga ayaa dib u eegaya isbeddel kasta ka hor inta aan la kaydin.",
   "suppliers": "Alaab-qeybiyeyaal",
   "suppliersDescription": "Ka rakib alaab-qeybiyeyaal la aaminsan yahay",
-  "suppliersIntro": "Meelo la aaminsan yahay oo laga rakibo kaabayaal, Kits iyo mawduucyo, iyo waxa ay bixiyaan."
+  "suppliersIntro": "Meelo la aaminsan yahay oo laga rakibo kaabayaal, Kits iyo naqshado, iyo waxa ay bixiyaan."
 }

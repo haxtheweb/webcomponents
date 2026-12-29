@@ -12,8 +12,8 @@
       },
       {
         "attribute": "data-theme",
-        "title": "Tema",
-        "description": "X tweetkunapaq k'anchaq utaq tutayaq tema.",
+        "title": "Rikch'ay",
+        "description": "X tweetkunapaq k'anchaq utaq tutayaq rikch'ay.",
         "options": {
           "light": "K'anchaq",
           "dark": "Tutayaq"

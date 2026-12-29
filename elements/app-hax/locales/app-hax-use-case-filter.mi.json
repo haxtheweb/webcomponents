@@ -103,7 +103,7 @@
   "haxcmsImportTooltip": "Kawemai HAXcms",
   "haxcmsImportPrompt": "URL mō te pae HAXcms",
   "haxcmsZipImportTitle": "Pae HAXcms",
-  "haxcmsZipImportDescription": "Kawemai i tētahi pae i tikiakehia mai i HAX (he .zip me te site.json) ki tētahi pae HAX hou, me tōna kaupapa, ōna kōnae me ōna tautuhinga",
+  "haxcmsZipImportDescription": "Kawemai i tētahi pae i tikiakehia mai i HAX (he .zip me te site.json) ki tētahi pae HAX hou, me tōna kaupapa āhua, ōna kōnae me ōna tautuhinga",
   "haxcmsZipImportTooltip": "Kawemai zip pae HAXcms",
   "siteZipImportOff": "Kāore tēnei tūmau e whakaae ki ngā zip pae. Ka taea e tōna kaiwhakahaere te whakakā i te kawemai zip pae.",
   "notionImportDescription": "Kawemai i tētahi repo git i kaweaketia mai i Notion",
@@ -136,7 +136,7 @@
   "cancel": "Whakakore",
   "browseAllHelp": "Rapu me te tātari mā te take whakamahi, te tahora me te pūnaha hoahoa",
   "browseAllTemplates": "Tirotirohia ngā Kete {count} katoa",
-  "browseAllThemes": "Tirotirohia ngā āhua {count} katoa",
+  "browseAllThemes": "Tirotirohia ngā kaupapa āhua {count} katoa",
   "usedOnYourSites": "Kua whakamahia ki ō pae",
   "beforeYouImport": "I mua i tō kawemai",
   "importSummaryIntro": "Anei ngā mea ka kawea mai e tēnei kawemai. Kāore anō tētahi mea kia kawemaingia.",
@@ -162,5 +162,5 @@
   "archivedSitesHeading": "Ngā pae kua pūrangatia",
   "homePageTitle": "Kāinga",
   "homePageContent": "Whakatikaina tēnei whārangi kia tīmata ai tō pae HAX!",
-  "blankSiteDescriptionTheme": "Te kaupapa Clean One me tētahi whārangi Kāinga wātea"
+  "blankSiteDescriptionTheme": "Te kaupapa āhua Clean One me tētahi whārangi Kāinga wātea"
 }

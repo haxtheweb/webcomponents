@@ -145,7 +145,7 @@
         "property": "entityType"
       },
       {
-        "title": "Temă pagină",
+        "title": "Tema paginii",
         "description": "Suprascrie tema doar pentru această pagină.",
         "property": "developerTheme"
       },

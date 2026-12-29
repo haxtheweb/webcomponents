@@ -7,7 +7,7 @@
     "configure": [
       {
         "title": "Taitara",
-        "description": "Taitara ka whakaaturia i te kaupapa me te upoko tuatahi.",
+        "description": "Taitara ka whakaaturia i te kaupapa āhua me te upoko tuatahi.",
         "property": "title"
       },
       {
@@ -96,12 +96,12 @@
       },
       {
         "title": "Pāpāho",
-        "description": "He pāpāho e tohu ana i te whārangi, ka whakamahia i ētahi kaupapa me ngā tirohanga.",
+        "description": "He pāpāho e tohu ana i te whārangi, ka whakamahia i ētahi kaupapa āhua me ngā tirohanga.",
         "property": "image"
       },
       {
         "title": "Te anga o te pānera",
-        "description": "Te āhua o te noho o te pāpāho ki te pānera o te kaupapa i ia rahi mata, i ngā kaupapa e whakaatu ana hei pānera.",
+        "description": "Te āhua o te noho o te pāpāho ki te pānera o te kaupapa āhua i ia rahi mata, i ngā kaupapa āhua e whakaatu ana hei pānera.",
         "property": "imageFraming"
       },
       {
@@ -145,8 +145,8 @@
         "property": "entityType"
       },
       {
-        "title": "Kaupapa whārangi",
-        "description": "Whakakapia te kaupapa mō tēnei whārangi anake.",
+        "title": "Kaupapa āhua whārangi",
+        "description": "Whakakapia te kaupapa āhua mō tēnei whārangi anake.",
         "property": "developerTheme"
       },
       {

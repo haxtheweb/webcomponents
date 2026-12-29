@@ -1,8 +1,8 @@
 {
-  "theme": "Itimu",
+  "theme": "Ithimu",
   "palette": "Iphalethi",
-  "themeDefault": "Okuzenzakalelayo kwetimu",
+  "themeDefault": "Okuzenzakalelayo kwethimu",
   "designSystem": "Isistimu yokuklama",
   "designSystemDefault": "DDD (okuzenzakalelayo)",
-  "designSystemUnavailable": "Le timu igcina isistimu yayo yokuklama"
+  "designSystemUnavailable": "Le thimu igcina isistimu yayo yokuklama"
 }

@@ -32,7 +32,7 @@
   "systemWideDefaults": "Defaults għas-sistema kollha",
   "defaultLanguageForNewSites": "Lingwa default għal siti ġodda",
   "globalCssAndJavaScript": "CSS u JavaScript globali",
-  "statusPanelIntro": "Rapport dwar is-saħħa tas-sistema mfassal fuq it-tabella tal-istatus tal-amministrazzjoni, bl-użu ta' ċwievet adattati għall-backend kemm għal implimentazzjonijiet PHP kif ukoll NodeJS.",
+  "statusPanelIntro": "Rapport dwar is-saħħa tas-sistema mfassal fuq it-tabella tal-istatus tal-amministrazzjoni, bl-użu ta' ċwievet adattati għall-backend kemm għal skjeramenti PHP kif ukoll NodeJS.",
   "skeletonsPanelIntro": "Ixgħel jew itfi s-Settijiet misjuba mill-endpoint tal-lista tas-Settijiet.",
   "themesPanelIntro": "Ixgħel jew itfi t-temi installabbli skoperti mis-sors tal-lista tat-temi.",
   "blocksPanelIntro": "Agħżel liema blokki jistgħu jżidu n-nies fl-editur, f'kull sit. Sit jista' jnaqqas din il-lista għalih innifsu.",

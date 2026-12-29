@@ -9,7 +9,7 @@
   "closed": "Tancat",
   "getDirections": "Com arribar-hi",
   "mapOf": "Mapa de {place}",
-  "nothingYet": "Afegeix un bloc de dades del negoci a aquesta pàgina o al peu, i les dades es mostraran aquí.",
+  "nothingYet": "Afegeix un bloc de dades del negoci a aquesta pàgina o al peu de pàgina, i les dades es mostraran aquí.",
   "readReviews": "Llegeix les nostres ressenyes",
   "readReviewsOn": "Llegeix les nostres ressenyes a {site}"
 }

@@ -154,6 +154,6 @@
   "unpublishedPages": "{count} ገጾች ከሕትመት ወጥተዋል።",
   "unpublishing": "ከ{count} {done} ከሕትመት በማውጣት ላይ…",
   "viewRevisionsOf": "የ{title} ክለሳዎችን አሳይ",
-  "deleteOneToTrash": "“{title}” ወደ መጣያ ይሄዳል። ለ30 ቀናት ከድረ ገጽ ቅንብሮች፣ ይዘት፣ መጣያ መመለስ ይችላሉ።",
-  "deleteManyToTrash": "{count} የተመረጡ ገጾች ወደ መጣያ ይሄዳሉ። ለ30 ቀናት ከድረ ገጽ ቅንብሮች፣ ይዘት፣ መጣያ መመለስ ይችላሉ።"
+  "deleteOneToTrash": "“{title}” ወደ መጣያ ይሄዳል። ለ30 ቀናት ከድረ-ገጽ ቅንብሮች፣ ይዘት፣ መጣያ መመለስ ይችላሉ።",
+  "deleteManyToTrash": "{count} የተመረጡ ገጾች ወደ መጣያ ይሄዳሉ። ለ30 ቀናት ከድረ-ገጽ ቅንብሮች፣ ይዘት፣ መጣያ መመለስ ይችላሉ።"
 }

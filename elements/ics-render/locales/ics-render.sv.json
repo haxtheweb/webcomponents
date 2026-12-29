@@ -1,5 +1,5 @@
 {
-  "event": "Händelse",
+  "event": "Evenemang",
   "when": "När",
   "where": "Var",
   "details": "Detaljer",
@@ -7,10 +7,10 @@
   "repeats": "Upprepas",
   "loadingCalendar": "Läser in kalendern",
   "calendarUnavailable": "Kalendern är inte tillgänglig",
-  "noEvents": "Inga händelser i den här kalendern",
-  "eventCalendar": "Händelse · Kalender",
+  "noEvents": "Inga evenemang i den här kalendern",
+  "eventCalendar": "Evenemang · Kalender",
   "downloadCalendar": "Ladda ner kalender (.ics)",
-  "oneEvent": "1 händelse",
-  "eventCount": "Händelser: {count}",
+  "oneEvent": "1 evenemang",
+  "eventCount": "Evenemang: {count}",
   "timesInYourZone": "tider i din tidszon ({zone})"
 }

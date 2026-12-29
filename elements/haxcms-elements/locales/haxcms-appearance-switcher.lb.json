@@ -1,8 +1,8 @@
 {
-  "theme": "Thema",
+  "theme": "Theme",
   "palette": "Palett",
-  "themeDefault": "Standard vum Thema",
+  "themeDefault": "Standard vum Theme",
   "designSystem": "Designsystem",
   "designSystemDefault": "DDD (Standard)",
-  "designSystemUnavailable": "Dëst Thema behält säin eegent Designsystem"
+  "designSystemUnavailable": "Dëst Theme behält säin eegent Designsystem"
 }

@@ -140,7 +140,7 @@
   "reuseB": "Ginagamit ng ilang package o tema",
   "reuseC": "Wala pang nag-i-import nito",
   "reuseText": "Ang {package} ay ini-import ng {n} ibang package at nilo-load ng {themes} sa {total} tema.",
-  "weightAbout": "Ang gastos ng code ng isang tile sa bisita: lahat ng nilo-load ng pangunahing file ng package nito, naka-gzip, hindi kasama ang third-party na code, at ang bahaging wala pa sa site na may shared theme core. Ayon sa idinagdag na bahaging iyon ang mga band. Ang mga tile lang na element package ang sinusukat; malabo ang ibang tile.",
+  "weightAbout": "Ang gastos ng code ng isang tile sa bisita: lahat ng nilo-load ng pangunahing file ng package nito, naka-gzip, hindi kasama ang third-party na code, at ang bahaging wala pa sa site na may shared core ng tema. Ayon sa idinagdag na bahaging iyon ang mga band. Ang mga tile lang na element package ang sinusukat; malabo ang ibang tile.",
   "weightA": "Nagdaragdag ng 10 KB o mas kaunti",
   "weightB": "Nagdaragdag ng 10 hanggang 40 KB",
   "weightC": "Nagdaragdag ng higit 40 KB",

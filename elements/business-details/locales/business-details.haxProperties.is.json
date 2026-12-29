@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Upplýsingar um fyrirtæki",
-    "description": "Opnunartími, heimilisfang, sími og pöntunartengill lítils fyrirtækis. Settu hann einu sinni í fótinn og hann birtist á hverri síðu."
+    "description": "Opnunartími, heimilisfang, sími og pöntunartengill lítils fyrirtækis. Settu hann einu sinni í síðufótinn og hann birtist á hverri síðu."
   },
   "settings": {
     "configure": [

@@ -1,8 +1,8 @@
 {
-  "theme": "Mutu wa mawonekedwe",
+  "theme": "Mawonekedwe",
   "palette": "Mitundu",
-  "themeDefault": "Yokhazikika ya mutu",
+  "themeDefault": "Yokhazikika ya mawonekedwe",
   "designSystem": "Dongosolo la kapangidwe",
   "designSystemDefault": "DDD (yokhazikika)",
-  "designSystemUnavailable": "Mutu wa mawonekedwe uwu umasunga dongosolo lake la kapangidwe"
+  "designSystemUnavailable": "Mawonekedwe awa amasunga dongosolo lawo la kapangidwe"
 }

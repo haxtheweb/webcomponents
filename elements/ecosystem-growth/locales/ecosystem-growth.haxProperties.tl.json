@@ -15,7 +15,7 @@
         "title": "Unang view",
         "description": "Kung aling view ang unang bubukas.",
         "options": {
-          "themes": "Mga theme",
+          "themes": "Mga tema",
           "elements": "Mga element",
           "platforms": "Mga platform",
           "cache": "Magic Script",

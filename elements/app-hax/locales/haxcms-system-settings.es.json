@@ -32,7 +32,7 @@
   "systemWideDefaults": "Valores predeterminados de todo el sistema",
   "defaultLanguageForNewSites": "Idioma predeterminado para sitios nuevos",
   "globalCssAndJavaScript": "CSS y JavaScript globales",
-  "statusPanelIntro": "Informe de estado del sistema basado en la tabla de estado de administración, con claves compatibles con el backend para implementaciones PHP y NodeJS.",
+  "statusPanelIntro": "Informe de estado del sistema basado en la tabla de estado de administración, con claves compatibles con el backend para despliegues PHP y NodeJS.",
   "skeletonsPanelIntro": "Activa o desactiva los kits encontrados en el punto de conexión de la lista de kits.",
   "themesPanelIntro": "Activa o desactiva los temas instalables detectados desde la fuente de listado de temas.",
   "blocksPanelIntro": "Elige qué bloques se pueden añadir en el editor, en todos los sitios. Cada sitio puede reducir esta lista para sí mismo.",

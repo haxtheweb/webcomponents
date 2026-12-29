@@ -28,11 +28,11 @@
             "property": "label"
           },
           {
-            "title": "Comentario si se selecciona",
+            "title": "Retroalimentación si se selecciona",
             "property": "selectedFeedback"
           },
           {
-            "title": "Comentario si no se selecciona",
+            "title": "Retroalimentación si no se selecciona",
             "property": "unselectedFeedback"
           }
         ],

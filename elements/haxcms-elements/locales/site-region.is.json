@@ -4,8 +4,8 @@
   "sidebarSecond": "Seinni hliðarstika",
   "contentTop": "Fyrir ofan efnið",
   "contentBottom": "Fyrir neðan efnið",
-  "footerPrimary": "Fótur",
-  "footerSecondary": "Seinni fótur",
+  "footerPrimary": "Síðufótur",
+  "footerSecondary": "Seinni síðufótur",
   "editRegion": "Breyta {region}",
   "addToRegion": "Bæta við {region}"
 }

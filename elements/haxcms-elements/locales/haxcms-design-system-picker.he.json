@@ -1,7 +1,7 @@
 {
   "designSystem": "מערכת עיצוב",
   "defaultChoice": "{name} (ברירת מחדל)",
-  "themeDefaultChoice": "{name} (ברירת המחדל של ערכת העיצוב)",
+  "themeDefaultChoice": "{name} (ברירת המחדל של ערכת הנושא)",
   "by": "{maker}",
   "official": "מערכת רשמית",
   "haxOriginal": "נוצר על ידי HAX",

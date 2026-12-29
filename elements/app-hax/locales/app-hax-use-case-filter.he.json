@@ -103,7 +103,7 @@
   "haxcmsImportTooltip": "ייבוא HAXcms",
   "haxcmsImportPrompt": "כתובת URL של אתר ה-HAXcms",
   "haxcmsZipImportTitle": "אתר HAXcms",
-  "haxcmsZipImportDescription": "ייבוא אתר שהורד מ-HAX (קובץ .zip עם site.json) לאתר HAX חדש, יחד עם ערכת העיצוב, הקבצים וההגדרות שלו",
+  "haxcmsZipImportDescription": "ייבוא אתר שהורד מ-HAX (קובץ .zip עם site.json) לאתר HAX חדש, יחד עם ערכת הנושא, הקבצים וההגדרות שלו",
   "haxcmsZipImportTooltip": "ייבוא קובץ zip של אתר HAXcms",
   "siteZipImportOff": "שרת זה אינו מקבל קובצי zip של אתרים. מפעיל השרת יכול להפעיל ייבוא zip של אתרים.",
   "notionImportDescription": "ייבוא מאגר git שיוצא מ-Notion",
@@ -162,5 +162,5 @@
   "archivedSitesHeading": "אתרים בארכיון",
   "homePageTitle": "דף הבית",
   "homePageContent": "ערכו דף זה כדי להתחיל לעבוד על אתר ה-HAX שלכם!",
-  "blankSiteDescriptionTheme": "ערכת העיצוב Clean One ודף בית ריק אחד"
+  "blankSiteDescriptionTheme": "ערכת הנושא Clean One ודף בית ריק אחד"
 }

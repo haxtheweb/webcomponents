@@ -1,5 +1,5 @@
 {
-  "event": "Evenimentu",
+  "event": "Avvenimentu",
   "when": "Quandu",
   "where": "Induve",
   "details": "Ditaglii",
@@ -7,7 +7,7 @@
   "repeats": "Si ripete",
   "loadingCalendar": "Caricamentu di u calendariu",
   "calendarUnavailable": "Calendariu micca dispunibile",
-  "noEvents": "Nisunu evenimentu in stu calendariu",
+  "noEvents": "Nisun avvenimentu in stu calendariu",
   "eventCalendar": "Avvenimentu · Calendariu",
   "downloadCalendar": "Scaricà u calendariu (.ics)",
   "oneEvent": "1 avvenimentu",

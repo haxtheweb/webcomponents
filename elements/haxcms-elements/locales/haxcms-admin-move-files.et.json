@@ -20,7 +20,7 @@
   "usedOnOne": "Neid faile kasutab 1 leht või seade:",
   "usedOnMany": "Neid faile kasutab {count} lehte ja seadet:",
   "locked": "lukus",
-  "placeSite": "Saidi sätted",
+  "placeSite": "Saidi seaded",
   "placeRegion": "Piirkond: {title}",
   "placeTheme": "Teema seaded: {title}",
   "placeDeck": "Slaidiesitlus: {title}",

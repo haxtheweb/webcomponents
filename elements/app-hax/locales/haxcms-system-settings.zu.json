@@ -113,7 +113,7 @@
   "deleteSkeletonNamed": "Susa Ikhithi {machineName}",
   "loadingThemeOptions": "Kulayishwa izinketho zamathimu…",
   "preview": "Buka kuqala",
-  "theme": "Itimu",
+  "theme": "Ithimu",
   "noThemeOptions": "Azikho izinketho zamathimu ezibuyisiwe.",
   "themePreviewAlt": "Ukubuka kuqala kwethimu ye-{theme}",
   "noPreview": "Akukho ukubuka kuqala",
@@ -200,7 +200,7 @@
   "expand": "Nweba",
   "expandMenu": "Nweba imenyu",
   "filterSkeletons": "Hlunga Amakhithi",
-  "filterThemes": "Hlunga amatimu",
+  "filterThemes": "Hlunga amathimu",
   "hasUnsavedChanges": "Kunezinguquko ezingalondoloziwe",
   "images": "Izithombe",
   "infoCount": "Ulwazi olungu-{count}",
@@ -237,7 +237,7 @@
   "stay": "Hlala",
   "support": "Usizo",
   "systemSettingsSections": "Izigaba zezilungiselelo zesistimu",
-  "themesIntro": "Yimaphi amatimu abantu abangawakhetha esayithini kulokhu kufakwa. Amasayithi asevele esebenzisa itimu oyivalayo ayaqhubeka nayo.",
+  "themesIntro": "Yimaphi amathimu abantu abangawakhetha esayithini kulokhu kufakwa. Amasayithi asevele esebenzisa ithimu oyivalayo ayaqhubeka nayo.",
   "turnedOff": "{name} kuvaliwe",
   "turnedOn": "{name} kuvuliwe",
   "unsavedChange": "Ushintsho olu-1 olungalondoloziwe",
@@ -254,5 +254,5 @@
   "pluginsIntro": "Ama-plugin engeza izici ku-HAXcms. Ukuvula eyodwa kuphinde kuvule lokho ekudingayo; ubuyekeza lonke ushintsho ngaphambi kokuthi lulondolozwe.",
   "suppliers": "Abahlinzeki",
   "suppliersDescription": "Faka kusuka kubahlinzeki abathenjwayo",
-  "suppliersIntro": "Izindawo ezithenjwayo zokufaka ama-plugin, ama-Kit nezindikimba, kanye nalokho ezikunikezayo."
+  "suppliersIntro": "Izindawo ezithenjwayo zokufaka ama-plugin, ama-Kit namathimu, kanye nalokho ezikunikezayo."
 }

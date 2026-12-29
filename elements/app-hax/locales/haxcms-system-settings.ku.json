@@ -113,7 +113,7 @@
   "deleteSkeletonNamed": "Kîta {machineName} jê bibe",
   "loadingThemeOptions": "Vebijarkên temayê tên barkirin…",
   "preview": "Pêşdîtin",
-  "theme": "Mijar",
+  "theme": "Tema",
   "noThemeOptions": "Tu vebijarkên temayê nehatin vegerandin.",
   "themePreviewAlt": "Pêşdîtina temaya {theme}",
   "noPreview": "Pêşdîtin tune",
@@ -254,5 +254,5 @@
   "pluginsIntro": "Pêvek taybetmendiyan li HAXcms zêde dikin. Vekirina yekê tiştên ku ew hewce dike jî vedike; tu berî tomarkirinê li her guhertinê dinêrî.",
   "suppliers": "Dabînker",
   "suppliersDescription": "Ji dabînkerên pêbawer saz bike",
-  "suppliersIntro": "Cihên pêbawer ji bo sazkirina pêvek, kît û rûkaran, û tiştên ku ew pêşkêş dikin."
+  "suppliersIntro": "Cihên pêbawer ji bo sazkirina pêvek, kît û temayan, û tiştên ku ew pêşkêş dikin."
 }

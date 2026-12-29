@@ -3,9 +3,9 @@
   "active": "សកម្ម",
   "selected": "បានជ្រើសរើស",
   "noPreview": "គ្មានការមើលជាមុន",
-  "currentlyActiveAndSelected": "ធីមដែលសកម្ម និងបានជ្រើសរើសបច្ចុប្បន្ន",
-  "currentlyActive": "ធីមដែលសកម្មបច្ចុប្បន្ន",
-  "selectedToApplyOnSave": "ធីមដែលបានជ្រើសរើសដើម្បីអនុវត្តពេលរក្សាទុក",
-  "themeSelection": "ការជ្រើសរើសធីម",
-  "noThemesAvailable": "គ្មានធីមដែលអាចប្រើបានទេ។"
+  "currentlyActiveAndSelected": "រចនាប័ទ្មដែលសកម្ម និងបានជ្រើសរើសបច្ចុប្បន្ន",
+  "currentlyActive": "រចនាប័ទ្មដែលសកម្មបច្ចុប្បន្ន",
+  "selectedToApplyOnSave": "រចនាប័ទ្មដែលបានជ្រើសរើសដើម្បីអនុវត្តពេលរក្សាទុក",
+  "themeSelection": "ការជ្រើសរើសរចនាប័ទ្ម",
+  "noThemesAvailable": "គ្មានរចនាប័ទ្មដែលអាចប្រើបានទេ។"
 }

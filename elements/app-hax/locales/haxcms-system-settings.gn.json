@@ -89,7 +89,7 @@
   "info": "Marandu",
   "comingSoon": "Oúta pya'e",
   "systemSettings": "Apopyvusu ñemboheko",
-  "systemSettingsDescription": "Apopyvusu nivel ñesãmbyhy: tembiapo rekotee, Kit, téma, bloque oñemoneĩva, media ñemboheko ypy, mbosako'i ypy ha código global ñemohendapyre.",
+  "systemSettingsDescription": "Apopyvusu nivel ñesãmbyhy: tembiapo rekotee, Kit, jeguakaha, bloque oñemoneĩva, media ñemboheko ypy, mbosako'i ypy ha código global ñemohendapyre.",
   "loadingSkeletonOptions": "Henyhẽhína Kit jeporavorã…",
   "dragDropSkeleton": "Embosyryry ha epoi peteĩ Kit JSON marandurenda embojoapy hag̃ua puruhára Kit-kuérape.",
   "uploadEndpointUnavailable": "Ñehupi rape ndaipóri ko backend-pe g̃uarã.",
@@ -113,7 +113,7 @@
   "deleteSkeletonNamed": "Emboguete Kit {machineName}",
   "loadingThemeOptions": "Henyhẽhína jeguakaha jeporavorã…",
   "preview": "Jehecha ypy",
-  "theme": "Ñemohenda",
+  "theme": "Jeguakaha",
   "noThemeOptions": "Ndojeguerúi jeguakaha jeporavorã.",
   "themePreviewAlt": "Jeguakaha {theme} jehecha ypy",
   "noPreview": "Ndaipóri jehecha ypy",
@@ -200,7 +200,7 @@
   "expand": "Mbotuicha",
   "expandMenu": "Mbotuicha poravorã",
   "filterSkeletons": "Embogua'ã Kit",
-  "filterThemes": "Embogua'ã jeguaka",
+  "filterThemes": "Embogua'ã jeguakaha",
   "hasUnsavedChanges": "Oguereko ñemoambue noñeñongatúiva",
   "images": "Ta'ãnga",
   "infoCount": "{count} marandu",
@@ -237,7 +237,7 @@
   "stay": "Pyta",
   "support": "Pytyvõ",
   "systemSettingsSections": "Sistema ñemboheko vore",
-  "themesIntro": "Mba'e jeguakapa tapichakuéra ikatu oiporavo peteĩ tendápe g̃uarã ko ñemoĩme. Tendakuéra oiporúmava peteĩ jeguaka rembogue va'erã oñongatu.",
+  "themesIntro": "Mba'e jeguakapa tapichakuéra ikatu oiporavo peteĩ tendápe g̃uarã ko ñemoĩme. Tendakuéra oiporúmava peteĩ jeguakaha rembogue va'erã oñongatu.",
   "turnedOff": "{name} oñembogue",
   "turnedOn": "{name} oñemyandy",
   "unsavedChange": "1 ñemoambue noñeñongatúiva",
@@ -254,5 +254,5 @@
   "pluginsIntro": "Tembipuru'i ombojoapy mba'e HAXcms-pe. Emyandývo peteĩ, hendy avei oikotevẽva; rehecha opaite ñemoambue oñeñongatu mboyve.",
   "suppliers": "Me'ẽhára",
   "suppliersDescription": "Emohenda me'ẽhára jeroviapýgui",
-  "suppliersIntro": "Tenda jeroviapy remohenda hag̃ua tembipuru'i, kit ha téma, ha mba'épa ome'ẽ."
+  "suppliersIntro": "Tenda jeroviapy remohenda hag̃ua tembipuru'i, kit ha jeguakaha, ha mba'épa ome'ẽ."
 }

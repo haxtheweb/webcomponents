@@ -22,8 +22,8 @@
       },
       {
         "slot": "footer",
-        "title": "Footer",
-        "description": "Footer opzjonali għall-karta."
+        "title": "Qiegħ tal-karta",
+        "description": "Qiegħ opzjonali għall-karta."
       },
       {
         "property": "imageSrc",

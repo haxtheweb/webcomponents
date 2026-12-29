@@ -90,7 +90,7 @@
   "hiddenTemplatesRevealed": "Kits ocultos revelados. Un gran poder conlleva grandes decisiones de diseño cuestionables.",
   "allFeaturesUnlocked": "¡Increíble! Tú, (Nombre del sujeto), debes ser el orgullo de (Ciudad natal del sujeto). ¡Disfruta de todas las funciones bloqueadas como recompensa!",
   "loginToHax": "Iniciar sesión en HAX",
-  "systemSettingsNotAvailableHaxiam": "La configuración del sistema no está disponible en implementaciones de HAXiam.",
+  "systemSettingsNotAvailableHaxiam": "La configuración del sistema no está disponible en despliegues de HAXiam.",
   "unableToLoadSystemSettings": "No se pudo cargar la interfaz de configuración del sistema",
   "user": "Usuario",
   "searchOrDropAFile": "Busca o suelta un archivo",

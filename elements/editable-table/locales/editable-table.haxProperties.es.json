@@ -17,8 +17,8 @@
       },
       {
         "property": "footer",
-        "title": "Pie",
-        "description": "Tratar la última fila como pie."
+        "title": "Pie de tabla",
+        "description": "Tratar la última fila como pie de tabla."
       },
       {
         "property": "sort",

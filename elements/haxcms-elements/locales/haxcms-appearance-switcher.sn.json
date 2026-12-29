@@ -1,8 +1,8 @@
 {
-  "theme": "Teme",
+  "theme": "Dingindira",
   "palette": "Paleti",
-  "themeDefault": "Yakajairwa netheme",
+  "themeDefault": "Zvakajairwa nedingindira",
   "designSystem": "Hurongwa hwedhizaini",
   "designSystemDefault": "DDD (yakajairwa)",
-  "designSystemUnavailable": "Theme iyi inochengeta hurongwa hwayo hwedhizaini"
+  "designSystemUnavailable": "Dingindira iri rinochengeta hurongwa hwaro hwedhizaini"
 }

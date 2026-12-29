@@ -34,7 +34,7 @@
       {
         "property": "loginUrl",
         "title": "URL d'inici de sessió LTI",
-        "description": "Només LTI 1.3: l'adreça d'inici de sessió de l'eina. Amb aquesta, un client ID i un deployment ID, el botó envia una sol·licitud d'inici de sessió LTI en lloc d'obrir un enllaç normal. Per completar l'inici cal el servei LTI d'aquest lloc."
+        "description": "Només LTI 1.3: l'adreça d'inici de sessió de l'eina. Amb aquesta, un client ID i un ID de desplegament, el botó envia una sol·licitud d'inici de sessió LTI en lloc d'obrir un enllaç normal. Per completar l'inici cal el servei LTI d'aquest lloc."
       },
       {
         "property": "clientId",
@@ -43,8 +43,8 @@
       },
       {
         "property": "deploymentId",
-        "title": "Deployment ID de LTI",
-        "description": "El deployment ID que l'eina ha donat a aquest lloc. És un identificador públic, no un secret."
+        "title": "ID de desplegament LTI",
+        "description": "L'ID de desplegament que l'eina ha donat a aquest lloc. És un identificador públic, no un secret."
       },
       {
         "property": "issuer",

@@ -58,7 +58,7 @@
   "untitledTemplate": "Kiti Yopanda Dzina",
   "customizable": "Zosinthika",
   "untitledTheme": "Mawonekedwe Opanda Dzina",
-  "startWithBlankSiteUsingTheme": "Kiti yopanda kanthu: mutu wa mawonekedwe uwu ndi tsamba limodzi la Kunyumba lopanda kanthu",
+  "startWithBlankSiteUsingTheme": "Kiti yopanda kanthu: mawonekedwe awa ndi tsamba limodzi la Kunyumba lopanda kanthu",
   "noTemplatesFound": "Palibe Makiti Opezeka",
   "failedToLoadData": "Sitinathe kutsegula deta: {error}",
   "templateMissingSkeletonUrl": "Kiti iyi sinakonzedwebe (URL ya Kiti ikusowa).",
@@ -103,7 +103,7 @@
   "haxcmsImportTooltip": "Kulowetsa HAXcms",
   "haxcmsImportPrompt": "URL ya webusayiti ya HAXcms",
   "haxcmsZipImportTitle": "Webusayiti ya HAXcms",
-  "haxcmsZipImportDescription": "Lowetsani webusayiti yotsitsidwa kuchokera ku HAX (.zip yokhala ndi site.json) mu webusayiti yatsopano ya HAX, pamodzi ndi maonekedwe ake, mafayilo ndi zokonda",
+  "haxcmsZipImportDescription": "Lowetsani webusayiti yotsitsidwa kuchokera ku HAX (.zip yokhala ndi site.json) mu webusayiti yatsopano ya HAX, pamodzi ndi mawonekedwe ake, mafayilo ndi zokonda",
   "haxcmsZipImportTooltip": "Kulowetsa zip ya webusayiti ya HAXcms",
   "siteZipImportOff": "Seva iyi sivomereza ma zip a webusayiti. Woyiyendetsa angayatse kulowetsa ma zip a webusayiti.",
   "notionImportDescription": "Lowetsani repo ya git yotumizidwa kuchokera ku Notion",
@@ -136,7 +136,7 @@
   "cancel": "Letsani",
   "browseAllHelp": "Sakani ndi kusefa ndi ntchito yake, kakonzedwe ndi dongosolo la kapangidwe",
   "browseAllTemplates": "Onani Makiti onse {count}",
-  "browseAllThemes": "Onani makaonekedwe onse {count}",
+  "browseAllThemes": "Onani mawonekedwe onse {count}",
   "usedOnYourSites": "Zogwiritsidwa ntchito pa mawebusayiti anu",
   "beforeYouImport": "Musanalowetse",
   "importSummaryIntro": "Izi ndi zomwe kulowetsaku kudzabweretsa. Palibe chomwe chalowetsedwa pakadali pano.",
@@ -162,5 +162,5 @@
   "archivedSitesHeading": "Mawebusayiti osungidwa",
   "homePageTitle": "Tsamba loyamba",
   "homePageContent": "Sinthani tsamba ili kuti muyambe webusayiti yanu ya HAX!",
-  "blankSiteDescriptionTheme": "Maonekedwe a Clean One ndi tsamba loyamba limodzi lopanda kanthu"
+  "blankSiteDescriptionTheme": "Mawonekedwe a Clean One ndi tsamba loyamba limodzi lopanda kanthu"
 }

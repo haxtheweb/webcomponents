@@ -1,14 +1,14 @@
 {
   "gizmo": {
     "title": "Calendariu",
-    "description": "Affissà l'evenimenti d'un schedariu di calendariu cum'è carte di data, una cronulugia, una tavula o una lista."
+    "description": "Affissà l'avvenimenti d'un schedariu di calendariu cum'è carte di data, una cronulugia, una tavula o una lista."
   },
   "settings": {
     "configure": [
       {
         "property": "dataSource",
         "title": "Schedariu di calendariu",
-        "description": "Caricà o sceglie un schedariu di calendariu .ics. I so evenimenti sò letti in u navigatore."
+        "description": "Caricà o sceglie un schedariu di calendariu .ics. I so avvenimenti sò letti in u navigatore."
       },
       {
         "property": "displayAs",
@@ -24,7 +24,7 @@
       {
         "property": "caption",
         "title": "Intestatura",
-        "description": "Affissata sopra à l'evenimenti, è cum'è legenda di a tavula. Per difettu, u nome di u calendariu stessu."
+        "description": "Affissata sopra à l'avvenimenti, è cum'è legenda di a tavula. Per difettu, u nome di u calendariu stessu."
       }
     ]
   }

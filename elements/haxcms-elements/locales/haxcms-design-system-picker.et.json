@@ -1,7 +1,7 @@
 {
   "designSystem": "Disainisüsteem",
   "defaultChoice": "{name} (vaikimisi)",
-  "themeDefaultChoice": "{name} (teema vaikimisi)",
+  "themeDefaultChoice": "{name} (teema vaikeväärtus)",
   "by": "{maker}",
   "official": "Ametlik süsteem",
   "haxOriginal": "HAX-i loodud",

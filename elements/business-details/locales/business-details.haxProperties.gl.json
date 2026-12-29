@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Datos do negocio",
-    "description": "Horario, enderezo, teléfono e ligazón de pedidos dun pequeno negocio. Colócao unha vez no pé e mostrarase en todas as páxinas."
+    "description": "Horario, enderezo, teléfono e ligazón de pedidos dun pequeno negocio. Colócao unha vez no pé de páxina e mostrarase en todas as páxinas."
   },
   "settings": {
     "configure": [

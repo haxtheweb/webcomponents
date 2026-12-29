@@ -20,7 +20,7 @@
   "usedOnOne": "1 oldal vagy beállítás használja ezeket a fájlokat:",
   "usedOnMany": "{count} oldal és beállítás használja ezeket a fájlokat:",
   "locked": "zárolva",
-  "placeSite": "Webhely beállításai",
+  "placeSite": "Webhelybeállítások",
   "placeRegion": "Régió: {title}",
   "placeTheme": "Témabeállítások: {title}",
   "placeDeck": "Diasor: {title}",

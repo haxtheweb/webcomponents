@@ -20,22 +20,22 @@
         "description": "Peristiwa dalam linimasa",
         "properties": [
           {
-            "title": "Judul acara",
-            "description": "Judul untuk acara tersebut.",
+            "title": "Judul peristiwa",
+            "description": "Judul untuk peristiwa tersebut.",
             "property": "heading"
           },
           {
-            "title": "Detail acara",
-            "description": "Teks isi berisi detail acara.",
+            "title": "Detail peristiwa",
+            "description": "Teks isi berisi detail peristiwa.",
             "property": "details"
           },
           {
-            "title": "Gambar acara",
+            "title": "Gambar peristiwa",
             "description": "Lokasi (path) gambar.",
             "property": "imagesrc"
           },
           {
-            "title": "Teks alt gambar acara",
+            "title": "Teks alt gambar peristiwa",
             "description": "Teks alt gambar (untuk aksesibilitas).",
             "property": "imagealt"
           }

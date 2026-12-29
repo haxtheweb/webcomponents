@@ -12,8 +12,8 @@
       },
       {
         "attribute": "data-theme",
-        "title": "Evni",
-        "description": "Ljóst ella myrkt evni til tweet á X.",
+        "title": "Tema",
+        "description": "Ljóst ella myrkt tema til tweet á X.",
         "options": {
           "light": "Ljóst",
           "dark": "Myrkt"
