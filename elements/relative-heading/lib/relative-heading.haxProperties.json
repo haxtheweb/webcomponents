@@ -18,18 +18,21 @@
     "configure": [
       {
         "property": "parent",
+        "title": "Parent heading",
         "description": "Parent Heading's Resource ID",
         "inputMethod": "textfield",
         "required": false
       },
       {
         "property": "disableLink",
+        "title": "Disable link button",
         "description": "Disables link button feature.",
         "inputMethod": "boolean",
         "required": false
       },
       {
         "property": "linkAlignRight",
+        "title": "Align link button right",
         "description": "Aligns copy link button to far right of heading.",
         "inputMethod": "boolean",
         "required": false
@@ -38,36 +41,42 @@
     "advanced": [
       {
         "property": "defaultLevel",
+        "title": "Default heading level",
         "description": "Heading level if parent is not found.",
         "inputMethod": "number",
         "required": false
       },
       {
         "property": "copyMessage",
+        "title": "Copied message",
         "description": "Overrides default text for copy link's toast message.",
         "inputMethod": "textfield",
         "required": false
       },
       {
         "property": "linkLabel",
+        "title": "Link button label",
         "description": "Overrides default label copy link button.",
         "inputMethod": "textfield",
         "required": false
       },
       {
         "property": "linkIcon",
+        "title": "Link button icon",
         "description": "Overrides default icon copy link button.",
         "inputMethod": "iconpicker",
         "required": false
       },
       {
         "property": "closeLabel",
+        "title": "Close button label",
         "description": "Overrides default label for copy link's toast's close button.",
         "inputMethod": "textfield",
         "required": false
       },
       {
         "property": "closeIcon",
+        "title": "Close button icon",
         "description": "Overrides default icon for copy link's toast's close button.",
         "inputMethod": "iconpicker",
         "required": false

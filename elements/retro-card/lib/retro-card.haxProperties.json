@@ -25,6 +25,7 @@
       },
       {
         "property": "url",
+        "title": "Link",
         "description": "URL to open when the card is clicked.",
         "inputMethod": "haxupload",
         "required": false,
@@ -57,8 +58,8 @@
       },
       {
         "property": "hoverSource",
-        "description": "Media source shown when the card is hovered or activated.",
         "title": "Source on hover",
+        "description": "Media source shown when the card is hovered or activated.",
         "inputMethod": "haxupload",
         "noVoiceRecord": true,
         "noCamera": true,
@@ -70,8 +71,8 @@
     "advanced": [
       {
         "property": "accentColor",
-        "description": "Accent color applied across the card.",
         "title": "Accent Color",
+        "description": "Accent color applied across the card.",
         "inputMethod": "colorpicker",
         "required": false
       }
