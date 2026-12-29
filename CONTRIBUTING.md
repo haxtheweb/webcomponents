@@ -512,9 +512,9 @@ export PATH=~/.npm-global/bin:$PATH
 ```bash
 # Check your Node version
 node --version
-# If using nvm, switch to Node 22+
-nvm install 22
-nvm use 22
+# If using nvm, switch to Node 26 (package.json engines names the latest LTS)
+nvm install 26
+nvm use 26
 ```
 
 ### Development Issues
