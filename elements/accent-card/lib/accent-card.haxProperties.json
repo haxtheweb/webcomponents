@@ -87,7 +87,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Image horizontal alignment",
         "description": "Image Horizontal Alignment",
         "inputMethod": "select",
         "options": {
@@ -98,7 +98,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Image vertical alignment",
         "description": "Image Vertical Alignment",
         "inputMethod": "select",
         "options": {
