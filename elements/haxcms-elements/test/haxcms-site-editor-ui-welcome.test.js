@@ -271,6 +271,54 @@ describe("haxcms-site-editor-ui welcome", () => {
       element.auditFindings = [];
     });
 
+    it("opening a finding waits for the page to be in the editor", async () => {
+      const before = {
+        editMode: store.editMode,
+        editor: store.cmsSiteEditor.instance,
+        body: HAXStore.activeHaxBody,
+        node: HAXStore.activeNode,
+      };
+      const body = document.createElement("div");
+      body.innerHTML = "<h2>Old copy</h2>";
+      body.haxToContent = async () => body.innerHTML;
+      document.body.appendChild(body);
+      // the editor only knows of an import once the store is in edit mode
+      const asked = [];
+      let release;
+      try {
+        store.editMode = false;
+        await element.updateComplete;
+        store.cmsSiteEditor.instance = {
+          whenEditModeReady: () => {
+            asked.push(store.editMode);
+            return new Promise((resolve) => {
+              release = resolve;
+            });
+          },
+        };
+        HAXStore.activeHaxBody = body;
+        HAXStore.activeNode = null;
+        const opened = element._openAuditFinding({
+          kind: "headingSkip",
+          tag: "h2",
+          index: 0,
+        });
+        await waitUntil(() => asked.length);
+        expect(asked).to.deep.equal([true]);
+        expect(HAXStore.activeNode).to.equal(null);
+        body.innerHTML = "<h2>New copy</h2>";
+        release();
+        await opened;
+        expect(HAXStore.activeNode).to.equal(body.querySelector("h2"));
+      } finally {
+        HAXStore.activeNode = before.node;
+        HAXStore.activeHaxBody = before.body;
+        store.cmsSiteEditor.instance = before.editor;
+        store.editMode = before.editMode;
+        body.remove();
+      }
+    });
+
     it("checks the saved page while viewing", async () => {
       await element._auditSaved(
         '<h2>One</h2><h4>Skip</h4><img src="files/a.png">',
