@@ -5,6 +5,7 @@
  */
 import { html, css } from "lit";
 import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js";
+import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-button.js";
@@ -27,7 +28,9 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-tit
  *  - Data Store - https://haxtheweb.org/documentation/developers/haxsite/data-store
  * @element example-haxcms-theme
  */
-class ExampleHaxcmsTheme extends HAXCMSLitElementTheme {
+// DDDSuper is what defines the DDD design tokens (--ddd-spacing-*, --ddd-font-*,
+// --ddd-border-*) this theme's CSS is written in; without it they are all unset.
+class ExampleHaxcmsTheme extends DDDSuper(HAXCMSLitElementTheme) {
   /**
    * Store the tag name to make it easier to obtain directly.
    * @notice function name must be here for tooling to operate correctly
@@ -130,7 +133,14 @@ class ExampleHaxcmsTheme extends HAXCMSLitElementTheme {
         header {
           display: flex;
         }
+        /* the page list is a row that wraps (DDD lays a list out as a
+           column, which is right for content, not for this menu) */
         ul {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-1);
           margin: var(--ddd-spacing-0);
           padding: var(--ddd-spacing-0);
         }
