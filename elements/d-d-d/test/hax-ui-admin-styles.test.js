@@ -191,7 +191,9 @@ describe("HaxUiAdminStyles: the one HAX UI admin layer", () => {
     expect(style("tool").borderTopStyle).to.equal("solid");
     expect(style("group").height).to.equal("40px");
     expect(style("tokens").minHeight).to.equal("40px");
-    expect(style("token-x").width).to.equal("20px");
+    // the remove button on a token is a full 24px target (WCAG 2.2, 2.5.8)
+    expect(style("token-x").width).to.equal("24px");
+    expect(style("token-x").height).to.equal("24px");
     expect(
       globalThis.getComputedStyle(box("group").querySelector(".unit"))
         .borderLeftStyle,

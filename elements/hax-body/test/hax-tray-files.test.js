@@ -96,6 +96,29 @@ describe("hax-tray-files", () => {
     expect(foot.textContent).to.include("Manage files");
   });
 
+  it("an upload rereads the list when it is showing, and waits when it is not (haxtheweb/issues#3593 T10)", async () => {
+    const el = await make();
+    // on screen: read again
+    let before = calls.length;
+    globalThis.dispatchEvent(new CustomEvent("hax-file-uploaded"));
+    await waitUntil(() => calls.length === before + 1 && !el.loading);
+    // not drawn (its panel is not the one up): nothing is asked for, and the
+    // list is marked as waiting
+    el.style.display = "none";
+    before = calls.length;
+    globalThis.dispatchEvent(new CustomEvent("hax-file-uploaded"));
+    await waitUntil(() => el.__stale === true);
+    expect(calls.length).to.equal(before);
+    // shown again: the list it sat out is read, once
+    el.style.display = "";
+    el._shownAgain();
+    await waitUntil(() => calls.length === before + 1 && !el.loading);
+    expect(el.__stale).to.equal(false);
+    el._shownAgain();
+    await el.updateComplete;
+    expect(calls.length).to.equal(before + 1);
+  });
+
   it("filters on the server by name", async () => {
     const el = await make();
     el._likeChanged({ detail: { value: "lake" } });

@@ -148,6 +148,12 @@ export const InsightsStyles = [
       border: 1px solid var(--hax-ui-line);
       border-radius: var(--hax-ui-radius);
     }
+    /* a table wider than the screen scrolls sideways: its wrap takes focus
+       so the arrow keys can scroll it */
+    .tbl-wrap:focus-visible {
+      outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+      outline-offset: 2px;
+    }
     table {
       width: 100%;
       border-collapse: collapse;

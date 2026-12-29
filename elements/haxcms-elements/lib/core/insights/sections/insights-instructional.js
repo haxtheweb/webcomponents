@@ -398,7 +398,7 @@ class InsightsInstructional extends I18NMixin(LitElement) {
       </h3>
       ${
         rows.length
-          ? html`<div class="tbl-wrap">
+          ? html`<div class="tbl-wrap" tabindex="0">
               <table class="heat" aria-label="${this.t.activityMap}">
                 <thead>
                   <tr>
@@ -580,7 +580,7 @@ class InsightsInstructional extends I18NMixin(LitElement) {
       <h3 class="block">${this.t.objectivesList}</h3>
       ${
         rows.length
-          ? html`<div class="tbl-wrap">
+          ? html`<div class="tbl-wrap" tabindex="0">
                 <table aria-label="${this.t.objectivesList}">
                   <thead>
                     <tr>

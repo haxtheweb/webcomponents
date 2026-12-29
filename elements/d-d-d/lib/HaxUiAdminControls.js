@@ -603,7 +603,7 @@ export const HaxUiAdminControls = [
       align-items: center;
       gap: 2px;
       height: 24px;
-      padding: 0 2px 0 8px;
+      padding: 0 0 0 8px;
       border-radius: var(--hax-ui-radius-pill);
       font-family: var(--ddd-font-mono, monospace);
       font-size: var(--hax-ui-admin-font-size-xs);
@@ -613,8 +613,10 @@ export const HaxUiAdminControls = [
     .hax-ui-token button {
       all: unset;
       cursor: pointer;
-      width: 20px;
-      height: 20px;
+      /* 24px: the smallest target WCAG 2.2 (2.5.8) allows without leaning
+         on the spacing exception */
+      width: 24px;
+      height: 24px;
       display: grid;
       place-items: center;
       border-radius: 50%;

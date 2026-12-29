@@ -441,7 +441,7 @@ class InsightsMetadata extends I18NMixin(LitElement) {
       </h3>
       ${
         rows.length
-          ? html`<div class="tbl-wrap">
+          ? html`<div class="tbl-wrap" tabindex="0">
                 <table class="pages">
                   <caption class="sr-only">
                     ${this.t.pagesCaption}

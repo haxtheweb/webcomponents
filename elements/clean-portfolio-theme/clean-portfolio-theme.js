@@ -1960,7 +1960,7 @@ export class CleanPortfolioTheme extends DDDSuper(HAXCMSLitElementTheme) {
           xmlns:dc="http://purl.org/dc/elements/1.1/"
         >
           ${
-            this.licenseImage
+            this.licenseName
               ? html`
                   <haxcms-in-place
                     address="site:license"
@@ -1975,17 +1975,9 @@ export class CleanPortfolioTheme extends DDDSuper(HAXCMSLitElementTheme) {
                       href="${sanitizeURLValue(this.licenseLink, "")}"
                       rel="noopener noreferrer"
                     >
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        fetchpriority="low"
-                        alt="${this.t.licenseGraphic.replace(
-                          "{license}",
-                          () => this.licenseName,
-                        )}"
-                        src="${this.licenseImage}"
-                      /> </a
-                  ></haxcms-in-place>
+                      ${this.licenseName}</a
+                    ></haxcms-in-place
+                  >
                 `
               : ``
           }

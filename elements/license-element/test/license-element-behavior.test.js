@@ -117,7 +117,7 @@ describe("licenseList", () => {
     });
     expect(list.by).to.equal("Creative Commons: Attribution");
     expect(list["by-nc-sa"]).to.equal(
-      "Creative Commons: Attribution non-commercial share a like",
+      "Creative Commons: Attribution-NonCommercial-ShareAlike",
     );
     expect(list.cc0).to.equal("Public domain: CC0 1.0 Universal");
     expect(list.mit).to.equal("Software: MIT License");
@@ -174,7 +174,7 @@ describe("license-element behavior", () => {
     const el = await fixture(html`<license-element></license-element>`);
     expect(el.licenseList.by.name).to.equal("Attribution");
     expect(el.licenseList["by-nc-nd"].name).to.equal(
-      "Attribution Non-commercial No derivatives",
+      "Attribution-NonCommercial-NoDerivatives",
     );
   });
 
@@ -280,7 +280,7 @@ describe("license-element behavior", () => {
     );
     expect(!!licenseLink).to.be.true;
     expect(licenseLink.textContent.trim()).to.equal(
-      "Attribution non-commercial",
+      "Attribution-NonCommercial",
     );
   });
 
@@ -329,7 +329,7 @@ describe("license-element behavior", () => {
     `);
     el.license = "by-nd";
     await el.updateComplete;
-    expect(el.licenseName).to.equal("Attribution No derivatives");
+    expect(el.licenseName).to.equal("Attribution-NoDerivatives");
     expect(el.licenseLink).to.equal(
       "https://creativecommons.org/licenses/by-nd/4.0/",
     );
@@ -414,7 +414,7 @@ describe("license-element behavior", () => {
   it("_licenseUpdated maps known shorthand to license fields", async () => {
     const el = await fixture(html`<license-element></license-element>`);
     el._licenseUpdated("by-nc-sa");
-    expect(el.licenseName).to.equal("Attribution non-commercial share a like");
+    expect(el.licenseName).to.equal("Attribution-NonCommercial-ShareAlike");
     expect(el.licenseLink).to.equal(
       "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     );
@@ -423,7 +423,7 @@ describe("license-element behavior", () => {
     );
     el._licenseUpdated("unknown-license");
     // unknown values do not clobber the current fields
-    expect(el.licenseName).to.equal("Attribution non-commercial share a like");
+    expect(el.licenseName).to.equal("Attribution-NonCommercial-ShareAlike");
   });
 
   it("exposes haxProperties for the HAX editor", () => {

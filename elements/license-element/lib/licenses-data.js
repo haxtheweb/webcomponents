@@ -35,7 +35,7 @@ export const licenseData = {
     {
       "code": "by-sa",
       "group": "creative-commons",
-      "name": "Attribution Share a like",
+      "name": "Attribution-ShareAlike",
       "tKey": "licenseBySa",
       "link": "https://creativecommons.org/licenses/by-sa/4.0/",
       "image": "https://i.creativecommons.org/l/by-sa/4.0/88x31.png"
@@ -43,7 +43,7 @@ export const licenseData = {
     {
       "code": "by-nd",
       "group": "creative-commons",
-      "name": "Attribution No derivatives",
+      "name": "Attribution-NoDerivatives",
       "tKey": "licenseByNd",
       "link": "https://creativecommons.org/licenses/by-nd/4.0/",
       "image": "https://i.creativecommons.org/l/by-nd/4.0/88x31.png"
@@ -51,7 +51,7 @@ export const licenseData = {
     {
       "code": "by-nc",
       "group": "creative-commons",
-      "name": "Attribution non-commercial",
+      "name": "Attribution-NonCommercial",
       "tKey": "licenseByNc",
       "link": "https://creativecommons.org/licenses/by-nc/4.0/",
       "image": "https://i.creativecommons.org/l/by-nc/4.0/88x31.png"
@@ -59,7 +59,7 @@ export const licenseData = {
     {
       "code": "by-nc-sa",
       "group": "creative-commons",
-      "name": "Attribution non-commercial share a like",
+      "name": "Attribution-NonCommercial-ShareAlike",
       "tKey": "licenseByNcSa",
       "link": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "image": "https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png"
@@ -67,7 +67,7 @@ export const licenseData = {
     {
       "code": "by-nc-nd",
       "group": "creative-commons",
-      "name": "Attribution Non-commercial No derivatives",
+      "name": "Attribution-NonCommercial-NoDerivatives",
       "tKey": "licenseByNcNd",
       "link": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
       "image": "https://i.creativecommons.org/l/by-nc-nd/4.0/88x31.png"

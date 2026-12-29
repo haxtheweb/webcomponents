@@ -2064,9 +2064,12 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     const items = this.items || [];
     const count = (fn) => items.filter(fn).length;
     const parts = [];
-    const added = count((i) => i.new);
-    const changed = count((i) => !i.new && i.modified);
+    // each page is counted once, as the footer under the outline counts it:
+    // a page marked for deletion is "to delete" whatever else happened to
+    // it, then new, then changed (haxtheweb/issues#3593 T12)
     const deleting = count((i) => i.delete);
+    const added = count((i) => !i.delete && i.new);
+    const changed = count((i) => !i.delete && !i.new && i.modified);
     if (added) {
       parts.push(this.t.pendingNew.replace("{count}", () => added));
     }

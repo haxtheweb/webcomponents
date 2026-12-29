@@ -740,7 +740,7 @@ class InsightsFreshness extends I18NMixin(LitElement) {
       </h3>
       ${
         rows.length
-          ? html`<div class="tbl-wrap">
+          ? html`<div class="tbl-wrap" tabindex="0">
               <table class="bulk">
                 <caption class="sr-only">
                   ${this.t.bulkCaption}
@@ -780,7 +780,7 @@ class InsightsFreshness extends I18NMixin(LitElement) {
       </h3>
       ${
         rows.length
-          ? html`<div class="tbl-wrap">
+          ? html`<div class="tbl-wrap" tabindex="0">
                 <table class="pages">
                   <caption class="sr-only">
                     ${this.t.pagesCaption}
@@ -875,7 +875,7 @@ class InsightsFreshness extends I18NMixin(LitElement) {
       }
       ${
         entries.length
-          ? html`<div class="tbl-wrap">
+          ? html`<div class="tbl-wrap" tabindex="0">
                 <table class="history" aria-label="${this.t.historyCaption}">
                   <thead>
                     <tr>

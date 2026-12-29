@@ -48,11 +48,11 @@
                 "inputMethod": "select",
                 "options": {
                   "by": "Attribution",
-                  "by-nc": "Attribution non-commercial",
-                  "by-nc-nd": "Attribution Non-commercial No derivatives",
-                  "by-nc-sa": "Attribution non-commercial share a like",
-                  "by-nd": "Attribution No derivatives",
-                  "by-sa": "Attribution Share a like"
+                  "by-nc": "Attribution-NonCommercial",
+                  "by-nc-nd": "Attribution-NonCommercial-NoDerivatives",
+                  "by-nc-sa": "Attribution-NonCommercial-ShareAlike",
+                  "by-nd": "Attribution-NoDerivatives",
+                  "by-sa": "Attribution-ShareAlike"
                 },
                 "icon": "link"
               },

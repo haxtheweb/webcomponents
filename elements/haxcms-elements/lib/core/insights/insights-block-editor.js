@@ -739,7 +739,7 @@ class InsightsBlockEditor extends I18NMixin(LitElement) {
             </p>`
           : !shown.length
             ? html`<p class="hax-ui-empty empty">${this.t.noRowsInFilter}</p>`
-            : html`<div class="tbl-wrap">
+            : html`<div class="tbl-wrap" tabindex="0">
                 <table class="block-table">
                   <caption class="sr-only">
                     ${this._label("caption", heading)}

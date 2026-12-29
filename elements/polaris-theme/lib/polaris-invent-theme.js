@@ -394,14 +394,18 @@ class PolarisInventTheme extends LTIResizingMixin(
           padding: 40px 16px 16px;
         }
 
+        /* a narrow screen: the page takes the room beside the rail and no
+           more. Sizes are not taken from 100vw, which counts a scrollbar
+           that takes up room: with one showing, 100vw is wider than the
+           page and it scrolled sideways (haxtheweb/issues#3593 T14) */
         @media screen and (max-width: 400px) {
           main {
-            width: calc(100vw - 48px);
+            min-width: 0;
             overflow: hidden;
           }
 
-          footer {
-            width: calc(100vw - 8px);
+          article {
+            min-width: 0;
           }
         }
 

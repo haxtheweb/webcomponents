@@ -194,6 +194,24 @@ describe("haxcms-goggles (developer mode)", () => {
     expect(g._issue && g._issue.kind).to.equal("docs");
   });
 
+  it("Cancel in the Flag form leaves focus on the Flag lens (haxtheweb/issues#3593 A4)", async () => {
+    const target = globalThis.document.createElement("simple-icon-lite");
+    globalThis.document.body.appendChild(target);
+    GogglesState.set({ on: true, lensOn: true, lens: "flag" });
+    const g = overlay();
+    g.phase = "";
+    g._openIssue(target);
+    await g.updateComplete;
+    expect(g._issue).to.not.equal(null);
+    await g._cancelIssue();
+    expect(g._issue).to.equal(null);
+    const focused = g.shadowRoot.activeElement;
+    expect(focused, "focus stays inside the goggles").to.not.equal(null);
+    expect(focused.classList.contains("lens")).to.equal(true);
+    expect(focused.getAttribute("aria-pressed")).to.equal("true");
+    target.remove();
+  });
+
   it("opens the Flag form on the kind of report a Merlin shortcut picked", async () => {
     const target = globalThis.document.createElement("simple-icon-lite");
     globalThis.document.body.appendChild(target);

@@ -375,11 +375,11 @@ class LicenseElement extends I18NMixin(SchemaBehaviors(DDDSuper(LitElement))) {
       author: "(author)",
       onTheLicensingDetailsPage: "on the licensing details page",
       licenseBy: "Attribution",
-      licenseBySa: "Attribution Share a like",
-      licenseByNd: "Attribution No derivatives",
-      licenseByNc: "Attribution non-commercial",
-      licenseByNcSa: "Attribution non-commercial share a like",
-      licenseByNcNd: "Attribution Non-commercial No derivatives",
+      licenseBySa: "Attribution-ShareAlike",
+      licenseByNd: "Attribution-NoDerivatives",
+      licenseByNc: "Attribution-NonCommercial",
+      licenseByNcSa: "Attribution-NonCommercial-ShareAlike",
+      licenseByNcNd: "Attribution-NonCommercial-NoDerivatives",
     };
     this.registerLocalization({
       context: this,

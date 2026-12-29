@@ -54,6 +54,12 @@ export class HAXCMSSitePluginsAPI {
   constructor() {
     // plugin id -> { operationId -> { method, route } }
     this.__ops = {};
+    // GET address -> the request on its way, shared by everyone asking for
+    // the same thing at the same moment
+    this.__asking = new Map();
+    // each change is announced (PLUGINS_CHANGED) as it lands. A screen that
+    // makes several in a row turns this off, then announces once itself.
+    this.announceChanges = true;
   }
 
   /**
@@ -91,9 +97,38 @@ export class HAXCMSSitePluginsAPI {
       headers["Content-Type"] = "application/json";
       init.body = JSON.stringify(opts.body);
     }
+    // two screens asking for the same thing at once share one request
+    // (haxtheweb/issues#3593 T10). Only a plain read: nothing is kept once
+    // it has answered, so the next ask reads again.
+    const shared =
+      method === "GET" && opts.body === undefined && !opts.raw
+        ? `${url.href} ${headers["X-HAXCMS-Site-Token"] || ""}`
+        : "";
+    if (shared && this.__asking.has(shared)) {
+      // each asker gets its own copy, so one changing what it was handed
+      // never changes what another reads
+      return this.__asking.get(shared).then((answer) => {
+        try {
+          return structuredClone(answer);
+        } catch {
+          return answer;
+        }
+      });
+    }
+    const answering = this._answer(url.href, init, opts);
+    if (shared) {
+      this.__asking.set(shared, answering);
+      const done = () => this.__asking.delete(shared);
+      answering.then(done, done);
+    }
+    return answering;
+  }
+
+  /** sends one request and reads its answer the way makeCall answers */
+  async _answer(href, init, opts = {}) {
     let res;
     try {
-      res = await siteApiFetch(url.href, init);
+      res = await siteApiFetch(href, init);
     } catch (e) {
       return {
         status: 0,
@@ -250,7 +285,7 @@ export class HAXCMSSitePluginsAPI {
   /** tells the page once a plugin was turned on or off, then the answer */
   async _changed(sending) {
     const answer = await sending;
-    if (answer && answer.status === 200) {
+    if (answer && answer.status === 200 && this.announceChanges !== false) {
       globalThis.dispatchEvent(new CustomEvent(PLUGINS_CHANGED));
     }
     return answer;

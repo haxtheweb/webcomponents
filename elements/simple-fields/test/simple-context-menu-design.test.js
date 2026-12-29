@@ -61,6 +61,18 @@ describe("simple-context-menu HAX UI design", () => {
     expect(header.getAttribute("aria-hidden")).to.equal("true");
   });
 
+  it("the dialog the menu sits in has the menu's name (haxtheweb/issues#3593 A8)", async () => {
+    const dialog = el.shadowRoot.querySelector("dialog");
+    expect(dialog.getAttribute("aria-label")).to.equal("Page actions");
+    const bare = await fixture(
+      html`<simple-context-menu><button>One</button></simple-context-menu>`,
+    );
+    await bare.updateComplete;
+    expect(
+      bare.shadowRoot.querySelector("dialog").getAttribute("aria-label"),
+    ).to.equal("Menu");
+  });
+
   it("an item that sets its own role keeps it", async () => {
     const own = await fixture(
       html`<simple-context-menu>
