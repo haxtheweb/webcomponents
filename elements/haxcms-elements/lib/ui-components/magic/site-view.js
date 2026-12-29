@@ -10,6 +10,11 @@ import {
   extractViewsRecords,
   resolveSiteApiBasePath,
 } from "../../core/utils/haxcms-views-spec-utility.js";
+import {
+  getSiteApiJwt,
+  siteApiFetch,
+} from "../../core/utils/site-api-auth-fetch.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
@@ -45,6 +50,28 @@ export const mediaKeys = [
   "video",
 ];
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** the views plugin's routes (haxtheweb/issues#2958), under the site's API */
+const VIEWS_ROUTE = "/v1/plugins/views/";
+
+/** What the views plugin answers for a view, or null for anything else. */
+const asResults = (data) =>
+  data && data.view && Array.isArray(data.records) && Array.isArray(data.fields)
+    ? data
+    : null;
+
+/**
+ * `site-view`
+ * Shows a list of records from the site. With `view`, the uuid of a view
+ * saved with the views plugin: the plugin answers what it shows, a static
+ * copy of the site reads the file beside its pages, and one edit to the view
+ * changes every page that shows it. Without it, `src`, `entity` and
+ * `renderer` ask the site's API directly, as they always have.
+ *
+ * A saved view that is gone, or whose plugin is off, shows visitors nothing
+ * at all; someone signed in sees a note saying why.
+ * @element site-view
+ */
 export class SiteView extends I18NMixin(DDD) {
   static get tag() {
     return "site-view";
@@ -78,6 +105,43 @@ export class SiteView extends I18NMixin(DDD) {
             var(--ddd-theme-default-slateGray),
             var(--ddd-theme-default-limestoneLight)
           );
+        }
+        .search {
+          max-width: 480px;
+          margin: 0 0 var(--ddd-spacing-4);
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-3);
+          border: var(--ddd-border-size-xs) solid currentColor;
+          border-radius: var(--ddd-radius-sm);
+          --simple-fields-color: currentColor;
+          --simple-fields-field-color: currentColor;
+          --simple-fields-background-color: transparent;
+          --simple-fields-border-bottom-size: 0;
+          --simple-fields-border-bottom-focus-size: 0;
+          --simple-fields-margin: 0;
+          --simple-fields-margin-small: 0;
+          --simple-fields-input-max-width: 100%;
+          --simple-fields-row-focus-outline-width: 0;
+        }
+        .search::part(label) {
+          padding-inline-end: var(--ddd-spacing-3);
+        }
+        .search:focus-within {
+          outline: var(--ddd-border-size-md) solid currentColor;
+          outline-offset: 2px;
+        }
+        .count {
+          margin: 0 0 var(--ddd-spacing-4);
+          font-size: var(--ddd-font-size-4xs);
+        }
+        /* only someone signed in sees it: why nothing is here */
+        .note {
+          padding: var(--ddd-spacing-4);
+          font-size: var(--ddd-font-size-4xs);
+          border: var(--ddd-border-size-xs) dashed currentColor;
+          border-radius: var(--ddd-radius-sm);
+        }
+        .note p {
+          margin: 0;
         }
         .error {
           padding: var(--ddd-spacing-4);
@@ -127,6 +191,16 @@ export class SiteView extends I18NMixin(DDD) {
       viewsNoPlaylistRecords:
         "No media records available for playlist rendering.",
       viewsOpenRecord: "Open record",
+      search: "Search",
+      loading: "Loading",
+      resultsCount: "{count} results",
+      oneResult: "1 result",
+      noSavedView: "None, use the settings below",
+      savedViewDeleted:
+        "The view shown here was deleted. Choose another one. Visitors see nothing here.",
+      savedViewPluginOff:
+        "What was shown here comes from the {title} plugin, which is off. Turn it on in Site Settings, Plugins. Visitors see nothing here.",
+      viewsPlugin: "Views",
     };
     this.registerLocalization({
       context: this,
@@ -134,6 +208,11 @@ export class SiteView extends I18NMixin(DDD) {
         new URL("../../../locales/site-view.en.json", import.meta.url).href +
         "/../",
     });
+    this.view = "";
+    this.preview = null;
+    this._saved = null;
+    this._missing = "";
+    this._query = "";
     this.src = "";
     this.renderer = "collection";
     this.entity = "";
@@ -143,11 +222,19 @@ export class SiteView extends I18NMixin(DDD) {
     this.editMode = false;
     this.breakSiteView = false;
     this.__fetchDebounce = null;
+    this.__request = 0;
   }
 
   static get properties() {
     return {
       ...super.properties,
+      /** uuid of a saved view; takes the place of src, entity and renderer */
+      view: { type: String },
+      /** results to draw instead of asking for any: the views builder's preview */
+      preview: { type: Object, attribute: false },
+      _saved: { state: true },
+      _missing: { state: true },
+      _query: { state: true },
       src: { type: String },
       renderer: { type: String },
       entity: { type: String },
@@ -175,12 +262,28 @@ export class SiteView extends I18NMixin(DDD) {
     this._fetchData();
   }
 
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    if (changedProperties.has("view") && changedProperties.get("view")) {
+      // another view: nothing of the last one stays while this one loads
+      this._saved = null;
+      this._query = "";
+    }
+  }
+
+  disconnectedCallback() {
+    clearTimeout(this.__fetchDebounce);
+    super.disconnectedCallback();
+  }
+
   updated(changedProperties) {
     if (super.updated) {
       super.updated(changedProperties);
     }
     changedProperties.forEach((oldValue, propName) => {
-      if (["src", "renderer", "entity"].includes(propName)) {
+      if (["view", "src", "renderer", "entity"].includes(propName)) {
         this._fetchData();
       }
       if (propName === "breakSiteView" && this.breakSiteView) {
@@ -189,11 +292,132 @@ export class SiteView extends I18NMixin(DDD) {
     });
   }
 
-  _fetchData() {
+  _fetchData(wait = 100) {
     clearTimeout(this.__fetchDebounce);
     this.__fetchDebounce = setTimeout(() => {
-      this._doFetch();
-    }, 100);
+      if (this.preview) {
+        return;
+      }
+      if (this.view) {
+        this._fetchSaved();
+      } else {
+        this._doFetch();
+      }
+    }, wait);
+  }
+
+  /**
+   * Load a saved view: the plugin's answer, or in a copy of the site with no
+   * server the file written beside its pages.
+   */
+  async _fetchSaved() {
+    const request = ++this.__request;
+    const uuid = this.view.trim().toLowerCase();
+    const stale = () => request !== this.__request;
+    let results = null;
+    this._missing = "";
+    if (UUID.test(uuid)) {
+      this.loading = true;
+      const q = this._query.trim();
+      const api = resolveSiteApiBasePath();
+      const search = q ? `?${new URLSearchParams({ q })}` : "";
+      // a static copy has no plugin to ask, only the files
+      const staticCopy =
+        ["published", "11ty"].includes(globalThis.HAXCMSContext) &&
+        globalThis.HAXCMSSiteApi !== true;
+      if (!staticCopy) {
+        results = asResults(
+          await this._json(
+            siteApiFetch(`${api}${VIEWS_ROUTE}views/${uuid}/results${search}`, {
+              headers: { Accept: "application/json" },
+            }),
+          ),
+        );
+      }
+      if (!results && !stale()) {
+        const file = `${api.replace(/x\/api$/, "")}views-${uuid}.json`;
+        const kept = asResults(await this._json(fetch(file)));
+        results = kept ? this._searchKept(kept, q) : null;
+      }
+    }
+    if (stale()) {
+      return;
+    }
+    this.loading = false;
+    this._saved = results;
+    if (!results) {
+      await this._whyMissing(uuid, stale);
+    }
+  }
+
+  /** The body of an answer, or null when there is none that can be read. */
+  async _json(asking) {
+    try {
+      const response = await asking;
+      return response.ok ? await response.json() : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Search the records a static copy carries, the way the server does. */
+  _searchKept(kept, q) {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const names = kept.fields
+      .filter((field) => ["text", "tags"].includes(field.type))
+      .map((field) => field.name);
+    const found = words.length
+      ? kept.records.filter((record) => {
+          const text = names
+            .flatMap((name) => record[name] || [])
+            .join(" ")
+            .toLowerCase();
+          return words.every((word) => text.includes(word));
+        })
+      : kept.records;
+    return {
+      ...kept,
+      total: words.length ? found.length : kept.total,
+      records: found.slice(0, kept.view.limit),
+    };
+  }
+
+  /**
+   * Nothing to show: visitors see nothing, someone signed in is told why.
+   * The plugin names what is off only to them.
+   */
+  async _whyMissing(uuid, stale) {
+    if (!getSiteApiJwt()) {
+      return;
+    }
+    const { sitePluginsApi } =
+      await import("../../core/utils/haxcms-site-plugins-api.js");
+    const answer = await sitePluginsApi().callPluginOperation(
+      "views",
+      "viewsMissing",
+      { params: { id: uuid } },
+    );
+    if (stale()) {
+      return;
+    }
+    const said = answer && answer.status === 200 ? answer.data : null;
+    if (said && said.reason === "deleted") {
+      this.i18nDefault("_missing", "savedViewDeleted");
+    } else if (!said || said.reason === "plugin") {
+      const title = said && said.plugin ? said.plugin.title : "";
+      this.i18nDefault("_missing", (t) =>
+        t.savedViewPluginOff.replace("{title}", () => title || t.viewsPlugin),
+      );
+    }
+  }
+
+  _onSearch(e) {
+    const value = e.detail ? String(e.detail.value || "") : "";
+    // also fires for the value it was drawn with
+    if (value !== this._query) {
+      this._query = value;
+      this._fetchData(300);
+    }
   }
 
   _getFetchUrl() {
@@ -220,6 +444,7 @@ export class SiteView extends I18NMixin(DDD) {
   }
 
   async _doFetch() {
+    this.__request++;
     const url = this._getFetchUrl();
     if (!url) {
       return;
@@ -279,11 +504,95 @@ export class SiteView extends I18NMixin(DDD) {
     }
   }
 
+  /** What a saved view draws: its records, its display and the renderer's options. */
+  _savedParts(results) {
+    const { view, fields } = results;
+    const dates = fields.filter((f) => f.type === "date").map((f) => f.name);
+    const columns = fields.filter((f) => !["link", "image"].includes(f.type));
+    const table = view.display === "table";
+    const lang = this.lang || globalThis.document.documentElement.lang || "en";
+    const day = (value) => {
+      const date = new Date(value);
+      return value && !Number.isNaN(date.getTime())
+        ? date.toLocaleDateString(lang, { dateStyle: "medium" })
+        : "";
+    };
+    return {
+      // a table shows its dates as people write them; other displays read them
+      records: table
+        ? results.records.map((record) => ({
+            ...record,
+            ...Object.fromEntries(dates.map((n) => [n, day(record[n])])),
+          }))
+        : results.records,
+      renderer: view.display,
+      options: {
+        selectedEntity: view.title,
+        selectedFields: columns.map((f) => f.name),
+        t: this.t,
+      },
+    };
+  }
+
+  _renderSaved(results) {
+    const { records, renderer, options } = this._savedParts(results);
+    return html`
+      ${
+        results.view.search
+          ? html`<simple-fields-field
+                class="search"
+                type="text"
+                label="${this.t.search}"
+                .value="${this._query}"
+                @value-changed="${this._onSearch}"
+              ></simple-fields-field>
+              <p class="count" role="status">
+                ${
+                  results.total === 1
+                    ? this.t.oneResult
+                    : this.t.resultsCount.replace(
+                        "{count}",
+                        () => results.total,
+                      )
+                }
+              </p>`
+          : ""
+      }
+      ${
+        records.length
+          ? renderPreview(records, renderer, options)
+          : results.view.search
+            ? ""
+            : html`<div class="empty" role="status">
+                ${this.t.noResultsFound}
+              </div>`
+      }
+    `;
+  }
+
   render() {
+    if (this.preview || this.view) {
+      const results = asResults(this.preview) || this._saved;
+      if (results) {
+        return this._renderSaved(results);
+      }
+      if (this._missing) {
+        return html`<div class="note" role="note">
+          <p>${this._missing}</p>
+        </div>`;
+      }
+      if (!this.loading) {
+        return html``;
+      }
+    }
     if (this.loading) {
       return html`
         <div class="loading">
-          <simple-icon-lite icon="hax:loading"></simple-icon-lite>
+          <simple-icon-lite
+            icon="hax:loading"
+            role="img"
+            aria-label="${this.t.loading}"
+          ></simple-icon-lite>
         </div>
       `;
     }
@@ -311,14 +620,20 @@ export class SiteView extends I18NMixin(DDD) {
     if (!this.shadowRoot) {
       return;
     }
+    if (this.view && !this._saved) {
+      // nothing to turn into content yet, and the block must not vanish
+      this.breakSiteView = false;
+      return;
+    }
     const container = globalThis.document.createElement("div");
-    render(
-      renderPreview(this.results, this.renderer, {
-        selectedEntity: this.entity,
-        t: this.t,
-      }),
-      container,
-    );
+    const { records, renderer, options } = this.view
+      ? this._savedParts(this._saved)
+      : {
+          records: this.results,
+          renderer: this.renderer,
+          options: { selectedEntity: this.entity, t: this.t },
+        };
+    render(renderPreview(records, renderer, options), container);
     const parent = this.parentNode;
     if (parent) {
       while (container.firstChild) {
@@ -336,6 +651,7 @@ export class SiteView extends I18NMixin(DDD) {
     return {
       editModeChanged: "haxeditModeChanged",
       activeElementChanged: "haxactiveElementChanged",
+      setupActiveElementForm: "haxsetupActiveElementForm",
       inlineContextMenu: "haxinlineContextMenu",
       preProcessNodeToContent: "haxPreProcessNodeToContent",
     };
@@ -351,9 +667,60 @@ export class SiteView extends I18NMixin(DDD) {
     }
   }
 
+  /**
+   * Fill the Saved view setting with the site's views. They are asked for
+   * each time the block is picked, so one just made is there.
+   */
+  haxsetupActiveElementForm(props) {
+    const field = props?.settings?.configure?.find(
+      (f) => f.property === "view",
+    );
+    if (!field) {
+      return;
+    }
+    const views = this.__views || [];
+    const options = { "": this.t.noSavedView };
+    views.forEach((view) => {
+      options[view.uuid] = view.title;
+    });
+    if (this.view && !options[this.view]) {
+      // still loading, or gone: what is set stays set
+      options[this.view] = this._saved ? this._saved.view.title : this.view;
+    }
+    field.options = options;
+    if (!this.__views) {
+      this._loadViews();
+    }
+  }
+
+  async _loadViews() {
+    this.__views = [];
+    const { sitePluginsApi } =
+      await import("../../core/utils/haxcms-site-plugins-api.js");
+    const answer = await sitePluginsApi().callPluginOperation(
+      "views",
+      "viewsList",
+    );
+    const list = answer && answer.status === 200 ? answer.data.views : null;
+    this.__views = Array.isArray(list) ? list : [];
+    const hax = globalThis.HaxStore?.requestAvailability?.();
+    if (this.__views.length && hax?.activeNode === this) {
+      await hax.refreshActiveNodeForm();
+    }
+    // asked again the next time the block is picked
+    setTimeout(() => {
+      this.__views = null;
+    }, 5000);
+  }
+
   haxPreProcessNodeToContent(node) {
     while (node.firstChild) {
       node.removeChild(node.firstChild);
+    }
+    if (this.view) {
+      // the page keeps only which view it shows: a copy of what it listed
+      // today would be wrong tomorrow
+      return node;
     }
     if (this.shadowRoot) {
       Array.from(this.shadowRoot.children).forEach((child) => {

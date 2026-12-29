@@ -1317,6 +1317,29 @@ describe("haxcms-site-admin plugin screens", () => {
     expect(api.takeShown()).to.equal(null);
   });
 
+  it("the views plugin's screen takes the place of core's, saved addresses included", async () => {
+    const core = (shell) =>
+      shell.shadowRoot.querySelector('.rail-item[data-route="views"]');
+    const without = await shellOn("structure");
+    expect(core(without)).to.not.equal(null);
+    list = [{ plugin: "views", label: "Views", icon: "" }];
+    const shell = await shellOn("structure");
+    expect(core(shell)).to.equal(null);
+    expect(
+      shell.shadowRoot.querySelectorAll('[data-plugin="views"]'),
+    ).to.have.length(1);
+    let went = "";
+    await fixture(
+      html`<haxcms-site-admin
+        route="views"
+        @haxcms-site-admin-navigate="${(e) => (went = e.detail.route)}"
+      ></haxcms-site-admin>`,
+    );
+    await waitUntil(() => went);
+    expect(went).to.equal("plugins");
+    expect(api.takeShown()).to.deep.equal({ plugin: "views", configure: true });
+  });
+
   it("follows plugins being turned on or off, and hides with Plugins", async () => {
     const shell = await shellOn("admin");
     list = [];
