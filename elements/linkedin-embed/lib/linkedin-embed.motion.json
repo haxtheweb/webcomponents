@@ -96,10 +96,15 @@
         {
           "name": "vanityname",
           "desc": "LinkedIn profile name from the…"
+        },
+        {
+          "name": "locale",
+          "desc": "Kept so existing content stays…"
         }
       ],
       "active": [
         [5, 0],
+        [7.4, 1],
         [14.8, 0]
       ]
     },
@@ -121,6 +126,14 @@
     },
     {
       "type": "text",
+      "x": 1022,
+      "y": 304,
+      "c": "code",
+      "in": 7.4,
+      "s": "locale=\"en_US\""
+    },
+    {
+      "type": "text",
       "x": 1000,
       "y": 272,
       "c": "code",
@@ -131,6 +144,13 @@
           5,
           {
             "y": 304
+          },
+          0.4
+        ],
+        [
+          7.4,
+          {
+            "y": 336
           },
           0.4
         ]
@@ -150,6 +170,13 @@
             "y": 336
           },
           0.4
+        ],
+        [
+          7.4,
+          {
+            "y": 368
+          },
+          0.4
         ]
       ]
     },
@@ -164,6 +191,18 @@
       "dir": 1,
       "in": 5.2,
       "out": 7.2
+    },
+    {
+      "type": "callout",
+      "px": 770,
+      "py": 518,
+      "ex": 796,
+      "ey": 570,
+      "label": "locale",
+      "sub": "\"en_US\"",
+      "dir": 1,
+      "in": 7.6000000000000005,
+      "out": 9.600000000000001
     }
   ],
   "beats": [
@@ -188,10 +227,10 @@
   ],
   "end": {
     "in": 17.8,
-    "line": "LinkedIn profile badge embed web component",
+    "line": "Link to a LinkedIn profile (LinkedIn no longer serves embed…",
     "code": ""
   },
-  "surfaceHash": "0d38df675525",
+  "surfaceHash": "9ff6055bdee6",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

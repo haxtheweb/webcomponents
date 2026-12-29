@@ -171,3 +171,46 @@ test("file settings show a file of the kind they take", () => {
   assert.match(scene, /poster=\\"photo\.jpg/);
   assert.match(scene, /rows=\\"data\.csv/);
 });
+
+test("switches are shown on, null is no value, and filled-in fields are skipped", () => {
+  const scene = JSON.stringify(
+    draftWalkthrough({
+      ...plain,
+      haxCapable: true,
+      demoHtml: "<docs-probe></docs-probe>",
+      attributes: [
+        attr("quiet", "Plays without sound", "boolean", "false"),
+        attr("deck", "File to show", "string", "null"),
+      ],
+      hax: {
+        gizmo: { title: "Docs probe" },
+        settings: {
+          configure: [
+            {
+              property: "deck",
+              title: "Deck",
+              inputMethod: "haxupload",
+              description: "Drop a .pptx file here.",
+            },
+            {
+              property: "quiet",
+              title: "Quiet",
+              inputMethod: "boolean",
+              description: "Plays without sound.",
+            },
+            {
+              property: "lab",
+              title: "Lab",
+              inputMethod: "textfield",
+              description: "Filled in when you choose a lab.",
+            },
+          ],
+        },
+      },
+    }),
+  );
+  assert.match(scene, /deck=\\"file\.pptx/);
+  assert.match(scene, /quiet/);
+  assert.doesNotMatch(scene, /=\\"(false|null)\\"/);
+  assert.doesNotMatch(scene, /lab=/);
+});

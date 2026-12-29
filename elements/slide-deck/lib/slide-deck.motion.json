@@ -139,6 +139,10 @@
       "in": 4.6,
       "rows": [
         {
+          "name": "narration-layout",
+          "desc": "Where the narration player sits…"
+        },
+        {
           "name": "source",
           "desc": "Deck manifest"
         },
@@ -155,6 +159,7 @@
         [5, 0],
         [7.4, 1],
         [10, 2],
+        [12.4, 3],
         [14.8, 0]
       ]
     },
@@ -172,7 +177,7 @@
       "y": 272,
       "c": "code",
       "in": 5,
-      "s": "source=\"null\""
+      "s": "narration-layout=\"below\""
     },
     {
       "type": "text",
@@ -180,7 +185,7 @@
       "y": 304,
       "c": "code",
       "in": 7.4,
-      "s": "deck-id=\"null\""
+      "s": "source=\"file.pptx\""
     },
     {
       "type": "text",
@@ -188,7 +193,15 @@
       "y": 336,
       "c": "code",
       "in": 10,
-      "s": "downloadable=\"true\""
+      "s": "deck-id=\"Deck id\""
+    },
+    {
+      "type": "text",
+      "x": 1022,
+      "y": 368,
+      "c": "code",
+      "in": 12.4,
+      "s": "downloadable"
     },
     {
       "type": "text",
@@ -216,6 +229,13 @@
           10,
           {
             "y": 368
+          },
+          0.4
+        ],
+        [
+          12.4,
+          {
+            "y": 400
           },
           0.4
         ]
@@ -249,6 +269,13 @@
             "y": 400
           },
           0.4
+        ],
+        [
+          12.4,
+          {
+            "y": 432
+          },
+          0.4
         ]
       ]
     },
@@ -258,8 +285,8 @@
       "py": 494,
       "ex": 616,
       "ey": 546,
-      "label": "source",
-      "sub": "upload or link",
+      "label": "narration-layout",
+      "sub": "Below the slide · Beside the slide",
       "dir": 1,
       "in": 5.2,
       "out": 7.2
@@ -270,8 +297,8 @@
       "py": 494,
       "ex": 796,
       "ey": 546,
-      "label": "deck-id",
-      "sub": "\"null\"",
+      "label": "source",
+      "sub": "upload or link",
       "dir": 1,
       "in": 7.6000000000000005,
       "out": 9.600000000000001
@@ -282,11 +309,23 @@
       "py": 494,
       "ex": 616,
       "ey": 546,
-      "label": "downloadable",
-      "sub": "on or off",
+      "label": "deck-id",
+      "sub": "\"Deck id\"",
       "dir": 1,
       "in": 10.2,
       "out": 12.2
+    },
+    {
+      "type": "callout",
+      "px": 770,
+      "py": 494,
+      "ex": 796,
+      "ey": 546,
+      "label": "downloadable",
+      "sub": "on or off",
+      "dir": 1,
+      "in": 12.6,
+      "out": 14.600000000000001
     }
   ],
   "beats": [
@@ -299,14 +338,14 @@
     {
       "t": 4.8,
       "out": 9.8,
-      "title": "Set deck manifest",
-      "text": "Drop a .pptx file and it is converted to a slide deck automatically."
+      "title": "Set narration layout",
+      "text": "Narration layout: Below the slide or Beside the slide."
     },
     {
       "t": 10,
       "out": 14.6,
-      "title": "Set downloadable",
-      "text": "Show a download button for the original PowerPoint file in the player controls."
+      "title": "Set deck id",
+      "text": "Only needed when a page holds more than one deck, so slide links stay distinct."
     },
     {
       "t": 14.8,
@@ -320,7 +359,7 @@
     "line": "Present an imported PowerPoint deck slide by slide, with sp…",
     "code": "<slide-deck></slide-deck>"
   },
-  "surfaceHash": "055a7ebe5eda",
+  "surfaceHash": "9f538f52a152",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

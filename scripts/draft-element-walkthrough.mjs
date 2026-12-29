@@ -158,7 +158,9 @@ export function settingsOf(d) {
   const pool = [...(s.configure || []), ...(s.advanced || [])].filter(
     (x) =>
       (x.property || x.attribute || x.slot !== undefined) &&
-      x.inputMethod !== "code-editor",
+      x.inputMethod !== "code-editor" &&
+      // the block fills these in; an author never types them
+      !/^filled in\b/i.test(String(x.description || "").trim()),
   );
   const shared = sharedDescriptions(pool);
   const seen = new Set();
@@ -441,17 +443,22 @@ function fileFor(r) {
     return "captions.vtt";
   if (/\bsource\b/i.test(r.title || "") && /\b(AR|3D) (file|model)/.test(about))
     return "model.gltf";
+  // "Upload or link a .h5p file"
+  const named = /\.([a-z0-9]{2,5}) file\b/i.exec(about);
+  if (r.input === "haxupload" && named) return `file.${named[1].toLowerCase()}`;
   return r.input === "haxupload" ? "photo.jpg" : "";
 }
 
 function exampleValue(r) {
   if (typeof r.value === "object" || typeof r.value === "function")
     r.value = undefined;
+  // a switch is shown turned on: attr="false" in HTML would turn it on too
+  if (r.input === "boolean") return true;
+  // a default of null is no value, not the word
+  if (/^(null|undefined)$/.test(String(r.value))) r.value = undefined;
   if (r.value !== undefined && r.value !== null && r.value !== "") {
-    if (typeof r.value === "boolean") return r.value;
     return String(r.value);
   }
-  if (r.input === "boolean") return true;
   if (r.input === "select" && r.optionValues && r.optionValues.length)
     return r.optionValues[0];
   if (r.input === "number" || r.input === "slider") return "3";
@@ -459,6 +466,9 @@ function exampleValue(r) {
   const file = fileFor(r);
   if (file) return file;
   if (r.input === "iconpicker") return "star";
+  // a version the description gives as its example ("such as 1.2.0")
+  const version = /such as (\d+(?:\.\d+)+)/.exec(String(r.desc || ""));
+  if (version) return version[1];
   return clip(r.title, 18);
 }
 function subFor(r) {
