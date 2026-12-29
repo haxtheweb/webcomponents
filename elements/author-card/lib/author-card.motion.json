@@ -26,7 +26,7 @@
     },
     {
       "type": "text",
-      "s": "Author Card",
+      "s": "Author card",
       "x": 104,
       "y": 251,
       "c": "rn",
@@ -151,16 +151,16 @@
           "desc": "Author Name"
         },
         {
-          "name": "image",
-          "desc": "Profile Image"
-        },
-        {
           "name": "title",
           "desc": "Job Title"
         },
         {
           "name": "description",
           "desc": "Bio"
+        },
+        {
+          "name": "image",
+          "desc": "Profile Image"
         }
       ],
       "active": [
@@ -193,7 +193,7 @@
       "y": 304,
       "c": "code",
       "in": 7.4,
-      "s": "image=\"https://cdn.hax.cloud/…\""
+      "s": "title=\"Developer & Educator\""
     },
     {
       "type": "text",
@@ -201,7 +201,7 @@
       "y": 336,
       "c": "code",
       "in": 10,
-      "s": "title=\"Developer & Educator\""
+      "s": "description=\"btopro is a developer a…\""
     },
     {
       "type": "text",
@@ -209,7 +209,7 @@
       "y": 368,
       "c": "code",
       "in": 12.4,
-      "s": "description=\"btopro is a developer a…\""
+      "s": "image=\"https://cdn.hax.cloud/c…\""
     },
     {
       "type": "text",
@@ -305,8 +305,8 @@
       "py": 518,
       "ex": 796,
       "ey": 570,
-      "label": "image",
-      "sub": "upload or link",
+      "label": "title",
+      "sub": "\"Developer & Educator\"",
       "dir": 1,
       "in": 7.6000000000000005,
       "out": 9.600000000000001
@@ -317,8 +317,8 @@
       "py": 518,
       "ex": 616,
       "ey": 570,
-      "label": "title",
-      "sub": "\"Developer & Educator\"",
+      "label": "description",
+      "sub": "\"btopro is a developer and ed…",
       "dir": 1,
       "in": 10.2,
       "out": 12.2
@@ -329,8 +329,8 @@
       "py": 518,
       "ex": 796,
       "ey": 570,
-      "label": "description",
-      "sub": "\"btopro is a developer and ed…",
+      "label": "image",
+      "sub": "upload or link",
       "dir": 1,
       "in": 12.6,
       "out": 14.600000000000001
@@ -340,20 +340,20 @@
     {
       "t": 0.3,
       "out": 4.6,
-      "title": "Add Author Card",
-      "text": "Find Author Card in the HAX blocks menu and drop it on the page."
+      "title": "Add Author card",
+      "text": "Find Author card in the HAX blocks menu and drop it on the page."
     },
     {
       "t": 4.8,
       "out": 9.8,
-      "title": "Set author name",
-      "text": "Full name of the author. Author profile photo."
+      "title": "Set author name and job title",
+      "text": "Full name of the author. Author's position or role."
     },
     {
       "t": 10,
       "out": 14.6,
-      "title": "Set job title and bio",
-      "text": "Author's position or role. Short author biography."
+      "title": "Set bio and profile image",
+      "text": "Short author biography. Author profile photo."
     },
     {
       "t": 14.8,
@@ -367,7 +367,7 @@
     "line": "Display author information with photo, bio, and social link…",
     "code": "<author-card></author-card>"
   },
-  "surfaceHash": "78ee35a46891",
+  "surfaceHash": "d196ae66fcb0",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

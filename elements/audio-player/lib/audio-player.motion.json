@@ -193,7 +193,7 @@
       "y": 336,
       "c": "code",
       "in": 10,
-      "s": "track=\"photo.jpg\""
+      "s": "track=\"captions.vtt\""
     },
     {
       "type": "text",
@@ -359,7 +359,7 @@
     "line": "Accessible audio player with transcript support.",
     "code": "<audio-player></audio-player>"
   },
-  "surfaceHash": "138a37ef0929",
+  "surfaceHash": "6955c6bfc1d4",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

@@ -209,7 +209,7 @@
   },
   "version": 1,
   "tag": "self-check",
-  "surfaceHash": "8f85724fc68e",
+  "surfaceHash": "e12bb249b37b",
   "review": {
     "status": "draft",
     "notes": "Hand-written walkthrough. Needs human review before it is marked approved."

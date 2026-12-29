@@ -147,12 +147,12 @@
           "desc": "Alt Text"
         },
         {
-          "name": "media-title",
-          "desc": "Title"
+          "name": "src-without-animation",
+          "desc": "Still Image"
         },
         {
-          "name": "longdesc",
-          "desc": "Long Description"
+          "name": "media-title",
+          "desc": "Title"
         }
       ],
       "active": [
@@ -193,7 +193,7 @@
       "y": 336,
       "c": "code",
       "in": 10,
-      "s": "media-title=\"Spinning HAX logo\""
+      "s": "src-without-animation=\"https://cdn.hax.clou…"
     },
     {
       "type": "text",
@@ -201,7 +201,7 @@
       "y": 368,
       "c": "code",
       "in": 12.4,
-      "s": "longdesc=\"The HAX logo, three lin…\""
+      "s": "media-title=\"Spinning HAX logo\""
     },
     {
       "type": "text",
@@ -309,8 +309,8 @@
       "py": 494,
       "ex": 616,
       "ey": 546,
-      "label": "media-title",
-      "sub": "\"Spinning HAX logo\"",
+      "label": "src-without-animati…",
+      "sub": "upload or link",
       "dir": 1,
       "in": 10.2,
       "out": 12.2
@@ -321,8 +321,8 @@
       "py": 494,
       "ex": 796,
       "ey": 546,
-      "label": "longdesc",
-      "sub": "\"The HAX logo, three linked s…",
+      "label": "media-title",
+      "sub": "\"Spinning HAX logo\"",
       "dir": 1,
       "in": 12.6,
       "out": 14.600000000000001
@@ -344,8 +344,8 @@
     {
       "t": 10,
       "out": 14.6,
-      "title": "Set title and long description",
-      "text": "Title shown above the GIF. Long description of the GIF for accessibility."
+      "title": "Set still image and title",
+      "text": "URL for a still image version of the GIF. Title shown above the GIF."
     },
     {
       "t": 14.8,
@@ -359,7 +359,7 @@
     "line": "Make animated GIFs accessible.",
     "code": "<a11y-gif-player></a11y-gif-player>"
   },
-  "surfaceHash": "452c2672fd7d",
+  "surfaceHash": "a40112fce5ed",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

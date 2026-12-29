@@ -180,8 +180,8 @@
           "desc": "Background color"
         },
         {
-          "name": "scroller",
-          "desc": "Scroll button"
+          "name": "full",
+          "desc": "Full screen size"
         },
         {
           "name": "fold",
@@ -226,7 +226,7 @@
       "y": 336,
       "c": "code",
       "in": 10,
-      "s": "scroller"
+      "s": "full"
     },
     {
       "type": "text",
@@ -342,7 +342,7 @@
       "py": 518,
       "ex": 616,
       "ey": 570,
-      "label": "scroller",
+      "label": "full",
       "sub": "on or off",
       "dir": 1,
       "in": 10.2,
@@ -377,8 +377,8 @@
     {
       "t": 10,
       "out": 14.6,
-      "title": "Set scroll button",
-      "text": "Show a button that scrolls to the next section."
+      "title": "Set full screen size",
+      "text": "Fill the viewer's screen height."
     },
     {
       "t": 14.8,
@@ -392,7 +392,7 @@
     "line": "Section container for page content and screen-based layouts.",
     "code": "<page-section></page-section>"
   },
-  "surfaceHash": "9f5134dbdd06",
+  "surfaceHash": "b2a275818e6d",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

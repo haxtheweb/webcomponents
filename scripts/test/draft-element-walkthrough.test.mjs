@@ -136,3 +136,38 @@ test("select settings list their choices by label, without the empty one", () =>
   assert.deepEqual(kind.options, ["Alpha", "Beta"]);
   assert.deepEqual(kind.optionValues, ["a", "b"]);
 });
+
+test("file settings show a file of the kind they take", () => {
+  const field = (property, title, inputMethod, description = "") => ({
+    property,
+    title,
+    inputMethod,
+    description,
+  });
+  const scene = JSON.stringify(
+    draftWalkthrough({
+      ...plain,
+      haxCapable: true,
+      demoHtml: "<docs-probe></docs-probe>",
+      attributes: [],
+      hax: {
+        gizmo: { title: "Docs probe" },
+        settings: {
+          configure: [
+            field(
+              "track",
+              "Closed captions",
+              "haxupload",
+              "The captions file.",
+            ),
+            field("poster", "Poster", "haxupload", "Shown before it plays."),
+            field("rows", "Import CSV", "fileupload", "Rows from a CSV file."),
+          ],
+        },
+      },
+    }),
+  );
+  assert.match(scene, /track=\\"captions\.vtt/);
+  assert.match(scene, /poster=\\"photo\.jpg/);
+  assert.match(scene, /rows=\\"data\.csv/);
+});
