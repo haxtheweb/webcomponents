@@ -30,18 +30,18 @@
         "inputMethod": "textfield"
       },
       {
-        "property": "alt",
-        "title": "Alt",
-        "description": "Alternative text for the image.",
-        "inputMethod": "textfield"
-      },
-      {
         "property": "image",
         "title": "Image",
         "description": "Image shown with the quote.",
         "inputMethod": "haxupload",
         "noVoiceRecord": true,
         "validationType": "url"
+      },
+      {
+        "property": "alt",
+        "title": "Alt",
+        "description": "Alternative text for the image.",
+        "inputMethod": "textfield"
       }
     ],
     "advanced": [

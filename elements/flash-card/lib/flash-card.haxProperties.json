@@ -31,15 +31,15 @@
         "description": "Image file used for the card. Overrides Image Keyword.",
         "inputMethod": "haxupload",
         "noVoiceRecord": true
-      }
-    ],
-    "advanced": [
+      },
       {
         "property": "imgKeyword",
         "title": "Image Keyword",
         "description": "Word shown on a placeholder image when there is no Image Source. Overridden by Image Source.",
         "inputMethod": "textfield"
-      },
+      }
+    ],
+    "advanced": [
       {
         "property": "typeOfAction",
         "title": "Type of Action",

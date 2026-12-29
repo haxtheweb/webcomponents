@@ -61,6 +61,14 @@
         "allowedSlotWrappers": ["div", "p"]
       },
       {
+        "slot": "corner",
+        "title": "Corner",
+        "description": "Content for card corner.",
+        "inputMethod": "textfield",
+        "slotWrapper": "div",
+        "allowedSlotWrappers": ["div", "p"]
+      },
+      {
         "property": "imageSrc",
         "title": "Image",
         "description": "Optional image",
@@ -131,14 +139,6 @@
       }
     ],
     "advanced": [
-      {
-        "slot": "corner",
-        "title": "Corner",
-        "description": "Content for card corner.",
-        "inputMethod": "textfield",
-        "slotWrapper": "div",
-        "allowedSlotWrappers": ["div", "p"]
-      },
       {
         "property": "accentColor",
         "title": "Accent Color",

@@ -93,24 +93,15 @@ const SimpleFieldsFieldBehaviors = function (SuperClass) {
             color: var(--simple-fields-accent-color, #003f7d);
             transition: color ease-in-out;
           }
-          :host(
-              [type="radio"][id="settings.configure.ddd-styles.ddd-card.data-accent"]
-            )
+          :host([type="radio"][id$=".ddd-styles.ddd-card.data-accent"])
             #options,
-          :host(
-              [type="radio"][id="settings.configure.ddd-styles.ddd-card.data-primary"]
-            )
+          :host([type="radio"][id$=".ddd-styles.ddd-card.data-primary"])
             #options {
             display: flex;
             flex-wrap: balance;
           }
-          :host(
-              [type="radio"][id="settings.configure.ddd-styles.ddd-card.data-accent"]
-            )
-            .option,
-          :host(
-              [type="radio"][id="settings.configure.ddd-styles.ddd-card.data-primary"]
-            )
+          :host([type="radio"][id$=".ddd-styles.ddd-card.data-accent"]) .option,
+          :host([type="radio"][id$=".ddd-styles.ddd-card.data-primary"])
             .option {
             width: fit-content;
             margin: 0;
@@ -119,27 +110,19 @@ const SimpleFieldsFieldBehaviors = function (SuperClass) {
             display: flex;
             flex-direction: column;
           }
-          :host(
-              [type="radio"][id="settings.configure.ddd-styles.ddd-card.data-accent"]
-            )
+          :host([type="radio"][id$=".ddd-styles.ddd-card.data-accent"])
             .option
             label,
-          :host(
-              [type="radio"][id="settings.configure.ddd-styles.ddd-card.data-primary"]
-            )
+          :host([type="radio"][id$=".ddd-styles.ddd-card.data-primary"])
             .option
             label {
             margin: 0;
           }
-          :host(
-              [type="radio"][id="settings.configure.ddd-styles.ddd-card.data-accent"]
-            )
+          :host([type="radio"][id$=".ddd-styles.ddd-card.data-accent"])
             .option
             label
             d-d-d-sample,
-          :host(
-              [type="radio"][id="settings.configure.ddd-styles.ddd-card.data-primary"]
-            )
+          :host([type="radio"][id$=".ddd-styles.ddd-card.data-primary"])
             .option
             label
             d-d-d-sample {

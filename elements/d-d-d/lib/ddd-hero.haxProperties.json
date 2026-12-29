@@ -30,6 +30,18 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
+        "title": "Heading",
+        "description": "Heading shown over the media. Leave empty for none.",
+        "inputMethod": "textfield"
+      },
+      {
+        "slot": "",
+        "title": "Text",
+        "description": "Text shown under the heading, over the media.",
+        "inputMethod": "code-editor"
+      },
+      {
         "property": "source",
         "title": "Image or video",
         "description": "A JPG, PNG, WebP, GIF, MP4 or WebM file.",
@@ -44,22 +56,22 @@
         "inputMethod": "alt"
       },
       {
-        "property": "heading",
-        "title": "Heading",
-        "description": "Heading shown over the media. Leave empty for none.",
-        "inputMethod": "textfield"
+        "property": "framing",
+        "title": "Framing",
+        "description": "How the photo sits at each screen size",
+        "inputMethod": "image-framing",
+        "sourceProperty": "source",
+        "focalXProperty": "focalX",
+        "focalYProperty": "focalY"
       },
       {
-        "slot": "",
-        "title": "Text",
-        "description": "Text shown under the heading, over the media.",
-        "inputMethod": "code-editor"
-      },
-      {
-        "property": "fullWidth",
-        "title": "Full width",
-        "description": "Run edge to edge instead of sitting in the content column.",
-        "inputMethod": "boolean"
+        "property": "textPosition",
+        "title": "Text position",
+        "inputMethod": "select",
+        "options": {
+          "bottom": "Bottom",
+          "middle": "Middle"
+        }
       },
       {
         "property": "height",
@@ -72,13 +84,10 @@
         }
       },
       {
-        "property": "framing",
-        "title": "Framing",
-        "description": "How the photo sits at each screen size",
-        "inputMethod": "image-framing",
-        "sourceProperty": "source",
-        "focalXProperty": "focalX",
-        "focalYProperty": "focalY"
+        "property": "fullWidth",
+        "title": "Full width",
+        "description": "Run edge to edge instead of sitting in the content column.",
+        "inputMethod": "boolean"
       }
     ],
     "advanced": [
@@ -91,15 +100,6 @@
           "blue": "Blue",
           "bottom": "Dark at the bottom",
           "none": "None"
-        }
-      },
-      {
-        "property": "textPosition",
-        "title": "Text position",
-        "inputMethod": "select",
-        "options": {
-          "bottom": "Bottom",
-          "middle": "Middle"
         }
       },
       {

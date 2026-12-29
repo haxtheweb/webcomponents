@@ -58,6 +58,19 @@
         "required": true
       },
       {
+        "property": "srcWithoutAnimation",
+        "title": "Still Image",
+        "description": "URL for a still image version of the GIF.",
+        "inputMethod": "haxupload",
+        "noVoiceRecord": true,
+        "noScreenRecord": true,
+        "noCamera": true,
+        "fileActions": true,
+        "icon": "link",
+        "validationType": "url",
+        "required": true
+      },
+      {
         "property": "mediaTitle",
         "title": "Title",
         "description": "Title shown above the GIF.",
@@ -77,21 +90,7 @@
         "inputMethod": "textarea"
       }
     ],
-    "advanced": [
-      {
-        "property": "srcWithoutAnimation",
-        "title": "Still Image",
-        "description": "URL for a still image version of the GIF.",
-        "inputMethod": "haxupload",
-        "noVoiceRecord": true,
-        "noScreenRecord": true,
-        "noCamera": true,
-        "fileActions": true,
-        "icon": "link",
-        "validationType": "url",
-        "required": true
-      }
-    ]
+    "advanced": []
   },
   "saveOptions": {
     "unsetAttributes": [

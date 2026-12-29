@@ -28,15 +28,25 @@
   "settings": {
     "configure": [
       {
-        "property": "rowHeader",
-        "title": "Row Header",
-        "description": "Treat first row as a header.",
-        "inputMethod": "boolean"
+        "property": "dataCsv",
+        "title": "Import CSV",
+        "description": "Create a table from an uploaded CSV file.",
+        "inputMethod": "fileupload",
+        "noScreenRecord": true,
+        "noVoiceRecord": true,
+        "noCamera": true,
+        "accepts": "csv"
       },
       {
         "property": "columnHeader",
         "title": "Column Header",
         "description": "Treat first column as a header.",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "rowHeader",
+        "title": "Row Header",
+        "description": "Treat first row as a header.",
         "inputMethod": "boolean"
       },
       {
@@ -124,16 +134,6 @@
           "single-point": "Single Point",
           "checklist": "Checklist"
         }
-      },
-      {
-        "property": "dataCsv",
-        "title": "Import CSV",
-        "description": "Create a table from an uploaded CSV file.",
-        "inputMethod": "fileupload",
-        "noScreenRecord": true,
-        "noVoiceRecord": true,
-        "noCamera": true,
-        "accepts": "csv"
       }
     ],
     "developer": []

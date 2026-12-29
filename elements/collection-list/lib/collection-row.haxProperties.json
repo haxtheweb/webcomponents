@@ -54,6 +54,13 @@
         "title": "Line 2",
         "description": "Second line of text.",
         "required": false
+      },
+      {
+        "property": "tags",
+        "title": "Tags",
+        "description": "Comma-separated list of tags.",
+        "inputMethod": "textfield",
+        "required": true
       }
     ],
     "advanced": [
@@ -70,13 +77,6 @@
         "title": "Saturation effect",
         "description": "Shift image saturation on user focus.",
         "required": false
-      },
-      {
-        "property": "tags",
-        "title": "Tags",
-        "description": "Comma-separated list of tags.",
-        "inputMethod": "textfield",
-        "required": true
       },
       {
         "property": "accentColor",

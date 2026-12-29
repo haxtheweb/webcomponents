@@ -4,7 +4,6 @@
   "editingElement": "core",
   "hideDefaultSettings": true,
   "canScale": false,
-
   "canEditSource": true,
   "contentEditable": false,
   "gizmo": {
@@ -35,6 +34,13 @@
         "required": false
       },
       {
+        "property": "alt",
+        "inputMethod": "alt",
+        "title": "Alt",
+        "description": "Alternative text describing the link.",
+        "required": false
+      },
+      {
         "property": "line1",
         "inputMethod": "textfield",
         "title": "Line 1",
@@ -54,6 +60,13 @@
         "title": "Line 3",
         "description": "Third line of text.",
         "required": false
+      },
+      {
+        "property": "tags",
+        "title": "Tags",
+        "description": "Comma-separated list of tags.",
+        "inputMethod": "textfield",
+        "required": true
       }
     ],
     "advanced": [
@@ -72,24 +85,10 @@
         "required": false
       },
       {
-        "property": "tags",
-        "title": "Tags",
-        "description": "Comma-separated list of tags.",
-        "inputMethod": "textfield",
-        "required": true
-      },
-      {
         "property": "accentColor",
         "title": "Color",
         "description": "Color used for tags.",
         "inputMethod": "colorpicker"
-      },
-      {
-        "property": "alt",
-        "inputMethod": "alt",
-        "title": "Alt",
-        "description": "Alternative text describing the link.",
-        "required": false
       }
     ],
     "developer": []

@@ -581,50 +581,63 @@ export class HAXWiring {
      */
     this.standardAdvancedProps = (props, _tag) => {
       if (!props.hideDefaultSettings) {
+        // what the block already offers in its own words is not offered again
+        const own = new Set(
+          ["configure", "advanced", "developer"].flatMap((group) =>
+            (props.settings[group] || []).map(
+              (field) => field && (field.attribute || field.property),
+            ),
+          ),
+        );
+        const addDefault = (group, field) => {
+          if (!own.has(field.attribute)) {
+            props.settings[group].push(field);
+          }
+        };
         // specialized attribute to allow locking in hax of anything
-        props.settings.advanced.push({
+        addDefault("advanced", {
           attribute: "data-hax-lock",
           title: "Lock editing",
           description: "Prevent changes to this element and its content.",
           inputMethod: "boolean",
         });
         // allow classes to be modified this way
-        props.settings.developer.push({
+        addDefault("developer", {
           attribute: "class",
           title: "Classes",
           description: "CSS classes applied to the element.",
           inputMethod: "textfield",
         });
         // allow styles to be modified this way
-        props.settings.developer.push({
+        addDefault("developer", {
           attribute: "style",
           title: "Styles",
           description: "CSS styles applied to the element.",
           inputMethod: "textfield",
         });
         // allow schema definitions
-        props.settings.developer.push({
+        addDefault("developer", {
           attribute: "prefix",
           title: "Schema: prefix",
           inputMethod: "textfield",
         });
-        props.settings.developer.push({
+        addDefault("developer", {
           attribute: "typeof",
           title: "Schema: TypeOf",
           inputMethod: "textfield",
         });
-        props.settings.developer.push({
+        addDefault("developer", {
           attribute: "property",
           title: "Schema: Property",
           inputMethod: "textfield",
         });
-        props.settings.developer.push({
+        addDefault("developer", {
           attribute: "resource",
           title: "Schema: Resource ID",
           inputMethod: "textfield",
         });
         // allow the id to be modified
-        props.settings.developer.push({
+        addDefault("developer", {
           attribute: "id",
           title: "ID",
           description: "Element ID. Set this only when needed.",
@@ -632,7 +645,7 @@ export class HAXWiring {
         });
         // we need to support slot in the UI but actually shift it around under the hood
         // this is so that shadow roots don't get mad when previewing
-        props.settings.developer.push({
+        addDefault("developer", {
           attribute: "slot",
           title: "Slot",
           description: "DOM slot name.",

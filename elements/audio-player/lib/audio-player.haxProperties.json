@@ -71,9 +71,21 @@
         "inputMethod": "boolean"
       },
       {
-        "property": "hideYoutubeLink",
-        "title": "Remove open on YouTube button",
-        "description": "Removes the button for opening the video on YouTube.",
+        "property": "hideTranscript",
+        "title": "Hide Transcript",
+        "description": "Hide transcript by default.",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "darkTranscript",
+        "title": "Dark theme for transcript",
+        "description": "Enable dark theme for the transcript.",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "hideTimestamps",
+        "title": "Hide timestamps",
+        "description": "Hide the time stamps on the transcript.",
         "inputMethod": "boolean"
       },
       {
@@ -83,22 +95,16 @@
         "inputMethod": "boolean"
       },
       {
+        "property": "hideYoutubeLink",
+        "title": "Remove open on YouTube button",
+        "description": "Removes the button for opening the video on YouTube.",
+        "inputMethod": "boolean"
+      },
+      {
         "property": "accentColor",
         "title": "Accent color",
         "description": "Select the accent color for the player.",
         "inputMethod": "colorpicker"
-      },
-      {
-        "property": "hideTimestamps",
-        "title": "Hide timestamps",
-        "description": "Hide the time stamps on the transcript.",
-        "inputMethod": "boolean"
-      },
-      {
-        "property": "hideTranscript",
-        "title": "Hide Transcript",
-        "description": "Hide transcript by default.",
-        "inputMethod": "boolean"
       }
     ],
     "developer": [
@@ -117,12 +123,6 @@
         "property": "allowBackgroundPlay",
         "title": "Allow background playback",
         "description": "Videos pause / play automatically when tab loses focus; this enables video to play without tab having focus",
-        "inputMethod": "boolean"
-      },
-      {
-        "property": "darkTranscript",
-        "title": "Dark theme for transcript",
-        "description": "Enable dark theme for the transcript.",
         "inputMethod": "boolean"
       },
       {

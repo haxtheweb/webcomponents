@@ -41,7 +41,6 @@
         "description": "Statement that will be converted into the mark the words interaction.",
         "inputMethod": "textarea"
       },
-
       {
         "property": "answers",
         "title": "Answers",
@@ -52,16 +51,16 @@
         "hideDuplicate": true,
         "properties": [
           {
-            "property": "correct",
-            "title": "Correct",
-            "description": "Is this correct",
-            "inputMethod": "boolean"
-          },
-          {
             "property": "label",
             "title": "Answer",
             "inputMethod": "textfield",
             "required": true
+          },
+          {
+            "property": "correct",
+            "title": "Correct",
+            "description": "Is this correct",
+            "inputMethod": "boolean"
           },
           {
             "property": "selectedFeedback",

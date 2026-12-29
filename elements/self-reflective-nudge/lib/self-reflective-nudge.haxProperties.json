@@ -32,6 +32,12 @@
   "settings": {
     "configure": [
       {
+        "property": "prompt",
+        "title": "Prompt",
+        "description": "Question for the student. Leave empty to use the default for the input type.",
+        "inputMethod": "textfield"
+      },
+      {
         "property": "input",
         "title": "Input type",
         "description": "How the student reports how they are doing. Both use a 0 to 4 scale (grade: F=0, D=1, C=2, B=3, A=4; mood: very low=0 to great=4).",
@@ -40,12 +46,6 @@
           "grade": "Letter grade",
           "mood": "Mood"
         }
-      },
-      {
-        "property": "prompt",
-        "title": "Prompt",
-        "description": "Question for the student. Leave empty to use the default for the input type.",
-        "inputMethod": "textfield"
       },
       {
         "property": "nudges",

@@ -39,17 +39,6 @@
         "icon": "link",
         "required": true
       },
-
-      {
-        "property": "skyColor",
-        "title": "Sky color",
-        "description": "Select the color of the sky in the scene.",
-        "inputMethod": "colorpicker",
-        "type": "bar",
-        "icon": "editor:format-color-fill"
-      }
-    ],
-    "advanced": [
       {
         "property": "x",
         "title": "X",
@@ -76,8 +65,17 @@
         "type": "bar",
         "icon": "communication:location-on",
         "required": true
+      },
+      {
+        "property": "skyColor",
+        "title": "Sky color",
+        "description": "Select the color of the sky in the scene.",
+        "inputMethod": "colorpicker",
+        "type": "bar",
+        "icon": "editor:format-color-fill"
       }
-    ]
+    ],
+    "advanced": []
   },
   "demoSchema": [
     {

@@ -515,11 +515,10 @@ describe("aframe-player test", () => {
       expect(sourceProp.required).to.be.true;
       expect(sourceProp.inputMethod).to.equal("textfield");
 
-      // Coordinates are required number fields under Advanced
-      const advancedItems = haxProps.settings.advanced;
-      const xProp = advancedItems.find((item) => item.property === "x");
-      const yProp = advancedItems.find((item) => item.property === "y");
-      const zProp = advancedItems.find((item) => item.property === "z");
+      // Coordinates are required, so they are where an author sees them
+      const xProp = configItems.find((item) => item.property === "x");
+      const yProp = configItems.find((item) => item.property === "y");
+      const zProp = configItems.find((item) => item.property === "z");
 
       expect(xProp.required).to.be.true;
       expect(yProp.required).to.be.true;

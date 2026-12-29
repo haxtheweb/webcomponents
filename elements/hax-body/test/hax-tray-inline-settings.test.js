@@ -80,6 +80,7 @@ describe("hax-tray with blocks that declare settings.inline", () => {
       expect(fields()).to.not.include("status");
       expect(tray.activeValue.settings).to.have.all.keys(
         "configure",
+        "design",
         "advanced",
         "developer",
       );

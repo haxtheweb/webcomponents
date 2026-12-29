@@ -52,6 +52,59 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/undo-manager/undo-manager.js";
 import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 
+// what design systems add to a block's configure settings
+const DESIGN_SYSTEM_SETTINGS = ["ddd-styles", "bootstrap-styles"];
+/**
+ * Form groups with the look of a block on its own: the active design
+ * system's sections move from configure to design, and a block's Accent
+ * color joins the Colors section there. A block with no design section keeps
+ * every field where its schema has it, and so does one whose Colors section
+ * has an accent already, as two fields of the same name would sit together.
+ * Returns new arrays; the store's schema is not changed.
+ * @param {Object} settings { configure, advanced, developer }
+ * @returns {Object} { configure, design, advanced, developer }
+ */
+export function splitDesignSettings(settings) {
+  const isDesign = (item) =>
+    item && DESIGN_SYSTEM_SETTINGS.includes(item.property);
+  const inUse = (item) =>
+    (item.properties || []).some(
+      (section) => section && !section.hidden && !section.disabled,
+    );
+  const design = settings.configure
+    .filter((item) => isDesign(item) && inUse(item))
+    .map((item) => ({ ...item }));
+  const groups = {
+    configure: settings.configure.filter((item) => !isDesign(item)),
+    design,
+    advanced: settings.advanced,
+    developer: settings.developer,
+  };
+  const accent = settings.advanced.find(
+    (item) => item && item.property === "accentColor",
+  );
+  const ddd = design.find((item) => item.property === "ddd-styles");
+  const colors =
+    ddd && ddd.properties.find((section) => section.property === "ddd-card");
+  if (
+    accent &&
+    colors &&
+    !(colors.properties || []).some((item) => item.attribute === "data-accent")
+  ) {
+    ddd.properties = ddd.properties.map((section) =>
+      section === colors
+        ? {
+            ...section,
+            properties: [accent, ...(section.properties || [])],
+            hidden: false,
+            disabled: false,
+          }
+        : section,
+    );
+    groups.advanced = settings.advanced.filter((item) => item !== accent);
+  }
+  return groups;
+}
 /**
  * `hax-tray`
  * `The tray / dashboard area which allows for customization of all major settings`
@@ -118,6 +171,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       blocks: "Blocks",
       cancel: "Cancel",
       configure: "Configure",
+      design: "Design",
       advanced: "Advanced",
       developer: "Developer",
       alignment: "Alignment",
@@ -153,6 +207,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     this.activeValue = {
       settings: {
         configure: {},
+        design: {},
         advanced: {},
         developer: {},
       },
@@ -2694,6 +2749,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     this.activeValue = {
       settings: {
         configure: {},
+        design: {},
         advanced: {},
         developer: {},
       },
@@ -2724,6 +2780,9 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         advanced: props.settings.advanced || [],
         developer: props.settings.developer || [],
       };
+      // how a block looks is a group of its own; the shared schema keeps the
+      // design system's fields in configure, where everything else reads them
+      props.settings = splitDesignSettings(props.settings);
       // generate a human name for this
       if (typeof props.gizmo.title === typeof undefined) {
         this.humanName = activeNode.tagName.replace("-", " ").toLowerCase();
@@ -2929,6 +2988,12 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
             props.settings.configure[key].slot;
         }
       });
+      props.settings.design.forEach((val, key) => {
+        if (props.settings.design[key].attribute) {
+          props.settings.design[key].property =
+            props.settings.design[key].attribute;
+        }
+      });
       props.settings.advanced.forEach((val, key) => {
         if (props.settings.advanced[key].attribute) {
           props.settings.advanced[key].property =
@@ -2971,7 +3036,9 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         const isLocked = this.locked;
         const shouldAutoExpandConfigure =
           !isLocked &&
-          propName === "configure" &&
+          (propName === "configure" ||
+            // nothing to configure: open the first group that has fields
+            (propName === "design" && props.settings.configure.length === 0)) &&
           (isGrid ||
             // a link is only selected on purpose, from its Link options
             activeNode.tagName === "A" ||
@@ -2999,6 +3066,8 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       }
       // see if we have any configure settings or disable
       setProps("configure", this.t.configure, props.settings.configure);
+      // see if we have any design settings or disable
+      setProps("design", this.t.design, props.settings.design);
       // see if we have any configure settings or disable
       setProps("advanced", this.t.advanced, props.settings.advanced);
       // see if we have any configure settings or disable
@@ -3031,7 +3100,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       },
     ];
     this.activeValue = {
-      settings: { configure: {}, advanced: {}, developer: {} },
+      settings: { configure: {}, design: {}, advanced: {}, developer: {} },
     };
     const form =
       this.shadowRoot && this.shadowRoot.querySelector("#settingsform");
@@ -3164,6 +3233,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       let isGrid = props.type == "grid";
       let settingsKeys = {
         configure: "configure",
+        design: "design",
         advanced: "advanced",
         developer: "developer",
       };

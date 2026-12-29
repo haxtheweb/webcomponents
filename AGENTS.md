@@ -153,6 +153,7 @@ Before starting any work, check the unified issue queue:
 
 ### Component Architecture
 - **HAX Properties**: Include `haxProperties` in web components for HAX compatibility (use `--writeHaxProperties` flag)
+- **Field order in a block's form**: in `settings.configure` put the main content first, then media with its alternative text directly below, then links, then behavior, then look. A required field belongs in `configure`, never `advanced`. In a list of answers the answer comes before Correct. The editor builds the Design group itself from `designSystem` and moves `accentColor` into its Colors, so do not add look settings for that; the tray also adds the shared Developer fields (class, id, schema) and skips any the block already declares.
 - **Theme Development**: HAXcms themes should extend `HAXCMSLitElement` class
 - **File Structure**:
   - Web components: Place source files in `src/` or `lib/` directories

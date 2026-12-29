@@ -35,25 +35,10 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
-        "title": "Image",
-        "description": "Image for the self-check.",
-        "inputMethod": "haxupload",
-        "fileActions": true,
-        "noScreenRecord": true,
-        "noVoiceRecord": true
-      },
-      {
         "property": "title",
         "title": "Title",
         "description": "Title of the self-check.",
         "inputMethod": "textfield"
-      },
-      {
-        "property": "alt",
-        "title": "Alt Text",
-        "description": "Alt text for the image.",
-        "inputMethod": "alt"
       },
       {
         "slot": "question",
@@ -64,6 +49,21 @@
         "slot": "",
         "title": "Answer",
         "inputMethod": "textarea"
+      },
+      {
+        "property": "image",
+        "title": "Image",
+        "description": "Image for the self-check.",
+        "inputMethod": "haxupload",
+        "fileActions": true,
+        "noScreenRecord": true,
+        "noVoiceRecord": true
+      },
+      {
+        "property": "alt",
+        "title": "Alt Text",
+        "description": "Alt text for the image.",
+        "inputMethod": "alt"
       }
     ],
     "advanced": [

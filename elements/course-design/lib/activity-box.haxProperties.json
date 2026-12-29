@@ -1,6 +1,5 @@
 {
   "canScale": false,
-
   "canEditSource": true,
   "contentEditable": true,
   "designSystem": {
@@ -21,16 +20,16 @@
   "settings": {
     "configure": [
       {
-        "property": "icon",
-        "title": "Icon",
-        "description": "Icon displayed alongside the activity box.",
-        "inputMethod": "iconpicker"
-      },
-      {
         "property": "tag",
         "title": "Activity box tag",
         "description": "Tag shown in the activity box.",
         "inputMethod": "textfield"
+      },
+      {
+        "property": "icon",
+        "title": "Icon",
+        "description": "Icon displayed alongside the activity box.",
+        "inputMethod": "iconpicker"
       },
       {
         "property": "nocolourize",

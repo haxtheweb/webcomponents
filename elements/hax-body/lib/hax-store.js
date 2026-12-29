@@ -114,6 +114,18 @@ function stripEditingName(node) {
   }
 }
 
+/**
+ * Whether a locale entry names a field that is not in the group it was
+ * written for
+ */
+function isMovedSetting(entry, fields) {
+  const key = ["property", "attribute", "slot"].find(
+    (k) => entry && typeof entry[k] === "string",
+  );
+  return (
+    !!key && !(fields || []).some((field) => field && field[key] === entry[key])
+  );
+}
 class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
   /**
    * test a hook's existence in a target
@@ -7699,10 +7711,20 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         ["configure", "advanced"].forEach((h) => {
           const fields = properties.settings[h];
           const overlay = translationMap.settings[h];
-          if (!Array.isArray(fields) || !Array.isArray(overlay)) {
+          if (!Array.isArray(overlay)) {
             return;
           }
-          this._translateSettings(fields, overlay);
+          this._translateSettings(Array.isArray(fields) ? fields : [], overlay);
+          // a field that changed groups after its locale file was written is
+          // still found, by name, in the group it moved to
+          ["configure", "advanced", "developer"].forEach((other) => {
+            if (other !== h && Array.isArray(properties.settings[other])) {
+              this._translateSettings(
+                properties.settings[other],
+                overlay.filter((entry) => isMovedSetting(entry, fields)),
+              );
+            }
+          });
         });
       }
       // demo schema can be rewritten too
