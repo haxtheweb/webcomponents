@@ -285,6 +285,31 @@ describe("app-hax-attention (haxtheweb/issues#3172)", () => {
     }
   });
 
+  it("with only news, the bell says what its panel says (haxtheweb/issues#3593 W3)", async () => {
+    const el = await bell([WELCOME, TIP]);
+    const button = el.shadowRoot.querySelector("#attentionbutton");
+    const panel = el.shadowRoot.querySelector(".summary").textContent.trim();
+    expect(panel).to.equal(
+      "Nothing needs your attention. New in What's new: 1",
+    );
+    expect(button.getAttribute("aria-label")).to.equal(panel);
+    expect(button.getAttribute("aria-label")).to.not.contain("notification");
+    expect(
+      el.shadowRoot.querySelector("simple-tooltip").textContent.trim(),
+    ).to.equal(panel);
+    el.remove();
+  });
+
+  it("with something to act on, the bell still gives the count", async () => {
+    const el = await bell([FIX, WELCOME]);
+    expect(
+      el.shadowRoot
+        .querySelector("#attentionbutton")
+        .getAttribute("aria-label"),
+    ).to.equal("Needs your attention: 2 notifications");
+    el.remove();
+  });
+
   it("counts everything that counts, in the worst tone; tips don't count", async () => {
     const el = await bell([FIX, REVIEW, WELCOME, TIP]);
     expect(badge(el).getAttribute("data-tone")).to.equal("error");

@@ -2,7 +2,7 @@
  * Copyright 2019 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, nothing } from "lit";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
@@ -509,8 +509,8 @@ class SimpleModal extends I18NMixin(LitElement) {
       role="dialog"
       part="dialog"
       aria-describedby="simple-modal-content"
-      aria-label="${this._getAriaLabel(this.title)}"
-      aria-labelledby="${this._getAriaLabelledby(this.title)}"
+      aria-label="${this._getAriaLabel(this.title) || nothing}"
+      aria-labelledby="${this._getAriaLabelledby(this.title) || nothing}"
       aria-modal="${this.docked ? "false" : "true"}"
       ?open="${this.opened}"
       @open="${this.open}"
@@ -1168,15 +1168,37 @@ class SimpleModal extends I18NMixin(LitElement) {
     }
   }
   /**
-   * If there is a title, aria-labelledby should point to #simple-modal-title
+   * The crumbs shown in place of a plain title, when there are any
    */
-  _getAriaLabelledby(title) {
-    return !title ? null : "simple-modal-title";
+  _namedCrumbs() {
+    return Array.isArray(this.breadcrumbs)
+      ? this.breadcrumbs.filter(
+          (crumb) => crumb && crumb.label && typeof crumb.label === "string",
+        )
+      : [];
   }
   /**
-   * If there is no title, supply a generic aria-label
+   * If there is a title, aria-labelledby should point to #simple-modal-title.
+   * Not when the title is drawn as a breadcrumb trail: the trail is a named
+   * landmark, and a dialog labelled by it takes the landmark's name
+   * ("Modal breadcrumb") instead of what the dialog is.
+   */
+  _getAriaLabelledby(title) {
+    if (!title || this._namedCrumbs().length > 0) {
+      return null;
+    }
+    return "simple-modal-title";
+  }
+  /**
+   * With a breadcrumb trail the dialog is named by where the trail ends,
+   * the screen that is open. If there is no title, supply a generic
+   * aria-label
    */
   _getAriaLabel(title) {
+    const crumbs = this._namedCrumbs();
+    if (crumbs.length > 0) {
+      return crumbs[crumbs.length - 1].label;
+    }
     return !title ? this.t.modalDialog : null;
   }
   _renderTitle() {

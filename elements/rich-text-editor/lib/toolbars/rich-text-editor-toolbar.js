@@ -1733,16 +1733,20 @@ const RichTextEditorToolbarBehaviors = function (SuperClass) {
       let handlers = this.targetHandlers(target),
         oldTarget = this.target;
       if (target) {
-        if (
-          oldTarget &&
-          oldTarget.getAttribute &&
-          oldTarget.getAttribute("role") === "textbox"
-        ) {
-          oldTarget.removeAttribute("role");
+        if (oldTarget && oldTarget.getAttribute) {
+          if (oldTarget.getAttribute("role") === "textbox") {
+            oldTarget.removeAttribute("role");
+          }
           this.clearEditingName(oldTarget);
         }
         if (target && target.setAttribute) {
-          target.setAttribute("role", "textbox");
+          // a list or table is made of its own kind of children; called a
+          // textbox it stops being a list, so its items are no longer
+          // counted or read as items. It keeps its own role and still gets
+          // the editing name.
+          if (!this.keepsOwnRole(target)) {
+            target.setAttribute("role", "textbox");
+          }
           this.setEditingName(target);
         }
         if (oldTarget !== target) {
@@ -1772,6 +1776,17 @@ const RichTextEditorToolbarBehaviors = function (SuperClass) {
         this.range = undefined;
         this._rangeChanged();
       }
+    }
+    /**
+     * whether a block keeps its own role while it is edited, because its
+     * children only make sense inside that role
+     *
+     * @param {object} target the element being edited
+     * @returns {boolean}
+     */
+    keepsOwnRole(target) {
+      const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
+      return ["ul", "ol", "dl", "table"].indexOf(tag) !== -1;
     }
     /**
      * The block being edited is a textbox, and a textbox needs a name

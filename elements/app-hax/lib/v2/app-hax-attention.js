@@ -295,6 +295,26 @@ export class AppHaxAttention extends I18NMixin(DDD) {
   }
 
   /**
+   * What the bell says about itself, in its name and its tooltip: the same
+   * thing its panel says. With something to act on that is the count; with
+   * only news (or nothing) it is the panel's own sentence, so the bell never
+   * says "Needs your attention: 1 notification" over a panel that says
+   * nothing does (haxtheweb/issues#3593 W3).
+   * @returns {{label: string, tip: string}}
+   */
+  bellText(visible = this.visible, attention = []) {
+    const summary = this.summary(visible);
+    if (notificationCount(attention).count > 0 || attention.length > 0) {
+      return {
+        label: this.t.needsAttentionLabel.replace("{summary}", () => summary),
+        tip: summary,
+      };
+    }
+    const said = this.panelSummary(visible, attention) || summary;
+    return { label: said, tip: said };
+  }
+
+  /**
    * Titles that tell sites apart: two sites made from the same Kit share a
    * title, so their items add the site's folder name, as the site cards do
    * (haxtheweb/issues#3542 C7)
@@ -785,7 +805,6 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     const visible = this.visible;
     const { count, severity } = notificationCount(visible);
     const status = count > 0 ? "" : this.overall;
-    const summary = this.summary(visible);
     const tone = severity || "info";
     // what needs doing first, then news, then today's tip
     const attention = visible.filter(
@@ -795,6 +814,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     const tips = visible.filter((i) => i.kind === "tip");
     const titles = this._titles(visible);
     const panelSummary = this.panelSummary(visible, attention);
+    const bell = this.bellText(visible, attention);
     return html`<app-hax-user-menu
       align="end"
       label="${this.t.needsAttention}"
@@ -810,10 +830,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
         ?data-has-count="${count > 0}"
         aria-haspopup="true"
         aria-expanded="${this.isOpen ? "true" : "false"}"
-        aria-label="${this.t.needsAttentionLabel.replace(
-          "{summary}",
-          () => summary,
-        )}"
+        aria-label="${bell.label}"
         @click="${this._toggle}"
       >
         <simple-icon-lite
@@ -837,7 +854,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
         slot="menuButton"
         position="bottom"
         ?hidden="${this.isOpen}"
-        >${summary}</simple-tooltip
+        >${bell.tip}</simple-tooltip
       >
       ${
         panelSummary

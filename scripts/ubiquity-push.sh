@@ -310,6 +310,9 @@ enter ~/haxtheweb/praw
 # hook install; both read a .version file (the plugin cache only holds the plugin
 # directory, so it needs its own copy). Write them before the index build, which
 # fails if they are missing, not x.y.z, or disagree.
+# the same version under its older name at the root of this repo, so the two
+# files can't tell different stories (haxtheweb/issues#3593 W7)
+cp ~/haxtheweb/webcomponents/.version ~/haxtheweb/webcomponents/VERSION.txt
 cp ~/haxtheweb/webcomponents/.version ~/haxtheweb/praw/.version
 cp ~/haxtheweb/webcomponents/.version ~/haxtheweb/praw/plugins/hax-onboarding/.version
 # the release references praw holds (ecosystem data, the DDD token reference

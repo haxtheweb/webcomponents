@@ -481,7 +481,7 @@ export class HaxConsentGate extends DDDSuper(I18NMixin(LitElement)) {
             icon="${this.icon}"
             aria-hidden="true"
           ></simple-icon-lite>
-          ${this.t.alwaysAllow} ${this.serviceLabel}
+          ${`${this.t.alwaysAllow} ${this.serviceLabel}`}
         </button>
         ${this._choicesLink()}
       </div>

@@ -278,6 +278,10 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
            intersection; absolute-position-behavior often yields an empty
            active range (sizer translates, zero rows). Result sets are small.
            Cap visible height to about 8 mini rows so the popup stays compact. */
+        #results-listbox:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: calc(-1 * var(--hax-ui-focus-width));
+        }
         .results-list {
           width: 100%;
           display: block;
@@ -1365,7 +1369,48 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
     this.programSearch = "";
   }
 
+  /**
+   * What the results area says when there is nothing to list. Shown in the
+   * panel and spoken from the status region, so "nothing matched" is heard
+   * as well as seen.
+   * @returns {string} empty while there are results or they are loading
+   */
+  _emptyResultsText() {
+    if (this.loading || (this.filtered && this.filtered.length > 0)) {
+      return "";
+    }
+    return this.programName && (this.programSearch || "").trim() === ""
+      ? this.t.typeToSeeResults || "Type something to see results"
+      : this.t.noResultsForThisTerm || "No results for this term";
+  }
+  /**
+   * The results scroll, so the list itself takes keyboard focus. From the
+   * list, an arrow key or Enter steps into the highlighted result (or the
+   * first), where the arrow keys already work.
+   * @returns {boolean} true when the key was used to step into the results
+   */
+  _listboxKeydown(e) {
+    const listbox = this.shadowRoot.querySelector("#results-listbox");
+    if (!listbox || e.target !== listbox) {
+      return false;
+    }
+    if (["ArrowDown", "ArrowUp", "Enter"].indexOf(e.key) === -1) {
+      return false;
+    }
+    const row =
+      this.shadowRoot.querySelector("super-daemon-row[active]") ||
+      this.shadowRoot.querySelector("super-daemon-row");
+    if (row && typeof row.focus === "function") {
+      e.preventDefault();
+      row.focus();
+      return true;
+    }
+    return false;
+  }
   _resultsKeydown(e) {
+    if (this._listboxKeydown(e)) {
+      return;
+    }
     if (
       this.filtered.length > 0 &&
       this.shadowRoot.querySelector("super-daemon-row[active]")
@@ -1801,6 +1846,15 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
         aria-live="polite"
         aria-atomic="true"
       ></div>
+      <div
+        id="results-status"
+        class="visually-hidden"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        ${this._emptyResultsText()}
+      </div>
       ${this._renderContexts()}
       <div class="body">
         <div
@@ -1818,6 +1872,7 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
                       class="results-list"
                       role="listbox"
                       id="results-listbox"
+                      tabindex="0"
                       aria-label="${this.t.results || "Results"}"
                     >
                       ${this.filtered.map((item, i) =>
@@ -1829,6 +1884,7 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
                     <lit-virtualizer
                       role="listbox"
                       id="results-listbox"
+                      tabindex="0"
                       aria-label="${this.t.results || "Results"}"
                       scroller
                       .items=${this.filtered}
@@ -1840,14 +1896,7 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
                     ${this.t.loadingResults || "Loading results"}..
                   </div>`
                 : html`<div class="no-results">
-                    ${
-                      this.programName &&
-                      (this.programSearch || "").trim() === ""
-                        ? this.t.typeToSeeResults ||
-                          "Type something to see results"
-                        : this.t.noResultsForThisTerm ||
-                          "No results for this term"
-                    }
+                    ${this._emptyResultsText()}
                     <div class="slotted"><slot></slot></div>
                   </div> `
           }

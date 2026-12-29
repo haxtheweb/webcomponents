@@ -180,6 +180,29 @@ describe("rich-text-editor-toolbar", () => {
     editor2.remove();
   });
 
+  it("a list being edited stays a list", async () => {
+    const list = globalThis.document.createElement("ul");
+    list.innerHTML = "<li>one</li><li>two</li>";
+    globalThis.document.body.appendChild(list);
+    toolbar.setTarget(list);
+    // its items are only items inside a list: no textbox role over it
+    expect(list.hasAttribute("role")).to.equal(false);
+    expect(list.hasAttribute("aria-label")).to.equal(true);
+    expect(list.hasAttribute("data-rte-editing-name")).to.equal(true);
+    toolbar.setTarget(editor);
+    expect(list.hasAttribute("aria-label")).to.equal(false);
+    expect(list.hasAttribute("data-rte-editing-name")).to.equal(false);
+    expect(editor.getAttribute("role")).to.equal("textbox");
+    expect(toolbar.keepsOwnRole(globalThis.document.createElement("ol"))).to.be
+      .true;
+    expect(toolbar.keepsOwnRole(globalThis.document.createElement("table"))).to
+      .be.true;
+    expect(toolbar.keepsOwnRole(globalThis.document.createElement("p"))).to.be
+      .false;
+    expect(toolbar.keepsOwnRole(null)).to.be.false;
+    list.remove();
+  });
+
   it("names the block being edited and moves the name with the editor", async () => {
     const editor2 = await makeEditor("<p>second editor</p>");
     toolbar.setTarget(editor);

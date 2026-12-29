@@ -13,8 +13,8 @@ export class HAXCMSDarkmodeToggle extends I18NMixin(DarkmodeToggle) {
     this.t = this.t || {};
     this.t = {
       ...this.t,
-      darkModeToast: "I'm ascared of the dark",
-      lightModeToast: "Sunny day it is",
+      darkModeToast: "Dark mode on",
+      lightModeToast: "Light mode on",
     };
     this.registerLocalization({
       context: this,

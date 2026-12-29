@@ -37,6 +37,19 @@ import {
   dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
+/**
+ * A select's choices in the order the plugin wrote them. Handed over as a
+ * list: given the map itself, the field sorts the choices by their keys, so
+ * levels read Errors, Info, Warnings instead of Info, Warnings, Errors
+ * (haxtheweb/issues#3593 W5).
+ * @param {Object} options value -> label, as a plugin's settings declare them
+ * @returns {Array<{value: string, text: string}>}
+ */
+export function choicesAsWritten(options) {
+  return options && typeof options === "object"
+    ? Object.keys(options).map((value) => ({ value, text: options[value] }))
+    : [];
+}
 /** HAXSchema inputMethod -> simple-fields-field type; others are shown, not edited */
 // the most a plugin's button sends of one file, whatever its screen says: the
 // backends take requests up to 10 MB
@@ -740,7 +753,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       label="${f.title || f.property}"
       description="${f.description || ""}"
       ?required="${f.required === true}"
-      .options="${type === "select" ? f.options || {} : undefined}"
+      .itemsList="${type === "select" ? choicesAsWritten(f.options) : []}"
       .value="${type === "checkbox" ? !!value : value === undefined || value === null ? "" : value}"
       @value-changed="${(e) => {
         let next = e.detail ? e.detail.value : undefined;
@@ -1099,7 +1112,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
           type="${type}"
           label="${f.title || f.property}"
           description="${f.description || nothing}"
-          .options="${type === "select" ? f.options || {} : undefined}"
+          .itemsList="${type === "select" ? choicesAsWritten(f.options) : []}"
           .value="${type === "checkbox" ? !!v : v === undefined || v === null ? "" : v}"
           @value-changed="${(e) => {
             this._filters = {

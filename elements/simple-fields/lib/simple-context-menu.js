@@ -363,6 +363,7 @@ class SimpleContextMenu extends DDD {
     return html`
       <dialog
         id="menu"
+        aria-label="${this.title || "Menu"}"
         @click=${this._handleBackdropClick}
         @keydown=${this._handleKeydown}
         @focusout=${this._handleFocusOut}

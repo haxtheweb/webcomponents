@@ -161,20 +161,22 @@ describe("clean-portfolio-theme store-driven rendering", () => {
     await element.updateComplete;
     await wait(80);
     store.manifest.license = "by-sa";
-    // the autorun resolves in one microtask; swap the remote creativecommons
-    // badge for a local image BEFORE the scheduled render so no remote image
-    // is ever fetched
-    await Promise.resolve();
-    element.licenseImage = "assets/license.png";
+    await wait(30);
     await element.updateComplete;
-    expect(element.licenseName).to.equal("Attribution Share a like");
+    expect(element.licenseName).to.equal("Attribution-ShareAlike");
     expect(element.licenseLink).to.equal(
       "https://creativecommons.org/licenses/by-sa/4.0/",
     );
+    // the license is named in words, as a link to its terms: no badge is
+    // loaded from another site (haxtheweb/issues#3593 T5)
     const block = element.shadowRoot.querySelector("a.big-license-link");
     expect(block === null).to.equal(false);
-    expect(block.querySelector("img").getAttribute("src")).to.equal(
-      "assets/license.png",
+    expect(block.textContent.trim()).to.equal("Attribution-ShareAlike");
+    expect(block.getAttribute("href")).to.equal(
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    );
+    expect(element.shadowRoot.querySelector(".license-body img")).to.equal(
+      null,
     );
     store.manifest.license = undefined;
     await wait(30);

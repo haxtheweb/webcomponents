@@ -1543,7 +1543,7 @@ class JourneyTheme extends HAXCMSLitElementTheme {
               xmlns:dc="http://purl.org/dc/elements/1.1/"
             >
               ${
-                this.licenseImage
+                this.licenseName
                   ? html`
                       <a
                         class="big-license-link"
@@ -1551,17 +1551,8 @@ class JourneyTheme extends HAXCMSLitElementTheme {
                         href="${sanitizeURLValue(this.licenseLink, "")}"
                         rel="noopener noreferrer"
                       >
-                        <img
-                          loading="lazy"
-                          decoding="async"
-                          fetchpriority="low"
-                          alt="${this.t.licenseGraphic.replace(
-                            "{license}",
-                            () => this.licenseName,
-                          )}"
-                          src="${this.licenseImage}"
-                        />
-                      </a>
+                        ${this.licenseName}</a
+                      >
                     `
                   : ``
               }

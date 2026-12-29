@@ -1270,6 +1270,46 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         field.infoIcon = HaxUiAdminIcons.info;
       });
     this._updateFieldFeedback();
+    this._startInEmptyAlt(form);
+  }
+  /**
+   * When the settings form has just taken focus in its first setting, and
+   * the block is waiting on its alternative text, start there instead. Focus
+   * that is anywhere else is left where it is.
+   * @param {HTMLElement} form the settings form
+   */
+  _startInEmptyAlt(form) {
+    const fields = Array.from(
+      form.querySelectorAll("simple-fields-field"),
+    ).filter((el) => el.getBoundingClientRect().width > 0);
+    const root = form.getRootNode();
+    const move = this._moveToEmptyAlt(
+      fields,
+      root && root.activeElement ? root.activeElement : null,
+      form,
+    );
+    if (move) {
+      move.focus({ preventScroll: true });
+    }
+  }
+  /**
+   * The setting focus should move to, if any: the empty alternative text,
+   * and only when focus sits in the form's first setting (or on the form).
+   * @param {HTMLElement[]} fields the settings that are showing, in order
+   * @param {HTMLElement|null} focused what has focus beside the form
+   * @param {HTMLElement} [form] the settings form
+   * @returns {HTMLElement|null}
+   */
+  _moveToEmptyAlt(fields, focused, form) {
+    const start = this._fieldToStartIn(fields);
+    if (!start || !focused || start === fields[0]) {
+      return null;
+    }
+    const first = fields[0];
+    const inFirst =
+      focused === first ||
+      (typeof first.contains === "function" && first.contains(focused));
+    return inFirst || focused === form ? start : null;
   }
   /**
    * Live verdicts under Configure fields (alt text, media titles): what the
@@ -2196,6 +2236,24 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
     );
   }
   /**
+   * Which setting a new block's form starts in. A dropped or picked image
+   * already has its address; what it still needs from the author is its
+   * alternative text, so an empty one comes first. Otherwise the first
+   * setting shown (haxtheweb/issues#3593 W6).
+   * @param {HTMLElement[]} fields the settings that are showing, in order
+   * @returns {HTMLElement|undefined}
+   */
+  _fieldToStartIn(fields) {
+    const list = Array.isArray(fields) ? fields : [];
+    const alt = list.find((el) => {
+      const name = String(el.name || el.getAttribute("name") || "");
+      const empty =
+        el.value === undefined || el.value === null || el.value === "";
+      return empty && /(^|\.)alt$/.test(name);
+    });
+    return alt || list[0];
+  }
+  /**
    * A block or template picked in the tray. Text blocks take focus as they are
    * inserted; for anything else focus stays on the tile, ready to add another,
    * or goes to the new block's first setting when the tray shows those, rather
@@ -2214,11 +2272,13 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         // still on the tile, or in the settings already
         continue;
       }
-      const field =
-        this.trayDetail === "content-edit" &&
-        Array.from(
-          this.shadowRoot.querySelectorAll("simple-fields-field"),
-        ).find((el) => el.getBoundingClientRect().width > 0);
+      const fields =
+        this.trayDetail === "content-edit"
+          ? Array.from(
+              this.shadowRoot.querySelectorAll("simple-fields-field"),
+            ).filter((el) => el.getBoundingClientRect().width > 0)
+          : [];
+      const field = this._fieldToStartIn(fields);
       if (field) {
         field.focus({ preventScroll: true });
         return;

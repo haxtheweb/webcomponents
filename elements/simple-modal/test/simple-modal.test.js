@@ -53,6 +53,29 @@ describe("simple-modal test", () => {
     expect(element._getAriaLabelledby(undefined)).to.equal(null);
   });
 
+  it("a breadcrumb trail names the dialog by the open screen", async () => {
+    element.title = "Site Settings";
+    element.breadcrumbs = [
+      { label: "Site Settings" },
+      { label: "Theme and design" },
+    ];
+    element.opened = true;
+    await element.updateComplete;
+    expect(element._getAriaLabelledby(element.title)).to.equal(null);
+    expect(element._getAriaLabel(element.title)).to.equal("Theme and design");
+    const dialog = element.shadowRoot.querySelector("#dialog");
+    expect(dialog.getAttribute("aria-label")).to.equal("Theme and design");
+    expect(dialog.hasAttribute("aria-labelledby")).to.equal(false);
+    element.breadcrumbs = [];
+    await element.updateComplete;
+    expect(dialog.getAttribute("aria-labelledby")).to.equal(
+      "simple-modal-title",
+    );
+    expect(dialog.hasAttribute("aria-label")).to.equal(false);
+    element.opened = false;
+    await element.updateComplete;
+  });
+
   it("_getAriaLabel returns null when title is set", () => {
     expect(element._getAriaLabel("My Title")).to.equal(null);
   });

@@ -14,6 +14,35 @@ describe("outline-designer test", () => {
     await expect(element).shadowDom.to.be.accessible();
   });
 
+  it("counts each page once in the unsaved summary (haxtheweb/issues#3593 T12)", async () => {
+    const page = (id, more) =>
+      Object.assign(
+        { id, title: id, parent: null, indent: 0, order: 0, contents: "" },
+        more,
+      );
+    element.items = [
+      page("a"),
+      page("b", { modified: true }),
+      page("c", { modified: true }),
+      // edited, then marked for deletion: one page "to delete", not also
+      // one "changed"
+      page("d", { modified: true, delete: true }),
+      page("e", { new: true, modified: true }),
+      // made and thrown away before a save
+      page("f", { new: true, delete: true }),
+    ];
+    await element.updateComplete;
+    const text = element._summaryText();
+    expect(text).to.contain("1 new");
+    expect(text).to.contain("2 changed");
+    expect(text).to.contain("2 to delete");
+    // 5 pages changed in all: no page is in two of the counts
+    const counted = (text.match(/\d+(?= (new|changed|to delete))/g) || [])
+      .map(Number)
+      .reduce((a, b) => a + b, 0);
+    expect(counted).to.equal(5);
+  });
+
   it("re-syncs when items arrive after first render", async () => {
     element.items = [
       {

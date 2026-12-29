@@ -629,7 +629,7 @@ class InsightsLinks extends I18NMixin(LitElement) {
         ${this.t.noFindingsFiltered}
       </div>`;
     } else {
-      body = html`<div class="tbl-wrap">
+      body = html`<div class="tbl-wrap" tabindex="0">
           <table aria-label="${this.t.findings}">
             <thead>
               <tr>
@@ -748,7 +748,7 @@ class InsightsLinks extends I18NMixin(LitElement) {
   }
 
   _hostTable(key, label, rows) {
-    return html`<div class="tbl-wrap">
+    return html`<div class="tbl-wrap" tabindex="0">
         <table aria-label="${label}">
           <thead>
             <tr>
@@ -943,7 +943,7 @@ class InsightsLinks extends I18NMixin(LitElement) {
     return html`<h4 class="sub">
         ${this.t.problemsTitle}<span class="hint">${this.t.problemsHint}</span>
       </h4>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0">
         <table class="problems" aria-label="${this.t.problemsCaption}">
           <thead>
             <tr>

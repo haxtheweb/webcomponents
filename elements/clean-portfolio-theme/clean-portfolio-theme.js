@@ -896,7 +896,11 @@ export class CleanPortfolioTheme extends DDDSuper(HAXCMSLitElementTheme) {
           transition: var(--ddd-duration-normal, 0.3s);
         }
 
-        .footer-link {
+        /* the license is named in words: it takes the footer's own text
+           colour, as the other footer link does, so it reads on the footer
+           fill in every palette */
+        .footer-link,
+        .big-license-link {
           color: inherit;
           transition: color var(--ddd-duration-normal, 0.3s);
         }
@@ -1960,7 +1964,7 @@ export class CleanPortfolioTheme extends DDDSuper(HAXCMSLitElementTheme) {
           xmlns:dc="http://purl.org/dc/elements/1.1/"
         >
           ${
-            this.licenseImage
+            this.licenseName
               ? html`
                   <haxcms-in-place
                     address="site:license"
@@ -1975,17 +1979,9 @@ export class CleanPortfolioTheme extends DDDSuper(HAXCMSLitElementTheme) {
                       href="${sanitizeURLValue(this.licenseLink, "")}"
                       rel="noopener noreferrer"
                     >
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        fetchpriority="low"
-                        alt="${this.t.licenseGraphic.replace(
-                          "{license}",
-                          () => this.licenseName,
-                        )}"
-                        src="${this.licenseImage}"
-                      /> </a
-                  ></haxcms-in-place>
+                      ${this.licenseName}</a
+                    ></haxcms-in-place
+                  >
                 `
               : ``
           }

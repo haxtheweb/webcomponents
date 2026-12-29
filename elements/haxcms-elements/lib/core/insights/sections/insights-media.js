@@ -606,7 +606,7 @@ class InsightsMedia extends I18NMixin(LitElement) {
       <h3 class="block">
         ${this.t.filesList}<span class="hint">${this.t.mediaIndexHint}</span>
       </h3>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0">
         <table aria-label="${this.t.filesList}">
           <thead>
             <tr>

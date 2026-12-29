@@ -15,7 +15,6 @@
  */
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "../utils/haxcms-site-api-registry.js";
-import { haxcmsApiMessage } from "../utils/HAXCMSApiMessages.js";
 
 export { applyInsightsSettings } from "./insights-settings.js";
 
@@ -81,6 +80,11 @@ async function call(name, params) {
     return { ok: true, message: "" };
   }
   const body = response && response.body ? response.body : response;
+  // loaded only when there is a refusal to put into words: the messages
+  // bring the translation system (and Lit) with them, and this file is also
+  // read where there is no page to draw on (the hax CLI's site:report,
+  // haxtheweb/issues#3593 X3)
+  const { haxcmsApiMessage } = await import("../utils/HAXCMSApiMessages.js");
   return { ok: false, message: haxcmsApiMessage(body, "") };
 }
 

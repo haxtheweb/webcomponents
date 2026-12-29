@@ -712,25 +712,23 @@ describe("glossy-portfolio-footer", () => {
     await wait(80);
     store.manifest.license = "by-sa";
     await wait(80);
-    expect(footer.licenseName).to.equal("Attribution Share a like");
+    expect(footer.licenseName).to.equal("Attribution-ShareAlike");
     expect(footer.licenseLink).to.equal(
       "https://creativecommons.org/licenses/by-sa/4.0/",
     );
-    // keep the license image local so no remote fetch happens in the browser
-    footer.licenseImage = "assets/license.png";
     footer.requestUpdate();
     await footer.updateComplete;
+    // the license is named in words, as a link to its terms: no badge is
+    // loaded from another site (haxtheweb/issues#3593 T5)
     const block = footer.shadowRoot.querySelector(".license");
     expect(block === null).to.equal(false);
     expect(block.querySelector("a").getAttribute("href")).to.equal(
       "https://creativecommons.org/licenses/by-sa/4.0/",
     );
-    expect(block.querySelector("img").getAttribute("src")).to.equal(
-      "assets/license.png",
+    expect(block.querySelector("a").textContent.trim()).to.equal(
+      "Attribution-ShareAlike",
     );
-    expect(block.querySelector("img").getAttribute("alt")).to.equal(
-      "Attribution Share a like",
-    );
+    expect(block.querySelector("img")).to.equal(null);
     // an unknown license resets the previously resolved license so no stale
     // license block keeps rendering on the footer
     store.manifest.license = "not-a-license";

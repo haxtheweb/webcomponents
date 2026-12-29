@@ -155,14 +155,44 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
   _reloadSoon() {
     clearTimeout(this.__debounce);
     this.__debounce = setTimeout(() => {
-      if (this.isSiteFiles) this._load();
+      if (!this.isSiteFiles) return;
+      // nobody is looking at this list (the tray is shut, or another of its
+      // panels is up): the list is read when it is next shown, not now, so
+      // an upload made somewhere else is one request, not two
+      // (haxtheweb/issues#3593 T10)
+      if (this._isShowing()) {
+        this._load();
+      } else {
+        this.__stale = true;
+      }
     }, 150);
+  }
+  /** whether the list is drawn on screen right now */
+  _isShowing() {
+    return !this.hidden && this.getClientRects().length > 0;
+  }
+  /** shown again after changes it sat out: read the list now */
+  _shownAgain() {
+    if (this.__stale && this.isSiteFiles && this._isShowing()) {
+      this.__stale = false;
+      this._load();
+    }
   }
   connectedCallback() {
     super.connectedCallback();
     this.__onUploaded = () => this._reloadSoon();
     globalThis.addEventListener("hax-file-uploaded", this.__onUploaded);
     globalThis.addEventListener(FOLDERS_CHANGED_EVENT, this.__onUploaded);
+    // told when it comes back on screen, however that happens (the tray
+    // opening, its panel changing)
+    if (typeof globalThis.IntersectionObserver === "function") {
+      this.__shownWatch = new globalThis.IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          this._shownAgain();
+        }
+      });
+      this.__shownWatch.observe(this);
+    }
     // the sources: every media app in the store, the site's files first pick
     this.__appListDisposer = autorun(() => {
       const list = toJS(HAXStore.appList) || [];
@@ -180,6 +210,10 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     globalThis.removeEventListener(FOLDERS_CHANGED_EVENT, this.__onUploaded);
     clearTimeout(this.__debounce);
     clearTimeout(this.__uploadedReset);
+    if (this.__shownWatch) {
+      this.__shownWatch.disconnect();
+      this.__shownWatch = null;
+    }
     if (this.__appListDisposer) {
       this.__appListDisposer();
       this.__appListDisposer = null;
@@ -838,6 +872,8 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     const app = this.app;
     if (!app) return;
     const ticket = (this.__ticket = (this.__ticket || 0) + 1);
+    // reading it now: it is not waiting on anything it sat out
+    if (offset === 0) this.__stale = false;
     this.loading = true;
     this.error = "";
     try {

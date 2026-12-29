@@ -108,6 +108,30 @@ describe("polaris-invent-theme", () => {
     expect(element.shadowRoot).to.exist;
   });
 
+  it("sizes nothing from 100vw, which is wider than the page when a scrollbar shows (haxtheweb/issues#3593 T14)", async () => {
+    // the theme's own rules, read from its file (what it inherits is not
+    // its to change here)
+    const source = await (
+      await fetch(new URL("../lib/polaris-invent-theme.js", import.meta.url))
+    ).text();
+    expect(source).to.contain("polaris-invent-theme");
+    // comments aside, no rule reads the viewport's full width
+    expect(source.replace(/\/\*[\s\S]*?\*\//g, "")).to.not.contain("100vw");
+  });
+
+  it("lets the page shrink beside the rail on a narrow screen", () => {
+    const main = element.shadowRoot.querySelector("main");
+    const article = element.shadowRoot.querySelector("article");
+    expect(main, "main").to.exist;
+    expect(article, "article").to.exist;
+    const narrow = globalThis.matchMedia("(max-width: 400px)").matches;
+    if (narrow) {
+      expect(getComputedStyle(article).minWidth).to.equal("0px");
+    } else {
+      expect(getComputedStyle(article).minWidth).to.equal("280px");
+    }
+  });
+
   it("defaults the palette to the polaris (8) data attribute", async () => {
     expect(element.dataPalette).to.equal(8);
     expect(element.getAttribute("data-palette")).to.equal("8");

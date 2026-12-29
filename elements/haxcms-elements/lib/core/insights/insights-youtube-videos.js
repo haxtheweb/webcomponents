@@ -347,7 +347,7 @@ class InsightsYoutubeVideos extends I18NMixin(LitElement) {
     }
     const shown = this._expanded ? rows : rows.slice(0, LIMIT);
     return html`<p class="help">${this.t.captionsNote}</p>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0">
         <table
           aria-label="${this.captionsOnly ? this.t.captionsTitle : this.t.title}"
         >

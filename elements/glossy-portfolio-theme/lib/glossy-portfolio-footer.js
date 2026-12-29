@@ -195,11 +195,9 @@ export class GlossyPortfolioFooter extends DDDSuper(I18NMixin(LitElement)) {
                         href="${sanitizeURLValue(this.licenseLink, "")}"
                         target="_blank"
                       >
-                        <img
-                          src="${this.licenseImage}"
-                          alt="${this.licenseName}"
-                        /> </a
-                    ></haxcms-in-place>
+                        ${this.licenseName}</a
+                      ></haxcms-in-place
+                    >
                   </div>
                 `
               : html``

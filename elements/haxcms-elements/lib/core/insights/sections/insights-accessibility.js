@@ -702,7 +702,7 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
           ? html`<p class="hax-ui-empty empty">${this.t.noImages}</p>`
           : !shown.length
             ? html`<p class="hax-ui-empty empty">${this.t.noImagesInFilter}</p>`
-            : html`<div class="tbl-wrap">
+            : html`<div class="tbl-wrap" tabindex="0">
                 <table class="alt-table">
                   <caption class="sr-only">
                     ${this.t.altCaption}
@@ -1189,7 +1189,7 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
       </div>
       ${
         shown.length
-          ? html`<div class="tbl-wrap">
+          ? html`<div class="tbl-wrap" tabindex="0">
               <table class="crit-table">
                 <caption class="sr-only">
                   ${this.t.wcag22Caption}

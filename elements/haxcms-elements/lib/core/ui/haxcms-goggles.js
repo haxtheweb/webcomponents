@@ -2534,6 +2534,21 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
       fail(String(e && e.message ? e.message : e));
     }
   }
+  /**
+   * Cancel in the report: the button that was pressed goes away with the
+   * form, so focus moves to the lens that is on (Flag) instead of dropping
+   * to the page.
+   */
+  async _cancelIssue() {
+    this._closeIssue();
+    await this.updateComplete;
+    const lens =
+      this.shadowRoot.querySelector('.lens[aria-pressed="true"]') ||
+      this.shadowRoot.querySelector(".lens");
+    if (lens && typeof lens.focus === "function") {
+      lens.focus();
+    }
+  }
   _closeIssue() {
     const i = this._issue;
     if (i && i.shot && i.shot.state === "ready") {
@@ -3315,7 +3330,7 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
           <simple-icon-lite icon="icons:content-copy"></simple-icon-lite
           >${this._copied ? this.t.copied : this.t.copyIssueText}
         </button>
-        <button type="button" @click="${this._closeIssue}">
+        <button type="button" @click="${this._cancelIssue}">
           <simple-icon-lite icon="icons:close"></simple-icon-lite
           >${this.t.cancel}
         </button>

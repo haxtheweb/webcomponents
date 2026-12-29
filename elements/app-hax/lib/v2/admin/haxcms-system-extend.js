@@ -53,7 +53,10 @@ import {
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import { pluginLanguage } from "@haxtheweb/haxcms-elements/lib/core/utils/haxcms-plugin-language.js";
 import { haxcmsPluginTier } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSPluginTiers.js";
-import { haxcmsPluginScreen } from "./haxcms-system-plugin-page.js";
+import {
+  choicesAsWritten,
+  haxcmsPluginScreen,
+} from "./haxcms-system-plugin-page.js";
 
 /** a dependency reference may carry a version range: "comments-store@^1" */
 function refId(ref) {
@@ -1528,7 +1531,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         type="${type}"
         label="${f.title || f.property}"
         description="${f.description || ""}"
-        .options="${type === "select" ? f.options || {} : undefined}"
+        .itemsList="${type === "select" ? choicesAsWritten(f.options) : []}"
         .value="${type === "checkbox" ? !!value : value === undefined || value === null ? "" : value}"
         @value-changed="${(e) => {
           let next = e.detail ? e.detail.value : undefined;
@@ -1627,6 +1630,15 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this._progress = steps;
     this._saving = true;
     let failed = null;
+    // a site's own plugin API announces each change as it lands; this screen
+    // announces once, below, when all its steps are done. Hold the API's
+    // while the steps run so nothing that listens reads everything twice
+    // (haxtheweb/issues#3593 T10).
+    const api = this._backendApi();
+    const held = !!api && api.announceChanges === true;
+    if (held) {
+      api.announceChanges = false;
+    }
     for (let i = 0; i < steps.length; i++) {
       const step = steps[i];
       if (failed) {
@@ -1657,6 +1669,9 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         failed = step;
       }
       this._progress = [...steps];
+    }
+    if (held) {
+      api.announceChanges = true;
     }
     this._saving = false;
     const on = steps.filter(

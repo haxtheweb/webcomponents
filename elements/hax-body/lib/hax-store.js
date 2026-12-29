@@ -99,6 +99,75 @@ function isNullText(tag, attribute, value) {
   return !(tag === "page-break" && attribute === "title");
 }
 
+// what each tag's properties are on a brand new element, kept per tag
+const PRISTINE_PROPERTY_DEFAULTS = new Map();
+/**
+ * The values a tag's properties have on a brand new element, before anyone
+ * has set anything.
+ * @param {string} tag custom element tag name
+ * @returns {object|null} null when the tag is not defined or can't be made
+ */
+export function haxPristinePropertyDefaults(tag) {
+  if (PRISTINE_PROPERTY_DEFAULTS.has(tag)) {
+    return PRISTINE_PROPERTY_DEFAULTS.get(tag);
+  }
+  let defaults = null;
+  const ctor = globalThis.customElements.get(tag);
+  if (ctor && ctor.properties) {
+    try {
+      // made but never put in the page, so only its constructor has run
+      const fresh = globalThis.document.createElement(tag);
+      defaults = {};
+      for (const name in ctor.properties) {
+        defaults[name] = fresh[name];
+      }
+    } catch {
+      defaults = null;
+    }
+  }
+  PRISTINE_PROPERTY_DEFAULTS.set(tag, defaults);
+  return defaults;
+}
+/**
+ * Whether a property still holds the value a brand new element has, on a
+ * block whose markup never set it. Saving it would add an attribute the
+ * author didn't write, so a block nobody touched would change on save.
+ * A property that is written to the tag by the element itself (reflect) is
+ * not covered: its attribute is already on the block and saves as before.
+ * @param {HTMLElement} node the block being saved
+ * @param {string} tag its tag name
+ * @param {string} prop property name
+ * @param {string} attr the attribute it would save as
+ * @param {*} value the property's value now
+ * @returns {boolean}
+ */
+export function haxIsUnsetDefault(node, tag, prop, attr, value) {
+  if (!node || typeof node.hasAttribute !== "function") {
+    return false;
+  }
+  if (node.hasAttribute(attr)) {
+    return false;
+  }
+  const defaults = haxPristinePropertyDefaults(tag);
+  if (!defaults || !Object.prototype.hasOwnProperty.call(defaults, prop)) {
+    return false;
+  }
+  const initial = defaults[prop];
+  if (initial === undefined || initial === null) {
+    return false;
+  }
+  if (initial === value) {
+    return true;
+  }
+  if (typeof initial === "object" && value && typeof value === "object") {
+    try {
+      return JSON.stringify(initial) === JSON.stringify(value);
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
 /**
  * The text editor names the block being edited (it is a textbox) and marks
  * that name with data-rte-editing-name; the name only exists while editing,
@@ -6916,7 +6985,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
           !tmpProps[j].computed &&
           !tmpProps[j].state &&
           value !== tmpProps[j].value &&
-          !nodeName.startsWith("__")
+          !nodeName.startsWith("__") &&
+          !haxIsUnsetDefault(node, tag, j, nodeName, value)
         ) {
           // encode objects and arrays because they are special
           if (

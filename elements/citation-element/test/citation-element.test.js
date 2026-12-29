@@ -8,7 +8,7 @@ import "../citation-element.js";
 // which fails with "ES Modules cannot be stubbed". We instead rely on the
 // real @haxtheweb/license-element data and assert against its actual values:
 //   by    -> "Attribution"     (link/.../by/4.0/   img i.creativecommons.org/l/by/4.0/88x31.png)
-//   by-sa -> "Attribution Share a like"
+//   by-sa -> "Attribution-ShareAlike"
 //   cc0   is NOT in the list and therefore sets no license fields.
 
 describe("citation-element test", () => {
@@ -176,7 +176,7 @@ describe("citation-element test", () => {
       await element.updateComplete;
 
       // real @haxtheweb/license-element values:
-      expect(element.licenseName).to.equal("Attribution Share a like");
+      expect(element.licenseName).to.equal("Attribution-ShareAlike");
       expect(element.licenseLink).to.equal(
         "https://creativecommons.org/licenses/by-sa/4.0/",
       );
@@ -481,7 +481,7 @@ describe("citation-element test", () => {
     it("processes different license types", async () => {
       element._licenseUpdated("by-sa");
 
-      expect(element.licenseName).to.equal("Attribution Share a like");
+      expect(element.licenseName).to.equal("Attribution-ShareAlike");
       expect(element.licenseLink).to.equal(
         "https://creativecommons.org/licenses/by-sa/4.0/",
       );
