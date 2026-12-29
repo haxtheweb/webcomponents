@@ -11,7 +11,7 @@ import { useDemoFiles } from "./haxcms-demo-files.js";
  * In demo mode (globalThis.HAXCMSContext === "demo") the real site API
  * bootstrap (configureHAXCMSSiteApiRegistry) is a no-op because appSettings
  * has no siteApiBasePath/siteOpenApiPath. This helper directly registers
- * every @site/* operation the Files Admin and Views Admin dialogs rely on,
+ * every @site/* operation the Files Admin dialog and site-view rely on,
  * pointing each at a static JSON fixture served by the dev server. All
  * operations are forced to GET so a static file server can answer them
  * (mutation endpoints GET a canned-success file; the UI only checks
@@ -37,14 +37,13 @@ const DEMO_OPERATIONS = [
   { name: "@site/createSiteFolder", file: "listFiles.json" },
   { name: "@site/updateSiteFolder", file: "listFiles.json" },
   { name: "@site/deleteSiteFolder", file: "listFiles.json" },
-  // Views Admin entity list endpoints
+  // the lists site-view can show
   { name: "@site/listItems", file: "listItems.json" },
   { name: "@site/listContent", file: "listContent.json" },
   { name: "@site/listTags", file: "listTags.json" },
   { name: "@site/listCustomElements", file: "listCustomElements.json" },
   { name: "@site/listBlocks", file: "listBlocks.json" },
   { name: "@site/listThemes", file: "listThemes.json" },
-  { name: "@site/listViews", file: "listViews.json" },
   { name: "@site/listReports", file: "listReports.json" },
   { name: "@site/getAnalyticsCapabilities", file: "analytics.json" },
   { name: "@site/listItemRevisions", file: "listItemRevisions.json" },

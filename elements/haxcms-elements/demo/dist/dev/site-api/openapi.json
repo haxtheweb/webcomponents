@@ -73,10 +73,6 @@
       "description": "Analytics capability and integration metadata endpoints."
     },
     {
-      "name": "views",
-      "description": "Saved view definitions and resolved results endpoints."
-    },
-    {
       "name": "integrations",
       "description": "Third-party integration and provider broker endpoints."
     }
@@ -996,159 +992,6 @@
         "tags": ["analytics"]
       }
     },
-    "/x/api/v1/views": {
-      "get": {
-        "operationId": "listViews",
-        "summary": "List saved views/displays",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/PageLimit"
-          },
-          {
-            "$ref": "#/components/parameters/PageOffset"
-          },
-          {
-            "$ref": "#/components/parameters/Sort"
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          }
-        ],
-        "tags": ["views"]
-      }
-    },
-    "/x/api/v1/views/{viewId}": {
-      "get": {
-        "operationId": "getViewById",
-        "summary": "Get one view descriptor",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ViewId"
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          }
-        ],
-        "tags": ["views"]
-      }
-    },
-    "/x/api/v1/views/{viewId}/results": {
-      "get": {
-        "operationId": "getViewResults",
-        "summary": "Resolve and return results for a view",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ViewId"
-          },
-          {
-            "$ref": "#/components/parameters/OptionalSearchQuery"
-          },
-          {
-            "$ref": "#/components/parameters/FilterParent"
-          },
-          {
-            "$ref": "#/components/parameters/FilterAncestor"
-          },
-          {
-            "$ref": "#/components/parameters/FilterDepth"
-          },
-          {
-            "$ref": "#/components/parameters/FilterTags"
-          },
-          {
-            "$ref": "#/components/parameters/FilterPublished"
-          },
-          {
-            "$ref": "#/components/parameters/FilterPageType"
-          },
-          {
-            "$ref": "#/components/parameters/PageLimit"
-          },
-          {
-            "$ref": "#/components/parameters/PageOffset"
-          },
-          {
-            "$ref": "#/components/parameters/Sort"
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          },
-          {
-            "$ref": "#/components/parameters/Format"
-          }
-        ],
-        "tags": ["views"]
-      }
-    },
-    "/x/api/v1/displays": {
-      "get": {
-        "operationId": "listDisplaysAlias",
-        "summary": "Alias for listing views",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/PageLimit"
-          },
-          {
-            "$ref": "#/components/parameters/PageOffset"
-          },
-          {
-            "$ref": "#/components/parameters/Sort"
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          }
-        ],
-        "tags": ["views"]
-      }
-    },
-    "/x/api/v1/displays/{viewId}/results": {
-      "get": {
-        "operationId": "getDisplayResultsAlias",
-        "summary": "Alias for view results",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ViewId"
-          },
-          {
-            "$ref": "#/components/parameters/OptionalSearchQuery"
-          },
-          {
-            "$ref": "#/components/parameters/FilterParent"
-          },
-          {
-            "$ref": "#/components/parameters/FilterAncestor"
-          },
-          {
-            "$ref": "#/components/parameters/FilterDepth"
-          },
-          {
-            "$ref": "#/components/parameters/FilterTags"
-          },
-          {
-            "$ref": "#/components/parameters/FilterPublished"
-          },
-          {
-            "$ref": "#/components/parameters/FilterPageType"
-          },
-          {
-            "$ref": "#/components/parameters/PageLimit"
-          },
-          {
-            "$ref": "#/components/parameters/PageOffset"
-          },
-          {
-            "$ref": "#/components/parameters/Sort"
-          },
-          {
-            "$ref": "#/components/parameters/Fields"
-          },
-          {
-            "$ref": "#/components/parameters/Format"
-          }
-        ],
-        "tags": ["views"]
-      }
-    },
     "/x/api/v1/blocks/{webcomponentName}/usage": {
       "get": {
         "operationId": "getBlockUsage",
@@ -1263,27 +1106,10 @@
           "type": "string"
         }
       },
-      "ViewId": {
-        "name": "viewId",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "string"
-        }
-      },
       "RequiredSearchQuery": {
         "name": "q",
         "in": "query",
         "required": true,
-        "schema": {
-          "type": "string",
-          "maxLength": 256
-        }
-      },
-      "OptionalSearchQuery": {
-        "name": "q",
-        "in": "query",
-        "required": false,
         "schema": {
           "type": "string",
           "maxLength": 256
