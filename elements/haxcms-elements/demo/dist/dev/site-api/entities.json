@@ -360,31 +360,6 @@
         ]
       },
       {
-        "name": "view",
-        "description": "Saved display/view definitions and resolved results.",
-        "primaryKey": "id",
-        "endpoints": [
-          "/x/api/v1/views",
-          "/x/api/v1/views/{viewId}",
-          "/x/api/v1/views/{viewId}/results",
-          "/x/api/v1/displays",
-          "/x/api/v1/displays/{viewId}/results"
-        ],
-        "filterableFields": ["filter.view", "filter.tags", "filter.region"],
-        "sortableFields": ["id", "title"],
-        "selectableFields": ["id", "title", "description", "query", "display"],
-        "includes": ["results"],
-        "formats": [
-          "application/json",
-          "text/markdown",
-          "application/yaml",
-          "application/xml"
-        ],
-        "modes": ["bundle"],
-        "auth": "public",
-        "supportedOperations": ["read"]
-      },
-      {
         "name": "user",
         "description": "User identity and operations are reserved for secured APIs and future phases.",
         "primaryKey": "id",
