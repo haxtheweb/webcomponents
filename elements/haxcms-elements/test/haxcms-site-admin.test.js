@@ -49,7 +49,6 @@ const PREVIOUS_CAPABILITIES = {
   regions: "outlineDesigner",
   reports: "insights",
   content: null,
-  views: null,
   revisions: null,
   transfer: null,
   files: "uploadMedia",
@@ -93,7 +92,7 @@ describe("site admin section registry", () => {
       SITE_ADMIN_SECTIONS.filter((s) => s.group === "advanced").map(
         (s) => s.route,
       ),
-    ).to.deep.equal(["features", "plugins", "site", "views", "transfer"]);
+    ).to.deep.equal(["features", "plugins", "site", "transfer"]);
     expect(
       SITE_ADMIN_SECTIONS.filter((s) => s.group === "help").map((s) => s.route),
     ).to.deep.equal(["about"]);
@@ -204,7 +203,6 @@ describe("site admin section registry", () => {
     expect(forms).to.deep.equal(["appearance", "features", "site"]);
     expect(getSiteAdminSection("files").footer).to.equal("selection");
     expect(getSiteAdminSection("content").footer).to.equal("selection");
-    expect(getSiteAdminSection("views").footer).to.equal("selection");
   });
 
   it("renders Author as SEO's page, a hidden part of Details", () => {
@@ -236,7 +234,6 @@ describe("haxcms-site-admin launcher", () => {
       "features",
       "plugins",
       "site",
-      "views",
       "transfer",
       "about",
     ]);
@@ -637,15 +634,15 @@ async function fakeSectionShell(route, registryRoute = route) {
 describe("haxcms-site-admin hosting", () => {
   it("configures a section before it connects", async () => {
     const { shell, section, configured, restore } =
-      await fakeSectionShell("views");
+      await fakeSectionShell("files");
     restore();
-    expect(configured).to.deep.equal([["views", false, true]]);
+    expect(configured).to.deep.equal([["files", false, true]]);
     expect(section.parentNode).to.equal(shell);
-    // Views' coming-soon actions live in a selection bar (compare as
-    // booleans: a failing match on an element hangs the reporter)
+    // Files' actions live in a selection bar (compare as booleans: a
+    // failing match on an element hangs the reporter)
     expect(!!shell.shadowRoot.querySelector(".ftr.selection")).to.equal(true);
     expect(shell.shadowRoot.querySelector(".ph h2").textContent).to.contain(
-      "Views",
+      "Files",
     );
   });
 
@@ -673,9 +670,9 @@ describe("haxcms-site-admin hosting", () => {
   });
 
   it("drops its header for sections that draw their own", async () => {
-    const entry = getSiteAdminSection("views");
+    const entry = getSiteAdminSection("files");
     entry.header = false;
-    const { shell, restore } = await fakeSectionShell("views");
+    const { shell, restore } = await fakeSectionShell("files");
     restore();
     delete entry.header;
     expect(shell.shadowRoot.querySelector(".ph")).to.equal(null);
@@ -913,7 +910,7 @@ describe("haxcms-site-admin nested rail", () => {
 
 describe("haxcms-site-admin help group", () => {
   it("puts About on its own at the bottom of the rail", async () => {
-    const { shell, restore } = await fakeSectionShell("views");
+    const { shell, restore } = await fakeSectionShell("transfer");
     restore();
     const help = shell.shadowRoot.querySelector(".rail-help");
     expect(help).to.exist;
@@ -1006,7 +1003,7 @@ describe("haxcms-site-admin collapsible rail", () => {
 
   it("closes on Escape from Collapse menu and from the page body", async () => {
     // haxtheweb/issues#3542 E1: the rail toggle's aria-expanded kept Escape
-    const { shell, restore } = await fakeSectionShell("views");
+    const { shell, restore } = await fakeSectionShell("transfer");
     restore();
     shell._narrow = false;
     shell._railCollapsed = false;
@@ -1039,7 +1036,7 @@ describe("haxcms-site-admin collapsible rail", () => {
   });
 
   it("names an icon in a tooltip on hover and focus while collapsed", async () => {
-    const { shell, restore } = await fakeSectionShell("views");
+    const { shell, restore } = await fakeSectionShell("transfer");
     restore();
     shell._narrow = false;
     shell._railCollapsed = true;
@@ -1092,7 +1089,7 @@ describe("haxcms-site-admin collapsible rail", () => {
   });
 
   it("opens over the section on a narrow screen and closes on a pick", async () => {
-    const { shell, restore } = await fakeSectionShell("views");
+    const { shell, restore } = await fakeSectionShell("transfer");
     restore();
     shell._narrow = true;
     shell._railOpen = false;
@@ -1123,7 +1120,7 @@ describe("haxcms-site-admin collapsible rail", () => {
   });
 
   it("is accessible collapsed", async () => {
-    const { shell, restore } = await fakeSectionShell("views");
+    const { shell, restore } = await fakeSectionShell("transfer");
     restore();
     shell._narrow = false;
     shell._railCollapsed = true;
@@ -1317,27 +1314,16 @@ describe("haxcms-site-admin plugin screens", () => {
     expect(api.takeShown()).to.equal(null);
   });
 
-  it("the views plugin's screen takes the place of core's, saved addresses included", async () => {
-    const core = (shell) =>
-      shell.shadowRoot.querySelector('.rail-item[data-route="views"]');
-    const without = await shellOn("structure");
-    expect(core(without)).to.not.equal(null);
+  it("has no Views of its own: the entry is the views plugin's", async () => {
+    // haxtheweb/issues#2958
+    const views = (shell) =>
+      [...shell.shadowRoot.querySelectorAll(".rail-item")]
+        .map((b) => b.textContent.trim())
+        .filter((text) => text === "Views").length;
+    expect(getSiteAdminSection("views")).to.equal(null);
+    expect(views(await shellOn("structure"))).to.equal(0);
     list = [{ plugin: "views", label: "Views", icon: "" }];
-    const shell = await shellOn("structure");
-    expect(core(shell)).to.equal(null);
-    expect(
-      shell.shadowRoot.querySelectorAll('[data-plugin="views"]'),
-    ).to.have.length(1);
-    let went = "";
-    await fixture(
-      html`<haxcms-site-admin
-        route="views"
-        @haxcms-site-admin-navigate="${(e) => (went = e.detail.route)}"
-      ></haxcms-site-admin>`,
-    );
-    await waitUntil(() => went);
-    expect(went).to.equal("plugins");
-    expect(api.takeShown()).to.deep.equal({ plugin: "views", configure: true });
+    expect(views(await shellOn("structure"))).to.equal(1);
   });
 
   it("follows plugins being turned on or off, and hides with Plugins", async () => {

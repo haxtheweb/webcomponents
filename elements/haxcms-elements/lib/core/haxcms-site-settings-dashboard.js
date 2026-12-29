@@ -24,7 +24,6 @@ class HAXCMSSiteSettingsDashboard extends I18NMixin(DDD) {
       allowEditor: { type: Boolean, attribute: "allow-editor" },
       allowReports: { type: Boolean, attribute: "allow-reports" },
       allowFiles: { type: Boolean, attribute: "allow-files" },
-      allowViews: { type: Boolean, attribute: "allow-views" },
       allowImportExport: {
         type: Boolean,
         attribute: "allow-import-export",
@@ -48,7 +47,6 @@ class HAXCMSSiteSettingsDashboard extends I18NMixin(DDD) {
       reports: "Reports",
       about: "About",
       files: "Files",
-      views: "Views",
       features: "Features",
       editor: "Editor",
       blocks: "Blocks",
@@ -74,7 +72,6 @@ class HAXCMSSiteSettingsDashboard extends I18NMixin(DDD) {
     this.allowEditor = true;
     this.allowReports = false;
     this.allowFiles = false;
-    this.allowViews = true;
     this.allowImportExport = true;
     this.showDisabledActions = false;
   }
@@ -273,7 +270,6 @@ class HAXCMSSiteSettingsDashboard extends I18NMixin(DDD) {
     const editorDisabled = !this.allowEditor;
     const reportsDisabled = !this.allowReports;
     const filesDisabled = !this.allowFiles;
-    const viewsDisabled = !this.allowViews;
     const importExportDisabled = !this.allowImportExport;
     const primaryActions = [
       {
@@ -319,13 +315,6 @@ class HAXCMSSiteSettingsDashboard extends I18NMixin(DDD) {
         label: this.t.files,
         disabled: filesDisabled,
         tooltip: this._disabledViaFeaturesTooltip(filesDisabled),
-      },
-      {
-        action: "views-admin",
-        icon: "hax:view-gallery",
-        label: this.t.views,
-        disabled: viewsDisabled,
-        tooltip: this._disabledViaFeaturesTooltip(viewsDisabled),
       },
       { action: "platform", icon: "hax:add-item", label: this.t.features },
       {

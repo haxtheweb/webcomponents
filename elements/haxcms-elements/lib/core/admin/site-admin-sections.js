@@ -391,48 +391,6 @@ export const SITE_ADMIN_SECTIONS = [
     ],
   },
   {
-    route: "views",
-    group: "advanced",
-    labelKey: "views",
-    descriptionKey: "viewsDescription",
-    icon: HaxUiAdminIcons.views,
-    capability: null,
-    shell: true,
-    tag: "haxcms-views-admin-dialog",
-    load: () => import("../haxcms-views-admin-dialog.js"),
-    // works today; saving views waits on backend storage engines
-    status: "beta",
-    // Embed in page and Create as new page sit in the action bar as
-    // Soon until then
-    footer: "selection",
-    children: [
-      {
-        key: "source",
-        labelKey: "viewsSource",
-        icon: HaxUiAdminIcons.content,
-        anchor: "source",
-      },
-      {
-        key: "show",
-        labelKey: "viewsShow",
-        icon: HaxUiAdminIcons.preview,
-        anchor: "show",
-      },
-      {
-        key: "filter",
-        labelKey: "viewsFilter",
-        icon: HaxUiAdminIcons.search,
-        anchor: "filter",
-      },
-      {
-        key: "sort",
-        labelKey: "viewsSort",
-        icon: HaxUiAdminIcons.importExport,
-        anchor: "sort",
-      },
-    ],
-  },
-  {
     route: "transfer",
     group: "advanced",
     labelKey: "importExport",

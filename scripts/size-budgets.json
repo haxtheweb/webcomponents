@@ -1061,10 +1061,6 @@
       "raw": 129000,
       "gzip": 34800
     },
-    "elements/haxcms-elements/lib/core/haxcms-views-admin-dialog.js": {
-      "raw": 260300,
-      "gzip": 63000
-    },
     "elements/haxcms-elements/lib/core/insights/haxcms-site-reports.js": {
       "raw": 292500,
       "gzip": 83000

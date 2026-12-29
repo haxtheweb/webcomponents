@@ -3,10 +3,9 @@ import { store } from "../lib/core/haxcms-site-store.js";
 import "../lib/core/admin/haxcms-site-admin.js";
 import "../lib/core/ui/haxcms-about-dialog-ui.js";
 import "../lib/core/haxcms-site-import-export-dashboard.js";
-import "../lib/core/haxcms-views-admin-dialog.js";
 
-// Footer "none" sections in the one admin dialog: About, Import / Export
-// and Views. They save nothing; these tests pin what they still do.
+// Footer "none" sections in the one admin dialog: About and
+// Import / Export. They save nothing; these tests pin what they still do.
 
 async function sectionInShell(route, configure) {
   const shell = await fixture(
@@ -220,106 +219,5 @@ describe("Import / Export section", () => {
       .forEach((button) => button.click());
     stop();
     expect(fired).to.deep.equal(IMPORT_EXPORT_DETAILS);
-  });
-});
-
-const VIEWS_SPEC = {
-  entities: [{ name: "item", title: "Pages" }],
-  entityMap: {
-    item: {
-      name: "item",
-      title: "Pages",
-      selectableFields: ["title"],
-      sortableFields: [],
-      includes: [],
-      defaultFields: ["title"],
-    },
-  },
-};
-
-function quietViews(el) {
-  // no site API in the test page: skip the spec fetch and preview calls
-  el._loadSpecData = async () => {};
-  el._schedulePreviewRefresh = () => {};
-}
-
-async function loadViews(el) {
-  el.specData = JSON.parse(JSON.stringify(VIEWS_SPEC));
-  el.entityOptions = [{ value: "item", text: "Pages" }];
-  el.selectedEntity = "item";
-  await el.updateComplete;
-}
-
-describe("Views section", () => {
-  it("shows embed and create as coming soon when standalone", async () => {
-    const el = globalThis.document.createElement("haxcms-views-admin-dialog");
-    quietViews(el);
-    const states = [];
-    el.addEventListener("haxcms-admin-section-state", (e) =>
-      states.push(e.detail),
-    );
-    await fixture(html`<div>${el}</div>`);
-    await loadViews(el);
-    expect(el.inShell).to.equal(false);
-    ["embed", "create-page"].forEach((id) => {
-      const button = el.shadowRoot.querySelector(`[data-action="${id}"]`);
-      expect(button, id).to.exist;
-      expect(button.disabled).to.equal(true);
-      expect(button.classList.contains("soon")).to.equal(true);
-      expect(
-        button.querySelector('.hax-ui-pill[data-tone="soon"]').textContent,
-      ).to.equal(el.t.soon);
-    });
-    expect(el.shadowRoot.querySelector('[data-action="copy-path"]')).to.exist;
-    // standalone it reports nothing to a shell
-    expect(states).to.deep.equal([]);
-  });
-
-  it("puts embed and create in the action bar as Soon, beside the record count", async () => {
-    const { shell, section } = await sectionInShell("views", (r, el) =>
-      quietViews(el),
-    );
-    expect(section.inShell).to.equal(true);
-    await loadViews(section);
-    await shell.updateComplete;
-    // nothing in the page header any more
-    expect(shell.shadowRoot.querySelector(".ph-actions")).to.equal(null);
-    const buttons = [...shell.shadowRoot.querySelectorAll(".ftr .bulk")];
-    expect(buttons.map((b) => b.getAttribute("data-action"))).to.deep.equal([
-      "embed",
-      "create-page",
-    ]);
-    buttons.forEach((b) => {
-      expect(b.disabled).to.equal(true);
-      expect(b.classList.contains("soon")).to.equal(true);
-      expect(b.querySelector('.hax-ui-pill[data-tone="soon"]')).to.exist;
-    });
-    expect(buttons[0].textContent).to.contain(section.t.embedInPage);
-    expect(buttons[1].textContent).to.contain(section.t.createAsNewPage);
-    // the bar names what the preview shows, not a selection
-    expect(
-      shell.shadowRoot.querySelector(".ftr .st").textContent.trim(),
-    ).to.equal(section._previewCountText());
-    // only one copy of each action: not in the body as well
-    expect(section.shadowRoot.querySelector('[data-action="embed"]')).to.equal(
-      null,
-    );
-    expect(section.shadowRoot.querySelector('[data-action="copy-path"]')).to
-      .exist;
-  });
-
-  it("runs nothing from a Soon action", async () => {
-    const { shell, section } = await sectionInShell("views", (r, el) =>
-      quietViews(el),
-    );
-    const calls = [];
-    section._embedInPage = () => calls.push("embed");
-    section._createAsNewPage = () => calls.push("create-page");
-    await loadViews(section);
-    await shell.updateComplete;
-    shell.shadowRoot.querySelector('.ftr [data-action="embed"]').click();
-    expect(section.runAction("embed")).to.equal(false);
-    expect(section.runAction("create-page")).to.equal(false);
-    expect(calls).to.deep.equal([]);
   });
 });

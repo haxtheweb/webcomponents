@@ -163,8 +163,6 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       aboutDescription: "Help, shortcuts and API links",
       files: "Files",
       filesDescription: "Uploads and media",
-      views: "Views",
-      viewsDescription: "Saved queries shown as blocks",
       features: "Features",
       featuresDescription: "Turn capabilities on or off",
       plugins: "Plugins",
@@ -201,10 +199,6 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       aboutTutorials: "Tutorials and how-to",
       aboutApi: "API links",
       aboutShortcuts: "Keyboard shortcuts",
-      viewsSource: "Source",
-      viewsShow: "Show",
-      viewsFilter: "Filter",
-      viewsSort: "Sort",
       featuresCms: "CMS",
       featuresEditor: "Editor",
       toolbar: "Toolbar",
@@ -531,16 +525,8 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
   get visibleSections() {
     return SITE_ADMIN_SECTIONS.filter(
       (section) =>
-        // the views plugin's screen takes the place of core's (issues#2958)
-        !(section.route === "views" && this._hasViewsPlugin) &&
-        (typeof this.allowRoute === "function"
-          ? this.allowRoute(section.route)
-          : true),
+        typeof this.allowRoute !== "function" || this.allowRoute(section.route),
     );
-  }
-
-  get _hasViewsPlugin() {
-    return this._visiblePluginScreens.some(({ plugin }) => plugin === "views");
   }
 
   willUpdate(changedProperties) {
@@ -565,10 +551,6 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
     const screens = await sitePluginsApi().menuScreens();
     if (this.isConnected) {
       this._pluginScreens = screens;
-      if (this.route === "views" && this._hasViewsPlugin) {
-        // Merlin and saved addresses still ask for core's
-        this._goPluginScreen("views");
-      }
     }
   }
 

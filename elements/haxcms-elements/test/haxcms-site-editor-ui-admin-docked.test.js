@@ -7,6 +7,7 @@ import "web-dialog/index.js";
 import "@haxtheweb/simple-modal/simple-modal.js";
 import { SimpleModalCssVars } from "@haxtheweb/simple-modal/simple-modal.js";
 import "../lib/core/haxcms-site-editor-ui.js";
+import { sitePluginsApi } from "../lib/core/utils/haxcms-site-plugins-api.js";
 import { HaxUiBaseStyles } from "@haxtheweb/hax-body/lib/hax-ui-styles.js";
 import {
   SITE_ADMIN_MODAL_STYLES,
@@ -50,6 +51,44 @@ function hideModal() {
     new CustomEvent("simple-modal-hide", { detail: {} }),
   );
 }
+
+describe("Views in Site Settings", () => {
+  // the views plugin has the screen (haxtheweb/issues#2958)
+  const opened = async (options) => {
+    const el = await fixture(
+      html`<haxcms-site-editor-ui></haxcms-site-editor-ui>`,
+    );
+    const paths = [];
+    el._adminRouteAllowed = () => true;
+    el.setAdminPath = (route, historyMode) => paths.push([route, historyMode]);
+    el._openViewsAdmin(true, options);
+    return paths;
+  };
+  afterEach(() => sitePluginsApi().takeShown());
+
+  it("opens Plugins on the views plugin", async () => {
+    expect(await opened()).to.deep.equal([["plugins", "push"]]);
+    expect(sitePluginsApi().takeShown()).to.deep.equal({
+      plugin: "views",
+      configure: true,
+    });
+  });
+
+  it("replaces an address saved for the old screen, so Back leaves it", async () => {
+    expect(await opened({ skipUrlUpdate: true })).to.deep.equal([
+      ["plugins", "replace"],
+    ]);
+  });
+
+  it("leaves nothing waiting when Plugins is not offered", async () => {
+    const el = await fixture(
+      html`<haxcms-site-editor-ui></haxcms-site-editor-ui>`,
+    );
+    el._adminRouteAllowed = () => false;
+    el._openViewsAdmin();
+    expect(sitePluginsApi().takeShown()).to.equal(null);
+  });
+});
 
 describe("site admin docked styles", () => {
   it("keeps the floating dialog's values and adds only the docked size", () => {

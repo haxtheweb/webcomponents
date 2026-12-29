@@ -85,11 +85,11 @@ describe("haxcms-site-admin Beta, Soon and mixed action bars", () => {
   });
 
   it("marks a beta section Beta on the rail and in the page header", async () => {
-    const made = await shellWith("views", { status: "beta" });
+    const made = await shellWith("transfer", { status: "beta" });
     restore = made.restore;
     const { shell, section } = made;
     const rail = shell.shadowRoot.querySelector(
-      '.rail-row .rail-item[data-route="views"] .rail-badge[data-tone="beta"]',
+      '.rail-row .rail-item[data-route="transfer"] .rail-badge[data-tone="beta"]',
     );
     expect(rail, "rail badge").to.exist;
     expect(rail.textContent.trim()).to.equal(shell.t.beta);
@@ -106,12 +106,8 @@ describe("haxcms-site-admin Beta, Soon and mixed action bars", () => {
     ).to.equal(null);
   });
 
-  it("the Views entry is beta", () => {
-    expect(getSiteAdminSection("views").status).to.equal("beta");
-  });
-
   it("draws a Soon action disabled with its pill, and never runs it", async () => {
-    const made = await shellWith("views", {
+    const made = await shellWith("transfer", {
       footer: "selection",
     });
     restore = made.restore;
@@ -147,7 +143,7 @@ describe("haxcms-site-admin Beta, Soon and mixed action bars", () => {
   });
 
   it("a form section's selection and bulk actions come before Discard and Save", async () => {
-    const made = await shellWith("views", { footer: "form" });
+    const made = await shellWith("transfer", { footer: "form" });
     restore = made.restore;
     const { shell, section } = made;
     section.emit({
@@ -187,7 +183,7 @@ describe("haxcms-site-admin Beta, Soon and mixed action bars", () => {
   });
 
   it("an action with needsSelection false works with nothing selected, also folded on a phone", async () => {
-    const made = await shellWith("views", { footer: "form" });
+    const made = await shellWith("transfer", { footer: "form" });
     restore = made.restore;
     const { shell, section } = made;
     section.emit({
