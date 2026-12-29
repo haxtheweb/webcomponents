@@ -137,7 +137,7 @@
   "outlinePercentComplete": "{percent}% ပြီးစီးပြီ",
   "outlineComplete": "ပြီးစီးပြီ",
   "mapNothingTracked": "ဤစာမျက်နှာတွင် ခြေရာခံထားသည့်အရာ မရှိသဖြင့် ပြီးဆုံးသည်ဟု မဟုတ်ဘဲ ကြည့်ပြီးဟု ပြသည်။",
-  "mapOutlineKey": "အစိတ်အပိုင်း",
+  "mapOutlineKey": "ပါဝင်ရာ",
   "mapRelatedKey": "ဆက်စပ်စာမျက်နှာများ",
   "mapRelatedTo": "ဆက်စပ်သည်- {names}",
   "mapShowRelated": "ဆက်စပ်စာမျက်နှာများ ပြပါ",

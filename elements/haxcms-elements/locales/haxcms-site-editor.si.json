@@ -55,7 +55,7 @@
   "normalizedPageSlugs": "පිටු slug {count} ක් සාමාන්‍යකරණය කරන ලදී",
   "createdTitle": "පිටුව සාදන ලදී: {title}",
   "processing": "සකසමින්",
-  "siteDetailsEndpointUnavailable": "අඩවි විස්තර යාවත්කාලීන කිරීමේ endpoint ලබා ගත නොහැක.",
+  "siteDetailsEndpointUnavailable": "අඩවි විස්තර යාවත්කාලීන කිරීමේ අන්ත ලක්ෂ්‍යය ලබා ගත නොහැක.",
   "inPlaceSaved": "{field} සුරැකුවා",
   "inPlaceRefused": "එම අගය එම ස්ථානයේම වෙනස් කළ නොහැක.",
   "inPlaceWhileEditing": "පළමුව ඔබේ පිටු සංස්කරණ සුරකින්න හෝ අවලංගු කරන්න, ඉන්පසු මෙය එම ස්ථානයේම වෙනස් කරන්න.",

@@ -45,7 +45,7 @@
       },
       {
         "title": "ແທັກ",
-        "description": "ລາຍການແທັກທີ່ຂັ້ນດ້ວຍຈຸດ.",
+        "description": "ລາຍການແທັກທີ່ຂັ້ນດ້ວຍເຄື່ອງໝາຍຈຸລະພາກ.",
         "property": "tags"
       },
       {
@@ -80,7 +80,7 @@
         "property": "locked"
       },
       {
-        "title": "ລົບລ້າງ slug ອັດຕະໂນມັດ",
+        "title": "ກຳນົດ slug ເອງແທນແບບອັດຕະໂນມັດ",
         "description": "ລັອກ slug ບໍ່ໃຫ້ອັບເດດອັດຕະໂນມັດຕາມຫົວຂໍ້ ຫຼື ໜ້າແມ່.",
         "property": "overridePathauto"
       },
@@ -140,13 +140,13 @@
           "page": "ໜ້າ (ຄ່າເລີ່ມຕົ້ນ)",
           "taxonomy": "ການຈັດໝວດໝູ່",
           "taxonomyTerm": "ຄຳສັບໝວດໝູ່",
-          "region": "ພາກພື້ນ"
+          "region": "ພື້ນທີ່"
         },
         "property": "entityType"
       },
       {
         "title": "ຊຸດຮູບແບບໜ້າ",
-        "description": "ລົບລ້າງຊຸດຮູບແບບສຳລັບໜ້ານີ້ເທົ່ານັ້ນ.",
+        "description": "ໃຊ້ຊຸດຮູບແບບອື່ນແທນສຳລັບໜ້ານີ້ເທົ່ານັ້ນ.",
         "property": "developerTheme"
       },
       {

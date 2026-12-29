@@ -21,7 +21,7 @@
       },
       {
         "title": "Mbopu'ã",
-        "description": "Ñemoñe'ẽ ojehechauka heta ñembohovái rehe. Ojepuru pe tenondegua ojuehegua.",
+        "description": "Ñembohovái ojehechauka heta mbohovái rehe. Ojepuru pe tenondegua ojuehegua.",
         "properties": [
           {
             "title": "Papapy michĩvéva",
@@ -35,7 +35,7 @@
           },
           {
             "title": "Mbojopi",
-            "description": "Ñe'ẽ jevy térã ñemoñe'ẽ ojehechaukáva temimbo'épe.",
+            "description": "Ñembohovái térã ñemoñe'ẽ ojehechaukáva temimbo'épe.",
             "property": "nudge"
           },
           {

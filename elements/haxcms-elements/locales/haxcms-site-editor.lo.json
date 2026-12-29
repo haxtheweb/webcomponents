@@ -22,7 +22,7 @@
   "slugNormalizationFailed": "ປັບ slug ໃຫ້ເປັນມາດຕະຖານລົ້ມເຫຼວ.",
   "seoSaveEndpointUnavailable": "endpoint ບັນທຶກ SEO ບໍ່ພ້ອມໃຊ້ງານ.",
   "appearanceSaveEndpointUnavailable": "endpoint ບັນທຶກຮູບລັກສະນະບໍ່ພ້ອມໃຊ້ງານ.",
-  "platformSettingsSaveEndpointUnavailable": "endpoint ບັນທຶກການຕັ້ງຄ່າແພລດຟອມບໍ່ພ້ອມໃຊ້ງານ.",
+  "platformSettingsSaveEndpointUnavailable": "endpoint ບັນທຶກການຕັ້ງຄ່າແພລັດຟອມບໍ່ພ້ອມໃຊ້ງານ.",
   "editorSettingsSaveEndpointUnavailable": "endpoint ບັນທຶກການຕັ້ງຄ່າຕົວແກ້ໄຂບໍ່ພ້ອມໃຊ້ງານ.",
   "editorSettingsInvalid": "ການຕັ້ງຄ່າຕົວແກ້ໄຂບໍ່ຖືກຕ້ອງ.",
   "blocksSaveEndpointUnavailable": "endpoint ບັນທຶກບລັອກບໍ່ພ້ອມໃຊ້ງານ.",

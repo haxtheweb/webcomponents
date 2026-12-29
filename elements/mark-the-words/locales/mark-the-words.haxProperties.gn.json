@@ -28,11 +28,11 @@
             "property": "label"
           },
           {
-            "title": "Ñe'ẽ jevy, oñeiporavóva",
+            "title": "Ñembohovái, oñeiporavóva",
             "property": "selectedFeedback"
           },
           {
-            "title": "Ñe'ẽ jevy, noñeiporavóiva",
+            "title": "Ñembohovái, noñeiporavóiva",
             "property": "unselectedFeedback"
           }
         ],
