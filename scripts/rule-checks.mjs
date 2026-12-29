@@ -156,7 +156,7 @@ import { fileURLToPath } from "node:url";
 import { check as whatsNewCheck } from "../elements/app-hax/whats-new/whats-new.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const NODE_LTS = 24;
+export const NODE_LTS = 26;
 const BASELINE = "scripts/test-sleeps.baseline.json";
 
 function tracked(root, patterns) {
@@ -192,7 +192,7 @@ export function elementBundlerFindings(files) {
 
 /* ---------- Node.js latest LTS ---------- */
 // a version string names the LTS when its major version is NODE_LTS:
-// "24", "24.x", "^24", ">=24", "24.11.0", "lts/*" (always the current LTS)
+// "26", "26.x", "^26", ">=26", "26.11.0", "lts/*" (always the current LTS)
 export function namesLts(value, lts = NODE_LTS) {
   const v = String(value)
     .trim()

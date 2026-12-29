@@ -55,7 +55,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 26
       - name: No build/test tooling in element dependencies
         run: node scripts/runtime-deps-check.mjs
   dependency-audit:
@@ -76,7 +76,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 26
       - name: Dependency audit
         # Reporting-only, see header comment. `--groups dependencies` is what
         # ships to consumers; the dev/tooling tree is counted separately below.
