@@ -170,8 +170,8 @@ function dddStyleGuideValueChanged(e, detail = {}) {
   const presetConfig = getDDDStyleGuidePresetByKey(selectedPreset);
   const preset =
     presetConfig && presetConfig.properties ? presetConfig.properties : null;
-  const dddFieldKeys = Object.keys(form.formElements).filter(
-    (fieldKey) => fieldKey.indexOf("settings.configure.ddd-styles.") === 0,
+  const dddFieldKeys = Object.keys(form.formElements).filter((fieldKey) =>
+    /^settings\.\w+\.ddd-styles\./.test(fieldKey),
   );
   dddFieldKeys.forEach((fieldKey) => {
     const fieldRef = form.formElements[fieldKey];
@@ -577,18 +577,18 @@ export function registerDDDStyleGuideAuthoring(payload = {}) {
         if (props.designSystem === true || designSystem.card === true) {
           cardProps = [
             {
-              attribute: "data-border-radius",
-              title: "Border radius",
-              description: "Radius of the box border",
-              inputMethod: "radio",
-              itemsList: [...HAXOptionSampleFactory("border-radius")],
-            },
-            {
               attribute: "data-border",
               title: "Border",
               description: "Thickness of the box border",
               inputMethod: "radio",
               itemsList: [...HAXOptionSampleFactory("border")],
+            },
+            {
+              attribute: "data-border-radius",
+              title: "Border radius",
+              description: "Radius of the box border",
+              inputMethod: "radio",
+              itemsList: [...HAXOptionSampleFactory("border-radius")],
             },
             {
               attribute: "data-box-shadow",

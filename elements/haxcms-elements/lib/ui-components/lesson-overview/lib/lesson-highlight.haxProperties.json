@@ -16,12 +16,6 @@
   "settings": {
     "configure": [
       {
-        "property": "icon",
-        "title": "Icon",
-        "description": "Icon representing the concept.",
-        "inputMethod": "iconpicker"
-      },
-      {
         "slot": "title",
         "title": "Title",
         "description": "Primary concept at a glance.",
@@ -51,6 +45,12 @@
           "videoLength": "Video length",
           "dataTables": "Data tables"
         }
+      },
+      {
+        "property": "icon",
+        "title": "Icon",
+        "description": "Icon representing the concept.",
+        "inputMethod": "iconpicker"
       }
     ],
     "advanced": [

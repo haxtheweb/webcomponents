@@ -264,10 +264,21 @@ class LearningComponent extends I18NMixin(DDD) {
             required: false,
           },
           {
+            property: "title",
+            title: "Title",
+            description: "Set Title, this overrides type based title",
+            inputMethod: "textfield",
+          },
+          {
             property: "subtitle",
             title: "Sub-Title",
             description: "The sub-title of the card.",
             inputMethod: "textfield",
+          },
+          {
+            slot: "",
+            title: "Contents",
+            inputMethod: "code-editor",
           },
           {
             property: "url",
@@ -277,21 +288,10 @@ class LearningComponent extends I18NMixin(DDD) {
             inputMethod: "url",
           },
           {
-            property: "title",
-            title: "Title",
-            description: "Set Title, this overrides type based title",
-            inputMethod: "textfield",
-          },
-          {
             property: "icon",
             title: "Icon",
             description: "Set icon, this overrides type based icon",
             inputMethod: "iconpicker",
-          },
-          {
-            slot: "",
-            title: "Contents",
-            inputMethod: "code-editor",
           },
         ],
         advanced: [

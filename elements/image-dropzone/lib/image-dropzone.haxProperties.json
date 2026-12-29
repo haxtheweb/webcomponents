@@ -32,6 +32,13 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
+        "title": "Question",
+        "description": "What learners are asked to do with the labels.",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
         "property": "src",
         "title": "Image",
         "description": "The image learners place labels on.",
@@ -54,11 +61,10 @@
         "inputMethod": "textfield"
       },
       {
-        "property": "question",
-        "title": "Question",
-        "description": "What learners are asked to do with the labels.",
-        "inputMethod": "textfield",
-        "required": true
+        "slot": "caption",
+        "title": "Caption",
+        "description": "Optional caption shown below the image.",
+        "inputMethod": "code-editor"
       },
       {
         "property": "answers",
@@ -117,10 +123,10 @@
         ]
       },
       {
-        "slot": "caption",
-        "title": "Caption",
-        "description": "Optional caption shown below the image.",
-        "inputMethod": "code-editor"
+        "property": "randomize",
+        "title": "Shuffle labels",
+        "description": "Show the labels in a different order each visit.",
+        "inputMethod": "boolean"
       }
     ],
     "advanced": [
@@ -129,12 +135,6 @@
         "title": "Attempts",
         "description": "How many times a learner can check. 0 means unlimited.",
         "inputMethod": "number"
-      },
-      {
-        "property": "randomize",
-        "title": "Shuffle labels",
-        "description": "Show the labels in a different order each visit.",
-        "inputMethod": "boolean"
       },
       {
         "property": "collapsible",

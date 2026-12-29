@@ -15,12 +15,6 @@
   "settings": {
     "configure": [
       {
-        "property": "icon",
-        "title": "Icon",
-        "description": "Icon representing the concept.",
-        "inputMethod": "iconpicker"
-      },
-      {
         "property": "title",
         "title": "Title",
         "description": "Primary concept at a glance.",
@@ -31,6 +25,12 @@
         "title": "Subtitle",
         "description": "Additional detail.",
         "inputMethod": "textfield"
+      },
+      {
+        "property": "icon",
+        "title": "Icon",
+        "description": "Icon representing the concept.",
+        "inputMethod": "iconpicker"
       }
     ],
     "advanced": [

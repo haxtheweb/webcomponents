@@ -35,14 +35,12 @@
   "settings": {
     "configure": [
       {
-        "property": "image",
-        "title": "Image",
-        "description": "Add an image to the testimonial.",
-        "inputMethod": "haxupload",
-        "fileActions": true,
-        "noVoiceRecord": true,
-        "noScreenRecord": true,
-        "icon": "editor:insert-photo"
+        "slot": "",
+        "title": "Quote",
+        "description": "Quote from the testimonial author.",
+        "inputMethod": "textfield",
+        "slotWrapper": "p",
+        "allowedSlotWrappers": ["p"]
       },
       {
         "property": "name",
@@ -59,12 +57,14 @@
         "icon": "icons:work"
       },
       {
-        "slot": "",
-        "title": "Quote",
-        "description": "Quote from the testimonial author.",
-        "inputMethod": "textfield",
-        "slotWrapper": "p",
-        "allowedSlotWrappers": ["p"]
+        "property": "image",
+        "title": "Image",
+        "description": "Add an image to the testimonial.",
+        "inputMethod": "haxupload",
+        "fileActions": true,
+        "noVoiceRecord": true,
+        "noScreenRecord": true,
+        "icon": "editor:insert-photo"
       },
       {
         "property": "rating",

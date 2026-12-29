@@ -29,7 +29,6 @@
         "description": "Question for users. Mark drop targets, then list answers until the next target.",
         "inputMethod": "textfield"
       },
-
       {
         "property": "answers",
         "title": "Answers",
@@ -40,15 +39,15 @@
         "hideDuplicate": true,
         "properties": [
           {
-            "property": "correct",
-            "title": "Target",
-            "inputMethod": "boolean"
-          },
-          {
             "property": "label",
             "title": "Label",
             "inputMethod": "textfield",
             "required": true
+          },
+          {
+            "property": "correct",
+            "title": "Target",
+            "inputMethod": "boolean"
           }
         ]
       }

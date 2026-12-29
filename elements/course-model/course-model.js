@@ -70,13 +70,6 @@ class CourseModel extends I18NMixin(SchemaBehaviors(LitElement)) {
           settings: {
             configure: [
               {
-                property: "poster",
-                title: "Poster image",
-                inputMethod: "haxupload",
-                noScreenRecord: true,
-                noVoiceRecord: true,
-              },
-              {
                 property: "src",
                 title: "Source",
                 inputMethod: "haxupload",
@@ -88,6 +81,13 @@ class CourseModel extends I18NMixin(SchemaBehaviors(LitElement)) {
                 property: "alt",
                 title: "Alternate Text",
                 inputMethod: "alt",
+              },
+              {
+                property: "poster",
+                title: "Poster image",
+                inputMethod: "haxupload",
+                noScreenRecord: true,
+                noVoiceRecord: true,
               },
             ],
             advanced: [

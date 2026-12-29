@@ -29,7 +29,6 @@
         "description": "Question for users to respond to.",
         "inputMethod": "textfield"
       },
-
       {
         "property": "answers",
         "title": "Answers",
@@ -40,16 +39,16 @@
         "hideDuplicate": true,
         "properties": [
           {
-            "property": "correct",
-            "title": "Correct",
-            "description": "Whether this answer is correct.",
-            "inputMethod": "boolean"
-          },
-          {
             "property": "label",
             "title": "Answer",
             "inputMethod": "textfield",
             "required": true
+          },
+          {
+            "property": "correct",
+            "title": "Correct",
+            "description": "Whether this answer is correct.",
+            "inputMethod": "boolean"
           }
         ]
       }
