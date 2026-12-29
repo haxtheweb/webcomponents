@@ -4,7 +4,9 @@
  */
 import { HaxRouter } from "./hax-router.js";
 import { autorun } from "mobx";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import { store } from "./haxcms-site-store.js";
+import { askOldAddress, redirectPath } from "./utils/site-redirects.js";
 /**
  * `haxcms-site-router`
  * `front-end router for haxcms`
@@ -139,7 +141,11 @@ class HAXCMSSiteRouter extends HTMLElement {
       e.detail.location.search || ""
     }`;
     const samePlace = this.__lastWhere === where;
+    // the host already answered for the address the site was opened at
+    const opening = this.__lastWhere === undefined;
     this.__lastWhere = where;
+    // an answer about an old address only counts for the last place asked
+    const asked = (this.__asked = (this.__asked || 0) + 1);
     // someone editing went nowhere: what they have open stays open (the
     // "Discard unsaved changes?" question closed by itself, and editing
     // went on as if it had been answered)
@@ -242,9 +248,68 @@ class HAXCMSSiteRouter extends HTMLElement {
         0: missed,
       });
       store.location = e.detail.location;
+    } else if (
+      e.detail.location.route.name === "404" &&
+      !opening &&
+      !samePlace &&
+      this._pagePath(e.detail.location.pathname) !== null
+    ) {
+      // a link to an address a page used to have (haxtheweb/issues#3580).
+      // What is open stays until the host has answered
+      this._followOldAddress().then((found) => {
+        if (!found && asked === this.__asked) {
+          store.location = e.detail.location;
+        }
+      });
     } else {
       store.location = e.detail.location;
     }
+  }
+
+  /** a pathname as the address of a page of this site, or null */
+  _pagePath(pathname) {
+    try {
+      return redirectPath(
+        decodeURIComponent(
+          this.router._cleanPathnameForUrl({ pathname: pathname }),
+        ),
+      );
+    } catch {
+      // not valid percent-encoding
+      return null;
+    }
+  }
+
+  /**
+   * Go where the address in the address bar leads now.
+   * @returns {Promise<boolean>} false when it leads nowhere
+   */
+  async _followOldAddress() {
+    const asked = this.__asked;
+    const { href, hash, search, origin } = globalThis.location;
+    const answer = await askOldAddress(href.split("#")[0]);
+    if (asked !== this.__asked || answer === "") {
+      return false;
+    }
+    const target = new URL(answer);
+    const slug =
+      target.origin === origin ? this._pagePath(target.pathname) : null;
+    if (slug !== null && this.lookupRoute(slug)) {
+      globalThis.history.replaceState(
+        globalThis.history.state,
+        "",
+        target.pathname + (target.search || search) + hash,
+      );
+      this.router._resolve();
+      return true;
+    }
+    // another website: the browser follows it. An address of this site that
+    // is no page of it is not followed, so it can't go round in a circle
+    if (target.origin !== origin || answer === href.split("#")[0]) {
+      globalThis.location.replace(sanitizeURLValue(answer, ""));
+      return true;
+    }
+    return false;
   }
 }
 

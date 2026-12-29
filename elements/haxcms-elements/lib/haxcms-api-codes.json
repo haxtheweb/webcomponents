@@ -1,6 +1,6 @@
 {
   "$comment": "Shared HAXcms API message codes. Both backends add `code` and `params` next to the English `message` they already send; front ends and the CLI translate by code using locales/haxcms-api.<lang>.json and fall back to the English message. Source of truth: @haxtheweb/haxcms-elements/lib/haxcms-api-codes.json. Each `match` is a regular expression for the whole message, case-insensitive; named groups become params. Entries are tried in order. Messages on successful (2xx) responses only get a code when the entry has kind \"info\".",
-  "version": 3,
+  "version": 4,
   "codes": [
     {
       "code": "AUTH_RATE_LIMITED",
@@ -1313,6 +1313,41 @@
       "code": "ACCOUNT_NOT_FOUND",
       "en": "There's no account named \"{username}\".",
       "match": ["no haxcms account named \"(?<username>[^\"]*)\".*"]
+    },
+    {
+      "code": "REDIRECT_NOT_FOUND",
+      "en": "That redirect was not found.",
+      "match": ["redirect not found"]
+    },
+    {
+      "code": "REDIRECT_CHOICE_MISSING",
+      "en": "Name the redirect to delete.",
+      "match": ["name one redirect with from, or source=auto"]
+    },
+    {
+      "code": "REDIRECT_PAGE_UNKNOWN",
+      "en": "The page this redirect leads to isn't in this site.",
+      "match": ["the redirect leads to a page that is not in this site"]
+    },
+    {
+      "code": "REDIRECT_PAGE_HAS_ADDRESS",
+      "en": "A page has this address now.",
+      "match": ["a page has this address now"]
+    },
+    {
+      "code": "REDIRECT_EXISTS",
+      "en": "This address already has a redirect.",
+      "match": ["this address has a redirect already"]
+    },
+    {
+      "code": "REDIRECT_LOOP",
+      "en": "This redirect would lead back to itself.",
+      "match": ["the redirect would lead back to itself"]
+    },
+    {
+      "code": "REDIRECT_LIMIT",
+      "en": "This site has as many redirects as it can hold.",
+      "match": ["the site has as many redirects as it can hold"]
     }
   ]
 }

@@ -60,6 +60,12 @@ const DEMO_OPERATIONS = [
   { name: "@site/restoreTrashItem", file: "restoreTrashItem.json" },
   { name: "@site/purgeTrashItem", file: "purgeTrashItem.json" },
   { name: "@site/emptyTrash", file: "emptyTrash.json" },
+  // Site Settings › Details › Redirects: sample old addresses; adding and
+  // deleting one answer with the same sample
+  { name: "@site/listRedirects", file: "listRedirects.json" },
+  { name: "@site/addRedirect", file: "addRedirect.json" },
+  { name: "@site/deleteRedirects", file: "deleteRedirects.json" },
+  { name: "@site/updateSiteSettings", file: "updateSiteSettings.json" },
 ];
 
 function cleanString(value) {

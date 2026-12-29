@@ -25,6 +25,7 @@ import {
   waitForHAXCMSSiteApiRegistryReady,
   haxcmsSiteApiRegistryLastError,
 } from "./utils/haxcms-site-api-registry.js";
+import { keepsOldAddresses } from "./utils/site-redirects.js";
 import {
   startPageDraft,
   stopPageDraft,
@@ -214,6 +215,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         "This page was not saved: the server could not save it. Your edits are kept in this browser.",
       pageNotSavedReason:
         "This page was not saved: {reason} Your edits are kept in this browser.",
+      oldAddressKept: "{message}. The old address will keep working.",
+      oldAddressesKept: "{message}. The old addresses will keep working.",
       pageSaved: "Page saved",
       outlineSaved: "Outline saved",
       saveTimedOut:
@@ -3019,6 +3022,39 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
    * handle update responses for nodes and outlines
    */
 
+  /**
+   * How many of these pages left an address that keeps working: published
+   * ones whose address is another now, on a site that records moves
+   * (haxtheweb/issues#3580). Ask before the store has the new addresses.
+   * @param {Array<{id: string, slug: string}>} pages as the save answered
+   */
+  _addressesKept(pages) {
+    if (!keepsOldAddresses(store.manifest)) {
+      return 0;
+    }
+    return pages.filter((page) => {
+      const was = page && page.id ? store.findItem(page.id) : null;
+      return (
+        was &&
+        typeof was.slug === "string" &&
+        was.slug !== "" &&
+        typeof page.slug === "string" &&
+        was.slug !== page.slug &&
+        was.metadata?.published !== false
+      );
+    }).length;
+  }
+
+  /** a "saved" message, and that old addresses will keep working */
+  _withOldAddresses(message, kept) {
+    return kept === 0
+      ? message
+      : (kept === 1 ? this.t.oldAddressKept : this.t.oldAddressesKept).replace(
+          "{message}",
+          () => String(message).replace(/[.!]$/, ""),
+        );
+  }
+
   _handleNodeResponse(e) {
     // node response may include the item that got updated
     // it also may be a new path so let's ensure that's reflected
@@ -3026,6 +3062,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       e && e.detail && e.detail.value ? e.detail.value : null;
     const nodeData =
       nodeResponse && nodeResponse.data ? nodeResponse.data : null;
+    const kept = this._addressesKept([nodeData]);
     if (
       nodeData &&
       nodeData.slug &&
@@ -3204,11 +3241,15 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       let tmp = store.activeId;
       store.activeId = null;
       store.activeId = tmp;
-      store.toast(this.t.pageSaved, 4000, { hat: "random", tone: "success" });
+      store.toast(this._withOldAddresses(this.t.pageSaved, kept), 4000, {
+        hat: "random",
+        tone: "success",
+      });
     }, 300);
   }
 
   _handleOutlineResponse(e) {
+    const kept = this._addressesKept(e?.detail?.response?.data?.items ?? []);
     // trigger a refresh of the data in node
     setTimeout(() => {
       store.playSound("coin");
@@ -3220,7 +3261,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           detail: true,
         }),
       );
-      store.toast(this.t.outlineSaved, 4000, {
+      store.toast(this._withOldAddresses(this.t.outlineSaved, kept), 4000, {
         hat: "random",
         tone: "success",
       });
@@ -3303,6 +3344,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // otherwise not change and skip the loadJOSData reload).
     const response = e && e.detail ? e.detail.response : null;
     const data = response && response.data ? response.data : null;
+    const kept = this._addressesKept([data]);
     // Capture the active page's slug BEFORE patching so we can redirect the
     // browser when a node-details op (setTitle/setParent/indent/outdent/setSlug)
     // changed the active page's slug. Without this, the URL bar keeps the stale
@@ -3395,9 +3437,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         globalThis.dispatchEvent(new PopStateEvent("popstate"));
       }
       store.toast(
-        (e.detail && e.detail.successMessage) ||
-          this._nodeDetailMessage(e.detail),
-        3000,
+        this._withOldAddresses(
+          (e.detail && e.detail.successMessage) ||
+            this._nodeDetailMessage(e.detail),
+          kept,
+        ),
+        kept ? 4000 : 3000,
         {
           hat: "construction",
           tone: "success",
@@ -4570,7 +4615,15 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         store.playSound("success");
         if (changes.length > 0) {
           store.toast(
-            this.t.normalizedPageSlugs.replace("{count}", () => changes.length),
+            this._withOldAddresses(
+              this.t.normalizedPageSlugs.replace(
+                "{count}",
+                () => changes.length,
+              ),
+              this._addressesKept(
+                changes.map((c) => ({ id: c.id, slug: c.newSlug })),
+              ),
+            ),
             4000,
             {
               hat: "random",

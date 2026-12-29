@@ -142,6 +142,7 @@ const ADMIN_ROUTE_QUERY_PATHS = {
   "structure-import": "admin-structure-import",
   "structure-trash": "admin-structure-trash",
   regions: "admin-regions",
+  redirects: "admin-redirects",
   content: "admin-content",
   files: "admin-files",
   // opens the views plugin's screen; addresses saved for it keep working
@@ -10514,6 +10515,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       case "regions":
         this._openRegionsAdmin(routeOptions);
         return true;
+      case "redirects":
+        this._openRedirectsAdmin(routeOptions);
+        return true;
       case "seo":
         this._openSeoAdmin(true, "seo", routeOptions);
         return true;
@@ -12189,6 +12193,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       "structure-import": `${content} › Structure › Import pages`,
       "structure-trash": `${content} › Trash`,
       regions: "Appearance › Regions",
+      redirects: `${this.t.details || "Details"} › Redirects`,
       files: this.t.files,
       reports: dashboard,
       "reports-accessibility": `${dashboard} › Accessibility`,
@@ -12721,6 +12726,20 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       store.playSound("click");
     }
     this._showSiteAdminShell("structure-trash", routeOptions);
+  }
+  /** Details › Redirects (haxtheweb/issues#3580) */
+  _openRedirectsAdmin(routeOptions = {}) {
+    if (!routeOptions.skipUrlUpdate) {
+      this.setAdminPath("redirects", routeOptions.historyMode || "push", false);
+      return;
+    }
+    if (!this._syncAdminRoutePath("redirects", routeOptions)) {
+      return;
+    }
+    if (!routeOptions.silent) {
+      store.playSound("click");
+    }
+    this._showSiteAdminShell("redirects", routeOptions);
   }
   /**
    * Appearance › Regions: every region record, where it shows, and a way to

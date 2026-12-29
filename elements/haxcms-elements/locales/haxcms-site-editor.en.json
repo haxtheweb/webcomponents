@@ -99,5 +99,7 @@
   "pageMovedOut": "Page moved out a level",
   "pageMoved": "Page moved",
   "regionsNotShown": "{theme} doesn't show these regions: {regions}. What is in them is kept, and shows again in a theme that has them.",
-  "seeRegions": "See regions"
+  "seeRegions": "See regions",
+  "oldAddressKept": "{message}. The old address will keep working.",
+  "oldAddressesKept": "{message}. The old addresses will keep working."
 }
