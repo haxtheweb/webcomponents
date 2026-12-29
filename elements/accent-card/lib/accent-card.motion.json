@@ -25,7 +25,7 @@
       "rows": [
         {
           "name": "accent-heading",
-          "desc": "Accent behind the heading"
+          "desc": "Accent color on the heading"
         },
         {
           "name": "horizontal",
@@ -93,7 +93,7 @@
       "y": 320,
       "w": 560,
       "h": 60,
-      "v": "hug",
+      "v": "thin",
       "r": 0,
       "in": 3.4,
       "d": 0.5,
@@ -246,7 +246,7 @@
   },
   "version": 1,
   "tag": "accent-card",
-  "surfaceHash": "aa234690c9cb",
+  "surfaceHash": "b1a0257fc2d9",
   "review": {
     "status": "draft",
     "notes": "Hand-written walkthrough. Needs human review before it is marked approved."

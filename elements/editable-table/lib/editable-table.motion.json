@@ -186,8 +186,8 @@
           "desc": "Rubric style emitted as oer:rub…"
         },
         {
-          "name": "bordered",
-          "desc": "Bordered"
+          "name": "data-csv",
+          "desc": "Import CSV"
         }
       ],
       "active": [
@@ -236,7 +236,7 @@
       "y": 368,
       "c": "code",
       "in": 12.4,
-      "s": "bordered"
+      "s": "data-csv=\"data.csv\""
     },
     {
       "type": "text",
@@ -356,8 +356,8 @@
       "py": 518,
       "ex": 796,
       "ey": 570,
-      "label": "bordered",
-      "sub": "on or off",
+      "label": "data-csv",
+      "sub": "\"data.csv\"",
       "dir": 1,
       "in": 12.6,
       "out": 14.600000000000001
@@ -394,7 +394,7 @@
     "line": "Table-based data for the web.",
     "code": "<editable-table columnHeader bordered striped>"
   },
-  "surfaceHash": "e3529735449c",
+  "surfaceHash": "ca6b252eaa9d",
   "review": {
     "status": "draft",
     "generator": "draft-element-walkthrough",

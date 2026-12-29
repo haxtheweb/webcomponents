@@ -480,7 +480,7 @@ class LicenseElement extends I18NMixin(SchemaBehaviors(DDDSuper(LitElement))) {
         advanced: [
           {
             property: "moreLink",
-            title: "Source link",
+            title: "Details page link",
             description: "Link to additional licensing details.",
             inputMethod: "textfield",
             validationType: "url",
