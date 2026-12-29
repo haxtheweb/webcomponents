@@ -6635,6 +6635,23 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     }, 0);
   }
   /**
+   * The block in this body that became active since editing last ended, or
+   * null: one still active from the edit before does not count.
+   * @returns {HTMLElement|null}
+   */
+  __blockChosenSinceEditing() {
+    const before = this.__activeWhenEditingEnded;
+    this.__activeWhenEditingEnded = null;
+    const active = HAXStore.activeNode;
+    return active &&
+      active !== before &&
+      active !== this &&
+      active.nodeType === 1 &&
+      this.contains(active)
+      ? active
+      : null;
+  }
+  /**
    * Notice the change between states for editing.
    */
   async _editModeChanged(newValue, oldValue) {
@@ -6665,7 +6682,14 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
         // minor timeout here to see if we have children or not. the slight delay helps w/
         // timing in scenarios where this is inside of other systems which are setting default
         // attributes and what not
-        if (!importing) {
+        // this runs a moment after edit mode came on, later on a slow
+        // computer. A block picked in the meantime (a click, or Page check
+        // going to what it found) stays: only start at the first block when
+        // nobody has chosen one
+        const chosen = this.__blockChosenSinceEditing();
+        if (!importing && chosen) {
+          this.__focusLogic(chosen, false);
+        } else if (!importing) {
           if (
             this.children &&
             this.children[0] &&
@@ -6744,6 +6768,8 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
           );
         }
       } else {
+        // left selected from this edit, so not a choice made for the next one
+        this.__activeWhenEditingEnded = HAXStore.activeNode;
         //make sure ective node is not still in edit mode
         if (this.activeNode) {
           this.unsetSlotEditMode(this.activeNode);
