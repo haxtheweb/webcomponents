@@ -1,4 +1,4 @@
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 import { HAXCMSSitePluginsAPI } from "../lib/core/utils/haxcms-site-plugins-api.js";
 import { PLUGINS_CHANGED } from "../lib/core/utils/haxcms-plugin-front-end.js";
 import { SITE_API_STATE_KEY } from "../lib/core/utils/site-api-auth-fetch.js";
@@ -33,12 +33,15 @@ describe("site plugins API: asked once, said once", () => {
     globalThis.HAXCMSContext = context;
     globalThis[SITE_API_STATE_KEY] = state;
   });
-  const settle = () => new Promise((r) => setTimeout(r, 0));
+  // the request leaves a moment after it is asked for
+  const sentAre = (count) => waitUntil(() => sent.length === count);
 
   it("two screens asking for the same thing share one request", async () => {
     const first = api.makeCall("getSystemPluginContributions");
     const second = api.makeCall("getSystemPluginContributions");
-    await settle();
+    await sentAre(1);
+    // the second asker joined the first: still one once both have asked
+    await Promise.resolve();
     expect(sent).to.deep.equal([
       "GET /sites/demo/x/api/v1/plugins/contributions",
     ]);
@@ -53,12 +56,11 @@ describe("site plugins API: asked once, said once", () => {
 
   it("asks again once the first has answered: nothing is kept", async () => {
     const first = api.makeCall("getSystemPluginContributions");
-    await settle();
+    await sentAre(1);
     release.shift()();
     await first;
     const again = api.makeCall("getSystemPluginContributions");
-    await settle();
-    expect(sent.length).to.equal(2);
+    await sentAre(2);
     release.shift()();
     await again;
   });
@@ -66,15 +68,14 @@ describe("site plugins API: asked once, said once", () => {
   it("a different read is its own request", async () => {
     api.makeCall("getSystemPluginContributions");
     api.makeCall("listSystemPlugins");
-    await settle();
-    expect(sent.length).to.equal(2);
+    await sentAre(2);
     release.forEach((go) => go());
   });
 
   it("a change is never shared: two turn-ons are two requests", async () => {
     const one = api.makeCall("enableSystemPlugin", { plugin: "alpha" });
     const two = api.makeCall("enableSystemPlugin", { plugin: "alpha" });
-    await settle();
+    await sentAre(2);
     expect(sent).to.deep.equal([
       "POST /sites/demo/x/api/v1/plugins/alpha/enable",
       "POST /sites/demo/x/api/v1/plugins/alpha/enable",
@@ -89,13 +90,13 @@ describe("site plugins API: asked once, said once", () => {
     globalThis.addEventListener(PLUGINS_CHANGED, listen);
     try {
       const on = api.makeCall("enableSystemPlugin", { plugin: "alpha" });
-      await settle();
+      await sentAre(1);
       release.shift()();
       await on;
       expect(heard).to.equal(1);
       api.announceChanges = false;
       const off = api.makeCall("disableSystemPlugin", { plugin: "alpha" });
-      await settle();
+      await sentAre(2);
       release.shift()();
       await off;
       expect(heard).to.equal(1);

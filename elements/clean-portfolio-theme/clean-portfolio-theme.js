@@ -896,7 +896,11 @@ export class CleanPortfolioTheme extends DDDSuper(HAXCMSLitElementTheme) {
           transition: var(--ddd-duration-normal, 0.3s);
         }
 
-        .footer-link {
+        /* the license is named in words: it takes the footer's own text
+           colour, as the other footer link does, so it reads on the footer
+           fill in every palette */
+        .footer-link,
+        .big-license-link {
           color: inherit;
           transition: color var(--ddd-duration-normal, 0.3s);
         }

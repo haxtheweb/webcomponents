@@ -1,4 +1,4 @@
-import { fixture, expect, html, aTimeout } from "@open-wc/testing";
+import { fixture, expect, html } from "@open-wc/testing";
 import "../lib/super-daemon-ui.js";
 import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
 import { SuperDaemonInstance } from "../super-daemon.js";
@@ -12,7 +12,7 @@ describe("super-daemon-ui results: keyboard and screen reader", () => {
     element = await fixture(html`<super-daemon-ui></super-daemon-ui>`);
     UserScaffoldInstance.active = false;
     SuperDaemonInstance.programName = null;
-    await aTimeout(0);
+    await element.updateComplete;
   });
 
   it("says nothing while loading, then speaks the empty message", async () => {
@@ -34,7 +34,6 @@ describe("super-daemon-ui results: keyboard and screen reader", () => {
       { title: "Alpha", index: "alpha", value: {}, eventName: "e" },
     ];
     await element.updateComplete;
-    await aTimeout(0);
     const status = element.shadowRoot.querySelector("#results-status");
     expect(status.textContent.trim()).to.equal("");
   });
@@ -47,7 +46,6 @@ describe("super-daemon-ui results: keyboard and screen reader", () => {
       { title: "Beta", index: "beta", value: {}, eventName: "e" },
     ];
     await element.updateComplete;
-    await aTimeout(0);
     const listbox = element.shadowRoot.querySelector("#results-listbox");
     expect(listbox.getAttribute("tabindex")).to.equal("0");
     listbox.focus();
