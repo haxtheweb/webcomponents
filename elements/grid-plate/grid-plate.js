@@ -138,6 +138,14 @@ class GridPlate extends LitElement {
           --hax-layout-container-outline-width: 1px;
           --hax-layout-container-hover-outline-width: 1px;
         }
+        /* the Accent setting tints the area behind the columns. An accent is
+           a light surface in light and dark mode alike, so what sits on it
+           takes its light mode colours */
+        :host([data-accent]:not([data-accent=""])) {
+          color-scheme: light;
+          background-color: var(--ddd-theme-accent);
+          color: var(--ddd-theme-default-coalyGray, #262626);
+        }
         :host .row {
           width: 100%;
           overflow-wrap: break-word;
