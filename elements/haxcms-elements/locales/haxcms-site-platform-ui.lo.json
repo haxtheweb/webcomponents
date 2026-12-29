@@ -20,7 +20,7 @@
   "expert": "ຜູ້ຊ່ຽວຊານ",
   "toolbarPreviewAlt": "ຕົວຢ່າງແຖບເຄື່ອງມືແກ້ໄຂສຳລັບ {audience}",
   "skeletonExportFailed": "ສົ່ງອອກຊຸດບໍ່ສຳເລັດ: {error}",
-  "savingPlatformSettingsFailed": "ການບັນທຶກການຕັ້ງຄ່າແພລດຟອມລົ້ມເຫຼວ: {error}",
+  "savingPlatformSettingsFailed": "ການບັນທຶກການຕັ້ງຄ່າແພລັດຟອມລົ້ມເຫຼວ: {error}",
   "addPageFeatureLabel": "ເພີ່ມໜ້າ",
   "addPageFeatureDescription": "ອະນຸຍາດໃຫ້ສ້າງໜ້າໃໝ່ຈາກແຖບດ້ານເທິງ, ການດຳເນີນການໂຄງຮ່າງ ແລະ ການດຳເນີນການຄົ້ນຫາຄຳສັ່ງ.",
   "deletePageFeatureLabel": "ລຶບໜ້າ",

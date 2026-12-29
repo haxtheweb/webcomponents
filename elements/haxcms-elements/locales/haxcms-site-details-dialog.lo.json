@@ -7,7 +7,7 @@
   "homePageDescription": "ໜ້າທີ່ໃຊ້ເປັນໜ້າເລີ່ມຕົ້ນ / ໜ້າຫຼັກ",
   "advanced": "ຂັ້ນສູງ",
   "serviceWorker": "ເພີ່ມ service worker ໃຫ້ໜ້າແບບໄດນາມິກ",
-  "serviceWorkerDescription": "ປິດອັນນີ້ ຖ້າຜູ້ໃຊ້ຄວນເຫັນຜົນລັບລ່າສຸດຈາກເຊີບເວີທັນທີສະເໝີ.",
+  "serviceWorkerDescription": "ປິດອັນນີ້ ຖ້າຜູ້ໃຊ້ຄວນເຫັນຜົນລັບຫຼ້າສຸດຈາກເຊີບເວີທັນທີສະເໝີ.",
   "forceBrowserUpgrade": "ບັງຄັບອັບເກຣດບຣາວເຊີ",
   "forceBrowserUpgradeDescription": "ຕ້ອງໃຊ້ບຣາວເຊີທີ່ອັບເດດຢູ່ສະເໝີກ່ອນໂຫຼດເວັບໄຊ.",
   "pageCache": "ແຄຊໜ້າສຳລັບຜູ້ເຂົ້າຊົມ",

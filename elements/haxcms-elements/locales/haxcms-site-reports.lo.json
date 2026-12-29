@@ -6,7 +6,7 @@
   "exportCsv": "ສົ່ງອອກ CSV",
   "density": "ຄວາມໜາແໜ້ນຂອງແຖວ",
   "densityCompact": "ກະທັດຮັດ",
-  "densityDefault": "ສະບາຍ",
+  "densityDefault": "ຄ່າເລີ່ມຕົ້ນ",
   "densityRoomy": "ກວ້າງຂວາງ",
   "scanning": "ກຳລັງສະແກນ {done} ຈາກ {total}…",
   "loadingRules": "ກຳລັງໂຫຼດກົດ…",

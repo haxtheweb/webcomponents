@@ -21,7 +21,7 @@
       },
       {
         "title": "Kallpachaykuna",
-        "description": "Kutichiykunapa huk kamachisqanpaq rikuchisqa yanapay. Ñawpaq tupaq kamachisqa llamk'achisqa kanqa.",
+        "description": "Kutichiykunapa huk kamachisqanpaq rikuchisqa kutichiy willay. Ñawpaq tupaq kamachisqa llamk'achisqa kanqa.",
         "properties": [
           {
             "title": "Aswan uchuy chanin",
@@ -35,7 +35,7 @@
           },
           {
             "title": "Llamp'u yuyarichiy",
-            "description": "Yachakuqman rikuchisqa kutichiy willakuy utaq yuyaychay.",
+            "description": "Yachakuqman rikuchisqa kutichiy willay utaq yuyaychay.",
             "property": "nudge"
           },
           {

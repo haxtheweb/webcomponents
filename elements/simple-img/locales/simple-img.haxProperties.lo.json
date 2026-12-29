@@ -13,12 +13,12 @@
       {
         "property": "height",
         "title": "ຄວາມສູງ",
-        "description": "ຄວາມສູງຮູບພາບທາງເລືອກ."
+        "description": "ຄວາມສູງຮູບພາບ (ບໍ່ບັງຄັບ)."
       },
       {
         "property": "width",
         "title": "ຄວາມກວ້າງ",
-        "description": "ຄວາມກວ້າງຮູບພາບທາງເລືອກ."
+        "description": "ຄວາມກວ້າງຮູບພາບ (ບໍ່ບັງຄັບ)."
       },
       {
         "property": "alt",

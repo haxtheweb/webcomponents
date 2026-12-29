@@ -43,7 +43,7 @@
   "openPage": "ເປີດໜ້າ",
   "openPageLabel": "ເປີດໜ້າ: {title}",
   "showAll": "ສະແດງທັງໝົດ {n}",
-  "noRows": "ບໍ່ມີຫຍັງໃຫ້ລາຍການໃນໜ້າເຫຼົ່ານີ້.",
+  "noRows": "ບໍ່ມີລາຍການໃຫ້ສະແດງໃນໜ້າເຫຼົ່ານີ້.",
   "noRowsInFilter": "ບໍ່ມີຫຍັງໃນກຸ່ມນີ້.",
   "statusChanged": "{element}: {status}"
 }

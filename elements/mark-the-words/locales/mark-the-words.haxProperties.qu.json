@@ -28,11 +28,11 @@
             "property": "label"
           },
           {
-            "title": "Kutichiy willakuy, akllasqa",
+            "title": "Kutichiy willay, akllasqa",
             "property": "selectedFeedback"
           },
           {
-            "title": "Kutichiy willakuy, mana akllasqa",
+            "title": "Kutichiy willay, mana akllasqa",
             "property": "unselectedFeedback"
           }
         ],
