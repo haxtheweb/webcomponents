@@ -787,3 +787,299 @@ describe("haxcms-system-plugin-page: a screen the plugin draws itself", () => {
     await expect(page).to.be.accessible();
   });
 });
+
+/** a compare-sites screen, as optional-plugins/compare-sites answers it (trimmed) */
+const SITES = {
+  bio: "Biology (bio)",
+  "bio-2": "Biology (bio-2)",
+  chem: "Chemistry (chem)",
+};
+const LEFT = {
+  label: "Biology (bio)",
+  detail: "Cells, last edited 2026-07-03",
+  source:
+    "<p>Cells are small and alive.</p>\n<img src=x onerror=alert(1)>\n<p>End</p>",
+};
+const RIGHT = {
+  label: "Biology (bio-2)",
+  source: "<p>Cells are tiny.</p>\n<p>End</p>",
+};
+function compareScreen(query = {}) {
+  return {
+    title: "Compare sites",
+    query: {
+      sites: query.sites || "",
+      ...(query.open ? { open: "p1|p1" } : {}),
+    },
+    blocks: [
+      {
+        type: "filters",
+        fields: [
+          {
+            property: "sites",
+            title: "Sites to compare",
+            description: "Choose two or more.",
+            inputMethod: "select",
+            multiple: true,
+            options: SITES,
+          },
+        ],
+        values: { sites: query.sites || "" },
+      },
+      ...(query.open
+        ? [{ type: "compare", caption: "Cells", left: LEFT, right: RIGHT }]
+        : []),
+      {
+        type: "table",
+        caption: "Pages that differ",
+        columns: [{ key: "page", label: "Page" }],
+        rows: [{ key: "p1|p1", page: "Cells" }],
+        rowKey: "key",
+        rowAction: { label: "Side by side", param: "open" },
+      },
+    ],
+  };
+}
+
+describe("haxcms-system-plugin-page: comparing (haxtheweb/issues#1210)", () => {
+  let calls;
+  let page;
+  const find = (root, sel) => root.shadowRoot.querySelector(sel);
+  const boxes = (picker) => [
+    ...picker.shadowRoot.querySelectorAll(
+      'simple-fields-field[type="checkbox"]',
+    ),
+  ];
+
+  beforeEach(async () => {
+    calls = [];
+    page = await fixture(
+      html`<haxcms-system-plugin-page
+        .plugin="${{
+          id: "compare-sites",
+          title: "Compare sites",
+          status: "active",
+          admin: { screen: { operation: "compareSitesScreen" } },
+        }}"
+        .api="${{
+          makeCall: async () => ({ status: 200, data: { fields: [] } }),
+          callPluginOperation: async (plugin, operation, options) => {
+            calls.push(options.query);
+            return { status: 200, data: compareScreen(options.query) };
+          },
+        }}"
+      ></haxcms-system-plugin-page>`,
+    );
+    await waitUntil(() => find(page, "haxcms-plugin-multi-select"));
+    await waitUntil(() =>
+      globalThis.customElements.get("haxcms-plugin-multi-select"),
+    );
+    await find(page, "haxcms-plugin-multi-select").updateComplete;
+  });
+
+  /** the control inside a simple-fields-field, as a person uses it */
+  async function control(field) {
+    await waitUntil(() => find(field, "input"));
+    return find(field, "input");
+  }
+  async function type(field, text) {
+    const input = await control(field);
+    input.value = text;
+    input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+  }
+
+  async function openPicker() {
+    const picker = find(page, "haxcms-plugin-multi-select");
+    find(picker, ".opener").click();
+    await picker.updateComplete;
+    return picker;
+  }
+  async function openCompare() {
+    find(page, '[data-testid="haxcms-system-plugin-page-row-action"]').click();
+    await waitUntil(() => find(page, "haxcms-plugin-compare"));
+    await waitUntil(() =>
+      globalThis.customElements.get("haxcms-plugin-compare"),
+    );
+    const compare = find(page, "haxcms-plugin-compare");
+    await compare.updateComplete;
+    return compare;
+  }
+
+  it("picks several from checkboxes and sends their keys joined with commas", async () => {
+    const picker = await openPicker();
+    expect(find(picker, ".opener").getAttribute("aria-expanded")).to.equal(
+      "true",
+    );
+    expect(boxes(picker).map((b) => b.label)).to.eql([
+      "Biology (bio-2)",
+      "Biology (bio)",
+      "Chemistry (chem)",
+    ]);
+    (await control(boxes(picker)[0])).click();
+    await waitUntil(() => page._filters.sites === "bio-2");
+    await picker.updateComplete;
+    (await control(boxes(picker)[1])).click();
+    await waitUntil(() => page._filters.sites === "bio-2,bio");
+    await picker.updateComplete;
+    expect(find(picker, "#count").textContent).to.equal("2 chosen");
+    // nothing is asked of the plugin until Apply
+    expect(calls.length).to.equal(1);
+    find(page, ".filters").requestSubmit();
+    await waitUntil(() => calls.length === 2);
+    expect(calls[1].sites).to.equal("bio-2,bio");
+  });
+
+  it("a choice can be taken back below the list, and one it does not offer is ignored", async () => {
+    const picker = find(page, "haxcms-plugin-multi-select");
+    picker.value = "bio,nope,chem";
+    await picker.updateComplete;
+    const chips = picker.shadowRoot.querySelectorAll(".hax-ui-chip");
+    expect(chips.length).to.equal(2);
+    expect(chips[0].getAttribute("aria-label")).to.equal(
+      "Remove Biology (bio)",
+    );
+    chips[0].click();
+    await picker.updateComplete;
+    expect(picker.value).to.equal("chem");
+    expect(picker.shadowRoot.activeElement).to.equal(find(picker, ".opener"));
+  });
+
+  it("Escape closes the list only, and focus goes back to its button", async () => {
+    const picker = await openPicker();
+    let reached = false;
+    page.addEventListener("keydown", () => {
+      reached = true;
+    });
+    const key = new KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+    });
+    find(picker, "#panel").dispatchEvent(key);
+    await picker.updateComplete;
+    expect(find(picker, "#panel").hidden).to.equal(true);
+    expect(key.defaultPrevented).to.equal(true);
+    expect(reached).to.equal(false);
+    expect(picker.shadowRoot.activeElement).to.equal(find(picker, ".opener"));
+  });
+
+  it("a click beside a checkbox keeps the list open; focus leaving closes it", async () => {
+    const picker = await openPicker();
+    const panel = find(picker, "#panel");
+    expect(find(picker, "[role=status]").textContent.trim()).to.equal("");
+    // where focus goes when what was clicked cannot take it
+    panel.focus();
+    await picker.updateComplete;
+    expect(picker.shadowRoot.activeElement).to.equal(panel);
+    expect(panel.hidden).to.equal(false);
+    find(page, ".filters button[type=submit]").focus();
+    await picker.updateComplete;
+    expect(panel.hidden).to.equal(true);
+  });
+
+  it("a long list can be searched", async () => {
+    const picker = find(page, "haxcms-plugin-multi-select");
+    picker.options = Object.fromEntries(
+      Array.from({ length: 12 }, (_, i) => [`s${i}`, `Site ${i}`]),
+    );
+    await openPicker();
+    // by number, not 0, 1, 10, 11, 2
+    expect(boxes(picker)[2].label).to.equal("Site 2");
+    const search = find(picker, 'simple-fields-field[type="search"]');
+    await type(search, "site 11");
+    await waitUntil(() => boxes(picker).length === 1);
+    await type(search, "zebra");
+    await waitUntil(() => boxes(picker).length === 0);
+    expect(find(picker, "[role=status]").textContent).to.contain(
+      "Nothing in the list matches.",
+    );
+    // what is typed here is not the filter's value
+    expect(page._filters.sites).to.equal("");
+  });
+
+  it("a row opens the comparison, marks what only one side says and takes focus", async () => {
+    const compare = await openCompare();
+    await waitUntil(
+      () => page.shadowRoot.activeElement === find(page, ".compare-block"),
+    );
+    const marks = (i) =>
+      [
+        ...compare.shadowRoot
+          .querySelectorAll(".body")
+          [i].querySelectorAll("mark"),
+      ]
+        .map((m) => m.textContent.trim())
+        .join(" ");
+    expect(marks(0)).to.equal("small and alive.");
+    expect(marks(1)).to.equal("tiny.");
+  });
+
+  it("shows the HTML as text, never as HTML", async () => {
+    const compare = await openCompare();
+    const [, source] =
+      compare.shadowRoot.querySelectorAll(".hax-ui-seg button");
+    source.click();
+    await compare.updateComplete;
+    expect(source.getAttribute("aria-pressed")).to.equal("true");
+    expect(find(compare, ".body").textContent).to.contain("onerror=alert(1)");
+    expect(find(compare, ".body img")).to.equal(null);
+  });
+
+  it("copies one side's HTML and says so, or says it could not", async () => {
+    const compare = await openCompare();
+    const written = [];
+    const clipboard = Object.getOwnPropertyDescriptor(
+      globalThis.navigator,
+      "clipboard",
+    );
+    let fail = false;
+    Object.defineProperty(globalThis.navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async (text) => {
+          if (fail) {
+            throw new Error("denied");
+          }
+          written.push(text);
+        },
+      },
+    });
+    try {
+      const button = find(
+        compare,
+        '[aria-label="Copy HTML from Biology (bio)"]',
+      );
+      button.click();
+      const status = find(compare, "[role=status]");
+      await waitUntil(() => status.textContent.includes("Copied"));
+      expect(written).to.eql([LEFT.source]);
+      fail = true;
+      button.click();
+      await waitUntil(() => status.textContent.includes("could not"));
+    } finally {
+      if (clipboard) {
+        Object.defineProperty(globalThis.navigator, "clipboard", clipboard);
+      } else {
+        delete globalThis.navigator.clipboard;
+      }
+    }
+  });
+
+  it("a side without the page says so and offers nothing to copy", async () => {
+    const compare = await openCompare();
+    compare.right = { label: "Chemistry (chem)", source: null };
+    await compare.updateComplete;
+    const sides = compare.shadowRoot.querySelectorAll(".side");
+    expect(sides[0].querySelector("mark")).to.equal(null);
+    expect(sides[0].textContent).to.contain("Cells are small and alive.");
+    expect(sides[1].textContent).to.contain("This page is not here.");
+    expect(sides[1].querySelector("button")).to.equal(null);
+  });
+
+  it("is accessible, open and closed", async () => {
+    await openPicker();
+    await openCompare();
+    await expect(page).to.be.accessible();
+  });
+});

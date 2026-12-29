@@ -811,6 +811,19 @@
       },
     },
     {
+      id: "compare-sites",
+      title: "Compare sites",
+      description:
+        "Compares two or more sites page by page, to help tell which one is the current one.",
+      version: "1.0.0",
+      tier: "system-optional",
+      enabled: true,
+      admin: {
+        panel: { title: "Compare sites", group: "Content" },
+        screen: { operation: "compareSitesScreen" },
+      },
+    },
+    {
       id: "page-feedback",
       title: "Page feedback",
       description: "Was this page helpful? with an inbox for editors.",
@@ -1063,9 +1076,12 @@
   // --- plugin settings and screens (spec/07 7.1a) ------------------------------
   // Configure opens a plugin's page: its settings form (GET / POST
   // .../plugins/{plugin}/settings; a secret field is never sent back, only
-  // whether it is set) and, for the log, its screen. The log's own operations
-  // are served only through its plugin document (.../plugins/log/openapi.json),
-  // the way a real backend mounts them, so the client's discovery path runs.
+  // whether it is set) and, for the log and Compare sites, its screen. Their
+  // own operations are served only through each one's plugin document
+  // (.../plugins/log/openapi.json), the way a real backend mounts them, so the
+  // client's discovery path runs.
+  const WITH_OPERATIONS = ["log", "compare-sites"];
+  const ownOperation = (r, id) => r.path.indexOf(`/plugins/${id}/`) === 0;
   const pluginSettings = {
     log: {
       scope: "system",
@@ -1355,6 +1371,136 @@
     const p = pluginById("log");
     return p && p.enabled;
   };
+  // a small stand-in for optional-plugins/compare-sites in haxcms-plugins:
+  // three copies of one course, and enough other sites for a long list
+  const COMPARE_SITES = {
+    "intro-biology": "Intro to Biology (intro-biology)",
+    "intro-biology-2025": "Intro to Biology (intro-biology-2025)",
+    "intro-biology-copy": "Intro to Biology (intro-biology-copy)",
+    "art-history": "Art History (art-history)",
+    "campus-garden": "Campus Garden (campus-garden)",
+    "chem-lab": "Chemistry Lab (chem-lab)",
+    "data-stories": "Data Stories (data-stories)",
+    "hockey-club": "Hockey Club (hockey-club)",
+    "poetry-review": "Poetry Review (poetry-review)",
+    "web-development": "Web Development (web-development)",
+  };
+  const COMPARE_PAGES = [
+    {
+      key: "cells",
+      page: "Cells",
+      a: "<h2>Cells</h2>\n<p>Every living thing is made of cells. Most are too small to see without a microscope.</p>\n<ul>\n  <li>Animal cells</li>\n  <li>Plant cells</li>\n</ul>\n<p>Bring your lab notebook on Tuesday.</p>",
+      b: "<h2>Cells</h2>\n<p>Every living thing is made of cells. Most are too small to see without a <strong>light microscope</strong>.</p>\n<ul>\n  <li>Animal cells</li>\n  <li>Plant cells</li>\n  <li>Bacteria</li>\n</ul>\n<p>Bring your lab notebook on Thursday.</p>",
+    },
+    {
+      key: "genetics",
+      page: "Genetics",
+      a: "<h2>Genetics</h2>\n<p>Traits pass from parents to children in genes.</p>",
+      b: null,
+    },
+  ];
+  function compareSitesScreen(q) {
+    const chosen = String(q.sites || "")
+      .split(",")
+      .filter((k) => Object.hasOwn(COMPARE_SITES, k));
+    const pick = (key, other) =>
+      chosen.includes(key) ? key : chosen.find((k) => k !== other) || "";
+    const a = pick(q.a, "");
+    const b = pick(q.b === a ? "" : q.b, a);
+    const fields = [
+      {
+        property: "sites",
+        title: "Sites to compare",
+        description: "Choose two or more, then Apply filters.",
+        inputMethod: "select",
+        multiple: true,
+        options: COMPARE_SITES,
+      },
+    ];
+    const blocks = [
+      { type: "filters", fields, values: { sites: q.sites, a, b } },
+    ];
+    if (chosen.length > 1) {
+      const options = Object.fromEntries(
+        chosen.map((k) => [k, COMPARE_SITES[k]]),
+      );
+      fields.push(
+        { property: "a", title: "Left side", inputMethod: "select", options },
+        { property: "b", title: "Right side", inputMethod: "select", options },
+      );
+      blocks.push({
+        type: "table",
+        caption: "Chosen sites",
+        columns: [
+          { key: "site", label: "Site" },
+          { key: "pages", label: "Pages", kind: "number" },
+          { key: "edited", label: "Last page edit", kind: "time" },
+          { key: "updated", label: "Site last updated", kind: "time" },
+        ],
+        rows: chosen.map((k, i) => ({
+          site: COMPARE_SITES[k],
+          pages: 12 + i,
+          edited: new Date(Date.UTC(2026, 6 + i, 3)).toISOString(),
+          updated: new Date(Date.UTC(2026, 10, 20 + i)).toISOString(),
+        })),
+      });
+      const open = COMPARE_PAGES.find((p) => p.key === q.open);
+      if (open) {
+        blocks.push({
+          type: "compare",
+          caption: open.page,
+          left: {
+            label: COMPARE_SITES[a],
+            detail: `Address: ${open.key}`,
+            source: open.a,
+          },
+          right: {
+            label: COMPARE_SITES[b],
+            detail: open.b ? `Address: ${open.key}` : "",
+            source: open.b,
+          },
+        });
+      }
+      blocks.push({
+        type: "table",
+        caption: "Pages that differ",
+        columns: [
+          { key: "page", label: "Page" },
+          { key: "result", label: "Result" },
+        ],
+        rows: COMPARE_PAGES.map((p) => ({
+          key: p.key,
+          page: p.page,
+          result: p.b ? "Changed" : "Only on the left",
+        })),
+        rowKey: "key",
+        rowAction: {
+          label: "Side by side",
+          icon: "icons:compare-arrows",
+          param: "open",
+        },
+      });
+    }
+    return {
+      title: "Compare sites",
+      description:
+        "Which of several similar sites is the current one? Nothing here changes a site.",
+      query: { sites: chosen.join(","), a, b, open: q.open || "" },
+      blocks,
+    };
+  }
+  route(
+    "GET",
+    "/plugins/compare-sites/screen",
+    "compareSitesScreen",
+    USER,
+    async (req) => {
+      const p = pluginById("compare-sites");
+      return p && p.enabled
+        ? [200, ok(compareSitesScreen(req.query))]
+        : refuse(404, "not found");
+    },
+  );
   route("GET", "/plugins/log/screen", "logScreen", USER, async (req) =>
     logOn() ? [200, ok(logScreen(req.query))] : refuse(404, "not found"),
   );
@@ -1437,20 +1583,22 @@
       ];
     },
   );
-  // each plugin's own document (spec/13 section 5): the log's three operations,
-  // mounted under its id; 404 for a plugin with none
+  // each plugin's own document (spec/13 section 5): its own operations, mounted
+  // under its id; 404 for a plugin with none
   route(
     "GET",
     "/plugins/{plugin}/openapi.json",
     "pluginOpenApi",
     USER,
     async (req) => {
-      if (req.path.plugin !== "log" || !logOn()) {
+      const id = req.path.plugin;
+      const plugin = pluginById(id);
+      if (!WITH_OPERATIONS.includes(id) || !plugin || !plugin.enabled) {
         return refuse(404, "not found");
       }
       const paths = {};
       routes
-        .filter((r) => r.path.indexOf("/plugins/log/") === 0)
+        .filter((r) => ownOperation(r, id))
         .forEach((r) => {
           const specPath = `${SPEC_BASE}${r.path}`;
           paths[specPath] = paths[specPath] || {};
@@ -1461,7 +1609,11 @@
         });
       return [
         200,
-        { openapi: "3.1.0", info: { title: "log", version: "26.12.0" }, paths },
+        {
+          openapi: "3.1.0",
+          info: { title: id, version: plugin.version },
+          paths,
+        },
       ];
     },
   );
@@ -1840,7 +1992,7 @@
     routes.forEach((r) => {
       // a plugin's own operations are only in its plugin document
       if (
-        r.path.indexOf("/plugins/log/") === 0 ||
+        WITH_OPERATIONS.some((id) => ownOperation(r, id)) ||
         r.operationId === "pluginOpenApi"
       ) {
         return;

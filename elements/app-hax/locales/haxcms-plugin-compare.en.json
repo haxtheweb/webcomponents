@@ -1,0 +1,19 @@
+{
+  "compareAs": "Compare as",
+  "text": "Text",
+  "source": "HTML",
+  "copy": "Copy HTML",
+  "copyFrom": "Copy HTML from {name}",
+  "copied": "Copied the HTML from {name}.",
+  "copyFailed": "The HTML could not be copied.",
+  "missing": "This page is not here.",
+  "emptyPage": "This page is empty.",
+  "onlyWords": "Words only here: {n}",
+  "onlyLines": "Lines only here: {n}",
+  "sameText": "Both say the same thing. The HTML may still differ.",
+  "sameSource": "The HTML is the same.",
+  "sameWords": "{n} words the same",
+  "sameLines": "{n} lines the same",
+  "showAll": "Show everything",
+  "showLess": "Show only differences"
+}
