@@ -56,6 +56,27 @@ export function hasSeenGettingStarted(userName) {
 }
 
 /**
+ * Address parameters that already open something on the workbench: a shared
+ * design browser, a site name, an admin screen, or a Kit's create dialog
+ * (`?use-case=blank-site`, the links haxtheweb.org sends people in on). The
+ * tour never opens by itself over one of these: two dialogs at once leave
+ * the one that was asked for unusable until the tour is closed
+ * (haxtheweb/issues#3593). It stays unseen, so it opens on the next visit
+ * that asks for nothing.
+ */
+export const ADDRESS_ASKS_FOR = ["browse", "name", "admin", "use-case"];
+
+/**
+ * Whether the address asks the workbench to open something
+ * @param {string} search the address's query string
+ * @returns {boolean}
+ */
+export function addressAsksForSomething(search) {
+  const params = new URLSearchParams(typeof search === "string" ? search : "");
+  return ADDRESS_ASKS_FOR.some((name) => params.has(name));
+}
+
+/**
  * Remember that this person finished or skipped the tour, or forget it
  * @param {string} userName
  * @param {string} how "done", "skipped", or "" to forget

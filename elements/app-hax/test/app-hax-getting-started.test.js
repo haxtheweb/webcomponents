@@ -2,6 +2,7 @@ import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { store } from "../lib/v2/AppHaxStore.js";
 import {
   GETTING_STARTED_PREFERENCE,
+  addressAsksForSomething,
   hasSeenGettingStarted,
   markGettingStarted,
 } from "../lib/v2/app-hax-getting-started.js";
@@ -35,6 +36,22 @@ describe("app-hax-getting-started", () => {
     }
     markGettingStarted(NAME, "");
     store.user = previousUser;
+  });
+
+  it("stays shut by itself when the address opens something else (haxtheweb/issues#3593)", () => {
+    // a Kit's create dialog, the links the marketing site sends people in on
+    expect(addressAsksForSomething("?use-case=blank-site")).to.equal(true);
+    expect(addressAsksForSomething("?use-case=blog&name=my-blog")).to.equal(
+      true,
+    );
+    expect(addressAsksForSomething("?browse=themes")).to.equal(true);
+    expect(addressAsksForSomething("?name=my-site")).to.equal(true);
+    expect(addressAsksForSomething("?admin=admin-status")).to.equal(true);
+    // nothing asked for: the tour may open
+    expect(addressAsksForSomething("")).to.equal(false);
+    expect(addressAsksForSomething("?lang=es")).to.equal(false);
+    expect(addressAsksForSomething("?case=use-case")).to.equal(false);
+    expect(addressAsksForSomething(undefined)).to.equal(false);
   });
 
   it("remembers per person, in the user-scaffold profile, whether the tour was seen", () => {

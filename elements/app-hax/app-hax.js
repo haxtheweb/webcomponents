@@ -270,19 +270,18 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   /**
    * Show the tour once to everyone who has not seen it, new or returning,
    * when nothing else was asked for in the address (a shared design browser,
-   * site name or admin link opens that instead)
+   * site name, admin link or a Kit's create dialog opens that instead)
    */
   async _maybeShowGettingStarted() {
     if (this.__gettingStartedChecked || !this.isConnected) {
       return;
     }
     this.__gettingStartedChecked = true;
-    const params = new URLSearchParams(globalThis.location.search);
-    if (["browse", "name", "admin"].some((p) => params.has(p))) {
+    const { hasSeenGettingStarted, addressAsksForSomething } =
+      await import("./lib/v2/app-hax-getting-started.js");
+    if (addressAsksForSomething(globalThis.location.search)) {
       return;
     }
-    const { hasSeenGettingStarted } =
-      await import("./lib/v2/app-hax-getting-started.js");
     if (!hasSeenGettingStarted(store.user.name)) {
       this.openGettingStarted(true);
     }
