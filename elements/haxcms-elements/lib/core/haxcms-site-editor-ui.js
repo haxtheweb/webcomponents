@@ -109,6 +109,7 @@ import {
   resolveSiteAdminRoute,
   siteAdminRouteCapability,
 } from "./admin/site-admin-sections.js";
+import { sitePluginsApi } from "./utils/haxcms-site-plugins-api.js";
 import {
   handleDockedMerlinRow,
   isDockedAdminOpen,
@@ -143,6 +144,7 @@ const ADMIN_ROUTE_QUERY_PATHS = {
   regions: "admin-regions",
   content: "admin-content",
   files: "admin-files",
+  // opens the views plugin's screen; addresses saved for it keep working
   views: "admin-views",
   transfer: "admin-transfer",
   reports: "admin-reports",
@@ -12186,7 +12188,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       "structure-trash": `${content} › Trash`,
       regions: "Appearance › Regions",
       files: this.t.files,
-      views: this.t.views || "Views",
       reports: dashboard,
       "reports-accessibility": `${dashboard} › Accessibility`,
       "reports-content": `${dashboard} › Content health`,
@@ -12609,18 +12610,22 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
     this._showSiteAdminShell("plugins", routeOptions);
   }
+  /**
+   * Views come from the views plugin (haxtheweb/issues#2958): Site Settings ›
+   * Plugins, on its screen, or on its entry in the list when it is off.
+   */
   _openViewsAdmin(_fromSiteSettings = false, routeOptions = {}) {
-    if (!routeOptions.skipUrlUpdate) {
-      this.setAdminPath("views", routeOptions.historyMode || "push", false);
+    if (!this._adminRouteAllowed("plugins")) {
       return;
     }
-    if (!this._syncAdminRoutePath("views", routeOptions)) {
-      return;
-    }
-    if (!routeOptions.silent) {
-      store.playSound("click");
-    }
-    this._showSiteAdminShell("views", routeOptions);
+    sitePluginsApi().showNext({ plugin: "views", configure: true });
+    // an address saved for the old screen (admin/views) is replaced, so Back
+    // does not return to it
+    this.setAdminPath(
+      "plugins",
+      routeOptions.skipUrlUpdate ? "replace" : "push",
+      false,
+    );
   }
   _openAppearanceSettings(
     _fromSiteSettings = false,

@@ -851,11 +851,6 @@
       "count": 2
     }
   },
-  "elements/haxcms-elements/lib/core/haxcms-views-admin-dialog.js": {
-    "eqeqeq": {
-      "count": 1
-    }
-  },
   "elements/haxcms-elements/lib/core/insights/haxcms-site-reports.js": {
     "haxtheweb-url/unsanitized-url-sink": {
       "count": 1

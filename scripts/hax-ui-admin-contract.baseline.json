@@ -124,16 +124,6 @@
       "input": 1
     }
   },
-  "elements/haxcms-elements/lib/core/haxcms-views-admin-dialog.js": {
-    "content-type": {
-      "--ddd-font-size-5xs": 2,
-      "--ddd-font-size-s": 1
-    },
-    "raw-field": {
-      "input": 2,
-      "select": 4
-    }
-  },
   "elements/haxcms-elements/lib/core/insights/insights-block-editor.js": {
     "raw-field": {
       "input": 2
