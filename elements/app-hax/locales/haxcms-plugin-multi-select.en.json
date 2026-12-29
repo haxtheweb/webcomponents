@@ -1,0 +1,7 @@
+{
+  "choose": "Choose…",
+  "chosen": "{n} chosen",
+  "search": "Search the list",
+  "noMatch": "Nothing in the list matches.",
+  "remove": "Remove {name}"
+}

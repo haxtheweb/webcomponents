@@ -10,7 +10,7 @@
  *     replaces it (left empty, the saved one stays);
  *   - its screen, when its admin.yaml names one: the plugin's own GET
  *     operation answers a screen document (notice, stats, filters, table,
- *     actions) and this element draws it. Paging, filters and actions call the
+ *     actions, trace, compare) and this element draws it. Paging, filters and actions call the
  *     plugin again, so the plugin decides what is shown. A screen that needs
  *     more than those blocks is the plugin's own element instead (spec/07 7.1a,
  *     A screen of its own): it is loaded when its page opens, from this origin
@@ -349,6 +349,9 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         .table-wrap {
           overflow-x: auto;
         }
+        .table-wrap ~ .table-wrap {
+          margin-top: var(--ddd-spacing-4);
+        }
         table {
           width: 100%;
           border-collapse: collapse;
@@ -445,8 +448,16 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
           border-color: var(--hax-ui-text);
           font-weight: var(--ddd-font-weight-bold);
         }
-        .trace-block {
+        .trace-block,
+        .compare-block {
           margin-block: var(--hax-ui-gap-md);
+        }
+        .compare-block:focus-visible {
+          outline: 2px solid var(--hax-ui-accent-strong);
+          outline-offset: 4px;
+        }
+        haxcms-plugin-multi-select {
+          flex: 1 1 100%;
         }
         .sr-only {
           position: absolute;
@@ -1107,6 +1118,9 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       ${fields.map((f) => {
         const type = FIELD_TYPES[f.inputMethod] || "text";
         const v = this._filters[f.property];
+        if (type === "select" && f.multiple === true) {
+          return this._renderMultiple(f, v);
+        }
         return html`<simple-fields-field
           class="hax-ui-simple-field"
           type="${type}"
@@ -1148,6 +1162,25 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         ${this.t.clearFilters}
       </button>
     </form>`;
+  }
+
+  /**
+   * A select filter that takes several options (spec/07 7.1a): its value is
+   * their keys joined with commas. Loaded the first time a screen has one.
+   */
+  _renderMultiple(f, value) {
+    if (!globalThis.customElements.get("haxcms-plugin-multi-select")) {
+      import("./haxcms-plugin-multi-select.js");
+    }
+    return html`<haxcms-plugin-multi-select
+      .label="${f.title || f.property}"
+      .description="${f.description || ""}"
+      .options="${f.options || {}}"
+      .value="${value ? String(value) : ""}"
+      @value-changed="${(e) => {
+        this._filters = { ...this._filters, [f.property]: e.detail.value };
+      }}"
+    ></haxcms-plugin-multi-select>`;
   }
 
   _cell(col, value) {
@@ -1308,9 +1341,10 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
                                   }"
                                   ?disabled="${this._busy}"
                                   @click="${() =>
-                                    this._requery({
-                                      [rowAction.param]: String(r[b.rowKey]),
-                                    })}"
+                                    this._runRowAction(
+                                      rowAction.param,
+                                      String(r[b.rowKey]),
+                                    )}"
                                 >
                                   ${
                                     rowAction.icon
@@ -1626,6 +1660,42 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     </div>`;
   }
 
+  /** a compare block: two versions of a page, side by side */
+  _renderCompare(b) {
+    if (!plainObject(b.left) || !plainObject(b.right)) {
+      return nothing;
+    }
+    if (!globalThis.customElements.get("haxcms-plugin-compare")) {
+      import("./haxcms-plugin-compare.js");
+    }
+    return html`<div
+      class="compare-block"
+      role="region"
+      tabindex="-1"
+      aria-label="${b.caption || ""}"
+    >
+      <haxcms-plugin-compare
+        .caption="${b.caption || ""}"
+        .left="${b.left}"
+        .right="${b.right}"
+      ></haxcms-plugin-compare>
+    </div>`;
+  }
+
+  /** a row's button redraws the screen; a comparison it opens gets focus */
+  async _runRowAction(param, key) {
+    await this._loadScreen({ ...this._query, [param]: key });
+    await this.updateComplete;
+    const compare = this.shadowRoot.querySelector(".compare-block");
+    if (compare) {
+      // drawn, so there is something to scroll to the first time too
+      await globalThis.customElements.whenDefined("haxcms-plugin-compare");
+      await compare.firstElementChild.updateComplete;
+      compare.scrollIntoView({ block: "start" });
+      compare.focus({ preventScroll: true });
+    }
+  }
+
   _renderBlock(b) {
     if (!b || typeof b !== "object") {
       return nothing;
@@ -1643,6 +1713,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         return this._renderActions(b);
       case "trace":
         return this._renderTrace(b);
+      case "compare":
+        return this._renderCompare(b);
       default:
         return nothing;
     }
