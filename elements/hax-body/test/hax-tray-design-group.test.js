@@ -1,4 +1,4 @@
-import { fixture, expect, html, aTimeout, waitUntil } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/hax-tray.js";
 import { splitDesignSettings } from "../lib/hax-tray.js";
 import { HAXStore } from "../lib/hax-store.js";
@@ -175,8 +175,6 @@ describe("hax-tray Design group", () => {
     const form = tray.shadowRoot.querySelector("#settingsform");
     const name = "settings.design.ddd-styles.ddd-spacing.data-padding";
     await waitUntil(() => form.formElements && form.formElements[name]);
-    // let the form report its starting values first
-    await aTimeout(200);
     form.formElements[name].element.value = "l";
     await waitUntil(() => card.getAttribute("data-padding") === "l");
   });
