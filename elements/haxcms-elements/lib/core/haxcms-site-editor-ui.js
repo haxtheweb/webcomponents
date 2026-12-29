@@ -11578,7 +11578,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     if (!this.editMode) {
       this._editButtonTap();
     }
-    const ready = () => this.editMode && HAXStore.activeHaxBody;
+    // the store, not our own editMode: ours flips first, and until the store
+    // follows the editor says no import is on its way
+    const ready = () => store.editMode && HAXStore.activeHaxBody;
     for (let i = 0; i < 100 && !ready(); i++) {
       await new Promise((resolve) => setTimeout(resolve, 100));
     }
