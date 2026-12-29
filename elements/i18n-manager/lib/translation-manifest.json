@@ -2,7 +2,7 @@
   "_meta": {
     "elementsScanned": 278,
     "elementsWithTranslations": 195,
-    "translationFilesFound": 57860,
+    "translationFilesFound": 57861,
     "languagesSupported": [
       "af",
       "am",
@@ -326,7 +326,8 @@
       "yo",
       "zh",
       "zu"
-    ]
+    ],
+    ["en"]
   ],
   "manifest": {
     "a.haxProperties": 0,
@@ -573,6 +574,8 @@
     "haxcms-my-settings": 1,
     "haxcms-page-operations": 1,
     "haxcms-page-revisions-dialog": 1,
+    "haxcms-plugin-compare": 2,
+    "haxcms-plugin-multi-select": 2,
     "haxcms-plugin-webmcp": 1,
     "haxcms-seo-admin-dialog": 1,
     "haxcms-site-admin": 1,
@@ -597,7 +600,7 @@
     "haxcms-trace-player": 1,
     "haxcms-trace-player.haxProperties": 0,
     "haxcms-tracking-lens": 1,
-    "haxcms-views-admin-dialog": 1,
+    "haxcms-views-admin-dialog": 0,
     "haxma-theme": 1,
     "haxor-slevin": 1,
     "hex-picker": 1,

@@ -23,7 +23,7 @@
       "type": "skill-md",
       "description": "Maintain the DDD design system and its derived copies: lint --ddd-* tokens, check contrast, regenerate the DTCG export and skill references, republish the claude.ai design system, open PRs. Use for \"sync the design system\" or \"the token lint is failing\".",
       "url": "hax-design-system-sync/SKILL.md",
-      "digest": "sha256:f4f55260abe204c91bca72de4cc2cd68e15a51e9492ce5a3a961610254d7fda4",
+      "digest": "sha256:236249beaecb4681fc88f027db00149b851a305ed8d6e915c8aafbdd6b1a0558",
       "files": [
         {
           "path": "references/publishing.md",
@@ -81,7 +81,7 @@
       "type": "skill-md",
       "description": "Build or audit a HAX instructional element (a learning activity web component) against the instructional element contract: base class, light-DOM content and target ids, settings placement, haxHooks, accessibility, phone width, DDD and dark mode, reduced motion, i18n, xAPI vocabulary through user-action, learner-record restore, docs and tests, plus a required prototype artifact each round that asks open design questions and collects copy-paste feedback from anyone who tries it. Use for \"make a new quiz/activity element\", \"is this element instructionally plumbed\", or a gap audit of existing activities, and when pasting prototype-feedback blocks back in.",
       "url": "hax-instructional-element/SKILL.md",
-      "digest": "sha256:b2146d83b3ecf0969ebef7447ba8500a3ea68c8287537667cacb1ed93171f2a7",
+      "digest": "sha256:8178432bc9290962c673fdfa0669044a0a947e86f291fae3627af9763427678e",
       "files": [
         {
           "path": "references/prototype-artifact.md",

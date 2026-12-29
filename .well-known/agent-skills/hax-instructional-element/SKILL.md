@@ -7,7 +7,7 @@ metadata:
   author: haxtheweb
   depends_on: [hax-webcomponent-dev, hax-design-system, hax-i18n-translate, hax-testing, hax-element-demo, hax-feedback-design]
   tags: [hax, webcomponents, instructional, xapi, question-element, accessibility, dark-mode, ddd, haxschema, haxhooks, audit, prototype, feedback]
-  requirements: "A checkout of https://github.com/haxtheweb/webcomponents (Node 20+, yarn). Audit mode is read-only; build mode edits one element folder plus the generated xAPI vocabulary."
+  requirements: "A checkout of https://github.com/haxtheweb/webcomponents (Node 26, yarn). Audit mode is read-only; build mode edits one element folder plus the generated xAPI vocabulary."
 ---
 
 # HAX instructional element

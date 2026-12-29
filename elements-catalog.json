@@ -3244,6 +3244,26 @@
       "tags": []
     },
     {
+      "tag": "haxcms-plugin-compare",
+      "title": "",
+      "description": "",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-plugin-compare.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-plugin-multi-select",
+      "title": "",
+      "description": "",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-plugin-multi-select.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-print-theme",
       "title": "",
       "description": "",
@@ -3559,16 +3579,6 @@
       "description": "Content › Trash: the pages deleted from this site in the last 30 days (haxtheweb/issues#3466). Each can be put back where it was, or deleted for good; the whole trash can be emptied. Deleted pages live outside the served site, so they are not published or exported while they wait here. Calls @sit...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-trash-dialog.js",
-      "type": "element",
-      "haxCapable": false,
-      "tags": []
-    },
-    {
-      "tag": "haxcms-views-admin-dialog",
-      "title": "",
-      "description": "The Views admin section: build a query against the site API, preview it with a renderer, then embed it in a page or create a page from it. Beta in the one admin dialog (haxcms-site-admin): it saves no settings. \"Embed in page\" and \"Create as new page\" are coming soon (they wait on backend storage...",
-      "package": "@haxtheweb/haxcms-elements",
-      "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-views-admin-dialog.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
@@ -7399,7 +7409,7 @@
     {
       "tag": "site-view",
       "title": "Site View",
-      "description": "A dynamic block that queries and displays site data based on criteria",
+      "description": "Shows a list of records from the site. With view, the uuid of a view saved with the views plugin: the plugin answers what it shows, a static copy of the site reads the file beside its pages, and one edit to the view changes every page that shows it. Without it, src, entity and renderer ask the si...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/magic/site-view.js",
       "type": "element",
