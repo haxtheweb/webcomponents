@@ -25,5 +25,6 @@
   "noSavedView": "None, use the settings below",
   "savedViewDeleted": "The view shown here was deleted. Choose another one. Visitors see nothing here.",
   "savedViewPluginOff": "What was shown here comes from the {title} plugin, which is off. Turn it on in Site Settings, Plugins. Visitors see nothing here.",
-  "viewsPlugin": "Views"
+  "viewsPlugin": "Views",
+  "privateView": "Only people who can edit this site see this. Visitors see nothing here."
 }
