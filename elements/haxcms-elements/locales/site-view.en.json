@@ -17,5 +17,13 @@
   "noResultsFound": "No results found.",
   "refreshView": "Refresh view",
   "breakIntoStaticContent": "Break into static content",
-  "viewsOpenRecord": "Open record"
+  "viewsOpenRecord": "Open record",
+  "search": "Search",
+  "loading": "Loading",
+  "resultsCount": "{count} results",
+  "oneResult": "1 result",
+  "noSavedView": "None, use the settings below",
+  "savedViewDeleted": "The view shown here was deleted. Choose another one. Visitors see nothing here.",
+  "savedViewPluginOff": "What was shown here comes from the {title} plugin, which is off. Turn it on in Site Settings, Plugins. Visitors see nothing here.",
+  "viewsPlugin": "Views"
 }

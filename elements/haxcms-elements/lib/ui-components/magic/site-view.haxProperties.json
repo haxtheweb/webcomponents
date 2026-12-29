@@ -16,11 +16,20 @@
   "settings": {
     "configure": [
       {
+        "property": "view",
+        "title": "Saved view",
+        "description": "A view made in Site Settings, Views. It takes the place of the settings below.",
+        "inputMethod": "select",
+        "options": {
+          "": "None, use the settings below"
+        }
+      },
+      {
         "property": "src",
         "title": "View URL",
         "description": "Query parameters for the view data feed. You can obtain this from the Views dashboard.",
         "inputMethod": "textfield",
-        "required": true
+        "required": false
       },
       {
         "property": "renderer",

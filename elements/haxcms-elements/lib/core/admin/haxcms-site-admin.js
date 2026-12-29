@@ -529,11 +529,18 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
 
   /** sections the launcher and rail may show, in registry order */
   get visibleSections() {
-    return SITE_ADMIN_SECTIONS.filter((section) =>
-      typeof this.allowRoute === "function"
-        ? this.allowRoute(section.route)
-        : true,
+    return SITE_ADMIN_SECTIONS.filter(
+      (section) =>
+        // the views plugin's screen takes the place of core's (issues#2958)
+        !(section.route === "views" && this._hasViewsPlugin) &&
+        (typeof this.allowRoute === "function"
+          ? this.allowRoute(section.route)
+          : true),
     );
+  }
+
+  get _hasViewsPlugin() {
+    return this._visiblePluginScreens.some(({ plugin }) => plugin === "views");
   }
 
   willUpdate(changedProperties) {
@@ -558,6 +565,10 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
     const screens = await sitePluginsApi().menuScreens();
     if (this.isConnected) {
       this._pluginScreens = screens;
+      if (this.route === "views" && this._hasViewsPlugin) {
+        // Merlin and saved addresses still ask for core's
+        this._goPluginScreen("views");
+      }
     }
   }
 
