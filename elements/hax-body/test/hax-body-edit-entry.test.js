@@ -4,7 +4,7 @@
 // editModeChanged hooks running twice when edit mode turned on during an
 // import. These pin the batched behaviour without changing what ends up
 // editable.
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../hax-body.js";
 import "@haxtheweb/grid-plate/grid-plate.js";
 import { HAXStore } from "../lib/hax-store.js";
@@ -175,15 +175,6 @@ describe("hax-body edit-mode entry does each thing once", () => {
 });
 
 describe("hax-body edit-mode entry and the block to start at", () => {
-  const until = async (check, what) => {
-    for (let i = 0; i < 200; i++) {
-      if (check()) {
-        return;
-      }
-      await new Promise((r) => setTimeout(r, 20));
-    }
-    throw new Error("timed out waiting until " + what);
-  };
   // counts the times entering edit mode finished, so a test never guesses
   // how long that takes
   const watchEntry = (body) => {
@@ -203,7 +194,7 @@ describe("hax-body edit-mode entry and the block to start at", () => {
       '<h2>Top</h2><p>Filler</p><grid-plate layout="1-1"><p slot="col-1">In a column</p></grid-plate><p>Last</p>',
     );
     await ready;
-    await until(
+    await waitUntil(
       () => !body._contentState.getState("importing"),
       "the import is done",
     );
@@ -226,7 +217,7 @@ describe("hax-body edit-mode entry and the block to start at", () => {
     const body = await page();
     const seen = watchEntry(body);
     body.editMode = true;
-    await until(() => seen.entered === 1, "edit mode is on");
+    await waitUntil(() => seen.entered === 1, "edit mode is on");
     expect(activeText()).to.equal("Top");
   });
 
@@ -239,9 +230,9 @@ describe("hax-body edit-mode entry and the block to start at", () => {
     body.editMode = true;
     // a click, or Page check going to what it found, while entry is under way
     HAXStore.activeNode = last;
-    await until(() => seen.entered === 1, "edit mode is on");
+    await waitUntil(() => seen.entered === 1, "edit mode is on");
     expect(activeText()).to.equal("Last");
-    await until(
+    await waitUntil(
       () => last.hasAttribute("data-hax-active"),
       "the block shows as the active one",
     );
@@ -253,7 +244,7 @@ describe("hax-body edit-mode entry and the block to start at", () => {
     const inside = body.querySelector("grid-plate p");
     body.editMode = true;
     HAXStore.activeNode = inside;
-    await until(() => seen.entered === 1, "edit mode is on");
+    await waitUntil(() => seen.entered === 1, "edit mode is on");
     expect(activeText()).to.equal("In a column");
   });
 
@@ -264,13 +255,13 @@ describe("hax-body edit-mode entry and the block to start at", () => {
       (p) => p.textContent === "Last",
     );
     body.editMode = true;
-    await until(() => seen.entered === 1, "edit mode is on");
+    await waitUntil(() => seen.entered === 1, "edit mode is on");
     HAXStore.activeNode = last;
-    await until(() => body.activeNode === last, "the block is active");
+    await waitUntil(() => body.activeNode === last, "the block is active");
     body.editMode = false;
-    await until(() => seen.left === 1, "edit mode is off");
+    await waitUntil(() => seen.left === 1, "edit mode is off");
     body.editMode = true;
-    await until(() => seen.entered === 2, "edit mode is on again");
+    await waitUntil(() => seen.entered === 2, "edit mode is on again");
     expect(activeText()).to.equal("Top");
   });
 
@@ -279,7 +270,7 @@ describe("hax-body edit-mode entry and the block to start at", () => {
     const seen = watchEntry(body);
     HAXStore.activeNode = document.createElement("p");
     body.editMode = true;
-    await until(() => seen.entered === 1, "edit mode is on");
+    await waitUntil(() => seen.entered === 1, "edit mode is on");
     expect(activeText()).to.equal("Top");
   });
 });
