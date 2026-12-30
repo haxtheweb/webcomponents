@@ -2,7 +2,7 @@
   "_meta": {
     "elementsScanned": 278,
     "elementsWithTranslations": 195,
-    "translationFilesFound": 57861,
+    "translationFilesFound": 57863,
     "languagesSupported": [
       "af",
       "am",
@@ -555,6 +555,7 @@
     "haxcms-about-dialog-ui": 1,
     "haxcms-admin-confirm": 1,
     "haxcms-admin-move-files": 1,
+    "haxcms-admin-reauthenticate": 2,
     "haxcms-allowed-blocks-ui": 1,
     "haxcms-api": 1,
     "haxcms-appearance-admin-dialog": 1,
@@ -578,6 +579,7 @@
     "haxcms-plugin-multi-select": 2,
     "haxcms-plugin-webmcp": 1,
     "haxcms-seo-admin-dialog": 1,
+    "haxcms-sign-in-settings": 2,
     "haxcms-site-admin": 1,
     "haxcms-site-audits": 1,
     "haxcms-site-dashboard": 1,

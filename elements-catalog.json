@@ -2954,6 +2954,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-admin-reauthenticate",
+      "title": "",
+      "description": "The fresh sign-in check (haxtheweb/issues#3505): asks the signed-in person to prove it is them before a change the backend will not make otherwise, and resolves with the nonce the backend gives for it. Drawn in the HAX UI dialog frame on a native modal <dialog>, so it sits above any open admin di...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/admin/haxcms-admin-reauthenticate.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-allowed-blocks-ui",
       "title": "",
       "description": "UI for selecting blocks in platform settings. Inside the one admin dialog (haxcms-site-admin, inShell) it is the Blocks form section: it stages edits, reports them with haxcms-admin-section-state, and save() fires the same haxcms-save-allowed-blocks event and payload as its Save button.",
@@ -3196,7 +3206,7 @@
     {
       "tag": "haxcms-my-settings",
       "title": "",
-      "description": "My Settings: what HAX keeps about the person using it, in one place. Character is their avatar (rpg-character-builder; Save stores it and every menu toggle for them updates); Privacy holds their choices for third-party services (privacy-choices); Language is the one the workbench is shown in, the...",
+      "description": "My Settings: what HAX keeps about the person using it, in one place. Character is their avatar (rpg-character-builder; Save stores it and every menu toggle for them updates); Sign-in is their password and passkeys (haxcms-sign-in-settings), there only when the backend says it keeps them: not on H...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-my-settings.js",
       "type": "element",
@@ -3284,6 +3294,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-redirects-admin",
+      "title": "",
+      "description": "Details › Redirects: old addresses that lead visitors to a page (haxtheweb/issues#3580). HAX adds one when a published page's address changes; people can add their own, delete one, clear the automatic ones and turn recording off.",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-redirects-admin.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-regions-admin",
       "title": "",
       "description": "Appearance › Regions (haxtheweb/issues#3408): every region record of the site, by region, with where it shows. Records are changed where they show: \"Edit on the page\" closes the dialog, goes to a page that shows the record and opens its region there (site-region takes the request through store.re...",
@@ -3299,6 +3319,16 @@
       "description": "The SEO admin section: how the site is described and found (SEO group) and who made it (Author group). The \"author\" admin route renders this same element with activeGroup set to \"author\", which opens that group. Renders inside the one admin dialog (haxcms-site-admin) and implements its section co...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/haxcms-seo-admin-dialog.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
+      "tag": "haxcms-sign-in-settings",
+      "title": "",
+      "description": "How the signed-in person signs in: change their password, and add, rename or remove passkeys (My Settings: Sign-in; haxtheweb/issues#3505). The backend asks for a fresh sign-in check where one is needed and the \"Confirm it's you\" dialog answers it, so this never asks for the current password itse...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-sign-in-settings.js",
       "type": "element",
       "haxCapable": false,
       "tags": []
