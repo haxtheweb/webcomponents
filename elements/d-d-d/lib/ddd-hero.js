@@ -150,7 +150,8 @@ export class DDDHero extends DDDSuper(I18NMixin(LitElement)) {
         }
         .hero {
           position: relative;
-          height: var(--ddd-hero-height);
+          /* a least height: words that need more room get it, never cut off */
+          min-height: var(--ddd-hero-height);
           width: 100%;
           overflow: hidden;
           z-index: 1;
@@ -192,7 +193,7 @@ export class DDDHero extends DDDSuper(I18NMixin(LitElement)) {
         .content {
           position: relative;
           z-index: 2;
-          height: 100%;
+          min-height: var(--ddd-hero-height);
           max-width: var(--ddd-hero-max-width);
           margin: 0 auto;
           padding: 0 var(--ddd-spacing-12);
@@ -206,12 +207,12 @@ export class DDDHero extends DDDSuper(I18NMixin(LitElement)) {
         }
         .text {
           width: 80%;
-          margin-block-end: var(--ddd-spacing-15);
+          margin-block: var(--ddd-spacing-6) var(--ddd-spacing-15);
           font-size: var(--ddd-font-size-s);
           line-height: var(--ddd-lh-150);
         }
         :host([text-position="middle"]) .text {
-          margin-block-end: var(--ddd-spacing-0);
+          margin-block: var(--ddd-spacing-6);
         }
         h2 {
           font-family: var(--ddd-font-navigation);
