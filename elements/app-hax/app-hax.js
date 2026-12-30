@@ -154,6 +154,12 @@ const SYSTEM_SETTINGS_PANELS = {
     icon: "hax:admin-details",
     route: "configuration",
   },
+  mail: {
+    label: "Email",
+    tKey: "mailPanel",
+    icon: "hax:admin-enter",
+    route: "email",
+  },
   "custom-code": {
     label: "JS/CSS",
     tKey: "customCodePanel",
@@ -176,6 +182,8 @@ const SYSTEM_SETTINGS_ROUTE_ALIASES = {
   integrations: "plugins",
   media: "media",
   configuration: "configuration",
+  mail: "mail",
+  email: "mail",
   "custom-code": "custom-code",
   "js-css": "custom-code",
 };
@@ -639,6 +647,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       themesPanel: "Themes",
       configurationPanel: "Configuration",
       customCodePanel: "JS/CSS",
+      mailPanel: "Email",
       unlockHiddenFeatures: "Unlock hidden features",
       showTerribleThemes: "Show terrible themes",
       showHiddenTemplates: "Show hidden Kits",

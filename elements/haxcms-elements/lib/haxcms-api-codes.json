@@ -184,7 +184,13 @@
     {
       "code": "MAIL_SETTING_INVALID",
       "en": "Check this mail setting: {field}.",
-      "match": ["the mail setting (?<field>[a-z]+) is not right"]
+      "match": ["the mail setting (?<field>[a-z0-9]+) is not right"]
+    },
+    {
+      "code": "SIGN_IN_LINK_ASKED",
+      "kind": "info",
+      "en": "If that account has a confirmed email address, a sign-in link is on its way.",
+      "match": ["if that account has an email address, a link is on its way"]
     },
     {
       "code": "SESSION_NONE",

@@ -56,6 +56,19 @@ describe("haxcms-system-settings HAX UI shell", () => {
     ]);
   });
 
+  it("every panel has its own address in app-hax", async () => {
+    await import("../app-hax.js");
+    const proto = customElements.get("app-hax").prototype;
+    el.panelList
+      .filter((p) => !p.disabled)
+      .forEach(({ key }) => {
+        const path = proto._systemSettingsRoutePath(key);
+        expect(proto._systemSettingsPanelFromAdminRoutePath(path)).to.equal(
+          key,
+        );
+      });
+  });
+
   it("leads the rail with Collapse menu, as site admin does", async () => {
     document.body.appendChild(el);
     await el.updateComplete;
