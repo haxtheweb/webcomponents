@@ -5,10 +5,11 @@
  * The fresh sign-in check, front end side (haxtheweb/issues#3505).
  *
  * A backend refuses some actions with 403 and the code REAUTH_REQUIRED until
- * the person has just proved their password: turning on a plugin whose
+ * the person has just proved it is them (their password, or a passkey once
+ * they have one): turning on a plugin whose
  * manifest asks for it, and a plugin operation whose contract says
- * x-hax-reauth (haxcms-plugins spec/05). The refusal names a scope. Proving
- * the password for that scope gives a nonce, good for one request within a
+ * x-hax-reauth (haxcms-plugins spec/05), and changing their password or
+ * passkeys. The refusal names a scope. The proof for that scope gives a nonce, good for one request within a
  * minute, which goes back in the X-HAXCMS-Reauthentication header.
  *
  * withReauthentication() is the whole flow for a caller: send, and when the
@@ -60,15 +61,16 @@ export function reauthenticationScope(answer) {
 }
 
 /**
- * Prove the signed-in person's password for a scope.
+ * Prove it is the signed-in person for a scope.
  * @param {string} scope
- * @param {string} password
+ * @param {string|object} proof a password, { assertion } or
+ *   { recovery: true } (reauthenticateAppHAXSession)
  * @returns {Promise<{status: number, nonce: string, retryAfter: number}>}
  */
-export async function reauthenticateSession(scope, password) {
+export async function reauthenticateSession(scope, proof) {
   const { reauthenticateAppHAXSession } =
     await import("@haxtheweb/app-hax/lib/v2/app-hax-system-api-registry.js");
-  return reauthenticateAppHAXSession(scope, password);
+  return reauthenticateAppHAXSession(scope, proof);
 }
 
 /**

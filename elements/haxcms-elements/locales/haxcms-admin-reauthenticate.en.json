@@ -9,5 +9,10 @@
   "wrong": "That password is not correct.",
   "wait": "Too many tries. Wait a little, then try again.",
   "unavailable": "This server can't run this check, so this change can't be made here.",
-  "failed": "The check could not be done. Try again."
+  "failed": "The check could not be done. Try again.",
+  "passkeyMessage": "Use your passkey to continue. HAX asks again before a change like this one.",
+  "usePasskey": "Use passkey",
+  "passkeyElsewhere": "Not on a device with your passkey? Sign in with a one-time link to get back in.",
+  "passkeyMissing": "This account confirms with a passkey, and none of them can be used here. Sign in with a one-time link to get back in.",
+  "passkeyFailed": "That passkey was not used. Try again."
 }

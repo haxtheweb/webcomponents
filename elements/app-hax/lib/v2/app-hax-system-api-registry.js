@@ -627,71 +627,119 @@ export async function registerAppHAXPluginOperations(pluginId = "") {
   return ops;
 }
 
+// answers that a new access token would not change: the proof was wrong
+const PROOF_REFUSED = ["REAUTH_PASSWORD_INVALID", "REAUTH_PASSKEY_INVALID"];
+
 /**
- * Prove the signed-in person's password for one scope (the fresh sign-in
- * check, haxtheweb/issues#3505): POST <system API>/session/reauthenticate.
- * The password goes in this one request body and nowhere else; it is not
- * kept, logged or put in an address. Resolves to the answer's status, the
- * nonce when the password was right (good for one request within a minute,
- * sent back in X-HAXCMS-Reauthentication) and how many seconds to wait when
- * the backend says to slow down. A backend without the check answers 404.
- * @param {string} scope what the check is for, as the refusal named it
- * @param {string} password
- * @returns {Promise<{status: number, nonce: string, retryAfter: number}>}
+ * One request about the signed-in account itself (its fresh sign-in check,
+ * password or passkeys; haxtheweb/issues#3505) to the system API. What is
+ * sent goes in this one request body and nowhere else: it is not kept,
+ * logged or put in an address. An access token that ran out while the page
+ * was open is refreshed once.
+ * @param {string} method
+ * @param {string} path below the system API, e.g. "user/passkeys"
+ * @param {object} [body]
+ * @param {string} [nonce] from a fresh sign-in check
+ * @returns {Promise<{status: number, code: string, message: string, data: object, retryAfter: number}>}
+ *   status 0 when it could not be sent
  */
-export async function reauthenticateAppHAXSession(scope = "", password = "") {
-  const notMade = { status: 0, nonce: "", retryAfter: 0 };
-  if (
-    typeof scope !== "string" ||
-    scope === "" ||
-    typeof password !== "string" ||
-    password === ""
-  ) {
-    return notMade;
-  }
+export async function fetchAppHAXAccount(method, path, body, nonce = "") {
+  const notMade = {
+    status: 0,
+    code: "",
+    message: "",
+    data: {},
+    retryAfter: 0,
+  };
   const state = getState();
   await waitForAppHAXSystemApiRegistryReady();
   const base = normalizePath(state.systemApiBasePath || "");
   if (base === "") {
     return notMade;
   }
-  const headers = Object.assign(
-    { Accept: "application/json", "Content-Type": "application/json" },
-    resolveHeaders(
-      [{ bearerAuth: [], userTokenHeader: [] }],
-      state.securitySchemes,
-      state.auth,
-    ),
-  );
-  let response = null;
-  try {
-    response = await fetch(`${base}/session/reauthenticate`, {
-      method: "POST",
-      credentials: "include",
-      headers,
-      body: JSON.stringify({ scope, password }),
-    });
-  } catch {
-    return notMade;
+  const once = async (jwt) => {
+    const headers = Object.assign(
+      { Accept: "application/json" },
+      body === undefined ? {} : { "Content-Type": "application/json" },
+      resolveHeaders(
+        [{ bearerAuth: [], userTokenHeader: [] }],
+        state.securitySchemes,
+        jwt ? { ...state.auth, jwt } : state.auth,
+      ),
+      nonce ? { "X-HAXCMS-Reauthentication": nonce } : {},
+    );
+    let response = null;
+    try {
+      response = await fetch(`${base}/${path}`, {
+        method,
+        credentials: "include",
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+    } catch {
+      return notMade;
+    }
+    let answer = null;
+    try {
+      answer = await response.json();
+    } catch {
+      answer = null;
+    }
+    const isObject = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+    const top = isObject(answer) ? answer : {};
+    const data = isObject(top.data) ? top.data : {};
+    const wait = Number.parseInt(response.headers.get("Retry-After") || "", 10);
+    return {
+      status: response.status,
+      code: cleanString(data.code || top.code || ""),
+      message: cleanString(data.message || top.message || ""),
+      data,
+      retryAfter: Number.isFinite(wait) && wait > 0 ? wait : 0,
+    };
+  };
+  const answer = await once("");
+  if (answer.status !== 401 || PROOF_REFUSED.includes(answer.code)) {
+    return answer;
   }
-  let body = null;
-  try {
-    body = await response.json();
-  } catch {
-    body = null;
+  const { requestSiteApiJwtRefresh } =
+    await import("@haxtheweb/haxcms-elements/lib/core/utils/site-api-auth-fetch.js");
+  const jwt = await requestSiteApiJwtRefresh();
+  return typeof jwt === "string" && jwt !== "" ? once(jwt) : answer;
+}
+
+/**
+ * Prove again that it is the signed-in person, for one scope (the fresh
+ * sign-in check): POST <system API>/session/reauthenticate. Resolves to the
+ * answer's status, the nonce when the proof was right (good for one request
+ * within a minute, sent back in X-HAXCMS-Reauthentication) and how many
+ * seconds to wait when the backend says to slow down. A backend without the
+ * check answers 404.
+ * @param {string} scope what the check is for, as the refusal named it
+ * @param {string|object} proof the password, or { assertion } for a passkey's
+ *   answer, or { recovery: true } after signing in with a one-time link
+ * @returns {Promise<{status: number, nonce: string, retryAfter: number}>}
+ */
+export async function reauthenticateAppHAXSession(scope = "", proof = "") {
+  const given = typeof proof === "string" ? { password: proof } : proof;
+  if (
+    typeof scope !== "string" ||
+    scope === "" ||
+    !given ||
+    given.password === ""
+  ) {
+    return { status: 0, nonce: "", retryAfter: 0 };
   }
-  const data =
-    body &&
-    typeof body === "object" &&
-    body.data &&
-    typeof body.data === "object"
-      ? body.data
-      : {};
-  const wait = Number.parseInt(response.headers.get("Retry-After") || "", 10);
+  const answer = await fetchAppHAXAccount("POST", "session/reauthenticate", {
+    scope,
+    ...given,
+  });
   return {
-    status: response.status,
-    nonce: response.ok && typeof data.nonce === "string" ? data.nonce : "",
-    retryAfter: Number.isFinite(wait) && wait > 0 ? wait : 0,
+    status: answer.status,
+    nonce:
+      answer.status === 200 && typeof answer.data.nonce === "string"
+        ? answer.data.nonce
+        : "",
+    retryAfter: answer.retryAfter,
   };
 }
 

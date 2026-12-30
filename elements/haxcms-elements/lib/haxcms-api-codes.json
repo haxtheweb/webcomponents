@@ -1,6 +1,6 @@
 {
   "$comment": "Shared HAXcms API message codes. Both backends add `code` and `params` next to the English `message` they already send; front ends and the CLI translate by code using locales/haxcms-api.<lang>.json and fall back to the English message. Source of truth: @haxtheweb/haxcms-elements/lib/haxcms-api-codes.json. Each `match` is a regular expression for the whole message, case-insensitive; named groups become params. Entries are tried in order. Messages on successful (2xx) responses only get a code when the entry has kind \"info\".",
-  "version": 4,
+  "version": 5,
   "codes": [
     {
       "code": "AUTH_RATE_LIMITED",
@@ -70,6 +70,76 @@
       "code": "REAUTH_INPUT_INVALID",
       "en": "A scope and a password are required.",
       "match": ["a scope and a password are required"]
+    },
+    {
+      "code": "REAUTH_PASSKEY_INVALID",
+      "en": "That passkey was not accepted. Try again.",
+      "match": ["that passkey was not accepted"]
+    },
+    {
+      "code": "PASSKEY_REQUIRED",
+      "en": "This account confirms with a passkey. Without it, sign in with a one-time link.",
+      "match": ["this account confirms with a passkey"]
+    },
+    {
+      "code": "PASSKEY_NONE_HERE",
+      "en": "None of this account's passkeys work at this address. Sign in with a one-time link.",
+      "match": ["no passkey for this address"]
+    },
+    {
+      "code": "RECOVERY_REQUIRED",
+      "en": "Sign in with a one-time link first.",
+      "match": ["sign in with a one-time link first"]
+    },
+    {
+      "code": "PASSWORD_TOO_SHORT",
+      "en": "Use at least 12 characters.",
+      "match": ["a new password needs at least 12 characters"]
+    },
+    {
+      "code": "PASSWORD_INVALID",
+      "en": "That password can't be used. Try another one.",
+      "match": ["that new password can't be used"]
+    },
+    {
+      "code": "PASSWORD_NOT_CHANGEABLE",
+      "en": "This password is set where HAXcms is hosted, so it can't be changed here.",
+      "match": ["this password is set outside of haxcms"]
+    },
+    {
+      "code": "PASSKEY_ADDRESS",
+      "en": "Passkeys need a domain name, not an IP address.",
+      "match": ["passkeys need a domain name, not an ip address"]
+    },
+    {
+      "code": "PASSKEY_EXISTS",
+      "en": "That passkey is already added.",
+      "match": ["that passkey is already added"]
+    },
+    {
+      "code": "PASSKEY_LIMIT",
+      "en": "This account can't have more passkeys. Remove one first.",
+      "match": ["this account has the most passkeys it can have"]
+    },
+    {
+      "code": "PASSKEY_NOT_ADDED",
+      "en": "That passkey could not be added. Try again.",
+      "match": ["that passkey could not be added"]
+    },
+    {
+      "code": "PASSKEY_NAME_REQUIRED",
+      "en": "Give the passkey a name.",
+      "match": ["a passkey needs a name"]
+    },
+    {
+      "code": "PASSKEY_NOT_FOUND",
+      "en": "That passkey was not found.",
+      "match": ["that passkey was not found"]
+    },
+    {
+      "code": "ACCOUNT_STORE_FAILED",
+      "en": "Sign-in settings could not be read or saved on the server.",
+      "match": ["sign-in settings could not be read or saved"]
     },
     {
       "code": "SESSION_NONE",
