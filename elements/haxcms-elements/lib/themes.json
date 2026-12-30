@@ -1306,7 +1306,7 @@
     "designSystem": null,
     "inspiredBy": null,
     "inspiredByTheme": null,
-    "acceptsDesignSystems": false
+    "acceptsDesignSystems": true
   },
   "webawesome-theme": {
     "element": "webawesome-theme",

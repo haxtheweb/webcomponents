@@ -1436,14 +1436,26 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     ) {
       palette = String(store.manifest.metadata.theme.variables.palette).trim();
     }
-    // fallback to the theme's own default when the site has no palette defined
-    if (
-      (palette === null || palette === "") &&
-      store.themeElement &&
-      typeof store.themeElement.dataPalette !== typeof undefined &&
-      store.themeElement.dataPalette !== null
-    ) {
-      palette = String(store.themeElement.dataPalette).trim();
+    // no site palette: the theme's own default. data-palette reflects, so
+    // once a site palette was drawn dataPalette holds that one; a theme that
+    // set its palette itself after it was made keeps it
+    if (palette === null || palette === "") {
+      const drawn = store.themeElement
+        ? store.themeElement.dataPalette
+        : undefined;
+      const own = [this.__themeDefaultPalette, drawn].find(
+        (value) => value !== undefined && value !== null && value !== "",
+      );
+      if (
+        own !== undefined &&
+        (own === this.__themeDefaultPalette ||
+          String(own).trim() !== this.__sitePaletteDrawn)
+      ) {
+        palette = String(own).trim();
+      }
+      this.__sitePaletteDrawn = null;
+    } else {
+      this.__sitePaletteDrawn = palette;
     }
     return this._allowedThemePalette(store.themeElement, palette);
   }

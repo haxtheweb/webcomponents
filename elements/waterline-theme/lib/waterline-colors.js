@@ -11,6 +11,9 @@ import { css } from "lit";
  * is readable on the deep one. Without relative color syntax both fall back
  * to DDD's navy and yellow.
  *
+ * --waterline-font is Mona Sans, unless the theme passes on the typeface of
+ * the site's design system in --waterline-system-font.
+ *
  * Every Waterline block includes these, so a block with its own
  * data-palette, or one used under another theme, still gets a pair.
  */
@@ -26,17 +29,22 @@ export const WaterlineColors = css`
       var(--waterline-deep),
       var(--ddd-theme-default-white)
     );
-    --waterline-font: "Mona Sans", var(--ddd-font-primary), sans-serif;
+    --waterline-font: var(
+      --waterline-system-font,
+      "Mona Sans",
+      var(--ddd-font-primary),
+      sans-serif
+    );
   }
   @supports (color: oklch(from red l c h)) {
     :host {
       --waterline-deep: oklch(
         from var(--ddd-palette-color-1, var(--ddd-theme-default-nittanyNavy))
-          min(l, 0.32) c h
+          min(l, 0.3) c h
       );
       --waterline-bright: oklch(
         from var(--ddd-palette-color-7, var(--ddd-theme-default-keystoneYellow))
-          clamp(0.8, l, 0.9) c h
+          clamp(0.82, l, 0.9) c h
       );
     }
   }
