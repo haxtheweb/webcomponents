@@ -179,4 +179,36 @@ describe("ddd-hero", () => {
       ["xl", 280],
     ]);
   });
+
+  it("keeps its set height, and grows when the text needs more", async () => {
+    const short = await fixture(
+      html`<ddd-hero height="short" source="a.jpg" heading="Hi"></ddd-hero>`,
+    );
+    const heightOf = (el) =>
+      el.shadowRoot.querySelector(".hero").getBoundingClientRect().height;
+    const least = parseFloat(
+      globalThis.getComputedStyle(short).getPropertyValue("--ddd-hero-height"),
+    );
+    expect(heightOf(short)).to.equal(least);
+    for (const position of ["bottom", "middle"]) {
+      const long = await fixture(
+        html`<div style="width: 320px">
+          <ddd-hero
+            height="short"
+            source="a.jpg"
+            heading="A heading"
+            text-position="${position}"
+            ><p>${"Words that go on for a while. ".repeat(30)}</p></ddd-hero
+          >
+        </div>`,
+      );
+      const el = long.querySelector("ddd-hero");
+      await el.updateComplete;
+      const hero = el.shadowRoot.querySelector(".hero").getBoundingClientRect();
+      const text = el.shadowRoot.querySelector(".text").getBoundingClientRect();
+      expect(hero.height).to.be.above(least);
+      expect(text.top).to.be.at.least(hero.top);
+      expect(text.bottom).to.be.at.most(hero.bottom);
+    }
+  });
 });
