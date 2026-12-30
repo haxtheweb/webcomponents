@@ -44,7 +44,6 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@haxtheweb/code-editor": "^26.12.2",
     "@haxtheweb/d-d-d": "^26.12.2",
     "@haxtheweb/file-system-broker": "^26.12.2",
     "@haxtheweb/grid-plate": "^26.12.2",
