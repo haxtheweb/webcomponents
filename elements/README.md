@@ -3,7 +3,7 @@
 <!-- GENERATED FILE: do not edit by hand. Run `yarn run elements-readme` -->
 <!-- Descriptions come from each element's package.json; edit them there. -->
 
-Every element in this monorepo (267 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
+Every element in this monorepo (268 packages). Browse them live with `yarn gallery`, or open an element's folder for its own README.
 
 | Element | Description | Package | Demo |
 | --- | --- | --- | --- |
@@ -265,6 +265,7 @@ Every element in this monorepo (267 packages). Browse them live with `yarn galle
 | [vocab-term](./vocab-term/) | a vocabulary term visualized in the page | `@haxtheweb/vocab-term` | [demo](./vocab-term/demo/) |
 | [voice-commands](./voice-commands/) | One shared table of voice commands for hal-9000, Merlin, the goggles and read aloud, plus a list of what can be said | `@haxtheweb/voice-commands` | [demo](./voice-commands/demo/) |
 | [voice-recorder](./voice-recorder/) | Records audio from the microphone and exports it as an MP3 | `@haxtheweb/voice-recorder` | [demo](./voice-recorder/demo/) |
+| [waterline-theme](./waterline-theme/) | Waterline: a HAXcms theme of two flat palette colors, edge to edge bands and very large type, with the blocks that go with it. | `@haxtheweb/waterline-theme` | [demo](./waterline-theme/demo/) |
 | [wc-autoload](./wc-autoload/) | automatically load new tags in the dom | `@haxtheweb/wc-autoload` |  |
 | [web-baseline-status](./web-baseline-status/) | Wrapper that makes the web-platform-dx baseline-status widget usable in HAX | `@haxtheweb/web-baseline-status` | [demo](./web-baseline-status/demo/) |
 | [webawesome-theme](./webawesome-theme/) | Web Awesome theme for HAXcms, built on the DDD-capable Web Awesome design system bridge | `@haxtheweb/webawesome-theme` | [demo](./webawesome-theme/demo/) |

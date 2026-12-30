@@ -8092,6 +8092,86 @@
       "walkthrough": true
     },
     {
+      "tag": "waterline-band",
+      "title": "Color band",
+      "description": "A full width field of one color holding ordinary page content.",
+      "package": "@haxtheweb/waterline-theme",
+      "import": "@haxtheweb/waterline-theme/lib/waterline-band.js",
+      "type": "grid",
+      "haxCapable": true,
+      "tags": ["Layout", "color", "band", "section"]
+    },
+    {
+      "tag": "waterline-bars",
+      "title": "Bars",
+      "description": "Labelled bars drawn to one scale, with the first one large when it is the one that matters.",
+      "package": "@haxtheweb/waterline-theme",
+      "import": "@haxtheweb/waterline-theme/lib/waterline-bars.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Content", "chart", "compare"]
+    },
+    {
+      "tag": "waterline-cell",
+      "title": "Honeycomb link",
+      "description": "One link in a honeycomb: a title and a short line.",
+      "package": "@haxtheweb/waterline-theme",
+      "import": "@haxtheweb/waterline-theme/lib/waterline-cell.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Layout", "link", "honeycomb"]
+    },
+    {
+      "tag": "waterline-cells",
+      "title": "Honeycomb links",
+      "description": "Links in a honeycomb, in rows of two and three. Add as many waterline-cell elements as there are links.",
+      "package": "@haxtheweb/waterline-theme",
+      "import": "@haxtheweb/waterline-theme/lib/waterline-cells.js",
+      "type": "grid",
+      "haxCapable": true,
+      "tags": ["Layout", "links", "honeycomb", "navigation"]
+    },
+    {
+      "tag": "waterline-opening",
+      "title": "Turning opening",
+      "description": "Opens a page: two fields of color meet at a line, and the line turns over as the page is scrolled. A word stands on the line, drawn once in each field, so its color changes exactly where the line crosses it. The words under the line change when the turn is done. Something other than plain text ca...",
+      "package": "@haxtheweb/waterline-theme",
+      "import": "@haxtheweb/waterline-theme/lib/waterline-opening.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Layout", "hero", "banner", "scroll"]
+    },
+    {
+      "tag": "waterline-people",
+      "title": "People",
+      "description": "A group of people, each in a cell with a photo or initials.",
+      "package": "@haxtheweb/waterline-theme",
+      "import": "@haxtheweb/waterline-theme/lib/waterline-people.js",
+      "type": "grid",
+      "haxCapable": true,
+      "tags": ["Layout", "team", "people", "profile"]
+    },
+    {
+      "tag": "waterline-person",
+      "title": "Person",
+      "description": "One person: a photo, or initials until there is one, a name and a line.",
+      "package": "@haxtheweb/waterline-theme",
+      "import": "@haxtheweb/waterline-theme/lib/waterline-person.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Layout", "team", "people", "profile"]
+    },
+    {
+      "tag": "waterline-theme",
+      "title": "",
+      "description": "Two flat colors that meet at a hard line, edge to edge bands and very large type, under one floating bar. Both colors come from the palette the site picks (see lib/waterline-colors.js). Regions: header replaces the site name in the bar, footerPrimary replaces the large site name in the footer, an...",
+      "package": "@haxtheweb/waterline-theme",
+      "import": "@haxtheweb/waterline-theme/waterline-theme.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "wc-autoload",
       "title": "",
       "description": "automatically load new tags in the dom",
