@@ -163,7 +163,7 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
       strong: "Strong",
       passwordStrength: "Password strength",
       passwordRequirements: "Password requirements",
-      requirementLength: "At least 8 characters",
+      requirementMinLength: "At least 12 characters",
       requirementUppercase: "One uppercase letter",
       requirementLowercase: "One lowercase letter",
       requirementNumber: "One number",
@@ -2060,7 +2060,7 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
     });
     this._tvDone();
     // The backend rejects a password that fails the minimum policy
-    // (8+ chars, uppercase + lowercase + number + symbol) by keeping the
+    // (12+ chars, uppercase + lowercase + number + symbol) by keeping the
     // wizard on step 3 with hasErrors + errors. The disabled submit gate
     // above normally prevents this, but surface any server errors inline
     // as defense-in-depth (e.g. direct-install token path).
@@ -2177,7 +2177,7 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
   _computePasswordCriteria(password) {
     const pwd = password || "";
     return {
-      length: pwd.length >= 8,
+      length: pwd.length >= 12,
       uppercase: /[A-Z]/.test(pwd),
       lowercase: /[a-z]/.test(pwd),
       number: /[0-9]/.test(pwd),
@@ -2204,9 +2204,9 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
   /**
    * Compute an interactive password strength score (0-4) and a label key.
    * Aligned to the policy: 0 = empty, 1 = weak (missing criteria),
-   * 2 = fair (meets all criteria, 8+), 3 = good (12+), 4 = strong (16+).
+   * 3 = good (meets all criteria, 12+), 4 = strong (16+).
    * @param {String} password
-   * @returns {Object} { score: 0|1|2|3|4, labelKey: string }
+   * @returns {Object} { score: 0|1|3|4, labelKey: string }
    */
   _computePasswordStrength(password) {
     if (!password || password === "") {
@@ -2218,16 +2218,9 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
     if (!allMet) {
       return { score: 1, labelKey: "weak" };
     }
-    let score = 2;
-    let labelKey = "fair";
-    if (password.length >= 16) {
-      score = 4;
-      labelKey = "strong";
-    } else if (password.length >= 12) {
-      score = 3;
-      labelKey = "good";
-    }
-    return { score, labelKey };
+    return password.length >= 16
+      ? { score: 4, labelKey: "strong" }
+      : { score: 3, labelKey: "good" };
   }
 
   /**
@@ -3245,7 +3238,7 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
       this._confirmPasswordInput !== "" &&
       this._confirmPasswordInput === this._passwordInput;
     const criteriaItems = [
-      { met: criteria.length, label: this.t.requirementLength },
+      { met: criteria.length, label: this.t.requirementMinLength },
       { met: criteria.uppercase, label: this.t.requirementUppercase },
       { met: criteria.lowercase, label: this.t.requirementLowercase },
       { met: criteria.number, label: this.t.requirementNumber },

@@ -17,6 +17,8 @@
   "pageCacheStorageDisk": "Disk",
   "pageCacheEnvironmentOff": "This server's HAXCMS_PAGE_CACHE setting keeps the page cache off, whatever is set here.",
   "customCodePanel": "JS/CSS",
+  "mailPanel": "Email",
+  "mailPanelDescription": "The server HAX sends email through",
   "runtimeAndUpdateStatus": "Runtime and update status",
   "availableStarterStructures": "Available Kits",
   "availableThemes": "Available themes",

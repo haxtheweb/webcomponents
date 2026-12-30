@@ -44,11 +44,27 @@ export class HAXCMSSignInSettings extends I18NMixin(DDDSuper(LitElement)) {
       passwordChanged: "Password changed. Every other browser was signed out.",
       passwordElsewhere:
         "Your password is set where HAX is hosted, so it is changed there.",
+      email: "Email address",
+      emailHelp:
+        "With a confirmed address, the sign-in screen can email you a one-time link. Use it when you forget your password or are away from your passkey.",
+      emailNotReady:
+        "HAX can't send email yet. Set that up under System Settings, Email.",
+      emailNow: "Sign-in links go to {email}.",
+      emailPending:
+        "We sent a six-digit code to {email}. Enter it here to confirm the address.",
+      newEmail: "New email address",
+      sendCode: "Send a code",
+      sending: "Sending",
+      code: "Code",
+      confirmEmail: "Confirm address",
+      emailConfirmed: "Email address confirmed.",
+      removeEmail: "Remove address",
+      emailRemoved: "Email address removed.",
       passkeys: "Passkeys",
       passkeysHelp:
         "A passkey is your fingerprint, face or device PIN. Once you add one, HAX asks for it instead of your password when it needs to confirm it's you.",
       passkeysAway:
-        "Without a device that has your passkey, sign in with a one-time link from whoever runs this server. For 15 minutes after that you can change your password and passkeys here.",
+        "Without a device that has your passkey, sign in with a one-time link: by email if you confirmed an address above, or from whoever runs this server. For 15 minutes after that you can change your password and passkeys here.",
       passkeysUnavailable:
         "Passkeys need a secure address with a domain name (https), so they can't be added here.",
       noPasskeys: "No passkeys yet.",
@@ -97,6 +113,9 @@ export class HAXCMSSignInSettings extends I18NMixin(DDDSuper(LitElement)) {
     this._name = "";
     this._renaming = "";
     this._newName = "";
+    this._email = null;
+    this._newEmail = "";
+    this._code = "";
     this._problem = null;
   }
   static get properties() {
@@ -114,7 +133,11 @@ export class HAXCMSSignInSettings extends I18NMixin(DDDSuper(LitElement)) {
       _name: { state: true },
       _renaming: { state: true },
       _newName: { state: true },
-      /** { at: "password" | "passkeys", text } */
+      /** { email, pending, mailReady }; null on a backend without it */
+      _email: { state: true },
+      _newEmail: { state: true },
+      _code: { state: true },
+      /** { at: "password" | "email" | "passkeys", text } */
       _problem: { state: true },
     };
   }
@@ -239,6 +262,8 @@ export class HAXCMSSignInSettings extends I18NMixin(DDDSuper(LitElement)) {
     if (said.status === 200) {
       this.assurance = said.data;
     }
+    const email = await this.account.accountEmail();
+    this._email = email.status === 200 ? email.data : null;
     const list = await this.account.listPasskeys();
     if (list.status === 200) {
       this._show(list);
@@ -321,6 +346,53 @@ export class HAXCMSSignInSettings extends I18NMixin(DDDSuper(LitElement)) {
     } else if (!this._declined(answer)) {
       this._fail("password", answer);
     }
+  }
+  // one step with the address: ask, then show where it got to
+  async _emailStep(busy, ask, message, focus) {
+    if (this._busy) {
+      return;
+    }
+    this._problem = null;
+    this._busy = busy;
+    const answer = await ask();
+    this._busy = "";
+    if (answer.status === 200) {
+      this._email = answer.data;
+      this._newEmail = "";
+      this._code = "";
+      if (message) {
+        this._saved(message);
+      }
+      await this._focus(focus);
+    } else if (!this._declined(answer)) {
+      this._fail("email", answer);
+    }
+  }
+  _sendCode(e) {
+    e.preventDefault();
+    return this._emailStep(
+      "email",
+      () => this.account.setEmail(this._newEmail.trim()),
+      "",
+      "#email-code",
+    );
+  }
+  _confirmEmail(e) {
+    e.preventDefault();
+    return this._emailStep(
+      "code",
+      () => this.account.confirmEmail(this._code),
+      this.t.emailConfirmed,
+      "#new-email",
+    );
+  }
+  _removeEmail() {
+    return this._emailStep(
+      "remove-email",
+      () => this.account.removeEmail(),
+      this.t.emailRemoved,
+      "#new-email",
+    );
   }
   async _addPasskey(e) {
     e.preventDefault();
@@ -484,6 +556,77 @@ export class HAXCMSSignInSettings extends I18NMixin(DDDSuper(LitElement)) {
       }
     </section>`;
   }
+  _renderEmail() {
+    const { email, pending, mailReady } = this._email;
+    return html`<section aria-labelledby="email-heading">
+      <h3 id="email-heading">${this.t.email}</h3>
+      <p>${this.t.emailHelp}</p>
+      ${this._renderProblem("email")}
+      ${
+        email
+          ? html`<p class="note">
+                ${this._icon("check")}
+                <span>${this._fill(this.t.emailNow, { email })}</span>
+              </p>
+              <button
+                type="button"
+                class="hax-ui-btn ghost"
+                data-testid="haxcms-sign-in-settings-remove-email"
+                ?disabled="${this._busy !== ""}"
+                @click="${this._removeEmail}"
+              >
+                ${this._icon("delete")} ${this.t.removeEmail}
+              </button>`
+          : nothing
+      }
+      ${
+        pending
+          ? html`<form @submit="${this._confirmEmail}">
+              <p role="status">
+                ${this._fill(this.t.emailPending, { email: pending })}
+              </p>
+              ${this._field(
+                "email-code",
+                this.t.code,
+                this._code,
+                (v) => (this._code = v),
+                { autocomplete: "one-time-code", maxlength: 7, required: true },
+              )}
+              <button
+                type="submit"
+                class="hax-ui-btn primary"
+                data-testid="haxcms-sign-in-settings-confirm-email"
+                ?disabled="${this._busy !== ""}"
+              >
+                ${this._icon("check")} ${this.t.confirmEmail}
+              </button>
+            </form>`
+          : nothing
+      }
+      ${
+        mailReady
+          ? html`<form @submit="${this._sendCode}">
+              ${this._field(
+                "new-email",
+                this.t.newEmail,
+                this._newEmail,
+                (v) => (this._newEmail = v),
+                { autocomplete: "email", maxlength: 254, required: true },
+              )}
+              <button
+                type="submit"
+                class="hax-ui-btn"
+                data-testid="haxcms-sign-in-settings-send-code"
+                ?disabled="${this._busy !== ""}"
+              >
+                ${this._icon("enter")}
+                ${this._busy === "email" ? this.t.sending : this.t.sendCode}
+              </button>
+            </form>`
+          : html`<p>${this.t.emailNotReady}</p>`
+      }
+    </section>`;
+  }
   _renderPasskey(passkey) {
     const facts = [
       this._fill(this.t.added, { date: this._date(passkey.createdAt) }),
@@ -606,7 +749,8 @@ export class HAXCMSSignInSettings extends I18NMixin(DDDSuper(LitElement)) {
             </p>`
           : nothing
       }
-      ${this._renderPassword()} ${this._renderPasskeys()}
+      ${this._renderPassword()} ${this._email ? this._renderEmail() : nothing}
+      ${this._renderPasskeys()}
     </div>`;
   }
 }

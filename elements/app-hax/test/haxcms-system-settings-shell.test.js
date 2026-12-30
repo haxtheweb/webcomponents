@@ -51,6 +51,7 @@ describe("haxcms-system-settings HAX UI shell", () => {
     expect(keys("advanced")).to.deep.equal([
       "media",
       "configuration",
+      "mail",
       "custom-code",
     ]);
   });

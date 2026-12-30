@@ -31,6 +31,7 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import { waitForAppHAXSystemApiRegistryReady } from "../app-hax-system-api-registry.js";
 import "./haxcms-system-allowed-blocks.js";
 import "./haxcms-system-extend.js";
+import "./haxcms-system-mail.js";
 // imported here rather than left to simple-fields' dynamic import, whose
 // base path only resolves in the published node_modules layout
 // (https://github.com/haxtheweb/issues/issues/3208)
@@ -191,6 +192,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       pageCacheEnvironmentOff:
         "This server's HAXCMS_PAGE_CACHE setting keeps the page cache off, whatever is set here.",
       customCodePanel: "JS/CSS",
+      mailPanel: "Email",
+      mailPanelDescription: "The server HAX sends email through",
       runtimeAndUpdateStatus: "Runtime and update status",
       availableStarterStructures: "Available Kits",
       availableThemes: "Available themes",
@@ -1397,6 +1400,14 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         ],
       },
       {
+        key: "mail",
+        label: this.t.mailPanel,
+        icon: HaxUiAdminIcons.enter,
+        group: "advanced",
+        description: this.t.mailPanelDescription,
+        panelType: "mail",
+      },
+      {
         key: "custom-code",
         label: this.t.customCodePanel,
         icon: HaxUiAdminIcons.editor,
@@ -1911,9 +1922,10 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (!panel) {
       return false;
     }
-    // the Extend panels keep their own action bar and review
+    // the Extend panels and Email keep their own actions
     return (
-      !["status", "blocks"].includes(panel.key) && panel.panelType !== "extend"
+      !["status", "blocks"].includes(panel.key) &&
+      !["extend", "mail"].includes(panel.panelType)
     );
   }
 
@@ -5414,6 +5426,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         view="${panel.key}"
         @haxcms-extend-dirty="${this._onExtendDirty}"
       ></haxcms-system-extend>`;
+    }
+    if (panel.panelType === "mail") {
+      return html`<haxcms-system-mail></haxcms-system-mail>`;
     }
     if (panel.panelType === "custom-code") {
       return this._renderCustomCodePanel();

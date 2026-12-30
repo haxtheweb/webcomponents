@@ -50,7 +50,7 @@
   "retry": "Retry",
   "permissionRequired": "Permission required",
   "passwordRequirements": "Password requirements",
-  "requirementLength": "At least 8 characters",
+  "requirementMinLength": "At least 12 characters",
   "requirementUppercase": "One uppercase letter",
   "requirementLowercase": "One lowercase letter",
   "requirementNumber": "One number",
