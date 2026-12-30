@@ -40,11 +40,11 @@ export const WaterlineColors = css`
     :host {
       --waterline-deep: oklch(
         from var(--ddd-palette-color-1, var(--ddd-theme-default-nittanyNavy))
-          min(l, 0.32) c h
+          min(l, 0.3) c h
       );
       --waterline-bright: oklch(
         from var(--ddd-palette-color-7, var(--ddd-theme-default-keystoneYellow))
-          clamp(0.8, l, 0.9) c h
+          clamp(0.82, l, 0.9) c h
       );
     }
   }
