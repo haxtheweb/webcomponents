@@ -98,6 +98,8 @@ describe("haxcms-system-mail", () => {
     await waitUntil(() => el._wrong === "host");
     await waitUntil(() => el.shadowRoot.activeElement === $(el, "#mail-host"));
     expect($(el, "#mail-host").errorMessage).to.contain("server's name");
+    await $(el, "#mail-host").updateComplete;
+    await el.updateComplete;
     await expect(el).shadowDom.to.be.accessible();
   });
 
