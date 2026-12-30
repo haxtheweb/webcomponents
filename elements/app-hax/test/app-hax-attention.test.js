@@ -322,6 +322,18 @@ describe("app-hax-attention (haxtheweb/issues#3172)", () => {
     ).to.equal("Needs your attention: 3 notifications");
   });
 
+  // haxtheweb/issues#3596: a badge of 3 opened on "2 notifications"
+  it("the heading accounts for everything in the badge", async () => {
+    const el = await bell([FIX, REVIEW, WELCOME]);
+    expect(el.panelSummary(el.visible, [FIX, REVIEW])).to.equal(
+      "2 notifications. New in What's new: 1",
+    );
+    expect(el.panelSummary([FIX, REVIEW], [FIX, REVIEW])).to.equal(
+      "2 notifications",
+    );
+    el.remove();
+  });
+
   it("lists what needs doing, then news, then today's tip", async () => {
     const el = await bell([TIP, WELCOME, REVIEW, FIX]);
     expect(rows(el).map((r) => r.dataset.id)).to.deep.equal([

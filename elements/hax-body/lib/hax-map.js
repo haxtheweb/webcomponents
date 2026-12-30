@@ -574,6 +574,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
       armedKey: "Remove {what}? Press Delete again, or Escape to keep it",
       dragToReorder: "Drag to reorder",
       column: "Column",
+      answerOption: "Answer",
       andOne: "{name} and 1 block",
       andMore: "{name} and {count} blocks",
       moveAbove: "Move {what} above {target}",
@@ -902,6 +903,10 @@ class HaxMap extends I18NMixin(SimpleColors) {
     const def = this._schemaFor(tag);
     if (def && def.gizmo && def.gizmo.title) {
       return { name: def.gizmo.title, icon: def.gizmo.icon };
+    }
+    // an answer in a question block is an <input> (haxtheweb/issues#3596)
+    if (tag === "input") {
+      return { name: this.t.answerOption, icon: "icons:check-box" };
     }
     return tag && tag.includes("-")
       ? { name: "Widget", icon: "hax:templates" }

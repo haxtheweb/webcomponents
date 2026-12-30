@@ -116,6 +116,11 @@ class TerribleResumeThemes extends HAXCMSRememberRoute(
         :host([dark-mode]) a:hover {
           color: #ffcc66;
         }
+        :host([dark-mode]) site-children-block {
+          --site-children-block-link-color: #9bbcff;
+          --site-children-block-link-hover-color: #ffcc66;
+          --site-children-block-link-active-color: #f5f5f5;
+        }
         a.menu {
           color: black;
           text-decoration: none;

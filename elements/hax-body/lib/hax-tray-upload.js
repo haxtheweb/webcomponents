@@ -799,6 +799,9 @@ class HaxTrayUpload extends HaxUploadField {
     HAXStore.activePlaceHolder = e.detail.placeHolderElement;
     // a dropped file is told by its own type, not an earlier upload's
     HAXStore.activePlaceHolderOperationType = null;
+    // nor sent on with an earlier upload's go-ahead: where each file goes is
+    // decided again
+    this.__allowUpload = false;
     this._startBatches(
       Array.from(e.detail.dataTransfer.files || []),
       HAXStore.activePlaceHolder,

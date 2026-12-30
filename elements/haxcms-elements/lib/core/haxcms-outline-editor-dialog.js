@@ -14,6 +14,7 @@ import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { adminConfirm } from "./admin/haxcms-admin-confirm.js";
+import { keepsOldAddresses } from "./utils/site-redirects.js";
 import { DDDReducedMotion } from "@haxtheweb/d-d-d/lib/DDDReducedMotion.js";
 /**
  * `haxcms-outline-editor-dialog`
@@ -204,6 +205,10 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
         "1 page gets a new web address; links to its old address will stop working",
       outlineAddressesChange:
         "{count} pages get a new web address; links to their old addresses will stop working",
+      outlineAddressChangesKept:
+        "1 page gets a new web address; its old address will lead to it",
+      outlineAddressesChangeKept:
+        "{count} pages get a new web address; their old addresses will lead to them",
       outlineUnsavedChangesConfirm:
         "You have unsaved changes in Site Outline:\n{changes}\nIf you continue, these changes will be lost. Continue?",
       outlineSaveConfirm:
@@ -589,8 +594,14 @@ class HAXCMSOutlineEditorDialog extends HaxcmsAdminSectionMixin(
       ) +
       line(
         readdressed,
-        this.t.outlineAddressChanges,
-        this.t.outlineAddressesChange,
+        // a site that keeps old addresses working says so instead
+        // (haxtheweb/issues#3596)
+        keepsOldAddresses(store.manifest)
+          ? this.t.outlineAddressChangesKept
+          : this.t.outlineAddressChanges,
+        keepsOldAddresses(store.manifest)
+          ? this.t.outlineAddressesChangeKept
+          : this.t.outlineAddressesChange,
       )
     );
   }

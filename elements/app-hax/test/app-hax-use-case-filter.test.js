@@ -1282,6 +1282,42 @@ describe("AppHaxUseCaseFilter pure logic", () => {
       expect(skeleton.dataType).to.equal("skeleton");
       expect(skeleton.skeletonUrl).to.equal("/skel/course.json");
     });
+    // haxtheweb/issues#3596: the setting saved, and the Kit still showed
+    it("leaves out Kits and themes turned off in System Settings", async () => {
+      store.AppHaxAPI = {
+        makeCall: async (call) =>
+          call === "skeletonsList"
+            ? {
+                status: 200,
+                data: [
+                  { title: "Webcomic", category: "blog", enabled: false },
+                  { title: "Podcast", category: "blog", enabled: true },
+                ],
+              }
+            : { status: 200, data: {} },
+        supportsCall: () => true,
+      };
+      const themesList = store.themesList;
+      store.themesList = async () => ({
+        status: 200,
+        data: {
+          "off-theme": { name: "Off theme", enabled: false },
+          "on-theme": { name: "On theme", enabled: true },
+        },
+      });
+      try {
+        el.updateSkeletonResults();
+        await waitUntil(() =>
+          el.items.some((i) => i.useCaseTitle === "Podcast"),
+        );
+        const titles = el.__allItems.map((i) => i.useCaseTitle);
+        expect(titles).to.include.members(["Podcast", "On theme"]);
+        expect(titles).to.not.include("Webcomic");
+        expect(titles).to.not.include("Off theme");
+      } finally {
+        store.themesList = themesList;
+      }
+    });
     it("handles string category", async () => {
       store.AppHaxAPI = {
         makeCall: async (call) => {

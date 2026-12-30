@@ -233,6 +233,9 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
     this.like = "";
     this.mini = false;
     this.wand = false;
+    // true where there is no page to put blocks in (the workbench), so the
+    // field never suggests inserting one
+    this.noBlocks = false;
     this.inlineMode = false;
     // option paths (e.g. HAX/insert/block/<tag>) that lead the results for
     // this opening, in order: hax-body sets recently used blocks here when

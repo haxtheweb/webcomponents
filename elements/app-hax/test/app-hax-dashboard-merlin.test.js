@@ -19,6 +19,7 @@ const {
   isImportUrl,
   fileRows,
   goToSiteRows,
+  importLabel,
 } = await import("../lib/v2/app-hax-dashboard-programs.js");
 await import("../app-hax.js");
 const { SuperDaemonInstance } =
@@ -750,5 +751,20 @@ describe("dashboard Merlin: site options", () => {
     const bar = document.createElement("app-hax-site-bar");
     expect(() => bar.closeOptionsMenu()).not.to.throw();
     expect(() => bar.toggleOptionsMenu()).not.to.throw();
+  });
+});
+
+// haxtheweb/issues#3596: "Import Import from Moodle…"
+describe("importer names in Merlin", () => {
+  it("says Import once", () => {
+    expect(importLabel("Import {title}…", "Import from Moodle")).to.equal(
+      "Import from Moodle…",
+    );
+    expect(importLabel("Import {title}", "Word document")).to.equal(
+      "Import Word document",
+    );
+    expect(importLabel("Import {title}", "Important notes")).to.equal(
+      "Import Important notes",
+    );
   });
 });

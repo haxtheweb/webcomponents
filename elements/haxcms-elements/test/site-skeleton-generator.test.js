@@ -613,7 +613,7 @@ describe("SiteSkeletonGenerator", () => {
         SiteSkeletonGenerator.downloadSkeleton({
           meta: { name: "My Course: Unit 1/2" },
         });
-        expect(downloaded).to.equal("my-course--unit-1-2-skeleton.json");
+        expect(downloaded).to.equal("my-course--unit-1-2-kit.json");
         SiteSkeletonGenerator.downloadSkeleton(
           { meta: { name: "ignored" } },
           "custom.json",

@@ -3436,6 +3436,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         globalThis.history.replaceState({}, null, data.slug);
         globalThis.dispatchEvent(new PopStateEvent("popstate"));
       }
+      // part of a larger action that says itself what it did
+      if (e.detail?.quiet) {
+        return;
+      }
       store.toast(
         this._withOldAddresses(
           (e.detail && e.detail.successMessage) ||

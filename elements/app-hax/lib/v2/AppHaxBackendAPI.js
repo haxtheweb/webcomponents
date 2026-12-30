@@ -1562,6 +1562,11 @@ export class AppHaxBackendAPI extends LitElement {
         files: useTrustedSkeleton ? null : itemFiles,
       },
     };
+    // the name as the person typed it; `name` is only the folder and address
+    // made from it (haxtheweb/issues#3596)
+    if (typeof site.title === "string" && site.title.trim() !== "") {
+      buildData.site.title = site.title.trim();
+    }
     // a HAXcms site import: its own theme's code, site config, lineage and
     // title (createSite reads them only for structure "import")
     const importBuild = toJS(store.importBuild);
@@ -1576,7 +1581,11 @@ export class AppHaxBackendAPI extends LitElement {
           buildData.build[key] = importBuild[key];
         }
       });
-      if (typeof importBuild.title === "string" && importBuild.title !== "") {
+      if (
+        !buildData.site.title &&
+        typeof importBuild.title === "string" &&
+        importBuild.title !== ""
+      ) {
         buildData.site.title = importBuild.title;
       }
     }

@@ -270,6 +270,7 @@
   "lockedSkips": "{count} locked: Delete skips them",
   "dragToReorder": "Drag to reorder",
   "column": "Column",
+  "answerOption": "Answer",
   "andOne": "{name} and 1 block",
   "andMore": "{name} and {count} blocks",
   "moveAbove": "Move {what} above {target}",

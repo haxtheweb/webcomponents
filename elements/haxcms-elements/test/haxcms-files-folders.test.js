@@ -193,7 +193,7 @@ describe("haxcms-files-admin-dialog folders", () => {
     expect(button(ask).disabled).to.equal(true);
     const name = () => ask.shadowRoot.querySelector("#name");
     for (const [typed, rule] of [
-      ["my photos", /only letters, numbers/],
+      ["my photos!", /only letters, numbers/],
       ["a/b", /only letters, numbers/],
       ["x".repeat(65), /at most 64/],
       ["course-a", /already exists/],
@@ -204,7 +204,8 @@ describe("haxcms-files-admin-dialog folders", () => {
       expect(name().errorMessage).to.match(rule);
       expect(button(ask).disabled).to.equal(true);
     }
-    say(name(), "course-b");
+    // spaces become dashes, as they do in an uploaded file's name
+    say(name(), " course  b ");
     await ask.updateComplete;
     expect(name().error).to.equal(false);
     await expect(ask).shadowDom.to.be.accessible();

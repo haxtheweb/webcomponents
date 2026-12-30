@@ -338,12 +338,6 @@
     }
   },
   "elements/d-d-d/lib/ddd-brochure-theme.js": {
-    "haxtheweb-leaks/autorun-in-constructor": {
-      "count": 1
-    },
-    "haxtheweb-leaks/disposer-without-disconnect": {
-      "count": 1
-    },
     "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }
@@ -1516,14 +1510,6 @@
   "elements/pocket-theme/pocket-theme.js": {
     "haxtheweb-url/unsanitized-url-sink": {
       "count": 10
-    }
-  },
-  "elements/polaris-theme/lib/polaris-flex-theme.js": {
-    "haxtheweb-leaks/autorun-in-constructor": {
-      "count": 4
-    },
-    "haxtheweb-leaks/disposer-without-disconnect": {
-      "count": 1
     }
   },
   "elements/polaris-theme/lib/polaris-invent-theme.js": {

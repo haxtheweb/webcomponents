@@ -124,6 +124,20 @@ describe("haxcms-site-builder warm pages", () => {
     expect(builder._takeWarmPage("pages/warm/index.html")).to.equal(null);
   });
 
+  // haxtheweb/issues#3596: the server answers 404 for a page visitors can't open
+  it("does not ask for an unpublished neighbor", () => {
+    store.jwt = null;
+    for (const published of [false, "false"]) {
+      expect(
+        builder.preloadPage({
+          id: "item-draft",
+          location: "pages/draft/index.html",
+          metadata: { published },
+        }),
+      ).to.equal(false);
+    }
+  });
+
   it("does not warm while logged in, or the page being shown", () => {
     builder.isLoggedIn = true;
     expect(

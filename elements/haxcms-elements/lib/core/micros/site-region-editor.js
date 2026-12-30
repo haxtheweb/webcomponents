@@ -166,6 +166,11 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
         [hidden] {
           display: none !important;
         }
+        /* on its own surface: the region under it can be any color */
+        .hax-ui-empty {
+          margin: 0;
+          background-color: var(--hax-ui-surface);
+        }
         .bar {
           display: flex;
           flex-wrap: wrap;
@@ -422,9 +427,30 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
           // the block that is on the page, so the tray's settings are its
           // own and typing goes in it (haxtheweb/issues#3559 S101, S102)
           row.body.__focusLogic(block);
-          block.focus();
+          return this._holdFocus(row.body, block);
         }
       });
+  }
+
+  /**
+   * Put the caret in a new block and see that it stays. HAX makes the body
+   * itself editable a moment later, and the browser then drops focus from
+   * the block: only the outermost editable element can hold it. Stops as
+   * soon as the person is typing in the body or has gone somewhere else.
+   */
+  async _holdFocus(body, block, wait = 1500) {
+    block.focus();
+    const end = Date.now() + wait;
+    while (body.isConnected && Date.now() < end) {
+      const on = globalThis.document.activeElement;
+      if (!on || on === globalThis.document.body) {
+        (body.isContentEditable ? body : block).focus();
+        globalThis.getSelection()?.collapse(block, 0);
+      } else if (body.isContentEditable || !body.matches(":focus-within")) {
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
   }
 
   /** a body's first block once HAX has drawn it ready to type in, or null */

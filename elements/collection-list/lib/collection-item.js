@@ -53,7 +53,7 @@ class CollectionItem extends DDD {
         :host {
           display: block;
           height: fit-content;
-          min-width: calc(var(--ddd-spacing-30) * 2);
+          min-width: min(100%, calc(var(--ddd-spacing-30) * 2));
           /* a local accent-color wins, then the palette (data-palette),
              then the DDD default */
           --collection-item-accent: var(

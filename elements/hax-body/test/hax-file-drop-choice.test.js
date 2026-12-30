@@ -317,7 +317,60 @@ describe("HAXStore file drop choices", () => {
     answerWith({ choice: "element:a", remember: false });
     await HAXStore._askFileDropChoice([viewer, link], {}, pdf, context);
     expect(asked.length).to.equal(1);
-    expect(inserted[0].tag).to.equal("a");
+    // a link to a file is a paragraph of its own
+    expect(inserted[0].tag).to.equal("p");
+    expect(inserted[0].content).to.contain("<a ");
+  });
+
+  // haxtheweb/issues#3596: links read "files/report.pdf", all on one line
+  it("links a file by its name, in its own paragraph", () => {
+    const made = HAXStore._asFileLink(
+      {
+        tag: "a",
+        properties: { href: "files/q-a.zip", innerText: "Q&A <1>.zip" },
+      },
+      { name: "Q&A <1>.zip" },
+    );
+    expect(made.tag).to.equal("p");
+    expect(made.content).to.equal(
+      '<a href="files/q-a.zip">Q&amp;A &lt;1&gt;.zip</a>',
+    );
+    // not a file just uploaded: left alone
+    const other = { tag: "a", properties: { href: "https://hax.cloud" } };
+    expect(HAXStore._asFileLink(other, null)).to.equal(other);
+    expect(HAXStore._asFileLink(viewer, pdf)).to.equal(viewer);
+  });
+
+  it("asks about a file one block shows when its contents can come in", async () => {
+    const csv = new File(["a,b"], "Grades.csv", { type: "text/csv" });
+    HAXStore.registerFileImporter({
+      id: "table",
+      extensions: ["csv"],
+      label: "Table",
+      run() {},
+    });
+    const guess = HAXStore.guessGizmo;
+    HAXStore.guessGizmo = (type, values) => [
+      {
+        ...link,
+        properties: { href: values.source, innerText: values.title },
+      },
+    ];
+    answerWith({ choice: "element:a", remember: false });
+    try {
+      HAXStore.insertLogicFromValues(
+        { source: "files/grades.csv", title: "files/grades.csv" },
+        context,
+        false,
+        false,
+        csv,
+      );
+      await waitUntil(() => inserted.length === 1);
+    } finally {
+      HAXStore.guessGizmo = guess;
+    }
+    expect(asked[0].groups[1].choices[0].label).to.equal("Table");
+    expect(inserted[0].content).to.contain(">Grades.csv</a>");
   });
 
   it("hands the file to an importer for its type", async () => {

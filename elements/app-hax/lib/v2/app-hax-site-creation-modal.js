@@ -74,8 +74,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       siteNameRequired: "Enter a name for the site.",
       siteNameMinLength: "Site name must be at least 3 characters",
       siteNameMaxLength: "Site name must be less than 50 characters",
-      siteNameInvalidCharacters:
-        "Site name can only contain letters, numbers, spaces, hyphens, and underscores",
+      siteNameInvalidCharacters: "Site name can't contain < or >",
       failedToCreateSite: "Failed to create site. Please try again.",
       siteCreationFailed: "Site creation failed. Please try again.",
       templatePreview: "{title} preview",
@@ -1297,17 +1296,62 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     }
   }
 
-  _sanitizeNameForUrl(raw) {
+  /**
+   * The site's name as the person writes it, in any language and with its
+   * accents and punctuation: only markup brackets, control characters and
+   * extra spaces go. The web address is made from it apart
+   * (_machineNameFrom).
+   */
+  _cleanSiteName(raw) {
     if (!raw || typeof raw !== "string") {
       return "";
     }
-    // Strip non letter/number chars (keeping spaces for readability)
-    let name = raw.replace(/[^a-zA-Z0-9\s]+/g, "");
-    name = name.replace(/\s+/g, " ").trim();
-    if (name.length > 50) {
-      name = name.substring(0, 50).trim();
+    const name = raw
+      .replace(/[<>\p{Cc}]+/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    // by character, so an emoji or a rare letter is never cut in half
+    return Array.from(name).slice(0, 50).join("").trim();
+  }
+
+  /**
+   * The folder and web address for a site name: "Café Noël" gives
+   * "cafe-noel". A name with no Latin letters or digits gives "site"; the
+   * backend numbers it when that is taken.
+   */
+  _machineNameFrom(name) {
+    const latin = {
+      ß: "ss",
+      æ: "ae",
+      œ: "oe",
+      ø: "o",
+      ł: "l",
+      đ: "d",
+      ð: "d",
+      þ: "th",
+      ı: "i",
+    };
+    const slug = String(name || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}+/gu, "")
+      .replace(/[ßæœøłđðþı]/g, (letter) => latin[letter])
+      .replace(/['’]/g, "")
+      .replace(/[^a-z0-9_-]+/g, "-")
+      .replace(/[-_]{2,}/g, "-");
+    return trimChars(slug, "-_") || "site";
+  }
+
+  /**
+   * The new site's title: what the person typed. A HAXcms site import keeps
+   * its own title while the name it filled in is left as it was.
+   */
+  _newSiteTitle() {
+    const build = this._importBuild();
+    if (build?.title && this.siteName === this.__defaultSiteName) {
+      return build.title;
     }
-    return name;
+    return this.siteName.trim();
   }
 
   _updateUrlQueryParam(param, value) {
@@ -1343,8 +1387,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   _syncUrlNameParam() {
-    const current = this._sanitizeNameForUrl(this.siteName);
-    const defaultName = this._sanitizeNameForUrl(this.__defaultSiteName);
+    const current = this._cleanSiteName(this.siteName);
+    const defaultName = this._cleanSiteName(this.__defaultSiteName);
 
     // Keep the on-screen value sanitized as well.
     if (current !== this.siteName) {
@@ -1373,7 +1417,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         : e && e.target && typeof e.target.value === "string"
           ? e.target.value
           : "";
-    this.siteName = this._sanitizeNameForUrl(value);
+    this.siteName = this._cleanSiteName(value);
     // the field reports its empty starting value as it renders: "Site name
     // is required" waits until something was typed (and then cleared), or
     // Create is pressed
@@ -1409,7 +1453,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     // If URL has ?name=..., use it (sanitized) to prepopulate the field
     const urlName = this._getNameParamFromUrl();
     if (urlName) {
-      const sanitized = this._sanitizeNameForUrl(urlName);
+      const sanitized = this._cleanSiteName(urlName);
       if (sanitized) {
         this.siteName = sanitized;
       }
@@ -1615,15 +1659,16 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       this.errorMessage = this.t.siteNameRequired;
       return false;
     }
-    if (name.length < 3) {
+    // two characters can be a whole name in scripts such as Japanese
+    if (name.length < 3 && !/[^\p{ASCII}]/u.test(name)) {
       this.errorMessage = this.t.siteNameMinLength;
       return false;
     }
-    if (name.length > 50) {
+    if (Array.from(name).length > 50) {
       this.errorMessage = this.t.siteNameMaxLength;
       return false;
     }
-    if (!/^[a-zA-Z0-9\s\-_]+$/.test(name)) {
+    if (/[<>\p{Cc}]/u.test(name)) {
       this.errorMessage = this.t.siteNameInvalidCharacters;
       return false;
     }
@@ -2696,7 +2741,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     }
 
     // Set up the site data in store for the API call
-    store.site.name = this.siteName;
+    store.site.name = this._machineNameFrom(this.siteName);
+    store.site.title = this._newSiteTitle();
     store.site.license = null;
     // If skeleton data exists, use its build configuration
     if (this.skeletonData && this.skeletonData.build) {
@@ -2862,13 +2908,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         this.siteUrl = createResponse.link;
       } else {
         // Fallback URL if API doesn't return proper response
-        const siteSlug = trimChars(
-          this.siteName
-            .toLowerCase()
-            .replace(/[^a-z0-9_-]+/g, "-")
-            .replace(/[-_]{2,}/g, "-"),
-          "-_",
-        );
+        const siteSlug = this._machineNameFrom(this.siteName);
         this.siteUrl = `/_sites/${siteSlug}/`;
       }
 
@@ -2993,14 +3033,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       }
 
       if (!matchedSite && this.siteName) {
-        const normalizedSiteName = trimChars(
-          this.siteName
-            .trim()
-            .toLowerCase()
-            .replace(/[^a-z0-9_-]+/g, "-")
-            .replace(/[-_]{2,}/g, "-"),
-          "-_",
-        );
+        const normalizedSiteName = this._machineNameFrom(this.siteName);
         matchedSite = results.data.items.find((item) => {
           if (
             !item ||

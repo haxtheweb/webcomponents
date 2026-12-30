@@ -177,7 +177,7 @@ class Store {
         component: "site-search-route",
       },
       "displays/tags": {
-        titleKey: "tags",
+        titleKey: "contentTags",
         component: "site-tags-route",
       },
       random: {
@@ -185,11 +185,11 @@ class Store {
         component: "site-random-route",
       },
       home: {
-        titleKey: "home",
+        titleKey: "homePage",
         component: "site-home-route",
       },
       print: {
-        titleKey: "print",
+        titleKey: "printPage",
         component: "site-print-route",
       },
     };

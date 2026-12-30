@@ -1714,7 +1714,8 @@
           "modified": false,
           "collapsed": false,
           "showContent": false,
-          "locked": false
+          "locked": false,
+          "published": false
         },
         {
           "id": "new-2",
@@ -3626,7 +3627,8 @@
           "modified": false,
           "collapsed": false,
           "showContent": false,
-          "locked": false
+          "locked": false,
+          "published": false
         },
         {
           "id": "new-1",

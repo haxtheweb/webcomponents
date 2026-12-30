@@ -36,17 +36,41 @@ class DDDBrochureTheme extends HAXCMSRememberRoute(
     this._observer.observe(this, {
       childList: true,
     });
-    this.__disposer = this.__disposer || [];
-    this.__disposer.push(
-      autorun((_reaction) => {
-        const _mobx_val_0 = toJS(store.location.pathname);
-        Promise.resolve().then(() => {
-          if (store && store.location && store.location.pathname) {
-            this.activePathName = _mobx_val_0;
-          }
-        });
-      }),
-    );
+    this.pageTitle = "";
+  }
+  connectedCallback() {
+    super.connectedCallback();
+    if (!this.__storeDisposers) {
+      this.__storeDisposers = [
+        autorun(() => {
+          const title = toJS(store.activeTitle);
+          Promise.resolve().then(() => {
+            this.pageTitle = title || "";
+          });
+        }),
+        autorun(() => {
+          const pathname = toJS(store.location.pathname);
+          Promise.resolve().then(() => {
+            if (store && store.location && store.location.pathname) {
+              this.activePathName = pathname;
+            }
+          });
+        }),
+      ];
+    }
+  }
+  disconnectedCallback() {
+    if (this._observer) {
+      this._observer.disconnect();
+      this._observer = null;
+    }
+    // remove overflow
+    globalThis.document.body.style.removeProperty("overflow");
+    if (this.__storeDisposers) {
+      this.__storeDisposers.forEach((dispose) => dispose());
+      this.__storeDisposers = null;
+    }
+    super.disconnectedCallback();
   }
   getSections() {
     const sections = this.querySelectorAll
@@ -89,6 +113,7 @@ class DDDBrochureTheme extends HAXCMSRememberRoute(
       </header>
       <main>
         <article id="contentcontainer">
+          ${this.pageTitle ? html`<h1 class="page-title">${this.pageTitle}</h1>` : ""}
           <section id="slot">
             <slot></slot>
           </section>
@@ -119,6 +144,7 @@ class DDDBrochureTheme extends HAXCMSRememberRoute(
     return {
       ...super.properties,
       sectionLoad: { type: Boolean },
+      pageTitle: { type: String, attribute: "page-title" },
     };
   }
 
@@ -140,23 +166,23 @@ class DDDBrochureTheme extends HAXCMSRememberRoute(
     globalThis.document.body.style.overflow = "auto";
   }
 
-  /**
-   * life cycle, element is removed from the DOM
-   */
-  disconnectedCallback() {
-    if (this._observer) {
-      this._observer.disconnect();
-      this._observer = null;
-    }
-    // remove overflow
-    globalThis.document.body.style.removeProperty("overflow");
-    super.disconnectedCallback();
-  }
-
   static get styles() {
     return [
       super.styles,
       css`
+        /* the page's own title, for screen readers and the outline: this
+           theme doesn't draw it */
+        .page-title {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: -1px;
+          padding: 0;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+          border: 0;
+        }
         :host {
           display: block;
           margin: 0 auto;

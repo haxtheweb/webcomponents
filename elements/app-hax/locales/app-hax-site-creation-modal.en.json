@@ -8,7 +8,7 @@
   "siteNameRequired": "Enter a name for the site.",
   "siteNameMinLength": "Site name must be at least 3 characters",
   "siteNameMaxLength": "Site name must be less than 50 characters",
-  "siteNameInvalidCharacters": "Site name can only contain letters, numbers, spaces, hyphens, and underscores",
+  "siteNameInvalidCharacters": "Site name can't contain < or >",
   "failedToCreateSite": "Failed to create site. Please try again.",
   "siteCreationFailed": "Site creation failed. Please try again.",
   "templatePreview": "{title} preview",
