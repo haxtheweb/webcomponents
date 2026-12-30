@@ -48,12 +48,7 @@ describe("haxcms-system-settings HAX UI shell", () => {
       "blocks",
       "suppliers",
     ]);
-    expect(keys("advanced")).to.deep.equal([
-      "media",
-      "configuration",
-      "mail",
-      "custom-code",
-    ]);
+    expect(keys("advanced")).to.deep.equal(["media", "configuration", "mail"]);
   });
 
   it("every panel has its own address in app-hax", async () => {
@@ -67,6 +62,16 @@ describe("haxcms-system-settings HAX UI shell", () => {
           key,
         );
       });
+  });
+
+  it("sends old JS/CSS links to Plugins, where that lives now", async () => {
+    await import("../app-hax.js");
+    const proto = customElements.get("app-hax").prototype;
+    ["admin-js-css", "admin-custom-code"].forEach((path) =>
+      expect(proto._systemSettingsPanelFromAdminRoutePath(path)).to.equal(
+        "plugins",
+      ),
+    );
   });
 
   it("leads the rail with Collapse menu, as site admin does", async () => {

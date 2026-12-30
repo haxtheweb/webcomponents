@@ -20,7 +20,6 @@ import {
   HaxUiAdminShell,
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
-import "@haxtheweb/code-editor/code-editor.js";
 import "@haxtheweb/hax-body/lib/hax-upload-field.js";
 import "@haxtheweb/haxcms-elements/lib/core/admin/haxcms-admin-add-area.js";
 import {
@@ -191,7 +190,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       pageCacheStorageDisk: "Disk",
       pageCacheEnvironmentOff:
         "This server's HAXCMS_PAGE_CACHE setting keeps the page cache off, whatever is set here.",
-      customCodePanel: "JS/CSS",
       mailPanel: "Email",
       mailPanelDescription: "The server HAX sends email through",
       runtimeAndUpdateStatus: "Runtime and update status",
@@ -204,7 +202,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       acceptedFileFormats: "Accepted file formats",
       systemWideDefaults: "System-wide defaults",
       defaultLanguageForNewSites: "Default language for new sites",
-      globalCssAndJavaScript: "Global CSS and JavaScript",
       statusPanelIntro:
         "System health report modeled after the admin status table, using backend-friendly keys for both PHP and NodeJS deployments.",
       skeletonsPanelIntro:
@@ -223,8 +220,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         "Performance settings are stored in the system config performance block.",
       localizationSectionDescription:
         "Localization defaults are stored in the system config localization block.",
-      customCodePanelIntro:
-        "Edit global CSS and JavaScript. Empty values are valid and will save as empty.",
       schemaEndpointUnavailable:
         "Schema file operation endpoint is unavailable.",
       networkRequestFailed: "Network request failed.",
@@ -239,7 +234,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       unableToSaveSkeletonOptions: "Unable to save Kit options",
       themeOptionsSaved: "{count} theme options saved",
       unableToSaveThemeOptions: "Unable to save theme options",
-      panelSavedLocally: "{panel} saved locally",
       panelSaved: "{panel} saved",
       unableToSavePanel: "Unable to save {panel}",
       panelSavedLocallyPending:
@@ -315,8 +309,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       haxcmsCurrent: "HAXcms current",
       haxcmsLatest: "HAXcms latest",
       loadingStatusReport: "Loading status report…",
-      globalCss: "Global CSS",
-      globalJavaScript: "Global JavaScript",
       noSettingsForPanel: "No settings available for this panel yet.",
       saving: "Saving…",
       save: "Save",
@@ -1181,21 +1173,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
           --simple-fields-select-option-background-color: var(--hax-ui-surface);
           --simple-fields-button-background-color: transparent;
         }
-        .code-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: var(--hax-ui-gap-lg);
-        }
-        .code-grid > div {
-          min-height: 360px;
-          border: 1px solid var(--hax-ui-line);
-          border-radius: var(--hax-ui-radius-lg);
-          overflow: hidden;
-        }
-        .code-grid code-editor {
-          display: block;
-          height: 100%;
-        }
 
         /* narrow: the rail holds its icons, rows and fields stack */
         @container (max-width: 760px) {
@@ -1234,9 +1211,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
           .hax-ui-field-row {
             grid-template-columns: minmax(0, 1fr);
             gap: var(--hax-ui-gap-md);
-          }
-          .code-grid {
-            grid-template-columns: minmax(0, 1fr);
           }
           .table .hide-narrow {
             display: none;
@@ -1407,16 +1381,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         description: this.t.mailPanelDescription,
         panelType: "mail",
       },
-      {
-        key: "custom-code",
-        label: this.t.customCodePanel,
-        icon: HaxUiAdminIcons.editor,
-        group: "advanced",
-        description: this.t.globalCssAndJavaScript,
-        intro: this.t.customCodePanelIntro,
-        panelType: "custom-code",
-        disabled: true,
-      },
     ];
   }
 
@@ -1433,10 +1397,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     for (let i = 0; i < panelList.length; i++) {
       const panel = panelList[i];
       const panelDefaults = {};
-      if (panel.panelType === "custom-code") {
-        panelDefaults.globalCss = "";
-        panelDefaults.globalJs = "";
-      }
       if (panel.sections && panel.sections.length > 0) {
         for (let j = 0; j < panel.sections.length; j++) {
           const section = panel.sections[j];
@@ -1912,12 +1872,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     this.panelValues = currentValues;
   }
 
-  _onCodeEditorValueChanged(panelKey, property, e) {
-    const value =
-      e && e.detail && typeof e.detail.value === "string" ? e.detail.value : "";
-    this._setPanelPropertyValue(panelKey, property, value);
-  }
-
   _showPanelSaveAction(panel) {
     if (!panel) {
       return false;
@@ -1944,12 +1898,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
           values,
           this.themeOptions,
         ),
-      };
-    }
-    if (panelKey === "custom-code") {
-      return {
-        globalCss: values && values.globalCss ? values.globalCss : "",
-        globalJs: values && values.globalJs ? values.globalJs : "",
       };
     }
     if (panelKey === "media") {
@@ -2017,10 +1965,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       if (saved) {
         this._reloadAfterOptionSave(panelKey);
       }
-    } else if (panelKey === "custom-code") {
-      this.statusMessage = this.t.panelSavedLocally.replace("{panel}", () =>
-        this._panelLabel(panelKey),
-      );
     } else if (panelKey === "media") {
       saved = await this._saveMediaSettingsData(savePayload);
       this.statusMessage = saved
@@ -3678,8 +3622,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       jpegQuality: this.t.jpegQualityLabel,
       maxUploadSizeMb: this.t.maxUploadLabel,
       acceptedFormats: this.t.acceptedFileFormats,
-      globalCss: this.t.globalCss,
-      globalJs: this.t.globalJavaScript,
     };
     return names[key] || key;
   }
@@ -5369,42 +5311,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     `;
   }
 
-  _renderCustomCodePanel() {
-    const panelValue = this._getPanelValue("custom-code");
-    const cssValue =
-      panelValue && typeof panelValue.globalCss === "string"
-        ? panelValue.globalCss
-        : "";
-    const jsValue =
-      panelValue && typeof panelValue.globalJs === "string"
-        ? panelValue.globalJs
-        : "";
-    return html`
-      <div class="code-grid">
-        <div>
-          <code-editor
-            title="${this.t.globalCss}"
-            language="css"
-            theme="auto"
-            .editorValue="${cssValue}"
-            @value-changed="${(e) =>
-              this._onCodeEditorValueChanged("custom-code", "globalCss", e)}"
-          ></code-editor>
-        </div>
-        <div>
-          <code-editor
-            title="${this.t.globalJavaScript}"
-            language="javascript"
-            theme="auto"
-            .editorValue="${jsValue}"
-            @value-changed="${(e) =>
-              this._onCodeEditorValueChanged("custom-code", "globalJs", e)}"
-          ></code-editor>
-        </div>
-      </div>
-    `;
-  }
-
   _renderActivePanelContent(panel) {
     if (!panel) {
       return nothing;
@@ -5429,9 +5335,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     }
     if (panel.panelType === "mail") {
       return html`<haxcms-system-mail></haxcms-system-mail>`;
-    }
-    if (panel.panelType === "custom-code") {
-      return this._renderCustomCodePanel();
     }
     if (panel.key === "media") {
       return this._renderMediaPanel();

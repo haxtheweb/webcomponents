@@ -160,12 +160,6 @@ const SYSTEM_SETTINGS_PANELS = {
     icon: "hax:admin-enter",
     route: "email",
   },
-  "custom-code": {
-    label: "JS/CSS",
-    tKey: "customCodePanel",
-    icon: "hax:admin-editor",
-    route: "js-css",
-  },
 };
 
 // "dashboard" was the launcher; old links to it now open Status
@@ -184,8 +178,9 @@ const SYSTEM_SETTINGS_ROUTE_ALIASES = {
   configuration: "configuration",
   mail: "mail",
   email: "mail",
-  "custom-code": "custom-code",
-  "js-css": "custom-code",
+  // CSS and JS are written per site, with the custom-code plugin
+  "custom-code": "plugins",
+  "js-css": "plugins",
 };
 
 export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
@@ -646,7 +641,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       suppliersPanel: "Suppliers",
       themesPanel: "Themes",
       configurationPanel: "Configuration",
-      customCodePanel: "JS/CSS",
       mailPanel: "Email",
       unlockHiddenFeatures: "Unlock hidden features",
       showTerribleThemes: "Show terrible themes",
