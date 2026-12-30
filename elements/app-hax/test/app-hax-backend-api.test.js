@@ -1,4 +1,4 @@
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 
 globalThis.appSettings = {};
 
@@ -824,6 +824,88 @@ describe("AppHaxBackendAPI", () => {
         called = true;
       });
       expect(called).to.be.true;
+    });
+  });
+
+  describe("the fresh sign-in check (haxtheweb/issues#3505)", () => {
+    const refusal = {
+      status: 403,
+      data: null,
+      code: "REAUTH_REQUIRED",
+      body: {
+        status: 403,
+        data: {
+          message: "A fresh sign-in check is required",
+          code: "REAUTH_REQUIRED",
+          scope: "sample.enable",
+        },
+      },
+    };
+    const dialog = async () => {
+      await waitUntil(() =>
+        document.querySelector("haxcms-admin-reauthenticate"),
+      );
+      const asking = document.querySelector("haxcms-admin-reauthenticate");
+      await asking.updateComplete;
+      await waitUntil(() => asking.shadowRoot.querySelector("dialog").open);
+      return asking;
+    };
+    afterEach(() => {
+      document
+        .querySelectorAll("haxcms-admin-reauthenticate")
+        .forEach((n) => n.remove());
+    });
+
+    it("turning on a plugin that asks sends the enable again with the nonce", async () => {
+      const el = createInstance();
+      const sent = [];
+      el._makeCall = async (call, data) => {
+        sent.push([call, data]);
+        return data.__headers ? { status: 200, data: { on: true } } : refusal;
+      };
+      const enabling = el.makeCall("enableSystemPlugin", { plugin: "sample" });
+      const asking = await dialog();
+      expect(asking.scope).to.equal("sample.enable");
+      asking.check = async () => ({ status: 200, nonce: "nonce-1" });
+      asking.value = "a password";
+      await asking.updateComplete;
+      asking.shadowRoot.querySelector(".ok").click();
+      const answer = await enabling;
+      expect(answer.data.on).to.be.true;
+      expect(sent.length).to.equal(2);
+      expect(sent[0][1]).to.deep.equal({ plugin: "sample" });
+      expect(sent[1][1]).to.deep.equal({
+        plugin: "sample",
+        __headers: { "X-HAXCMS-Reauthentication": "nonce-1" },
+      });
+    });
+
+    it("cancelling hands back the refusal and sends nothing more", async () => {
+      const el = createInstance();
+      let sends = 0;
+      el._makeCall = async () => {
+        sends += 1;
+        return refusal;
+      };
+      const enabling = el.makeCall("enableSystemPlugin", { plugin: "sample" });
+      const asking = await dialog();
+      asking.shadowRoot.querySelector(".cancel").click();
+      expect((await enabling).status).to.equal(403);
+      expect(sends).to.equal(1);
+    });
+
+    it("the refusal is a final answer: it never ends the session", () => {
+      const el = createInstance();
+      el.jwt = "header.payload.sig";
+      let cleared = false;
+      el._clearAuthSession = () => {
+        cleared = true;
+      };
+      el._refreshAndRetry = () => {
+        throw new Error("refreshed");
+      };
+      expect(el._handleFailedRequestStatus(refusal, 403, "k")).to.equal(true);
+      expect(cleared).to.be.false;
     });
   });
 

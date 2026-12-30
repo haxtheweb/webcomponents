@@ -13,6 +13,10 @@ import { workbenchLanguageSet } from "./workbench-language.js";
 import { pluginLanguage } from "@haxtheweb/haxcms-elements/lib/core/utils/haxcms-plugin-language.js";
 import { isHardDenial } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
 import {
+  REAUTH_HEADER,
+  withReauthentication,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/haxcms-reauthentication.js";
+import {
   configureAppHAXSystemApiRegistry,
   waitForAppHAXSystemApiRegistryReady,
   registerAppHAXPluginOperations,
@@ -1194,6 +1198,22 @@ export class AppHaxBackendAPI extends LitElement {
       pending.then(forget, forget);
       return pending;
     }
+    // turning a plugin on may need a fresh sign-in check (spec/03): the
+    // person is asked, then the enable goes again with the nonce
+    if (call === "enableSystemPlugin" && !callback) {
+      return withReauthentication((reauth) =>
+        this._makeCall(
+          call,
+          reauth
+            ? Object.assign({}, data, {
+                __headers: { [REAUTH_HEADER]: reauth },
+              })
+            : data,
+          save,
+          callback,
+        ),
+      );
+    }
     return this._makeCall(call, data, save, callback);
   }
 
@@ -1380,18 +1400,25 @@ export class AppHaxBackendAPI extends LitElement {
       ? ""
       : new URLSearchParams((options && options.query) || {}).toString();
     payload.__method = method;
-    let response = null;
-    try {
-      response = await MicroFrontendRegistry.call(
-        `@system/${operationId}`,
-        payload,
-        null,
-        null,
-        addon ? `?${addon}` : "",
-      );
-    } catch {
-      response = null;
-    }
+    // an operation may ask for a fresh sign-in check (x-hax-reauth,
+    // spec/05): the person is asked, then the call goes again
+    const response = await withReauthentication(async (reauth) => {
+      const sending = Object.assign({}, payload);
+      if (reauth) {
+        sending.__headers = { [REAUTH_HEADER]: reauth };
+      }
+      try {
+        return await MicroFrontendRegistry.call(
+          `@system/${operationId}`,
+          sending,
+          null,
+          null,
+          addon ? `?${addon}` : "",
+        );
+      } catch {
+        return null;
+      }
+    });
     if (!response || typeof response !== "object") {
       return { status: 500, data: null, message: "" };
     }

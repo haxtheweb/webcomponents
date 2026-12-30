@@ -1,6 +1,6 @@
 {
   "$comment": "Shared HAXcms API message codes. Both backends add `code` and `params` next to the English `message` they already send; front ends and the CLI translate by code using locales/haxcms-api.<lang>.json and fall back to the English message. Source of truth: @haxtheweb/haxcms-elements/lib/haxcms-api-codes.json. Each `match` is a regular expression for the whole message, case-insensitive; named groups become params. Entries are tried in order. Messages on successful (2xx) responses only get a code when the entry has kind \"info\".",
-  "version": 3,
+  "version": 4,
   "codes": [
     {
       "code": "AUTH_RATE_LIMITED",
@@ -55,6 +55,21 @@
         "unable to authenticate request",
         "tenant identity validation failed"
       ]
+    },
+    {
+      "code": "REAUTH_REQUIRED",
+      "en": "Confirm it's you to continue.",
+      "match": ["a fresh sign-in check is required"]
+    },
+    {
+      "code": "REAUTH_PASSWORD_INVALID",
+      "en": "That password is not correct.",
+      "match": ["that password is not correct"]
+    },
+    {
+      "code": "REAUTH_INPUT_INVALID",
+      "en": "A scope and a password are required.",
+      "match": ["a scope and a password are required"]
     },
     {
       "code": "SESSION_NONE",

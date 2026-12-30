@@ -628,6 +628,74 @@ export async function registerAppHAXPluginOperations(pluginId = "") {
 }
 
 /**
+ * Prove the signed-in person's password for one scope (the fresh sign-in
+ * check, haxtheweb/issues#3505): POST <system API>/session/reauthenticate.
+ * The password goes in this one request body and nowhere else; it is not
+ * kept, logged or put in an address. Resolves to the answer's status, the
+ * nonce when the password was right (good for one request within a minute,
+ * sent back in X-HAXCMS-Reauthentication) and how many seconds to wait when
+ * the backend says to slow down. A backend without the check answers 404.
+ * @param {string} scope what the check is for, as the refusal named it
+ * @param {string} password
+ * @returns {Promise<{status: number, nonce: string, retryAfter: number}>}
+ */
+export async function reauthenticateAppHAXSession(scope = "", password = "") {
+  const notMade = { status: 0, nonce: "", retryAfter: 0 };
+  if (
+    typeof scope !== "string" ||
+    scope === "" ||
+    typeof password !== "string" ||
+    password === ""
+  ) {
+    return notMade;
+  }
+  const state = getState();
+  await waitForAppHAXSystemApiRegistryReady();
+  const base = normalizePath(state.systemApiBasePath || "");
+  if (base === "") {
+    return notMade;
+  }
+  const headers = Object.assign(
+    { Accept: "application/json", "Content-Type": "application/json" },
+    resolveHeaders(
+      [{ bearerAuth: [], userTokenHeader: [] }],
+      state.securitySchemes,
+      state.auth,
+    ),
+  );
+  let response = null;
+  try {
+    response = await fetch(`${base}/session/reauthenticate`, {
+      method: "POST",
+      credentials: "include",
+      headers,
+      body: JSON.stringify({ scope, password }),
+    });
+  } catch {
+    return notMade;
+  }
+  let body = null;
+  try {
+    body = await response.json();
+  } catch {
+    body = null;
+  }
+  const data =
+    body &&
+    typeof body === "object" &&
+    body.data &&
+    typeof body.data === "object"
+      ? body.data
+      : {};
+  const wait = Number.parseInt(response.headers.get("Retry-After") || "", 10);
+  return {
+    status: response.status,
+    nonce: response.ok && typeof data.nonce === "string" ? data.nonce : "",
+    retryAfter: Number.isFinite(wait) && wait > 0 ? wait : 0,
+  };
+}
+
+/**
  * Call a registered system operation and hand back the raw Response, for an
  * answer that is a file (a plugin screen's download action) rather than
  * JSON. Credentials are added the same way as for every @system/ call.
