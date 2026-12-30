@@ -4,7 +4,6 @@
   "hideDefaultSettings": false,
   "canScale": false,
   "canEditSource": true,
-  "contentElement": true,
   "designSystem": false,
   "gizmo": {
     "title": "Color band",

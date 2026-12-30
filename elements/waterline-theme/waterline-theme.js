@@ -13,6 +13,7 @@ import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import { WaterlineColors } from "./lib/waterline-colors.js";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-region.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-breadcrumb.js";
@@ -227,6 +228,10 @@ class WaterlineTheme extends HAXCMSOperationButtons(
           line-height: 1.1;
           letter-spacing: -0.03em;
         }
+        .brand .name a:any-link {
+          font-size: inherit;
+          font-weight: inherit;
+        }
         /* a filled region stands in for the site's name */
         site-region:not([empty]) + .name {
           display: none;
@@ -437,7 +442,7 @@ class WaterlineTheme extends HAXCMSOperationButtons(
           margin-inline: auto;
         }
         footer .name {
-          margin: 0;
+          display: block;
           font-size: clamp(3rem, 13vw, 12rem);
           font-weight: 800;
           line-height: 0.9;
@@ -628,8 +633,12 @@ class WaterlineTheme extends HAXCMSOperationButtons(
       >
         <div class="brand">
           <site-region name="header"></site-region>
-          <a class="name" href="${sanitizeURLValue(store.homeLink, "")}"
-            >${this._siteTitle || this.t.home}</a
+          <haxcms-in-place class="name" address="site:title"
+            ><a href="${sanitizeURLValue(store.homeLink, "")}"
+              ><span data-in-place-text
+                >${this._siteTitle || this.t.home}</span
+              ></a
+            ></haxcms-in-place
           >
         </div>
         <button
@@ -686,7 +695,9 @@ class WaterlineTheme extends HAXCMSOperationButtons(
       <footer part="${dim}">
         <div class="wide">
           <site-region name="footerPrimary"></site-region>
-          <p class="name">${this._siteTitle}</p>
+          <haxcms-in-place class="name" address="site:title"
+            ><span data-in-place-text>${this._siteTitle}</span></haxcms-in-place
+          >
         </div>
         <div class="foot">
           <site-region name="footerSecondary"></site-region>

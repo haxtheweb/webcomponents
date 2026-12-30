@@ -7,18 +7,6 @@ import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { WaterlineColors } from "./waterline-colors.js";
 import { ScrollScene, span, ease } from "./waterline-scroll.js";
 
-// registered so its value is an angle everywhere, animations included
-try {
-  globalThis.CSS.registerProperty({
-    name: "--waterline-turn",
-    syntax: "<angle>",
-    inherits: true,
-    initialValue: "0deg",
-  });
-} catch {
-  // no registered properties here (a server), or already registered
-}
-
 /**
  * `waterline-opening`
  * Opens a page: two fields of color meet at a line, and the line turns over
@@ -87,12 +75,10 @@ class WaterlineOpening extends ScrollScene(DDD) {
         }
         .half {
           position: absolute;
-          left: 50%;
-          width: 200vmax;
+          inset-inline: calc(50% - 100vmax);
           height: 100vmax;
-          margin-left: -100vmax;
           overflow: hidden;
-          transform: rotate(var(--waterline-turn));
+          transform: rotate(var(--waterline-turn, 0deg));
         }
         .sky {
           top: calc(var(--line) - 100vmax);
@@ -109,10 +95,9 @@ class WaterlineOpening extends ScrollScene(DDD) {
         /* a point on the line that does not turn */
         .level {
           position: absolute;
-          left: 50%;
-          width: 0;
+          inset-inline: 50%;
           height: 0;
-          transform: rotate(calc(-1 * var(--waterline-turn)));
+          transform: rotate(calc(-1 * var(--waterline-turn, 0deg)));
         }
         .sky .level {
           bottom: 0;
@@ -122,9 +107,8 @@ class WaterlineOpening extends ScrollScene(DDD) {
         }
         .word {
           position: absolute;
-          left: calc(var(--word) / -2);
+          inset-inline: calc(var(--word) / -2);
           bottom: clamp(20px, 5svh, 56px);
-          width: var(--word);
           font-family: var(--waterline-font);
           font-size: min(calc(var(--word) * 1.55 / var(--letters)), 34svh);
           font-weight: 800;
@@ -136,8 +120,7 @@ class WaterlineOpening extends ScrollScene(DDD) {
         .words {
           position: absolute;
           top: calc(var(--line) + clamp(12px, 3svh, 40px));
-          left: 0;
-          right: 0;
+          inset-inline: 0;
           box-sizing: border-box;
           width: fit-content;
           max-width: 100%;
