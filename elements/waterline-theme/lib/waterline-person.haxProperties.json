@@ -1,0 +1,55 @@
+{
+  "api": "1",
+  "type": "element",
+  "hideDefaultSettings": false,
+  "canScale": false,
+  "canEditSource": true,
+  "designSystem": false,
+  "gizmo": {
+    "title": "Person",
+    "description": "One person with a photo or initials",
+    "icon": "social:person",
+    "color": "blue",
+    "tags": ["Layout", "team", "people", "profile"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    },
+    "requiresParent": "waterline-people"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "name",
+        "title": "Name",
+        "description": "",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
+        "slot": "",
+        "title": "What they do",
+        "description": "",
+        "inputMethod": "code-editor"
+      },
+      {
+        "property": "image",
+        "title": "Photo",
+        "description": "Initials show until there is one.",
+        "inputMethod": "haxupload",
+        "noVoiceRecord": true
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "demoSchema": [
+    {
+      "tag": "waterline-person",
+      "properties": {
+        "name": "First Person"
+      },
+      "content": "What they do"
+    }
+  ]
+}

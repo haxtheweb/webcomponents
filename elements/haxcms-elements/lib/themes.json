@@ -1291,6 +1291,23 @@
     "inspiredByTheme": null,
     "acceptsDesignSystems": false
   },
+  "waterline-theme": {
+    "element": "waterline-theme",
+    "path": "@haxtheweb/waterline-theme/waterline-theme.js",
+    "name": "Waterline",
+    "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-waterline-theme-thumb.jpg",
+    "description": "A launch, a product or an organization that wants a big reveal: two flat colors from your palette, edge to edge bands and very large type.",
+    "category": ["Website", "Landing page", "Organization"],
+    "hidden": false,
+    "priority": 0,
+    "terrible": false,
+    "supportedPalettes": null,
+    "layout": "Top nav",
+    "designSystem": null,
+    "inspiredBy": null,
+    "inspiredByTheme": null,
+    "acceptsDesignSystems": false
+  },
   "webawesome-theme": {
     "element": "webawesome-theme",
     "path": "@haxtheweb/webawesome-theme/webawesome-theme.js",

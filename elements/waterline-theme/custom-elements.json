@@ -1,0 +1,1208 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "waterline-theme.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`waterline-theme`\nTwo flat colors that meet at a hard line, edge to edge bands and very\nlarge type, under one floating bar. Both colors come from the palette the\nsite picks (see lib/waterline-colors.js).\n\nRegions: `header` replaces the site name in the bar, `footerPrimary`\nreplaces the large site name in the footer, and `footerSecondary` is the\nsmall print beside the footer's links.",
+          "name": "WaterlineTheme",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "HAXCMSGlobalStyleSheetContent"
+            },
+            {
+              "kind": "method",
+              "name": "_readStoreSnapshot"
+            },
+            {
+              "kind": "method",
+              "name": "_readOutline"
+            },
+            {
+              "kind": "method",
+              "name": "_watchSize"
+            },
+            {
+              "kind": "method",
+              "name": "_fit"
+            },
+            {
+              "kind": "method",
+              "name": "_toggleMenu"
+            },
+            {
+              "kind": "method",
+              "name": "_barKey",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_contentChanged",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_readContent"
+            },
+            {
+              "kind": "method",
+              "name": "_link",
+              "parameters": [
+                {
+                  "name": "item"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, skipToContent: \"Skip to content\", home: \"Home\", menu: \"Menu\", mainNavigation: \"Main\", footerNavigation: \"Footer\", pagesInThisSection: \"Pages in this section\", }"
+            },
+            {
+              "kind": "field",
+              "name": "dataPalette",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "the palette it starts on; a site's own choice replaces it",
+              "default": "11",
+              "attribute": "data-palette",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autoScroll",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "_items",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "_items"
+            },
+            {
+              "kind": "field",
+              "name": "_active",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "_active"
+            },
+            {
+              "kind": "field",
+              "name": "_siteTitle",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_siteTitle"
+            },
+            {
+              "kind": "field",
+              "name": "_menuOpen",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_menuOpen"
+            },
+            {
+              "kind": "field",
+              "name": "_compact",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_compact"
+            },
+            {
+              "kind": "field",
+              "name": "_plainStart",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_plainStart"
+            },
+            {
+              "kind": "field",
+              "name": "_ownHeading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "_ownHeading"
+            },
+            {
+              "kind": "field",
+              "name": "__waterlineDisposers",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "data-palette",
+              "type": {
+                "text": "number"
+              },
+              "description": "the palette it starts on; a site's own choice replaces it",
+              "default": "11",
+              "fieldName": "dataPalette"
+            },
+            {
+              "name": "_items",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "_items"
+            },
+            {
+              "name": "_active",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "_active"
+            },
+            {
+              "name": "_siteTitle",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_siteTitle"
+            },
+            {
+              "name": "_menuOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_menuOpen"
+            },
+            {
+              "name": "_compact",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_compact"
+            },
+            {
+              "name": "_plainStart",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_plainStart"
+            },
+            {
+              "name": "_ownHeading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "_ownHeading"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "HAXCMSOperationButtons",
+              "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSOperationButtons.js"
+            },
+            {
+              "name": "HAXCMSThemeParts",
+              "package": "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js"
+            },
+            {
+              "name": "DDDSuper",
+              "package": "@haxtheweb/d-d-d/d-d-d.js"
+            }
+          ],
+          "superclass": {
+            "name": "HAXCMSLitElementTheme",
+            "package": "@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js"
+          },
+          "tagName": "waterline-theme",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "WaterlineTheme",
+            "module": "waterline-theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WaterlineTheme",
+          "declaration": {
+            "name": "WaterlineTheme",
+            "module": "waterline-theme.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/waterline-band.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`waterline-band`\nA full width field of one color holding ordinary page content.",
+          "name": "WaterlineBand",
+          "slots": [
+            {
+              "description": "the content: headings, text and blocks",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "plain, bright or deep",
+              "default": "\"plain\"",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "centered",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "center the headings and text",
+              "default": "false",
+              "attribute": "centered",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "string"
+              },
+              "description": "plain, bright or deep",
+              "default": "\"plain\"",
+              "fieldName": "tone"
+            },
+            {
+              "name": "centered",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "center the headings and text",
+              "default": "false",
+              "fieldName": "centered"
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          },
+          "tagName": "waterline-band",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "WaterlineBand",
+            "module": "lib/waterline-band.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WaterlineBand",
+          "declaration": {
+            "name": "WaterlineBand",
+            "module": "lib/waterline-band.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/waterline-bars.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`waterline-bars`\nLabelled bars drawn to one scale, with the first one large when it is the\none that matters.",
+          "name": "WaterlineBars",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "description": "the bars: { label, value }",
+              "default": "[]",
+              "attribute": "rows"
+            },
+            {
+              "kind": "field",
+              "name": "lead",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "the first bar is large and filled, the others are outlines",
+              "default": "false",
+              "attribute": "lead",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "before",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "written before each number, such as a currency sign",
+              "default": "\"\"",
+              "attribute": "before"
+            },
+            {
+              "kind": "field",
+              "name": "after",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "written after each number, such as a percent sign",
+              "default": "\"\"",
+              "attribute": "after"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "the number a full width bar stands for; the largest one when 0",
+              "default": "0",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "caption",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "caption"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "rows",
+              "type": {
+                "text": "array"
+              },
+              "description": "the bars: { label, value }",
+              "default": "[]",
+              "fieldName": "rows"
+            },
+            {
+              "name": "lead",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "the first bar is large and filled, the others are outlines",
+              "default": "false",
+              "fieldName": "lead"
+            },
+            {
+              "name": "before",
+              "type": {
+                "text": "string"
+              },
+              "description": "written before each number, such as a currency sign",
+              "default": "\"\"",
+              "fieldName": "before"
+            },
+            {
+              "name": "after",
+              "type": {
+                "text": "string"
+              },
+              "description": "written after each number, such as a percent sign",
+              "default": "\"\"",
+              "fieldName": "after"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "the number a full width bar stands for; the largest one when 0",
+              "default": "0",
+              "fieldName": "max"
+            },
+            {
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "caption"
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          },
+          "tagName": "waterline-bars",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "WaterlineBars",
+            "module": "lib/waterline-bars.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WaterlineBars",
+          "declaration": {
+            "name": "WaterlineBars",
+            "module": "lib/waterline-bars.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/waterline-cell.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`waterline-cell`\nOne link in a honeycomb: a title and a short line.",
+          "name": "WaterlineCell",
+          "slots": [
+            {
+              "description": "the short line, left out on narrow screens",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "link",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "link"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "heading"
+            },
+            {
+              "name": "link",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "link"
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          },
+          "tagName": "waterline-cell",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "WaterlineCell",
+            "module": "lib/waterline-cell.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WaterlineCell",
+          "declaration": {
+            "name": "WaterlineCell",
+            "module": "lib/waterline-cell.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/waterline-cells.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`waterline-cells`\nLinks in a honeycomb, in rows of two and three. Add as many\nwaterline-cell elements as there are links.",
+          "name": "WaterlineCells",
+          "slots": [
+            {
+              "description": "waterline-cell elements",
+              "name": ""
+            },
+            {
+              "description": "a decoration drawn over the honeycomb",
+              "name": "over"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          },
+          "tagName": "waterline-cells",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "WaterlineCells",
+            "module": "lib/waterline-cells.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WaterlineCells",
+          "declaration": {
+            "name": "WaterlineCells",
+            "module": "lib/waterline-cells.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/waterline-colors.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "WaterlineColors",
+          "default": "css` :host { --waterline-deep: var(--ddd-theme-default-nittanyNavy); --waterline-bright: var(--ddd-theme-default-keystoneYellow); --waterline-paper: light-dark( var(--ddd-theme-default-white), var(--ddd-theme-default-potentialMidnight) ); --waterline-ink: light-dark( var(--waterline-deep), var(--ddd-theme-default-white) ); --waterline-font: \"Mona Sans\", var(--ddd-font-primary), sans-serif; } @supports (color: oklch(from red l c h)) { :host { --waterline-deep: oklch( from var(--ddd-palette-color-1, var(--ddd-theme-default-nittanyNavy)) min(l, 0.32) c h ); --waterline-bright: oklch( from var(--ddd-palette-color-7, var(--ddd-theme-default-keystoneYellow)) clamp(0.8, l, 0.9) c h ); } } `",
+          "description": "The colors Waterline draws with, taken from the site's palette: one deep\nand one bright. The first palette color is held dark and the last one is\nheld light but never white, so in every palette each is readable on the other, and white\nis readable on the deep one. Without relative color syntax both fall back\nto DDD's navy and yellow.\n\nEvery Waterline block includes these, so a block with its own\ndata-palette, or one used under another theme, still gets a pair."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WaterlineColors",
+          "declaration": {
+            "name": "WaterlineColors",
+            "module": "lib/waterline-colors.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/waterline-opening.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`waterline-opening`\nOpens a page: two fields of color meet at a line, and the line turns over\nas the page is scrolled. A word stands on the line, drawn once in each\nfield, so its color changes exactly where the line crosses it. The words\nunder the line change when the turn is done.\n\nSomething other than plain text can stand on the line through the `word`\nslot. It is drawn twice, so it should be a picture with no controls in it.\n--waterline-turn is the angle of the line, for a mark that moves with it.",
+          "name": "WaterlineOpening",
+          "slots": [
+            {
+              "description": "under the line before the turn",
+              "name": "front"
+            },
+            {
+              "description": "under the line after the turn",
+              "name": "back"
+            },
+            {
+              "description": "a mark in place of the word",
+              "name": "word"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scene",
+              "parameters": [
+                {
+                  "name": "progress"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_wordSlotChanged",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "word",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "the word standing on the line",
+              "default": "\"\"",
+              "attribute": "word"
+            },
+            {
+              "kind": "field",
+              "name": "properties",
+              "static": true,
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ScrollScene",
+                "module": "lib/waterline-scroll.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "__playScene",
+              "parameters": [
+                {
+                  "name": "always",
+                  "default": "false"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "ScrollScene",
+                "module": "lib/waterline-scroll.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "still",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "still",
+              "inheritedFrom": {
+                "name": "ScrollScene",
+                "module": "lib/waterline-scroll.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "stillAt",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "inheritedFrom": {
+                "name": "ScrollScene",
+                "module": "lib/waterline-scroll.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "__frame",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "inheritedFrom": {
+                "name": "ScrollScene",
+                "module": "lib/waterline-scroll.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "__queueScene",
+              "inheritedFrom": {
+                "name": "ScrollScene",
+                "module": "lib/waterline-scroll.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "__motionChanged",
+              "inheritedFrom": {
+                "name": "ScrollScene",
+                "module": "lib/waterline-scroll.js"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "word",
+              "type": {
+                "text": "string"
+              },
+              "description": "the word standing on the line",
+              "default": "\"\"",
+              "fieldName": "word"
+            },
+            {
+              "name": "still",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "still",
+              "inheritedFrom": {
+                "name": "ScrollScene",
+                "module": "lib/waterline-scroll.js"
+              }
+            }
+          ],
+          "mixins": [
+            {
+              "name": "ScrollScene",
+              "module": "/lib/waterline-scroll.js"
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          },
+          "tagName": "waterline-opening",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "WaterlineOpening",
+            "module": "lib/waterline-opening.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WaterlineOpening",
+          "declaration": {
+            "name": "WaterlineOpening",
+            "module": "lib/waterline-opening.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/waterline-people.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`waterline-people`\nA group of people, each in a cell with a photo or initials.",
+          "name": "WaterlinePeople",
+          "slots": [
+            {
+              "description": "waterline-person elements",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          },
+          "tagName": "waterline-people",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "WaterlinePeople",
+            "module": "lib/waterline-people.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WaterlinePeople",
+          "declaration": {
+            "name": "WaterlinePeople",
+            "module": "lib/waterline-people.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/waterline-person.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`waterline-person`\nOne person: a photo, or initials until there is one, a name and a line.",
+          "name": "WaterlinePerson",
+          "slots": [
+            {
+              "description": "what the person does",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_initials",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "image",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "image"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "name": "image",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "image"
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          },
+          "tagName": "waterline-person",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "WaterlinePerson",
+            "module": "lib/waterline-person.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WaterlinePerson",
+          "declaration": {
+            "name": "WaterlinePerson",
+            "module": "lib/waterline-person.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/waterline-scroll.js",
+      "declarations": [
+        {
+          "kind": "mixin",
+          "description": "A scene that plays as it is scrolled through. The element renders a tall\n`.run` holding a sticky stage and implements `scene(progress)`, called\nat most once a frame, only near the screen, with 0 at the start of the\nrun and 1 at its end. People who ask for reduced motion get `still` set\nand one call with `stillAt`. Nothing is written on the element itself, so\na saved page never carries a scroll position.",
+          "name": "ScrollScene",
+          "members": [
+            {
+              "kind": "field",
+              "name": "properties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "__playScene",
+              "parameters": [
+                {
+                  "name": "always",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "still",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "still"
+            },
+            {
+              "kind": "field",
+              "name": "stillAt",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "__frame",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "__queueScene"
+            },
+            {
+              "kind": "field",
+              "name": "__motionChanged"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "still",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "still"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "SuperClass"
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "span",
+          "parameters": [
+            {
+              "name": "progress"
+            },
+            {
+              "name": "a"
+            },
+            {
+              "name": "b"
+            }
+          ],
+          "description": "how far progress is from a to b, 0 to 1"
+        },
+        {
+          "kind": "function",
+          "name": "ease",
+          "parameters": [
+            {
+              "name": "t"
+            }
+          ],
+          "description": "slow at both ends"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ScrollScene",
+          "declaration": {
+            "name": "ScrollScene",
+            "module": "lib/waterline-scroll.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "span",
+          "declaration": {
+            "name": "span",
+            "module": "lib/waterline-scroll.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ease",
+          "declaration": {
+            "name": "ease",
+            "module": "lib/waterline-scroll.js"
+          }
+        }
+      ]
+    }
+  ]
+}

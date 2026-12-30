@@ -1,0 +1,54 @@
+{
+  "api": "1",
+  "type": "element",
+  "hideDefaultSettings": false,
+  "canScale": false,
+  "canEditSource": true,
+  "designSystem": false,
+  "gizmo": {
+    "title": "Turning opening",
+    "description": "Two colors meet at a line that turns over as the page is scrolled",
+    "icon": "icons:swap-vert",
+    "color": "blue",
+    "tags": ["Layout", "hero", "banner", "scroll"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "word",
+        "title": "Word on the line",
+        "description": "Short is best: one word, drawn very large.",
+        "inputMethod": "textfield"
+      },
+      {
+        "slot": "front",
+        "title": "Before the turn",
+        "description": "A heading and a sentence.",
+        "inputMethod": "code-editor",
+        "slotWrapper": "div"
+      },
+      {
+        "slot": "back",
+        "title": "After the turn",
+        "description": "A heading and a sentence.",
+        "inputMethod": "code-editor",
+        "slotWrapper": "div"
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "demoSchema": [
+    {
+      "tag": "waterline-opening",
+      "properties": {
+        "word": "Hello"
+      },
+      "content": "<h2 slot=\"front\">Before the turn.</h2><p slot=\"front\">Keep scrolling.</p><h2 slot=\"back\">After the turn.</h2><p slot=\"back\">The same word, the other way around.</p>"
+    }
+  ]
+}
