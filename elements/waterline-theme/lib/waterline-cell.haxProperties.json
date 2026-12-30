@@ -1,0 +1,58 @@
+{
+  "api": "1",
+  "type": "element",
+  "hideDefaultSettings": false,
+  "canScale": false,
+  "canEditSource": true,
+  "designSystem": false,
+  "gizmo": {
+    "title": "Honeycomb link",
+    "description": "One link in a honeycomb",
+    "icon": "image:hdr-strong",
+    "color": "blue",
+    "tags": ["Layout", "link", "honeycomb"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    },
+    "requiresParent": "waterline-cells"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Title",
+        "description": "",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
+        "slot": "",
+        "title": "Short line",
+        "description": "Left out on narrow screens.",
+        "inputMethod": "code-editor"
+      },
+      {
+        "property": "link",
+        "title": "Link",
+        "description": "",
+        "inputMethod": "haxupload",
+        "noCamera": true,
+        "noVoiceRecord": true,
+        "required": true
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "demoSchema": [
+    {
+      "tag": "waterline-cell",
+      "properties": {
+        "heading": "Title",
+        "link": "https://haxtheweb.org/"
+      },
+      "content": "A short line"
+    }
+  ]
+}

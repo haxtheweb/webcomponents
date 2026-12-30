@@ -1,0 +1,38 @@
+{
+  "api": "1",
+  "type": "grid",
+  "hideDefaultSettings": false,
+  "canScale": false,
+  "canEditSource": true,
+  "designSystem": false,
+  "gizmo": {
+    "title": "Honeycomb links",
+    "description": "Links in a honeycomb of two and three",
+    "icon": "icons:view-module",
+    "color": "blue",
+    "tags": ["Layout", "links", "honeycomb", "navigation"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "slot": "",
+        "title": "Links",
+        "description": "One waterline-cell for each link.",
+        "inputMethod": "code-editor"
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "demoSchema": [
+    {
+      "tag": "waterline-cells",
+      "properties": {},
+      "content": "<waterline-cell heading=\"Learn\" link=\"https://haxtheweb.org/\">Start with the basics</waterline-cell><waterline-cell heading=\"Make\" link=\"https://haxtheweb.org/\">Build something today</waterline-cell><waterline-cell heading=\"Share\" link=\"https://haxtheweb.org/\">Show it to people</waterline-cell><waterline-cell heading=\"Join\" link=\"https://haxtheweb.org/\">Meet everyone else</waterline-cell><waterline-cell heading=\"Help\" link=\"https://haxtheweb.org/\">Ask a question</waterline-cell>"
+    }
+  ]
+}

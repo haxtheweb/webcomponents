@@ -1,0 +1,31 @@
+{
+  "tag": "waterline-band",
+  "package": "@haxtheweb/waterline-theme",
+  "source": "elements/waterline-theme/lib/waterline-band.js",
+  "attributes": {
+    "accent-color": "accentColor",
+    "centered": "centered",
+    "dark": "dark",
+    "is-safari": "isSafari",
+    "tone": "tone"
+  },
+  "slots": [
+    "(default)"
+  ],
+  "events": [],
+  "cssParts": [],
+  "cssProperties": [],
+  "hax": {
+    "schema": "elements/waterline-theme/lib/waterline-band.haxProperties.json",
+    "gizmo": true,
+    "properties": [
+      "centered",
+      "tone"
+    ],
+    "attributes": [],
+    "slots": [],
+    "demoTags": [
+      "waterline-band"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "tag": "waterline-opening",
+  "package": "@haxtheweb/waterline-theme",
+  "source": "elements/waterline-theme/lib/waterline-opening.js",
+  "attributes": {
+    "accent-color": "accentColor",
+    "dark": "dark",
+    "is-safari": "isSafari",
+    "word": "word"
+  },
+  "slots": [
+    "back",
+    "front",
+    "word"
+  ],
+  "events": [],
+  "cssParts": [],
+  "cssProperties": [],
+  "hax": {
+    "schema": "elements/waterline-theme/lib/waterline-opening.haxProperties.json",
+    "gizmo": true,
+    "properties": [
+      "word"
+    ],
+    "attributes": [],
+    "slots": [
+      "back",
+      "front"
+    ],
+    "demoTags": [
+      "waterline-opening"
+    ]
+  }
+}

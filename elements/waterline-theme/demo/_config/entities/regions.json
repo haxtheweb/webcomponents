@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "id": "small-print",
+      "title": "Small print",
+      "location": "regions/small-print.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerSecondary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    }
+  ]
+}

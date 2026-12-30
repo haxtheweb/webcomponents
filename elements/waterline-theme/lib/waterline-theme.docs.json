@@ -1,0 +1,41 @@
+{
+  "tag": "waterline-theme",
+  "folder": "waterline-theme",
+  "package": "@haxtheweb/waterline-theme",
+  "version": "26.12.2",
+  "license": "Apache-2.0",
+  "title": "waterline-theme",
+  "description": "Waterline: a HAXcms theme of two flat palette colors, edge to edge bands and very large type, with the blocks that go with it.",
+  "icon": "",
+  "tags": [],
+  "haxCapable": false,
+  "import": "@haxtheweb/waterline-theme/waterline-theme.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/waterline-theme/waterline-theme.js",
+  "install": "npm i @haxtheweb/waterline-theme",
+  "demoHtml": "",
+  "attributes": [
+    {
+      "name": "data-palette",
+      "property": "dataPalette",
+      "type": "number",
+      "default": "11",
+      "description": "the palette it starts on; a site's own choice replaces it",
+      "hax": null
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "hax": {},
+  "surfaceHash": "c5172e241bf8",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/waterline-theme",
+    "file": "waterline-theme.js"
+  }
+}

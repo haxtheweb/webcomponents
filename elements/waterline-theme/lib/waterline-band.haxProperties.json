@@ -1,0 +1,57 @@
+{
+  "api": "1",
+  "type": "grid",
+  "hideDefaultSettings": false,
+  "canScale": false,
+  "canEditSource": true,
+  "designSystem": false,
+  "gizmo": {
+    "title": "Color band",
+    "description": "A full width field of color for headings, text and blocks",
+    "icon": "image:crop-landscape",
+    "color": "blue",
+    "tags": ["Layout", "color", "band", "section"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "slot": "",
+        "title": "Content",
+        "description": "",
+        "inputMethod": "code-editor"
+      },
+      {
+        "property": "tone",
+        "title": "Color",
+        "description": "Bright and deep come from the site's palette.",
+        "inputMethod": "select",
+        "options": {
+          "plain": "Plain",
+          "bright": "Bright",
+          "deep": "Deep"
+        }
+      },
+      {
+        "property": "centered",
+        "title": "Centered",
+        "description": "Center the headings and text.",
+        "inputMethod": "boolean"
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "demoSchema": [
+    {
+      "tag": "waterline-band",
+      "properties": {
+        "tone": "bright"
+      },
+      "content": "<h2>Say one thing.</h2><p>Then say why it matters in a sentence or two.</p>"
+    }
+  ]
+}

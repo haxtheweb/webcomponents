@@ -1,0 +1,27 @@
+{
+  "tag": "waterline-cells",
+  "package": "@haxtheweb/waterline-theme",
+  "source": "elements/waterline-theme/lib/waterline-cells.js",
+  "attributes": {
+    "accent-color": "accentColor",
+    "dark": "dark",
+    "is-safari": "isSafari"
+  },
+  "slots": [
+    "(default)",
+    "over"
+  ],
+  "events": [],
+  "cssParts": [],
+  "cssProperties": [],
+  "hax": {
+    "schema": "elements/waterline-theme/lib/waterline-cells.haxProperties.json",
+    "gizmo": true,
+    "properties": [],
+    "attributes": [],
+    "slots": [],
+    "demoTags": [
+      "waterline-cells"
+    ]
+  }
+}

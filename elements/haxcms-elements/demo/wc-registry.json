@@ -780,5 +780,13 @@
   "media-image-caption": "@haxtheweb/media-image/media-image.js",
   "midi-visualizer": "@haxtheweb/music-player/lib/html-midi-player.js",
   "page-flag-manager": "@haxtheweb/page-flag/page-flag.js",
+  "waterline-band": "@haxtheweb/waterline-theme/lib/waterline-band.js",
+  "waterline-bars": "@haxtheweb/waterline-theme/lib/waterline-bars.js",
+  "waterline-cell": "@haxtheweb/waterline-theme/lib/waterline-cell.js",
+  "waterline-cells": "@haxtheweb/waterline-theme/lib/waterline-cells.js",
+  "waterline-opening": "@haxtheweb/waterline-theme/lib/waterline-opening.js",
+  "waterline-people": "@haxtheweb/waterline-theme/lib/waterline-people.js",
+  "waterline-person": "@haxtheweb/waterline-theme/lib/waterline-person.js",
+  "waterline-theme": "@haxtheweb/waterline-theme/waterline-theme.js",
   "wc-autoload": "@haxtheweb/wc-autoload/wc-autoload.js"
 }

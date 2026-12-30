@@ -1,0 +1,39 @@
+{
+  "tag": "waterline-bars",
+  "package": "@haxtheweb/waterline-theme",
+  "source": "elements/waterline-theme/lib/waterline-bars.js",
+  "attributes": {
+    "accent-color": "accentColor",
+    "after": "after",
+    "before": "before",
+    "caption": "caption",
+    "dark": "dark",
+    "is-safari": "isSafari",
+    "lead": "lead",
+    "max": "max",
+    "rows": "rows"
+  },
+  "slots": [],
+  "events": [],
+  "cssParts": [],
+  "cssProperties": [],
+  "hax": {
+    "schema": "elements/waterline-theme/lib/waterline-bars.haxProperties.json",
+    "gizmo": true,
+    "properties": [
+      "after",
+      "before",
+      "caption",
+      "lead",
+      "max",
+      "rows",
+      "rows[].label",
+      "rows[].value"
+    ],
+    "attributes": [],
+    "slots": [],
+    "demoTags": [
+      "waterline-bars"
+    ]
+  }
+}

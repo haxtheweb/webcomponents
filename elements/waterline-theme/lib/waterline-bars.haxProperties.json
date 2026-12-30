@@ -1,0 +1,101 @@
+{
+  "api": "1",
+  "type": "element",
+  "hideDefaultSettings": false,
+  "canScale": false,
+  "canEditSource": true,
+  "designSystem": false,
+  "gizmo": {
+    "title": "Bars",
+    "description": "Labelled bars drawn to one scale",
+    "icon": "editor:insert-chart",
+    "color": "blue",
+    "tags": ["Content", "chart", "compare"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "rows",
+        "title": "Bars",
+        "description": "",
+        "inputMethod": "array",
+        "itemLabel": "label",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Label",
+            "description": "",
+            "inputMethod": "textfield",
+            "required": true
+          },
+          {
+            "property": "value",
+            "title": "Number",
+            "description": "",
+            "inputMethod": "number",
+            "required": true
+          }
+        ]
+      },
+      {
+        "property": "caption",
+        "title": "Caption",
+        "description": "Where the numbers come from.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "lead",
+        "title": "Make the first bar stand out",
+        "description": "",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "before",
+        "title": "Before each number",
+        "description": "Such as a currency sign.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "after",
+        "title": "After each number",
+        "description": "Such as a percent sign.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "max",
+        "title": "Full width stands for",
+        "description": "Leave at 0 to use the largest number.",
+        "inputMethod": "number"
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "demoSchema": [
+    {
+      "tag": "waterline-bars",
+      "properties": {
+        "lead": true,
+        "rows": [
+          {
+            "label": "This one",
+            "value": 40
+          },
+          {
+            "label": "That one",
+            "value": 75
+          },
+          {
+            "label": "The other one",
+            "value": 100
+          }
+        ]
+      },
+      "content": ""
+    }
+  ]
+}

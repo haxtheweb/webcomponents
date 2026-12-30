@@ -1,0 +1,169 @@
+{
+  "id": "5b1f0b4e-6a0e-4c0e-9d0b-2f7d3c1a8e55",
+  "title": "Harbor Days",
+  "author": "",
+  "description": "Harbor Days, an invented festival beside the water.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "waterline-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "waterline-theme",
+      "path": "@haxtheweb/waterline-theme/waterline-theme.js",
+      "name": "Waterline",
+      "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-waterline-theme-thumb.jpg",
+      "description": "A launch, a product or an organization that wants a big reveal: two flat colors from your palette, edge to edge bands and very large type.",
+      "category": ["Website", "Landing page", "Organization"],
+      "hidden": false,
+      "priority": 0,
+      "terrible": false,
+      "supportedPalettes": null,
+      "layout": "Top nav",
+      "designSystem": null,
+      "inspiredBy": null,
+      "inspiredByTheme": null,
+      "acceptsDesignSystems": false,
+      "variables": {},
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "item-program-friday",
+      "indent": 1,
+      "location": "pages/program--friday.html",
+      "slug": "program/friday",
+      "order": 0,
+      "parent": "item-program",
+      "title": "Friday",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1767100000,
+        "updated": 1767100000
+      }
+    },
+    {
+      "id": "item-home-1",
+      "indent": 0,
+      "location": "pages/home.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "Home",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1767100000,
+        "updated": 1767100000
+      }
+    },
+    {
+      "id": "item-program-saturday",
+      "indent": 1,
+      "location": "pages/program--saturday.html",
+      "slug": "program/saturday",
+      "order": 1,
+      "parent": "item-program",
+      "title": "Saturday",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1767100000,
+        "updated": 1767100000
+      }
+    },
+    {
+      "id": "item-program",
+      "indent": 0,
+      "location": "pages/program.html",
+      "slug": "program",
+      "order": 1,
+      "parent": null,
+      "title": "Program",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1767100000,
+        "updated": 1767100000
+      }
+    },
+    {
+      "id": "item-program-sunday",
+      "indent": 1,
+      "location": "pages/program--sunday.html",
+      "slug": "program/sunday",
+      "order": 2,
+      "parent": "item-program",
+      "title": "Sunday",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1767100000,
+        "updated": 1767100000
+      }
+    },
+    {
+      "id": "item-getting-here",
+      "indent": 0,
+      "location": "pages/getting-here.html",
+      "slug": "getting-here",
+      "order": 2,
+      "parent": null,
+      "title": "Getting here",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1767100000,
+        "updated": 1767100000
+      }
+    },
+    {
+      "id": "item-people",
+      "indent": 0,
+      "location": "pages/people.html",
+      "slug": "people",
+      "order": 3,
+      "parent": null,
+      "title": "People",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1767100000,
+        "updated": 1767100000
+      }
+    }
+  ]
+}

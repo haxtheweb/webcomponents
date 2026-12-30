@@ -1,0 +1,38 @@
+{
+  "api": "1",
+  "type": "grid",
+  "hideDefaultSettings": false,
+  "canScale": false,
+  "canEditSource": true,
+  "designSystem": false,
+  "gizmo": {
+    "title": "People",
+    "description": "People in cells, with a photo or initials",
+    "icon": "social:people",
+    "color": "blue",
+    "tags": ["Layout", "team", "people", "profile"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "slot": "",
+        "title": "People",
+        "description": "One waterline-person for each person.",
+        "inputMethod": "code-editor"
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "demoSchema": [
+    {
+      "tag": "waterline-people",
+      "properties": {},
+      "content": "<waterline-person name=\"First Person\">What they do</waterline-person><waterline-person name=\"Second Person\">What they do</waterline-person>"
+    }
+  ]
+}
