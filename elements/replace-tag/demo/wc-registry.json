@@ -35,6 +35,7 @@
   "haxcms-plugin-multi-select": "@haxtheweb/app-hax/lib/v2/admin/haxcms-plugin-multi-select.js",
   "haxcms-system-allowed-blocks": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-allowed-blocks.js",
   "haxcms-system-extend": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-extend.js",
+  "haxcms-system-mail": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-mail.js",
   "haxcms-system-plugin-page": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-plugin-page.js",
   "haxcms-system-settings": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-settings.js",
   "app-hax-attention": "@haxtheweb/app-hax/lib/v2/app-hax-attention.js",

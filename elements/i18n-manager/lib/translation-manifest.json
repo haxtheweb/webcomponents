@@ -2,7 +2,7 @@
   "_meta": {
     "elementsScanned": 278,
     "elementsWithTranslations": 195,
-    "translationFilesFound": 57863,
+    "translationFilesFound": 57864,
     "languagesSupported": [
       "af",
       "am",
@@ -593,6 +593,7 @@
     "haxcms-site-settings-dashboard": 1,
     "haxcms-slide-theme": 1,
     "haxcms-system-extend": 1,
+    "haxcms-system-mail": 2,
     "haxcms-system-plugin-page": 1,
     "haxcms-system-settings": 1,
     "haxcms-theme-browser": 1,

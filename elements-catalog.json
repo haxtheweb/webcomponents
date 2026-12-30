@@ -3524,6 +3524,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-system-mail",
+      "title": "",
+      "description": "System Settings: Email. The SMTP server HAXcms sends mail through, and a test message (haxtheweb/issues#3579). The backend checks every field, asks for a fresh sign-in check before it changes anything, and never sends the password back: the field stays empty and says one is saved.",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-mail.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-system-plugin-page",
       "title": "",
       "description": "",
