@@ -189,6 +189,35 @@ describe("site-api-auth-fetch", () => {
     }
   });
 
+  it("does not refresh when the backend asks for a fresh sign-in check", async () => {
+    setJwt("current-token");
+    let refreshes = 0;
+    const onRefresh = () => {
+      refreshes++;
+      globalThis.dispatchEvent(new CustomEvent("jwt-login-refresh-error"));
+    };
+    globalThis.addEventListener("jwt-login-refresh-token", onRefresh);
+    let calls = 0;
+    const refusal = {
+      status: 403,
+      data: { code: "REAUTH_REQUIRED", scope: "sample.save" },
+    };
+    globalThis.fetch = async () => {
+      calls++;
+      return new Response(JSON.stringify(refusal), { status: 403 });
+    };
+    try {
+      const res = await siteApiFetch("x/api/v1/plugins/sample/save");
+      expect(res.status).to.equal(403);
+      expect(calls).to.equal(1);
+      expect(refreshes).to.equal(0);
+      // the caller can still read the answer
+      expect(await res.json()).to.deep.equal(refusal);
+    } finally {
+      globalThis.removeEventListener("jwt-login-refresh-token", onRefresh);
+    }
+  });
+
   it("gives up on a refresh nobody answers", async () => {
     const jwt = await requestSiteApiJwtRefresh(20);
     expect(jwt).to.equal("");
