@@ -120,8 +120,12 @@ describe("site admin section registry", () => {
     reportScreens.forEach((route) => {
       expect(siteAdminRouteCapability(route), route).to.equal("insights");
     });
+    // and Details' Redirects, turned off with SEO as the site API does
+    expect(siteAdminRouteCapability("redirects")).to.equal("seoManifest");
     expect(Object.keys(SITE_ADMIN_ROUTE_CAPABILITIES).sort()).to.deep.equal(
-      Object.keys(PREVIOUS_CAPABILITIES).concat(reportScreens).sort(),
+      Object.keys(PREVIOUS_CAPABILITIES)
+        .concat(reportScreens, "redirects")
+        .sort(),
     );
     expect(siteAdminRouteCapability("nonexistent")).to.equal(null);
     expect(siteAdminRouteCapability("")).to.equal(null);
@@ -933,7 +937,7 @@ describe("haxcms-site-admin section parts", () => {
     });
     expect(
       getSiteAdminSection("site").children.map((c) => c.key),
-    ).to.deep.equal(["seo", "author", "advanced"]);
+    ).to.deep.equal(["seo", "author", "redirects", "advanced"]);
     expect(
       getSiteAdminSection("features").children.map((c) => c.key),
     ).to.deep.equal(["cms", "hax", "blocks", "toolbar"]);

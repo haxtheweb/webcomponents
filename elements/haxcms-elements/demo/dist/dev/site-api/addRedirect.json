@@ -1,0 +1,43 @@
+{
+  "status": 200,
+  "data": {
+    "redirects": [
+      {
+        "from": "2019/handbook.html",
+        "item": "item-e0580363-6b05-4092-8711-7413ae36a221",
+        "source": "import"
+      },
+      {
+        "from": "node/42",
+        "item": "item-06108b56-48b5-4c50-b262-81659edc750e",
+        "source": "import"
+      },
+      {
+        "from": "why",
+        "item": "item-4550bc1f-bef7-4891-85f0-58647624a26b",
+        "source": "auto"
+      },
+      {
+        "from": "welcome/community",
+        "item": "item-68ecb822-ae89-466a-bce2-20b33332451a",
+        "source": "auto"
+      },
+      {
+        "from": "chat",
+        "url": "https://discord.gg/aCGxmRHEJP",
+        "source": "manual"
+      },
+      {
+        "from": "fall-workshop",
+        "item": "item-not-in-the-site",
+        "source": "auto"
+      },
+      {
+        "from": "start",
+        "item": "item-8a5bf844-d498-4f75-bf96-110eaedb42d9",
+        "source": "manual"
+      }
+    ],
+    "recording": true
+  }
+}

@@ -383,6 +383,20 @@ export const SITE_ADMIN_SECTIONS = [
         footer: "form",
       },
       {
+        key: "redirects",
+        labelKey: "redirects",
+        descriptionKey: "redirectsDescription",
+        icon: HaxUiAdminIcons.link,
+        route: "redirects",
+        // old addresses that lead to a page (haxtheweb/issues#3580)
+        // off with SEO, as the site API has it
+        capability: "seoManifest",
+        tag: "haxcms-redirects-admin",
+        load: () => import("../haxcms-redirects-admin.js"),
+        footer: "none",
+        fill: true,
+      },
+      {
         key: "advanced",
         labelKey: "advanced",
         icon: HaxUiAdminIcons.advanced,

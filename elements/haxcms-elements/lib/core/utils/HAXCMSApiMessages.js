@@ -239,6 +239,13 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   MAGIC_LINK_DISABLED: "One-time sign-in links are turned off here.",
   MAGIC_LINK_BUSY: "Sign-in links are busy right now. Try again.",
   ACCOUNT_NOT_FOUND: 'There\'s no account named "{username}".',
+  REDIRECT_NOT_FOUND: "That redirect was not found.",
+  REDIRECT_CHOICE_MISSING: "Name the redirect to delete.",
+  REDIRECT_PAGE_UNKNOWN: "The page this redirect leads to isn't in this site.",
+  REDIRECT_PAGE_HAS_ADDRESS: "A page has this address now.",
+  REDIRECT_EXISTS: "This address already has a redirect.",
+  REDIRECT_LOOP: "This redirect would lead back to itself.",
+  REDIRECT_LIMIT: "This site has as many redirects as it can hold.",
 });
 
 // translations land in `t` when the language changes (i18n-manager)

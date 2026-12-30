@@ -103,5 +103,7 @@
   "discardAndLeave": "Discard and leave",
   "saveAndLeave": "Save and leave",
   "toolbar": "Toolbar",
-  "pluginScreenDescription": "Added by a plugin on this site"
+  "pluginScreenDescription": "Added by a plugin on this site",
+  "redirects": "Redirects",
+  "redirectsDescription": "Old addresses that lead visitors to a page, so old links keep working."
 }

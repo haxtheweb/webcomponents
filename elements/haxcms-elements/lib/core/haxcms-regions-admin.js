@@ -179,7 +179,7 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
           list-style: none;
           margin: 0;
           padding: 0;
-          border-top: var(--ddd-border-size-xs, 1px) solid var(--hax-ui-border);
+          border-top: var(--ddd-border-size-xs, 1px) solid var(--hax-ui-line);
         }
         li {
           display: flex;
@@ -187,8 +187,7 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
           align-items: center;
           gap: var(--ddd-spacing-2, 8px) var(--ddd-spacing-3, 12px);
           padding: var(--ddd-spacing-3, 12px) 0;
-          border-bottom: var(--ddd-border-size-xs, 1px) solid
-            var(--hax-ui-border);
+          border-bottom: var(--ddd-border-size-xs, 1px) solid var(--hax-ui-line);
         }
         .what {
           flex: 1 1 240px;
