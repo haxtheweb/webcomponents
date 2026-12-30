@@ -57,6 +57,17 @@ describe("site-redirects", () => {
     );
   });
 
+  it("follows a redirect Safari only shows in the address", async () => {
+    globalThis.fetch = async () => answer("", { url: "https://a.test/new" });
+    expect(await askOldAddress("https://a.test/old")).to.equal(
+      "https://a.test/new",
+    );
+    // the same address is no redirect, with a fragment or without
+    globalThis.fetch = async () => answer("", { url: "https://a.test/old" });
+    expect(await askOldAddress("https://a.test/old")).to.equal("");
+    expect(await askOldAddress("https://a.test/old#part")).to.equal("");
+  });
+
   it("answers nothing for a page that is no redirect, or no answer", async () => {
     globalThis.fetch = async () => answer("<main><h1><a href='/a'>A</a></h1>");
     expect(await askOldAddress("https://a.test/old")).to.equal("");

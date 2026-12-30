@@ -87,8 +87,11 @@ export async function askOldAddress(address, wait = 4000) {
     if (!response.ok) {
       return "";
     }
-    if (response.redirected) {
-      return response.url;
+    // Safari follows a redirect a service worker answers with (HAX in the
+    // browser) but leaves redirected false; the address still says so
+    const { redirected, url } = response;
+    if (redirected || (url && url !== address.split("#")[0])) {
+      return url;
     }
     return addressInPage(await response.text(), address);
   } catch {
