@@ -18,6 +18,13 @@
               "readonly": true
             },
             {
+              "kind": "field",
+              "name": "acceptsDesignSystems",
+              "static": true,
+              "description": "colors, type and shape are read from --ddd-* tokens",
+              "readonly": true
+            },
+            {
               "kind": "method",
               "name": "HAXCMSGlobalStyleSheetContent"
             },
@@ -102,6 +109,10 @@
             },
             {
               "kind": "field",
+              "name": "__systemChanged"
+            },
+            {
+              "kind": "field",
               "name": "_items",
               "privacy": "public",
               "type": {
@@ -177,9 +188,28 @@
                 "text": "array"
               },
               "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "systemType",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "a design system other than DDD sets the typeface",
+              "attribute": "system-type",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "system-type",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "a design system other than DDD sets the typeface",
+              "fieldName": "systemType"
+            },
             {
               "name": "data-palette",
               "type": {
@@ -710,8 +740,8 @@
         {
           "kind": "variable",
           "name": "WaterlineColors",
-          "default": "css` :host { --waterline-deep: var(--ddd-theme-default-nittanyNavy); --waterline-bright: var(--ddd-theme-default-keystoneYellow); --waterline-paper: light-dark( var(--ddd-theme-default-white), var(--ddd-theme-default-potentialMidnight) ); --waterline-ink: light-dark( var(--waterline-deep), var(--ddd-theme-default-white) ); --waterline-font: \"Mona Sans\", var(--ddd-font-primary), sans-serif; } @supports (color: oklch(from red l c h)) { :host { --waterline-deep: oklch( from var(--ddd-palette-color-1, var(--ddd-theme-default-nittanyNavy)) min(l, 0.32) c h ); --waterline-bright: oklch( from var(--ddd-palette-color-7, var(--ddd-theme-default-keystoneYellow)) clamp(0.8, l, 0.9) c h ); } } `",
-          "description": "The colors Waterline draws with, taken from the site's palette: one deep\nand one bright. The first palette color is held dark and the last one is\nheld light but never white, so in every palette each is readable on the other, and white\nis readable on the deep one. Without relative color syntax both fall back\nto DDD's navy and yellow.\n\nEvery Waterline block includes these, so a block with its own\ndata-palette, or one used under another theme, still gets a pair."
+          "default": "css` :host { --waterline-deep: var(--ddd-theme-default-nittanyNavy); --waterline-bright: var(--ddd-theme-default-keystoneYellow); --waterline-paper: light-dark( var(--ddd-theme-default-white), var(--ddd-theme-default-potentialMidnight) ); --waterline-ink: light-dark( var(--waterline-deep), var(--ddd-theme-default-white) ); --waterline-font: var( --waterline-system-font, \"Mona Sans\", var(--ddd-font-primary), sans-serif ); } @supports (color: oklch(from red l c h)) { :host { --waterline-deep: oklch( from var(--ddd-palette-color-1, var(--ddd-theme-default-nittanyNavy)) min(l, 0.32) c h ); --waterline-bright: oklch( from var(--ddd-palette-color-7, var(--ddd-theme-default-keystoneYellow)) clamp(0.8, l, 0.9) c h ); } } `",
+          "description": "The colors Waterline draws with, taken from the site's palette: one deep\nand one bright. The first palette color is held dark and the last one is\nheld light but never white, so in every palette each is readable on the other, and white\nis readable on the deep one. Without relative color syntax both fall back\nto DDD's navy and yellow.\n\n--waterline-font is Mona Sans, unless the theme passes on the typeface of\nthe site's design system in --waterline-system-font.\n\nEvery Waterline block includes these, so a block with its own\ndata-palette, or one used under another theme, still gets a pair."
         }
       ],
       "exports": [

@@ -58,6 +58,25 @@ describe("waterline-theme", () => {
     expect(names).to.deep.equal(["header", "footerPrimary", "footerSecondary"]);
   });
 
+  it("takes a design system and sets its typeface", async () => {
+    expect(WaterlineTheme.acceptsDesignSystems).to.equal(true);
+    expect(element.systemType).to.equal(false);
+    expect(
+      globalThis
+        .getComputedStyle(element)
+        .getPropertyValue("--ddd-font-primary"),
+    ).to.include("Mona Sans");
+    element.systemType = true;
+    await element.updateComplete;
+    const styles = globalThis.getComputedStyle(element);
+    expect(styles.getPropertyValue("--ddd-font-primary")).to.not.include(
+      "Mona Sans",
+    );
+    expect(styles.getPropertyValue("--waterline-font")).to.not.include(
+      "Mona Sans",
+    );
+  });
+
   it("passes the a11y audit", async () => {
     await waitUntil(
       () => globalThis.getComputedStyle(element).opacity === "1",

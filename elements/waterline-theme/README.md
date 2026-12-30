@@ -8,6 +8,10 @@ An ordinary HAXcms theme: a site's pages stay the same when the theme changes.
 
 Both colors come from the palette the site picks (`lib/waterline-colors.js`). The palette's first color, held dark, is the deep one; its last color, held light, is the bright one. Each reads on the other in every palette. It starts on Boldly Blue.
 
+## Design systems
+
+It takes any design system a site picks. The two colors then come from that system's version of the palette, and the type is set in its typeface instead of Mona Sans.
+
 ## Regions
 
 | Region | What it is |

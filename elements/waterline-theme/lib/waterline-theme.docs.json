@@ -15,6 +15,14 @@
   "demoHtml": "",
   "attributes": [
     {
+      "name": "system-type",
+      "property": "systemType",
+      "type": "boolean",
+      "default": "",
+      "description": "a design system other than DDD sets the typeface",
+      "hax": null
+    },
+    {
       "name": "data-palette",
       "property": "dataPalette",
       "type": "number",
@@ -26,7 +34,7 @@
   "slots": [],
   "events": [],
   "hax": {},
-  "surfaceHash": "c5172e241bf8",
+  "surfaceHash": "e9c5359fafd1",
   "walkthroughs": [],
   "videos": [],
   "motion": {

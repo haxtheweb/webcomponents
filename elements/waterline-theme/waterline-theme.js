@@ -9,6 +9,7 @@ import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXC
 import { HAXCMSOperationButtons } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSOperationButtons.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
+import { DesignSystemManager } from "@haxtheweb/d-d-d/lib/DesignSystemManager.js";
 import { loadFontFamily } from "@haxtheweb/d-d-d/lib/fonts.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
@@ -49,9 +50,16 @@ class WaterlineTheme extends HAXCMSOperationButtons(
     return "waterline-theme";
   }
 
+  /** colors, type and shape are read from --ddd-* tokens */
+  static get acceptsDesignSystems() {
+    return true;
+  }
+
   static get properties() {
     return {
       ...super.properties,
+      /** a design system other than DDD sets the typeface */
+      systemType: { type: Boolean, reflect: true, attribute: "system-type" },
       /** the palette it starts on; a site's own choice replaces it */
       dataPalette: { type: Number, reflect: true, attribute: "data-palette" },
       _items: { state: true },
@@ -85,6 +93,11 @@ class WaterlineTheme extends HAXCMSOperationButtons(
     });
     this.dataPalette = 11;
     this.HAXCMSThemeSettings.autoScroll = true;
+    this.__systemChanged = () => {
+      const { active } = DesignSystemManager;
+      this.systemType = !!active && active !== "ddd";
+    };
+    this.__systemChanged();
     this._items = [];
     this._active = null;
     this._siteTitle = "";
@@ -131,11 +144,6 @@ class WaterlineTheme extends HAXCMSOperationButtons(
       css`
         :host {
           color-scheme: light dark;
-          --ddd-font-primary: "Mona Sans", sans-serif;
-          --ddd-font-secondary: "Mona Sans", sans-serif;
-          --ddd-font-navigation: "Mona Sans", sans-serif;
-          --ddd-font-heading: "Mona Sans", sans-serif;
-          --waterline-font: "Mona Sans", sans-serif;
           --haxcms-theme-content-min-height: 0px;
           --haxcms-theme-content-min-height-mobile: 0px;
           --ddd-theme-measure: none;
@@ -145,10 +153,24 @@ class WaterlineTheme extends HAXCMSOperationButtons(
           overflow: clip;
           background-color: var(--waterline-bright);
           color: var(--waterline-deep);
-          font-family: var(--waterline-font);
+          font-family: var(--ddd-font-primary);
         }
         :host([hidden]) {
           display: none;
+        }
+        /* on DDD the theme is set in its own typeface; on any other design
+           system it takes that system's */
+        :host(:not([system-type])) {
+          --ddd-font-primary: "Mona Sans", sans-serif;
+          --ddd-font-secondary: "Mona Sans", sans-serif;
+          --ddd-font-navigation: "Mona Sans", sans-serif;
+          --ddd-font-heading: "Mona Sans", sans-serif;
+        }
+        :host([system-type]) {
+          --waterline-system-font: var(
+            --ddd-font-heading,
+            var(--ddd-font-navigation)
+          );
         }
         /* logged in, the HAXcms top bar is fixed over the page */
         :host([is-logged-in]) {
@@ -223,6 +245,7 @@ class WaterlineTheme extends HAXCMSOperationButtons(
           overflow-clip-margin: 160px;
         }
         .brand .name {
+          font-family: var(--waterline-font);
           font-size: 20px;
           font-weight: 800;
           line-height: 1.1;
@@ -334,7 +357,7 @@ class WaterlineTheme extends HAXCMSOperationButtons(
           margin: 0;
           padding: 0;
           color: inherit;
-          font-family: inherit;
+          font-family: var(--waterline-font);
           font-size: clamp(3rem, 11vw, 10rem);
           font-weight: 800;
           line-height: 0.92;
@@ -386,7 +409,7 @@ class WaterlineTheme extends HAXCMSOperationButtons(
           padding-block: clamp(48px, 8vw, 120px);
         }
         ::slotted(*) {
-          font-family: var(--waterline-font);
+          font-family: var(--ddd-font-primary);
         }
         ::slotted(p),
         ::slotted(ul),
@@ -408,7 +431,7 @@ class WaterlineTheme extends HAXCMSOperationButtons(
         .section h2 {
           margin-block: 0 var(--ddd-spacing-6);
           color: inherit;
-          font-family: inherit;
+          font-family: var(--waterline-font);
           font-size: clamp(1.4rem, 2.4vw, 2rem);
           font-weight: 800;
         }
@@ -416,6 +439,7 @@ class WaterlineTheme extends HAXCMSOperationButtons(
           flex-direction: column;
         }
         .section nav a:any-link {
+          font-family: var(--waterline-font);
           padding: var(--ddd-spacing-4) 0;
           border-top: 2px solid currentColor;
           border-radius: 0;
@@ -442,6 +466,7 @@ class WaterlineTheme extends HAXCMSOperationButtons(
           margin-inline: auto;
         }
         footer .name {
+          font-family: var(--waterline-font);
           display: block;
           font-size: clamp(3rem, 13vw, 12rem);
           font-weight: 800;
@@ -498,6 +523,11 @@ class WaterlineTheme extends HAXCMSOperationButtons(
 
   connectedCallback() {
     super.connectedCallback();
+    this.__systemChanged();
+    globalThis.addEventListener(
+      "design-system-active-changed",
+      this.__systemChanged,
+    );
     this.__waterlineDisposers.push(
       autorun(() => {
         this._readOutline();
@@ -512,6 +542,10 @@ class WaterlineTheme extends HAXCMSOperationButtons(
     );
   }
   disconnectedCallback() {
+    globalThis.removeEventListener(
+      "design-system-active-changed",
+      this.__systemChanged,
+    );
     this.__waterlineDisposers.forEach((dispose) => dispose());
     this.__waterlineDisposers = [];
     if (this.__sizeWatcher) {
