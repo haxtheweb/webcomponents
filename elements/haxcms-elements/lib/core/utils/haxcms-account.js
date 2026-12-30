@@ -167,3 +167,25 @@ export async function removePasskey(id) {
     send("DELETE", `user/passkeys/${encodeURIComponent(id)}`, undefined, nonce),
   );
 }
+
+/** The account's email address: { email, pending, mailReady }. */
+export async function accountEmail() {
+  return send("GET", "user/email");
+}
+
+/** Send a code to a new address; it counts once confirmEmail has the code. */
+export async function setEmail(email) {
+  return withReauthentication((nonce) =>
+    send("POST", "user/email", { email }, nonce),
+  );
+}
+
+export async function confirmEmail(code) {
+  return send("POST", "user/email/verify", { code });
+}
+
+export async function removeEmail() {
+  return withReauthentication((nonce) =>
+    send("DELETE", "user/email", undefined, nonce),
+  );
+}

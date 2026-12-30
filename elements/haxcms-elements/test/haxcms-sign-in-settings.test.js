@@ -39,6 +39,19 @@ const backend = (over = {}, keys = []) => {
         passwordMinLength: 12,
       }),
     listPasskeys: async () => ok({ passkeys: list }),
+    accountEmail: async () => ok({ email: "", pending: "", mailReady: true }),
+    setEmail: async (email) => {
+      asked.push(["setEmail", email]);
+      return ok({ email: "", pending: email, mailReady: true });
+    },
+    confirmEmail: async (code) => {
+      asked.push(["confirmEmail", code]);
+      return ok({ email: "me@x.test", pending: "", mailReady: true });
+    },
+    removeEmail: async () => {
+      asked.push(["removeEmail"]);
+      return ok({ email: "", pending: "", mailReady: true });
+    },
     changePassword: async (p) => {
       asked.push(["changePassword", p]);
       return ok();
@@ -158,6 +171,46 @@ describe("haxcms-sign-in-settings", () => {
     );
     expect($(el, "#new-password")).to.equal(null);
     expect(el.shadowRoot.textContent).to.contain("set where HAX is hosted");
+  });
+
+  it("confirms an email address with the code sent to it", async () => {
+    const account = backend();
+    const el = await make(account);
+    const said = saved(el);
+    expect($(el, "#email-code")).to.equal(null);
+    await type(el, "new-email", " me@x.test ");
+    press(el, "send-code");
+    await waitUntil(() => $(el, "#email-code"));
+    expect(el.shadowRoot.textContent).to.contain("code to me@x.test");
+    await expect(el).shadowDom.to.be.accessible();
+    await type(el, "email-code", "123456");
+    press(el, "confirm-email");
+    await waitUntil(() => said.length);
+    expect(account.asked).to.deep.equal([
+      ["setEmail", "me@x.test"],
+      ["confirmEmail", "123456"],
+    ]);
+    expect(el.shadowRoot.textContent).to.contain("links go to me@x.test");
+    press(el, "remove-email");
+    await waitUntil(() => said.length === 2);
+    expect(el.shadowRoot.textContent).to.not.contain("links go to");
+  });
+
+  it("says where email is set up, and leaves it out on an older backend", async () => {
+    const el = await make(
+      backend({
+        accountEmail: async () => ({
+          status: 200,
+          data: { email: "", pending: "", mailReady: false },
+        }),
+      }),
+    );
+    expect($(el, "#new-email")).to.equal(null);
+    expect(el.shadowRoot.textContent).to.contain("System Settings, Email");
+    const old = await make(
+      backend({ accountEmail: async () => ({ status: 404, data: {} }) }),
+    );
+    expect($(old, "#email-heading")).to.equal(null);
   });
 
   it("adds a passkey and shows it", async () => {

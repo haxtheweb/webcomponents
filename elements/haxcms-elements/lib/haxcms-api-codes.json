@@ -1,6 +1,6 @@
 {
   "$comment": "Shared HAXcms API message codes. Both backends add `code` and `params` next to the English `message` they already send; front ends and the CLI translate by code using locales/haxcms-api.<lang>.json and fall back to the English message. Source of truth: @haxtheweb/haxcms-elements/lib/haxcms-api-codes.json. Each `match` is a regular expression for the whole message, case-insensitive; named groups become params. Entries are tried in order. Messages on successful (2xx) responses only get a code when the entry has kind \"info\".",
-  "version": 5,
+  "version": 6,
   "codes": [
     {
       "code": "AUTH_RATE_LIMITED",
@@ -140,6 +140,57 @@
       "code": "ACCOUNT_STORE_FAILED",
       "en": "Sign-in settings could not be read or saved on the server.",
       "match": ["sign-in settings could not be read or saved"]
+    },
+    {
+      "code": "MAIL_NOT_SET_UP",
+      "en": "Email is not set up on this server yet.",
+      "match": ["mail is not set up"]
+    },
+    {
+      "code": "EMAIL_INVALID",
+      "en": "That is not an email address.",
+      "match": ["that is not an email address"]
+    },
+    {
+      "code": "MAIL_LIMIT",
+      "en": "Too many messages were sent. Try again in 15 minutes.",
+      "match": ["too many messages were sent. try again later"]
+    },
+    {
+      "code": "MAIL_AUTH",
+      "en": "The mail server refused the user name or password.",
+      "match": ["the mail server refused the user name or password"]
+    },
+    {
+      "code": "MAIL_TLS",
+      "en": "The mail server could not be reached over a secure connection. Check the port and security setting.",
+      "match": ["the mail server could not be reached over a secure connection"]
+    },
+    {
+      "code": "MAIL_REFUSED",
+      "en": "The mail server refused the message. Check the From address.",
+      "match": ["the mail server refused the message"]
+    },
+    {
+      "code": "MAIL_CONNECT",
+      "en": "The mail server could not be reached. Check the server and port.",
+      "match": ["the mail server could not be reached"]
+    },
+    {
+      "code": "EMAIL_CODE_INVALID",
+      "en": "That code is not correct or has expired.",
+      "match": ["that code is not correct or has expired"]
+    },
+    {
+      "code": "MAIL_SETTING_INVALID",
+      "en": "Check this mail setting: {field}.",
+      "match": ["the mail setting (?<field>[a-z0-9]+) is not right"]
+    },
+    {
+      "code": "SIGN_IN_LINK_ASKED",
+      "kind": "info",
+      "en": "If that account has a confirmed email address, a sign-in link is on its way.",
+      "match": ["if that account has an email address, a link is on its way"]
     },
     {
       "code": "SESSION_NONE",

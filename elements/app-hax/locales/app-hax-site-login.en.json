@@ -13,5 +13,8 @@
   "enterYourPassword": "Enter your password",
   "password": "Password",
   "togglePasswordDisplay": "Toggle password display",
-  "login": "Login"
+  "login": "Login",
+  "emailLink": "Email me a sign-in link",
+  "emailLinkSent": "If {username} has a confirmed email address, a sign-in link is on its way. Open it in this browser.",
+  "emailLinkFailed": "The link could not be asked for. Try again."
 }

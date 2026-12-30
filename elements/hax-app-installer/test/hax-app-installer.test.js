@@ -335,7 +335,7 @@ describe("HaxAppInstaller password criteria and strength", () => {
   });
 
   it("_computePasswordCriteria returns all true for strong password", () => {
-    const c = element._computePasswordCriteria("Abc123!@#");
+    const c = element._computePasswordCriteria("Abc123!@#xyz");
     expect(c.length).to.be.true;
     expect(c.uppercase).to.be.true;
     expect(c.lowercase).to.be.true;
@@ -367,10 +367,10 @@ describe("HaxAppInstaller password criteria and strength", () => {
     expect(s.labelKey).to.equal("weak");
   });
 
-  it("_computePasswordStrength returns fair (2) for all criteria met at 8 chars", () => {
-    const s = element._computePasswordStrength("Abc123!@");
-    expect(s.score).to.equal(2);
-    expect(s.labelKey).to.equal("fair");
+  it("11 characters are not enough, whatever they are", () => {
+    expect(element._computePasswordCriteria("Abc123!@#xy").length).to.be.false;
+    const s = element._computePasswordStrength("Abc123!@#xy");
+    expect(s.labelKey).to.equal("weak");
   });
 
   it("_computePasswordStrength returns good (3) for 12+ chars", () => {
@@ -410,8 +410,8 @@ describe("HaxAppInstaller password criteria and strength", () => {
   });
 
   it("_step3CanSubmit returns true when all criteria met and confirmed", () => {
-    element._passwordInput = "Abc123!@";
-    element._confirmPasswordInput = "Abc123!@";
+    element._passwordInput = "Abc123!@#xyz";
+    element._confirmPasswordInput = "Abc123!@#xyz";
     expect(element._step3CanSubmit()).to.be.true;
   });
 });

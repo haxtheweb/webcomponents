@@ -8,12 +8,14 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
+import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/rpg-character/rpg-character.js";
 import { loadAvatarCode } from "@haxtheweb/rpg-character/lib/rpg-character-avatar.js";
 import { autorun, toJS } from "mobx";
 import { store } from "./AppHaxStore.js";
+import { fetchAppHAXAccount } from "./app-hax-system-api-registry.js";
 export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
   // a convention I enjoy so you can change the tag name in 1 place
   static get tag() {
@@ -44,6 +46,10 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
       password: "Password",
       togglePasswordDisplay: "Toggle password display",
       login: "Login",
+      emailLink: "Email me a sign-in link",
+      emailLinkSent:
+        "If {username} has a confirmed email address, a sign-in link is on its way. Open it in this browser.",
+      emailLinkFailed: "The link could not be asked for. Try again.",
     };
     this.registerLocalization({
       context: this,
@@ -57,6 +63,9 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     this.i18nDefault("errorMSG", "enterUserName");
     this.hidePassword = true;
     this.hasPass = false;
+    this._linkAsked = false;
+    /** makes the request for a link; a stand-in in tests */
+    this.request = fetchAppHAXAccount;
   }
 
   // properties that you wish to use as data in HTML, CSS, and the updated life-cycle
@@ -68,6 +77,8 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
       errorMSG: { type: String },
       hidePassword: { type: Boolean },
       hasPass: { type: Boolean },
+      request: { attribute: false },
+      _linkAsked: { type: Boolean, state: true },
     };
   }
 
@@ -138,7 +149,8 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
         .form-group .hax-ui-input {
           padding-inline-end: 40px;
         }
-        .hax-ui-btn.primary {
+        .hax-ui-btn.primary,
+        .hax-ui-btn.email-link {
           justify-content: center;
           width: 100%;
           height: var(--hax-ui-field-height);
@@ -251,6 +263,33 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     this.username = "";
     this.hasPass = false;
     this.hidePassword = true;
+    this._linkAsked = false;
+  }
+
+  // only where the backend says a link can be sent (haxtheweb/issues#3335)
+  get _offersLink() {
+    const settings = toJS(store.appSettings) || globalThis.appSettings;
+    return !!(settings && settings.emailSignIn === true);
+  }
+
+  async _emailLink() {
+    if (this._linkAsked) {
+      return;
+    }
+    this._linkAsked = true;
+    store.appEl.playSound("click2");
+    const answer = await this.request("POST", "session/magic-link/request", {
+      username: this.username,
+    });
+    if (answer.status === 202) {
+      this.errorMSG = this.t.emailLinkSent.replace(
+        "{username}",
+        () => this.username,
+      );
+    } else {
+      this._linkAsked = false;
+      this.errorMSG = this.t.emailLinkFailed;
+    }
   }
 
   // "Not you?" goes away with the password step: focus goes back to the
@@ -475,7 +514,24 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
                 >
                   <simple-icon-lite icon="icons:input"></simple-icon-lite>
                   ${this.t.login}
-                </button>`
+                </button>
+                ${
+                  this._offersLink
+                    ? html`<button
+                        type="button"
+                        class="hax-ui-btn email-link"
+                        data-testid="app-hax-site-login-email-link"
+                        aria-disabled="${this._linkAsked ? "true" : "false"}"
+                        @click="${this._emailLink}"
+                      >
+                        <simple-icon-lite
+                          icon="${HaxUiAdminIcons.link}"
+                          aria-hidden="true"
+                        ></simple-icon-lite>
+                        ${this.t.emailLink}
+                      </button>`
+                    : ""
+                }`
         }
         <div class="external">
           <slot name="externalproviders"></slot>
