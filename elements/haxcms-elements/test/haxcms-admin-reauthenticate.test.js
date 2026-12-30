@@ -116,6 +116,106 @@ describe("haxcms-admin-reauthenticate", () => {
     expect(await answer).to.equal("nonce-2");
   });
 
+  it("asks for a passkey once the account has one", async () => {
+    const real = Object.getOwnPropertyDescriptor(
+      globalThis.navigator.credentials.constructor.prototype,
+      "get",
+    );
+    const fetched = globalThis.fetch;
+    const asked = [];
+    const assertionBytes = new Uint8Array([1, 2, 3]).buffer;
+    const answers = [null, true];
+    globalThis.navigator.credentials.get = async (o) => {
+      expect(o.publicKey.challenge).to.be.an.instanceof(Uint8Array);
+      if (!answers.shift()) {
+        throw new DOMException("closed", "NotAllowedError");
+      }
+      return {
+        rawId: assertionBytes,
+        response: {
+          clientDataJSON: assertionBytes,
+          authenticatorData: assertionBytes,
+          signature: assertionBytes,
+        },
+      };
+    };
+    try {
+      const answer = adminReauthenticate({
+        scope: "a.b",
+        assurance: async () => ({
+          status: 200,
+          data: { methods: ["passkey"] },
+        }),
+        check: async (scope, proof) => {
+          asked.push([scope, proof]);
+          return { status: 200, nonce: "n", retryAfter: 0 };
+        },
+      });
+      const el = await current();
+      el._passkeyAnswer = async () => {
+        const { answerPasskey } =
+          await import("../lib/core/utils/haxcms-account.js");
+        return answerPasskey({ challenge: "AQID", allowCredentials: [] });
+      };
+      const root = el.shadowRoot;
+      expect(root.querySelector("#password")).to.equal(null);
+      const ok = root.querySelector(".ok");
+      expect(ok.textContent.trim()).to.equal("Use passkey");
+      expect(root.activeElement).to.equal(ok);
+      expect(ok.disabled).to.be.false;
+      await expect(el).shadowDom.to.be.accessible();
+      ok.click();
+      await waitUntil(() => root.querySelector(".problem"));
+      expect(asked.length).to.equal(0);
+      root.querySelector(".ok").click();
+      expect(await answer).to.equal("n");
+      expect(asked[0][0]).to.equal("a.b");
+      expect(asked[0][1].assertion.id).to.equal("AQID");
+    } finally {
+      delete globalThis.navigator.credentials.get;
+      if (real) {
+        Object.defineProperty(
+          globalThis.navigator.credentials.constructor.prototype,
+          "get",
+          real,
+        );
+      }
+      globalThis.fetch = fetched;
+    }
+  });
+
+  it("does not ask someone who just came in with a one-time link", async () => {
+    const asked = [];
+    const nonce = await adminReauthenticate({
+      scope: "a.b",
+      assurance: async () => ({
+        status: 200,
+        data: { methods: ["recovery", "password"] },
+      }),
+      check: async (scope, proof) => {
+        asked.push(proof);
+        return { status: 200, nonce: "n", retryAfter: 0 };
+      },
+    });
+    expect(nonce).to.equal("n");
+    expect(asked).to.deep.equal([{ recovery: true }]);
+  });
+
+  it("says how to get back in when no passkey works here", async () => {
+    const answer = adminReauthenticate({
+      scope: "a.b",
+      assurance: async () => ({ status: 200, data: { methods: [] } }),
+    });
+    const el = await current();
+    expect(el.shadowRoot.querySelector("#message").textContent).to.contain(
+      "one-time link",
+    );
+    expect(el.shadowRoot.querySelector(".ok")).to.equal(null);
+    await expect(el).shadowDom.to.be.accessible();
+    el.shadowRoot.querySelector(".cancel").click();
+    expect(await answer).to.equal(null);
+  });
+
   it("passes the accessibility audit, asking and after a wrong password", async () => {
     const answer = adminReauthenticate({
       scope: "custom-code.save",

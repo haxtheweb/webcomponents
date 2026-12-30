@@ -17,6 +17,7 @@ import { encodeCharacter } from "@haxtheweb/rpg-character/lib/rpg-character-code
 const SAVED = encodeCharacter({ base: 1, hair: 3, hat: 2 });
 
 const DRAWN = {
+  signin: "haxcms-sign-in-settings",
   character: "rpg-character-builder",
   privacy: "privacy-choices",
   language: "haxcms-language-picker",
@@ -43,9 +44,53 @@ describe("haxcms-my-settings", () => {
     expect(customElements.get("haxcms-browser-settings")).to.exist;
   });
 
+  it("has Sign-in only when the backend keeps the account", async () => {
+    const labels = (el) =>
+      [...el.shadowRoot.querySelectorAll(".hax-ui-seg button")].map((b) =>
+        b.textContent.trim(),
+      );
+    const make = async (assurance, name = "ada") => {
+      const el = document.createElement("haxcms-my-settings");
+      el.assurance = assurance;
+      el.userName = name;
+      el.view = "saved";
+      document.body.appendChild(el);
+      await el.updateComplete;
+      return el;
+    };
+    let asked = 0;
+    // HAXiam, no sign-in, an older backend
+    const none = await make(async () => {
+      asked += 1;
+      return { status: 404, data: {} };
+    });
+    await waitUntil(() => asked === 1);
+    await none.updateComplete;
+    expect(labels(none)).to.not.include("Sign-in");
+    none.remove();
+    const nobody = await make(async () => {
+      asked += 1;
+      return { status: 200, data: {} };
+    }, "");
+    expect(asked).to.equal(1);
+    expect(labels(nobody)).to.not.include("Sign-in");
+    nobody.remove();
+    const some = await make(async () => ({
+      status: 200,
+      data: { methods: ["password"], passwordChangeable: true },
+    }));
+    await waitUntil(() => labels(some).includes("Sign-in"));
+    expect(labels(some)[1]).to.equal("Sign-in");
+    some.shadowRoot.querySelector("#show-signin").click();
+    await some.updateComplete;
+    expect(shown(some).querySelector("haxcms-sign-in-settings")).to.exist;
+    some.remove();
+  });
+
   it("opens on the person's character: Character, Privacy, Language, Saved on this browser", async () => {
     expect(MY_SETTINGS_VIEWS).to.deep.equal([
       "character",
+      "signin",
       "privacy",
       "language",
       "saved",
@@ -326,6 +371,10 @@ describe("haxcms-my-settings", () => {
           html`<haxcms-my-settings
             user-name="ada"
             view="${view}"
+            .assurance="${async () => ({
+              status: 200,
+              data: { methods: ["password"], passwordChangeable: true },
+            })}"
           ></haxcms-my-settings>`,
         );
         await waitUntil(

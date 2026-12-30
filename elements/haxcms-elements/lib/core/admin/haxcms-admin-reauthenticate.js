@@ -14,6 +14,12 @@ import {
   dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import { reauthenticateSession } from "../utils/haxcms-reauthentication.js";
+import {
+  accountAssurance,
+  answerPasskey,
+  passkeyChallenge,
+  passkeysSupported,
+} from "../utils/haxcms-account.js";
 
 // the longest the Continue button stays off after "too many tries"
 const MAX_WAIT_SECONDS = 900;
@@ -21,7 +27,7 @@ const MAX_WAIT_SECONDS = 900;
 /**
  * `haxcms-admin-reauthenticate`
  * The fresh sign-in check (haxtheweb/issues#3505): asks the signed-in person
- * for their password before a change the backend will not make without one,
+ * to prove it is them before a change the backend will not make otherwise,
  * and resolves with the nonce the backend gives for it. Drawn in the HAX UI
  * dialog frame on a native modal `<dialog>`, so it sits above any open
  * admin dialog, keeps focus inside, and Escape cancels.
@@ -33,6 +39,11 @@ const MAX_WAIT_SECONDS = 900;
  * It resolves with the nonce, or null when cancelled. The password lives in
  * the field only until it is sent: it is cleared after every try and when
  * the dialog closes, and is never handed to the caller.
+ *
+ * What it asks for is what the backend says the account can give: its
+ * password, or its passkey once it has one. Someone who just signed in with
+ * a one-time link is not asked at all. With a passkey that can't be used
+ * here, it says how to get back in.
  *
  * @element haxcms-admin-reauthenticate
  */
@@ -49,6 +60,14 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
       title: "Confirm it's you",
       message:
         "Enter your password to continue. HAX asks again before a change like this one.",
+      passkeyMessage:
+        "Use your passkey to continue. HAX asks again before a change like this one.",
+      usePasskey: "Use passkey",
+      passkeyElsewhere:
+        "Not on a device with your passkey? Sign in with a one-time link to get back in.",
+      passkeyMissing:
+        "This account confirms with a passkey, and none of them can be used here. Sign in with a one-time link to get back in.",
+      passkeyFailed: "That passkey was not used. Try again.",
       password: "Password",
       continue: "Continue",
       cancel: "Cancel",
@@ -72,6 +91,9 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
     this.value = "";
     /** proves the password: (scope, password) => { status, nonce, retryAfter } */
     this.check = reauthenticateSession;
+    /** what proof the account can give: () => { status, data: { methods } } */
+    this.assurance = accountAssurance;
+    this._method = "password";
     this._problem = "";
     this._checking = false;
     this._closed = false;
@@ -87,6 +109,9 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
       /** the password field's value */
       value: { type: String },
       check: { attribute: false },
+      assurance: { attribute: false },
+      /** what is asked for: password, passkey, or none that works here */
+      _method: { state: true },
       _problem: { state: true },
       _checking: { state: true },
       _closed: { state: true },
@@ -177,16 +202,66 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
   ask() {
     return new Promise((resolve) => {
       this._resolve = resolve;
-      this.updateComplete.then(() => {
-        const dialog = this.shadowRoot.querySelector("dialog");
-        if (!dialog || typeof dialog.showModal !== "function") {
-          this._finish("");
-          return;
-        }
-        dialog.showModal();
-        this._focusField();
-      });
+      this._start();
     });
+  }
+
+  async _start() {
+    const methods = await this._methods();
+    if (methods.includes("recovery")) {
+      const answer = await this._try({ recovery: true });
+      if (answer.status === 200 && answer.nonce) {
+        this._finish(answer.nonce);
+        return;
+      }
+    }
+    if (methods.includes("password")) {
+      this._method = "password";
+    } else if (methods.includes("passkey") && passkeysSupported()) {
+      this._method = "passkey";
+    } else {
+      this._method = "none";
+      this._closed = true;
+    }
+    await this.updateComplete;
+    const dialog = this.shadowRoot.querySelector("dialog");
+    if (!this._resolve || !dialog || typeof dialog.showModal !== "function") {
+      this._finish("");
+      return;
+    }
+    dialog.showModal();
+    this._focusField();
+  }
+
+  // a backend from before passkeys, or one that can't say, asks for the
+  // password, and then says itself what is wrong with that
+  async _methods() {
+    let answer = null;
+    try {
+      answer = this.assurance ? await this.assurance() : null;
+    } catch {
+      answer = null;
+    }
+    return answer &&
+      answer.status === 200 &&
+      answer.data &&
+      Array.isArray(answer.data.methods)
+      ? answer.data.methods
+      : ["password"];
+  }
+
+  async _try(proof) {
+    try {
+      return (await this.check(this.scope, proof)) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  // the browser's own passkey prompt, or null when it was closed
+  async _passkeyAnswer() {
+    const options = await passkeyChallenge(this.scope);
+    return options.status === 200 ? answerPasskey(options.data) : null;
   }
 
   disconnectedCallback() {
@@ -203,7 +278,10 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
   }
 
   _focusField() {
-    const input = this._input();
+    const input =
+      this._input() ||
+      this.shadowRoot.querySelector(".ok") ||
+      this.shadowRoot.querySelector(".cancel");
     if (input && typeof input.focus === "function") {
       input.focus();
     }
@@ -211,7 +289,10 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
 
   _canCheck() {
     return (
-      !this._checking && !this._closed && !this._waiting && this.value !== ""
+      !this._checking &&
+      !this._closed &&
+      !this._waiting &&
+      (this._method === "passkey" || this.value !== "")
     );
   }
 
@@ -254,18 +335,18 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
     this._checking = true;
     this._problem = "";
     let answer = null;
-    try {
-      answer = await this.check(this.scope, password);
-    } catch {
-      answer = null;
+    if (this._method === "passkey") {
+      const assertion = await this._passkeyAnswer();
+      answer = assertion ? await this._try({ assertion }) : { status: 401 };
+    } else {
+      answer = await this._try(password);
     }
     this._checking = false;
     // cancelled while the check was out: nothing is waiting for it
     if (!this._resolve) {
       return;
     }
-    const status =
-      answer && typeof answer.status === "number" ? answer.status : 0;
+    const status = typeof answer.status === "number" ? answer.status : 0;
     if (
       status === 200 &&
       typeof answer.nonce === "string" &&
@@ -277,7 +358,8 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
     // every miss clears the field, so a wrong password is typed again
     this.value = "";
     if (status === 401) {
-      this._problem = this.t.wrong;
+      this._problem =
+        this._method === "passkey" ? this.t.passkeyFailed : this.t.wrong;
     } else if (status === 429) {
       // the backend says when the next try can be made: off until then
       this._problem = this.t.wait;
@@ -360,7 +442,15 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
           </button>
         </div>
         <form method="dialog" @submit="${this._confirm}">
-          <p id="message">${this.t.message}</p>
+          <p id="message">
+            ${
+              this._method === "none"
+                ? this.t.passkeyMissing
+                : this._method === "passkey"
+                  ? this.t.passkeyMessage
+                  : this.t.message
+            }
+          </p>
           ${
             this._problem
               ? html`<p class="problem" id="problem" role="alert">
@@ -373,7 +463,7 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
               : nothing
           }
           ${
-            this._closed
+            this._closed || this._method === "passkey"
               ? nothing
               : html`<simple-fields-field
                   id="password"
@@ -388,6 +478,11 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
                   @value-changed="${this._onInput}"
                   @keydown="${this._onFieldKeydown}"
                 ></simple-fields-field>`
+          }
+          ${
+            this._method === "passkey" && !this._closed
+              ? html`<p>${this.t.passkeyElsewhere}</p>`
+              : nothing
           }
           <div class="acts">
             <button
@@ -412,10 +507,20 @@ export class HAXCMSAdminReauthenticate extends I18NMixin(LitElement) {
                     ?disabled="${!this._canCheck()}"
                   >
                     <simple-icon-lite
-                      icon="${HaxUiAdminIcons.unlock}"
+                      icon="${
+                        this._method === "passkey"
+                          ? HaxUiAdminIcons.key
+                          : HaxUiAdminIcons.unlock
+                      }"
                       aria-hidden="true"
                     ></simple-icon-lite>
-                    ${this._checking ? this.t.checking : this.t.continue}
+                    ${
+                      this._checking
+                        ? this.t.checking
+                        : this._method === "passkey"
+                          ? this.t.usePasskey
+                          : this.t.continue
+                    }
                   </button>`
             }
           </div>
@@ -431,9 +536,10 @@ globalThis.customElements.define(
 );
 
 /**
- * Ask the signed-in person to prove their password for a scope.
- * @param {Object} options { scope, check }: `scope` is what the backend's
- *   refusal named; `check` stands in for the request (tests)
+ * Ask the signed-in person to prove it is them for a scope.
+ * @param {Object} options { scope, check, assurance }: `scope` is what the
+ *   backend's refusal named; `check` and `assurance` stand in for the
+ *   requests (tests)
  * @returns {Promise<string|null>} the nonce to send in
  *   X-HAXCMS-Reauthentication, or null when cancelled
  */
@@ -443,6 +549,10 @@ export function adminReauthenticate(options) {
   el.scope = typeof opts.scope === "string" ? opts.scope : "";
   if (typeof opts.check === "function") {
     el.check = opts.check;
+    el.assurance = null;
+  }
+  if (typeof opts.assurance === "function") {
+    el.assurance = opts.assurance;
   }
   globalThis.document.body.appendChild(el);
   return el.ask();

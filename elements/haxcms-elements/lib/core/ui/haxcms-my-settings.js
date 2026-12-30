@@ -19,14 +19,23 @@ import {
   writePreference,
 } from "@haxtheweb/utils/lib/user-preferences.js";
 
-/** the views, in order; Character only shows for someone signed in */
-export const MY_SETTINGS_VIEWS = ["character", "privacy", "language", "saved"];
+/** the views, in order; Character and Sign-in only show for someone signed
+ * in, Sign-in only where the backend keeps the account itself */
+export const MY_SETTINGS_VIEWS = [
+  "character",
+  "signin",
+  "privacy",
+  "language",
+  "saved",
+];
 
 /**
  * `haxcms-my-settings`
  * My Settings: what HAX keeps about the person using it, in one place.
  * Character is their avatar (rpg-character-builder; Save stores it and
- * every menu toggle for them updates); Privacy holds their choices for
+ * every menu toggle for them updates); Sign-in is their password and
+ * passkeys (haxcms-sign-in-settings), there only when the backend says it
+ * keeps them: not on HAXiam, and not where HAX runs without sign-in; Privacy holds their choices for
  * third-party services (privacy-choices); Language is the one the workbench
  * is shown in, the browser's unless they pick one (`hax.language`; a site
  * keeps its own); Saved on this browser lists every
@@ -53,10 +62,15 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
     this.avatarCode = "";
     this._loaded = {};
     this._builder = null;
+    this._signIn = null;
+    this._signInAsked = false;
+    /** asks the backend about the account; a stand-in in tests */
+    this.assurance = null;
     this.t = {
       mySettings: "My Settings",
       views: "Show",
       character: "Character",
+      signIn: "Sign-in",
       privacy: "Privacy",
       language: "Language",
       workbenchLanguage: "Workbench language",
@@ -111,6 +125,9 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       avatarCode: { type: String, attribute: "avatar-code" },
       _loaded: { type: Object, state: true },
       _builder: { type: Object, state: true },
+      assurance: { attribute: false },
+      _signIn: { type: Object, state: true },
+      _signInAsked: { type: Boolean, state: true },
       _language: { type: String, state: true },
     };
   }
@@ -184,8 +201,12 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       super.willUpdate(changed);
     }
     if (
-      (changed.has("view") || changed.has("userName")) &&
-      !this.views.includes(this.view)
+      (changed.has("view") ||
+        changed.has("userName") ||
+        changed.has("_signInAsked")) &&
+      !this.views.includes(this.view) &&
+      // opened on Sign-in: wait for the backend to say there is one
+      !(this.view === "signin" && this.userName && !this._signInAsked)
     ) {
       this.view = this.views[0];
     }
@@ -193,6 +214,9 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
   updated(changed) {
     if (super.updated) {
       super.updated(changed);
+    }
+    if (changed.has("userName")) {
+      this._askSignIn();
     }
     if (changed.has("view")) {
       this.__viewLoading = this._load(this.view);
@@ -217,7 +241,34 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
   }
   /** the views this person has: Character needs someone signed in */
   get views() {
-    return MY_SETTINGS_VIEWS.filter((v) => v !== "character" || this.userName);
+    return MY_SETTINGS_VIEWS.filter((v) =>
+      v === "character"
+        ? this.userName
+        : v === "signin"
+          ? this.userName && this._signIn
+          : true,
+    );
+  }
+  // whether the backend keeps this account's password: any answer but yes
+  // leaves Sign-in out
+  async _askSignIn() {
+    const who = this.userName;
+    this._signInAsked = false;
+    let answer = null;
+    if (who) {
+      try {
+        const ask =
+          this.assurance ||
+          (await import("../utils/haxcms-account.js")).accountAssurance;
+        answer = await ask();
+      } catch {
+        answer = null;
+      }
+    }
+    if (who === this.userName) {
+      this._signIn = answer && answer.status === 200 ? answer.data : null;
+      this._signInAsked = true;
+    }
   }
   // each view's code loads the first time it is shown
   async _load(view) {
@@ -226,6 +277,8 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
     }
     if (view === "character") {
       await this._newBuilder();
+    } else if (view === "signin") {
+      await import("./haxcms-sign-in-settings.js");
     } else if (view === "privacy") {
       await import("@haxtheweb/privacy-choices/privacy-choices.js");
     } else if (view === "language") {
@@ -273,7 +326,7 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
    * happened in a toast, the same for every view
    * @param {string} [message] nothing for Cancel
    * @param {object} [options] keepOpen: say it, but leave My Settings open
-   *   (Withdraw all: the list shows the result; haxtheweb/issues#3542 I5)
+   *   (Withdraw all, a passkey added: the list shows the result; haxtheweb/issues#3542 I5)
    */
   _done(message, options = {}) {
     if (message) {
@@ -433,12 +486,14 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
   render() {
     const icons = {
       character: HaxUiAdminIcons.author,
+      signin: HaxUiAdminIcons.key,
       privacy: HaxUiAdminIcons.lock,
       language: HaxUiAdminIcons.language,
       saved: HaxUiAdminIcons.advanced,
     };
     const labels = {
       character: this.t.character,
+      signin: this.t.signIn,
       privacy: this.t.privacy,
       language: this.t.language,
       saved: this.t.savedOnThisBrowser,
@@ -530,6 +585,14 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
   _renderView(view) {
     if (view === "character") {
       return this._builder || "";
+    }
+    if (view === "signin") {
+      return html`<haxcms-sign-in-settings
+        ?in-dialog="${this.inDialog}"
+        .assurance="${this._signIn}"
+        @haxcms-sign-in-settings-saved="${(e) =>
+          this._done(e.detail.message, { keepOpen: !e.detail.close })}"
+      ></haxcms-sign-in-settings>`;
     }
     if (view === "privacy") {
       return html`<privacy-choices
