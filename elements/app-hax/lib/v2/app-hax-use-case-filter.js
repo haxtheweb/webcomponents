@@ -2917,7 +2917,10 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           skeletonsData.value &&
           skeletonsData.value.data &&
           Array.isArray(skeletonsData.value.data)
-            ? skeletonsData.value.data
+            ? // the list carries Kits turned off in System Settings, for the
+              // settings screen; they are not offered here
+              // (haxtheweb/issues#3596)
+              skeletonsData.value.data.filter((item) => item?.enabled !== false)
             : [];
 
         // Priority ordering: negative numbers float to the top.
@@ -3038,74 +3041,73 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
               ? themesData.value
               : {};
         const themeSource = this._normalizeThemeSource(themePayload);
-        const themeItemsAll = Object.entries(themeSource).map(
-          ([themeMachineName, theme]) => {
-            let tags = [];
-            if (Array.isArray(theme.category)) {
-              tags = theme.category.filter(
-                (c) => typeof c === "string" && c.trim() !== "",
-              );
-            } else if (
-              typeof theme.category === "string" &&
-              theme.category.trim() !== ""
-            ) {
-              tags = [theme.category.trim()];
-            }
-            if (tags.length === 0) tags = ["Blank"];
-
-            const isHidden = theme && theme.hidden ? true : false;
-            let isTerrible = theme && theme.terrible ? true : false;
-            // Fallback: infer terrible themes by machine name prefix if backend didn't supply flag
-            if (
-              !isTerrible &&
-              typeof themeMachineName === "string" &&
-              themeMachineName.indexOf("terrible") === 0
-            ) {
-              isTerrible = true;
-            }
-            const visible =
-              (!isHidden || this.showHidden) &&
-              (!isTerrible || this.showTerrible);
-            if (visible) {
-              tags.forEach((tag) => this.allFilters.add(tag));
-            }
-
-            // Simple icon array for blank themes
-            const icons = [
-              { icon: "icons:build", tooltip: this.t.customizable },
-            ];
-
-            // Resolve thumbnail path using import.meta.url navigation
-            let thumbnailPath = theme.thumbnail || "";
-            if (thumbnailPath && thumbnailPath.startsWith("@haxtheweb/")) {
-              // Navigate from current file to simulate node_modules structure and resolve path
-              // Current file: elements/app-hax/lib/v2/app-hax-use-case-filter.js
-              // Need to go up to webcomponents root, then navigate to the package
-              // In node_modules: @haxtheweb/package-name becomes ../../../@haxtheweb/package-name
-              const packagePath = "../../../../" + thumbnailPath;
-              thumbnailPath = new URL(packagePath, import.meta.url).href;
-            }
-
-            const themeElement =
-              theme && theme.element ? theme.element : themeMachineName;
-
-            return {
-              dataType: "blank",
-              machineName: themeMachineName,
-              themeElement: themeElement,
-              hidden: isHidden,
-              terrible: isTerrible,
-              useCaseTitle: theme.name || this.t.untitledTheme,
-              useCaseImage: thumbnailPath || "",
-              useCaseDescription:
-                theme.description || this.t.startWithBlankSiteUsingTheme,
-              useCaseIcon: icons,
-              useCaseTag: tags,
-              demoLink: `https://webcomponents.hax.cloud/elements/haxcms-elements/demo/index.html?theme=${themeMachineName}`,
-              originalData: theme,
-            };
-          },
+        const themesOffered = Object.entries(themeSource).filter(
+          ([, theme]) => theme?.enabled !== false,
         );
+        const themeItemsAll = themesOffered.map(([themeMachineName, theme]) => {
+          let tags = [];
+          if (Array.isArray(theme.category)) {
+            tags = theme.category.filter(
+              (c) => typeof c === "string" && c.trim() !== "",
+            );
+          } else if (
+            typeof theme.category === "string" &&
+            theme.category.trim() !== ""
+          ) {
+            tags = [theme.category.trim()];
+          }
+          if (tags.length === 0) tags = ["Blank"];
+
+          const isHidden = theme && theme.hidden ? true : false;
+          let isTerrible = theme && theme.terrible ? true : false;
+          // Fallback: infer terrible themes by machine name prefix if backend didn't supply flag
+          if (
+            !isTerrible &&
+            typeof themeMachineName === "string" &&
+            themeMachineName.indexOf("terrible") === 0
+          ) {
+            isTerrible = true;
+          }
+          const visible =
+            (!isHidden || this.showHidden) &&
+            (!isTerrible || this.showTerrible);
+          if (visible) {
+            tags.forEach((tag) => this.allFilters.add(tag));
+          }
+
+          // Simple icon array for blank themes
+          const icons = [{ icon: "icons:build", tooltip: this.t.customizable }];
+
+          // Resolve thumbnail path using import.meta.url navigation
+          let thumbnailPath = theme.thumbnail || "";
+          if (thumbnailPath && thumbnailPath.startsWith("@haxtheweb/")) {
+            // Navigate from current file to simulate node_modules structure and resolve path
+            // Current file: elements/app-hax/lib/v2/app-hax-use-case-filter.js
+            // Need to go up to webcomponents root, then navigate to the package
+            // In node_modules: @haxtheweb/package-name becomes ../../../@haxtheweb/package-name
+            const packagePath = "../../../../" + thumbnailPath;
+            thumbnailPath = new URL(packagePath, import.meta.url).href;
+          }
+
+          const themeElement =
+            theme && theme.element ? theme.element : themeMachineName;
+
+          return {
+            dataType: "blank",
+            machineName: themeMachineName,
+            themeElement: themeElement,
+            hidden: isHidden,
+            terrible: isTerrible,
+            useCaseTitle: theme.name || this.t.untitledTheme,
+            useCaseImage: thumbnailPath || "",
+            useCaseDescription:
+              theme.description || this.t.startWithBlankSiteUsingTheme,
+            useCaseIcon: icons,
+            useCaseTag: tags,
+            demoLink: `https://webcomponents.hax.cloud/elements/haxcms-elements/demo/index.html?theme=${themeMachineName}`,
+            originalData: theme,
+          };
+        });
 
         // Sort themes by priority so recommended themes float above legacy options.
         themeItemsAll.sort(_sortUseCasesByPriority);

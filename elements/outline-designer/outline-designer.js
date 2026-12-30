@@ -6402,6 +6402,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       newItem.contents = item.contents;
       // reference to what called for this to be created
       newItem.duplicate = item.id;
+      this._keepVisibility(item, newItem);
     } else {
       // the label the add buttons use, not the schema's "New item"
       newItem.title = this.t.newPage;
@@ -6435,6 +6436,20 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     }
   }
 
+  /**
+   * A copy of an unpublished page, or of one kept out of the menu, starts
+   * out the same way, so a draft never goes live by being duplicated
+   * (haxtheweb/issues#3596)
+   */
+  _keepVisibility(source, copy) {
+    if (source.metadata?.published === false) {
+      copy.metadata.published = false;
+    }
+    if (source.metadata?.hideInMenu === true) {
+      copy.metadata.hideInMenu = true;
+    }
+  }
+
   recurseCopyChildren(itemId, map, newItems) {
     // deep copy
     let children = this.items.filter((item) => item.parent == itemId);
@@ -6454,6 +6469,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       newItem.collapsed = child.collapsed;
       // store a reference to where this came from
       newItem.duplicate = children[i].id;
+      this._keepVisibility(child, newItem);
       // map old id to new one
       map[children[i].id] = newItem.id;
       newItems.push(newItem);

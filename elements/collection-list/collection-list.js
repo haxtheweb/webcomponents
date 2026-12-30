@@ -52,7 +52,7 @@ class CollectionList extends DDD {
         }
         .wrapper {
           display: grid;
-          grid-template-columns: repeat(1, 1fr);
+          grid-template-columns: repeat(1, minmax(0, 1fr));
           column-gap: 2vw;
           row-gap: 2vw;
           --cssIdealSize: 200px;
@@ -64,25 +64,25 @@ class CollectionList extends DDD {
 
         @container (min-width: 360px) {
           .wrapper {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
           }
         }
 
         @container (min-width: 768px) {
           .wrapper {
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
           }
         }
 
         @container (min-width: 1080px) {
           .wrapper {
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
           }
         }
 
         @container (min-width: 1440px) {
           .wrapper {
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(6, minmax(0, 1fr));
           }
         }
       `,

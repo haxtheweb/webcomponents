@@ -254,13 +254,19 @@ export class HAXCMSSignInSettings extends I18NMixin(DDDSuper(LitElement)) {
     if (super.firstUpdated) {
       super.firstUpdated(changed);
     }
-    this.__loading = this.refresh();
+    this.__loading = this.refresh(true);
   }
-  /** ask the backend again what this account has */
-  async refresh() {
-    const said = await this.account.accountAssurance();
-    if (said.status === 200) {
-      this.assurance = said.data;
+  /**
+   * Ask the backend again what this account has.
+   * @param {boolean} first My Settings has just asked and handed its answer
+   *   over, so the first time only asks what is still unknown
+   */
+  async refresh(first = false) {
+    if (!first || !this.assurance) {
+      const said = await this.account.accountAssurance();
+      if (said.status === 200) {
+        this.assurance = said.data;
+      }
     }
     const email = await this.account.accountEmail();
     this._email = email.status === 200 ? email.data : null;

@@ -458,6 +458,21 @@ describe("outline-designer item operations", () => {
     expect(added.parent).to.equal(null);
   });
 
+  it("a copy of an unpublished page stays unpublished", async () => {
+    const source = element.items.find((i) => i.id === "p1");
+    const child = element.items.find((i) => i.id === "c1");
+    source.metadata.published = false;
+    source.metadata.hideInMenu = true;
+    child.metadata.published = false;
+    element.itemOp(element.items.indexOf(source), "duplicate");
+    const copy = element.items.find((i) => i.duplicate === "p1");
+    const childCopy = element.items.find((i) => i.duplicate === "c1");
+    expect(copy.metadata.published).to.equal(false);
+    expect(copy.metadata.hideInMenu).to.equal(true);
+    expect(childCopy.metadata.published).to.equal(false);
+    expect(childCopy.metadata.hideInMenu).to.not.equal(true);
+  });
+
   it("duplicates an item including its whole subtree", async () => {
     const before = element.items.length;
     const p1Index = element.items.findIndex((i) => i.id === "p1");

@@ -782,6 +782,16 @@ describe("haxcms-site-store computed getters extended", () => {
     });
   });
 
+  // haxtheweb/issues#3596: the tags page was titled "displays/tags"
+  it("has a name to show for every internal route", () => {
+    for (const [route, config] of Object.entries(store.internalRoutes)) {
+      if (config.titleKey) {
+        expect(store.t[config.titleKey], route).to.be.a("string").and.not.be
+          .empty;
+      }
+    }
+  });
+
   describe("currentRouteSupportsHaxEditor", () => {
     it("returns true when active item is not an internal route", () => {
       store.activeId = "page-1";

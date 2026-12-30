@@ -158,6 +158,19 @@ describe("Save outline counts every page whose address changes", () => {
     expect(text).to.contain("4 pages get a new web address");
   });
 
+  // haxtheweb/issues#3596: redirects keep the old addresses working
+  it("says old addresses break only on a site that doesn't keep them", () => {
+    const moved = rows({ lesson: { parent: "start", modified: true } });
+    expect(dialog._formatMoveConsequences(moved)).to.contain(
+      "their old addresses will lead to them",
+    );
+    store.manifest = site();
+    store.manifest.metadata.site.settings.recordRedirects = false;
+    expect(dialog._formatMoveConsequences(moved)).to.contain(
+      "links to their old addresses will stop working",
+    );
+  });
+
   it("counts a renamed page and the pages under it", () => {
     const text = dialog._formatMoveConsequences(
       rows({ lesson: { title: "Lesson one", modified: true } }),

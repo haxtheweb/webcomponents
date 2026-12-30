@@ -600,7 +600,7 @@ class SiteSkeletonGenerator {
    * @param {string} filename - Download filename
    */
   static downloadSkeleton(skeleton, filename) {
-    const defaultFilename = `${skeleton.meta.name.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-skeleton.json`;
+    const defaultFilename = `${skeleton.meta.name.replace(/[^a-z0-9]/gi, "-").toLowerCase()}-kit.json`;
     const blob = this.generateDownloadableFile(skeleton);
     const url = URL.createObjectURL(blob);
 

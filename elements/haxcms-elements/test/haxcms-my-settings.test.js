@@ -335,10 +335,16 @@ describe("haxcms-my-settings", () => {
     );
     await el.updateComplete;
     expect(readPreference("hax.language")).to.equal("fr");
+    await el.updateComplete;
+    const said = () =>
+      el.shadowRoot.querySelector(".language [role=status]").textContent.trim();
+    expect(said()).to.equal("Saved: français.");
     expect(picker.value).to.equal("fr");
     back().click();
     await el.updateComplete;
     expect(readPreference("hax.language", "")).to.equal("");
+    await el.updateComplete;
+    expect(said()).to.equal(el.t.languageSavedBrowser);
     expect(picker.value).to.equal("");
     expect(back()).to.equal(null);
   });

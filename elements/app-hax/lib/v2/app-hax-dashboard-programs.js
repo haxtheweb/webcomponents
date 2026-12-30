@@ -9,6 +9,17 @@ import { isImportUrl } from "./app-hax-import-url-dialog.js";
 export { isImportUrl };
 
 /**
+ * "Import {title}", unless the importer's own title already starts that way
+ * ("Import from Moodle"), as the importer plugins' do
+ */
+export function importLabel(template, title) {
+  const name = String(title || "");
+  return /^import\b/i.test(name)
+    ? name + (template.endsWith("…") ? "…" : "")
+    : template.replace("{title}", () => name);
+}
+
+/**
  * Merlin programs that only exist on the HAX site dashboard (app-hax).
  * They run what the dashboard's cards and menus already do, so anything
  * you would scroll the page for can be reached from Merlin: making a site
@@ -185,7 +196,7 @@ export function defineImporterPrograms(host, SuperDaemonInstance, importers) {
     host.__definedImporters.add(key);
     if (item.importKind === "file") {
       SuperDaemonInstance.defineOption({
-        title: t.importType.replace("{title}", () => item.useCaseTitle),
+        title: importLabel(t.importType, item.useCaseTitle),
         icon: importerIcon(item),
         tags: ["Import", "file", item.importType].concat(
           Array.isArray(item.useCaseTag) ? item.useCaseTag : [],
@@ -204,7 +215,7 @@ export function defineImporterPrograms(host, SuperDaemonInstance, importers) {
       });
     } else if (item.importKind === "url") {
       SuperDaemonInstance.defineOption({
-        title: t.importTypeEllipsis.replace("{title}", () => item.useCaseTitle),
+        title: importLabel(t.importTypeEllipsis, item.useCaseTitle),
         icon: importerIcon(item),
         tags: ["Import", "url", item.importType].concat(
           Array.isArray(item.useCaseTag) ? item.useCaseTag : [],

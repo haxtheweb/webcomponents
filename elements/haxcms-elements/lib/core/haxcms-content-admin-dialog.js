@@ -196,6 +196,11 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       shownPages: "Showed {count} pages in the menu.",
       hiddenPages: "Hid {count} pages from the menu.",
       deletedPages: "Deleted {count} pages.",
+      publishedPage: "Published 1 page.",
+      unpublishedPage: "Unpublished 1 page.",
+      shownPage: "Showed 1 page in the menu.",
+      hiddenPage: "Hid 1 page from the menu.",
+      deletedPage: "Deleted 1 page.",
       skippedLocked: "Skipped locked: {list}.",
       batchStopped:
         "Stopped at “{title}”: its change did not come back from the server. Pages after it were not changed.",
@@ -1708,7 +1713,13 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           bubbles: true,
           composed: true,
           cancelable: true,
-          detail: { id: id, operation: "setPublished", published: false },
+          // part of making the page, so no message of its own
+          detail: {
+            id: id,
+            operation: "setPublished",
+            published: false,
+            quiet: true,
+          },
         }),
       );
       await this._waitFor(() => {
@@ -1820,7 +1831,7 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         value: true,
         current: (row) => row.published,
         progress: this.t.publishing,
-        done: this.t.publishedPages,
+        done: "publishedPages",
       },
       unpublish: {
         field: "published",
@@ -1828,7 +1839,7 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         value: false,
         current: (row) => row.published,
         progress: this.t.unpublishing,
-        done: this.t.unpublishedPages,
+        done: "unpublishedPages",
       },
       show: {
         field: "hideInMenu",
@@ -1836,7 +1847,7 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         value: false,
         current: (row) => !row.visible,
         progress: this.t.showing,
-        done: this.t.shownPages,
+        done: "shownPages",
       },
       hide: {
         field: "hideInMenu",
@@ -1844,7 +1855,7 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         value: true,
         current: (row) => !row.visible,
         progress: this.t.hiding,
-        done: this.t.hiddenPages,
+        done: "hiddenPages",
       },
     }[action];
     const { open, locked } = this._batchRows();
@@ -1868,7 +1879,8 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         done: i + 1,
         count: todo.length,
       });
-      const detail = { id: row.id, operation: plan.operation };
+      // quiet: the batch says once what it did, not each page as well
+      const detail = { id: row.id, operation: plan.operation, quiet: true };
       detail[plan.field] = plan.value;
       globalThis.dispatchEvent(
         new CustomEvent("haxcms-save-node-details", {
@@ -1902,7 +1914,7 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   async _runDeleteBatch() {
     const { open, locked } = this._batchRows();
     if (open.length === 0) {
-      this._finishBatch(this.t.deletedPages, 0, locked, null);
+      this._finishBatch("deletedPages", 0, locked, null);
       return;
     }
     const message =
@@ -1944,12 +1956,14 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       done++;
     }
     this._busyText = "";
-    this._finishBatch(this.t.deletedPages, done, locked, stoppedAt);
+    this._finishBatch("deletedPages", done, locked, stoppedAt);
   }
 
   /** one toast for a batch: what changed, what was skipped, where it stopped */
-  _finishBatch(doneText, count, locked, stoppedAt) {
-    const parts = [this._fill(doneText, { count })];
+  _finishBatch(done, count, locked, stoppedAt) {
+    // publishedPages has a publishedPage beside it, and so on
+    const text = this.t[count === 1 ? done.replace(/s$/, "") : done];
+    const parts = [this._fill(text, { count })];
     if (locked.length) {
       parts.push(
         this._fill(this.t.skippedLocked, {

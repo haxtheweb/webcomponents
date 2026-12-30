@@ -8,6 +8,8 @@
   "save": "Save",
   "cancel": "Cancel",
   "characterSaved": "Character saved.",
+  "languageSaved": "Saved: {language}.",
+  "languageSavedBrowser": "Saved: follows this browser.",
   "withdrawConfirm": "Withdraw all privacy choices?",
   "withdrawDetail": "Every service goes back to asking first: videos, maps and other embeds ask again before they load.",
   "withdrawAll": "Withdraw all choices",

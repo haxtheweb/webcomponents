@@ -413,6 +413,60 @@ describe("haxcms-system-extend: Configure and plugin pages", () => {
     expect([...page._selected]).to.deep.equal([3]);
   });
 
+  // haxtheweb/issues#3596: the list was shown as its raw JSON
+  it("edits a list setting row by row", async () => {
+    const { page } = await openPage("log");
+    page._form = {
+      values: { reasons: [{ id: "unclear", label: "Unclear" }] },
+      fields: [
+        {
+          property: "reasons",
+          title: "Reasons",
+          inputMethod: "array",
+          properties: [
+            { property: "id", title: "Id", inputMethod: "textfield" },
+            { property: "label", title: "Label", inputMethod: "textfield" },
+          ],
+        },
+      ],
+    };
+    page._values = { ...page._form.values };
+    page._formState = "ready";
+    await page.updateComplete;
+    const list = page.shadowRoot.querySelector("fieldset.list");
+    const rows = () => [...list.querySelectorAll(".row")];
+    expect(list.textContent).to.not.contain("{");
+    expect(rows().length).to.equal(1);
+    // drawing the fields changes nothing
+    expect(page._changes()).to.deep.equal({});
+    list.querySelector("#setting-reasons-add").click();
+    await page.updateComplete;
+    const typed = (row, i, value) =>
+      row
+        .querySelectorAll("simple-fields-field")
+        [i].dispatchEvent(
+          new CustomEvent("value-changed", { detail: { value } }),
+        );
+    typed(rows()[1], 0, "old");
+    typed(rows()[1], 1, "Out of date");
+    expect(page._changes()).to.deep.equal({
+      reasons: [
+        { id: "unclear", label: "Unclear" },
+        { id: "old", label: "Out of date" },
+      ],
+    });
+    // the save button's colour fades in as it becomes usable
+    await page.updateComplete;
+    const save = page.shadowRoot.querySelector("button[type=submit]");
+    await Promise.all(save.getAnimations().map((a) => a.finished));
+    await expect(page).shadowDom.to.be.accessible();
+    rows()[0].querySelector("button").click();
+    await page.updateComplete;
+    expect(page._values.reasons).to.deep.equal([
+      { id: "old", label: "Out of date" },
+    ]);
+  });
+
   it("never shows a secret, and sends one only when typed", async () => {
     const { page, calls } = await openPage("mailer");
     const secret = page.shadowRoot.querySelector("#setting-password");
@@ -1080,6 +1134,192 @@ describe("haxcms-system-plugin-page: comparing (haxtheweb/issues#1210)", () => {
   it("is accessible, open and closed", async () => {
     await openPicker();
     await openCompare();
+    await expect(page).to.be.accessible();
+  });
+});
+
+describe("haxcms-system-plugin-page: a form on a plugin's screen (haxtheweb/issues#3596)", () => {
+  let terms;
+  let sent;
+  let refuse;
+
+  const formScreen = (query = {}) => {
+    const editing = terms.find((t) => t.uuid === query.edit);
+    return {
+      title: "Glossary",
+      query: editing ? { edit: editing.uuid } : {},
+      blocks: [
+        {
+          type: "form",
+          id: editing ? "edit" : "add",
+          title: editing ? `Edit ${editing.term}` : "Add a term",
+          fields: [
+            {
+              property: "term",
+              title: "Term",
+              inputMethod: "textfield",
+              required: true,
+            },
+            {
+              property: "definition",
+              title: "Definition",
+              inputMethod: "textarea",
+            },
+          ],
+          values: editing || {},
+          body: editing ? { uuid: editing.uuid } : {},
+          operation: "glossarySave",
+          label: editing ? "Save term" : "Add term",
+          ...(editing ? { param: "edit" } : {}),
+        },
+        {
+          type: "table",
+          caption: "Terms",
+          columns: [{ key: "term", label: "Term" }],
+          rows: terms,
+          rowKey: "uuid",
+          rowAction: { label: "Edit", param: "edit" },
+        },
+      ],
+    };
+  };
+
+  async function openForm() {
+    terms = [
+      { uuid: "a", term: "API", definition: "One" },
+      { uuid: "b", term: "CSS", definition: "Two" },
+    ];
+    sent = [];
+    refuse = "";
+    globalThis.AppHaxAPI = {
+      instance: {
+        async makeCall() {
+          return {};
+        },
+        async callPluginOperation(plugin, operation, options) {
+          if (operation === "glossaryScreen") {
+            return { status: 200, data: formScreen(options.query) };
+          }
+          sent.push([operation, options.body]);
+          return refuse
+            ? { status: 409, data: { error: refuse } }
+            : { status: 200, data: { message: "Saved it" } };
+        },
+      },
+    };
+    const page = await fixture(
+      html`<haxcms-system-plugin-page
+        scope="site"
+        .plugin="${{
+          id: "glossary",
+          title: "Glossary",
+          status: "active",
+          enabled: true,
+          enableScopes: ["site"],
+          admin: {
+            panel: { title: "Glossary" },
+            screen: { operation: "glossaryScreen" },
+          },
+        }}"
+      ></haxcms-system-plugin-page>`,
+    );
+    await waitUntil(() => page._screenState === "ready");
+    await page.updateComplete;
+    return page;
+  }
+  const form = (page) => page.shadowRoot.querySelector("form.record");
+  const field = (page, name) =>
+    form(page).querySelector(`[data-property="${name}"]`);
+  const type = async (page, name, value) => {
+    field(page, name).dispatchEvent(
+      new CustomEvent("value-changed", { detail: { value } }),
+    );
+    await page.updateComplete;
+  };
+  const send = (page) =>
+    form(page).dispatchEvent(new Event("submit", { cancelable: true }));
+  const message = (page) => {
+    const p = page.shadowRoot.querySelector(".hax-ui-message:not([hidden])");
+    return p ? p.textContent.trim() : "";
+  };
+
+  afterEach(() => {
+    delete globalThis.AppHaxAPI;
+  });
+
+  it("sends the fields to the operation and starts over", async () => {
+    const page = await openForm();
+    expect(form(page).textContent).to.include("Add a term");
+    expect(form(page).querySelector("button simple-icon-lite")).to.exist;
+    await type(page, "term", "HTML");
+    await type(page, "definition", "Pages");
+    expect(page.__unsaved, "leaving asks first").to.be.true;
+    send(page);
+    await waitUntil(() => message(page) === "Saved it");
+    expect(sent).to.deep.equal([
+      ["glossarySave", { term: "HTML", definition: "Pages" }],
+    ]);
+    await waitUntil(() => page._screenState === "ready");
+    await page.updateComplete;
+    expect(field(page, "term").value).to.equal("");
+    expect(page.__unsaved).to.be.false;
+  });
+
+  it("asks for a required field and sends nothing", async () => {
+    const page = await openForm();
+    await type(page, "term", "  ");
+    send(page);
+    await page.updateComplete;
+    expect(sent).to.deep.equal([]);
+    expect(message(page)).to.equal("Term is needed.");
+  });
+
+  it("keeps what was typed when the plugin refuses it", async () => {
+    const page = await openForm();
+    refuse = '"api" is already in the glossary';
+    await type(page, "term", "api");
+    send(page);
+    await waitUntil(() => message(page) === refuse);
+    expect(field(page, "term").value).to.equal("api");
+  });
+
+  it("opens a row in the form, sends its id, and never mixes two rows' drafts", async () => {
+    const page = await openForm();
+    const edits = () => [
+      ...page.shadowRoot.querySelectorAll(
+        '[data-testid="haxcms-system-plugin-page-row-action"]',
+      ),
+    ];
+    edits()[0].click();
+    await waitUntil(() => form(page).textContent.includes("Edit API"));
+    expect(field(page, "definition").value).to.equal("One");
+    await type(page, "definition", "Changed");
+    edits()[1].click();
+    await waitUntil(() => form(page).textContent.includes("Edit CSS"));
+    expect(field(page, "definition").value).to.equal("Two");
+    send(page);
+    await waitUntil(() => sent.length === 1);
+    expect(sent[0][1]).to.deep.equal({
+      uuid: "b",
+      term: "CSS",
+      definition: "Two",
+    });
+    await waitUntil(() => form(page).textContent.includes("Add a term"));
+  });
+
+  it("Cancel goes back to an empty form", async () => {
+    const page = await openForm();
+    page.shadowRoot
+      .querySelector('[data-testid="haxcms-system-plugin-page-row-action"]')
+      .click();
+    await waitUntil(() => form(page).textContent.includes("Edit API"));
+    form(page).querySelector("button.ghost").click();
+    await waitUntil(() => form(page).textContent.includes("Add a term"));
+    expect(sent).to.deep.equal([]);
+  });
+
+  it("is accessible", async () => {
+    const page = await openForm();
     await expect(page).to.be.accessible();
   });
 });

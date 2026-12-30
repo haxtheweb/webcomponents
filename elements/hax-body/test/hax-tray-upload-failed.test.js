@@ -104,3 +104,52 @@ describe("hax-tray-upload image batch order", () => {
     expect(el.__imageBatch.map((i) => i.url)).to.deep.equal(["g1", "b", "g2"]);
   });
 });
+
+// haxtheweb/issues#3596: files dropped together went missing when an earlier
+// upload had left its go-ahead behind
+describe("hax-tray-upload files dropped together", () => {
+  const waiting = (name) => ({
+    name,
+    status: "Pending",
+    complete: false,
+    error: "",
+    abort: false,
+    xhr: null,
+    _file: new File(["x"], name, { type: "image/png" }),
+  });
+
+  it("the first file's answer keeps the ones still waiting", async () => {
+    const el = await fixture(html`<hax-tray-upload></hax-tray-upload>`);
+    const queue = el.shadowRoot.querySelector("#fileupload");
+    const one = { ...waiting("one.png"), complete: true };
+    const two = waiting("two.png");
+    const failed = { ...waiting("old.png"), error: "Upload failed" };
+    queue.files = [failed, one, two];
+    await el._fileUploadResponse({
+      detail: {
+        file: one._file,
+        xhr: {
+          status: 200,
+          response: JSON.stringify({
+            status: 200,
+            data: { file: { url: "files/one.png" } },
+          }),
+        },
+      },
+    });
+    expect(queue.files.map((f) => f.name)).to.deep.equal(["two.png"]);
+  });
+
+  it("a page drop starts without an earlier upload's go-ahead", async () => {
+    const el = await fixture(html`<hax-tray-upload></hax-tray-upload>`);
+    el.__allowUpload = true;
+    let allowed = null;
+    el.shadowRoot.querySelector("#fileupload").handleDrop = () => {
+      allowed = el.__allowUpload;
+    };
+    el._placeHolderFileDrop({
+      detail: { placeHolderElement: null, dataTransfer: { files: [] } },
+    });
+    expect(allowed).to.equal(false);
+  });
+});

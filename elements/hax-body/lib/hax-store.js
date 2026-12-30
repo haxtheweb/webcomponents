@@ -31,6 +31,7 @@ import {
   isSameOriginUploadedMarkup,
   iframeSandboxForSource,
   urlHostMatches,
+  sanitizeURLValue,
 } from "@haxtheweb/utils/lib/url.js";
 import {
   replaceLazyRun,
@@ -462,6 +463,11 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     if (type === "link") {
       linkOnMultiple = true;
     }
+    // a file that was just uploaded is called by its name, never by its path
+    // ("files/report.pdf"), in a link or anywhere else its title shows
+    if (file?.name && values && values.title === values.source) {
+      values = { ...values, title: file.name };
+    }
     // we want to simplify insert but if we get wildcard... do whatever
     let preferExclusive = true;
     if (type == "*") {
@@ -604,7 +610,17 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     if (haxElements.length > 0) {
       // if we ONLY have 1 thing or we say "make it a link if multiple"
       // special case for pasting into the page
-      if (haxElements.length === 1 || linkOnMultiple) {
+      if (
+        file &&
+        !linkOnMultiple &&
+        type !== "image" &&
+        type !== "gif" &&
+        this._fileImportersFor(file, values).length > 0
+      ) {
+        // one block shows it, and its contents can come in as well (a CSV
+        // as a table): still a question (haxtheweb/issues#3596)
+        this._askFileDropChoice(haxElements, values, file, context);
+      } else if (haxElements.length === 1 || linkOnMultiple) {
         if (
           haxElements.length === 1 &&
           typeof haxElements[0].tag !== typeof undefined
@@ -614,7 +630,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
               bubbles: true,
               cancelable: true,
               composed: true,
-              detail: haxElements[0],
+              detail: this._asFileLink(haxElements[0], file),
             }),
           );
         } else if (linkOnMultiple) {
@@ -623,9 +639,10 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
               bubbles: true,
               cancelable: true,
               composed: true,
-              detail: haxElements.find((item) => {
-                return item.tag == "a";
-              }),
+              detail: this._asFileLink(
+                haxElements.find((item) => item.tag == "a"),
+                file,
+              ),
             }),
           );
         }
@@ -643,7 +660,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
             bubbles: true,
             cancelable: true,
             composed: true,
-            detail: link,
+            detail: this._asFileLink(link, file),
           }),
         );
       } else if (file && (type === "image" || type === "gif")) {
@@ -1136,6 +1153,34 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       );
     };
   }
+  /** the ways this host can bring the file's contents into the page */
+  _fileImportersFor(file, values) {
+    const ext = this._fileExtension(file, values);
+    return ext
+      ? (this.fileImporters || []).filter((i) => i.extensions.includes(ext))
+      : [];
+  }
+  /**
+   * A link to an uploaded file goes in as its own paragraph: a bare link in
+   * the page has no block around it, so several files dropped together ran
+   * into one line. Any other block, and a link that is not to a file just
+   * uploaded, is left as it is.
+   */
+  _asFileLink(element, file) {
+    if (!file || !element || element.tag !== "a") {
+      return element;
+    }
+    const link = globalThis.document.createElement("a");
+    const { href, innerText, ...rest } = element.properties || {};
+    link.setAttribute("href", sanitizeURLValue(href, ""));
+    for (const [name, value] of Object.entries(rest)) {
+      if (["rel", "target", "title"].includes(name) && value) {
+        link.setAttribute(name, value);
+      }
+    }
+    link.textContent = innerText || file.name;
+    return { ...element, tag: "p", content: link.outerHTML, properties: {} };
+  }
   /** a file's extension in lower case ("pdf"), or "" when it has none */
   _fileExtension(file, values) {
     const name = (file && file.name) || this._fileNameFrom(values);
@@ -1175,9 +1220,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     const placeHolder = this.activePlaceHolder;
     const ctx = {
       shows: this._fileDropShowChoices(haxElements),
-      importers: ext
-        ? (this.fileImporters || []).filter((i) => i.extensions.includes(ext))
-        : [],
+      importers: this._fileImportersFor(file, values),
       ext,
       file,
       values,
@@ -1282,7 +1325,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
           bubbles: true,
           cancelable: true,
           composed: true,
-          detail: { ...el, replace: true },
+          detail: { ...this._asFileLink(el, ctx.file), replace: true },
         }),
       );
       return true;

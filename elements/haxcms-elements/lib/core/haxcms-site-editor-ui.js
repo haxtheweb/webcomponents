@@ -1877,23 +1877,17 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         if (cols.length === 1 && cols[0].trim() === "") return;
         const tr = globalThis.document.createElement("tr");
         cols.forEach((col) => {
-          const cell =
-            idx === 0
-              ? globalThis.document.createElement("th")
-              : globalThis.document.createElement("td");
-          // escape
-          const span = globalThis.document.createElement("span");
-          span.textContent = col;
-          cell.appendChild(span);
+          const cell = globalThis.document.createElement(
+            idx === 0 ? "th" : "td",
+          );
+          if (idx === 0) {
+            cell.setAttribute("scope", "col");
+          }
+          cell.textContent = col;
           tr.appendChild(cell);
         });
         tbody.appendChild(tr);
       });
-
-      // basic styling hooks; DDD can style table generically
-      table.setAttribute("border", "1");
-      table.style.width = "100%";
-      table.style.borderCollapse = "collapse";
 
       return table;
     } catch (e) {
@@ -2835,6 +2829,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       createOutlineFromType: "Create outline from {type}",
       insertTypeContentsInPage: "Insert {type} contents in Page",
       importFileContents: "Import the contents",
+      importCsvAsTable: "Table you can edit",
+      importCsvAsTableDesc: "Bring the rows onto this page as a table",
       importFileContentsDesc:
         "Turn the file into blocks you can edit on this page",
       embedTypeInPage: "Embed {type} in page",
@@ -8428,7 +8424,28 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // file drop question offers it next to the blocks that show the file
     if (!this.__unregisterFileImporter) {
       const editor = this;
-      this.__unregisterFileImporter = HAXStore.registerFileImporter({
+      const offTable = HAXStore.registerFileImporter({
+        id: "table",
+        extensions: ["csv"],
+        icon: "image:grid-on",
+        get label() {
+          return editor.t.importCsvAsTable;
+        },
+        get desc() {
+          return editor.t.importCsvAsTableDesc;
+        },
+        run: async ({ file, placeHolder }) => {
+          // a spreadsheet's CSV often starts with a byte order mark
+          const text = (await file.text()).replace(/^\uFEFF/, "");
+          const table = this.csvToHtmlTable(text);
+          if (!table || !table.querySelector("td, th")) {
+            throw new Error("No rows in the CSV file");
+          }
+          HAXStore.activeHaxBody.haxReplaceNode(placeHolder, table);
+          HAXStore.activeNode = table;
+        },
+      });
+      const offContents = HAXStore.registerFileImporter({
         id: "contents",
         extensions: [
           "docx",
@@ -8460,6 +8477,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           );
         },
       });
+      this.__unregisterFileImporter = () => {
+        offTable();
+        offContents();
+      };
     }
     // page check while viewing: the saved page as it renders
     if (!this.__auditDispose) {

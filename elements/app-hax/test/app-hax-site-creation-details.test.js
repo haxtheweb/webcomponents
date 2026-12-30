@@ -201,33 +201,80 @@ describe("AppHaxSiteCreationModal pure logic", () => {
     });
   });
 
-  describe("_sanitizeNameForUrl", () => {
+  describe("_cleanSiteName", () => {
     let el;
     beforeEach(() => {
       el = createModal();
     });
     it("returns empty for null", () => {
-      expect(el._sanitizeNameForUrl(null)).to.equal("");
+      expect(el._cleanSiteName(null)).to.equal("");
     });
     it("returns empty for non-string", () => {
-      expect(el._sanitizeNameForUrl(123)).to.equal("");
+      expect(el._cleanSiteName(123)).to.equal("");
     });
-    it("strips non-alphanumeric except spaces", () => {
-      expect(el._sanitizeNameForUrl("Hello@World!")).to.equal("HelloWorld");
+    it("keeps accents, punctuation and every script", () => {
+      expect(el._cleanSiteName("Café Noël: l'été!")).to.equal(
+        "Café Noël: l'été!",
+      );
+      expect(el._cleanSiteName("日本語コース")).to.equal("日本語コース");
+    });
+    it("drops markup brackets and control characters", () => {
+      expect(el._cleanSiteName("My <b>site\u0007")).to.equal("My b site");
     });
     it("collapses multiple spaces", () => {
-      expect(el._sanitizeNameForUrl("Hello   World")).to.equal("Hello World");
+      expect(el._cleanSiteName("Hello   World")).to.equal("Hello World");
     });
     it("trims leading/trailing spaces", () => {
-      expect(el._sanitizeNameForUrl("  Hello  ")).to.equal("Hello");
+      expect(el._cleanSiteName("  Hello  ")).to.equal("Hello");
     });
     it("truncates to 50 characters", () => {
       const long = "A".repeat(60);
-      expect(el._sanitizeNameForUrl(long).length).to.equal(50);
+      expect(el._cleanSiteName(long).length).to.equal(50);
     });
     it("keeps hyphens and underscores", () => {
-      // Actually looking at the regex: /[^a-zA-Z0-9\s]+/g removes hyphens and underscores
-      expect(el._sanitizeNameForUrl("my-site_name")).to.equal("mysitename");
+      expect(el._cleanSiteName("my-site_name")).to.equal("my-site_name");
+    });
+  });
+
+  describe("address and title of the new site", () => {
+    let el;
+    beforeEach(() => {
+      el = createModal();
+    });
+    it("makes the address from the name", () => {
+      const cases = {
+        "Café Noël": "cafe-noel",
+        "My Great Blog": "my-great-blog",
+        "Straße & Smørrebrød": "strasse-smorrebrod",
+        "Dad's _ site!": "dads-site",
+        "AI 入門": "ai",
+        日本語コース: "site",
+        "!!!": "site",
+      };
+      for (const [name, address] of Object.entries(cases)) {
+        expect(el._machineNameFrom(name)).to.equal(address);
+      }
+    });
+    it("titles the site with what was typed", () => {
+      el.siteName = "My Great Blog";
+      expect(el._newSiteTitle()).to.equal("My Great Blog");
+    });
+    it("an import keeps its own title until the name is changed", () => {
+      el.skeletonData = {
+        build: { structure: "import" },
+        site: { title: "Biology 101: Cells" },
+      };
+      el.siteName = "biology 101";
+      el.__defaultSiteName = "biology 101";
+      expect(el._newSiteTitle()).to.equal("Biology 101: Cells");
+      el.siteName = "My copy";
+      expect(el._newSiteTitle()).to.equal("My copy");
+    });
+    it("a two character name is fine outside Latin letters", () => {
+      el.siteName = "日本";
+      expect(el.validateSiteName()).to.be.true;
+      el.siteName = "ab";
+      expect(el.validateSiteName()).to.be.false;
     });
   });
 
@@ -283,7 +330,7 @@ describe("AppHaxSiteCreationModal pure logic", () => {
       el.siteName = "Hello@World";
       el.__defaultSiteName = "";
       el._syncUrlNameParam();
-      expect(el.siteName).to.equal("HelloWorld");
+      expect(el.siteName).to.equal("Hello@World");
     });
     it("clears name param when siteName equals default", () => {
       el.siteName = "Default Name";
@@ -312,8 +359,8 @@ describe("AppHaxSiteCreationModal pure logic", () => {
       expect(el.siteName).to.equal("My New Site");
     });
     it("sanitizes the name", () => {
-      el._handleSiteNameInput({ target: { value: "Site!@#" } });
-      expect(el.siteName).to.equal("Site");
+      el._handleSiteNameInput({ target: { value: "Site <!@#" } });
+      expect(el.siteName).to.equal("Site !@#");
     });
     it("handles null event", () => {
       el._handleSiteNameInput(null);
@@ -358,7 +405,7 @@ describe("AppHaxSiteCreationModal pure logic", () => {
     it("returns false for name with invalid chars", () => {
       el.siteName = "Site<Name>";
       expect(el.validateSiteName()).to.be.false;
-      expect(el.errorMessage).to.include("letters, numbers");
+      expect(el.errorMessage).to.equal(el.t.siteNameInvalidCharacters);
     });
     it("returns true for valid name with spaces and hyphens", () => {
       el.siteName = "My-Site Name";

@@ -1145,8 +1145,17 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
         console.warn("Error parsing response", e);
       }
       if (this.shadowRoot.querySelector("#url")) {
-        // clear the file upload field because it went through so no reason to keep it
-        this.shadowRoot.querySelector("#fileupload").files = [];
+        // this file went through, so no reason to keep it. Files dropped with
+        // it that still wait or are on their way stay: emptying the whole
+        // queue here lost them without a word (haxtheweb/issues#3596)
+        const queue = this.shadowRoot.querySelector("#fileupload");
+        queue.files = (queue.files || []).filter(
+          (item) =>
+            item._file !== e.detail.file &&
+            !item.complete &&
+            !item.error &&
+            !item.abort,
+        );
       }
     } else {
       // refused (a type the site turns away, too large, ...): say which file

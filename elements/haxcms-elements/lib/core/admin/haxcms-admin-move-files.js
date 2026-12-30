@@ -246,9 +246,14 @@ export class HAXCMSAdminMoveFiles extends I18NMixin(LitElement) {
     return this.mode !== "move" || this._choice === NEW_FOLDER;
   }
 
+  /** the typed name, spaces as dashes: the same as an uploaded file's name */
+  get _typed() {
+    return this.value.trim().replace(/\s+/g, "-");
+  }
+
   /** the rule the typed name breaks, in words; "" while nothing is typed */
   get _rule() {
-    const value = this.value.trim();
+    const value = this._typed;
     if (!this._typing || value === "") return "";
     const problem =
       this.mode === "move"
@@ -269,7 +274,7 @@ export class HAXCMSAdminMoveFiles extends I18NMixin(LitElement) {
   /** what was asked for: a folder path or a name; null while there is none */
   get _answer() {
     if (this._typing) {
-      const value = this.value.trim();
+      const value = this._typed;
       if (value === "" || this._rule) return null;
       return this.mode === "move" ? folderPath(value) || null : value;
     }

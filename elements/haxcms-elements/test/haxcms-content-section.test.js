@@ -821,12 +821,15 @@ describe("haxcms-content-admin-dialog bulk page actions", () => {
     expect(sent).to.deep.equal([
       [
         "haxcms-save-node-details",
-        { id: "item-2", operation: "setPublished", published: true },
+        {
+          id: "item-2",
+          operation: "setPublished",
+          published: true,
+          quiet: true,
+        },
       ],
     ]);
-    expect(toasts[0][0]).to.equal(
-      "Published 1 pages. Skipped locked: Nucleus.",
-    );
+    expect(toasts[0][0]).to.equal("Published 1 page. Skipped locked: Nucleus.");
     expect(el._busyText).to.equal("");
   });
 
@@ -838,10 +841,30 @@ describe("haxcms-content-admin-dialog bulk page actions", () => {
     await el._runDetailsBatch("hide");
     // in table order (newest first), only pages not already that way
     expect(sent.map((s) => s[1])).to.deep.equal([
-      { id: "item-1", operation: "setPublished", published: false },
-      { id: "item-2", operation: "setHideInMenu", hideInMenu: false },
-      { id: "item-2", operation: "setHideInMenu", hideInMenu: true },
-      { id: "item-1", operation: "setHideInMenu", hideInMenu: true },
+      {
+        id: "item-1",
+        operation: "setPublished",
+        published: false,
+        quiet: true,
+      },
+      {
+        id: "item-2",
+        operation: "setHideInMenu",
+        hideInMenu: false,
+        quiet: true,
+      },
+      {
+        id: "item-2",
+        operation: "setHideInMenu",
+        hideInMenu: true,
+        quiet: true,
+      },
+      {
+        id: "item-1",
+        operation: "setHideInMenu",
+        hideInMenu: true,
+        quiet: true,
+      },
     ]);
   });
 
@@ -1426,8 +1449,8 @@ describe("haxcms-content-admin-dialog add area", () => {
     expect(
       calls.filter((c) => c[0] === "details").map((c) => c[1]),
     ).to.deep.equal([
-      { id: "new-1", operation: "setPublished", published: false },
-      { id: "new-2", operation: "setPublished", published: false },
+      { id: "new-1", operation: "setPublished", published: false, quiet: true },
+      { id: "new-2", operation: "setPublished", published: false, quiet: true },
     ]);
     // one at a time: the second starts after the first is unpublished
     expect(calls.map((c) => c[0])).to.deep.equal([

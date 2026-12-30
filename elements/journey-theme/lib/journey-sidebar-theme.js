@@ -4,6 +4,12 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { css, html } from "lit";
+// the design tokens every size and color here is set from: with none loaded
+// a visitor got the page unstyled (haxtheweb/issues#3596)
+import {
+  DDDVariables,
+  DDDPaletteStyles,
+} from "@haxtheweb/d-d-d/lib/DDDStyles.js";
 import {
   DDDReadingSurface,
   dddReadingProse,
@@ -90,6 +96,8 @@ class JourneySidebarTheme extends HAXCMSLitElementTheme {
   HAXCMSGlobalStyleSheetContent() {
     return [
       ...super.HAXCMSGlobalStyleSheetContent(),
+      DDDVariables,
+      DDDPaletteStyles,
       dddReadingProse("journey-sidebar-theme", "start"),
       css`
         :root {

@@ -477,7 +477,9 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       item.id === store.activeId ||
       this.isLoggedIn ||
       isNestedSiteBuilder(this) ||
-      item.location === "hax-internal-route.html"
+      item.location === "hax-internal-route.html" ||
+      // a visitor can't open it, so asking only gets a 404
+      `${item.metadata?.published}` === "false"
     ) {
       return false;
     }

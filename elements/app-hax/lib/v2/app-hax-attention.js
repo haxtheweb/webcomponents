@@ -101,6 +101,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       nothingYet: "Nothing needs your attention",
       nothingShownHidden: "Nothing needs your attention ({count} hidden)",
       onlyNews: "Nothing needs your attention. New in What's new: {count}",
+      withNews: "{summary}. New in What's new: {count}",
       pageCheckFix: "Page check: {count} to fix",
       pageCheckReview: "Page check: {count} to review",
       stalePages: "{count} pages not saved in {days} days",
@@ -274,20 +275,27 @@ export class AppHaxAttention extends I18NMixin(DDD) {
    */
   panelSummary(visible = this.visible, attention = []) {
     const { count } = notificationCount(attention);
-    if (count === 1) {
-      return this.t.oneNotification;
-    }
-    if (count > 1) {
-      return this.t.notifications.replace("{count}", () => String(count));
+    const news = notificationCount(
+      visible.filter((i) => i.kind === "announcement"),
+    ).count;
+    if (count > 0) {
+      const summary =
+        count === 1
+          ? this.t.oneNotification
+          : this.t.notifications.replace("{count}", () => String(count));
+      // the bell's badge is both together: name each part, so a badge of 3
+      // never opens on "2 notifications"
+      return news > 0
+        ? this.t.withNews
+            .replace("{summary}", () => summary)
+            .replace("{count}", () => String(news))
+        : summary;
     }
     if (attention.length > 0) {
       return "";
     }
     // the bell's badge counts news too: say what it is counting, so a
     // badge of 1 never sits beside "Nothing needs your attention"
-    const news = notificationCount(
-      visible.filter((i) => i.kind === "announcement"),
-    ).count;
     if (news > 0) {
       return this.t.onlyNews.replace("{count}", () => String(news));
     }

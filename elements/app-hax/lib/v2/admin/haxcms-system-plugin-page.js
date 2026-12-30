@@ -9,7 +9,7 @@
  *     field is never shown: it says whether it is set, and a value typed in
  *     replaces it (left empty, the saved one stays);
  *   - its screen, when its admin.yaml names one: the plugin's own GET
- *     operation answers a screen document (notice, stats, filters, table,
+ *     operation answers a screen document (notice, stats, filters, form, table,
  *     actions, trace, compare) and this element draws it. Paging, filters and actions call the
  *     plugin again, so the plugin decides what is shown. A screen that needs
  *     more than those blocks is the plugin's own element instead (spec/07 7.1a,
@@ -19,7 +19,7 @@
  * every binding here and nothing is rendered with unsafeHTML.
  * @element haxcms-system-plugin-page
  * @fires plugin-page-close the person pressed Back
- * @fires plugin-page-unsaved the plugin's own screen has changes to save, or none any more
+ * @fires plugin-page-unsaved a form on the screen, or the plugin's own screen, has changes to save, or none any more
  * @fires plugin-page-query the screen's query changed (detail: the query)
  */
 import { LitElement, html, css, nothing } from "lit";
@@ -157,6 +157,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       _screenState: { state: true },
       _screenMessage: { state: true },
       _filters: { state: true },
+      _drafts: { state: true },
       _selected: { state: true },
       _formats: { state: true },
       _confirming: { state: true },
@@ -182,6 +183,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     this._screenState = "loading";
     this._screenMessage = null;
     this._filters = {};
+    // what is typed in the screen's forms and not sent yet, by _formKey
+    this._drafts = {};
     this._selected = new Set();
     this._formats = {};
     this._confirming = null;
@@ -203,6 +206,9 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       secretSet: "Set. Type a new value to replace it.",
       secretUnset: "Not set.",
       notEditable: "Set by the system; it cannot be changed here.",
+      addRow: "Add another",
+      remove: "Remove",
+      removeRow: "Remove {number} from {list}",
       stillNeeds: "Still needed before it can run",
       loadingScreen: "Loading…",
       screenFailed: "This screen could not be loaded.",
@@ -223,6 +229,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       confirm: "Confirm",
       done: "Done.",
       actionFailed: "That did not work.",
+      fieldNeeded: "{field} is needed.",
       close: "Close",
       levelInfo: "Info",
       levelWarn: "Warning",
@@ -290,6 +297,35 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
           gap: var(--ddd-spacing-3);
           max-width: 640px;
         }
+        .list {
+          display: grid;
+          gap: var(--ddd-spacing-3);
+          justify-items: start;
+          min-width: 0;
+          margin: 0;
+          padding: var(--ddd-spacing-3);
+          border: 1px solid var(--hax-ui-line);
+          border-radius: var(--hax-ui-radius);
+        }
+        .list legend {
+          padding: 0 var(--ddd-spacing-1);
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        .list .intro {
+          margin: 0;
+        }
+        .list .row {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          gap: var(--ddd-spacing-2);
+          justify-items: start;
+          width: 100%;
+          padding-bottom: var(--ddd-spacing-3);
+          border-bottom: 1px solid var(--hax-ui-line);
+        }
+        .list .row simple-fields-field {
+          width: 100%;
+        }
         .fixed dt {
           font-weight: var(--ddd-font-weight-bold);
         }
@@ -345,6 +381,17 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
           min-width: 200px;
           flex: 1 1 200px;
           max-width: 320px;
+        }
+        form.record {
+          display: flex;
+          flex-direction: column;
+          gap: var(--ddd-spacing-3);
+          max-width: 640px;
+          margin-bottom: var(--ddd-spacing-6);
+        }
+        form.record h5 {
+          margin: 0;
+          font-size: var(--ddd-font-size-3xs);
         }
         .table-wrap {
           overflow-x: auto;
@@ -587,6 +634,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       this._loadSettings();
       this._setUnsaved(false);
       this._element = null;
+      this._drafts = {};
       this._screenMessage = null;
       if (this.plugin.status === "active") {
         if (this._screenOperation) {
@@ -748,6 +796,9 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         }}"
       ></simple-fields-field>`;
     }
+    if (f.inputMethod === "array" && Array.isArray(f.properties)) {
+      return this._renderList(f, id);
+    }
     const type = FIELD_TYPES[f.inputMethod];
     if (!type) {
       return html`<dl class="fixed">
@@ -777,6 +828,111 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         this._values = { ...this._values, [f.property]: next };
       }}"
     ></simple-fields-field>`;
+  }
+
+  /** a list setting's rows, as saved or as changed here */
+  _listOf(f) {
+    const value = this._values[f.property];
+    return Array.isArray(value) ? value : [];
+  }
+
+  _setList(f, rows) {
+    this._values = { ...this._values, [f.property]: rows };
+  }
+
+  /**
+   * A list setting: one group of fields for each row, a button to take a row
+   * away and one to add another (it was shown as its raw JSON before,
+   * haxtheweb/issues#3596)
+   */
+  _renderList(f, id) {
+    const rows = this._listOf(f);
+    const kinds = f.properties.filter((p) => FIELD_TYPES[p.inputMethod]);
+    return html`<fieldset class="list" id="${id}">
+      <legend>${f.title || f.property}</legend>
+      ${f.description ? html`<p class="intro">${f.description}</p>` : nothing}
+      ${rows.map(
+        (row, i) =>
+          html`<div class="row" role="group">
+            ${kinds.map((p) => {
+              const type = FIELD_TYPES[p.inputMethod];
+              const value = row?.[p.property];
+              return html`<simple-fields-field
+                class="hax-ui-simple-field"
+                type="${type}"
+                label="${p.title || p.property}"
+                description="${p.description || ""}"
+                ?required="${p.required === true}"
+                .itemsList="${type === "select" ? choicesAsWritten(p.options) : []}"
+                .value="${type === "checkbox" ? !!value : (value ?? "")}"
+                @value-changed="${(e) => {
+                  let next = e.detail ? e.detail.value : undefined;
+                  if (type === "checkbox") {
+                    next = !!next;
+                  } else if (
+                    type === "number" &&
+                    next !== "" &&
+                    next !== null
+                  ) {
+                    next = Number(next);
+                  }
+                  // the field also reports the value it is drawn with
+                  if (next === (this._listOf(f)[i]?.[p.property] ?? "")) {
+                    return;
+                  }
+                  this._setList(
+                    f,
+                    this._listOf(f).map((r, n) =>
+                      n === i ? { ...r, [p.property]: next } : r,
+                    ),
+                  );
+                }}"
+              ></simple-fields-field>`;
+            })}
+            <button
+              type="button"
+              class="hax-ui-btn"
+              aria-label="${this.t.removeRow
+                .replace("{number}", () => String(i + 1))
+                .replace("{list}", () => f.title || f.property)}"
+              @click="${() => {
+                this._setList(
+                  f,
+                  this._listOf(f).filter((_, n) => n !== i),
+                );
+                this.updateComplete.then(() => this._focus(`#${id}-add`));
+              }}"
+            >
+              <simple-icon-lite
+                icon="${HaxUiAdminIcons.delete}"
+                aria-hidden="true"
+              ></simple-icon-lite>
+              ${this.t.remove}
+            </button>
+          </div>`,
+      )}
+      <button
+        type="button"
+        class="hax-ui-btn"
+        id="${id}-add"
+        @click="${() => {
+          const row = {};
+          kinds.forEach((p) => {
+            row[p.property] = p.inputMethod === "boolean" ? false : "";
+          });
+          this._setList(f, [...this._listOf(f), row]);
+          this.updateComplete.then(() =>
+            this._focus(`#${id} .row:last-of-type simple-fields-field`),
+          );
+        }}"
+      >
+        <simple-icon-lite
+          icon="${HaxUiAdminIcons.add}"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        ${this.t.addRow}
+      </button>
+    </fieldset>`;
   }
 
   _renderSettings() {
@@ -1049,6 +1205,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       yes: this.t.discardAndLeave,
       no: this.t.stay,
       run: () => {
+        this._drafts = {};
         this._setUnsaved(false);
         proceed();
       },
@@ -1161,6 +1318,184 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         ></simple-icon-lite>
         ${this.t.clearFilters}
       </button>
+    </form>`;
+  }
+
+  /**
+   * A form keeps what is typed under its id and what it is about, so the
+   * draft for one record never turns up in another's.
+   */
+  _formKey(b) {
+    return JSON.stringify([b.id, b.body || {}]);
+  }
+
+  /** the value a form's field starts with, "" or false when it has none */
+  _startOf(b, f) {
+    const value = (b.values || {})[f.property];
+    if (f.inputMethod === "boolean") {
+      return !!value;
+    }
+    return value === undefined || value === null ? "" : value;
+  }
+
+  _setDraft(b, f, raw) {
+    const key = this._formKey(b);
+    const draft = { ...(this._drafts[key] || {}) };
+    const value = f.inputMethod === "boolean" ? !!raw : raw === null ? "" : raw;
+    if (value === undefined || value === this._startOf(b, f)) {
+      delete draft[f.property];
+    } else {
+      draft[f.property] = value;
+    }
+    const drafts = { ...this._drafts };
+    delete drafts[key];
+    if (Object.keys(draft).length) {
+      drafts[key] = draft;
+    }
+    this._drafts = drafts;
+    this._setUnsaved(Object.keys(drafts).length > 0);
+  }
+
+  _dropDraft(b) {
+    const drafts = { ...this._drafts };
+    delete drafts[this._formKey(b)];
+    this._drafts = drafts;
+    this._setUnsaved(Object.keys(drafts).length > 0);
+  }
+
+  /** the query value that opened a form, cleared once it is done with */
+  _closeForm(b) {
+    this._dropDraft(b);
+    return this._loadScreen({
+      ...this._query,
+      ...(b.param ? { [b.param]: "" } : {}),
+    });
+  }
+
+  async _sendForm(b, form) {
+    if (this._busy) {
+      return;
+    }
+    const fields = Array.isArray(b.fields) ? b.fields : [];
+    const draft = this._drafts[this._formKey(b)] || {};
+    const values = {};
+    for (const f of fields) {
+      const value = Object.hasOwn(draft, f.property)
+        ? draft[f.property]
+        : this._startOf(b, f);
+      if (f.required === true && String(value).trim() === "") {
+        const field = form.querySelector(`[data-property="${f.property}"]`);
+        if (field) {
+          field.focus();
+        }
+        this._screenMessage = {
+          tone: "danger",
+          text: this.t.fieldNeeded.replace("{field}", () => f.title),
+        };
+        return;
+      }
+      values[f.property] =
+        f.inputMethod === "number" && value !== "" ? Number(value) : value;
+    }
+    this._busy = true;
+    this._screenMessage = null;
+    const result = await this._pluginCall(b.operation, {
+      body: { ...(b.body || {}), ...values },
+    });
+    this._busy = false;
+    const data = result.data || {};
+    if (!result.ok) {
+      this._screenMessage = {
+        tone: "danger",
+        text: result.message || data.error || this.t.actionFailed,
+      };
+      return;
+    }
+    this._screenMessage = { tone: "on", text: data.message || this.t.done };
+    await this._closeForm(b);
+    await this.updateComplete;
+    this._focusForm();
+  }
+
+  /** put the keyboard at a form that just opened, or was just sent */
+  _focusForm(param = "") {
+    const form = this.shadowRoot.querySelector(
+      param ? `form.record[data-param="${param}"]` : "form.record",
+    );
+    const field = form && form.querySelector("simple-fields-field");
+    if (field) {
+      field.focus();
+      form.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  /** Fields and one button, to add or change one record (spec/07 7.1a). */
+  _renderForm(b) {
+    const fields = Array.isArray(b.fields) ? b.fields : [];
+    const draft = this._drafts[this._formKey(b)] || {};
+    const id = `form-${b.id}`;
+    return html`<form
+      class="record"
+      data-param="${b.param || nothing}"
+      aria-labelledby="${b.title ? id : nothing}"
+      novalidate
+      @submit="${(e) => {
+        e.preventDefault();
+        this._sendForm(b, e.currentTarget);
+      }}"
+    >
+      ${b.title ? html`<h5 id="${id}">${b.title}</h5>` : nothing}
+      ${fields.map((f) => {
+        const type = FIELD_TYPES[f.inputMethod] || "text";
+        return html`<simple-fields-field
+          class="hax-ui-simple-field"
+          data-property="${f.property}"
+          type="${type}"
+          label="${f.title || f.property}"
+          description="${f.description || nothing}"
+          ?required="${f.required === true}"
+          .itemsList="${type === "select" ? choicesAsWritten(f.options) : []}"
+          .value="${
+            Object.hasOwn(draft, f.property)
+              ? draft[f.property]
+              : this._startOf(b, f)
+          }"
+          @value-changed="${(e) =>
+            this._setDraft(b, f, e.detail ? e.detail.value : "")}"
+        ></simple-fields-field>`;
+      })}
+      <div class="acts">
+        <button
+          type="submit"
+          class="hax-ui-btn primary"
+          ?disabled="${this._busy}"
+        >
+          <simple-icon-lite
+            icon="${b.icon || HaxUiAdminIcons.check}"
+            aria-hidden="true"
+          ></simple-icon-lite>
+          ${b.label}
+        </button>
+        ${
+          b.param
+            ? html`<button
+                type="button"
+                class="hax-ui-btn ghost"
+                ?disabled="${this._busy}"
+                @click="${() => {
+                  this._screenMessage = null;
+                  this._closeForm(b);
+                }}"
+              >
+                <simple-icon-lite
+                  icon="${HaxUiAdminIcons.close}"
+                  aria-hidden="true"
+                ></simple-icon-lite>
+                ${this.t.cancel}
+              </button>`
+            : nothing
+        }
+      </div>
     </form>`;
   }
 
@@ -1684,9 +2019,11 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
 
   /** a row's button redraws the screen; a comparison it opens gets focus */
   async _runRowAction(param, key) {
+    this._screenMessage = null;
     await this._loadScreen({ ...this._query, [param]: key });
     await this.updateComplete;
     const compare = this.shadowRoot.querySelector(".compare-block");
+    this._focusForm(param);
     if (compare) {
       // drawn, so there is something to scroll to the first time too
       await globalThis.customElements.whenDefined("haxcms-plugin-compare");
@@ -1707,6 +2044,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         return this._renderStats(b);
       case "filters":
         return this._renderFilters(b);
+      case "form":
+        return this._renderForm(b);
       case "table":
         return this._renderTable(b);
       case "actions":
@@ -1770,16 +2109,14 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
             ? html`<p class="intro">${this._screen.description}</p>`
             : nothing
         }
-        ${
-          this._screenMessage
-            ? html`<p
-                class="hax-ui-message"
-                data-tone="${this._screenMessage.tone}"
-              >
-                ${this._screenMessage.text}
-              </p>`
-            : nothing
-        }
+        <p
+          class="hax-ui-message"
+          role="status"
+          data-tone="${this._screenMessage ? this._screenMessage.tone : ""}"
+          ?hidden="${!this._screenMessage}"
+        >
+          ${this._screenMessage ? this._screenMessage.text : ""}
+        </p>
         ${this._screen.blocks.map((b) => this._renderBlock(b))}
         <p class="sr-only" role="status" aria-live="polite">
           ${

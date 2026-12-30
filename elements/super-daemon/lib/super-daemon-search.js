@@ -410,13 +410,18 @@ export class SuperDaemonSearch extends I18NMixin(SimpleColors) {
     // Only update if translations are available
     if (!this.t.insertBlocks) return;
 
-    if (!this.wand) {
+    const sdi = globalThis.SuperDaemonManager.requestAvailability();
+    if (!this.wand && sdi.noBlocks) {
+      this.possibleActions = [
+        `🕵 ${this.t.typeWhatYouWant}`,
+        `📁 ${this.t.dropFilesHere} 📄`,
+      ];
+    } else if (!this.wand) {
       this.possibleActions = [
         `🔮 ${this.t.insertBlocks}`,
         `🕵 ${this.t.findMedia} 📺`,
       ];
     } else {
-      const sdi = globalThis.SuperDaemonManager.requestAvailability();
       // open, then present slightly different options for engagement
       if (sdi.opened) {
         this.possibleActions = [

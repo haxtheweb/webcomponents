@@ -177,6 +177,19 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
           display: block;
         }
 
+        /* the page's own title, for screen readers and the outline: this
+           theme doesn't draw it */
+        .page-title {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: -1px;
+          padding: 0;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+          border: 0;
+        }
         site-breadcrumb {
           padding: var(--ddd-spacing-12) 0 0;
         }
@@ -415,6 +428,8 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
         }
 
         .footer-primary site-region {
+          /* a region is inline for visitors, which left this padding out */
+          display: block;
           padding: 0 var(--polaris-footer-region-padding);
         }
 
@@ -902,6 +917,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
         ${this.renderSideBar()}
         <main id="main" tabindex="-1">
           <article id="contentcontainer">
+            ${this.pageTitle ? html`<h1 class="page-title">${this.pageTitle}</h1>` : ""}
             <site-region name="contentTop"></site-region>
             <div class="page-path">
               <site-breadcrumb part="page-breadcrumb"></site-breadcrumb>
@@ -959,6 +975,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
       searchTerm: {
         type: String,
       },
+      pageTitle: { type: String, attribute: "page-title" },
       siteDescription: {
         type: String,
       },
@@ -1078,9 +1095,20 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
     this.__navStuck = false;
     this.__pageOpsId = null;
     this.hideMenuDropdowns = false;
-    this.__disposer = this.__disposer ? this.__disposer : [];
+    this.pageTitle = "";
+  }
 
-    this.__disposer.push(
+  /**
+   * What this theme draws from the store, followed while it is on the page.
+   */
+  _watchStore() {
+    return [
+      autorun(() => {
+        const title = toJS(store.activeTitle);
+        Promise.resolve().then(() => {
+          this.pageTitle = title || "";
+        });
+      }),
       autorun((_reaction) => {
         // guard themeData: the store may not have a manifest yet at construction
         // time, in which case themeData is undefined and reading .variables would
@@ -1099,24 +1127,18 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
           }
         });
       }),
-    );
-    this.__disposer.push(
       autorun((_reaction) => {
         const _mobx_val_0 = toJS(store.siteDescription);
         Promise.resolve().then(() => {
           this.siteDescription = _mobx_val_0;
         });
       }),
-    );
-    this.__disposer.push(
       autorun((_reaction) => {
         const _mobx_val_0 = toJS(store.activeManifestIndex);
         Promise.resolve().then(() => {
           this.activeManifestIndex = _mobx_val_0;
         });
       }),
-    );
-    this.__disposer.push(
       autorun((_reaction) => {
         const _mobx_val_0 = toJS(
           store.activeItem && store.activeItem.metadata
@@ -1129,7 +1151,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
           }
         });
       }),
-    );
+    ];
   }
 
   /**
@@ -1138,6 +1160,9 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
    */
   connectedCallback() {
     super.connectedCallback();
+    if (!this.__storeDisposers) {
+      this.__storeDisposers = this._watchStore();
+    }
     if (!this.__pageOpsDisposer) {
       this.__pageOpsDisposer = autorun((_reaction) => {
         const show = toJS(store.isLoggedIn) && !toJS(store.previewMode);
@@ -1160,6 +1185,10 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
    * Clean up the sticky-nav IntersectionObserver when the theme is removed.
    */
   disconnectedCallback() {
+    if (this.__storeDisposers) {
+      this.__storeDisposers.forEach((dispose) => dispose());
+      this.__storeDisposers = null;
+    }
     if (this.__pageOpsDisposer) {
       this.__pageOpsDisposer();
       this.__pageOpsDisposer = null;

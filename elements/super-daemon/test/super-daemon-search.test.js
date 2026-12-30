@@ -457,6 +457,12 @@ describe("super-daemon-search behavior", () => {
     expect(
       element.possibleActions.join(" ").includes("Insert blocks"),
     ).to.equal(true);
+    // the workbench has no page to put blocks in (haxtheweb/issues#3596)
+    sdi.noBlocks = true;
+    element._updatePossibleActions();
+    expect(element.possibleActions.join(" ")).to.not.include("Insert blocks");
+    expect(element.possibleActions[0]).to.include("Type what you want");
+    sdi.noBlocks = false;
     element.wand = true;
     sdi.opened = false;
     element._updatePossibleActions();

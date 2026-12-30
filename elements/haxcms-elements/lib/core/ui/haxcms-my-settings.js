@@ -19,6 +19,15 @@ import {
   writePreference,
 } from "@haxtheweb/utils/lib/user-preferences.js";
 
+/** a language by its own name ("Français"), or its code */
+function languageName(code) {
+  try {
+    return new Intl.DisplayNames([code], { type: "language" }).of(code) || code;
+  } catch {
+    return code;
+  }
+}
+
 /** the views, in order; Character and Sign-in only show for someone signed
  * in, Sign-in only where the backend keeps the account itself */
 export const MY_SETTINGS_VIEWS = [
@@ -82,6 +91,8 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       save: "Save",
       cancel: "Cancel",
       characterSaved: "Character saved.",
+      languageSaved: "Saved: {language}.",
+      languageSavedBrowser: "Saved: follows this browser.",
       withdrawConfirm: "Withdraw all privacy choices?",
       withdrawDetail:
         "Every service goes back to asking first: videos, maps and other embeds ask again before they load.",
@@ -127,6 +138,8 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       _builder: { type: Object, state: true },
       assurance: { attribute: false },
       _signIn: { type: Object, state: true },
+      /** what the last language change did, said under the field */
+      _languageSaid: { type: String, state: true },
       _signInAsked: { type: Boolean, state: true },
       _language: { type: String, state: true },
     };
@@ -542,10 +555,18 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
   // the picked language applies as soon as it is picked, like every setting
   // here; app-hax listens for it (lib/v2/workbench-language.js)
   _pickLanguage(e) {
-    writePreference("hax.language", e.detail.value || "");
+    const code = e.detail.value || "";
+    if (code === (this._language || "")) {
+      return;
+    }
+    writePreference("hax.language", code);
+    this._languageSaid = code
+      ? this.t.languageSaved.replace("{language}", () => languageName(code))
+      : this.t.languageSavedBrowser;
   }
   _useBrowserLanguage() {
     clearPreference("hax.language");
+    this._languageSaid = this.t.languageSavedBrowser;
     this.updateComplete.then(() => {
       const input = this.shadowRoot.querySelector("haxcms-language-picker");
       if (input && input.shadowRoot) {
@@ -580,6 +601,7 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
             </button>`
           : html`<p>${this.t.languageFollowing}</p>`
       }
+      <p role="status">${this._languageSaid || ""}</p>
     </div>`;
   }
   _renderView(view) {

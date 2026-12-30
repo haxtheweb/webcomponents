@@ -788,6 +788,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       SuperDaemonInstance.voiceSearch = true;
     }
     SuperDaemonInstance.icon = "hax:future-traveler-plain";
+    SuperDaemonInstance.noBlocks = true;
     SuperDaemonInstance.appendContext("*");
     this._restoreMerlinAllowedCallback();
 
