@@ -194,6 +194,23 @@ describe("site-view with a saved view", () => {
     expect(text(el)).to.equal("");
   });
 
+  it("says that visitors don't see a private view, and says it of no other", async () => {
+    const secret = results();
+    secret.view.private = true;
+    const el = await fixture(
+      html`<site-view .preview="${secret}"></site-view>`,
+    );
+    const note = el.shadowRoot.querySelector(".note.private");
+    expect(note.textContent).to.contain(
+      "Only people who can edit this site see this.",
+    );
+    expect(text(el)).to.contain("Glaciers");
+    await expect(el).to.be.accessible();
+    el.preview = results();
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".note")).to.equal(null);
+  });
+
   it("keeps only the view's id in the page", async () => {
     answers["/results"] = results();
     const el = await fixture(html`<site-view view="${UUID}"></site-view>`);

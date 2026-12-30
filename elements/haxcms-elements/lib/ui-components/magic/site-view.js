@@ -69,7 +69,8 @@ const asResults = (data) =>
  * `renderer` ask the site's API directly, as they always have.
  *
  * A saved view that is gone, or whose plugin is off, shows visitors nothing
- * at all; someone signed in sees a note saying why.
+ * at all; someone signed in sees a note saying why. A private view answers
+ * only people who can edit the site, with a note that visitors don't see it.
  * @element site-view
  */
 export class SiteView extends I18NMixin(DDD) {
@@ -143,6 +144,11 @@ export class SiteView extends I18NMixin(DDD) {
         .note p {
           margin: 0;
         }
+        /* above the records of a private view */
+        .note.private {
+          margin: 0 0 var(--ddd-spacing-4);
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-4);
+        }
         .error {
           padding: var(--ddd-spacing-4);
           font-size: var(--ddd-font-size-4xs);
@@ -201,6 +207,8 @@ export class SiteView extends I18NMixin(DDD) {
       savedViewPluginOff:
         "What was shown here comes from the {title} plugin, which is off. Turn it on in Site Settings, Plugins. Visitors see nothing here.",
       viewsPlugin: "Views",
+      privateView:
+        "Only people who can edit this site see this. Visitors see nothing here.",
     };
     this.registerLocalization({
       context: this,
@@ -537,6 +545,13 @@ export class SiteView extends I18NMixin(DDD) {
   _renderSaved(results) {
     const { records, renderer, options } = this._savedParts(results);
     return html`
+      ${
+        results.view.private
+          ? html`<div class="note private" role="note">
+              <p>${this.t.privateView}</p>
+            </div>`
+          : ""
+      }
       ${
         results.view.search
           ? html`<simple-fields-field
