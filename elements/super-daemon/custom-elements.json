@@ -260,8 +260,64 @@
             },
             {
               "kind": "method",
+              "name": "_caretIn",
+              "parameters": [
+                {
+                  "name": "el",
+                  "type": {
+                    "text": "Element|null"
+                  }
+                }
+              ],
+              "description": "the caret or selection inside an editable element",
+              "return": {
+                "type": {
+                  "text": "Range|null"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "_restoreFocus",
-              "description": "Accessibility (WCAG 2.4.3): closing Merlin returns focus to what had it\nbefore Merlin opened, unless what was chosen moved focus somewhere else"
+              "description": "Accessibility (WCAG 2.4.3): closing Merlin returns focus to what had it\nbefore Merlin opened, unless what was chosen moved focus somewhere else.\nFocus alone leaves an editable area without a caret, so what is typed\nnext goes nowhere: the caret goes back to where it was, too."
+            },
+            {
+              "kind": "method",
+              "name": "_caretPlaced",
+              "parameters": [
+                {
+                  "name": "el",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "Whether an editable element has a caret someone placed: not missing, and\nnot the one at the very start that focus alone gives",
+              "return": {
+                "type": {
+                  "text": "Boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_restoreCaret",
+              "parameters": [
+                {
+                  "name": "el",
+                  "type": {
+                    "text": "Element"
+                  }
+                },
+                {
+                  "name": "range",
+                  "description": "from _caretIn",
+                  "type": {
+                    "text": "Range|null"
+                  }
+                }
+              ],
+              "description": "Put the caret back in an editable element"
             },
             {
               "kind": "method",
@@ -3981,6 +4037,31 @@
                   "name": "_e"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "_emptyResultsText",
+              "description": "What the results area says when there is nothing to list. Shown in the\npanel and spoken from the status region, so \"nothing matched\" is heard\nas well as seen.",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_listboxKeydown",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "The results scroll, so the list itself takes keyboard focus. From the\nlist, an arrow key or Enter steps into the highlighted result (or the\nfirst), where the arrow keys already work.",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             },
             {
               "kind": "method",

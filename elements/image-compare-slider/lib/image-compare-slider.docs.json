@@ -68,7 +68,7 @@
       "default": "false",
       "description": "mode for the slider: wipe",
       "hax": {
-        "title": "Behavior",
+        "title": "Fade instead of wipe",
         "input": "boolean",
         "options": null
       }
@@ -204,7 +204,7 @@
       "advanced": [
         {
           "property": "opacity",
-          "title": "Behavior",
+          "title": "Fade instead of wipe",
           "description": "Choose wipe mode (default) or top-image opacity mode.",
           "inputMethod": "boolean",
           "icon": "image:compare"

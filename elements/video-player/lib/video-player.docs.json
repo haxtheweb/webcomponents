@@ -492,6 +492,16 @@
       ],
       "advanced": [
         {
+          "property": "audioDescriptionSource",
+          "title": "Audio Description Track",
+          "description": "URL to an audio description track (MP3 file) that provides narration of visual elements.",
+          "inputMethod": "haxupload",
+          "noCamera": true,
+          "noVoiceRecord": true,
+          "noScreenRecord": true,
+          "validationType": "url"
+        },
+        {
           "property": "startTime",
           "title": "Start time",
           "description": "Start video at a specific time (seconds).",
@@ -510,15 +520,15 @@
           "inputMethod": "boolean"
         },
         {
-          "property": "hideYoutubeLink",
-          "title": "Remove open on YouTube button",
-          "description": "Removes the button for opening the video on YouTube.",
+          "property": "hideTranscript",
+          "title": "Hide Transcript",
+          "description": "Hide transcript by default.",
           "inputMethod": "boolean"
         },
         {
-          "property": "linkable",
-          "title": "Include a share link?",
-          "description": "Provides a link to share the video.",
+          "property": "darkTranscript",
+          "title": "Dark theme for transcript",
+          "description": "Enable dark theme for the transcript.",
           "inputMethod": "boolean"
         },
         {
@@ -528,29 +538,25 @@
           "inputMethod": "boolean"
         },
         {
-          "property": "hideTranscript",
-          "title": "Hide Transcript",
-          "description": "Hide transcript by default.",
+          "property": "linkable",
+          "title": "Include a share link?",
+          "description": "Provides a link to share the video.",
           "inputMethod": "boolean"
         },
         {
-          "property": "audioDescriptionSource",
-          "title": "Audio Description Track",
-          "description": "URL to an audio description track (MP3 file) that provides narration of visual elements.",
-          "inputMethod": "haxupload",
-          "noCamera": true,
-          "noVoiceRecord": true,
-          "noScreenRecord": true,
-          "validationType": "url"
-        },
+          "property": "hideYoutubeLink",
+          "title": "Remove open on YouTube button",
+          "description": "Removes the button for opening the video on YouTube.",
+          "inputMethod": "boolean"
+        }
+      ],
+      "developer": [
         {
           "property": "accentColor",
           "title": "Accent color",
           "description": "(deprecated) Select the accent color for the player.",
           "inputMethod": "colorpicker"
-        }
-      ],
-      "developer": [
+        },
         {
           "property": "crossorigin",
           "title": "Crossorigin",
@@ -566,12 +572,6 @@
           "property": "allowBackgroundPlay",
           "title": "Allow background playback",
           "description": "Keep playing when the browser tab loses focus.",
-          "inputMethod": "boolean"
-        },
-        {
-          "property": "darkTranscript",
-          "title": "Dark theme for transcript",
-          "description": "Enable dark theme for the transcript.",
           "inputMethod": "boolean"
         },
         {
@@ -612,7 +612,7 @@
       }
     ]
   },
-  "surfaceHash": "6c233347a187",
+  "surfaceHash": "3c1c0915bea3",
   "walkthroughs": [
     {
       "id": "",
@@ -620,13 +620,13 @@
       "order": 0,
       "src": "video-player.motion.json",
       "file": "lib/video-player.motion.json",
-      "status": "stale"
+      "status": "awaiting"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/video-player.motion.json",
-    "status": "stale"
+    "status": "awaiting"
   },
   "video": null,
   "source": {

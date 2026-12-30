@@ -937,6 +937,20 @@
             },
             {
               "kind": "method",
+              "name": "announceInsert",
+              "parameters": [
+                {
+                  "name": "tags",
+                  "description": "of the blocks added",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ],
+              "description": "Tell screen reader users what they just added (WCAG 4.1.3). Only for what\na person inserts: haxInsert also runs while typing, pasting and importing,\nwhere this would be noise."
+            },
+            {
+              "kind": "method",
               "name": "haxInsert",
               "parameters": [
                 {
@@ -1200,6 +1214,16 @@
             {
               "kind": "method",
               "name": "redo"
+            },
+            {
+              "kind": "method",
+              "name": "__blockChosenSinceEditing",
+              "description": "The block in this body that became active since editing last ended, or\nnull: one still active from the edit before does not count.",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              }
             },
             {
               "kind": "method",
@@ -1838,7 +1862,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ addContent: \"Add Content\", cantBeTransformed: \"Sorry, this can not be transformed!\", typeForQuickActions: \"Type '/' for quick actions\", addBlockHere: \"Add a block here (/)\", makeAGallery: \"Make a gallery\", leaveEditingHint: \"Editing. Tab indents text. To leave the editing area, press Escape, then Tab.\", }"
+              "default": "{ addContent: \"Add Content\", cantBeTransformed: \"Sorry, this can not be transformed!\", typeForQuickActions: \"Type '/' for quick actions\", addBlockHere: \"Add a block here (/)\", makeAGallery: \"Make a gallery\", leaveEditingHint: \"Editing. Tab indents text. To leave the editing area, press Escape, then Tab.\", blockAdded: \"{block} added\", blocksAdded: \"Blocks added: {count}\", }"
             },
             {
               "kind": "field",
@@ -1850,6 +1874,17 @@
               "description": "text for a polite live region: tells screen reader users how to\nleave the editing area, since Tab indents while editing",
               "default": "\"\"",
               "attribute": "__editingHint"
+            },
+            {
+              "kind": "field",
+              "name": "__insertAnnouncement",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "text for a polite live region: says which block the person just added",
+              "default": "\"\"",
+              "attribute": "__insertAnnouncement"
             },
             {
               "kind": "field",
@@ -1958,6 +1993,15 @@
               "description": "text for a polite live region: tells screen reader users how to\nleave the editing area, since Tab indents while editing",
               "default": "\"\"",
               "fieldName": "__editingHint"
+            },
+            {
+              "name": "__insertAnnouncement",
+              "type": {
+                "text": "string"
+              },
+              "description": "text for a polite live region: says which block the person just added",
+              "default": "\"\"",
+              "fieldName": "__insertAnnouncement"
             },
             {
               "name": "hax-mover",
@@ -4756,6 +4800,287 @@
     },
     {
       "kind": "javascript-module",
+      "path": "lib/hax-file-folders.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "FOLDER_ICON",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"icons:folder\""
+        },
+        {
+          "kind": "variable",
+          "name": "FOLDERS_CHANGED_EVENT",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"hax-file-folders-changed\"",
+          "description": "said on globalThis when a folder was made, renamed, filled or deleted"
+        },
+        {
+          "kind": "function",
+          "name": "folderPath",
+          "parameters": [
+            {
+              "name": "value"
+            }
+          ],
+          "description": "The path in files/ a value names: \"files/media/\" and \"/media\" are \"media\"."
+        },
+        {
+          "kind": "function",
+          "name": "folderOfFile",
+          "parameters": [
+            {
+              "name": "path"
+            }
+          ],
+          "description": "The folder a file is in, as a path in files/ (\"\" for files/ itself)."
+        },
+        {
+          "kind": "function",
+          "name": "folderProblem",
+          "parameters": [
+            {
+              "name": "value"
+            }
+          ],
+          "description": "Which rule a folder path breaks: \"name\", \"long\", \"deep\" or \"managed\", or \"\"\nwhen files can be put there."
+        },
+        {
+          "kind": "function",
+          "name": "folderNameProblem",
+          "parameters": [
+            {
+              "name": "name"
+            },
+            {
+              "name": "parent",
+              "default": "\"\""
+            }
+          ],
+          "description": "Which rule one new folder name breaks when put in `parent`."
+        },
+        {
+          "kind": "function",
+          "name": "folderTrail",
+          "parameters": [
+            {
+              "name": "value"
+            }
+          ],
+          "description": "\"files / media / course-a\""
+        },
+        {
+          "kind": "function",
+          "name": "folderSteps",
+          "parameters": [
+            {
+              "name": "value"
+            }
+          ],
+          "description": "The folders on the way to this one, files/ first: [{ path, name }]"
+        },
+        {
+          "kind": "function",
+          "name": "hasFolders",
+          "description": "The site's backend has the folder operations."
+        },
+        {
+          "kind": "function",
+          "name": "readFolders",
+          "parameters": [
+            {
+              "name": "data"
+            }
+          ],
+          "description": "folders from a response, with paths in files/"
+        },
+        {
+          "kind": "function",
+          "name": "siteFolders",
+          "parameters": [
+            {
+              "name": "caller",
+              "default": "null"
+            },
+            {
+              "name": "fresh",
+              "default": "false"
+            }
+          ],
+          "description": "Every folder the site has. Asked for once and shared by every field on the\npage until something changes one; [] when the backend has none or didn't\nanswer."
+        },
+        {
+          "kind": "function",
+          "name": "foldersChanged",
+          "description": "Say that the site's folders are not what they were."
+        },
+        {
+          "kind": "function",
+          "name": "lastUploadFolder",
+          "description": "The folder files were last put in on this site, on this browser."
+        },
+        {
+          "kind": "function",
+          "name": "rememberUploadFolder",
+          "parameters": [
+            {
+              "name": "folder"
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "renderFolderCrumbs",
+          "parameters": [
+            {
+              "name": "{ folder, label, onOpen, disabled }"
+            }
+          ],
+          "description": "The way to the open folder. Every step but the last is a button that opens\nit; the last says where this is and takes the focus after a folder opens."
+        },
+        {
+          "kind": "variable",
+          "name": "FolderCrumbStyles",
+          "default": "css` .crumbs { min-width: 0; } .crumbs ol { display: flex; flex-flow: row wrap; align-items: center; justify-content: flex-start; width: auto; max-width: none; margin: 0; padding: 0; list-style: none; text-align: start; font-size: var(--hax-ui-admin-font-size); line-height: 1.3; } .crumbs li { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; margin: 0; padding: 0; font-size: inherit; line-height: inherit; } .crumbs li + li::before { content: \"/\"; padding: 0 2px; color: var(--hax-ui-text-muted); } .crumbs .crumb { box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--hax-ui-gap); min-width: 0; max-width: 100%; min-height: 32px; margin: 0; padding: 0 var(--hax-ui-gap); border: 0; border-radius: var(--hax-ui-radius); background-color: transparent; color: var(--hax-ui-text); font-family: inherit; font-size: inherit; --simple-icon-width: 16px; --simple-icon-height: 16px; --simple-icon-color: currentColor; } .crumbs .crumb > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; /* room for the underline, which overflow would cut */ line-height: 1.7; } .crumbs button.crumb { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; } .crumbs button.crumb:hover { background-color: var(--hax-ui-hover); } .crumbs button.crumb[disabled] { cursor: default; } .crumbs .here { font-weight: var(--ddd-font-weight-bold, 700); } .crumbs .crumb:focus-visible { outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus); outline-offset: 1px; } `"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FOLDER_ICON",
+          "declaration": {
+            "name": "FOLDER_ICON",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FOLDERS_CHANGED_EVENT",
+          "declaration": {
+            "name": "FOLDERS_CHANGED_EVENT",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "folderPath",
+          "declaration": {
+            "name": "folderPath",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "folderOfFile",
+          "declaration": {
+            "name": "folderOfFile",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "folderProblem",
+          "declaration": {
+            "name": "folderProblem",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "folderNameProblem",
+          "declaration": {
+            "name": "folderNameProblem",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "folderTrail",
+          "declaration": {
+            "name": "folderTrail",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "folderSteps",
+          "declaration": {
+            "name": "folderSteps",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hasFolders",
+          "declaration": {
+            "name": "hasFolders",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "readFolders",
+          "declaration": {
+            "name": "readFolders",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "siteFolders",
+          "declaration": {
+            "name": "siteFolders",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "foldersChanged",
+          "declaration": {
+            "name": "foldersChanged",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "lastUploadFolder",
+          "declaration": {
+            "name": "lastUploadFolder",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rememberUploadFolder",
+          "declaration": {
+            "name": "rememberUploadFolder",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "renderFolderCrumbs",
+          "declaration": {
+            "name": "renderFolderCrumbs",
+            "module": "lib/hax-file-folders.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FolderCrumbStyles",
+          "declaration": {
+            "name": "FolderCrumbStyles",
+            "module": "lib/hax-file-folders.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "lib/hax-gizmo-browser.js",
       "declarations": [
         {
@@ -5004,7 +5329,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ filterContentTypes: \"Filter Blocks\", recent: \"Recent\", popular: \"Popular\", beta: \"Beta\", deprecated: \"Deprecated\", }"
+              "default": "{ filterContentTypes: \"Filter Blocks\", recent: \"Recent\", popular: \"Popular\", noBlocksMatch: 'No blocks match \"{text}\"', blocksShown: \"Blocks shown: {count}\", beta: \"Beta\", deprecated: \"Deprecated\", }"
             },
             {
               "kind": "field",
@@ -7800,6 +8125,16 @@
             },
             {
               "kind": "method",
+              "name": "_hasMore",
+              "parameters": [
+                {
+                  "name": "novice"
+                }
+              ],
+              "description": "whether More tools has a tool behind it. The novice bar leaves out\nDuplicate, HTML and Lock, so it is empty unless the block brings its own"
+            },
+            {
+              "kind": "method",
               "name": "_sourceTemplate",
               "description": "while a block's HTML is being edited the bar only offers Apply changes\nand Cancel, so it is clear the edit has to be finished first"
             },
@@ -7886,6 +8221,15 @@
             {
               "kind": "method",
               "name": "_formatMenu"
+            },
+            {
+              "kind": "method",
+              "name": "_alignmentChoices",
+              "parameters": [
+                {
+                  "name": "align"
+                }
+              ]
             },
             {
               "kind": "method",
@@ -8160,6 +8504,15 @@
               },
               "default": "\"hax:paragraph\"",
               "attribute": "activeTagIcon"
+            },
+            {
+              "kind": "field",
+              "name": "previewPlatform",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "description": "{ audience, part } to draw the bar with, in place of what the site\nhas saved; part \"alignment\" is only that piece of the Format menu.\nSet before the first render, by hax-text-editor-toolbar-preview"
             },
             {
               "kind": "field",
@@ -8933,6 +9286,72 @@
       "kind": "javascript-module",
       "path": "lib/hax-store.js",
       "declarations": [
+        {
+          "kind": "function",
+          "name": "haxPristinePropertyDefaults",
+          "parameters": [
+            {
+              "name": "tag",
+              "description": "custom element tag name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "The values a tag's properties have on a brand new element, before anyone\nhas set anything.",
+          "return": {
+            "type": {
+              "text": "object|null"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "haxIsUnsetDefault",
+          "parameters": [
+            {
+              "name": "node",
+              "description": "the block being saved",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "tag",
+              "description": "its tag name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "prop",
+              "description": "property name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "attr",
+              "description": "the attribute it would save as",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "description": "the property's value now",
+              "type": {
+                "text": "*"
+              }
+            }
+          ],
+          "description": "Whether a property still holds the value a brand new element has, on a\nblock whose markup never set it. Saving it would add an attribute the\nauthor didn't write, so a block nobody touched would change on save.\nA property that is written to the tag by the element itself (reflect) is\nnot covered: its attribute is already on the block and saves as before.",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          }
+        },
         {
           "kind": "class",
           "description": "",
@@ -9806,6 +10225,19 @@
             },
             {
               "kind": "method",
+              "name": "_elementImportPath",
+              "parameters": [
+                {
+                  "name": "item"
+                },
+                {
+                  "name": "basePath"
+                }
+              ],
+              "description": "Where an app store element is imported from, or null when it may not be.\nA HAXcms plugin's block arrives as an absolute URL on this site\n(haxcms-plugins spec/07 8.3) and is imported as given.\nSecurity: the app store is JSON a site can point anywhere, so a\ncross-origin module only comes from an origin we trust (or that the app\nstore explicitly opted into, see isAllowedExternalImport)."
+            },
+            {
+              "kind": "method",
               "name": "_handleDynamicImports",
               "parameters": [
                 {
@@ -9924,6 +10356,24 @@
                 }
               ],
               "description": "Check if a platform capability is allowed\nDefaults to true if platformConfig is not explicitly defined",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "toolbarToolHidden",
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Whether this site hides a text toolbar tool (hax-toolbar-tools.js)",
               "return": {
                 "type": {
                   "text": "boolean"
@@ -10606,6 +11056,27 @@
             },
             {
               "kind": "method",
+              "name": "_translateSettings",
+              "parameters": [
+                {
+                  "name": "fields",
+                  "description": "settings from the base haxProperties, changed in place",
+                  "type": {
+                    "text": "Array"
+                  }
+                },
+                {
+                  "name": "overlay",
+                  "description": "the same settings from the locale file",
+                  "type": {
+                    "text": "Array"
+                  }
+                }
+              ],
+              "description": "Write translated text onto a list of settings fields. The block's own\nschema decides which fields and options exist; a locale file only\nsupplies their text. So an option or a nested field the locale file does\nnot know yet stays, in the text it already has."
+            },
+            {
+              "kind": "method",
               "name": "_packageLocalesPath",
               "parameters": [
                 {
@@ -10678,7 +11149,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ close: \"Close\", uploadSuccessful: \"Upload successful!\", uploadTooLarge: \"the file is {size} MB, and this site takes files up to {max} MB\", cantHandleLinkType: \"Sorry, HAX doesn't know how to handle that type of link yet.\", pickHowToPresent: \"Pick how to present this {type}\", transformFailedFileLink: \"Post-upload transform failed; inserted a file link.\", imageReplaced: \"Image replaced\", imageReplacedCheckAlt: \"Image replaced. Check that its alternative text still fits.\", imagesDropped: \"{count} images dropped\", whatShouldHappenWithImage: \"What should happen with this image?\", replaceImage: \"Replace image\", replaceImageDesc: \"Keeps caption, citation and style\", addBelow: \"Add below\", addBelowDesc: \"A new image right after this one\", addThemBelow: \"Add them below\", addThemBelowDesc: \"Each as its own image after this one\", makeGallery: \"Make a gallery\", makeGalleryDesc: \"This image plus the new one\", makeGalleryManyDesc: \"This image plus the {count} new ones\", imageAddedBelow: \"Image added below. Give it alternative text.\", imagesAddedBelow: \"Images added below. Give each one alternative text.\", cancel: \"Cancel\", imageDropCancelled: \"The image was uploaded to your site files but not placed on the page.\", whatShouldFileBecome: \"What should this file become?\", showIt: \"Show it\", bringContentsIn: \"Bring the contents in\", alwaysDoThisForType: \"Always do this for .{ext} files\", changeInMySettings: \"You can change this in My Settings.\", fileDropCancelled: \"{name} was uploaded to your site files but not placed on the page.\", fileDropRemembered: \"Dropped .{ext} files will do this from now on. Change it in My Settings.\", fileImportFailed: \"The contents could not be brought in. The file is still in your site files.\", captionsAdded: \"Captions added. Set their language and label in Configure.\", captionsAlreadyOnPlayer: \"These captions are already on this player.\", imageGalleryCreated: \"Image gallery created successfully!\", imageAddedToGallery: \"Image added to gallery successfully!\", mediaFilesDropped: \"{count} media files dropped\", whatShouldHappenWithMedia: \"What should happen with this media?\", replaceMedia: \"Replace it\", replaceMediaDesc: \"The new file plays here instead\", addMediaBelowDesc: \"A new player right after this one\", addMediaThemBelowDesc: \"Each as its own player after this one\", makePlaylist: \"Make a playlist\", makePlaylistDesc: \"This one plus the new one\", makePlaylistManyDesc: \"This one plus the {count} new ones\", mediaReplaced: \"Media replaced. Check its title and captions.\", mediaAddedBelow: \"Media added below.\", mediaAddedBelowMany: \"Media added below, each as its own player.\", mediaDropCancelled: \"The media was uploaded to your site files but not placed on the page.\", imagesAddedToGallery: \"{count} images added to the gallery\", mediaAddedToPlaylistMany: \"{count} files added to the playlist\", mediaPlaylistCreated: \"Media playlist created successfully!\", mediaAddedToPlaylist: \"Media added to playlist successfully!\", imageGalleryCreatedAddMore: \"Image gallery created! Add more images by editing the gallery.\", notAValidTag: \"{tag} is not a valid tag\", termsOfService: \"Terms of service:\", searchApp: \"Search {title}\", insertEmoji: \"Insert emoji\", insertEmojiInline: \"Insert emoji (inline token)\", searchForEmoji: \"Search for an emoji\", insertSymbol: \"Insert symbol\", insertSymbolInline: \"Insert symbol (inline token)\", searchForSymbol: \"Search for a symbol\", joinHaxCommunity: \"Join HAX community\", userTutorials: \"User Tutorials\", // no longer in Merlin; kept until the nightly translations drop them // from every locale (translated files may not have keys en lacks) haxTeachingExcellence: \"HAX Teaching Excellence\", reportAnIssueTogether: \"Report an issue together\", leaveWithoutSaving: \"Are you sure you want to leave? Your work will not be saved!\", letsLearnHax: \"Let's learn HAX\", }"
+              "default": "{ close: \"Close\", uploadSuccessful: \"Upload successful!\", uploadTooLarge: \"the file is {size} MB, and this site takes files up to {max} MB\", cantHandleLinkType: \"Sorry, HAX doesn't know how to handle that type of link yet.\", pickHowToPresent: \"Pick how to present this {type}\", transformFailedFileLink: \"Post-upload transform failed; inserted a file link.\", imageReplaced: \"Image replaced\", imageReplacedCheckAlt: \"Image replaced. Check that its alternative text still fits.\", imagesDropped: \"{count} images dropped\", whatShouldHappenWithImage: \"What should happen with this image?\", whatShouldHappenWithImages: \"What should happen with these images?\", replaceImage: \"Replace image\", replaceImageDesc: \"Keeps caption, citation and style\", addBelow: \"Add below\", addBelowDesc: \"A new image right after this one\", addThemBelow: \"Add them below\", addThemBelowDesc: \"Each as its own image after this one\", makeGallery: \"Make a gallery\", makeGalleryDesc: \"This image plus the new one\", makeGalleryManyDesc: \"This image plus the {count} new ones\", imageAddedBelow: \"Image added below. Give it alternative text.\", imagesAddedBelow: \"Images added below. Give each one alternative text.\", cancel: \"Cancel\", imageDropCancelled: \"The image was uploaded to your site files but not placed on the page.\", imagesDropCancelled: \"The images were uploaded to your site files but not placed on the page.\", whatShouldFileBecome: \"What should this file become?\", showIt: \"Show it\", bringContentsIn: \"Bring the contents in\", alwaysDoThisForType: \"Always do this for .{ext} files\", changeInMySettings: \"You can change this in My Settings.\", fileDropCancelled: \"{name} was uploaded to your site files but not placed on the page.\", fileDropRemembered: \"Dropped .{ext} files will do this from now on. Change it in My Settings.\", fileImportFailed: \"The contents could not be brought in. The file is still in your site files.\", captionsAdded: \"Captions added. Set their language and label in Configure.\", captionsAlreadyOnPlayer: \"These captions are already on this player.\", imageGalleryCreated: \"Image gallery created successfully!\", imageAddedToGallery: \"Image added to gallery successfully!\", mediaFilesDropped: \"{count} media files dropped\", whatShouldHappenWithMedia: \"What should happen with this media?\", replaceMedia: \"Replace it\", replaceMediaDesc: \"The new file plays here instead\", addMediaBelowDesc: \"A new player right after this one\", addMediaThemBelowDesc: \"Each as its own player after this one\", makePlaylist: \"Make a playlist\", makePlaylistDesc: \"This one plus the new one\", makePlaylistManyDesc: \"This one plus the {count} new ones\", mediaReplaced: \"Media replaced. Check its title and captions.\", mediaAddedBelow: \"Media added below.\", mediaAddedBelowMany: \"Media added below, each as its own player.\", mediaDropCancelled: \"The media was uploaded to your site files but not placed on the page.\", imagesAddedToGallery: \"{count} images added to the gallery\", mediaAddedToPlaylistMany: \"{count} files added to the playlist\", mediaPlaylistCreated: \"Media playlist created successfully!\", mediaAddedToPlaylist: \"Media added to playlist successfully!\", imageGalleryCreatedAddMore: \"Image gallery created! Add more images by editing the gallery.\", notAValidTag: \"{tag} is not a valid tag\", termsOfService: \"Terms of service:\", searchApp: \"Search {title}\", insertEmoji: \"Insert emoji\", insertEmojiInline: \"Insert emoji (inline token)\", searchForEmoji: \"Search for an emoji\", insertSymbol: \"Insert symbol\", insertSymbolInline: \"Insert symbol (inline token)\", searchForSymbol: \"Search for a symbol\", joinHaxCommunity: \"Join HAX community\", userTutorials: \"User Tutorials\", // no longer in Merlin; kept until the nightly translations drop them // from every locale (translated files may not have keys en lacks) haxTeachingExcellence: \"HAX Teaching Excellence\", reportAnIssueTogether: \"Report an issue together\", leaveWithoutSaving: \"Are you sure you want to leave? Your work will not be saved!\", letsLearnHax: \"Let's learn HAX\", }"
             },
             {
               "kind": "field",
@@ -11376,6 +11847,22 @@
       ],
       "exports": [
         {
+          "kind": "js",
+          "name": "haxPristinePropertyDefaults",
+          "declaration": {
+            "name": "haxPristinePropertyDefaults",
+            "module": "lib/hax-store.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "haxIsUnsetDefault",
+          "declaration": {
+            "name": "haxIsUnsetDefault",
+            "module": "lib/hax-store.js"
+          }
+        },
+        {
           "kind": "custom-element-definition",
           "declaration": {
             "name": "HaxStore",
@@ -12062,6 +12549,153 @@
     },
     {
       "kind": "javascript-module",
+      "path": "lib/hax-text-editor-toolbar-preview.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`hax-text-editor-toolbar-preview`\nThe editor's own block bar, text toolbar and selection bubble on a sample\nline, for an experience level and a set of hidden buttons that are not\nsaved yet (haxtheweb/issues#3574). It is a picture of them: nothing in it\ncan be clicked or focused, and `label` is what a screen reader says.",
+          "name": "HaxTextEditorToolbarPreview",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_toolbar"
+            },
+            {
+              "kind": "field",
+              "name": "audience",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "\"novice\" or \"expert\"",
+              "default": "\"expert\"",
+              "attribute": "audience"
+            },
+            {
+              "kind": "field",
+              "name": "hiddenButtons",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "description": "ids of the hidden tools (hax-toolbar-tools.js)",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "text alternative for the picture",
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "sampleText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "the sample line, and the part of it drawn as selected",
+              "default": "\"\"",
+              "attribute": "sample-text"
+            },
+            {
+              "kind": "field",
+              "name": "selectedText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "selected-text"
+            },
+            {
+              "kind": "field",
+              "name": "__block",
+              "default": "page.children[1]"
+            },
+            {
+              "kind": "field",
+              "name": "__alignment",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ part: \"alignment\" }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "audience",
+              "type": {
+                "text": "string"
+              },
+              "description": "\"novice\" or \"expert\"",
+              "default": "\"expert\"",
+              "fieldName": "audience"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "text alternative for the picture",
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "sample-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "the sample line, and the part of it drawn as selected",
+              "default": "\"\"",
+              "fieldName": "sampleText"
+            },
+            {
+              "name": "selected-text",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "selectedText"
+            }
+          ],
+          "superclass": {
+            "name": "DDD",
+            "package": "@haxtheweb/d-d-d/d-d-d.js"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "HaxTextEditorToolbarPreview",
+            "module": "lib/hax-text-editor-toolbar-preview.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HaxTextEditorToolbarPreview",
+          "declaration": {
+            "name": "HaxTextEditorToolbarPreview",
+            "module": "lib/hax-text-editor-toolbar-preview.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "lib/hax-text-editor-toolbar.js",
       "declarations": [
         {
@@ -12069,6 +12703,20 @@
           "description": "`hax-text-editor-toolbar`\na customized toolbar (with buttons) for HAX",
           "name": "HaxTextEditorToolbar",
           "members": [
+            {
+              "kind": "method",
+              "name": "_toolHidden",
+              "parameters": [
+                {
+                  "name": "id"
+                }
+              ],
+              "description": "this toolbar's settings: the site's, or the ones being previewed"
+            },
+            {
+              "kind": "method",
+              "name": "_isNovice"
+            },
             {
               "kind": "method",
               "name": "_platformAllowsTag",
@@ -12096,6 +12744,16 @@
                   "default": "[]"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "_tools",
+              "parameters": [
+                {
+                  "name": "ids"
+                }
+              ],
+              "description": "the buttons of these tools (hax-toolbar-tools.js), without the ones this\nsite hides or whose block it does not allow"
             },
             {
               "kind": "method",
@@ -12159,6 +12817,12 @@
               "kind": "field",
               "name": "h2Button",
               "description": "default config for a heading 2 button",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "h3Button",
+              "description": "default config for a heading 3 button",
               "readonly": true
             },
             {
@@ -12237,6 +12901,12 @@
               "kind": "field",
               "name": "unlinkButton",
               "description": "default config for a link button",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "linkButtonGroup",
+              "description": "Link and Remove Link go together",
               "readonly": true
             },
             {
@@ -12568,6 +13238,35 @@
               "description": "Updates visibility of contextual buttons based on selection and cursor position"
             },
             {
+              "kind": "method",
+              "name": "registerButton",
+              "parameters": [
+                {
+                  "name": "button"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_showPreview",
+              "description": "the buttons as they look with text selected and every format open"
+            },
+            {
+              "kind": "field",
+              "name": "_platformKey",
+              "description": "the site settings the buttons depend on, as one value to compare",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_platformChanged",
+              "description": "a saved Editor or Blocks setting changes the buttons in place"
+            },
+            {
+              "kind": "method",
+              "name": "_rebuildButtons"
+            },
+            {
               "kind": "field",
               "name": "selectionBubble",
               "readonly": true
@@ -12881,6 +13580,15 @@
                 "text": "boolean"
               },
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "previewPlatform",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "description": "{ audience, hiddenButtons } to draw the toolbar with, in place of\nwhat the site has saved. Set before the first render, by\nhax-text-editor-toolbar-preview"
             },
             {
               "kind": "field",
@@ -13297,6 +14005,30 @@
           "declaration": {
             "name": "HaxTextEditor",
             "module": "lib/hax-text-editor.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/hax-text-toolbar-styles.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "HaxTextToolbarStyles",
+          "type": {
+            "text": "array"
+          },
+          "default": "[ css` #topcontextmenu { width: auto; max-width: 100%; position: absolute; bottom: 0; margin-bottom: 10px; margin-left: -10px; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 1px; box-sizing: border-box; font-family: var(--hax-ui-admin-font-family); color: var(--hax-ui-color); background-color: var(--hax-ui-surface); /* floats over page content: in light mode the strong edge shows where the bar ends on a white or paper page */ border: 1px solid var(--hax-ui-line-float); border-radius: var(--hax-ui-radius-lg); box-shadow: var(--hax-ui-shadow-popover); } /* the bar's surface fades with its tools (e.g. while typing); only the surface, so the selection bubble inside it is unaffected */ #topcontextmenu { transition: background-color var(--ddd-duration-normal, 0.3s) ease-in-out, border-color var(--ddd-duration-normal, 0.3s) ease-in-out, box-shadow var(--ddd-duration-normal, 0.3s) ease-in-out; } #topcontextmenu:not( :has( > hax-plate-context.hax-context-visible, > hax-plate-context.hax-context-menu-active ) ) { background-color: transparent; border-color: transparent; box-shadow: none; pointer-events: none; } /* one row: the block tools, then (with More tools open) the insert-at-cursor tools; inline formatting is in the selection bubble */ #topcontextmenu { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 2px; width: max-content; max-width: calc(100vw - 16px); } #topcontextmenu[more-open] :is(#textcontextmenu, .hax-text-toolbar)[bubble-mode] { border-left: 1px solid var(--hax-ui-line); padding-left: 2px; margin-left: 2px; } #topcontextmenu:not([more-open]) :is(#textcontextmenu, .hax-text-toolbar)[bubble-mode] > :not(.hax-selection-bubble) { display: none !important; } #topcontextmenu:not([more-open]) :is(#textcontextmenu, .hax-text-toolbar)[bubble-mode] { width: 0; min-width: 0; padding: 0; border: 0; overflow: visible; } /* the novice bar: the text tools are a second row, as wide as the wider of the two. As a wrapped row the bar would be as wide as both together and run off the screen */ #topcontextmenu:has( > :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) ) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; } #topcontextmenu > :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) { width: auto; margin-top: 2px; border: 0; border-top: 1px solid var(--hax-ui-line); padding-top: 2px; } /* rows of buttons that wrap on a phone */ :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode])::part(buttons) { height: auto; } /* the block bar's divider, between groups that have a button showing */ :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) > .group + .group:has(> :not([style*=\"display: none\"])) { border-inline-start: 1px solid var(--hax-ui-line); margin-inline-start: 2px; padding-inline-start: 2px; } /* inline formatting bubble: lives in the text toolbar so its buttons keep the toolbar's range and commands, but floats by the selected text with a tip pointing at it */ :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble { display: none; } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-open] { display: flex; align-items: center; gap: 1px; position: fixed; z-index: var(--hax-ui-focus-z-index); padding: 1px; background-color: var(--hax-ui-surface); color: var(--hax-ui-color); border: 1px solid var(--hax-ui-line-strong); border-radius: var(--hax-ui-radius-lg); box-shadow: var(--hax-ui-shadow-popover); animation: hax-selection-bubble-in var(--hax-ui-duration) var(--hax-ui-easing-move); } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-open]::before, :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-open]::after { content: \"\"; position: absolute; left: var(--hax-selection-bubble-tip-x, 50%); width: 0; height: 0; border-style: solid; border-color: transparent; pointer-events: none; } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-open]::before { margin-left: -9px; border-width: 9px; } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-open]::after { margin-left: -8px; border-width: 8px; } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-tip=\"up\"]::before { bottom: 100%; border-bottom-color: var(--hax-ui-line-strong); } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-tip=\"up\"]::after { bottom: 100%; border-bottom-color: var(--hax-ui-surface); } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-tip=\"down\"]::before { top: 100%; border-top-color: var(--hax-ui-line-strong); } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-tip=\"down\"]::after { top: 100%; border-top-color: var(--hax-ui-surface); } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble > .hax-selection-more { display: none; } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-more] > .hax-selection-more { display: flex; border-left: 1px solid var(--hax-ui-line); padding-left: 1px; } /* the extra formats slide out from the toggle one after another, so it is clear what was added */ :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-more] > .hax-selection-more > * { animation: hax-selection-more-in 180ms var(--hax-ui-easing-move) both; animation-delay: calc(var(--hax-more-i, 0) * 18ms); } :is(#textcontextmenu, .hax-text-toolbar) .hax-selection-more-toggle::part(icon) { transition: transform var(--hax-ui-duration-move) var(--hax-ui-easing-move); } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-more] .hax-selection-more-toggle::part(icon) { transform: rotate(180deg); } /* the bubble and the insert-at-cursor tools use the block bar's buttons: 16px icons in 32px buttons, no borders, the same hover, pressed and disabled states */ :is(#textcontextmenu, .hax-text-toolbar)[hidden] { display: none; } :is(#textcontextmenu, .hax-text-toolbar)[bubble-mode] { border: 0; outline: 0; background-color: transparent; } :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) { outline: 0; background-color: transparent; } :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) > .group, :is(#textcontextmenu, .hax-text-toolbar)[bubble-mode] > .group { --simple-toolbar-button-width: var(--hax-ui-icon); --simple-toolbar-button-height: var(--hax-ui-icon); --simple-toolbar-button-padding: 8px; --simple-toolbar-button-border-width: 0; --simple-toolbar-border-radius: var(--hax-ui-radius); --simple-toolbar-button-color: var(--hax-ui-color); --simple-toolbar-button-bg: transparent; --simple-toolbar-button-opacity: 1; --simple-toolbar-button-hover-color: var(--hax-ui-color); --simple-toolbar-button-hover-bg: var(--hax-ui-hover); --simple-toolbar-button-hover-border-color: transparent; --simple-toolbar-button-hover-opacity: 1; --simple-toolbar-button-toggled-color: var(--hax-ui-color); --simple-toolbar-button-toggled-bg: var(--hax-ui-selected); --simple-toolbar-button-toggled-border-color: transparent; --simple-toolbar-button-toggled-opacity: 1; --simple-toolbar-button-disabled-color: var(--hax-ui-disabled-color); --simple-toolbar-button-disabled-bg: transparent; --simple-toolbar-button-disabled-border-color: transparent; --simple-toolbar-button-disabled-opacity: 1; --rich-text-editor-button-toggled-bg: var(--hax-ui-selected); --simple-icon-width: var(--hax-ui-icon); --simple-icon-height: var(--hax-ui-icon); border: 0; gap: 0; line-height: normal; height: auto; } :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) > .group .group, :is(#textcontextmenu, .hax-text-toolbar)[bubble-mode] > .group .group { border: 0; gap: 0; height: auto; } :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-open] { pointer-events: auto; } /* link field and link card take the bubble's place */ :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-mode] > :not(.hax-link-form):not(.hax-link-card) { display: none !important; } :is(#textcontextmenu, .hax-text-toolbar) .hax-link-form, :is(#textcontextmenu, .hax-text-toolbar) .hax-link-card { display: flex; align-items: center; gap: 2px; padding-left: 6px; font-family: var(--hax-ui-admin-font-family); font-size: var(--hax-ui-admin-font-size); } /* on a phone a long address and Link options take two rows */ :is(#textcontextmenu, .hax-text-toolbar) .hax-link-card { flex-wrap: wrap; max-width: calc(100vw - 24px); box-sizing: border-box; } /* the address row, then Open in new window on its own row */ :is(#textcontextmenu, .hax-text-toolbar) .hax-link-form { display: grid; grid-template-columns: auto 1fr auto auto; } :is(#textcontextmenu, .hax-text-toolbar) .hax-link-form .hax-link-target { grid-column: 1 / -1; min-height: var(--hax-ui-row-height); padding: 0 var(--hax-ui-gap); border-color: transparent; background-color: transparent; } /* the box, then its words */ :is(#textcontextmenu, .hax-text-toolbar) .hax-link-target::part(field-main) { justify-content: flex-start; align-items: center; } :is(#textcontextmenu, .hax-text-toolbar) .hax-link-target::part(field-main-inner) { order: -1; flex: 0 0 auto; width: auto; margin-inline-end: var(--hax-ui-gap-md); } :is(#textcontextmenu, .hax-text-toolbar) .hax-link-new-window { display: inline-flex; padding: 0 6px; color: var(--hax-ui-text-muted); --simple-icon-width: var(--hax-ui-icon); --simple-icon-height: var(--hax-ui-icon); } :is(#textcontextmenu, .hax-text-toolbar) .hax-link-form > simple-icon-lite { --simple-icon-width: var(--hax-ui-icon); --simple-icon-height: var(--hax-ui-icon); color: var(--hax-ui-color-faded); margin-right: 2px; } :is(#textcontextmenu, .hax-text-toolbar) .hax-link-form input { width: 260px; max-width: 52vw; height: 28px; padding: 0 8px; border: 1px solid var(--hax-ui-line-strong); border-radius: var(--hax-ui-radius); background: transparent; color: var(--hax-ui-color); font: inherit; } :is(#textcontextmenu, .hax-text-toolbar) .hax-link-form input:focus { outline: var(--hax-ui-focus-width, 2px) solid var(--hax-ui-focus); outline-offset: -1px; border-color: transparent; } :is(#textcontextmenu, .hax-text-toolbar) .hax-link-form input[aria-invalid=\"true\"] { border-color: var(--hax-ui-danger); } :is(#textcontextmenu, .hax-text-toolbar) .hax-link-card a { display: inline-block; max-width: 240px; padding: 0 6px; line-height: 28px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: var(--hax-ui-radius); color: var(--hax-ui-accent-strong); } :is(#textcontextmenu, .hax-text-toolbar) .hax-link-card a:hover { background-color: var(--hax-ui-hover); } :is(#textcontextmenu, .hax-text-toolbar) .hax-bubble-btn { display: inline-flex; align-items: center; justify-content: center; height: var(--hax-ui-row-height); min-width: var(--hax-ui-row-height); padding: 0 6px; border: 0; border-radius: var(--hax-ui-radius); background: transparent; color: inherit; cursor: pointer; --simple-icon-width: var(--hax-ui-icon); --simple-icon-height: var(--hax-ui-icon); } :is(#textcontextmenu, .hax-text-toolbar) .hax-bubble-btn.labeled { gap: 6px; font: inherit; white-space: nowrap; } :is(#textcontextmenu, .hax-text-toolbar) .hax-bubble-btn:hover:not(:disabled) { background-color: var(--hax-ui-hover); } :is(#textcontextmenu, .hax-text-toolbar) .hax-bubble-btn:disabled { color: var(--hax-ui-disabled-color); cursor: default; } :is(#textcontextmenu, .hax-text-toolbar) .hax-bubble-btn.apply:not(:disabled) { color: var(--hax-ui-accent-strong); } :is(#textcontextmenu, .hax-text-toolbar) .hax-bubble-btn:focus-visible { outline: var(--hax-ui-focus-width, 2px) solid var(--hax-ui-focus); } @keyframes hax-selection-more-in { from { opacity: 0; transform: translateX(-8px); } } @keyframes hax-selection-bubble-in { from { opacity: 0; transform: translateY(4px); } } @media (prefers-reduced-motion: reduce) { :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble[data-open], :is(#textcontextmenu, .hax-text-toolbar) > .hax-selection-bubble > .hax-selection-more > *, :is(#textcontextmenu, .hax-text-toolbar) .hax-selection-more-toggle::part(icon) { animation: none; transition: none; } } `, ]"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "HaxTextToolbarStyles",
+          "declaration": {
+            "name": "HaxTextToolbarStyles",
+            "module": "lib/hax-text-toolbar-styles.js"
           }
         }
       ]
@@ -13901,6 +14633,88 @@
           "declaration": {
             "name": "HaxToolbarMenu",
             "module": "lib/hax-toolbar-menu.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/hax-toolbar-tools.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "TOOLBAR_TOOL_GROUPS",
+          "type": {
+            "text": "object"
+          },
+          "default": "{ text: [ \"bold\", \"italic\", \"underline\", \"strikethrough\", \"highlight\", \"subscript\", \"superscript\", \"code\", \"keyboardKey\", \"abbreviation\", \"language\", \"removeFormat\", ], insert: [\"link\", \"symbol\", \"emoji\", \"icon\"], paragraph: [\"alignment\"], }",
+          "description": "the tools in the order Site Settings › Editor lists them, by group"
+        },
+        {
+          "kind": "function",
+          "name": "toolbarToolGetter",
+          "parameters": [
+            {
+              "name": "id"
+            }
+          ],
+          "description": "The toolbar getter that has a tool's button."
+        },
+        {
+          "kind": "function",
+          "name": "toolbarToolTag",
+          "parameters": [
+            {
+              "name": "id"
+            }
+          ],
+          "description": "The block tag a tool needs, or \"\" when it needs none."
+        },
+        {
+          "kind": "function",
+          "name": "toolbarToolFor",
+          "parameters": [
+            {
+              "name": "id"
+            },
+            {
+              "name": "audience"
+            }
+          ],
+          "description": "Whether a tool is in the toolbar of an audience (\"novice\" or \"expert\")."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "TOOLBAR_TOOL_GROUPS",
+          "declaration": {
+            "name": "TOOLBAR_TOOL_GROUPS",
+            "module": "lib/hax-toolbar-tools.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toolbarToolGetter",
+          "declaration": {
+            "name": "toolbarToolGetter",
+            "module": "lib/hax-toolbar-tools.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toolbarToolTag",
+          "declaration": {
+            "name": "toolbarToolTag",
+            "module": "lib/hax-toolbar-tools.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toolbarToolFor",
+          "declaration": {
+            "name": "toolbarToolFor",
+            "module": "lib/hax-toolbar-tools.js"
           }
         }
       ]
@@ -14574,6 +15388,20 @@
               "description": "A file finished uploading from the field above the list. Files go up\none at a time, so the list reloads as each lands and one toast keeps\na running count for the batch."
             },
             {
+              "kind": "method",
+              "name": "_reloadSoon"
+            },
+            {
+              "kind": "method",
+              "name": "_isShowing",
+              "description": "whether the list is drawn on screen right now"
+            },
+            {
+              "kind": "method",
+              "name": "_shownAgain",
+              "description": "shown again after changes it sat out: read the list now"
+            },
+            {
               "kind": "field",
               "name": "app",
               "readonly": true
@@ -14589,6 +15417,32 @@
               "name": "_usesSiteApi",
               "description": "the site API answers for the site's files (a HAXcms backend)",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_usesFolders",
+              "description": "the site's files, on a backend with folders",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_oneFolder",
+              "description": "the list shows one folder; a filter covers every one",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_openFolder",
+              "parameters": [
+                {
+                  "name": "folder"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_tellUploadField",
+              "description": "the upload field in after-filter puts files in the open folder"
             },
             {
               "kind": "method",
@@ -14914,11 +15768,33 @@
             },
             {
               "kind": "field",
+              "name": "folder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "the open folder of the site's files, as a path in files/",
+              "default": "\"\"",
+              "attribute": "folder"
+            },
+            {
+              "kind": "field",
+              "name": "folders",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "description": "the folders in it",
+              "default": "[]",
+              "attribute": "folders"
+            },
+            {
+              "kind": "field",
               "name": "t",
               "type": {
                 "text": "object"
               },
-              "default": "{ source: \"Source\", siteFiles: \"Site files\", filterFiles: \"Filter files\", searchSource: \"Search {source}\", fileCount: \"{n} files\", fileCountOne: \"1 file\", fileCountOf: \"{n} of {total} files\", showMore: \"Show more\", noFilesMatch: \"No files match\", noFilesYet: \"No files yet. Drop files above to upload them.\", loadingFiles: \"Loading files\", couldNotReach: \"Could not reach {source}\", manageFiles: \"Manage files\", selectedCount: \"{count} selected\", selectedFiles: \"Selected files\", clearSelection: \"Clear selection\", insertAs: \"Insert as {element}\", insertAll: \"Insert all\", insertAsGallery: \"Insert as image gallery\", insertAsPlaylist: \"Insert as media playlist\", setPageMedia: \"Set as page media\", pageMediaSet: \"Page media updated\", fileUploadedCount: \"1 file uploaded\", filesUploadedCount: \"{n} files uploaded\", }"
+              "default": "{ source: \"Source\", siteFiles: \"Site files\", filterFiles: \"Filter files\", searchSource: \"Search {source}\", fileCount: \"{n} files\", fileCountOne: \"1 file\", fileCountOf: \"{n} of {total} files\", showMore: \"Show more\", noFilesMatch: \"No files match\", noFilesYet: \"No files yet. Drop files above to upload them.\", loadingFiles: \"Loading files\", couldNotReach: \"Could not reach {source}\", manageFiles: \"Manage files\", openFolderTitle: \"Open folder\", openFolder: \"Open folder {name}\", folderEmpty: \"This folder is empty. Drop files above to upload them here.\", folderFiles: \"{n} files\", selectedCount: \"{count} selected\", selectedFiles: \"Selected files\", clearSelection: \"Clear selection\", insertAs: \"Insert as {element}\", insertAll: \"Insert all\", insertAsGallery: \"Insert as image gallery\", insertAsPlaylist: \"Insert as media playlist\", setPageMedia: \"Set as page media\", pageMediaSet: \"Page media updated\", fileUploadedCount: \"1 file uploaded\", filesUploadedCount: \"{n} files uploaded\", }"
             },
             {
               "kind": "field",
@@ -15015,6 +15891,24 @@
               },
               "default": "[]",
               "fieldName": "selected"
+            },
+            {
+              "name": "folder",
+              "type": {
+                "text": "string"
+              },
+              "description": "the open folder of the site's files, as a path in files/",
+              "default": "\"\"",
+              "fieldName": "folder"
+            },
+            {
+              "name": "folders",
+              "type": {
+                "text": "array"
+              },
+              "description": "the folders in it",
+              "default": "[]",
+              "fieldName": "folders"
             }
           ],
           "mixins": [
@@ -15553,6 +16447,66 @@
               "kind": "field",
               "name": "fields",
               "description": "#3028: append the inline image-action collapse after the inherited\nupload markup. SimpleFieldsUpload.render() renders `${this.fields}` inside\na <fieldset>, so extending the fields getter is the single injection point.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_asksForFolder",
+              "description": "the field asks where: it is shown, and no host says it",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_folderForUpload",
+              "description": "the folder in files/ the next upload goes into, \"\" for files/ itself",
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_folderPicked",
+              "description": "the folder chosen here, else the one last used on this site",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_loadFolders",
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_onFolderPicked",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_folderTemplate",
+              "description": "Upload to folder: only on a site that has folders",
               "readonly": true,
               "inheritedFrom": {
                 "name": "HaxUploadField",
@@ -16114,6 +17068,46 @@
             },
             {
               "kind": "field",
+              "name": "uploadFolder",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "description": "The folder in files/ this field's uploads go into, set by a host\nthat shows which one that is (the Files page, the tray). null: the\nfield asks, once the site has folders (haxtheweb/issues#3525).",
+              "default": "null",
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "__folders",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "__pickedFolder",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "fileActions",
               "privacy": "public",
               "type": {
@@ -16238,7 +17232,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or choose:\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", uploadServerUnreachable: \"the server could not be reached\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }",
+              "default": "{ ...inherited, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or choose:\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadToFolder: \"Upload to folder\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", uploadServerUnreachable: \"the server could not be reached\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }",
               "inheritedFrom": {
                 "name": "HaxUploadField",
                 "module": "lib/hax-upload-field.js"
@@ -16412,6 +17406,29 @@
       "path": "lib/hax-tray.js",
       "declarations": [
         {
+          "kind": "function",
+          "name": "splitDesignSettings",
+          "parameters": [
+            {
+              "name": "settings",
+              "description": "{ configure, advanced, developer }",
+              "type": {
+                "text": "Object"
+              }
+            }
+          ],
+          "description": "Form groups with the look of a block on its own: the active design\nsystem's sections move from configure to design, and a block's Accent\ncolor joins the Colors section there. A block with no design section keeps\nevery field where its schema has it, and so does one whose Colors section\nhas an accent already, as two fields of the same name would sit together.\nReturns new arrays; the store's schema is not changed.",
+          "return": {
+            "type": {
+              "text": "Object"
+            }
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "design"
+        },
+        {
           "kind": "class",
           "description": "`hax-tray`\n`The tray / dashboard area which allows for customization of all major settings`",
           "name": "HaxTray",
@@ -16474,6 +17491,54 @@
                 }
               ],
               "description": "Once simple-fields builds the Configure form: give its groups\n(Configure, Advanced, Developer) the HAX UI admin chevron, pointing\nright when closed and down when open (the rotation is in the\n#settingsform a11y-collapse styles), and the admin info icon on\neach field's (i) button."
+            },
+            {
+              "kind": "method",
+              "name": "_startInEmptyAlt",
+              "parameters": [
+                {
+                  "name": "form",
+                  "description": "the settings form",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "When the settings form has just taken focus in its first setting, and\nthe block is waiting on its alternative text, start there instead. Focus\nthat is anywhere else is left where it is."
+            },
+            {
+              "kind": "method",
+              "name": "_moveToEmptyAlt",
+              "parameters": [
+                {
+                  "name": "fields",
+                  "description": "the settings that are showing, in order",
+                  "type": {
+                    "text": "HTMLElement[]"
+                  }
+                },
+                {
+                  "name": "focused",
+                  "description": "what has focus beside the form",
+                  "type": {
+                    "text": "HTMLElement|null"
+                  }
+                },
+                {
+                  "name": "form",
+                  "description": "the settings form",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The setting focus should move to, if any: the empty alternative text,\nand only when focus sits in the form's first setting (or on the form).",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              }
             },
             {
               "kind": "method",
@@ -16709,6 +17774,39 @@
             },
             {
               "kind": "method",
+              "name": "_fieldToStartIn",
+              "parameters": [
+                {
+                  "name": "fields",
+                  "description": "the settings that are showing, in order",
+                  "type": {
+                    "text": "HTMLElement[]"
+                  }
+                }
+              ],
+              "description": "Which setting a new block's form starts in. A dropped or picked image\nalready has its address; what it still needs from the author is its\nalternative text, so an empty one comes first. Otherwise the first\nsetting shown (haxtheweb/issues#3593 W6).",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|undefined"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_focusInserted",
+              "parameters": [
+                {
+                  "name": "tile"
+                },
+                {
+                  "name": "timeout",
+                  "default": "2000"
+                }
+              ],
+              "description": "A block or template picked in the tray. Text blocks take focus as they are\ninserted; for anything else focus stays on the tile, ready to add another,\nor goes to the new block's first setting when the tray shows those, rather\nthan being dropped (haxtheweb/issues#3559 S79)"
+            },
+            {
+              "kind": "method",
               "name": "_processTrayEvent",
               "parameters": [
                 {
@@ -16896,7 +17994,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ structure: \"Structure\", htmlSource: \"HTML Source\", markdownSource: \"Markdown Source\", sourceFormat: \"Source format\", html: \"HTML\", markdown: \"Markdown\", structureTip: \"View Page Structure\", edit: \"Edit\", save: \"Save\", saveAndEdit: \"Save and edit\", move: \"Move\", close: \"Close\", menuAlignment: \"Menu Alignment\", menuLeft: \"Move panel to the left side\", menuRight: \"Move panel to the right side\", menuPosition: \"Menu position\", changeSideVisually: \"Change which side of the screen the menu is affixed to visually.\", expand: \"Expand\", collapse: \"Collapse\", menuSize: \"Menu size\", menuSizeDescription: \"Expand or collapse the menu visually.\", merlin: \"Search\", summonMerlin: \"Open search and commands\", settings: \"Settings\", source: \"Source\", undo: \"Undo\", redo: \"Redo\", media: \"Media\", blocks: \"Blocks\", cancel: \"Cancel\", configure: \"Configure\", advanced: \"Advanced\", developer: \"Developer\", alignment: \"Alignment\", left: \"Left\", center: \"Center\", right: \"Right\", search: \"Search\", pages: \"Pages\", templates: \"Templates\", sections: \"Sections\", noTemplates: \"No templates yet. Templates you or your site add will show up here.\", saveTemplateHint: \"To save your own, select blocks in the Structure tab and choose Save as template.\", templateLoadFailed: \"Couldn't load that template: {message}\", filterTemplates: \"Filter templates\", templatesKeptIn: \"Where it's kept\", templatesEverywhere: \"Everywhere\", templatesBuiltIn: \"Built in\", noTemplatesMatch: \"No templates match that filter.\", files: \"Files\", width: \"Width\", content: \"Content\", linkHtmlContentDescription: \"HTML inside this link. Nested elements like images are preserved; edit carefully.\", }"
+              "default": "{ structure: \"Structure\", htmlSource: \"HTML Source\", markdownSource: \"Markdown Source\", sourceFormat: \"Source format\", html: \"HTML\", markdown: \"Markdown\", structureTip: \"View Page Structure\", edit: \"Edit\", save: \"Save\", saveAndEdit: \"Save and edit\", move: \"Move\", close: \"Close\", menuAlignment: \"Menu Alignment\", menuLeft: \"Move panel to the left side\", menuRight: \"Move panel to the right side\", menuPosition: \"Menu position\", changeSideVisually: \"Change which side of the screen the menu is affixed to visually.\", expand: \"Expand\", collapse: \"Collapse\", menuSize: \"Menu size\", menuSizeDescription: \"Expand or collapse the menu visually.\", merlin: \"Search\", summonMerlin: \"Open search and commands\", settings: \"Settings\", source: \"Source\", undo: \"Undo\", redo: \"Redo\", media: \"Media\", blocks: \"Blocks\", cancel: \"Cancel\", configure: \"Configure\", design: \"Design\", advanced: \"Advanced\", developer: \"Developer\", alignment: \"Alignment\", left: \"Left\", center: \"Center\", right: \"Right\", search: \"Search\", pages: \"Pages\", templates: \"Templates\", sections: \"Sections\", noTemplates: \"No templates yet. Templates you or your site add will show up here.\", saveTemplateHint: \"To save your own, select blocks in the Structure tab and choose Save as template.\", templateLoadFailed: \"Couldn't load that template: {message}\", filterTemplates: \"Filter templates\", templatesKeptIn: \"Where it's kept\", templatesEverywhere: \"Everywhere\", templatesBuiltIn: \"Built in\", noTemplatesMatch: \"No templates match that filter.\", files: \"Files\", width: \"Width\", content: \"Content\", linkHtmlContentDescription: \"HTML inside this link. Nested elements like images are preserved; edit carefully.\", }"
             },
             {
               "kind": "field",
@@ -16914,7 +18012,7 @@
                 "text": "object"
               },
               "description": "Form values for active node",
-              "default": "{ settings: { configure: {}, advanced: {}, developer: {}, }, }",
+              "default": "{ settings: { configure: {}, design: {}, advanced: {}, developer: {}, }, }",
               "attribute": "activeValue"
             },
             {
@@ -17280,7 +18378,7 @@
                 "text": "object"
               },
               "description": "Form values for active node",
-              "default": "{ settings: { configure: {}, advanced: {}, developer: {}, }, }",
+              "default": "{ settings: { configure: {}, design: {}, advanced: {}, developer: {}, }, }",
               "fieldName": "activeValue"
             },
             {
@@ -17453,6 +18551,14 @@
       ],
       "exports": [
         {
+          "kind": "js",
+          "name": "splitDesignSettings",
+          "declaration": {
+            "name": "splitDesignSettings",
+            "module": "lib/hax-tray.js"
+          }
+        },
+        {
           "kind": "custom-element-definition",
           "declaration": {
             "name": "HaxTray",
@@ -17577,7 +18683,7 @@
           "type": {
             "text": "array"
           },
-          "default": "[ css` #tray-detail { font-family: var(--hax-ui-font-family); --hax-tray-detail-title-font-size: var(--hax-ui-font-size-xl); --hax-tray-detail-topic-font-size: var(--hax-ui-font-size-lg); --hax-tray-detail-subtopic-font-size: var(--hax-ui-font-size); --hax-tray-detail-heading-text-transform: capitalize; --hax-tray-detail-heading-font-weight: normal; } #tray-detail h5, #tray-detail h6 { text-transform: var(--hax-tray-detail-heading-text-transform); font-weight: var(--hax-tray-detail-heading-font-weight); margin: var(--hax-ui-spacing) 0 var(--hax-ui-spacing-xs); color: var(--hax-ui-color-faded); } #tray-detail h4 { text-transform: var(--hax-tray-detail-heading-text-transform); color: white; font-size: var(--hax-tray-detail-title-font-size); font-weight: bold; font-family: var(--hax-ui-font-family); overflow: hidden; word-break: break-all; text-overflow: ellipsis; margin: 0; padding: var(--ddd-spacing-2); width: stretch; display: flex; align-items: center; justify-content: space-between; position: sticky; height: 32px; top: 0; z-index: 3; } #tray-detail h5 { font-size: var(--hax-tray-detail-topic-font-size); } #tray-detail h6 { font-size: var(--hax-tray-detail-subtopic-font-size); } `, ]"
+          "default": "[ css` #tray-detail { font-family: var(--hax-ui-font-family); --hax-tray-detail-title-font-size: var(--hax-ui-font-size-xl); --hax-tray-detail-topic-font-size: var(--hax-ui-font-size-lg); --hax-tray-detail-subtopic-font-size: var(--hax-ui-font-size); --hax-tray-detail-heading-text-transform: capitalize; --hax-tray-detail-heading-font-weight: normal; } #tray-detail h5, #tray-detail h6 { text-transform: var(--hax-tray-detail-heading-text-transform); font-weight: var(--hax-tray-detail-heading-font-weight); margin: var(--hax-ui-spacing) 0 var(--hax-ui-spacing-xs); color: var(--hax-ui-color-faded); } #tray-detail .tray-detail-titlebar { text-transform: var(--hax-tray-detail-heading-text-transform); color: white; font-size: var(--hax-tray-detail-title-font-size); font-weight: bold; font-family: var(--hax-ui-font-family); overflow: hidden; word-break: break-all; text-overflow: ellipsis; margin: 0; padding: var(--ddd-spacing-2); width: stretch; display: flex; align-items: center; justify-content: space-between; position: sticky; height: 32px; top: 0; z-index: 3; } #tray-detail h5 { font-size: var(--hax-tray-detail-topic-font-size); } #tray-detail h6 { font-size: var(--hax-tray-detail-subtopic-font-size); } `, ]"
         },
         {
           "kind": "variable",
@@ -17850,6 +18956,41 @@
     },
     {
       "kind": "javascript-module",
+      "path": "lib/hax-undo-signature.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "undoSignature",
+          "parameters": [
+            {
+              "name": "content",
+              "description": "the editor's innerHTML",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "What the editor's content says, without the marks the editor puts on it:\nselecting a block or drawing it again moves those marks, and is not a step\nto undo (haxtheweb/issues#3559 S47).",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "undoSignature",
+          "declaration": {
+            "name": "undoSignature",
+            "module": "lib/hax-undo-signature.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "lib/hax-upload-field.js",
       "declarations": [
         {
@@ -18003,6 +19144,42 @@
               "kind": "field",
               "name": "fields",
               "description": "#3028: append the inline image-action collapse after the inherited\nupload markup. SimpleFieldsUpload.render() renders `${this.fields}` inside\na <fieldset>, so extending the fields getter is the single injection point.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_asksForFolder",
+              "description": "the field asks where: it is shown, and no host says it",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_folderForUpload",
+              "description": "the folder in files/ the next upload goes into, \"\" for files/ itself"
+            },
+            {
+              "kind": "field",
+              "name": "_folderPicked",
+              "description": "the folder chosen here, else the one last used on this site",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_loadFolders"
+            },
+            {
+              "kind": "method",
+              "name": "_onFolderPicked",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "_folderTemplate",
+              "description": "Upload to folder: only on a site that has folders",
               "readonly": true
             },
             {
@@ -18404,6 +19581,34 @@
             },
             {
               "kind": "field",
+              "name": "uploadFolder",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "description": "The folder in files/ this field's uploads go into, set by a host\nthat shows which one that is (the Files page, the tray). null: the\nfield asks, once the site has folders (haxtheweb/issues#3525).",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__folders",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "__pickedFolder",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "fileActions",
               "privacy": "public",
               "type": {
@@ -18492,7 +19697,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or choose:\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", uploadServerUnreachable: \"the server could not be reached\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }"
+              "default": "{ ...inherited, whereUpload: \"Where would you like to upload this\", serverStorageLocationCantHandle: \"Server storage location can't handle\", fileUploadsMustHaveAFileExtension: \"File uploads must have a file extension\", uploads: \"uploads\", dropMediaHereOr: \"Drop media here or choose:\", selectMedia: \"Select media\", upload: \"Upload\", takePhoto: \"Take photo\", recordAudio: \"Record audio\", cancel: \"Cancel\", uploadMedia: \"Upload media\", uploadToFolder: \"Upload to folder\", uploadDisabled: \"Uploading media is disabled for this site\", uploadOfFileFailed: \"Could not upload {name}: {reason}\", uploadFailedReason: \"the server did not accept it\", uploadServerUnreachable: \"the server could not be reached\", imageInfo: \"Image info\", size: \"Size\", dimensions: \"Dimensions\", type: \"Type\", done: \"done\", noFileUuid: \"File reference unavailable; re-upload to enable actions.\", fileOpsUnavailable: \"File operations are not available for this site.\", fileOpFailed: \"File operation failed.\", fileExtensionNotAllowed: \"This field only accepts the following file types:\", fileTypeNotAllowed: \"This field only accepts the following media types:\", transformFailed: \"Post-upload transform failed; the original file was kept.\", imageGalleryCreated: \"Image gallery created successfully!\", updated: \"Updated\", kindImage: \"Image\", editImage: \"Edit image\", crop: \"Crop\", scale: \"Scale\", rotate: \"Rotate\", transform: \"Transform\", compress: \"Compress\", convertJpg: \"Convert to JPG\", sepia: \"Sepia\", blackAndWhite: \"Black and white\", chooseScale: \"Scale this image to\", chooseTransform: \"Transform this image\", chooseCompress: \"Compress this image\", recommendedScale: \"Recommended: {size} or smaller\", scaleTo: \"Scale to {size}\", recommendedCompress: \"Recommended: compress to load faster\", compressLevel: \"Compress ({quality})\", download: \"Download\", useCroppedImage: \"Use cropped image\", cropNote: \"Saves a new file, {name}, and uses it in this block. The original stays in Files.\", savedAs: \"Saved\", savedNote: \"{name}. The original is still in Files.\", cropFailed: \"Unable to save the cropped image.\", timeAgo: \"{time} ago\", justNow: \"Just now\", month: \"month\", months: \"months\", day: \"day\", days: \"days\", hour: \"hour\", hours: \"hours\", minute: \"minute\", minutes: \"minutes\", second: \"second\", seconds: \"seconds\", }"
             },
             {
               "kind": "field",

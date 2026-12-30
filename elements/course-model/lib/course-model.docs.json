@@ -42,7 +42,7 @@
       "default": "\"\"",
       "description": "",
       "hax": {
-        "title": "title",
+        "title": "Title",
         "input": "textfield",
         "options": null
       }
@@ -54,7 +54,7 @@
       "default": "\"\"",
       "description": "",
       "hax": {
-        "title": "src",
+        "title": "Source",
         "input": "textfield",
         "options": null
       }
@@ -66,7 +66,7 @@
       "default": "",
       "description": "",
       "hax": {
-        "title": "alt",
+        "title": "Alternative text",
         "input": "textfield",
         "options": null
       }
@@ -113,19 +113,19 @@
       "configure": [
         {
           "property": "title",
-          "title": "title",
+          "title": "Title",
           "description": "Heading shown above the course model.",
           "inputMethod": "textfield"
         },
         {
           "property": "src",
-          "title": "src",
+          "title": "Source",
           "description": "Address of the 3D model file (.glb or .gltf) to show.",
           "inputMethod": "textfield"
         },
         {
           "property": "alt",
-          "title": "alt",
+          "title": "Alternative text",
           "description": "Describe the 3D model for people who cannot see it.",
           "inputMethod": "textfield"
         },

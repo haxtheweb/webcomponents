@@ -127,6 +127,13 @@
           "required": true
         },
         {
+          "property": "alt",
+          "title": "Alternative text",
+          "description": "Text to describe the image to non-sighted users.",
+          "inputMethod": "alt",
+          "required": true
+        },
+        {
           "property": "topText",
           "title": "Top text",
           "description": "Top text of the meme.",
@@ -137,13 +144,6 @@
           "title": "Bottom text",
           "description": "Bottom text of the meme.",
           "inputMethod": "textfield"
-        },
-        {
-          "property": "alt",
-          "title": "Alternative text",
-          "description": "Text to describe the image to non-sighted users.",
-          "inputMethod": "alt",
-          "required": true
         }
       ],
       "advanced": []
@@ -164,7 +164,7 @@
       }
     ]
   },
-  "surfaceHash": "5d0a23c83e99",
+  "surfaceHash": "99f4e14d6c2b",
   "walkthroughs": [
     {
       "id": "",

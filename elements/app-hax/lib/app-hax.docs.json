@@ -23,14 +23,6 @@
       "hax": null
     },
     {
-      "name": "unlockComingSoon",
-      "property": "unlockComingSoon",
-      "type": "boolean",
-      "default": "false",
-      "description": "",
-      "hax": null
-    },
-    {
       "name": "unlockTerrible",
       "property": "unlockTerrible",
       "type": "boolean",
@@ -191,7 +183,7 @@
     "simple-modal-show"
   ],
   "hax": {},
-  "surfaceHash": "14b21c7eb283",
+  "surfaceHash": "77cd61c745e4",
   "walkthroughs": [
     {
       "id": "",
@@ -199,7 +191,7 @@
       "order": 0,
       "src": "app-hax.motion.json",
       "file": "lib/app-hax.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     },
     {
       "id": "create-site",
@@ -207,7 +199,7 @@
       "order": 10,
       "src": "app-hax.create-site.motion.json",
       "file": "lib/app-hax.create-site.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     },
     {
       "id": "site-actions",
@@ -215,7 +207,7 @@
       "order": 20,
       "src": "app-hax.site-actions.motion.json",
       "file": "lib/app-hax.site-actions.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     },
     {
       "id": "settings",
@@ -223,13 +215,13 @@
       "order": 30,
       "src": "app-hax.settings.motion.json",
       "file": "lib/app-hax.settings.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/app-hax.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

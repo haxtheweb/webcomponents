@@ -116,6 +116,13 @@
     "settings": {
       "configure": [
         {
+          "property": "question",
+          "title": "Question",
+          "description": "What learners are asked to find in the picture.",
+          "inputMethod": "textfield",
+          "required": true
+        },
+        {
           "property": "src",
           "title": "Image",
           "description": "The picture learners search.",
@@ -137,13 +144,6 @@
           "property": "mediaTitle",
           "title": "Title",
           "description": "A short visible title shown above the picture.",
-          "inputMethod": "textfield",
-          "required": true
-        },
-        {
-          "property": "question",
-          "title": "Question",
-          "description": "What learners are asked to find in the picture.",
           "inputMethod": "textfield",
           "required": true
         },
@@ -293,7 +293,7 @@
       }
     ]
   },
-  "surfaceHash": "695f829f5e95",
+  "surfaceHash": "9f1fa0e336b5",
   "walkthroughs": [],
   "videos": [],
   "motion": {

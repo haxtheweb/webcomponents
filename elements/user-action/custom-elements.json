@@ -378,6 +378,167 @@
     },
     {
       "kind": "javascript-module",
+      "path": "lib/xapi-tracking.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "XAPI_VOCABULARY_CHANGED",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"xapi-vocabulary-changed\"",
+          "description": "On the window once the added entries changed."
+        },
+        {
+          "kind": "function",
+          "name": "xapiTracked",
+          "parameters": [
+            {
+              "name": "tag",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "What an element sends as statements, or null when it sends none",
+          "return": {
+            "type": {
+              "text": "Object|null"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "xapiSilent",
+          "parameters": [
+            {
+              "name": "tag",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Why an element sends nothing on purpose, or null when it never said so",
+          "return": {
+            "type": {
+              "text": "{tag: string, reason: string, readingCheckpoint: boolean}|null"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "xapiIsOwn",
+          "parameters": [
+            {
+              "name": "tag"
+            }
+          ],
+          "description": "Whether an element here says for itself what it tracks"
+        },
+        {
+          "kind": "function",
+          "name": "xapiVocabulary",
+          "description": "Every element that sends statements: tag -> entry"
+        },
+        {
+          "kind": "function",
+          "name": "xapiTrackableTags",
+          "description": "Tags whose activities count toward a page being done"
+        },
+        {
+          "kind": "function",
+          "name": "xapiCheckpointTags",
+          "description": "Tags page reading notes as seen"
+        },
+        {
+          "kind": "function",
+          "name": "setAddedXapiVocabulary",
+          "parameters": [
+            {
+              "name": "entries",
+              "description": "tag -> entry, as xapi-vocabulary.json has them",
+              "type": {
+                "text": "Object"
+              }
+            }
+          ],
+          "description": "Set what blocks from outside this repo track, in place of what was set\nbefore. An entry that can't be used, or whose tag is one of ours, is left\nout. Fires xapi-vocabulary-changed when that changes anything.",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "XAPI_VOCABULARY_CHANGED",
+          "declaration": {
+            "name": "XAPI_VOCABULARY_CHANGED",
+            "module": "lib/xapi-tracking.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "xapiTracked",
+          "declaration": {
+            "name": "xapiTracked",
+            "module": "lib/xapi-tracking.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "xapiSilent",
+          "declaration": {
+            "name": "xapiSilent",
+            "module": "lib/xapi-tracking.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "xapiIsOwn",
+          "declaration": {
+            "name": "xapiIsOwn",
+            "module": "lib/xapi-tracking.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "xapiVocabulary",
+          "declaration": {
+            "name": "xapiVocabulary",
+            "module": "lib/xapi-tracking.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "xapiTrackableTags",
+          "declaration": {
+            "name": "xapiTrackableTags",
+            "module": "lib/xapi-tracking.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "xapiCheckpointTags",
+          "declaration": {
+            "name": "xapiCheckpointTags",
+            "module": "lib/xapi-tracking.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "setAddedXapiVocabulary",
+          "declaration": {
+            "name": "setAddedXapiVocabulary",
+            "module": "lib/xapi-tracking.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "lib/xapi-vocabulary.js",
       "declarations": [
         {

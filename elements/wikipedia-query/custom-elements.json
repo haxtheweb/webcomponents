@@ -79,6 +79,16 @@
               ]
             },
             {
+              "kind": "method",
+              "name": "_searchesSameWikipedia",
+              "parameters": [
+                {
+                  "name": "app"
+                }
+              ],
+              "description": "Whether a listed source already searches this language's Wikipedia. A\nbackend may send the search through its own address, so the pages its\nresults link to are checked as well as the connection."
+            },
+            {
               "kind": "field",
               "name": "haxAppDetails",
               "readonly": true

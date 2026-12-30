@@ -160,13 +160,18 @@
             },
             {
               "kind": "method",
+              "name": "_namedCrumbs",
+              "description": "The crumbs shown in place of a plain title, when there are any"
+            },
+            {
+              "kind": "method",
               "name": "_getAriaLabelledby",
               "parameters": [
                 {
                   "name": "title"
                 }
               ],
-              "description": "If there is a title, aria-labelledby should point to #simple-modal-title"
+              "description": "If there is a title, aria-labelledby should point to #simple-modal-title.\nNot when the title is drawn as a breadcrumb trail: the trail is a named\nlandmark, and a dialog labelled by it takes the landmark's name\n(\"Modal breadcrumb\") instead of what the dialog is."
             },
             {
               "kind": "method",
@@ -176,7 +181,7 @@
                   "name": "title"
                 }
               ],
-              "description": "If there is no title, supply a generic aria-label"
+              "description": "With a breadcrumb trail the dialog is named by where the trail ends,\nthe screen that is open. If there is no title, supply a generic\naria-label"
             },
             {
               "kind": "method",

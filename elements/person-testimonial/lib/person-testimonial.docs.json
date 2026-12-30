@@ -151,14 +151,14 @@
     "settings": {
       "configure": [
         {
-          "property": "image",
-          "title": "Image",
-          "description": "Add an image to the testimonial.",
-          "inputMethod": "haxupload",
-          "fileActions": true,
-          "noVoiceRecord": true,
-          "noScreenRecord": true,
-          "icon": "editor:insert-photo"
+          "slot": "",
+          "title": "Quote",
+          "description": "Quote from the testimonial author.",
+          "inputMethod": "textfield",
+          "slotWrapper": "p",
+          "allowedSlotWrappers": [
+            "p"
+          ]
         },
         {
           "property": "name",
@@ -175,14 +175,14 @@
           "icon": "icons:work"
         },
         {
-          "slot": "",
-          "title": "Quote",
-          "description": "Quote from the testimonial author.",
-          "inputMethod": "textfield",
-          "slotWrapper": "p",
-          "allowedSlotWrappers": [
-            "p"
-          ]
+          "property": "image",
+          "title": "Image",
+          "description": "Add an image to the testimonial.",
+          "inputMethod": "haxupload",
+          "fileActions": true,
+          "noVoiceRecord": true,
+          "noScreenRecord": true,
+          "icon": "editor:insert-photo"
         },
         {
           "property": "rating",
@@ -227,7 +227,7 @@
       }
     ]
   },
-  "surfaceHash": "1e7f1dcb68c8",
+  "surfaceHash": "7bf01405cb62",
   "walkthroughs": [
     {
       "id": "",
@@ -235,13 +235,13 @@
       "order": 0,
       "src": "person-testimonial.motion.json",
       "file": "lib/person-testimonial.motion.json",
-      "status": "stale"
+      "status": "awaiting"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/person-testimonial.motion.json",
-    "status": "stale"
+    "status": "awaiting"
   },
   "video": null,
   "source": {

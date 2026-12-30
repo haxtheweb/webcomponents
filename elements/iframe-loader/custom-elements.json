@@ -104,6 +104,16 @@
             },
             {
               "kind": "method",
+              "name": "_dropFrame",
+              "description": "A lab is drawn by iframe-loader-lab, so the plain frame goes. Its\naddress stays in source, and the frame comes back from it when the\nmanifest is taken away."
+            },
+            {
+              "kind": "method",
+              "name": "requestEvidence",
+              "description": "What the learner did in the lab, asked of the lab itself"
+            },
+            {
+              "kind": "method",
               "name": "iframeLoadingCallback",
               "parameters": [
                 {
@@ -153,9 +163,32 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "_makeFrame",
+              "description": "A frame of our own for source, when the author supplied none"
+            },
+            {
+              "kind": "method",
+              "name": "_labPlain",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_labApprove",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
               "kind": "field",
               "name": "_consent",
-              "default": "new HaxConsentController(this, () => this._safeSource(this.source), )"
+              "default": "new HaxConsentController(this, () => this.manifest ? this._labSource || sanitizeEmbeddableURL(this.manifest, null) : this._safeSource(this.source), )"
             },
             {
               "kind": "field",
@@ -238,6 +271,74 @@
               "default": "false",
               "attribute": "local-network",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "manifest",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "description": "A lab supplier's file (/.well-known/lab-supplier.json, the HAX lab\nspec). With one, the block shows a lab from it: what the lab says it\nneeds, then the lab once the learner starts it. source is then only\nthe plain address used when the file can't be",
+              "default": "null",
+              "attribute": "manifest",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lab",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "description": "Which of the supplier's labs, as <supplier>#<id>; empty for the\nsupplier's default",
+              "default": "null",
+              "attribute": "lab",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "version",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "description": "Keep the lab at this version, such as 1.2.0; empty for its current one",
+              "default": "null",
+              "attribute": "version",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "approved",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "description": "What the author approved when choosing the lab, written by the editor",
+              "default": "null",
+              "attribute": "approved",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_labSource",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "_labSource"
+            },
+            {
+              "kind": "field",
+              "name": "_labReady",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_labReady"
             },
             {
               "kind": "field",
@@ -389,6 +490,58 @@
               "description": "Let the embedded page ask to reach the visitor's own computer or\nnetwork (such as a local AI app); the browser asks the visitor",
               "default": "false",
               "fieldName": "localNetwork"
+            },
+            {
+              "name": "manifest",
+              "type": {
+                "text": "null"
+              },
+              "description": "A lab supplier's file (/.well-known/lab-supplier.json, the HAX lab\nspec). With one, the block shows a lab from it: what the lab says it\nneeds, then the lab once the learner starts it. source is then only\nthe plain address used when the file can't be",
+              "default": "null",
+              "fieldName": "manifest"
+            },
+            {
+              "name": "lab",
+              "type": {
+                "text": "null"
+              },
+              "description": "Which of the supplier's labs, as <supplier>#<id>; empty for the\nsupplier's default",
+              "default": "null",
+              "fieldName": "lab"
+            },
+            {
+              "name": "version",
+              "type": {
+                "text": "null"
+              },
+              "description": "Keep the lab at this version, such as 1.2.0; empty for its current one",
+              "default": "null",
+              "fieldName": "version"
+            },
+            {
+              "name": "approved",
+              "type": {
+                "text": "null"
+              },
+              "description": "What the author approved when choosing the lab, written by the editor",
+              "default": "null",
+              "fieldName": "approved"
+            },
+            {
+              "name": "_labSource",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "_labSource"
+            },
+            {
+              "name": "_labReady",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_labReady"
             }
           ],
           "superclass": {
@@ -412,6 +565,473 @@
           "declaration": {
             "name": "IframeLoader",
             "module": "iframe-loader.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/iframe-loader-lab.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`iframe-loader-lab`\nWhat `iframe-loader` draws when it has a `manifest`: a lab from a lab\nsupplier file (the HAX lab spec, https://github.com/haxtheweb/lab-schema),\nhaxtheweb/issues#3496. Not for use on its own; iframe-loader puts it in\nplace only once the visitor's consent allows the lab's host.\n\nInvariants:\n- nothing from the lab loads before the learner presses Start, and what\n  the lab says it needs is shown first, as the lab's own claim;\n- a lab that now needs more than its author approved doesn't load;\n- the frame has the sandbox iframe-loader gives any other site. It may ask\n  to reach this computer only when the lab says it needs a local AI and\n  speaks the protocol, or, for a plain address, when the author allowed it;\n- what the lab reports is shown as text, and never counted or recorded.",
+          "name": "IframeLoaderLab",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_reset"
+            },
+            {
+              "kind": "method",
+              "name": "_waitForView"
+            },
+            {
+              "kind": "method",
+              "name": "_stopWaiting"
+            },
+            {
+              "kind": "method",
+              "name": "_resolve"
+            },
+            {
+              "kind": "method",
+              "name": "_emit",
+              "parameters": [
+                {
+                  "name": "name"
+                },
+                {
+                  "name": "detail"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_start",
+              "description": "The learner pressed Start."
+            },
+            {
+              "kind": "method",
+              "name": "_outcome",
+              "parameters": [
+                {
+                  "name": "{ goal, result, evidence }"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "requestEvidence",
+              "description": "Ask the lab what the learner did: { commands, queries, notes, cut }."
+            },
+            {
+              "kind": "method",
+              "name": "_name"
+            },
+            {
+              "kind": "method",
+              "name": "_needs",
+              "parameters": [
+                {
+                  "name": "needs"
+                },
+                {
+                  "name": "origin"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_errorText",
+              "parameters": [
+                {
+                  "name": "error"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_openLink"
+            },
+            {
+              "kind": "method",
+              "name": "_renderAsk"
+            },
+            {
+              "kind": "method",
+              "name": "_renderLab"
+            },
+            {
+              "kind": "method",
+              "name": "_checkLabs"
+            },
+            {
+              "kind": "method",
+              "name": "_use",
+              "parameters": [
+                {
+                  "name": "lab"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_renderEditing"
+            },
+            {
+              "kind": "method",
+              "name": "_renderLabs",
+              "parameters": [
+                {
+                  "name": "check"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "manifest",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "manifest"
+            },
+            {
+              "kind": "field",
+              "name": "lab",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "lab"
+            },
+            {
+              "kind": "field",
+              "name": "version",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "version"
+            },
+            {
+              "kind": "field",
+              "name": "approved",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "approved"
+            },
+            {
+              "kind": "field",
+              "name": "source",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "a plain address to frame when the supplier file can't be used",
+              "default": "\"\"",
+              "attribute": "source"
+            },
+            {
+              "kind": "field",
+              "name": "labTitle",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "lab-title"
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"500\"",
+              "attribute": "height"
+            },
+            {
+              "kind": "field",
+              "name": "sandbox",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "the sandbox the frame gets",
+              "default": "\"allow-scripts allow-same-origin\"",
+              "attribute": "sandbox"
+            },
+            {
+              "kind": "field",
+              "name": "localNetwork",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "local-network"
+            },
+            {
+              "kind": "field",
+              "name": "editing",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "the author is editing the page",
+              "default": "false",
+              "attribute": "editing",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_run",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "_check",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "_check"
+            },
+            {
+              "kind": "field",
+              "name": "_notice",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_notice"
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ frameTitle: \"Lab\", loading: \"Reading the lab's description…\", needsIntro: \"{name} runs from {host}. Before it loads, here is what it says version {version} needs:\", needsUnknown: \"{name} runs from {host}. It doesn't say what it needs.\", needsClaim: \"The lab says this about itself. This page can't check it.\", needsNetworkSelf: \"Network: only its own site.\", needsNetworkOthers: \"Network: its own site, and {others}.\", needsNetworkUnknown: \"Network: it doesn't say.\", needsLocalAI: \"An AI app on your computer, such as Ollama. Your browser asks you first.\", needsCamera: \"Your camera. This page never gives a lab the camera, so open the lab in a new tab to use it.\", needsOtherVersion: \"This page uses version {version}. The description is for version {current}, so version {version} may need more.\", versionUnavailable: \"The lab doesn't offer version {version}, so its current version is used.\", plainIntro: \"The lab's description couldn't be used, so this is a plain page from {host}. We can't say what it needs.\", start: \"Start the lab\", openNewTab: \"Open the lab in a new tab\", connecting: \"The lab is loading.\", connected: \"Connected to {name}.\", outcomesHeading: \"What the lab reports\", outcomesClaim: \"The lab says this about itself. It isn't recorded.\", resultMet: \"Met\", resultPartly: \"Partly met\", resultNotYet: \"Not yet\", errorAddress: \"The lab's address must be a secure web address on another site than this one, ending in /.well-known/lab-supplier.json.\", errorUnavailable: \"The lab's description couldn't be loaded. Try again later.\", errorInvalid: \"The lab's description isn't valid, so it isn't loaded.\", errorVersion: \"The lab version asked for isn't valid.\", errorChoose: \"The lab supplier doesn't list the lab this page asks for. Its author needs to choose one.\", errorChanged: \"This lab now asks for more than the page's author approved. It isn't loaded until they approve it again.\", editIntro: \"Learners start the lab here. Nothing loads until they do.\", editCheck: \"Check the labs\", editSupplier: \"Labs from {name} ({host}). Nobody has certified this supplier.\", editNew: \"Choose the lab this block uses.\", editApproved: \"You approved this lab, and it asks for nothing more.\", editGrew: \"This lab now asks for more than you approved. Learners can't start it until you approve it again.\", editUse: \"Use {name}\", editApproveAgain: \"Approve {name} again\", editChosen: \"Used here\", editSaved: \"{name} is used here. Save the page to keep it.\", tagProgress: \"Reports progress\", tagComputer: \"Reaches your computer\", tagCamera: \"Asks for a camera\", tagOwnOrigin: \"Own site only\", }"
+            },
+            {
+              "kind": "field",
+              "name": "_phase",
+              "privacy": "public",
+              "attribute": "_phase"
+            },
+            {
+              "kind": "field",
+              "name": "_lab",
+              "privacy": "public",
+              "attribute": "_lab"
+            },
+            {
+              "kind": "field",
+              "name": "_error",
+              "privacy": "public",
+              "attribute": "_error"
+            },
+            {
+              "kind": "field",
+              "name": "_outcomes",
+              "privacy": "public",
+              "attribute": "_outcomes"
+            }
+          ],
+          "events": [
+            {
+              "name": "name",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "description": "the lab connected: { goals, name, version }",
+              "name": "iframe-loader-lab-ready"
+            },
+            {
+              "description": "the lab reported a result: { goal, label, result, evidence }",
+              "name": "iframe-loader-lab-outcome"
+            },
+            {
+              "description": "the supplier file can't be used and the plain address is offered: { source }",
+              "name": "iframe-loader-lab-plain"
+            },
+            {
+              "description": "the author chose a lab: { manifest, lab, approved }",
+              "name": "iframe-loader-lab-approve"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "manifest",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "manifest"
+            },
+            {
+              "name": "lab",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "lab"
+            },
+            {
+              "name": "version",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "version"
+            },
+            {
+              "name": "approved",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "approved"
+            },
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              },
+              "description": "a plain address to frame when the supplier file can't be used",
+              "default": "\"\"",
+              "fieldName": "source"
+            },
+            {
+              "name": "lab-title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "labTitle"
+            },
+            {
+              "name": "height",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"500\"",
+              "fieldName": "height"
+            },
+            {
+              "name": "sandbox",
+              "type": {
+                "text": "string"
+              },
+              "description": "the sandbox the frame gets",
+              "default": "\"allow-scripts allow-same-origin\"",
+              "fieldName": "sandbox"
+            },
+            {
+              "name": "local-network",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "localNetwork"
+            },
+            {
+              "name": "editing",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "the author is editing the page",
+              "default": "false",
+              "fieldName": "editing"
+            },
+            {
+              "name": "_phase",
+              "fieldName": "_phase"
+            },
+            {
+              "name": "_lab",
+              "fieldName": "_lab"
+            },
+            {
+              "name": "_error",
+              "fieldName": "_error"
+            },
+            {
+              "name": "_outcomes",
+              "fieldName": "_outcomes"
+            },
+            {
+              "name": "_check",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "_check"
+            },
+            {
+              "name": "_notice",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_notice"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "DDDSuper",
+              "package": "@haxtheweb/d-d-d/d-d-d.js"
+            },
+            {
+              "name": "I18NMixin",
+              "package": "@haxtheweb/i18n-manager/lib/I18NMixin.js"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "iframe-loader-lab",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "IframeLoaderLab",
+          "declaration": {
+            "name": "IframeLoaderLab",
+            "module": "lib/iframe-loader-lab.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "IframeLoaderLab",
+            "module": "lib/iframe-loader-lab.js"
           }
         }
       ]

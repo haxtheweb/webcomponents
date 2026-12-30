@@ -140,6 +140,12 @@
     "settings": {
       "configure": [
         {
+          "property": "title",
+          "title": "Title",
+          "description": "Name of the event.",
+          "inputMethod": "textfield"
+        },
+        {
           "property": "month",
           "title": "Month",
           "description": "Month shown on the card.",
@@ -158,18 +164,6 @@
           "inputMethod": "textfield"
         },
         {
-          "property": "title",
-          "title": "Title",
-          "description": "Name of the event.",
-          "inputMethod": "textfield"
-        },
-        {
-          "property": "location",
-          "title": "Location",
-          "description": "Location of the event.",
-          "inputMethod": "textfield"
-        },
-        {
           "property": "startTime",
           "title": "Start",
           "description": "Start time.",
@@ -179,6 +173,12 @@
           "property": "endTime",
           "title": "End",
           "description": "End time.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "location",
+          "title": "Location",
+          "description": "Location of the event.",
           "inputMethod": "textfield"
         }
       ],
@@ -214,7 +214,7 @@
       }
     ]
   },
-  "surfaceHash": "0b45924a3f91",
+  "surfaceHash": "03361be3f33a",
   "walkthroughs": [
     {
       "id": "",

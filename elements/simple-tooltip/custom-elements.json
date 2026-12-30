@@ -65,6 +65,11 @@
             },
             {
               "kind": "method",
+              "name": "_follow",
+              "description": "Keep an open tooltip with its target. A bar that slides or fades in\nwhile the pointer rests on one of its buttons moves the button, and once\nits animation ends the tooltip is measured from another box, which left\nit at the window's far left (haxtheweb/issues#3559 S42). A target that\nis gone takes its tooltip with it. It looks every frame while the target\nmoves, and a few times a second once it has been still for a while."
+            },
+            {
+              "kind": "method",
               "name": "_timeToMs",
               "parameters": [
                 {

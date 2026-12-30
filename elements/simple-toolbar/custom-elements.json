@@ -5115,6 +5115,12 @@
             },
             {
               "kind": "field",
+              "name": "accessibleLabel",
+              "description": "The button's aria-label. With a shortcut chip beside the label the\nbutton is named by the label on screen instead: a separate name would\nnot hold the chip's keys, which reads as a mismatch between what is\nshown and what is announced (WCAG 2.5.3, haxtheweb/issues#3559 S67).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "buttonTemplate",
               "description": "template for button, based on whether or not the button toggles",
               "readonly": true
@@ -6047,6 +6053,16 @@
             },
             {
               "kind": "field",
+              "name": "accessibleLabel",
+              "description": "The button's aria-label. With a shortcut chip beside the label the\nbutton is named by the label on screen instead: a separate name would\nnot hold the chip's keys, which reads as a mismatch between what is\nshown and what is announced (WCAG 2.5.3, haxtheweb/issues#3559 S67).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SimpleToolbarButtonBehaviors",
+                "module": "lib/simple-toolbar-button.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "buttonTemplate",
               "description": "template for button, based on whether or not the button toggles",
               "readonly": true,
@@ -6941,6 +6957,16 @@
               "kind": "field",
               "name": "shortcutTemplate",
               "description": "template for the display-only shortcut chip",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SimpleToolbarButtonBehaviors",
+                "module": "lib/simple-toolbar-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "accessibleLabel",
+              "description": "The button's aria-label. With a shortcut chip beside the label the\nbutton is named by the label on screen instead: a separate name would\nnot hold the chip's keys, which reads as a mismatch between what is\nshown and what is announced (WCAG 2.5.3, haxtheweb/issues#3559 S67).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "SimpleToolbarButtonBehaviors",
@@ -8074,6 +8100,16 @@
             },
             {
               "kind": "field",
+              "name": "accessibleLabel",
+              "description": "The button's aria-label. With a shortcut chip beside the label the\nbutton is named by the label on screen instead: a separate name would\nnot hold the chip's keys, which reads as a mismatch between what is\nshown and what is announced (WCAG 2.5.3, haxtheweb/issues#3559 S67).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SimpleToolbarButtonBehaviors",
+                "module": "lib/simple-toolbar-button.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "labelStyles",
               "static": true,
               "description": "styles for offscreen elements",
@@ -9095,6 +9131,16 @@
             },
             {
               "kind": "field",
+              "name": "accessibleLabel",
+              "description": "The button's aria-label. With a shortcut chip beside the label the\nbutton is named by the label on screen instead: a separate name would\nnot hold the chip's keys, which reads as a mismatch between what is\nshown and what is announced (WCAG 2.5.3, haxtheweb/issues#3559 S67).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SimpleToolbarButtonBehaviors",
+                "module": "lib/simple-toolbar-button.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "labelStyles",
               "static": true,
               "description": "styles for offscreen elements",
@@ -10069,6 +10115,16 @@
               "kind": "field",
               "name": "shortcutTemplate",
               "description": "template for the display-only shortcut chip",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SimpleToolbarButtonBehaviors",
+                "module": "lib/simple-toolbar-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "accessibleLabel",
+              "description": "The button's aria-label. With a shortcut chip beside the label the\nbutton is named by the label on screen instead: a separate name would\nnot hold the chip's keys, which reads as a mismatch between what is\nshown and what is announced (WCAG 2.5.3, haxtheweb/issues#3559 S67).",
               "readonly": true,
               "inheritedFrom": {
                 "name": "SimpleToolbarButtonBehaviors",

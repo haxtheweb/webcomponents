@@ -76,7 +76,7 @@
       "default": "null",
       "description": "\"Optional\": Horizontal alignment of image, so that: - \"left\" will align left edge of image. - \"right\" will align right edge of image. - \"center\" will align center of image - A null will allow temporary support to deprecated CSS variables",
       "hax": {
-        "title": "imageAlign",
+        "title": "Image horizontal alignment",
         "input": "select",
         "options": {
           "left": "left",
@@ -116,7 +116,7 @@
       "default": "null",
       "description": "\"Optional\": vertical alignment of image, so that: - \"top\" will align top of edge of image. - \"bottom\" will align bottom edge of image. - \"center\" will align middle of image. - A null will allow temporary support to deprecated CSS variables",
       "hax": {
-        "title": "imageValign",
+        "title": "Image vertical alignment",
         "input": "select",
         "options": {
           "top": "top",
@@ -263,6 +263,17 @@
           ]
         },
         {
+          "slot": "corner",
+          "title": "Corner",
+          "description": "Content for card corner.",
+          "inputMethod": "textfield",
+          "slotWrapper": "div",
+          "allowedSlotWrappers": [
+            "div",
+            "p"
+          ]
+        },
+        {
           "property": "imageSrc",
           "title": "Image",
           "description": "Optional image",
@@ -281,7 +292,7 @@
         },
         {
           "property": "imageAlign",
-          "title": "imageAlign",
+          "title": "Image horizontal alignment",
           "description": "Image Horizontal Alignment",
           "inputMethod": "select",
           "options": {
@@ -292,7 +303,7 @@
         },
         {
           "property": "imageValign",
-          "title": "imageValign",
+          "title": "Image vertical alignment",
           "description": "Image Vertical Alignment",
           "inputMethod": "select",
           "options": {
@@ -334,17 +345,6 @@
       ],
       "advanced": [
         {
-          "slot": "corner",
-          "title": "Corner",
-          "description": "Content for card corner.",
-          "inputMethod": "textfield",
-          "slotWrapper": "div",
-          "allowedSlotWrappers": [
-            "div",
-            "p"
-          ]
-        },
-        {
           "property": "accentColor",
           "title": "Accent Color",
           "description": "An optional accent color.",
@@ -372,7 +372,7 @@
       ]
     }
   },
-  "surfaceHash": "aa234690c9cb",
+  "surfaceHash": "b1a0257fc2d9",
   "walkthroughs": [
     {
       "id": "",

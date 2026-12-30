@@ -177,16 +177,6 @@
           "icon": "social:person"
         },
         {
-          "property": "image",
-          "title": "Profile Image",
-          "description": "Author profile photo.",
-          "inputMethod": "haxupload",
-          "fileActions": true,
-          "noVoiceRecord": true,
-          "noScreenRecord": true,
-          "icon": "editor:insert-photo"
-        },
-        {
           "property": "title",
           "title": "Job Title",
           "description": "Author's position or role.",
@@ -199,6 +189,16 @@
           "description": "Short author biography.",
           "inputMethod": "textarea",
           "icon": "editor:short-text"
+        },
+        {
+          "property": "image",
+          "title": "Profile Image",
+          "description": "Author profile photo.",
+          "inputMethod": "haxupload",
+          "fileActions": true,
+          "noVoiceRecord": true,
+          "noScreenRecord": true,
+          "icon": "editor:insert-photo"
         },
         {
           "property": "profileUrl",
@@ -244,7 +244,7 @@
       }
     ]
   },
-  "surfaceHash": "78ee35a46891",
+  "surfaceHash": "d196ae66fcb0",
   "walkthroughs": [
     {
       "id": "",

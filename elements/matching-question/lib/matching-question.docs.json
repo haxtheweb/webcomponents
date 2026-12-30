@@ -102,15 +102,15 @@
           "hideDuplicate": true,
           "properties": [
             {
-              "property": "correct",
-              "title": "Target",
-              "inputMethod": "boolean"
-            },
-            {
               "property": "label",
               "title": "Label",
               "inputMethod": "textfield",
               "required": true
+            },
+            {
+              "property": "correct",
+              "title": "Target",
+              "inputMethod": "boolean"
             }
           ]
         }

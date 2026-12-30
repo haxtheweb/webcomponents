@@ -28,6 +28,15 @@
             },
             {
               "kind": "method",
+              "name": "haxeditModeChanged",
+              "parameters": [
+                {
+                  "name": "val"
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "haxpreProcessNodeToContent",
               "parameters": [
                 {
@@ -53,6 +62,21 @@
               "static": true,
               "description": "haxProperties integration via file reference",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_loadEditor",
+              "description": "Load the editor's code, once, then draw it. The table stays in view until\nthen, and if the code can't be loaded.",
+              "return": {
+                "type": {
+                  "text": "Promise|undefined"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "getUpdateComplete",
+              "description": "An update that starts editing is complete once the editor is drawn"
             },
             {
               "kind": "field",
@@ -160,6 +184,14 @@
               "default": "false",
               "attribute": "hide-block-header",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_editorReady",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
             },
             {
               "kind": "field",

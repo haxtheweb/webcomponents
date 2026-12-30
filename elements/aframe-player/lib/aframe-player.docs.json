@@ -161,16 +161,6 @@
           "required": true
         },
         {
-          "property": "skyColor",
-          "title": "Sky color",
-          "description": "Select the color of the sky in the scene.",
-          "inputMethod": "colorpicker",
-          "type": "bar",
-          "icon": "editor:format-color-fill"
-        }
-      ],
-      "advanced": [
-        {
           "property": "x",
           "title": "X",
           "description": "X position of the element in AR.",
@@ -196,8 +186,17 @@
           "type": "bar",
           "icon": "communication:location-on",
           "required": true
+        },
+        {
+          "property": "skyColor",
+          "title": "Sky color",
+          "description": "Select the color of the sky in the scene.",
+          "inputMethod": "colorpicker",
+          "type": "bar",
+          "icon": "editor:format-color-fill"
         }
-      ]
+      ],
+      "advanced": []
     },
     "demoSchema": [
       {
@@ -207,7 +206,7 @@
       }
     ]
   },
-  "surfaceHash": "076e06c4f41f",
+  "surfaceHash": "80c6d4112cc2",
   "walkthroughs": [
     {
       "id": "",

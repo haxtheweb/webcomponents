@@ -352,6 +352,26 @@
             },
             {
               "kind": "method",
+              "name": "updateTrackable",
+              "parameters": [
+                {
+                  "name": "site",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "trackableOf",
+                  "description": "(tag) => true, false, or null to leave\nactivities of that element as they are",
+                  "type": {
+                    "text": "Function"
+                  }
+                }
+              ],
+              "description": "Put right which stored activities count toward their page being done,\nwhen what an element counts for changed after they were recorded (a\nplugin turned on or off, haxtheweb/issues#3507)"
+            },
+            {
+              "kind": "method",
               "name": "recordStatement",
               "parameters": [
                 {

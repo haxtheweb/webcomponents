@@ -287,6 +287,20 @@
           "required": true
         },
         {
+          "property": "caption",
+          "title": "Caption",
+          "description": "Caption for the image.",
+          "inputMethod": "textfield",
+          "required": false
+        },
+        {
+          "property": "citation",
+          "title": "Citation",
+          "description": "Citation for the image.",
+          "inputMethod": "textfield",
+          "required": false
+        },
+        {
           "property": "link",
           "title": "Link",
           "description": "Link the image to a URL",
@@ -320,20 +334,6 @@
             "wide": "wide",
             "narrow": "narrow"
           }
-        },
-        {
-          "property": "citation",
-          "title": "Citation",
-          "description": "Citation for the image.",
-          "inputMethod": "textfield",
-          "required": false
-        },
-        {
-          "property": "caption",
-          "title": "Caption",
-          "description": "Caption for the image.",
-          "inputMethod": "textfield",
-          "required": false
         }
       ],
       "advanced": [
@@ -399,7 +399,7 @@
       }
     ]
   },
-  "surfaceHash": "40487c1bdd64",
+  "surfaceHash": "9a712ca82543",
   "walkthroughs": [
     {
       "id": "",

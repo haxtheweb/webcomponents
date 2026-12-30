@@ -47,13 +47,13 @@
       "order": 0,
       "src": "voice-recorder.motion.json",
       "file": "lib/voice-recorder.motion.json",
-      "status": "stale"
+      "status": "awaiting"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/voice-recorder.motion.json",
-    "status": "stale"
+    "status": "awaiting"
   },
   "video": null,
   "source": {

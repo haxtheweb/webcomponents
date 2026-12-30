@@ -80,7 +80,7 @@
                   "name": "detail"
                 }
               ],
-              "description": "Register a localization with the manager"
+              "description": "Register a localization with the manager.\n\nAn element has one namespace of its own. Strings it gets from somewhere\nelse (a theme's reading settings come from HAXcms, an upload field's from\nsimple-fields) are translated in that place's files: register those with\n`keys`, the names of just those strings, next to the element's own\nregistration. Only `keys` are ever set from that namespace, so nothing\nelse in it can replace the element's own words."
             },
             {
               "kind": "method",
@@ -104,6 +104,10 @@
             },
             {
               "kind": "method",
+              "name": "_requestTranslationManifest"
+            },
+            {
+              "kind": "method",
               "name": "hasTranslation",
               "parameters": [
                 {
@@ -111,9 +115,42 @@
                 },
                 {
                   "name": "language"
+                },
+                {
+                  "name": "locales"
                 }
               ],
-              "description": "Check if a namespace supports a specific language\nReturns false if manifest is not loaded and language needs manifest"
+              "description": "Check if a namespace supports a specific language\nReturns false if manifest is not loaded and language needs manifest\n\nThe manifest only knows this build's own elements. One from somewhere else\n(a plugin's front end, a site's custom/ code) isn't in it, so the\n`locales` it registered with say what it has files for."
+            },
+            {
+              "kind": "method",
+              "name": "resolveLanguage",
+              "parameters": [
+                {
+                  "name": "lang"
+                }
+              ],
+              "description": "The code whose translation files a language reads. A code that shares\nanother's files (`nn` reads `nb`, `fil-PH` reads `tl`) gives that code;\nany other is returned as it is. Needs the manifest, so it changes nothing\nuntil that is loaded."
+            },
+            {
+              "kind": "method",
+              "name": "matchLanguage",
+              "parameters": [
+                {
+                  "name": "languages",
+                  "default": "[]",
+                  "description": "language codes, most wanted first",
+                  "type": {
+                    "text": "Array"
+                  }
+                }
+              ],
+              "description": "The first of these languages HAX is translated into, in the order given\n(a browser's `navigator.languages`), or English when none is. English\nneeds no files, so nothing is fetched when it comes first.",
+              "return": {
+                "type": {
+                  "text": "Promise<String>"
+                }
+              }
             },
             {
               "kind": "method",
@@ -155,6 +192,19 @@
                 }
               ],
               "description": "Return language file for a specific context"
+            },
+            {
+              "kind": "method",
+              "name": "_withStrings",
+              "parameters": [
+                {
+                  "name": "el"
+                },
+                {
+                  "name": "data"
+                }
+              ],
+              "description": "The element's strings with the ones from `data` set: all of them, or\nonly its `keys` when it takes just those from this namespace."
             },
             {
               "kind": "method",
@@ -207,6 +257,14 @@
                 "text": "null"
               },
               "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "languageAliases",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
             },
             {
               "kind": "field",

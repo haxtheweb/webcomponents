@@ -39,6 +39,14 @@
       "hax": null
     },
     {
+      "name": "label",
+      "property": "label",
+      "type": "string",
+      "default": "\"Image: arrow keys move, plus and minus zoom\"",
+      "description": "accessible name of the viewer, which takes focus for its keys",
+      "hax": null
+    },
+    {
       "name": "described-by",
       "property": "describedBy",
       "type": "string",
@@ -355,7 +363,7 @@
     "zoom"
   ],
   "hax": {},
-  "surfaceHash": "bca62cf32d58",
+  "surfaceHash": "f68b8824f47d",
   "walkthroughs": [
     {
       "id": "",
@@ -363,13 +371,13 @@
       "order": 0,
       "src": "img-pan-zoom.motion.json",
       "file": "lib/img-pan-zoom.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/img-pan-zoom.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

@@ -977,22 +977,10 @@
           }
         },
         {
-          "property": "flagText",
-          "title": "Flag text",
-          "description": "Up to 4 letters shown on the flag.",
-          "inputMethod": "textfield"
-        },
-        {
-          "property": "offhand",
-          "title": "Off-hand item",
-          "description": "Item held in the left hand.",
-          "inputMethod": "select",
-          "options": {
-            "none": "None",
-            "shield": "Shield",
-            "palette": "Paint palette",
-            "proton-pack": "Ghost-hunting pack"
-          }
+          "property": "shaved",
+          "title": "Shaved head?",
+          "description": "Shows a shaved head instead of hair.",
+          "inputMethod": "boolean"
         },
         {
           "property": "feet",
@@ -1007,10 +995,22 @@
           }
         },
         {
-          "property": "shaved",
-          "title": "Shaved head?",
-          "description": "Shows a shaved head instead of hair.",
-          "inputMethod": "boolean"
+          "property": "offhand",
+          "title": "Off-hand item",
+          "description": "Item held in the left hand.",
+          "inputMethod": "select",
+          "options": {
+            "none": "None",
+            "shield": "Shield",
+            "palette": "Paint palette",
+            "proton-pack": "Ghost-hunting pack"
+          }
+        },
+        {
+          "property": "flagText",
+          "title": "Flag text",
+          "description": "Up to 4 letters shown on the flag.",
+          "inputMethod": "textfield"
         },
         {
           "property": "seasonal",
@@ -1031,15 +1031,15 @@
           "inputMethod": "number"
         },
         {
-          "property": "fire",
-          "title": "On fire?",
-          "description": "Whether the character is on fire.",
-          "inputMethod": "boolean"
-        },
-        {
           "property": "walking",
           "title": "Walking?",
           "description": "Walk animation; runs when on fire.",
+          "inputMethod": "boolean"
+        },
+        {
+          "property": "fire",
+          "title": "On fire?",
+          "description": "Whether the character is on fire.",
           "inputMethod": "boolean"
         }
       ]
@@ -1060,7 +1060,7 @@
       }
     ]
   },
-  "surfaceHash": "6cacf6eebb15",
+  "surfaceHash": "84eda1533615",
   "walkthroughs": [
     {
       "id": "",

@@ -168,28 +168,6 @@
     "settings": {
       "configure": [
         {
-          "property": "image",
-          "title": "TV Image",
-          "description": "Image shown on the TV.",
-          "inputMethod": "haxupload",
-          "noVoiceRecord": true,
-          "validationType": "url"
-        },
-        {
-          "property": "logo",
-          "title": "Logo",
-          "description": "Logo shown in the badge corner.",
-          "inputMethod": "haxupload",
-          "noVoiceRecord": true,
-          "validationType": "url"
-        },
-        {
-          "property": "title",
-          "title": "Title",
-          "description": "Title shown at the top of the badge.",
-          "inputMethod": "textfield"
-        },
-        {
           "property": "name",
           "title": "Name",
           "description": "Name shown on the badge.",
@@ -206,6 +184,28 @@
           "title": "Organization",
           "description": "Organization the person works for.",
           "inputMethod": "textfield"
+        },
+        {
+          "property": "title",
+          "title": "Title",
+          "description": "Title shown at the top of the badge.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "image",
+          "title": "TV Image",
+          "description": "Image shown on the TV.",
+          "inputMethod": "haxupload",
+          "noVoiceRecord": true,
+          "validationType": "url"
+        },
+        {
+          "property": "logo",
+          "title": "Logo",
+          "description": "Logo shown in the badge corner.",
+          "inputMethod": "haxupload",
+          "noVoiceRecord": true,
+          "validationType": "url"
         },
         {
           "property": "tvcolor",
@@ -257,7 +257,7 @@
       }
     ]
   },
-  "surfaceHash": "887855a2e284",
+  "surfaceHash": "de16831139b5",
   "walkthroughs": [
     {
       "id": "",

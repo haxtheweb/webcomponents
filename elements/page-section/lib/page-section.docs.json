@@ -186,46 +186,6 @@
           ]
         },
         {
-          "property": "image",
-          "inputMethod": "haxupload",
-          "title": "Image",
-          "description": "Background media for the section.",
-          "noVoiceRecord": true,
-          "noCamera": true
-        },
-        {
-          "property": "bg",
-          "inputMethod": "colorpicker",
-          "title": "Background color",
-          "description": "Background color when no image is set."
-        }
-      ],
-      "advanced": [
-        {
-          "property": "scroller",
-          "inputMethod": "boolean",
-          "title": "Scroll button",
-          "description": "Show a button that scrolls to the next section."
-        },
-        {
-          "property": "fold",
-          "inputMethod": "boolean",
-          "title": "Display fold",
-          "description": "Show a visual fold at the bottom of the section."
-        },
-        {
-          "property": "full",
-          "inputMethod": "boolean",
-          "title": "Full screen size",
-          "description": "Fill the viewer's screen height."
-        },
-        {
-          "property": "filter",
-          "inputMethod": "boolean",
-          "title": "Apply Filter",
-          "description": "Apply a visual filter to the background image."
-        },
-        {
           "slot": "",
           "inputMethod": "textfield",
           "description": "Section content.",
@@ -242,6 +202,46 @@
           "title": "Buttons",
           "description": "Button group shown below the text.",
           "inputMethod": "textfield"
+        },
+        {
+          "property": "image",
+          "inputMethod": "haxupload",
+          "title": "Image",
+          "description": "Background media for the section.",
+          "noVoiceRecord": true,
+          "noCamera": true
+        },
+        {
+          "property": "bg",
+          "inputMethod": "colorpicker",
+          "title": "Background color",
+          "description": "Background color when no image is set."
+        }
+      ],
+      "advanced": [
+        {
+          "property": "full",
+          "inputMethod": "boolean",
+          "title": "Full screen size",
+          "description": "Fill the viewer's screen height."
+        },
+        {
+          "property": "fold",
+          "inputMethod": "boolean",
+          "title": "Display fold",
+          "description": "Show a visual fold at the bottom of the section."
+        },
+        {
+          "property": "filter",
+          "inputMethod": "boolean",
+          "title": "Apply Filter",
+          "description": "Apply a visual filter to the background image."
+        },
+        {
+          "property": "scroller",
+          "inputMethod": "boolean",
+          "title": "Scroll button",
+          "description": "Show a button that scrolls to the next section."
         },
         {
           "property": "anchor",
@@ -276,7 +276,7 @@
       }
     ]
   },
-  "surfaceHash": "9f5134dbdd06",
+  "surfaceHash": "b2a275818e6d",
   "walkthroughs": [
     {
       "id": "",

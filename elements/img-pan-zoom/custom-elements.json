@@ -23,6 +23,11 @@
             },
             {
               "kind": "method",
+              "name": "_nameViewer",
+              "description": "The drawing takes focus and its own keys (arrows move, + and - zoom,\n0 resets), so it has to say what it is"
+            },
+            {
+              "kind": "method",
               "name": "_initOpenSeadragon"
             },
             {
@@ -486,6 +491,17 @@
             },
             {
               "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "accessible name of the viewer, which takes focus for its keys",
+              "default": "\"Image: arrow keys move, plus and minus zoom\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
               "name": "src",
               "privacy": "public",
               "type": {
@@ -726,6 +742,15 @@
               "description": "if used with multiple images and paged navigation, index of current item",
               "default": "0",
               "fieldName": "page"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "accessible name of the viewer, which takes focus for its keys",
+              "default": "\"Image: arrow keys move, plus and minus zoom\"",
+              "fieldName": "label"
             },
             {
               "name": "described-by",

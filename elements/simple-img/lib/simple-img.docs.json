@@ -143,12 +143,10 @@
           "validationType": "url"
         },
         {
-          "property": "height",
-          "title": "Height",
-          "description": "Optional image height.",
-          "inputMethod": "number",
-          "min": 0,
-          "max": 5000
+          "property": "alt",
+          "title": "Alt text",
+          "description": "Useful for screen readers and improved SEO.",
+          "inputMethod": "alt"
         },
         {
           "property": "width",
@@ -159,10 +157,12 @@
           "max": 5000
         },
         {
-          "property": "alt",
-          "title": "Alt text",
-          "description": "Useful for screen readers and improved SEO.",
-          "inputMethod": "alt"
+          "property": "height",
+          "title": "Height",
+          "description": "Optional image height.",
+          "inputMethod": "number",
+          "min": 0,
+          "max": 5000
         }
       ],
       "advanced": [],
@@ -211,7 +211,7 @@
       }
     ]
   },
-  "surfaceHash": "11c222fd4af3",
+  "surfaceHash": "8b2b03443add",
   "walkthroughs": [
     {
       "id": "",

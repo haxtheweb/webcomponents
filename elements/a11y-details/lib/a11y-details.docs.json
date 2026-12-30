@@ -80,19 +80,19 @@
         {
           "slot": "summary",
           "title": "Button",
-          "description": "Summary of the content that if concealed, eg. \"info\", \"medatadata\", etc. ",
+          "description": "Summary of the content that if concealed, eg. \"info\", \"metadata\", etc. ",
           "inputMethod": "code-editor"
         },
         {
           "slot": "details",
-          "title": "Decription",
+          "title": "Description",
           "description": "Detailed description that can be hidden or shown",
           "inputMethod": "code-editor"
         },
         {
           "slot": "",
-          "title": "Decription Button",
-          "description": "Default for button that shows/hides description text, eg. \"info\", \"medatadata\", etc. ",
+          "title": "Description Button",
+          "description": "Default for button that shows/hides description text, eg. \"info\", \"metadata\", etc. ",
           "inputMethod": "code-editor"
         }
       ],

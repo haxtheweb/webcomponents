@@ -217,7 +217,8 @@
     "saveOptions": {
       "unsetAttributes": [
         "colors",
-        "edit-mode", "element-visible"
+        "edit-mode",
+        "element-visible"
       ]
     },
     "demoSchema": [

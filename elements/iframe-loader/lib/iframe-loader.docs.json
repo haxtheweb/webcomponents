@@ -139,6 +139,50 @@
         "input": "boolean",
         "options": null
       }
+    },
+    {
+      "name": "manifest",
+      "property": "manifest",
+      "type": "null",
+      "default": "null",
+      "description": "A lab supplier's file (/.well-known/lab-supplier.json, the HAX lab spec). With one, the block shows a lab from it: what the lab says it needs, then the lab once the learner starts it. source is then only the plain address used when the file can't be",
+      "hax": {
+        "title": "Lab supplier file",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "lab",
+      "property": "lab",
+      "type": "null",
+      "default": "null",
+      "description": "Which of the supplier's labs, as <supplier>#<id>; empty for the supplier's default",
+      "hax": {
+        "title": "Lab",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "version",
+      "property": "version",
+      "type": "null",
+      "default": "null",
+      "description": "Keep the lab at this version, such as 1.2.0; empty for its current one",
+      "hax": {
+        "title": "Lab version",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "approved",
+      "property": "approved",
+      "type": "null",
+      "default": "null",
+      "description": "What the author approved when choosing the lab, written by the editor",
+      "hax": null
     }
   ],
   "slots": [
@@ -221,6 +265,24 @@
       ],
       "advanced": [
         {
+          "property": "manifest",
+          "title": "Lab supplier file",
+          "description": "For a browser lab: the supplier's file, an address ending in /.well-known/lab-supplier.json. Then use Check the labs in the block to choose one. Learners see what the lab needs and start it themselves.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "lab",
+          "title": "Lab",
+          "description": "Filled in when you choose a lab in the block.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "version",
+          "title": "Lab version",
+          "description": "Keep the lab at one version, such as 1.2.0. Leave empty for its current version.",
+          "inputMethod": "textfield"
+        },
+        {
           "property": "allowForms",
           "title": "Allow forms",
           "description": "Let the embedded page submit forms.",
@@ -264,7 +326,7 @@
       }
     ]
   },
-  "surfaceHash": "e6f3da75d1f2",
+  "surfaceHash": "1f1ac5bcf4fe",
   "walkthroughs": [
     {
       "id": "",
@@ -272,13 +334,13 @@
       "order": 0,
       "src": "iframe-loader.motion.json",
       "file": "lib/iframe-loader.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/iframe-loader.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

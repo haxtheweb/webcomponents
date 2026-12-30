@@ -151,6 +151,13 @@
               ]
             },
             {
+              "kind": "field",
+              "name": "ssrStyles",
+              "static": true,
+              "description": "First paint of a server render (haxtheweb/issues#3431): a drawn page\nholds the character's space and the art comes after hydration, so the\ncolor palette (52 KB) is left out of each character on the page.",
+              "readonly": true
+            },
+            {
               "kind": "method",
               "name": "toCode",
               "description": "The code for the character as currently shown: seed-derived traits plus\nevery explicit choice. Setting it back on any rpg-character (the code\nattribute) recreates this exact character."
