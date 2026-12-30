@@ -26,6 +26,10 @@ import { PLUGINS_CHANGED } from "./haxcms-plugin-front-end.js";
 import { pluginLanguageQuery } from "./haxcms-plugin-language.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "./haxcms-site-api-registry.js";
 import { store } from "../haxcms-site-store.js";
+import {
+  REAUTH_HEADER,
+  withReauthentication,
+} from "./haxcms-reauthentication.js";
 
 const PLUGIN_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const OPERATION_ID = /^[A-Za-z][A-Za-z0-9_]*$/;
@@ -66,7 +70,8 @@ export class HAXCMSSitePluginsAPI {
    * One request to a site plugin route, answered as makeCall answers.
    * @param {string} route under /v1/plugins (no leading slash), "" for the registry
    * @param {string} method
-   * @param {Object} [opts] { body, query, raw }
+   * @param {Object} [opts] { body, query, raw, reauth }: `reauth` is the
+   *   nonce of a fresh sign-in check the person has just passed
    */
   async _send(route, method = "GET", opts = {}) {
     const clean = String(route || "").replace(/^\/+/, "");
@@ -91,6 +96,9 @@ export class HAXCMSSitePluginsAPI {
     const headers = { Accept: "application/json" };
     if (state.auth && state.auth.siteToken) {
       headers["X-HAXCMS-Site-Token"] = state.auth.siteToken;
+    }
+    if (typeof opts.reauth === "string" && opts.reauth !== "") {
+      headers[REAUTH_HEADER] = opts.reauth;
     }
     const init = { method, headers };
     if (opts.body !== undefined) {
@@ -148,7 +156,13 @@ export class HAXCMSSitePluginsAPI {
     if (!res.ok) {
       return {
         status: res.status,
-        data: body && body.data !== undefined ? body.data : null,
+        // a plugin engine's own refusal carries its code at the top
+        data:
+          body && body.data !== undefined
+            ? body.data
+            : body && typeof body.code === "string"
+              ? body
+              : null,
         message:
           (body && body.data && body.data.message) ||
           (body && (body.message || body.error)) ||
@@ -191,8 +205,12 @@ export class HAXCMSSitePluginsAPI {
         if (data.options && typeof data.options === "object") {
           body.options = data.options;
         }
+        // a plugin may ask for a fresh sign-in check before it is turned
+        // on (spec/03): the person is asked, then the enable goes again
         return this._changed(
-          this._send(`${id}/enable`, "POST", { body, query }),
+          withReauthentication((reauth) =>
+            this._send(`${id}/enable`, "POST", { body, query, reauth }),
+          ),
         );
       }
       case "disableSystemPlugin":
@@ -355,11 +373,24 @@ export class HAXCMSSitePluginsAPI {
       return v === undefined ? all : encodeURIComponent(String(v));
     });
     const read = op.method === "GET" || op.method === "HEAD";
-    return this._send(route, op.method, {
-      query,
-      body: read ? undefined : (options && options.body) || {},
-      raw: !!(options && options.download),
-    });
+    const send = (reauth) => {
+      const opts = {
+        query,
+        body: read ? undefined : (options && options.body) || {},
+        raw: !!(options && options.download),
+      };
+      if (reauth) {
+        opts.reauth = reauth;
+      }
+      return this._send(route, op.method, opts);
+    };
+    // a download is a Response, read by its caller: nothing to ask about
+    if (options && options.download) {
+      return send("");
+    }
+    // an operation may ask for a fresh sign-in check (x-hax-reauth,
+    // spec/05): the person is asked, then the call goes again
+    return withReauthentication(send);
   }
 }
 

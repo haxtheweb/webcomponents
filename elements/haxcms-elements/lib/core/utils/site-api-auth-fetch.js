@@ -118,6 +118,20 @@ export function requestSiteApiJwtRefresh(timeoutMs = REFRESH_TIMEOUT_MS) {
 }
 
 /**
+ * Whether a 403 is the backend asking for a fresh sign-in check (its code is
+ * REAUTH_REQUIRED, see haxcms-reauthentication.js).
+ */
+async function asksForReauthentication(response) {
+  try {
+    const body = await response.clone().json();
+    const code = body?.data?.code ?? body?.code;
+    return code === "REAUTH_REQUIRED";
+  } catch {
+    return false;
+  }
+}
+
+/**
  * fetch() for HAXcms site API URLs that carries the editor's JWT.
  * Same signature and return value as fetch().
  * @param {string|URL} url
@@ -130,6 +144,11 @@ export async function siteApiFetch(url, init = {}) {
   // 403 with a token we sent = expired / invalid bearer; the backend reserves
   // 401 for "no credentials", which a refresh cannot fix.
   if (response.status !== 403 || jwt === "") {
+    return response;
+  }
+  // "prove it is you first" is an answer, not a stale token: a refresh would
+  // only send the same request to be refused again (haxtheweb/issues#3505)
+  if (await asksForReauthentication(response)) {
     return response;
   }
   const fresh = await requestSiteApiJwtRefresh();

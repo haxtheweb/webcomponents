@@ -9,6 +9,7 @@ const {
   waitForAppHAXSystemApiRegistryReady,
   registerAppHAXPluginOperations,
   fetchAppHAXSystemOperation,
+  reauthenticateAppHAXSession,
 } = await import("../lib/v2/app-hax-system-api-registry.js");
 const { MicroFrontendRegistry } =
   await import("@haxtheweb/micro-frontend-registry/micro-frontend-registry.js");
@@ -596,6 +597,70 @@ describe("app-hax-system-api-registry", () => {
       await boot([]);
       expect(await registerAppHAXPluginOperations("../etc")).to.equal(null);
       expect(await registerAppHAXPluginOperations("quiet")).to.equal(null);
+    });
+
+    it("proves a password for a scope and hands back only the nonce", async () => {
+      const seen = [];
+      await boot(seen);
+      globalThis.fetch = async (url, init) => {
+        seen.push([String(url), init]);
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers(),
+          json: async () => ({
+            status: 200,
+            data: { nonce: "v1.id.1.mac", expiresInSeconds: 60 },
+          }),
+        };
+      };
+      const answer = await reauthenticateAppHAXSession(
+        "custom-code.save",
+        "a password",
+      );
+      expect(answer).to.deep.equal({
+        status: 200,
+        nonce: "v1.id.1.mac",
+        retryAfter: 0,
+      });
+      const last = seen[seen.length - 1];
+      // the password is in the body of this one request, never its address
+      expect(last[0]).to.equal("/sys/session/reauthenticate");
+      expect(last[1].method).to.equal("POST");
+      expect(JSON.parse(last[1].body)).to.deep.equal({
+        scope: "custom-code.save",
+        password: "a password",
+      });
+      expect(last[1].headers.Authorization).to.equal("Bearer jwt-token");
+      expect(last[1].headers["X-HAXCMS-User-Token"]).to.equal("user-token");
+    });
+
+    it("a refused check has no nonce, and says how long to wait", async () => {
+      await boot([]);
+      globalThis.fetch = async () => ({
+        ok: false,
+        status: 429,
+        headers: new Headers({ "Retry-After": "42" }),
+        json: async () => ({
+          status: 429,
+          data: { message: "Too many failed login attempts.", nonce: "no" },
+        }),
+      });
+      expect(
+        await reauthenticateAppHAXSession("custom-code.save", "wrong"),
+      ).to.deep.equal({ status: 429, nonce: "", retryAfter: 42 });
+    });
+
+    it("sends nothing without a scope or a password", async () => {
+      const seen = [];
+      await boot(seen);
+      const before = seen.length;
+      const notMade = { status: 0, nonce: "", retryAfter: 0 };
+      expect(await reauthenticateAppHAXSession("", "x")).to.deep.equal(notMade);
+      expect(
+        await reauthenticateAppHAXSession("custom-code.save", ""),
+      ).to.deep.equal(notMade);
+      expect(seen.length).to.equal(before);
     });
 
     it("fetches a download with credentials and its query", async () => {

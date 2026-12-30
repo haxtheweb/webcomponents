@@ -1,0 +1,13 @@
+{
+  "title": "Confirm it's you",
+  "message": "Enter your password to continue. HAX asks again before a change like this one.",
+  "password": "Password",
+  "continue": "Continue",
+  "cancel": "Cancel",
+  "close": "Close",
+  "checking": "Checking",
+  "wrong": "That password is not correct.",
+  "wait": "Too many tries. Wait a little, then try again.",
+  "unavailable": "This server can't run this check, so this change can't be made here.",
+  "failed": "The check could not be done. Try again."
+}

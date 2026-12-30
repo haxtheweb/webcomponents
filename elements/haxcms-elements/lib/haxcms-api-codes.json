@@ -57,6 +57,21 @@
       ]
     },
     {
+      "code": "REAUTH_REQUIRED",
+      "en": "Confirm it's you to continue.",
+      "match": ["a fresh sign-in check is required"]
+    },
+    {
+      "code": "REAUTH_PASSWORD_INVALID",
+      "en": "That password is not correct.",
+      "match": ["that password is not correct"]
+    },
+    {
+      "code": "REAUTH_INPUT_INVALID",
+      "en": "A scope and a password are required.",
+      "match": ["a scope and a password are required"]
+    },
+    {
       "code": "SESSION_NONE",
       "en": "No active session.",
       "match": ["no active session", "no_session"],
