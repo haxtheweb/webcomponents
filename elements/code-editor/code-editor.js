@@ -8,6 +8,10 @@ import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js
 import "@haxtheweb/code-editor/lib/monaco-element/monaco-element.js";
 import { removeTagsWithSpace } from "@haxtheweb/utils/lib/safe-html.js";
 import { sanitizeHTMLForImport } from "@haxtheweb/utils/lib/sanitize.js";
+// how long a screen gets to hand back what was typed before the value counts as
+// a new one
+const ECHO_MS = 2000;
+
 /**
  * `code-editor`
  * `Wrapper on top of a code editor`
@@ -491,6 +495,27 @@ class CodeEditor extends I18NMixin(SchemaBehaviors(LitElement)) {
   _editorDataChanged(e) {
     // value coming up off of thiss
     this.value = e.detail;
+    // what the editor said lately, so it is known when a screen hands it back
+    const now = Date.now();
+    this.__reported = [
+      ...(this.__reported || []).filter((one) => now - one.at < ECHO_MS),
+      { value: e.detail, at: now },
+    ];
+  }
+
+  /**
+   * Is this value one the editor reported itself a moment ago? A screen that
+   * binds editorValue to what value-changed told it hands every key back, a
+   * little late: by then more was typed, and putting the older text in again
+   * would take those keys away and move the cursor.
+   */
+  _isEcho(value) {
+    // not forgotten once answered: a screen can hand the same text back twice,
+    // or answers can arrive out of order
+    const now = Date.now();
+    return (this.__reported || []).some(
+      (one) => one.value === value && now - one.at < ECHO_MS,
+    );
   }
 
   /**
@@ -532,7 +557,7 @@ class CodeEditor extends I18NMixin(SchemaBehaviors(LitElement)) {
     }
   }
   _editorValueChanged(newValue) {
-    if (newValue) {
+    if (newValue && !this._isEcho(newValue)) {
       // security (JS-XSS): the code goes into an inert <template>, never a
       // live element, so a `</template>` in it can't close the wrapper early
       // and let the rest of the code render or run

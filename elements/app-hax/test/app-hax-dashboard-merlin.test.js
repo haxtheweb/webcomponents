@@ -20,6 +20,7 @@ const {
   fileRows,
   goToSiteRows,
   importLabel,
+  importName,
 } = await import("../lib/v2/app-hax-dashboard-programs.js");
 await import("../app-hax.js");
 const { SuperDaemonInstance } =
@@ -766,5 +767,9 @@ describe("importer names in Merlin", () => {
     expect(importLabel("Import {title}", "Important notes")).to.equal(
       "Import Important notes",
     );
+    // the line under it already starts with "Import"
+    expect(importName("Import from ELMS:LN")).to.equal("ELMS:LN");
+    expect(importName("Word document")).to.equal("Word document");
+    expect(importName("Important notes")).to.equal("Important notes");
   });
 });

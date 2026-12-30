@@ -19,6 +19,12 @@ export function importLabel(template, title) {
     : template.replace("{title}", () => name);
 }
 
+/** what is imported, without "Import from" again: the path already starts there */
+export function importName(title) {
+  const name = String(title || "");
+  return name.replace(/^import(\s+from)?\s+/i, "") || name;
+}
+
 /**
  * Merlin programs that only exist on the HAX site dashboard (app-hax).
  * They run what the dashboard's cards and menus already do, so anything
@@ -203,7 +209,7 @@ export function defineImporterPrograms(host, SuperDaemonInstance, importers) {
         ),
         description: item.useCaseDescription,
         eventName: "super-daemon-element-method",
-        path: `Import/${item.useCaseTitle}`,
+        path: `Import/${importName(item.useCaseTitle)}`,
         priority: -20,
         value: {
           target: host,
@@ -222,7 +228,7 @@ export function defineImporterPrograms(host, SuperDaemonInstance, importers) {
         ),
         description: item.useCaseDescription,
         eventName: "super-daemon-run-program",
-        path: `Import/${item.useCaseTitle}`,
+        path: `Import/${importName(item.useCaseTitle)}`,
         priority: -20,
         value: {
           name: item.useCaseTitle,
@@ -244,7 +250,7 @@ export function defineImporterPrograms(host, SuperDaemonInstance, importers) {
                   args: ["url", item.importType, url],
                 },
                 eventName: "super-daemon-element-method",
-                path: `Import/${item.useCaseTitle}`,
+                path: `Import/${importName(item.useCaseTitle)}`,
               },
             ];
           },
@@ -401,7 +407,7 @@ export function defineDashboardPrograms(host, SuperDaemonInstance) {
               args: ["url", item.importType, url],
             },
             eventName: "super-daemon-element-method",
-            path: `Import/${item.useCaseTitle}`,
+            path: `Import/${importName(item.useCaseTitle)}`,
           }));
       },
     },
