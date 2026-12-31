@@ -17,5 +17,8 @@
   "noResultsFound": "نتیجه‌ای یافت نشد.",
   "refreshView": "تازه‌سازی نما",
   "breakIntoStaticContent": "تبدیل به محتوای ایستا",
-  "viewsOpenRecord": "باز کردن رکورد"
+  "viewsOpenRecord": "باز کردن رکورد",
+  "all": "همه",
+  "showMore": "نمایش بیشتر",
+  "notSet": "تنظیم‌نشده"
 }

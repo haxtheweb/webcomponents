@@ -17,5 +17,8 @@
   "noResultsFound": "Нәтиже табылмады.",
   "refreshView": "Көріністі жаңарту",
   "breakIntoStaticContent": "Статикалық мазмұнға бөлу",
-  "viewsOpenRecord": "Жазбаны ашу"
+  "viewsOpenRecord": "Жазбаны ашу",
+  "all": "Барлығы",
+  "showMore": "Көбірек көрсету",
+  "notSet": "Орнатылмаған"
 }

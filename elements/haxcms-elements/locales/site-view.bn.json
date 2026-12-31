@@ -17,5 +17,8 @@
   "noResultsFound": "কোনো ফলাফল পাওয়া যায়নি।",
   "refreshView": "ভিউ রিফ্রেশ করুন",
   "breakIntoStaticContent": "স্থির কনটেন্টে ভেঙে দিন",
-  "viewsOpenRecord": "রেকর্ড খুলুন"
+  "viewsOpenRecord": "রেকর্ড খুলুন",
+  "all": "সব",
+  "showMore": "আরও দেখান",
+  "notSet": "সেট করা নেই"
 }

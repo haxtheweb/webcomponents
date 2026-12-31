@@ -17,5 +17,8 @@
   "noResultsFound": "結果が見つかりません。",
   "refreshView": "ビューを更新",
   "breakIntoStaticContent": "静的コンテンツに分解",
-  "viewsOpenRecord": "レコードを開く"
+  "viewsOpenRecord": "レコードを開く",
+  "all": "すべて",
+  "showMore": "さらに表示",
+  "notSet": "未設定"
 }

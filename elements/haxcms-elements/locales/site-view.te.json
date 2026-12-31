@@ -17,5 +17,8 @@
   "noResultsFound": "ఫలితాలు ఏవీ కనుగొనబడలేదు.",
   "refreshView": "వీక్షణను రిఫ్రెష్ చేయండి",
   "breakIntoStaticContent": "స్టాటిక్ కంటెంట్‌గా విభజించండి",
-  "viewsOpenRecord": "రికార్డ్‌ను తెరవండి"
+  "viewsOpenRecord": "రికార్డ్‌ను తెరవండి",
+  "all": "అన్నీ",
+  "showMore": "మరిన్ని చూపించు",
+  "notSet": "సెట్ చేయబడలేదు"
 }

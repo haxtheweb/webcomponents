@@ -17,5 +17,8 @@
   "noResultsFound": "Արդյունքներ չեն գտնվել.",
   "refreshView": "Թարմացնել դիտումը",
   "breakIntoStaticContent": "Վերածել ստատիկ բովանդակության",
-  "viewsOpenRecord": "Բացել գրառումը"
+  "viewsOpenRecord": "Բացել գրառումը",
+  "all": "Բոլորը",
+  "showMore": "Ցույց տալ ավելին",
+  "notSet": "Սահմանված չէ"
 }

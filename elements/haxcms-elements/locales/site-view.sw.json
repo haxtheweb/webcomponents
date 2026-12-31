@@ -17,5 +17,8 @@
   "noResultsFound": "Hakuna matokeo yaliyopatikana.",
   "refreshView": "Onyesha upya mwonekano",
   "breakIntoStaticContent": "Vunja kuwa maudhui tuli",
-  "viewsOpenRecord": "Fungua rekodi"
+  "viewsOpenRecord": "Fungua rekodi",
+  "all": "Yote",
+  "showMore": "Onyesha zaidi",
+  "notSet": "Haijawekwa"
 }

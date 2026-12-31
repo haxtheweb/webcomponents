@@ -17,5 +17,8 @@
   "noResultsFound": "Ni najdenih rezultatov.",
   "refreshView": "Osveži pogled",
   "breakIntoStaticContent": "Razbij v statično vsebino",
-  "viewsOpenRecord": "Odpri zapis"
+  "viewsOpenRecord": "Odpri zapis",
+  "all": "Vse",
+  "showMore": "Pokaži več",
+  "notSet": "Ni nastavljeno"
 }

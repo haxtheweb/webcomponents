@@ -17,5 +17,8 @@
   "noResultsFound": "No se encontraron resultados.",
   "refreshView": "Actualizar vista",
   "breakIntoStaticContent": "Convertir en contenido estático",
-  "viewsOpenRecord": "Abrir registro"
+  "viewsOpenRecord": "Abrir registro",
+  "all": "Todo",
+  "showMore": "Mostrar más",
+  "notSet": "Sin definir"
 }

@@ -17,5 +17,8 @@
   "noResultsFound": "Nuk u gjetën rezultate.",
   "refreshView": "Rifresko pamjen",
   "breakIntoStaticContent": "Ktheje në përmbajtje statike",
-  "viewsOpenRecord": "Hap regjistrimin"
+  "viewsOpenRecord": "Hap regjistrimin",
+  "all": "Të gjitha",
+  "showMore": "Shfaq më shumë",
+  "notSet": "I pacaktuar"
 }

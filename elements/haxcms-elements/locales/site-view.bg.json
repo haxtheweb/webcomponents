@@ -17,5 +17,8 @@
   "noResultsFound": "Няма намерени резултати.",
   "refreshView": "Обновяване на изгледа",
   "breakIntoStaticContent": "Разделяне на статично съдържание",
-  "viewsOpenRecord": "Отваряне на записа"
+  "viewsOpenRecord": "Отваряне на записа",
+  "all": "Всички",
+  "showMore": "Покажи още",
+  "notSet": "Не е зададено"
 }

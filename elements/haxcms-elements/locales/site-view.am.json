@@ -17,5 +17,8 @@
   "noResultsFound": "ምንም ውጤቶች አልተገኙም።",
   "refreshView": "እይታን አድስ",
   "breakIntoStaticContent": "ወደ ቋሚ ይዘት ከፋፍል",
-  "viewsOpenRecord": "መዝገብ ክፈት"
+  "viewsOpenRecord": "መዝገብ ክፈት",
+  "all": "ሁሉም",
+  "showMore": "ተጨማሪ አሳይ",
+  "notSet": "አልተዘጋጀም"
 }

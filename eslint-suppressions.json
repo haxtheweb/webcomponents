@@ -954,11 +954,6 @@
       "count": 1
     }
   },
-  "elements/haxcms-elements/lib/core/utils/haxcms-views-render-utility.js": {
-    "haxtheweb-url/unsanitized-url-sink": {
-      "count": 6
-    }
-  },
   "elements/haxcms-elements/lib/core/utils/page-content-html.js": {
     "haxtheweb-url/unsanitized-url-sink": {
       "count": 1

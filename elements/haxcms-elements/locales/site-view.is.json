@@ -17,5 +17,8 @@
   "noResultsFound": "Engar niðurstöður fundust.",
   "refreshView": "Endurnýja yfirlit",
   "breakIntoStaticContent": "Breyta í kyrrstætt efni",
-  "viewsOpenRecord": "Opna færslu"
+  "viewsOpenRecord": "Opna færslu",
+  "all": "Allt",
+  "showMore": "Sýna meira",
+  "notSet": "Ekki stillt"
 }

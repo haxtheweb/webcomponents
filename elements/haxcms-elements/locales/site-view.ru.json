@@ -17,5 +17,8 @@
   "noResultsFound": "Ничего не найдено.",
   "refreshView": "Обновить представление",
   "breakIntoStaticContent": "Преобразовать в статическое содержимое",
-  "viewsOpenRecord": "Открыть запись"
+  "viewsOpenRecord": "Открыть запись",
+  "all": "Все",
+  "showMore": "Показать больше",
+  "notSet": "Не задано"
 }

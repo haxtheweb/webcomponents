@@ -17,5 +17,8 @@
   "noResultsFound": "ရလဒ် မတွေ့ပါ။",
   "refreshView": "မြင်ကွင်းကို ပြန်လည်ဆန်းသစ်ရန်",
   "breakIntoStaticContent": "ပုံသေ အကြောင်းအရာအဖြစ် ခွဲထုတ်ရန်",
-  "viewsOpenRecord": "မှတ်တမ်း ဖွင့်ရန်"
+  "viewsOpenRecord": "မှတ်တမ်း ဖွင့်ရန်",
+  "all": "အားလုံး",
+  "showMore": "ပိုပြပါ",
+  "notSet": "မသတ်မှတ်ထားပါ"
 }

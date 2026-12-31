@@ -17,5 +17,8 @@
   "noResultsFound": "Không tìm thấy kết quả.",
   "refreshView": "Làm mới chế độ xem",
   "breakIntoStaticContent": "Chuyển thành nội dung tĩnh",
-  "viewsOpenRecord": "Mở bản ghi"
+  "viewsOpenRecord": "Mở bản ghi",
+  "all": "Tất cả",
+  "showMore": "Hiện thêm",
+  "notSet": "Chưa đặt"
 }

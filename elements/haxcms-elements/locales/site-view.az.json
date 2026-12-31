@@ -17,5 +17,8 @@
   "noResultsFound": "Nəticə tapılmadı.",
   "refreshView": "Görünüşü yenilə",
   "breakIntoStaticContent": "Statik məzmuna çevir",
-  "viewsOpenRecord": "Qeydi aç"
+  "viewsOpenRecord": "Qeydi aç",
+  "all": "Hamısı",
+  "showMore": "Daha çox göstər",
+  "notSet": "Təyin olunmayıb"
 }

@@ -17,5 +17,8 @@
   "noResultsFound": "Δεν βρέθηκαν αποτελέσματα.",
   "refreshView": "Ανανέωση προβολής",
   "breakIntoStaticContent": "Διάσπαση σε στατικό περιεχόμενο",
-  "viewsOpenRecord": "Άνοιγμα εγγραφής"
+  "viewsOpenRecord": "Άνοιγμα εγγραφής",
+  "all": "Όλα",
+  "showMore": "Εμφάνιση περισσότερων",
+  "notSet": "Δεν έχει οριστεί"
 }

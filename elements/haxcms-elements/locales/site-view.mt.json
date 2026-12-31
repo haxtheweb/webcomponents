@@ -17,5 +17,8 @@
   "noResultsFound": "Ma nstab l-ebda riżultat.",
   "refreshView": "Aġġorna l-veduta",
   "breakIntoStaticContent": "Aqsam f'kontenut statiku",
-  "viewsOpenRecord": "Iftaħ ir-rekord"
+  "viewsOpenRecord": "Iftaħ ir-rekord",
+  "all": "Kollha",
+  "showMore": "Uri aktar",
+  "notSet": "Mhux issettjat"
 }

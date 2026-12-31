@@ -17,5 +17,8 @@
   "noResultsFound": "Keine Ergebnisse gefunden.",
   "refreshView": "Ansicht aktualisieren",
   "breakIntoStaticContent": "In statischen Inhalt umwandeln",
-  "viewsOpenRecord": "Datensatz öffnen"
+  "viewsOpenRecord": "Datensatz öffnen",
+  "all": "Alle",
+  "showMore": "Mehr anzeigen",
+  "notSet": "Nicht festgelegt"
 }

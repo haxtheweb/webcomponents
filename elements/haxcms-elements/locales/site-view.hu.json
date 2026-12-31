@@ -17,5 +17,8 @@
   "noResultsFound": "Nincs találat.",
   "refreshView": "Nézet frissítése",
   "breakIntoStaticContent": "Szétbontás statikus tartalommá",
-  "viewsOpenRecord": "Rekord megnyitása"
+  "viewsOpenRecord": "Rekord megnyitása",
+  "all": "Összes",
+  "showMore": "Több megjelenítése",
+  "notSet": "Nincs beállítva"
 }

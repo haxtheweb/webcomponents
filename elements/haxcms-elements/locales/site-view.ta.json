@@ -17,5 +17,8 @@
   "noResultsFound": "முடிவுகள் எதுவும் கிடைக்கவில்லை.",
   "refreshView": "காட்சியைப் புதுப்பி",
   "breakIntoStaticContent": "நிலையான உள்ளடக்கமாகப் பிரி",
-  "viewsOpenRecord": "பதிவைத் திற"
+  "viewsOpenRecord": "பதிவைத் திற",
+  "all": "அனைத்தும்",
+  "showMore": "மேலும் காட்டு",
+  "notSet": "அமைக்கப்படவில்லை"
 }

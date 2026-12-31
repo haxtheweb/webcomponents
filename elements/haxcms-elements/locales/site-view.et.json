@@ -17,5 +17,8 @@
   "noResultsFound": "Tulemusi ei leitud.",
   "refreshView": "Värskenda vaadet",
   "breakIntoStaticContent": "Muuda staatiliseks sisuks",
-  "viewsOpenRecord": "Ava kirje"
+  "viewsOpenRecord": "Ava kirje",
+  "all": "Kõik",
+  "showMore": "Näita rohkem",
+  "notSet": "Määramata"
 }

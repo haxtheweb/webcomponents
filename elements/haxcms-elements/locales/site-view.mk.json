@@ -17,5 +17,8 @@
   "noResultsFound": "Не се пронајдени резултати.",
   "refreshView": "Освежи го приказот",
   "breakIntoStaticContent": "Раздели во статична содржина",
-  "viewsOpenRecord": "Отвори запис"
+  "viewsOpenRecord": "Отвори запис",
+  "all": "Сите",
+  "showMore": "Прикажи повеќе",
+  "notSet": "Не е поставено"
 }

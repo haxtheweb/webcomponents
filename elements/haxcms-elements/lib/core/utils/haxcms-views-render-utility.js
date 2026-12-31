@@ -866,7 +866,7 @@ export const renderGridPreview = (records, options = {}) => {
                 url
                   ? html`<a
                       class="card-link"
-                      href="${url}"
+                      href="${sanitizeURLValue(url, "")}"
                       target="_blank"
                       rel="noopener"
                       >${viewsText(options, "viewsOpenRecord")}</a
@@ -898,7 +898,10 @@ export const renderBulletedListPreview = (records, options = {}) => {
             <h4 class="result-title">
               ${
                 url
-                  ? html`<a href="${url}" target="_blank" rel="noopener"
+                  ? html`<a
+                      href="${sanitizeURLValue(url, "")}"
+                      target="_blank"
+                      rel="noopener"
                       >${recordTitle(record, options)}</a
                     >`
                   : recordTitle(record, options)
@@ -925,7 +928,10 @@ export const renderContentPreview = (records, options = {}) => {
             <h3 class="content-record-title">
               ${
                 url
-                  ? html`<a href="${url}" target="_blank" rel="noopener"
+                  ? html`<a
+                      href="${sanitizeURLValue(url, "")}"
+                      target="_blank"
+                      rel="noopener"
                       >${recordTitle(record, options)}</a
                     >`
                   : recordTitle(record, options)
@@ -960,7 +966,10 @@ export const renderTablePreview = (records, options = {}) => {
           <thead>
             <tr>
               ${columns.map(
-                (column) => html`<th>${titleFromParameterName(column)}</th>`,
+                (column) =>
+                  html`<th>
+                    ${options.columnTitles?.[column] || titleFromParameterName(column)}
+                  </th>`,
               )}
             </tr>
           </thead>
@@ -1003,7 +1012,10 @@ export const renderCarouselPreview = (records, options = {}) => {
             <div class="media-gallery-item">
               ${
                 url
-                  ? html`<a href="${url}" target="_blank" rel="noopener"
+                  ? html`<a
+                      href="${sanitizeURLValue(url, "")}"
+                      target="_blank"
+                      rel="noopener"
                       ><img
                         src="${image}"
                         alt="${viewsText(options, "viewsTitlePreview").replace(
@@ -1064,7 +1076,10 @@ export const renderCarouselPreview = (records, options = {}) => {
                 <figcaption>
                   ${
                     url
-                      ? html`<a href="${url}" target="_blank" rel="noopener"
+                      ? html`<a
+                          href="${sanitizeURLValue(url, "")}"
+                          target="_blank"
+                          rel="noopener"
                           >${recordTitle(record, options)}</a
                         >`
                       : recordTitle(record, options)
@@ -1083,7 +1098,10 @@ export const renderCarouselPreview = (records, options = {}) => {
                 ${renderRecordBody(record, 300)}
                 ${
                   url
-                    ? html`<a href="${url}" target="_blank" rel="noopener"
+                    ? html`<a
+                        href="${sanitizeURLValue(url, "")}"
+                        target="_blank"
+                        rel="noopener"
                         >${viewsText(options, "viewsOpenRecord")}</a
                       >`
                     : html``
@@ -1180,6 +1198,19 @@ export const renderChartPreview = (records, options = {}) => {
       ${viewsText(options, "viewsNoChartField")}
     </p>`;
   }
+  const { labels, series } = descriptor.data;
+  // the chart reads rows like a spreadsheet's: labels across the top, then each
+  // series after its name. A label that is a number would be read as data
+  const data = [
+    [
+      titleFromParameterName(descriptor.labelField),
+      ...labels.map((label) => (isNaN(label) ? label : `${label}\u200b`)),
+    ],
+    ...series.map((values) => [
+      titleFromParameterName(descriptor.valueField),
+      ...values,
+    ]),
+  ];
   return html`
     <div class="chart-shell">
       <p class="note">
@@ -1201,7 +1232,7 @@ export const renderChartPreview = (records, options = {}) => {
         )}
       </p>
       <lrndesign-bar
-        .data="${descriptor.data}"
+        .data="${data}"
         chart-title="${viewsText(options, "viewsChartTitle").replace(
           "{title}",
           () => titleFromParameterName(options.selectedEntity || ""),
@@ -1296,6 +1327,92 @@ export const renderMediaPlaylistPreview = (records, options = {}) => {
   `;
 };
 
+const FILE_ICONS = {
+  image: "image:image",
+  video: "av:videocam",
+  audio: "av:volume-up",
+  document: "icons:description",
+};
+
+/** What a file is called for short, from its address: PNG. */
+const fileType = (url) => {
+  const name = url.split(/[?#]/)[0].split("/").pop();
+  const at = name.lastIndexOf(".");
+  return at > 0 ? name.slice(at + 1).toUpperCase() : "";
+};
+
+/** A size kept in KB, the way people write it. */
+const fileSize = (size, lang) => {
+  const kb = numericValue(size);
+  if (kb === null) {
+    return "";
+  }
+  const [value, unit] = kb < 1024 ? [kb, "kilobyte"] : [kb / 1024, "megabyte"];
+  return new Intl.NumberFormat(lang, {
+    style: "unit",
+    unit,
+    maximumFractionDigits: 1,
+  }).format(value);
+};
+
+/** Files to open or download, each with its icon, type and size. */
+export const renderDownloadsPreview = (records, options = {}) => {
+  if (!Array.isArray(records)) {
+    return html``;
+  }
+  return html`
+    <ul class="downloads">
+      ${records.map((record) => {
+        const url = recordUrl(record, options);
+        const isFile = !isEmptyValue(record.kind) && !isEmptyValue(record.url);
+        const facts = [
+          isFile ? fileType(url) : "",
+          fileSize(record.size, options.lang),
+        ].filter(Boolean);
+        return html`<li>
+          <simple-icon-lite
+            icon="${
+              isFile
+                ? FILE_ICONS[record.kind] || "editor:insert-drive-file"
+                : "icons:link"
+            }"
+            aria-hidden="true"
+          ></simple-icon-lite>
+          ${
+            url
+              ? html`<a
+                  href="${sanitizeURLValue(url, "")}"
+                  ?download="${isFile}"
+                  >${recordTitle(record, options)}</a
+                >`
+              : html`<span>${recordTitle(record, options)}</span>`
+          }
+          ${facts.length ? html`<span class="facts">${facts.join(" · ")}</span>` : ""}
+        </li>`;
+      })}
+    </ul>
+  `;
+};
+
+/** How many there are, large, with what they are: one for each group, or one in all. */
+export const renderNumberPreview = (records, options = {}) => {
+  const count = new Intl.NumberFormat(options.lang);
+  const numbers = options.numbers || [
+    { label: options.selectedEntity || "", count: records.length },
+  ];
+  return html`
+    <dl class="numbers">
+      ${numbers.map(
+        (number) =>
+          html`<div>
+            <dt>${number.label}</dt>
+            <dd>${count.format(number.count)}</dd>
+          </div>`,
+      )}
+    </dl>
+  `;
+};
+
 export const renderPreview = (records, renderer, options = {}) => {
   if (!Array.isArray(records)) {
     return html``;
@@ -1331,6 +1448,10 @@ export const renderPreview = (records, renderer, options = {}) => {
       return renderChartPreview(records, options);
     case "tree":
       return renderTreePreview(records, options);
+    case "downloads":
+      return renderDownloadsPreview(records, options);
+    case "number":
+      return renderNumberPreview(records, options);
     case "collection":
     default:
       return renderCollectionPreview(records, options);

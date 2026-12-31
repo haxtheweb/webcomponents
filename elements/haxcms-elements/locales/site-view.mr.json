@@ -17,5 +17,8 @@
   "noResultsFound": "कोणतेही परिणाम आढळले नाहीत.",
   "refreshView": "दृश्य रीफ्रेश करा",
   "breakIntoStaticContent": "स्थिर मजकुरात विभाजित करा",
-  "viewsOpenRecord": "नोंद उघडा"
+  "viewsOpenRecord": "नोंद उघडा",
+  "all": "सर्व",
+  "showMore": "अधिक दाखवा",
+  "notSet": "सेट केलेले नाही"
 }

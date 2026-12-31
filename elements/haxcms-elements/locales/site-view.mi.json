@@ -17,5 +17,8 @@
   "noResultsFound": "Kāore he hua i kitea.",
   "refreshView": "Whakahou tirohanga",
   "breakIntoStaticContent": "Wāwāhi hei ihirangi pateko",
-  "viewsOpenRecord": "Whakatuwhera pūkete"
+  "viewsOpenRecord": "Whakatuwhera pūkete",
+  "all": "Katoa",
+  "showMore": "Whakaaturia ētahi atu",
+  "notSet": "Kāore i tautuhia"
 }
