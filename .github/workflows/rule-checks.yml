@@ -222,3 +222,8 @@ jobs:
       - name: Demo media HAX owns
         if: always()
         run: node scripts/rule-checks.mjs demo-media
+      # ::selection and ::highlight() stay off the root element, or every view
+      # transition restyles the whole page
+      - name: No highlight styles on the root element
+        if: always()
+        run: node scripts/rule-checks.mjs root-highlight

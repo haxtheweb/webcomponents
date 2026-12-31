@@ -1046,8 +1046,9 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     ) {
       const style = globalThis.document.createElement("style");
       style.setAttribute("data-hax-link-pending", "");
+      // not on the root: see *::selection in d-d-d/lib/DDDStyles.js
       style.textContent =
-        "::highlight(hax-link-pending){background-color:color-mix(in srgb, #009cde 28%, transparent);}";
+        "*:where(:not(:root))::highlight(hax-link-pending){background-color:color-mix(in srgb, #009cde 28%, transparent);}";
       globalThis.document.head.appendChild(style);
     }
     this.__prompt.haxUIElement = true;

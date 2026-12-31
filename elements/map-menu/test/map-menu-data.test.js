@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../map-menu.js";
 
 const sampleData = () => [
@@ -314,8 +314,8 @@ describe("map-menu data and selection", () => {
         detail: first,
       }),
     );
-    await el.updateComplete;
-    expect(calls.length).to.equal(1);
+    // once the row is on screen
+    await waitUntil(() => calls.length === 1);
     expect(calls[0].target === first).to.equal(true);
     expect(calls[0].options.duration).to.equal(50);
     expect(calls[0].options.scrollElement === el).to.equal(true);

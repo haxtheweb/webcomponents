@@ -374,18 +374,19 @@ function ensureHighlightStyles() {
   const sheet = new globalThis.CSSStyleSheet();
   // bold word starts: a faux bold that changes no layout. Read aloud: the
   // piece being read underlined in the link colour, the word itself in the
-  // system's mark colours, which keep their contrast on every page
+  // system's mark colours, which keep their contrast on every page. Not on the
+  // root: see *::selection in d-d-d/lib/DDDStyles.js
   sheet.replaceSync(`
-    ::highlight(${HIGHLIGHT_BOLD}) {
+    *:where(:not(:root))::highlight(${HIGHLIGHT_BOLD}) {
       text-shadow: 0.025em 0 0 currentColor, -0.01em 0 0 currentColor;
     }
-    ::highlight(${HIGHLIGHT_BLOCK}) {
+    *:where(:not(:root))::highlight(${HIGHLIGHT_BLOCK}) {
       text-decoration-line: underline;
       text-decoration-thickness: 2px;
       text-underline-offset: 0.2em;
       text-decoration-color: var(--ddd-theme-default-link, currentColor);
     }
-    ::highlight(${HIGHLIGHT_WORD}) {
+    *:where(:not(:root))::highlight(${HIGHLIGHT_WORD}) {
       background-color: Mark;
       color: MarkText;
     }

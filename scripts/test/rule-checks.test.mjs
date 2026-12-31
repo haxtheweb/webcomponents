@@ -15,6 +15,7 @@ import {
   packageNameFindings,
   themeFindings,
   colorSchemeFindings,
+  rootHighlightFindings,
   countHaxcmsNamespace,
   countRedIncorrect,
   countUndeclaredTracking,
@@ -624,4 +625,29 @@ test("color-scheme: an element inherits the page's scheme; themes and :root may 
       "class TTheme extends Base { static get styles() { return css`:host { color-scheme: light dark; }` } }",
   };
   assert.deepEqual(colorSchemeFindings(sources), []);
+});
+
+test("root-highlight: a highlight rule may not match the root element", () => {
+  const find = (css) => rootHighlightFindings({ "elements/x/x.js": css });
+  for (const bad of [
+    "css`\n  *::selection { color: red; }`",
+    "css`::selection{color:red}`",
+    "css`p { margin: 0; }\n html::selection { color: red; }`",
+    "css`a, :root::selection { color: red; }`",
+    "s = `\n ::highlight(${NAME}) {\n color: red; }`",
+    's = "::highlight(pending){color:red}"',
+  ])
+    assert.equal(find(bad).length, 1, bad);
+  assert.match(
+    find("css`\n  *::selection { color: red; }`")[0],
+    /^elements\/x\/x\.js:2: /,
+  );
+  for (const ok of [
+    "css`*:where(:not(:root))::selection { color: red; }`",
+    "css`code::selection { color: red; }`",
+    "css`:host::selection { color: red; }`",
+    "// focus; ::highlight() has to be styled where the content lives\nconst a = 1;",
+    "/* see *::selection in d-d-d/lib/DDDStyles.js */",
+  ])
+    assert.deepEqual(find(ok), [], ok);
 });
