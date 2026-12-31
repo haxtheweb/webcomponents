@@ -157,7 +157,7 @@ const SYSTEM_SETTINGS_PANELS = {
   mail: {
     label: "Email",
     tKey: "mailPanel",
-    icon: "hax:admin-enter",
+    icon: "hax:admin-mail",
     route: "email",
   },
 };

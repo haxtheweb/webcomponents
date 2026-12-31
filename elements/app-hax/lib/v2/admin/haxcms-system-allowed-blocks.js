@@ -2,9 +2,11 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { autorun, toJS } from "mobx";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { HAXCMSAllowedBlocksUI } from "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-allowed-blocks-ui.js";
+
+// what is on across the install, as last read or saved
+let enabledBlocks;
 
 /**
  * `haxcms-system-allowed-blocks`
@@ -25,30 +27,17 @@ class HAXCMSSystemAllowedBlocks extends HAXCMSAllowedBlocksUI {
   connectedCallback() {
     super.connectedCallback();
     this._bootstrapInventoryFromSystemBlocks();
-    const enabledBlocksDisposer = autorun(() => {
-      const _mobx_val_0 = toJS(HAXStore.platformConfig);
-      const _mobx_val_1 = toJS(HAXStore.__appStoreData);
-      Promise.resolve().then(() => {
-        const platformConfig = _mobx_val_0;
-        if (platformConfig) {
-          return;
-        }
-        const appStoreData = _mobx_val_1;
-        if (
-          !appStoreData ||
-          !Object.prototype.hasOwnProperty.call(appStoreData, "enabledBlocks")
-        ) {
-          return;
-        }
-        const enabledBlocks = appStoreData.enabledBlocks;
-        if (!Array.isArray(enabledBlocks)) {
-          return;
-        }
-        this.allowedBlocksDefined = true;
-        this.allowedBlocks = new Set(enabledBlocks);
-      });
-    });
-    this.__disposer.push(enabledBlocksDisposer);
+  }
+
+  // the install's choice, never a site's
+  _chosenBlocks() {
+    return enabledBlocks;
+  }
+
+  /** the choice was saved: what later edits are compared with */
+  choiceSaved(tags) {
+    enabledBlocks = [...tags];
+    this._captureBaseline();
   }
 
   _backendApi() {
@@ -142,6 +131,7 @@ class HAXCMSSystemAllowedBlocks extends HAXCMSAllowedBlocksUI {
         typeof HAXStore._loadAppStoreData === "function" &&
         HAXStore.haxAutoloader
       ) {
+        enabledBlocks = appStoreData.enabledBlocks;
         HAXStore.__appStoreData = appStoreData;
         await HAXStore._loadAppStoreData(appStoreData);
       }

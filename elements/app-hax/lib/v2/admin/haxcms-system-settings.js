@@ -2006,7 +2006,11 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       e.stopPropagation();
     }
     const payload = e && e.detail ? e.detail : {};
+    const picker = e && e.target;
     const saved = await this._saveEnabledBlocksData(payload);
+    if (saved && picker && typeof picker.choiceSaved === "function") {
+      picker.choiceSaved(payload.allowedBlocks || []);
+    }
     this.statusMessage = saved
       ? this.t.enabledBlocksSaved
       : haxcmsApiMessage(

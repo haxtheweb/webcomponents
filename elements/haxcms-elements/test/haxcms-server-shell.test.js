@@ -329,7 +329,8 @@ describe("keeping the server's page content", () => {
       '<p id="lead" onclick="alert(1)">Lead</p>' +
         "<x-widget></x-widget>" +
         '<iframe data-hax-consent-src="https://example.com/v" title="v"></iframe>' +
-        '<form action="x" data-haxcms-agent-tool toolname="search_site"></form>',
+        '<aside data-haxcms-agent-tools><form action="x" data-haxcms-agent-tool toolname="search_site"></form></aside>' +
+        '<form action="x" data-haxcms-agent-tool toolname="remix_site"></form>',
     );
     const lead = theme.querySelector("#lead");
     const builder = { __serverShellPage: "item-1" };
@@ -341,7 +342,7 @@ describe("keeping the server's page content", () => {
       // kept as painted: loads in place, not swapped for a placeholder
       expect(theme.querySelector("x-widget")).to.exist;
       expect(theme.querySelector("replace-tag")).to.equal(null);
-      expect(theme.querySelector("form")).to.equal(null);
+      expect(theme.querySelector("form, aside")).to.equal(null);
       expect(theme.querySelector("iframe").hasAttribute("src")).to.equal(false);
       expect(theme.querySelector("hax-consent-gate")).to.exist;
       // once only

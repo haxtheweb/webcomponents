@@ -63,11 +63,6 @@
       "count": 2
     }
   },
-  "elements/app-hax/lib/v2/admin/haxcms-system-allowed-blocks.js": {
-    "haxtheweb-leaks/disposer-without-disconnect": {
-      "count": 1
-    }
-  },
   "elements/app-hax/lib/v2/admin/haxcms-system-extend.js": {
     "haxtheweb-url/unsanitized-url-sink": {
       "count": 1

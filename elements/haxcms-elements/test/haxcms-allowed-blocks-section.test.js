@@ -271,6 +271,10 @@ describe("haxcms-allowed-blocks-ui rows and preview", () => {
       html`<haxcms-allowed-blocks-ui in-shell></haxcms-allowed-blocks-ui>`,
     );
     await load(el, ["video-player", "accent-card"], true);
+    el.haxBlocks = el.haxBlocks.map((b) =>
+      b.tag === "simple-cta" ? { ...b, description: "A link to act on" } : b,
+    );
+    await el.updateComplete;
     const row = el.shadowRoot.querySelector(
       'li.block-row[data-tag="simple-cta"]',
     );
