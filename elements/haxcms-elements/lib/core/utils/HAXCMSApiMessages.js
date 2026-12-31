@@ -45,6 +45,8 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
     "Sign-in settings could not be read or saved on the server.",
   MAIL_NOT_SET_UP: "Email is not set up on this server yet.",
   EMAIL_INVALID: "That is not an email address.",
+  EMAIL_LIST_INVALID: "{address} is not an email address.",
+  EMAIL_LIST_TOO_LONG: "Use at most {max} email addresses.",
   MAIL_LIMIT: "Too many messages were sent. Try again in 15 minutes.",
   MAIL_AUTH: "The mail server refused the user name or password.",
   MAIL_TLS:
