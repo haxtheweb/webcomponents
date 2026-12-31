@@ -210,4 +210,79 @@ describe("DDDTable", () => {
       "rgb(4, 5, 6)",
     );
   });
+
+  describe("links outside the header", () => {
+    class DDDTableLinkTester extends LitElement {
+      static get properties() {
+        return { own: { type: Boolean, reflect: true } };
+      }
+      static get styles() {
+        return [
+          DDDTableStyles,
+          css`
+            :host([own]) a {
+              color: rgb(9, 9, 9);
+            }
+          `,
+        ];
+      }
+      render() {
+        return html`<table class="ddd-table">
+          <tbody>
+            <tr>
+              <td><a href="#one">One</a></td>
+            </tr>
+          </tbody>
+        </table>`;
+      }
+    }
+    if (!customElements.get("ddd-table-link-tester")) {
+      customElements.define("ddd-table-link-tester", DDDTableLinkTester);
+    }
+    const links =
+      "--ddd-theme-default-link: rgb(1, 2, 3); --ddd-theme-default-linkLight: rgb(4, 5, 6);";
+    const linkColor = async (style, own = false) =>
+      cs(
+        await fixture(
+          html`<ddd-table-link-tester
+            style="${links} ${style}"
+            ?own=${own}
+          ></ddd-table-link-tester>`,
+        ),
+        "td a",
+      ).color;
+
+    it("take the DDD link color of the page, light and dark", async () => {
+      expect(await linkColor("color-scheme: light")).to.equal("rgb(1, 2, 3)");
+      expect(await linkColor("color-scheme: dark")).to.equal("rgb(4, 5, 6)");
+    });
+
+    it("follow a table's own text color, and then its own link color", async () => {
+      const own = "color-scheme: light; --ddd-table-color: rgb(7, 7, 7);";
+      expect(await linkColor(own)).to.equal("rgb(7, 7, 7)");
+      expect(
+        await linkColor(`${own} --ddd-table-link-color: rgb(8, 8, 8)`),
+      ).to.equal("rgb(8, 8, 8)");
+    });
+
+    it("are underlined, and lighter on a dark stripe", async () => {
+      const el = await fixture(
+        html`<ddd-table-link-tester
+          style="${links} --ddd-theme-default-white: rgb(255, 255, 255); color-scheme: dark"
+        ></ddd-table-link-tester>`,
+      );
+      expect(cs(el, "td a").textDecorationLine).to.equal("underline");
+      el.shadowRoot.querySelector("table").classList.add("striped");
+      const row = el.shadowRoot.querySelector("tbody tr");
+      row.after(row.cloneNode(true));
+      expect(cs(el, "tr:first-child a").color).to.equal("rgb(4, 5, 6)");
+      expect(cs(el, "tr:last-child a").color).to.not.equal("rgb(4, 5, 6)");
+    });
+
+    it("leave an element's own link style alone", async () => {
+      expect(await linkColor("color-scheme: light", true)).to.equal(
+        "rgb(9, 9, 9)",
+      );
+    });
+  });
 });
