@@ -2179,7 +2179,10 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     // the WebMCP forms a static page ends with are not page content; the
     // front end registers the same tools itself (HAXCMSWebMCP.js)
     theme
-      .querySelectorAll(":scope > form[data-haxcms-agent-tool]")
+      .querySelectorAll(
+        // older copies have the forms without the aside around them
+        ":scope > [data-haxcms-agent-tools], :scope > form[data-haxcms-agent-tool]",
+      )
       .forEach((form) => form.remove());
     neutralizeStrayScripts(theme);
     for (let i = 0; i < theme.children.length; i++) {

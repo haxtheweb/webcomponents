@@ -98,7 +98,6 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
       selectAll: "Select all",
       deselectAll: "Deselect all",
       save: "Save",
-      noDescription: "No description available.",
       details: "Details",
       loadingInventory: "Loading full block inventory…",
       selectAllButton: "Select All",
@@ -640,10 +639,7 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
         }
         this.haxBlocks = shouldWaitForStableInventory ? [] : blocks;
 
-        const platformConfig = _mobx_val_3;
-        const allowedBlocks = platformConfig
-          ? platformConfig.allowedBlocks
-          : undefined;
+        const allowedBlocks = this._chosenBlocks(_mobx_val_3);
         const hasExplicitNoOptionalBlocks = allowedBlocks === null;
         const hasAllowedBlocks =
           (allowedBlocks &&
@@ -868,7 +864,7 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
           data-tag="${item.tag}"
           aria-checked="${checked ? "true" : "false"}"
           aria-labelledby="${rowId}-label"
-          aria-describedby="${rowId}-desc"
+          aria-describedby="${description ? `${rowId}-desc` : nothing}"
           ?disabled=${isDisabled}
           @click=${() => this._setBlockChecked(item.tag, !checked)}
         ></button>
@@ -883,9 +879,13 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
             ></simple-icon-lite>
             <span class="name">${this._blockName(item)}</span>
           </span>
-          <span class="block-description" id="${rowId}-desc"
-            >${description}</span
-          >
+          ${
+            description
+              ? html`<span class="block-description" id="${rowId}-desc"
+                  >${description}</span
+                >`
+              : nothing
+          }
         </label>
         <button
           type="button"
@@ -1122,7 +1122,9 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
     if (item && item.meta && item.meta.description) {
       return item.meta.description;
     }
-    return this.t.noDescription;
+    // the workbench lists the blocks without loading them, so without a
+    // description to show
+    return "";
   }
 
   /**
@@ -1332,6 +1334,15 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
     return Array.from(this.allowedBlocks || [])
       .filter((tag) => !HAXStore.requiredPrimitives.has(tag))
       .sort();
+  }
+
+  /**
+   * the blocks a choice was saved for (a Set or an array), null when none may
+   * be on, undefined when nothing was chosen. Asked again each time the list
+   * of blocks grows, so it must always answer the saved choice.
+   */
+  _chosenBlocks(platformConfig) {
+    return platformConfig ? platformConfig.allowedBlocks : undefined;
   }
 
   /** remember what was loaded, so edits can be counted and discarded */

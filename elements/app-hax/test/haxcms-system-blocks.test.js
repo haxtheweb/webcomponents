@@ -1,4 +1,5 @@
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
+import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import "../lib/v2/admin/haxcms-system-settings.js";
 
 // System settings > Blocks (haxtheweb/issues#2818): which blocks the editor
@@ -101,5 +102,68 @@ describe("haxcms-system-settings Blocks", () => {
       enabledBlocks: ["grid-plate", "video-player"],
     });
     expect(el.statusMessage).to.equal(el.t.enabledBlocksSaved);
+  });
+
+  it("keeps the saved choice while blocks go on loading, and after a save (haxtheweb/issues#3596)", async () => {
+    const saved = {
+      gizmoList: HAXStore.gizmoList,
+      load: HAXStore._loadAppStoreData,
+    };
+    const listed = (tag) =>
+      waitUntil(() => picker.haxBlocks.some((b) => b.tag === tag));
+    const autoloader = {
+      "grid-plate": "@haxtheweb/grid-plate/grid-plate.js",
+      "self-check": "@haxtheweb/self-check/self-check.js",
+      "video-player": "@haxtheweb/video-player/video-player.js",
+    };
+    globalThis.AppHaxAPI = {
+      instance: fakeApi(
+        {
+          systemBlocksList: {
+            status: 200,
+            data: {
+              apps: [],
+              stax: [],
+              autoloader,
+              enabledBlocks: ["grid-plate", "video-player"],
+            },
+          },
+        },
+        [],
+      ),
+    };
+    const block = (tag) => ({ tag, title: tag, meta: {} });
+    HAXStore._loadAppStoreData = async () => {
+      HAXStore.appStoreLoaded = true;
+      HAXStore.gizmoList = Object.keys(autoloader).map(block);
+    };
+    const picker = document.createElement("haxcms-system-allowed-blocks");
+    document.body.appendChild(picker);
+    try {
+      await waitUntil(() => picker.__inventoryBootstrapComplete);
+      await listed("self-check");
+      expect(picker._isBlockChecked("self-check")).to.equal(false);
+      // another block registers
+      HAXStore.gizmoList = [...HAXStore.gizmoList, block("late-block")];
+      await listed("late-block");
+      expect(picker._isBlockChecked("self-check")).to.equal(false);
+      expect(picker._isBlockChecked("grid-plate")).to.equal(true);
+
+      picker._setBlockChecked("grid-plate", false);
+      expect(picker._isBlockChanged("grid-plate")).to.equal(true);
+      picker.choiceSaved(picker._allowedBlocksForSave());
+      expect(picker._isBlockChanged("grid-plate")).to.equal(false);
+      HAXStore.gizmoList = [...HAXStore.gizmoList, block("later-block")];
+      await listed("later-block");
+      expect(Array.from(picker.allowedBlocks)).to.deep.equal(["video-player"]);
+      // a block without a description says nothing about it
+      expect(picker.shadowRoot.querySelector(".block-description")).to.equal(
+        null,
+      );
+    } finally {
+      picker.remove();
+      HAXStore.gizmoList = saved.gizmoList;
+      HAXStore._loadAppStoreData = saved.load;
+    }
   });
 });
