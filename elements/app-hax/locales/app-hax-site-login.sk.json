@@ -13,5 +13,8 @@
   "enterYourPassword": "Zadajte svoje heslo",
   "password": "Heslo",
   "togglePasswordDisplay": "Prepnúť zobrazenie hesla",
-  "login": "Prihlásiť sa"
+  "login": "Prihlásiť sa",
+  "emailLink": "Poslať mi prihlasovací odkaz",
+  "emailLinkSent": "Ak má {username} potvrdenú e-mailovú adresu, prihlasovací odkaz je na ceste. Otvorte ho v tomto prehliadači.",
+  "emailLinkFailed": "O odkaz sa nepodarilo požiadať. Skúste to znova."
 }

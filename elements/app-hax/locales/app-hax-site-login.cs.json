@@ -13,5 +13,8 @@
   "enterYourPassword": "Zadejte své heslo",
   "password": "Heslo",
   "togglePasswordDisplay": "Přepnout zobrazení hesla",
-  "login": "Přihlásit se"
+  "login": "Přihlásit se",
+  "emailLink": "Poslat mi přihlašovací odkaz",
+  "emailLinkSent": "Pokud má {username} potvrzenou e-mailovou adresu, přihlašovací odkaz je na cestě. Otevřete ho v tomto prohlížeči.",
+  "emailLinkFailed": "O odkaz se nepodařilo požádat. Zkuste to znovu."
 }

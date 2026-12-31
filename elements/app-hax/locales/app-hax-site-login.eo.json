@@ -13,5 +13,8 @@
   "enterYourPassword": "Enigu vian pasvorton",
   "password": "Pasvorto",
   "togglePasswordDisplay": "Baskuligi montron de pasvorto",
-  "login": "Ensaluti"
+  "login": "Ensaluti",
+  "emailLink": "Sendu al mi ensalutan ligilon",
+  "emailLinkSent": "Se {username} havas konfirmitan retadreson, ensaluta ligilo estas survoje. Malfermu ĝin en ĉi tiu retumilo.",
+  "emailLinkFailed": "Ne eblis peti la ligilon. Provu denove."
 }

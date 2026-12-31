@@ -13,5 +13,8 @@
   "enterYourPassword": "Digite sua senha",
   "password": "Senha",
   "togglePasswordDisplay": "Alternar exibição da senha",
-  "login": "Entrar"
+  "login": "Entrar",
+  "emailLink": "Enviar um link para entrar por e-mail",
+  "emailLinkSent": "Se {username} tiver um endereço de e-mail confirmado, um link para entrar está a caminho. Abra-o neste navegador.",
+  "emailLinkFailed": "Não foi possível pedir o link. Tente de novo."
 }

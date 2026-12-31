@@ -13,5 +13,8 @@
   "enterYourPassword": "Sisesta oma parool",
   "password": "Parool",
   "togglePasswordDisplay": "Lülita parooli kuvamine",
-  "login": "Logi sisse"
+  "login": "Logi sisse",
+  "emailLink": "Saada mulle sisselogimislink",
+  "emailLinkSent": "Kui kasutajal {username} on kinnitatud e-posti aadress, on sisselogimislink teel. Avage see selles brauseris.",
+  "emailLinkFailed": "Linki ei saanud küsida. Proovige uuesti."
 }

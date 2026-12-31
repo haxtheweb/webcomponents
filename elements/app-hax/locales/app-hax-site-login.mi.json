@@ -13,5 +13,8 @@
   "enterYourPassword": "Tāurua tō kupuhipa",
   "password": "Kupuhipa",
   "togglePasswordDisplay": "Whakaatu/huna i te kupuhipa",
-  "login": "Takiuru"
+  "login": "Takiuru",
+  "emailLink": "Īmēratia mai he hononga takiuru",
+  "emailLinkSent": "Mēnā he wāhitau īmēra kua whakaūngia tō {username}, kei te haere atu he hononga takiuru. Whakatuwheratia i tēnei pūtirotiro.",
+  "emailLinkFailed": "Kāore i taea te tono i te hononga. Whakamātauria anō."
 }

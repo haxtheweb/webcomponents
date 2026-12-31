@@ -13,5 +13,8 @@
   "enterYourPassword": "Introdueix la contrasenya",
   "password": "Contrasenya",
   "togglePasswordDisplay": "Mostra o amaga la contrasenya",
-  "login": "Inicia la sessió"
+  "login": "Inicia la sessió",
+  "emailLink": "Envia'm un enllaç per entrar",
+  "emailLinkSent": "Si {username} té una adreça de correu confirmada, l'enllaç per entrar està de camí. Obriu-lo en aquest navegador.",
+  "emailLinkFailed": "No s'ha pogut demanar l'enllaç. Torneu-ho a provar."
 }

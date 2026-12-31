@@ -13,5 +13,8 @@
   "enterYourPassword": "የይለፍ ቃልዎን ያስገቡ",
   "password": "የይለፍ ቃል",
   "togglePasswordDisplay": "የይለፍ ቃል ማሳያን ቀያይር",
-  "login": "ግባ"
+  "login": "ግባ",
+  "emailLink": "የመግቢያ አገናኝ በኢሜይል ላክልኝ",
+  "emailLinkSent": "{username} የተረጋገጠ የኢሜይል አድራሻ ካለው የመግቢያ አገናኝ እየተላከ ነው። በዚህ አሳሽ ውስጥ ይክፈቱት።",
+  "emailLinkFailed": "አገናኙን መጠየቅ አልተቻለም። እንደገና ይሞክሩ።"
 }

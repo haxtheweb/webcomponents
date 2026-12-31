@@ -13,5 +13,8 @@
   "enterYourPassword": "Unesite svoju lozinku",
   "password": "Lozinka",
   "togglePasswordDisplay": "Prikaži/sakrij lozinku",
-  "login": "Prijava"
+  "login": "Prijava",
+  "emailLink": "Pošalji mi poveznicu za prijavu",
+  "emailLinkSent": "Ako {username} ima potvrđenu adresu e-pošte, poveznica za prijavu je na putu. Otvorite je u ovom pregledniku.",
+  "emailLinkFailed": "Poveznicu nije bilo moguće zatražiti. Pokušajte ponovno."
 }

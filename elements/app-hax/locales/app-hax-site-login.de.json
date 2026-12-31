@@ -13,5 +13,8 @@
   "enterYourPassword": "Gib dein Passwort ein",
   "password": "Passwort",
   "togglePasswordDisplay": "Passwortanzeige umschalten",
-  "login": "Anmelden"
+  "login": "Anmelden",
+  "emailLink": "Anmeldelink per E-Mail senden",
+  "emailLinkSent": "Wenn {username} eine bestätigte E-Mail-Adresse hat, ist ein Anmeldelink unterwegs. Öffnen Sie ihn in diesem Browser.",
+  "emailLinkFailed": "Der Link konnte nicht angefordert werden. Versuchen Sie es noch einmal."
 }

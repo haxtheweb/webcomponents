@@ -13,5 +13,8 @@
   "enterYourPassword": "Yaykuna simiykita qillqay",
   "password": "Yaykuna simi",
   "togglePasswordDisplay": "Yaykuna simita rikuchiy/pakay",
-  "login": "Yaykuy"
+  "login": "Yaykuy",
+  "emailLink": "Yaykuna t'inkita e-chaskiwan apachimuway",
+  "emailLinkSent": "{username} takyachisqa e-chaskiyuq kaptin, yaykuna t'inki hamuchkanña. Kay maskaqpi kichariy.",
+  "emailLinkFailed": "Manam t'inkita mañakuyta atikurqanchu. Huktawan kallpachakuy."
 }

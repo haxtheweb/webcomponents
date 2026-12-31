@@ -13,5 +13,8 @@
   "enterYourPassword": "Gitt Äert Passwuert an",
   "password": "Passwuert",
   "togglePasswordDisplay": "Passwuert weisen/verstoppen",
-  "login": "Umellen"
+  "login": "Umellen",
+  "emailLink": "Schéckt mir en Umeldlink",
+  "emailLinkSent": "Wann {username} eng bestätegt E-Mail-Adress huet, ass en Umeldlink ënnerwee. Maacht en an dësem Browser op.",
+  "emailLinkFailed": "De Link konnt net ugefrot ginn. Probéiert nach eng Kéier."
 }

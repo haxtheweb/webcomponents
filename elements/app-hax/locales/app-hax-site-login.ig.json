@@ -13,5 +13,8 @@
   "enterYourPassword": "Tinye okwuntughe gị",
   "password": "Okwuntughe",
   "togglePasswordDisplay": "Gbanwee ngosipụta okwuntughe",
-  "login": "Banye"
+  "login": "Banye",
+  "emailLink": "Zitere m njikọ nbanye na email",
+  "emailLinkSent": "Ọ bụrụ na {username} nwere adreesị email akwadoro, njikọ nbanye na-abịa. Mepee ya na ihe nchọgharị a.",
+  "emailLinkFailed": "Enweghị ike ịrịọ njikọ ahụ. Nwaa ọzọ."
 }

@@ -13,5 +13,8 @@
   "enterYourPassword": "Voer je wachtwoord in",
   "password": "Wachtwoord",
   "togglePasswordDisplay": "Wachtwoord tonen/verbergen",
-  "login": "Inloggen"
+  "login": "Inloggen",
+  "emailLink": "Mail mij een inloglink",
+  "emailLinkSent": "Als {username} een bevestigd e-mailadres heeft, is er een inloglink onderweg. Open die in deze browser.",
+  "emailLinkFailed": "De link kon niet worden aangevraagd. Probeer het opnieuw."
 }

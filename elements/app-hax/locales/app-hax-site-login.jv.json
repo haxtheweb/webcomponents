@@ -13,5 +13,8 @@
   "enterYourPassword": "Lebokake sandhimu",
   "password": "Sandhi",
   "togglePasswordDisplay": "Ganti tampilan sandhi",
-  "login": "Mlebu"
+  "login": "Mlebu",
+  "emailLink": "Kirim pranala mlebu menyang emailku",
+  "emailLinkSent": "Yen {username} duwe alamat email sing wis dikonfirmasi, pranala mlebu lagi dikirim. Bukak ing browser iki.",
+  "emailLinkFailed": "Pranala ora bisa dijaluk. Coba maneh."
 }

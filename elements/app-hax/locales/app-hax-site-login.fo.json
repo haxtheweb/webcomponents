@@ -13,5 +13,8 @@
   "enterYourPassword": "Skriva loyniorð títt",
   "password": "Loyniorð",
   "togglePasswordDisplay": "Skift vísing av loyniorði",
-  "login": "Rita inn"
+  "login": "Rita inn",
+  "emailLink": "Send mær eitt innritanarleinki",
+  "emailLinkSent": "Hevur {username} eina váttaða teldupostadressu, er eitt innritanarleinki á veg. Lat tað upp í hesum kaganum.",
+  "emailLinkFailed": "Tað bar ikki til at biðja um leinkið. Royn aftur."
 }

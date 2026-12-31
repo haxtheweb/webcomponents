@@ -47,7 +47,7 @@ export class HAXCMSSystemMail extends I18NMixin(LitElement) {
     this.t = {
       ...this.t,
       intro:
-        "HAX sends email through an SMTP server you already have, from your organization or a mail provider. It is used for sign-in links. Nothing is sent until this is set up.",
+        "HAX sends email through an SMTP server you already have, from your organization or a mail provider. It is used for sign-in links and by plugins that send mail. Nothing is sent until this is set up.",
       ready: "Email is set up.",
       notReady: "Email is not set up.",
       unavailable:

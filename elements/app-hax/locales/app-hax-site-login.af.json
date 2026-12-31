@@ -13,5 +13,8 @@
   "enterYourPassword": "Voer jou wagwoord in",
   "password": "Wagwoord",
   "togglePasswordDisplay": "Wissel wagwoordvertoning",
-  "login": "Meld aan"
+  "login": "Meld aan",
+  "emailLink": "E-pos my 'n aanmeldskakel",
+  "emailLinkSent": "As {username} 'n bevestigde e-posadres het, is 'n aanmeldskakel op pad. Maak dit in hierdie blaaier oop.",
+  "emailLinkFailed": "Die skakel kon nie aangevra word nie. Probeer weer."
 }

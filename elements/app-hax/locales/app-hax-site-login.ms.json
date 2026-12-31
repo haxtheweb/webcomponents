@@ -13,5 +13,8 @@
   "enterYourPassword": "Masukkan kata laluan anda",
   "password": "Kata laluan",
   "togglePasswordDisplay": "Togol paparan kata laluan",
-  "login": "Log masuk"
+  "login": "Log masuk",
+  "emailLink": "E-melkan pautan log masuk kepada saya",
+  "emailLinkSent": "Jika {username} mempunyai alamat e-mel yang disahkan, pautan log masuk sedang dihantar. Buka dalam pelayar ini.",
+  "emailLinkFailed": "Pautan tidak dapat diminta. Cuba lagi."
 }

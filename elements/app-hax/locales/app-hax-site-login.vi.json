@@ -13,5 +13,8 @@
   "enterYourPassword": "Nhập mật khẩu của bạn",
   "password": "Mật khẩu",
   "togglePasswordDisplay": "Bật/tắt hiển thị mật khẩu",
-  "login": "Đăng nhập"
+  "login": "Đăng nhập",
+  "emailLink": "Gửi liên kết đăng nhập cho tôi",
+  "emailLinkSent": "Nếu {username} có địa chỉ email đã xác nhận, liên kết đăng nhập đang được gửi đến. Hãy mở nó trong trình duyệt này.",
+  "emailLinkFailed": "Không thể yêu cầu liên kết. Hãy thử lại."
 }

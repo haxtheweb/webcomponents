@@ -657,9 +657,13 @@ export async function fetchAppHAXAccount(method, path, body, nonce = "") {
   if (base === "") {
     return notMade;
   }
+  // the language this screen is shown in: a message sent because of this
+  // request is written in it (haxtheweb/issues#3579)
+  const lang = globalThis.document?.documentElement?.lang || "";
   const once = async (jwt) => {
     const headers = Object.assign(
       { Accept: "application/json" },
+      lang === "" ? {} : { "Accept-Language": lang },
       body === undefined ? {} : { "Content-Type": "application/json" },
       resolveHeaders(
         [{ bearerAuth: [], userTokenHeader: [] }],

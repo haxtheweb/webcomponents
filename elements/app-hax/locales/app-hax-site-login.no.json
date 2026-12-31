@@ -13,5 +13,8 @@
   "enterYourPassword": "Skriv inn passordet ditt",
   "password": "Passord",
   "togglePasswordDisplay": "Vis/skjul passord",
-  "login": "Logg inn"
+  "login": "Logg inn",
+  "emailLink": "Send meg en innloggingslenke",
+  "emailLinkSent": "Hvis {username} har en bekreftet e-postadresse, er en innloggingslenke på vei. Åpne den i denne nettleseren.",
+  "emailLinkFailed": "Det gikk ikke å be om lenken. Prøv igjen."
 }

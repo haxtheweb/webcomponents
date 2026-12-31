@@ -13,5 +13,8 @@
   "enterYourPassword": "Shigar da kalmar sirrinka",
   "password": "Kalmar sirri",
   "togglePasswordDisplay": "Sauya nunin kalmar sirri",
-  "login": "Shiga"
+  "login": "Shiga",
+  "emailLink": "Aiko mini hanyar shiga ta imel",
+  "emailLinkSent": "Idan {username} yana da tabbataccen adireshin imel, hanyar shiga tana kan hanya. Buɗe ta a wannan burauzar.",
+  "emailLinkFailed": "Ba a iya neman hanyar haɗin ba. Sake gwadawa."
 }

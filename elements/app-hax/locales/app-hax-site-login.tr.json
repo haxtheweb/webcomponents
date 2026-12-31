@@ -13,5 +13,8 @@
   "enterYourPassword": "Parolanızı girin",
   "password": "Parola",
   "togglePasswordDisplay": "Parola görünümünü değiştir",
-  "login": "Giriş"
+  "login": "Giriş",
+  "emailLink": "Bana oturum açma bağlantısı gönder",
+  "emailLinkSent": "{username} için onaylanmış bir e-posta adresi varsa oturum açma bağlantısı yolda. Bu tarayıcıda açın.",
+  "emailLinkFailed": "Bağlantı istenemedi. Yeniden deneyin."
 }

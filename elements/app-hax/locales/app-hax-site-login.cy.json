@@ -13,5 +13,8 @@
   "enterYourPassword": "Rhowch eich cyfrinair",
   "password": "Cyfrinair",
   "togglePasswordDisplay": "Toglo dangos y cyfrinair",
-  "login": "Mewngofnodi"
+  "login": "Mewngofnodi",
+  "emailLink": "E-bostiwch ddolen mewngofnodi ataf",
+  "emailLinkSent": "Os oes gan {username} gyfeiriad e-bost wedi'i gadarnhau, mae dolen mewngofnodi ar ei ffordd. Agorwch hi yn y porwr hwn.",
+  "emailLinkFailed": "Doedd dim modd gofyn am y ddolen. Rhowch gynnig arall arni."
 }

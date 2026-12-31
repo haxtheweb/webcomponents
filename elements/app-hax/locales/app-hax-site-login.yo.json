@@ -13,5 +13,8 @@
   "enterYourPassword": "Tẹ ọ̀rọ̀ aṣínà rẹ",
   "password": "Ọ̀rọ̀ aṣínà",
   "togglePasswordDisplay": "Yí ìfihàn ọ̀rọ̀ aṣínà padà",
-  "login": "Wọlé"
+  "login": "Wọlé",
+  "emailLink": "Fi ìjápọ̀ ìwọlé ránṣẹ́ sí mi",
+  "emailLinkSent": "Bí {username} bá ní àdírẹ́sì ímeèlì tí a ti fìdí rẹ̀ múlẹ̀, ìjápọ̀ ìwọlé ń bọ̀. Ṣí i nínú aṣàwákiri yìí.",
+  "emailLinkFailed": "A kò lè béèrè ìjápọ̀ náà. Gbìyànjú lẹ́ẹ̀kan sí i."
 }

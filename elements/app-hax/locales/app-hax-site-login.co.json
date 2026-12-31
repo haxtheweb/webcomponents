@@ -13,5 +13,8 @@
   "enterYourPassword": "Scrivite a vostra parolla d'intesa",
   "password": "Parolla d'intesa",
   "togglePasswordDisplay": "Mustrà/piattà a parolla d'intesa",
-  "login": "Cunnettesi"
+  "login": "Cunnettesi",
+  "emailLink": "Mandatemi un ligame di cunnessione",
+  "emailLinkSent": "S'è {username} hà un indirizzu e-mail cunfirmatu, un ligame di cunnessione hè in strada. Apritelu in stu navigatore.",
+  "emailLinkFailed": "U ligame ùn hà pussutu esse dumandatu. Pruvate torna."
 }
