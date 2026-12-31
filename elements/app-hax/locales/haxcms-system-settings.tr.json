@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "Bu sunucunun HAXCMS_PAGE_CACHE ayarı, burada ne ayarlanırsa ayarlansın sayfa önbelleğini kapalı tutar.",
   "mailPanel": "E-posta",
   "mailPanelDescription": "HAX'in e-posta gönderdiği sunucu",
+  "schedulesPanel": "Zamanlanmış işler",
+  "schedulesPanelDescription": "HAX ve eklentilerinin belirli zamanlarda yaptığı işler",
   "runtimeAndUpdateStatus": "Çalışma zamanı ve güncelleme durumu",
   "availableStarterStructures": "Kullanılabilir Kitler",
   "availableThemes": "Kullanılabilir temalar",

@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "De instelling HAXCMS_PAGE_CACHE van deze server houdt de paginacache uit, wat hier ook is ingesteld.",
   "mailPanel": "E-mail",
   "mailPanelDescription": "De server waarmee HAX e-mail verstuurt",
+  "schedulesPanel": "Geplande taken",
+  "schedulesPanelDescription": "Wat HAX en zijn plug-ins op vaste tijden doen",
   "runtimeAndUpdateStatus": "Runtime- en updatestatus",
   "availableStarterStructures": "Beschikbare kits",
   "availableThemes": "Beschikbare thema's",

@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "इस सर्वर की HAXCMS_PAGE_CACHE सेटिंग पेज कैश को बंद रखती है, चाहे यहाँ कुछ भी सेट हो।",
   "mailPanel": "ईमेल",
   "mailPanelDescription": "वह सर्वर जिससे HAX ईमेल भेजता है",
+  "schedulesPanel": "निर्धारित काम",
+  "schedulesPanelDescription": "HAX और उसके प्लगइन तय समय पर जो काम करते हैं",
   "runtimeAndUpdateStatus": "रनटाइम और अपडेट स्थिति",
   "availableStarterStructures": "उपलब्ध किट",
   "availableThemes": "उपलब्ध थीम",

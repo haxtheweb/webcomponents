@@ -44,6 +44,7 @@
   "themesPanel": "Themes",
   "configurationPanel": "Configuration",
   "mailPanel": "Email",
+  "schedulesPanel": "Scheduled jobs",
   "unlockHiddenFeatures": "Unlock hidden features",
   "showTerribleThemes": "Show terrible themes",
   "showHiddenTemplates": "Show hidden Kits",

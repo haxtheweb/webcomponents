@@ -26,6 +26,8 @@
   "EMAIL_INVALID": "这不是电子邮件地址。",
   "EMAIL_LIST_INVALID": "{address} 不是电子邮件地址。",
   "EMAIL_LIST_TOO_LONG": "最多使用 {max} 个电子邮件地址。",
+  "SCHEDULE_BUSY": "另一个计划任务正在运行。请一分钟后重试。",
+  "SCHEDULE_NOT_FOUND": "找不到该计划任务。",
   "MAIL_LIMIT": "发送的邮件过多。请在 15 分钟后重试。",
   "MAIL_AUTH": "邮件服务器拒绝了用户名或密码。",
   "MAIL_TLS": "无法通过安全连接访问邮件服务器。请检查端口和安全设置。",

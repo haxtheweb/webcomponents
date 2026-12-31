@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "Ustawienie HAXCMS_PAGE_CACHE tego serwera wyłącza pamięć podręczną stron bez względu na to, co ustawiono tutaj.",
   "mailPanel": "E-mail",
   "mailPanelDescription": "Serwer, przez który HAX wysyła e-maile",
+  "schedulesPanel": "Zaplanowane zadania",
+  "schedulesPanelDescription": "To, co HAX i jego wtyczki robią według harmonogramu",
   "runtimeAndUpdateStatus": "Środowisko uruchomieniowe i stan aktualizacji",
   "availableStarterStructures": "Dostępne zestawy",
   "availableThemes": "Dostępne motywy",

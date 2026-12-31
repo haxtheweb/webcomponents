@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "Pengaturan HAXCMS_PAGE_CACHE server ini membuat cache halaman tetap mati, apa pun yang diatur di sini.",
   "mailPanel": "Email",
   "mailPanelDescription": "Server yang dipakai HAX untuk mengirim email",
+  "schedulesPanel": "Tugas terjadwal",
+  "schedulesPanelDescription": "Pekerjaan yang dilakukan HAX dan pluginnya sesuai jadwal",
   "runtimeAndUpdateStatus": "Status runtime dan pembaruan",
   "availableStarterStructures": "Kit yang tersedia",
   "availableThemes": "Tema yang tersedia",

@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "Налаштування HAXCMS_PAGE_CACHE цього сервера тримає кеш сторінок вимкненим, незалежно від того, що задано тут.",
   "mailPanel": "Ел. пошта",
   "mailPanelDescription": "Сервер, через який HAX надсилає пошту",
+  "schedulesPanel": "Заплановані завдання",
+  "schedulesPanelDescription": "Що HAX і його плагіни роблять за розкладом",
   "runtimeAndUpdateStatus": "Стан середовища виконання та оновлень",
   "availableStarterStructures": "Доступні набори",
   "availableThemes": "Доступні теми",

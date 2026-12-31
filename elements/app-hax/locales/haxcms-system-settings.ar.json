@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "إعداد HAXCMS_PAGE_CACHE في هذا الخادم يبقي ذاكرة التخزين المؤقت للصفحات معطّلة، مهما كان المضبوط هنا.",
   "mailPanel": "البريد الإلكتروني",
   "mailPanelDescription": "الخادم الذي يرسل HAX البريد عبره",
+  "schedulesPanel": "المهام المجدولة",
+  "schedulesPanelDescription": "ما يقوم به HAX وإضافاته وفق جدول زمني",
   "runtimeAndUpdateStatus": "حالة التشغيل والتحديث",
   "availableStarterStructures": "الحزم المتاحة",
   "availableThemes": "السمات المتاحة",

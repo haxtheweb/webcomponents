@@ -26,6 +26,8 @@
   "EMAIL_INVALID": "Bu bir e-posta adresi değil.",
   "EMAIL_LIST_INVALID": "{address} bir e-posta adresi değil.",
   "EMAIL_LIST_TOO_LONG": "En fazla {max} e-posta adresi kullanın.",
+  "SCHEDULE_BUSY": "Şu anda başka bir zamanlanmış iş çalışıyor. Bir dakika sonra yeniden deneyin.",
+  "SCHEDULE_NOT_FOUND": "Bu zamanlanmış iş bulunamadı.",
   "MAIL_LIMIT": "Çok fazla ileti gönderildi. 15 dakika sonra yeniden deneyin.",
   "MAIL_AUTH": "Posta sunucusu kullanıcı adını veya parolayı reddetti.",
   "MAIL_TLS": "Posta sunucusuna güvenli bağlantıyla ulaşılamadı. Bağlantı noktasını ve güvenliği kontrol edin.",

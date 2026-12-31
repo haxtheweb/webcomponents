@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "无论此处如何设置，此服务器的 HAXCMS_PAGE_CACHE 设置都会使页面缓存保持关闭。",
   "mailPanel": "电子邮件",
   "mailPanelDescription": "HAX 用来发送电子邮件的服务器",
+  "schedulesPanel": "计划任务",
+  "schedulesPanelDescription": "HAX 及其插件按计划执行的工作",
   "runtimeAndUpdateStatus": "运行时与更新状态",
   "availableStarterStructures": "可用套件",
   "availableThemes": "可用主题",
