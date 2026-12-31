@@ -4,9 +4,12 @@
 # npm_config_version_* settings. The npm builds and publishes below do not
 # know them and print an "Unknown env config" warning per name per call, which
 # buries real warnings in the output. npm has no such settings, so drop them.
-for v in $(compgen -e | grep -E '^npm_config_(argv$|version_)'); do
+for v in $(compgen -e | grep -E '^npm_config_(argv$|version_|allow_scripts$)'); do
   unset "$v"
 done
+# (yarn also exports .npmrc's allow-scripts as npm_config_allow_scripts; npm 11
+# treats that like --allow-scripts and refuses project installs with
+# EALLOWSCRIPTS. Unset, npm still reads the setting from .npmrc itself.)
 
 ## STEP 1 RUN BUILD ROUTINE FOR ALL WEBCOMPONENTS
 # run new build routine in webcomponents
@@ -146,8 +149,17 @@ cp -R ~/haxtheweb/haxcms-nodejs/src/coreConfig ~/haxtheweb/haxcms-php/system/cor
 # Same as ubiquity-push.sh STEP 4.4, as a warning.
 if [ -d ~/haxtheweb/haxcms-contract ]; then
   cd ~/haxtheweb/haxcms-contract
-  [ -d node_modules ] || npm ci
-  npm run check -- --root ~/haxtheweb || echo "WARNING: a shared piece differs between the backends; the release stops on this"
+  # a check that cannot run is not a difference, so the two are told apart
+  if npm ls --depth=0 >/dev/null 2>&1 || npm ci; then
+    npm run check -- --root ~/haxtheweb
+    case $? in
+      0) ;;
+      2) echo "WARNING: some shared pieces could not be checked (the ? lines above; often a repo missing from ~/haxtheweb); the release stops on this" ;;
+      *) echo "WARNING: a shared piece differs between the backends (the WRONG lines above); the release stops on this" ;;
+    esac
+  else
+    echo "WARNING: haxcms-contract's dependencies did not install, so the shared pieces were not checked. Fix the npm error above, then: cd ~/haxtheweb/haxcms-contract && npm ci && npm run check -- --root ~/haxtheweb"
+  fi
 else
   echo "NOTE: no ~/haxtheweb/haxcms-contract, so the shared pieces were not checked (yarn run ubiquity-git-sync --clone brings it)"
 fi
