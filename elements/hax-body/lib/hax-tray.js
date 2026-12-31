@@ -3313,8 +3313,14 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         }
       }
       let setAhead;
+      const node = this.activeNode;
       clearTimeout(this.__contextPropDebounce);
       this.__contextPropDebounce = setTimeout(() => {
+        // these values are for the block they were typed for: by now editing
+        // may have ended, or another block may be the active one
+        if (!node || this.activeNode !== node) {
+          return;
+        }
         for (let key in settingsKeys) {
           for (let prop in settings[key]) {
             setAhead = false;
