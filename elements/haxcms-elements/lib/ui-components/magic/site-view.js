@@ -4,7 +4,7 @@
  */
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
-import { html, css, render } from "lit";
+import { html, css, render, isServer } from "lit";
 import {
   renderPreview,
   safeRecordAttributeName,
@@ -116,11 +116,22 @@ const asResults = (data) =>
  * A view can be drawn by an element of another plugin, such as a calendar. It
  * gets the results in its `results` property. Where it can't load, the view is
  * a list, so nobody loses what it shows.
+ *
+ * On a static page a saved view is drawn before any script runs, from the
+ * same file, which whatever draws the page puts in HAXCMSSavedViews (by
+ * uuid). That drawing stays up in the browser until the view has loaded. A
+ * plugin's element needs the browser, so its view is a list in that drawing.
  * @element site-view
  */
 export class SiteView extends I18NMixin(DDD) {
   static get tag() {
     return "site-view";
+  }
+
+  // a list's headings and text are in this shadow root, and the first paint
+  // lays them out
+  static get ssrKeepsDDDReset() {
+    return true;
   }
 
   static get styles() {
@@ -277,6 +288,8 @@ export class SiteView extends I18NMixin(DDD) {
     this.breakSiteView = false;
     this.__fetchDebounce = null;
     this.__request = 0;
+    this.__drawn = null;
+    this.__answered = false;
   }
 
   static get properties() {
@@ -306,6 +319,27 @@ export class SiteView extends I18NMixin(DDD) {
     };
   }
 
+  createRenderRoot() {
+    const drawn = this.shadowRoot ? [...this.shadowRoot.childNodes] : [];
+    const root = super.createRenderRoot();
+    if (this.view && drawn.length) {
+      this.__drawn = drawn;
+      root.append(...drawn);
+      // drawn nodes go before the first render, so they can't mark its place
+      this.renderOptions.renderBefore = null;
+      this._fetchData(0);
+    }
+    return root;
+  }
+
+  /** what the page was drawn with stays up until there is an answer */
+  shouldUpdate(changedProperties) {
+    if (this.__drawn && !this.__answered) {
+      return false;
+    }
+    return super.shouldUpdate(changedProperties);
+  }
+
   firstUpdated(changedProperties) {
     if (super.firstUpdated) {
       super.firstUpdated(changedProperties);
@@ -315,7 +349,9 @@ export class SiteView extends I18NMixin(DDD) {
         this.removeChild(this.firstChild);
       }
     }
-    this._fetchData();
+    if (!this.__answered) {
+      this._fetchData();
+    }
   }
 
   willUpdate(changedProperties) {
@@ -327,8 +363,18 @@ export class SiteView extends I18NMixin(DDD) {
       this._saved = null;
       this._query = "";
     }
+    if (isServer && this.view && !this._saved) {
+      const uuid = this.view.trim().toLowerCase();
+      const views = globalThis.HAXCMSSavedViews;
+      const kept = views && UUID.test(uuid) ? asResults(views[uuid]) : null;
+      this._saved = kept ? this._searchKept(kept, "") : null;
+    }
     if (changedProperties.has("preview") || changedProperties.has("_saved")) {
       this._askForDisplay();
+    }
+    if (this.__drawn) {
+      this.__drawn.forEach((node) => node.remove());
+      this.__drawn = null;
     }
   }
 
@@ -404,6 +450,8 @@ export class SiteView extends I18NMixin(DDD) {
     }
     this.loading = false;
     this._saved = results;
+    this.__answered = true;
+    this.requestUpdate();
     if (!results) {
       await this._whyMissing(uuid, stale);
     }
@@ -565,8 +613,8 @@ export class SiteView extends I18NMixin(DDD) {
 
   /** The tag of the plugin element that draws these results, or "". */
   _ownDisplay(results) {
-    const tag = results?.view.element?.tag;
-    return CUSTOM_TAG.test(String(tag || "")) ? tag : "";
+    const tag = String(results?.view.element?.tag || "");
+    return !isServer && CUSTOM_TAG.test(tag) ? tag : "";
   }
 
   _askForDisplay() {
@@ -590,10 +638,10 @@ export class SiteView extends I18NMixin(DDD) {
 
   /** The plugin's element with these results, kept from one draw to the next. */
   _drawnBy(tag, results) {
-    if (this.__drawn?.localName !== tag) {
-      this.__drawn = globalThis.document.createElement(tag);
+    if (this.__displayElement?.localName !== tag) {
+      this.__displayElement = globalThis.document.createElement(tag);
     }
-    const el = this.__drawn;
+    const el = this.__displayElement;
     const given = Array.isArray(results.view.element.attributes)
       ? results.view.element.attributes
       : [];

@@ -248,6 +248,28 @@ describe("site-view with a saved view", () => {
     expect(asked).to.deep.equal([]);
   });
 
+  it("keeps what a static page was drawn with until the view has loaded", async () => {
+    let answer;
+    const waiting = new Promise((resolve) => (answer = resolve));
+    globalThis.fetch = async () => {
+      await waiting;
+      return new Response(JSON.stringify(results()), {
+        headers: { "Content-Type": "application/json" },
+      });
+    };
+    const host = await fixture(html`<div></div>`);
+    host.setHTMLUnsafe(
+      `<site-view view="${UUID}"><template shadowrootmode="open"><p id="drawn">Caves, Glaciers</p></template></site-view>`,
+    );
+    const el = host.querySelector("site-view");
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("#drawn")).to.exist;
+    answer();
+    await waitUntil(() => !el.shadowRoot.querySelector("#drawn"));
+    expect(el.shadowRoot.textContent).to.contain("Caves");
+    expect(el.shadowRoot.textContent).to.contain("Glaciers");
+  });
+
   describe("drawn by a plugin's element", () => {
     const own = (tag, attributes = []) =>
       results({ display: "events.month", element: { tag, attributes } });
