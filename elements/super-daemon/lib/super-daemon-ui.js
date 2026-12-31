@@ -97,8 +97,17 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
     this._activeDescendant = "";
     // row shown in the details pane: the keyboard selection or the hovered row
     this._previewIndex = 0;
-    // user scaffolding wired up to superDaemon
-    autorun(() => {
+    this.__scaffoldReaction = null;
+  }
+  /**
+   * User scaffolding wired up to superDaemon. It outlives this element (Add
+   * page makes a new one every time it opens), so watching it starts on
+   * connect and stops on disconnect.
+   */
+  connectedCallback() {
+    super.connectedCallback();
+    this._unwatchScaffold();
+    this.__scaffoldReaction = autorun(() => {
       const _mobx_val_0 = toJS(UserScaffoldInstance.action);
       const _mobx_val_1 = toJS(UserScaffoldInstance.data);
       Promise.resolve().then(() => {
@@ -126,6 +135,16 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
         }
       });
     });
+  }
+  disconnectedCallback() {
+    this._unwatchScaffold();
+    super.disconnectedCallback();
+  }
+  _unwatchScaffold() {
+    if (this.__scaffoldReaction) {
+      this.__scaffoldReaction();
+      this.__scaffoldReaction = null;
+    }
   }
   static get tag() {
     return "super-daemon-ui";

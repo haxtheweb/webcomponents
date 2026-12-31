@@ -686,10 +686,9 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
 
   disconnectedCallback() {
     while (this.__disposer.length) {
-      const d = this.__disposer.pop();
-      if (d && typeof d.dispose === "function") {
-        d.dispose();
-      }
+      // autorun() answers the function that disposes it
+      const dispose = this.__disposer.pop();
+      dispose();
     }
     super.disconnectedCallback();
   }

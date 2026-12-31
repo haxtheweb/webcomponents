@@ -284,14 +284,11 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     this.__inList = false;
     this.__hasSelection = false;
     this.setTarget(undefined);
-    globalThis.addEventListener(
-      "hax-store-ready",
-      this._handleHaxStoreReady.bind(this),
-    );
-    globalThis.addEventListener(
-      "hax-register-properties",
-      this._handleElementRegister.bind(this),
-    );
+    // stable handlers, so what connectedCallback adds can be taken off again
+    this._handleHaxStoreReady = this._handleHaxStoreReady.bind(this);
+    this._handleElementRegister = this._handleElementRegister.bind(this);
+    this._handlePaste = this._handlePaste.bind(this);
+    this.trapKeys = this.trapKeys.bind(this);
   }
   /**
    * default config for a format button
@@ -1055,9 +1052,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     }
     this.__prompt.haxUIElement = true;
     this.__prompt.classList.add("ignore-activation");
-    this.addEventListener("keydown", this.trapKeys.bind(this));
-    this.__prompt.addEventListener("keydown", this.trapKeys.bind(this));
-    this.__prompt.addEventListener("paste", this._handlePaste.bind(this));
+    this.addEventListener("keydown", this.trapKeys);
   }
   /**
    * keeps keys from HAX
@@ -1367,6 +1362,24 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       "hax-platform-config-changed",
       this._platformChanged,
     );
+    globalThis.addEventListener("hax-store-ready", this._handleHaxStoreReady);
+    globalThis.addEventListener(
+      "hax-register-properties",
+      this._handleElementRegister,
+    );
+    // back in the page: pick up inline elements registered in between
+    if (this.__ready) this._handleHaxStoreReady();
+  }
+
+  /**
+   * The link prompt is one element shared by every toolbar on the page; these
+   * go with the rest of its listeners when this toolbar leaves.
+   */
+  _listenToPrompt() {
+    super._listenToPrompt();
+    const { signal } = this.__promptControllers;
+    this.__prompt.addEventListener("keydown", this.trapKeys, { signal });
+    this.__prompt.addEventListener("paste", this._handlePaste, { signal });
   }
 
   registerButton(button) {
@@ -1422,6 +1435,14 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     globalThis.removeEventListener(
       "hax-platform-config-changed",
       this._platformChanged,
+    );
+    globalThis.removeEventListener(
+      "hax-store-ready",
+      this._handleHaxStoreReady,
+    );
+    globalThis.removeEventListener(
+      "hax-register-properties",
+      this._handleElementRegister,
     );
     this._listenForBubbleMoves(false);
     this._endLinkEdit(false);

@@ -114,6 +114,7 @@ class SimpleProgress extends HTMLElement {
 
   constructor() {
     super();
+    this._iterationCallback = this._iterationCallback.bind(this);
     // create a template element for processing shadowRoot
     this.template = globalThis.document.createElement("template");
     // create a shadowRoot
@@ -152,13 +153,18 @@ class SimpleProgress extends HTMLElement {
   }
   attributeChangedCallback() {
     const progress = this.shadowRoot.querySelector("#primaryProgress");
-    if (this.disabled)
-      progress.addEventListener(
-        "animationiteration",
-        this._iterationCallback.bind(this),
-        { once: true, passive: true },
-      );
-    else progress.classList.remove("finished");
+    // a disabled bar that is hidden never finishes its pass, so the listener
+    // from the last time can still be waiting. Left there, it would end the
+    // bar in the middle of the next load
+    progress.removeEventListener("animationiteration", this._iterationCallback);
+    if (this.disabled) {
+      progress.addEventListener("animationiteration", this._iterationCallback, {
+        once: true,
+        passive: true,
+      });
+    } else {
+      progress.classList.remove("finished");
+    }
   }
 }
 globalThis.customElements.define(SimpleProgress.tag, SimpleProgress);

@@ -44,6 +44,34 @@ test("autorun-in-constructor", () => {
   });
 });
 
+test("disposer-is-a-function", () => {
+  tester.run("disposer-is-a-function", plugin.rules["disposer-is-a-function"], {
+    valid: [
+      // called, the way MobX hands it over
+      `class A { connectedCallback() { this.__disposer.push(autorun(() => {})); }
+      disconnectedCallback() { while (this.__disposer.length) { const d = this.__disposer.pop(); d(); } } }`,
+      // both shapes handled
+      `class A { connectedCallback() { const d = autorun(() => {}); this.__disposer.push(d); }
+      disconnectedCallback() { for (const d of this.__disposer) { if (typeof d === "function") { d(); } else { d.dispose(); } } } }`,
+      // the reaction itself is pushed from inside, and that does have dispose()
+      `class A { connectedCallback() { autorun((reaction) => { this.__disposer.push(reaction); }); }
+      disconnectedCallback() { for (let i in this.__disposer) { this.__disposer[i].dispose(); } } }`,
+    ],
+    invalid: [
+      {
+        code: `class A { connectedCallback() { this.__disposer.push(autorun(() => {})); }
+      disconnectedCallback() { while (this.__disposer.length) { const d = this.__disposer.pop(); if (d && typeof d.dispose === "function") { d.dispose(); } } } }`,
+        errors: [{ messageId: "call", data: { name: "A" } }],
+      },
+      {
+        code: `class A { connectedCallback() { const d = reaction(() => 1, () => {}); this.__disposer.push(d); }
+      disconnectedCallback() { this.__disposer.forEach((x) => x.dispose()); } }`,
+        errors: [{ messageId: "call" }],
+      },
+    ],
+  });
+});
+
 test("disposer-without-disconnect", () => {
   tester.run(
     "disposer-without-disconnect",

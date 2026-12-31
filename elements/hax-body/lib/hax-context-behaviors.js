@@ -74,29 +74,53 @@ export const HaxContextBehaviors = function (SuperClass) {
     constructor() {
       super();
       this.viewSource = false;
-      autorun(() => {
-        const _mobx_val_0 = toJS(HAXStore.haxSelectedText);
-        Promise.resolve().then(() => {
-          this.hasSelectedText = _mobx_val_0.length > 0;
-        });
-      });
-      autorun(() => {
-        toJS(HAXStore.editMode);
-        const _mobx_val_1 = toJS(HAXStore.activeNode);
-        Promise.resolve().then(() => {
-          // this just forces this block to run when editMode is modified
-          const activeNode = _mobx_val_1;
-          this.sourceView = false;
-          if (activeNode && activeNode.tagName) {
-            let schema = HAXStore.haxSchemaFromTag(activeNode.tagName);
-            this.parentSchema =
-              activeNode && activeNode.parentNode
-                ? HAXStore.haxSchemaFromTag(activeNode.parentNode.tagName)
-                : undefined;
-            this.sourceView = schema.canEditSource;
-          }
-        });
-      });
+      // store reactions, made on connect and disposed on disconnect
+      this.__storeReactions = [];
+    }
+    /**
+     * HAXStore outlives the toolbars (the Editor settings screen makes a set
+     * of them for its preview every time it opens), so what they watch there
+     * starts on connect and stops on disconnect.
+     */
+    connectedCallback() {
+      if (super.connectedCallback) super.connectedCallback();
+      this._unwatchStore();
+      this.__storeReactions = this._storeReactions();
+    }
+    disconnectedCallback() {
+      this._unwatchStore();
+      if (super.disconnectedCallback) super.disconnectedCallback();
+    }
+    _unwatchStore() {
+      this.__storeReactions.forEach((dispose) => dispose());
+      this.__storeReactions = [];
+    }
+    _storeReactions() {
+      return [
+        autorun(() => {
+          const _mobx_val_0 = toJS(HAXStore.haxSelectedText);
+          Promise.resolve().then(() => {
+            this.hasSelectedText = _mobx_val_0.length > 0;
+          });
+        }),
+        autorun(() => {
+          toJS(HAXStore.editMode);
+          const _mobx_val_1 = toJS(HAXStore.activeNode);
+          Promise.resolve().then(() => {
+            // this just forces this block to run when editMode is modified
+            const activeNode = _mobx_val_1;
+            this.sourceView = false;
+            if (activeNode && activeNode.tagName) {
+              let schema = HAXStore.haxSchemaFromTag(activeNode.tagName);
+              this.parentSchema =
+                activeNode && activeNode.parentNode
+                  ? HAXStore.haxSchemaFromTag(activeNode.parentNode.tagName)
+                  : undefined;
+              this.sourceView = schema.canEditSource;
+            }
+          });
+        }),
+      ];
     }
     render() {
       return html`<slot></slot> `;
