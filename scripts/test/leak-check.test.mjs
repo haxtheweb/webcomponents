@@ -1,6 +1,8 @@
 // node --test scripts/test/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   CHECKS,
   changedFolders,
@@ -8,6 +10,8 @@ import {
   frameToRepoPath,
   groupRecords,
   leakThreshold,
+  listAdminEntries,
+  listTagEntries,
   toChecks,
 } from "../lib/leak-check.mjs";
 
@@ -111,5 +115,31 @@ test("changedFolders maps files to element folders", () => {
       ]),
     ],
     ["a11y-tabs"],
+  );
+});
+
+test("admin and editor UI is checked too, without repeating a HAX-capable tag", () => {
+  const root = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "../..",
+  );
+  const authorable = listTagEntries(root);
+  const admin = listAdminEntries(root, authorable);
+  const tags = admin.map((e) => e.tag);
+  // one from each place admin UI lives
+  [
+    "outline-designer",
+    "haxcms-allowed-blocks-ui",
+    "haxcms-site-platform-ui",
+    "haxcms-editor-settings-dialog-ui",
+    "haxcms-system-allowed-blocks",
+    "hax-text-editor-toolbar",
+    "super-daemon-ui",
+  ].forEach((tag) => assert.ok(tags.includes(tag), `${tag} is not checked`));
+  assert.ok(admin.every((e) => e.admin === true));
+  const have = new Set(authorable.map((e) => e.tag));
+  assert.deepEqual(
+    tags.filter((t) => have.has(t)),
+    [],
   );
 });

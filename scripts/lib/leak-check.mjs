@@ -1,6 +1,8 @@
 /**
  * Node side of the memory-leak check (scripts/leak-check.mjs).
  *
+ * - listAdminEntries(root): the admin and editor UI tags (ADMIN_MODULES),
+ *   which have no HAXSchema but are opened and closed all session long.
  * - listTagEntries(root): every custom element tag in
  *   hax-elements-registry.json with the module that defines it. Whether a tag
  *   is HAX-capable is decided in the browser with the same rule as the API
@@ -42,6 +44,20 @@ export const ADVISORY_CHECKS = {
   "render-error": "the element did not import or render in the test page",
 };
 
+// Admin and editor UI: screens, dialogs and toolbars made each time they open
+// and thrown away when they close, so one that is not released adds up over
+// an editing session. None of them is authorable, so the registry of
+// HAX-capable tags never lists them. Matched by path, so a new admin screen
+// is checked without being named here.
+export const ADMIN_MODULES = [
+  /^elements\/haxcms-elements\/lib\/core\/ui\/[^/]+\.js$/,
+  /^elements\/haxcms-elements\/lib\/core\/haxcms-[a-z-]*(dialog|admin)[a-z-]*\.js$/,
+  /^elements\/app-hax\/lib\/v2\/admin\/[^/]+\.js$/,
+  /^elements\/outline-designer\/outline-designer\.js$/,
+  /^elements\/hax-body\/lib\/hax-(text-editor-toolbar|text-editor-toolbar-preview|plate-context)\.js$/,
+  /^elements\/super-daemon\/lib\/super-daemon-ui\.js$/,
+];
+
 function readJson(file, fallback) {
   try {
     return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -63,6 +79,44 @@ function packageFolders(root) {
   return map;
 }
 
+/** wc-registry.json's "@haxtheweb/x/lib/y.js" -> { folder, module } or null */
+function moduleOf(root, folders, spec) {
+  if (typeof spec !== "string") {
+    return null;
+  }
+  const parts = spec.split("/");
+  const at = spec.startsWith("@") ? 2 : 1;
+  const folder = folders.get(parts.slice(0, at).join("/"));
+  const rest = parts.slice(at).join("/");
+  if (!folder || !rest) {
+    return null;
+  }
+  const module = `elements/${folder}/${rest}`;
+  return fs.existsSync(path.join(root, module)) ? { folder, module } : null;
+}
+
+/**
+ * Every admin and editor UI tag (ADMIN_MODULES) in wc-registry.json, minus
+ * the ones listTagEntries already has.
+ * @returns {Array<{tag:string, folder:string, module:string, admin:true}>}
+ */
+export function listAdminEntries(root, taken = []) {
+  const wc = readJson(path.join(root, "wc-registry.json"), {});
+  const folders = packageFolders(root);
+  const have = new Set(taken.map((e) => e.tag));
+  const out = [];
+  for (const tag of Object.keys(wc).sort()) {
+    if (have.has(tag)) {
+      continue;
+    }
+    const found = moduleOf(root, folders, wc[tag]);
+    if (found && ADMIN_MODULES.some((re) => re.test(found.module))) {
+      out.push({ tag, ...found, admin: true });
+    }
+  }
+  return out;
+}
+
 /**
  * Every hyphenated tag in hax-elements-registry.json with the file that
  * defines it (from wc-registry.json).
@@ -75,24 +129,13 @@ export function listTagEntries(root) {
   const folders = packageFolders(root);
   const out = [];
   for (const tag of Object.keys(registry).sort()) {
-    if (
-      !/^[a-z][a-z0-9]*-[a-z0-9-]*$/.test(tag) ||
-      typeof wc[tag] !== "string"
-    ) {
+    const found = /^[a-z][a-z0-9]*-[a-z0-9-]*$/.test(tag)
+      ? moduleOf(root, folders, wc[tag])
+      : null;
+    if (!found) {
       continue;
     }
-    const spec = wc[tag];
-    const parts = spec.split("/");
-    const pkg = spec.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0];
-    const rest = parts.slice(spec.startsWith("@") ? 2 : 1).join("/");
-    const folder = folders.get(pkg);
-    if (!folder || !rest) {
-      continue;
-    }
-    const module = `elements/${folder}/${rest}`;
-    if (!fs.existsSync(path.join(root, module))) {
-      continue;
-    }
+    const { folder, module } = found;
     const source = fs.readFileSync(path.join(root, module), "utf8");
     out.push({
       tag,

@@ -1612,31 +1612,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       context: this,
       basePath: import.meta.url,
     });
-    // so we can prepopulate the parent options menu
-    autorun(() => {
-      const _mobx_val_0 = toJS(store.activeId);
-      Promise.resolve().then(() => {
-        this.activeId = _mobx_val_0;
-      });
-    });
-    autorun(() => {
-      const _mobx_val_0 = toJS(store.appReady);
-      Promise.resolve().then(() => {
-        this.appReady = _mobx_val_0;
-      });
-    });
-    // valid list of hax Gizmos
-    autorun(() => {
-      const _mobx_val_0 = toJS(HAXStore.gizmoList);
-      Promise.resolve().then(() => {
-        this.haxGizmos = _mobx_val_0.filter((schema) => {
-          if (schema && schema.meta && schema.meta.outlineDesigner) {
-            return true;
-          }
-          return false;
-        });
-      });
-    });
+    // store reactions, made on connect and disposed on disconnect
+    this.__disposer = [];
     this.addEventListener("click", this.resetPopOver.bind(this));
   }
   resetPopOver() {
@@ -6251,11 +6228,47 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
 
   connectedCallback() {
     super.connectedCallback();
+    this._watchStores();
     // back in the page after being moved: watch the toolbar and footer again
     if (this.hasUpdated) {
       this._observePadding();
       this._watchPendingRows();
     }
+  }
+
+  /**
+   * What the outline needs from the site and the editor. The stores outlive
+   * this element, so a reaction left running keeps the whole outline (and
+   * every page row in it) in memory after the dialog closes.
+   */
+  _watchStores() {
+    this.__disposer.push(
+      // so we can prepopulate the parent options menu
+      autorun(() => {
+        const _mobx_val_0 = toJS(store.activeId);
+        Promise.resolve().then(() => {
+          this.activeId = _mobx_val_0;
+        });
+      }),
+      autorun(() => {
+        const _mobx_val_0 = toJS(store.appReady);
+        Promise.resolve().then(() => {
+          this.appReady = _mobx_val_0;
+        });
+      }),
+      // valid list of hax Gizmos
+      autorun(() => {
+        const _mobx_val_0 = toJS(HAXStore.gizmoList);
+        Promise.resolve().then(() => {
+          this.haxGizmos = _mobx_val_0.filter((schema) => {
+            if (schema && schema.meta && schema.meta.outlineDesigner) {
+              return true;
+            }
+            return false;
+          });
+        });
+      }),
+    );
   }
 
   // the sticky toolbar and footer change height as they wrap
@@ -6273,6 +6286,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   }
 
   disconnectedCallback() {
+    this.__disposer.forEach((dispose) => dispose());
+    this.__disposer = [];
     if (this.__closeOptions) {
       globalThis.removeEventListener("pointerdown", this.__closeOptions, true);
     }

@@ -548,11 +548,6 @@
       "count": 1
     }
   },
-  "elements/hax-body/lib/hax-context-behaviors.js": {
-    "haxtheweb-leaks/autorun-in-constructor": {
-      "count": 2
-    }
-  },
   "elements/hax-body/lib/hax-context-item-textop.js": {
     "eqeqeq": {
       "count": 1
@@ -1430,9 +1425,6 @@
   "elements/outline-designer/outline-designer.js": {
     "eqeqeq": {
       "count": 12
-    },
-    "haxtheweb-leaks/autorun-in-constructor": {
-      "count": 3
     }
   },
   "elements/outline-player/outline-player.js": {
@@ -1784,9 +1776,6 @@
   "elements/super-daemon/lib/super-daemon-ui.js": {
     "eqeqeq": {
       "count": 11
-    },
-    "haxtheweb-leaks/autorun-in-constructor": {
-      "count": 1
     }
   },
   "elements/super-daemon/super-daemon.js": {

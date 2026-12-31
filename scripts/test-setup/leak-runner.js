@@ -18,6 +18,7 @@
  * For each HAX-capable tag (haxProperties on the class or an ancestor, or a
  * setHaxProperties(schema, "<tag>") call), its first demoSchema entry is
  * built, attached, awaited and removed WARMUP times, then CYCLES more times.
+ * An admin UI tag (entry.admin) has no schema and is built empty.
  * Whatever a single instance or a singleton creates lands in the warm-up,
  * which also waits for the page to stop fetching, so a library loaded
  * lazily finishes setting itself up before anything is measured.
@@ -656,8 +657,8 @@ async function measureTag(stage, entry) {
   if (!Ctor) {
     throw new Error("module did not define the tag");
   }
-  const schema = await haxSchema(Ctor);
-  if (!schema && !entry.setHax) {
+  const schema = entry.admin ? null : await haxSchema(Ctor);
+  if (!schema && !entry.setHax && !entry.admin) {
     data.notHaxCapable = true;
     return data;
   }
@@ -740,7 +741,7 @@ async function report(tag, data) {
 }
 
 /**
- * @param {Array<{tag:string, module:string, setHax:boolean}>} entries
+ * @param {Array<{tag:string, module:string, setHax:boolean, admin?:boolean}>} entries
  * @param {{cycles?:number}} [options] measured cycles per tag
  */
 export async function runBatch(entries, options = {}) {

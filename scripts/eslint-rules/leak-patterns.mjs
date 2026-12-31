@@ -1,5 +1,5 @@
 /**
- * ESLint rules for the four code patterns behind the front-end memory leaks
+ * ESLint rules for the five code patterns behind the front-end memory leaks
  * in haxtheweb/issues#3237 (haxtheweb/issues#3246). Each one keeps a removed
  * element reachable, so it is never garbage collected and keeps growing over
  * a long editing session.
@@ -17,6 +17,11 @@
  *     "responsive-element" event, or registerResponsiveElement()) but has no
  *     disconnectedCallback that unregisters (unregisterResponsiveElement()).
  *     responsive-utility keeps a ResizeObserver on every registered element.
+ *   haxtheweb-leaks/disposer-is-a-function
+ *     autorun()/reaction() answer the function that disposes them; it has no
+ *     dispose() of its own. A teardown that keeps that function and then only
+ *     calls `d.dispose()` (usually behind a typeof check) never disposes
+ *     anything. Call it: `d()`.
  *   haxtheweb-leaks/live-document-parse
  *     Markup parsed in the live document only to be read back: custom
  *     elements in it upgrade, register globally, and stay alive. Parse in
@@ -193,6 +198,95 @@ const disposerWithoutDisconnect = {
           context.report({
             node: owner.id || owner,
             messageId: "missing",
+            data: { name: owner.id ? owner.id.name : "this class" },
+          });
+        }
+      },
+    };
+  },
+};
+
+const REACTIONS = ["autorun", "reaction"];
+
+function isReactionCall(node) {
+  return (
+    node && node.type === "CallExpression" && isNamed(node.callee, REACTIONS)
+  );
+}
+
+const disposerIsAFunction = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "What autorun()/reaction() return is called to dispose it; it has no dispose()",
+      url: DOCS,
+    },
+    messages: {
+      call: "{{name}} keeps what autorun()/reaction() returned, which is the function that disposes it. It has no dispose(), so this teardown does nothing: call the function itself.",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      ClassBody(body) {
+        // a const that holds a reaction, so push(name) counts too
+        const held = new Set();
+        contains(body, function (n) {
+          if (
+            n.type === "VariableDeclarator" &&
+            n.id.type === "Identifier" &&
+            isReactionCall(n.init)
+          ) {
+            held.add(n.id.name);
+          }
+          return false;
+        });
+        // this.__disposer.push(autorun(...)) or .push(name)
+        const keepsFunction = contains(body, function (n) {
+          return (
+            n.type === "CallExpression" &&
+            n.callee.type === "MemberExpression" &&
+            !n.callee.computed &&
+            n.callee.property.name === "push" &&
+            isThisMember(n.callee.object, "__disposer") &&
+            n.arguments.some(
+              (arg) =>
+                isReactionCall(arg) ||
+                (arg.type === "Identifier" && held.has(arg.name)),
+            )
+          );
+        });
+        const disconnected = classMethod(body, "disconnectedCallback");
+        if (!keepsFunction || !disconnected) {
+          return;
+        }
+        // the first x.dispose() call, unless the teardown also calls x itself
+        let first = null;
+        let callsIt = false;
+        contains(disconnected, function (n) {
+          if (n.type !== "CallExpression") {
+            return false;
+          }
+          if (
+            n.callee.type === "MemberExpression" &&
+            !n.callee.computed &&
+            n.callee.property.name === "dispose"
+          ) {
+            first = first || n;
+          } else if (
+            n.callee.type === "Identifier" ||
+            (n.callee.type === "MemberExpression" && n.callee.computed)
+          ) {
+            callsIt = true;
+          }
+          return false;
+        });
+        if (first && !callsIt) {
+          const owner = body.parent;
+          context.report({
+            node: first,
+            messageId: "call",
             data: { name: owner.id ? owner.id.name : "this class" },
           });
         }
@@ -409,6 +503,7 @@ export default {
   rules: {
     "autorun-in-constructor": autorunInConstructor,
     "disposer-without-disconnect": disposerWithoutDisconnect,
+    "disposer-is-a-function": disposerIsAFunction,
     "responsive-element-unregister": responsiveElementUnregister,
     "live-document-parse": liveDocumentParse,
   },

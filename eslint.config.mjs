@@ -157,6 +157,7 @@ export default [
     rules: {
       "haxtheweb-leaks/autorun-in-constructor": "error",
       "haxtheweb-leaks/disposer-without-disconnect": "error",
+      "haxtheweb-leaks/disposer-is-a-function": "error",
       "haxtheweb-leaks/responsive-element-unregister": "error",
       "haxtheweb-leaks/live-document-parse": "error",
     },

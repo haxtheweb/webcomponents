@@ -68,4 +68,43 @@ describe("simple-progress behavior", () => {
     );
     await expect(el).shadowDom.to.be.accessible();
   });
+
+  // Hidden while disabled, the bar never reaches the end of its pass, so the
+  // listener waiting for that stayed on. They piled up one per page visit,
+  // and the first pass of the next load ended the bar while it was loading.
+  it("a load after several finished ones keeps its bar moving", async () => {
+    const el = await fixture(html`<simple-progress></simple-progress>`);
+    const progress = el.shadowRoot.querySelector("#primaryProgress");
+    for (let i = 0; i < 3; i++) {
+      el.disabled = true;
+      el.disabled = false;
+    }
+    progress.dispatchEvent(new Event("animationiteration"));
+    expect(progress.classList.contains("finished")).to.equal(false);
+  });
+
+  it("disabling twice waits for one iteration, not two", async () => {
+    const el = await fixture(html`<simple-progress></simple-progress>`);
+    const progress = el.shadowRoot.querySelector("#primaryProgress");
+    let added = 0;
+    const add = progress.addEventListener.bind(progress);
+    const remove = progress.removeEventListener.bind(progress);
+    const live = new Set();
+    progress.addEventListener = (type, fn, options) => {
+      added++;
+      live.add(fn);
+      return add(type, fn, options);
+    };
+    progress.removeEventListener = (type, fn) => {
+      live.delete(fn);
+      return remove(type, fn);
+    };
+    for (let i = 0; i < 5; i++) {
+      el.disabled = true;
+      el.disabled = false;
+    }
+    el.disabled = true;
+    expect(added).to.equal(6);
+    expect(live.size).to.equal(1);
+  });
 });

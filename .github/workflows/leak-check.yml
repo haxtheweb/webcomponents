@@ -15,6 +15,9 @@ name: leak-check
 # `yarn test:leaks:baseline --tags <tag>` and commit the baseline.
 # See CONTRIBUTING.md, "Memory-leak check".
 #
+# Admin and editor UI in a changed folder (ADMIN_MODULES in
+# scripts/lib/leak-check.mjs) is cycled the same way.
+#
 # Runs on pull_request (not pull_request_target): no secrets, read-only token.
 on:
   # No branch filter: stacked PRs (base is another feature branch) must run too.

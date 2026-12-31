@@ -7840,6 +7840,12 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       slots.forEach((slot) =>
         slot.addEventListener("slotchange", events.slotchange),
       );
+      // it watches this hax-body, which outlives every block: when this runs
+      // again for the same block, the one before has to be let go here or it
+      // holds the block for as long as the editor is on the page
+      if (layout.haxLayoutObserver) {
+        layout.haxLayoutObserver.disconnect();
+      }
       layout.haxLayoutObserver = new MutationObserver((mutations) => {
         if (!layout.getAttribute("hax-layout-sorting")) {
           mutations.forEach((mutation) => {
@@ -7874,6 +7880,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     } else if (layout.shadowRoot) {
       if (layout.haxLayoutObserver) {
         layout.haxLayoutObserver.disconnect();
+        layout.haxLayoutObserver = null;
       }
       layout.removeEventListener("drop", events.drop);
 

@@ -1630,25 +1630,28 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
     if (super.disconnectedCallback) super.disconnectedCallback();
   }
 
-  firstUpdated(changedProperties) {
-    if (super.firstUpdated) super.firstUpdated(changedProperties);
+  /** what the shared toolbar behaviors watch, plus the active block */
+  _storeReactions() {
     // a preview keeps its own sample block
-    if (this.previewPlatform) return;
-    autorun(() => {
-      const _mobx_val_0 = toJS(HAXStore.activeNode);
-      Promise.resolve().then(() => {
-        this.activeNode = _mobx_val_0;
-        if (this.activeNode && this.activeNode.classList) {
-          this._resetCEMenu();
-        }
-      });
-    });
-    autorun(() => {
-      const _mobx_val_0 = toJS(HAXStore.activeEditingElement);
-      Promise.resolve().then(() => {
-        this.hasActiveEditingElement = !!_mobx_val_0;
-      });
-    });
+    if (this.previewPlatform) return super._storeReactions();
+    return [
+      ...super._storeReactions(),
+      autorun(() => {
+        const _mobx_val_0 = toJS(HAXStore.activeNode);
+        Promise.resolve().then(() => {
+          this.activeNode = _mobx_val_0;
+          if (this.activeNode && this.activeNode.classList) {
+            this._resetCEMenu();
+          }
+        });
+      }),
+      autorun(() => {
+        const _mobx_val_0 = toJS(HAXStore.activeEditingElement);
+        Promise.resolve().then(() => {
+          this.hasActiveEditingElement = !!_mobx_val_0;
+        });
+      }),
+    ];
   }
   /**
    * HAX properties changed, update buttons available.
