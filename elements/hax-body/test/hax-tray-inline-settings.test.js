@@ -101,4 +101,41 @@ describe("hax-tray with blocks that declare settings.inline", () => {
       schemas["vocab-term"].settings.inline,
     );
   });
+
+  it("drops values typed for a block that is no longer the active one (haxtheweb/issues#3596)", async () => {
+    const one = await fixture(html`<x-note title="One"></x-note>`);
+    const two = await fixture(html`<x-note title="Two"></x-note>`);
+    // what the tray would write once typing pauses
+    const typed = (value) => {
+      const real = globalThis.setTimeout;
+      let write = null;
+      globalThis.setTimeout = (run, wait) => {
+        if (wait === 100) {
+          write = run;
+        }
+        return 0;
+      };
+      try {
+        tray.__valueChangedEvent({
+          detail: { value: { settings: { configure: { title: value } } } },
+        });
+      } finally {
+        globalThis.setTimeout = real;
+      }
+      return write;
+    };
+    await select(one);
+    tray.editMode = true;
+    const late = typed("late");
+    tray.activeNode = two;
+    late();
+    expect(two.getAttribute("title")).to.equal("Two");
+    // editing ended before the values were written
+    const later = typed("later");
+    tray.activeNode = null;
+    expect(later).to.not.throw();
+    await select(two);
+    typed("kept")();
+    expect(two.getAttribute("title")).to.equal("kept");
+  });
 });

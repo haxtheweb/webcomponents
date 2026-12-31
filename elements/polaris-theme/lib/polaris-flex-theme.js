@@ -751,9 +751,9 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
       this.shadowRoot.querySelector("#main");
 
     // Reveal the fixed .sticky-nav-mirror once the in-flow header has
-    // scrolled above the viewport top. rootMargin collapses the IO root to a
-    // zero-height line at top:0 so the callback fires exactly as the nav's
-    // top edge crosses the viewport top, giving a seamless stick illusion.
+    // scrolled out above the viewport. The root is the whole viewport, so a
+    // jump from the bottom to the top of the page is seen too (a line at the
+    // very top is never crossed when the editor bar keeps the header below it)
     const primaryNav = this.shadowRoot.querySelector("header");
     if (primaryNav) {
       this.__navIO = new IntersectionObserver(
@@ -762,7 +762,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
           this.__navStuck =
             !entry.isIntersecting && entry.boundingClientRect.top < 0;
         },
-        { rootMargin: "0px 0px -100% 0px", threshold: 0 },
+        { threshold: 0 },
       );
       this.__navIO.observe(primaryNav);
     }

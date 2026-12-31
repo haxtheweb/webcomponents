@@ -445,6 +445,9 @@ class SiteRegion extends I18NMixin(LitElement) {
     const editor = this.querySelector("site-region-editor");
     if (editor && request.id) {
       await editor.focusRecord(request.id);
+    } else {
+      // again, now that the dialog it was asked from has let go of the page
+      this.scrollIntoView({ block: "center" });
     }
   }
 

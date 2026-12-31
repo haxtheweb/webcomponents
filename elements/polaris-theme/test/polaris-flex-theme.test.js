@@ -330,6 +330,12 @@ describe("polaris-flex-theme", () => {
       expect(element.__navIO instanceof IntersectionObserver).to.equal(true);
     });
 
+    it("watches the whole viewport, so a jump back to the top is seen", () => {
+      // with a line at the top as the root, a header below the editor bar
+      // never crosses it (haxtheweb/issues#3596)
+      expect(element.__navIO.rootMargin).to.equal("0px 0px 0px 0px");
+    });
+
     it("disconnects and nulls the observer on disconnect", () => {
       expect(element.__navIO).to.exist;
       element.disconnectedCallback();
