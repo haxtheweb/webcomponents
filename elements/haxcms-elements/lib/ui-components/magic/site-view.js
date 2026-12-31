@@ -4,7 +4,7 @@
  */
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
-import { html, css, render } from "lit";
+import { html, css, render, isServer } from "lit";
 import { renderPreview } from "../../core/utils/haxcms-views-render-utility.js";
 import {
   extractViewsRecords,
@@ -71,11 +71,21 @@ const asResults = (data) =>
  * A saved view that is gone, or whose plugin is off, shows visitors nothing
  * at all; someone signed in sees a note saying why. A private view answers
  * only people who can edit the site, with a note that visitors don't see it.
+ *
+ * On a static page a saved view is drawn before any script runs, from the
+ * same file, which whatever draws the page puts in HAXCMSSavedViews (by
+ * uuid). That drawing stays up in the browser until the view has loaded.
  * @element site-view
  */
 export class SiteView extends I18NMixin(DDD) {
   static get tag() {
     return "site-view";
+  }
+
+  // a list's headings and text are in this shadow root, and the first paint
+  // lays them out
+  static get ssrKeepsDDDReset() {
+    return true;
   }
 
   static get styles() {
@@ -231,6 +241,8 @@ export class SiteView extends I18NMixin(DDD) {
     this.breakSiteView = false;
     this.__fetchDebounce = null;
     this.__request = 0;
+    this.__drawn = null;
+    this.__answered = false;
   }
 
   static get properties() {
@@ -258,6 +270,27 @@ export class SiteView extends I18NMixin(DDD) {
     };
   }
 
+  createRenderRoot() {
+    const drawn = this.shadowRoot ? [...this.shadowRoot.childNodes] : [];
+    const root = super.createRenderRoot();
+    if (this.view && drawn.length) {
+      this.__drawn = drawn;
+      root.append(...drawn);
+      // drawn nodes go before the first render, so they can't mark its place
+      this.renderOptions.renderBefore = null;
+      this._fetchData(0);
+    }
+    return root;
+  }
+
+  /** what the page was drawn with stays up until there is an answer */
+  shouldUpdate(changedProperties) {
+    if (this.__drawn && !this.__answered) {
+      return false;
+    }
+    return super.shouldUpdate(changedProperties);
+  }
+
   firstUpdated(changedProperties) {
     if (super.firstUpdated) {
       super.firstUpdated(changedProperties);
@@ -267,7 +300,9 @@ export class SiteView extends I18NMixin(DDD) {
         this.removeChild(this.firstChild);
       }
     }
-    this._fetchData();
+    if (!this.__answered) {
+      this._fetchData();
+    }
   }
 
   willUpdate(changedProperties) {
@@ -278,6 +313,16 @@ export class SiteView extends I18NMixin(DDD) {
       // another view: nothing of the last one stays while this one loads
       this._saved = null;
       this._query = "";
+    }
+    if (isServer && this.view && !this._saved) {
+      const uuid = this.view.trim().toLowerCase();
+      const views = globalThis.HAXCMSSavedViews;
+      const kept = views && UUID.test(uuid) ? asResults(views[uuid]) : null;
+      this._saved = kept ? this._searchKept(kept, "") : null;
+    }
+    if (this.__drawn) {
+      this.__drawn.forEach((node) => node.remove());
+      this.__drawn = null;
     }
   }
 
@@ -353,6 +398,8 @@ export class SiteView extends I18NMixin(DDD) {
     }
     this.loading = false;
     this._saved = results;
+    this.__answered = true;
+    this.requestUpdate();
     if (!results) {
       await this._whyMissing(uuid, stale);
     }
