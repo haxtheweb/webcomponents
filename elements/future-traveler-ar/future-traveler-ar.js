@@ -17,6 +17,7 @@ import {
   HaxUiAdminControls,
   HaxUiAdminSimpleFields,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import { safeLibraryURL } from "@haxtheweb/utils/lib/url.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
@@ -331,6 +332,18 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
   }
 
   /**
+   * wasm-path, or "" when it is not set or may not be used.
+   * Security (dynamic code): page content can set it, and MediaPipe adds the
+   * loader script in that folder to this page. jsDelivr serves anyone's
+   * files, so of it only the pinned MediaPipe folder counts.
+   */
+  _wasmFolder() {
+    return this.wasmPath === TASKS_VISION_FALLBACK + "/wasm"
+      ? this.wasmPath
+      : safeLibraryURL(this.wasmPath, import.meta.url);
+  }
+
+  /**
    * MediaPipe's bundle and the wasm folder that goes with it: this
    * package's own copy when it is served, else the pinned fallback.
    * wasm-path, when set, is used whichever bundle loaded.
@@ -340,7 +353,7 @@ export class FutureTravelerAr extends I18NMixin(DDD) {
     for (const from of tries) {
       try {
         const vision = await import(from + "/vision_bundle.mjs");
-        return { vision: vision, wasm: this.wasmPath || from + "/wasm" };
+        return { vision: vision, wasm: this._wasmFolder() || from + "/wasm" };
       } catch {
         // not served there: try the next place
       }

@@ -621,4 +621,24 @@ describe("future-traveler-ar camera size", () => {
     el.active = false;
     await el.updateComplete;
   });
+
+  it("takes MediaPipe's wasm folder only from a host it trusts", async () => {
+    const el = await fixture(
+      html`<future-traveler-ar
+        wasm-path="https://elsewhere.example/wasm"
+      ></future-traveler-ar>`,
+    );
+    expect(el.wasmPath).to.equal("https://elsewhere.example/wasm");
+    expect(el._wasmFolder()).to.equal("");
+    const pinned =
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/wasm";
+    el.wasmPath = pinned;
+    expect(el._wasmFolder()).to.equal(pinned);
+    el.wasmPath = "https://cdn.jsdelivr.net/npm/another-package/wasm";
+    expect(el._wasmFolder()).to.equal("");
+    el.wasmPath = "/wasm/";
+    expect(el._wasmFolder()).to.equal(
+      new URL("/wasm", globalThis.location.href).href,
+    );
+  });
 });

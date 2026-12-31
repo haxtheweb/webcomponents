@@ -148,6 +148,63 @@ export function isCrossOriginURL(value) {
   }
 }
 
+// hosts a library may load from besides the ones a page itself uses
+const LIBRARY_HOSTS = ["cdn.hax.cloud", "cdn.webcomponents.psu.edu"];
+
+/**
+ * Where an element may load a library from, or "" when it may not.
+ * Security (dynamic code): a library runs with this page's origin, and the
+ * folder it comes from can be an attribute in page content. So it only ever
+ * comes from this origin, the host the element itself came from,
+ * WCGlobalBasePath / WCGlobalCDNPath or the HAX CDN, over http(s); never a
+ * data:, blob: or javascript: URL or another host.
+ * @param {string} path the library's folder
+ * @param {string} elementURL the element's import.meta.url
+ * @returns {string} the absolute folder, without a trailing slash
+ */
+export function safeLibraryURL(path, elementURL) {
+  if (typeof path !== "string" || path.trim() === "") {
+    return "";
+  }
+  const base = globalThis.location ? globalThis.location.href : undefined;
+  let url;
+  try {
+    url = new URL(path.trim(), base);
+  } catch {
+    return "";
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    return "";
+  }
+  let out = url.href;
+  while (out.endsWith("/")) {
+    out = out.slice(0, -1);
+  }
+  if (globalThis.location && url.origin === globalThis.location.origin) {
+    return out;
+  }
+  const origins = [];
+  [elementURL, globalThis.WCGlobalBasePath, globalThis.WCGlobalCDNPath].forEach(
+    (b) => {
+      if (typeof b === "string" && b !== "") {
+        try {
+          origins.push(new URL(b, base).origin);
+        } catch {
+          // not a URL: a same-origin path, already allowed
+        }
+      }
+    },
+  );
+  if (origins.includes(url.origin)) {
+    return out;
+  }
+  const host = url.hostname.toLowerCase();
+  return url.protocol === "https:" &&
+    LIBRARY_HOSTS.some((h) => host === h || host.endsWith("." + h))
+    ? out
+    : "";
+}
+
 /**
  * Whether a URL points at a same-origin uploaded .html/.xml style document
  * (under /files/). Uploads of these types are allowed, but they must never be

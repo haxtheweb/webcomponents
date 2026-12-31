@@ -4,6 +4,7 @@
 #   sanitizeURLValue(value, fallback)    never returns a javascript:,
 #     vbscript: or data: URL (elements/utils/lib/url.js)
 #   sanitizeEmbeddableURL(value, fallback)  same, for frame sources
+#   safeLibraryURL(path, elementURL)      an http(s) folder on an allowed host
 #   safeNavigateHref(raw)                 same, for navigation
 #   sanitizeHTMLString(html)              markup with no script, handlers or
 #     script URLs (elements/utils/lib/sanitize.js)
@@ -28,6 +29,10 @@ extensions:
       - ["file:elements/utils/lib/url.js", "Member[sanitizeEmbeddableURL].ReturnValue", "html-injection"]
       - ["@haxtheweb/utils/lib/url.js", "Member[sanitizeEmbeddableURL].ReturnValue", "url-redirection"]
       - ["file:elements/utils/lib/url.js", "Member[sanitizeEmbeddableURL].ReturnValue", "url-redirection"]
+      - ["@haxtheweb/utils/lib/url.js", "Member[safeLibraryURL].ReturnValue", "html-injection"]
+      - ["file:elements/utils/lib/url.js", "Member[safeLibraryURL].ReturnValue", "html-injection"]
+      - ["@haxtheweb/utils/lib/url.js", "Member[safeLibraryURL].ReturnValue", "url-redirection"]
+      - ["file:elements/utils/lib/url.js", "Member[safeLibraryURL].ReturnValue", "url-redirection"]
       - ["@haxtheweb/utils/lib/sanitize.js", "Member[safeNavigateHref].ReturnValue", "html-injection"]
       - ["file:elements/utils/lib/sanitize.js", "Member[safeNavigateHref].ReturnValue", "html-injection"]
       - ["@haxtheweb/utils/lib/sanitize.js", "Member[safeNavigateHref].ReturnValue", "url-redirection"]
