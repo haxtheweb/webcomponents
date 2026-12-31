@@ -25,5 +25,6 @@
   "didNotWork": "Başarılı olmadı.",
   "skipped": "Çalışmadı. Eklentisi kapalı olabilir veya bir şey bekliyor olabilir.",
   "failed": "Bu olmadı. Yeniden deneyin.",
-  "showAll": "{count} sitenin tümünü göster"
+  "showAll": "{count} sitenin tümünü göster",
+  "coreMail": "Bekleyen e-postaları gönder"
 }

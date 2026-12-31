@@ -25,5 +25,6 @@
   "didNotWork": "Não funcionou.",
   "skipped": "Não foi executada. O plugin pode estar desativado ou esperando algo.",
   "failed": "Não funcionou. Tente de novo.",
-  "showAll": "Mostrar todos os {count} sites"
+  "showAll": "Mostrar todos os {count} sites",
+  "coreMail": "Enviar os e-mails pendentes"
 }

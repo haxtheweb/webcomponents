@@ -25,5 +25,6 @@
   "didNotWork": "No funcionó.",
   "skipped": "No se ejecutó. Puede que su complemento esté desactivado o esperando algo.",
   "failed": "No funcionó. Inténtalo de nuevo.",
-  "showAll": "Mostrar los {count} sitios"
+  "showAll": "Mostrar los {count} sitios",
+  "coreMail": "Enviar el correo pendiente"
 }

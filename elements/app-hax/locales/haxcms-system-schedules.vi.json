@@ -25,5 +25,6 @@
   "didNotWork": "Không thành công.",
   "skipped": "Tác vụ không chạy. Plugin của nó có thể đang tắt hoặc đang chờ điều gì đó.",
   "failed": "Không thành công. Hãy thử lại.",
-  "showAll": "Hiện tất cả {count} trang web"
+  "showAll": "Hiện tất cả {count} trang web",
+  "coreMail": "Gửi email đang chờ"
 }

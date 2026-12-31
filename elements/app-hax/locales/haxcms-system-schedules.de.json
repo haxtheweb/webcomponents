@@ -25,5 +25,6 @@
   "didNotWork": "Es hat nicht geklappt.",
   "skipped": "Nicht gelaufen. Vielleicht ist das Plugin ausgeschaltet oder wartet auf etwas.",
   "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal.",
-  "showAll": "Alle {count} Websites anzeigen"
+  "showAll": "Alle {count} Websites anzeigen",
+  "coreMail": "Wartende E-Mails senden"
 }

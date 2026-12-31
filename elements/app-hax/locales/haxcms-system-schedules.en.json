@@ -25,5 +25,6 @@
   "didNotWork": "It didn't work.",
   "skipped": "It didn't run. Its plugin may be off or waiting for something.",
   "failed": "That didn't work. Try again.",
-  "showAll": "Show all {count} sites"
+  "showAll": "Show all {count} sites",
+  "coreMail": "Send email that is waiting"
 }

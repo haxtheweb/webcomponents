@@ -16,6 +16,8 @@ import { fetchAppHAXAccount } from "../app-hax-system-api-registry.js";
 const PATH = "configuration/schedules";
 // how many sites of one job show before "Show all"
 const FEW = 5;
+// what core runs itself: key -> its name in this.t
+const CORE = { "core:mail": "coreMail" };
 const START = {
   timer: "startTimer",
   request: "startRequest",
@@ -69,6 +71,7 @@ export class HAXCMSSystemSchedules extends I18NMixin(LitElement) {
       skipped: "It didn't run. Its plugin may be off or waiting for something.",
       failed: "That didn't work. Try again.",
       showAll: "Show all {count} sites",
+      coreMail: "Send email that is waiting",
     };
     this.registerLocalization({
       context: this,
@@ -263,7 +266,11 @@ export class HAXCMSSystemSchedules extends I18NMixin(LitElement) {
   // a job that runs in many sites is one group
   _groups() {
     const groups = new Map();
-    for (const job of this._data.jobs) {
+    for (const found of this._data.jobs) {
+      // core's own jobs come with an English title
+      const job = CORE[found.key]
+        ? { ...found, title: this.t[CORE[found.key]] }
+        : found;
       const id = `${job.plugin}:${job.job}`;
       if (!groups.has(id)) {
         groups.set(id, { id, jobs: [] });

@@ -183,6 +183,33 @@ describe("haxcms-system-schedules", () => {
     expect(text(away.el)).to.contain("can't be seen or run here");
   });
 
+  it("names core's own job in the language of the screen", async () => {
+    const { el } = await make({
+      GET: ok(
+        list([
+          job({
+            key: "core:mail",
+            scope: "core",
+            site: "",
+            siteTitle: "",
+            plugin: "",
+            pluginTitle: "",
+            job: "mail",
+            title: "Send email that is waiting",
+          }),
+        ]),
+      ),
+    });
+    el.t = { ...el.t, coreMail: "Wartende E-Mails senden" };
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("h3").textContent).to.equal(
+      "Wartende E-Mails senden",
+    );
+    expect(buttons(el)[0].getAttribute("aria-label")).to.equal(
+      "Run now: Wartende E-Mails senden",
+    );
+  });
+
   it("fits a phone", async () => {
     await setViewport({ width: 320, height: 700 });
     try {
