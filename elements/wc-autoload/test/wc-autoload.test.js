@@ -296,6 +296,51 @@ describe("wc-autoload behavior", () => {
     }
   });
 
+  it("process waits for the elements of a site's plugins when it is asked meanwhile", async () => {
+    const origBasePath = loader.registry.basePath;
+    const processed = globalThis.WCAutoloadPluginRegistryProcessed;
+    const realFetch = globalThis.fetch;
+    const meta = document.createElement("meta");
+    meta.name = "hax-plugin-registry";
+    meta.content = "/late-plugin-registry.json";
+    document.head.append(meta);
+    let answer;
+    let asked;
+    const pluginsAsked = new Promise((resolve) => (asked = resolve));
+    globalThis.fetch = (url, options) => {
+      if (!String(url).endsWith("/late-plugin-registry.json")) {
+        return realFetch(url, options);
+      }
+      asked();
+      return new Promise((resolve) => (answer = resolve));
+    };
+    globalThis.WCAutoloadPluginRegistryProcessed = false;
+    globalThis.WCAutoloadRegistryFileProcessed = false;
+    globalThis.WCAutoloadRegistryFile =
+      'data:application/json,{"built-in-el":"built/in.js"}';
+    try {
+      const first = globalThis.WCAutoload.process();
+      await pluginsAsked;
+      // the built-in list is in, the plugins' is not: what replace-tag hits
+      let known = null;
+      const meanwhile = globalThis.WCAutoload.process().then(() => {
+        known = loader.registry.list["late-plugin-el"];
+      });
+      answer(
+        new Response(
+          JSON.stringify({ "late-plugin-el": `${location.origin}/late.js` }),
+        ),
+      );
+      await Promise.all([first, meanwhile]);
+      expect(known).to.equal(`${location.origin}/late.js`);
+    } finally {
+      globalThis.fetch = realFetch;
+      globalThis.WCAutoloadPluginRegistryProcessed = processed;
+      meta.remove();
+      loader.registry.basePath = origBasePath;
+    }
+  });
+
   it("process gives up after three failed fetch attempts", async () => {
     const rejections = [];
     const onRejection = (e) => {

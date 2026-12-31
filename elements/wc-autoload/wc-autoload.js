@@ -43,12 +43,21 @@ const fetch_retry = async (url, options, n) => {
   }
 };
 
+// the pass that loads the registries, while it runs; it settles either way
+let registering = null;
+
 /**
  * process the loading event in case we need to ensure timing is
  * better handled downstream.
  */
 globalThis.WCAutoload.process = (_e) => {
-  return new Promise((resolve, _reject) => {
+  // the registries are still loading: wait for that pass, then process again.
+  // Answering early told replace-tag the registry was ready while the elements
+  // of a site's plugins were not in it, and it only asks once.
+  if (registering) {
+    return registering.then(() => globalThis.WCAutoload.process());
+  }
+  return new Promise((resolve, reject) => {
     // find the loader
     let loader = globalThis.WCAutoload.requestAvailability();
     loader.loaded = true;
@@ -72,7 +81,14 @@ globalThis.WCAutoload.process = (_e) => {
       });
       resolve("autoloader already processed");
     } else {
-      setTimeout(async () => {
+      let settled;
+      registering = new Promise((done) => {
+        settled = () => {
+          registering = null;
+          done();
+        };
+      });
+      const register = async () => {
         // set the basePath if it exists
         // a base path is text (or a URL object), never an element of the
         // page that happens to carry the global's name as its id
@@ -157,7 +173,10 @@ globalThis.WCAutoload.process = (_e) => {
             list[el.tagName] = el.tagName;
           }
         });
-        resolve("autoloader processed on the fly");
+        return "autoloader processed on the fly";
+      };
+      setTimeout(() => {
+        register().then(resolve, reject).finally(settled);
       }, 0);
     }
   });

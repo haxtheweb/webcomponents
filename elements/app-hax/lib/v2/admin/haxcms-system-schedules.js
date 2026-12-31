@@ -279,6 +279,14 @@ export class HAXCMSSystemSchedules extends I18NMixin(LitElement) {
     }
     const bad = (job) => (job.ok === false ? 0 : 1);
     for (const group of groups.values()) {
+      // sites with the same title show their folder too, as their cards do
+      const titles = group.jobs.map((job) => job.siteTitle);
+      group.jobs = group.jobs.map((job) => {
+        const { site, siteTitle } = job;
+        return site && titles.filter((t) => t === siteTitle).length > 1
+          ? { ...job, siteTitle: `${siteTitle} (${site})` }
+          : job;
+      });
       group.jobs.sort(
         (a, b) =>
           bad(a) - bad(b) || a.siteTitle.localeCompare(b.siteTitle) || 0,

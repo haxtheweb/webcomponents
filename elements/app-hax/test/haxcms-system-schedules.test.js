@@ -165,6 +165,24 @@ describe("haxcms-system-schedules", () => {
     expect(text(el)).to.contain("Jobs are running late");
   });
 
+  it("tells sites with the same title apart by their folder", async () => {
+    const { el } = await make({
+      GET: ok(
+        list([
+          job({ siteTitle: "Portfolio" }),
+          job({ site: "two", siteTitle: "Portfolio" }),
+          job({ site: "three", siteTitle: "Recipes" }),
+        ]),
+      ),
+    });
+    expect(
+      [...el.shadowRoot.querySelectorAll(".site")].map((p) => p.textContent),
+    ).to.deep.equal(["Portfolio (one)", "Portfolio (two)", "Recipes"]);
+    expect(buttons(el)[1].getAttribute("aria-label")).to.equal(
+      "Run now: Delete old answers, Portfolio (two)",
+    );
+  });
+
   it("shows a few sites of a job, then all of them", async () => {
     const jobs = Array.from({ length: 9 }, (_, i) =>
       job({ site: `s${i}`, siteTitle: `Site ${i}` }),
