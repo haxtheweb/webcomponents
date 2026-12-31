@@ -4,7 +4,7 @@
   "importThisContent": "Import this content",
   "thisPage": "this page",
   "newPage": "New page",
-  "copyOf": "Copy of",
+  "titleCopy": "{title} (copy)",
   "pageActions": "Page Actions",
   "editTitle": "Edit title",
   "lock": "Lock",

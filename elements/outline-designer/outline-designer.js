@@ -1462,7 +1462,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       importThisContent: "Import this content",
       thisPage: "this page",
       newPage: "New page",
-      copyOf: "Copy of",
+      titleCopy: "{title} (copy)",
       pageActions: "Page Actions",
       editTitle: "Edit title",
       lock: "Lock",
@@ -6398,7 +6398,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     newItem.metadata.locked = false;
     newItem.new = true;
     if (duplicate) {
-      newItem.title = `${this.t.copyOf} ${item.title}`;
+      newItem.title = this._copyTitle(item);
       newItem.contents = item.contents;
       // reference to what called for this to be created
       newItem.duplicate = item.id;
@@ -6436,6 +6436,11 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     }
   }
 
+  /** The name of a page's copy, the same as the editor's Duplicate gives it */
+  _copyTitle(item) {
+    return this.t.titleCopy.replace("{title}", () => item.title);
+  }
+
   /**
    * A copy of an unpublished page, or of one kept out of the menu, starts
    * out the same way, so a draft never goes live by being duplicated
@@ -6463,7 +6468,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       // slug and location NOT set because backend will fill these in
       newItem.metadata.locked = false;
       newItem.new = true;
-      newItem.title = `${this.t.copyOf} ${child.title}`;
+      newItem.title = this._copyTitle(child);
       newItem.contents = child.contents;
       // maintain collapsed state for clarity in larger structures
       newItem.collapsed = child.collapsed;

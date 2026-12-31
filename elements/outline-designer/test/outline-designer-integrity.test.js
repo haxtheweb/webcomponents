@@ -461,7 +461,7 @@ describe("outline-designer data integrity", () => {
         "<p>Contents of A2a</p>",
         "<p>Contents of A2b</p>",
       ]);
-      expect(shape(items)).to.contain("A2b@2 Copy of A2@1");
+      expect(shape(items)).to.contain("A2b@2 A2 (copy)@1");
     });
 
     it("deletes only the page, not the pages under it, and restores it", async () => {
