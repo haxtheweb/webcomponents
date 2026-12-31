@@ -3544,6 +3544,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-system-schedules",
+      "title": "",
+      "description": "System Settings: Scheduled jobs. What core and plugins do on a schedule, how each job last went, when it is next due, and a button to run it now (haxtheweb/issues#3581). When jobs run late, or this server can't start them reliably, it shows the crontab line that does.",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-schedules.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-system-settings",
       "title": "",
       "description": "",

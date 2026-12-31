@@ -37,6 +37,7 @@
   "haxcms-system-extend": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-extend.js",
   "haxcms-system-mail": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-mail.js",
   "haxcms-system-plugin-page": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-plugin-page.js",
+  "haxcms-system-schedules": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-schedules.js",
   "haxcms-system-settings": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-settings.js",
   "app-hax-attention": "@haxtheweb/app-hax/lib/v2/app-hax-attention.js",
   "app-hax-confirmation-modal": "@haxtheweb/app-hax/lib/v2/app-hax-confirmation-modal.js",
