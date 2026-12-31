@@ -25,5 +25,6 @@
   "didNotWork": "Tidak berhasil.",
   "skipped": "Tidak berjalan. Pluginnya mungkin nonaktif atau sedang menunggu sesuatu.",
   "failed": "Tidak berhasil. Coba lagi.",
-  "showAll": "Tampilkan semua {count} situs"
+  "showAll": "Tampilkan semua {count} situs",
+  "coreMail": "Kirim email yang menunggu"
 }

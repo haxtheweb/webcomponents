@@ -25,5 +25,6 @@
   "didNotWork": "Het is niet gelukt.",
   "skipped": "Niet uitgevoerd. De plug-in staat misschien uit of wacht ergens op.",
   "failed": "Dat is niet gelukt. Probeer het opnieuw.",
-  "showAll": "Alle {count} sites tonen"
+  "showAll": "Alle {count} sites tonen",
+  "coreMail": "Wachtende e-mail versturen"
 }

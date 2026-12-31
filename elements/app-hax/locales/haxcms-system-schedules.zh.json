@@ -25,5 +25,6 @@
   "didNotWork": "未成功。",
   "skipped": "未运行。其插件可能已关闭或正在等待。",
   "failed": "未成功。请重试。",
-  "showAll": "显示全部 {count} 个网站"
+  "showAll": "显示全部 {count} 个网站",
+  "coreMail": "发送等待中的邮件"
 }

@@ -25,5 +25,6 @@
   "didNotWork": "Nie udało się.",
   "skipped": "Nie uruchomiło się. Wtyczka może być wyłączona lub na coś czekać.",
   "failed": "Nie udało się. Spróbuj ponownie.",
-  "showAll": "Pokaż wszystkie witryny ({count})"
+  "showAll": "Pokaż wszystkie witryny ({count})",
+  "coreMail": "Wyślij oczekujące e-maile"
 }
