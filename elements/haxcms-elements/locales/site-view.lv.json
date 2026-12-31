@@ -17,5 +17,8 @@
   "noResultsFound": "Rezultāti nav atrasti.",
   "refreshView": "Atsvaidzināt skatu",
   "breakIntoStaticContent": "Pārvērst statiskā saturā",
-  "viewsOpenRecord": "Atvērt ierakstu"
+  "viewsOpenRecord": "Atvērt ierakstu",
+  "all": "Visi",
+  "showMore": "Rādīt vairāk",
+  "notSet": "Nav iestatīts"
 }

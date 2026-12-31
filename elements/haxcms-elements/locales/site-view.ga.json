@@ -17,5 +17,8 @@
   "noResultsFound": "Níor aimsíodh torthaí.",
   "refreshView": "Athnuaigh an t-amharc",
   "breakIntoStaticContent": "Bris ina ábhar statach",
-  "viewsOpenRecord": "Oscail an taifead"
+  "viewsOpenRecord": "Oscail an taifead",
+  "all": "Gach",
+  "showMore": "Taispeáin tuilleadh",
+  "notSet": "Gan socrú"
 }

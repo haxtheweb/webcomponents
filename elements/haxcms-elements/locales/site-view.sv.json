@@ -17,5 +17,8 @@
   "noResultsFound": "Inga resultat hittades.",
   "refreshView": "Uppdatera vy",
   "breakIntoStaticContent": "Bryt upp till statiskt innehåll",
-  "viewsOpenRecord": "Öppna post"
+  "viewsOpenRecord": "Öppna post",
+  "all": "Alla",
+  "showMore": "Visa fler",
+  "notSet": "Inte angiven"
 }

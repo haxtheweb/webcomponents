@@ -17,5 +17,8 @@
   "noResultsFound": "Tiada hasil ditemui.",
   "refreshView": "Muat semula paparan",
   "breakIntoStaticContent": "Pecahkan kepada kandungan statik",
-  "viewsOpenRecord": "Buka rekod"
+  "viewsOpenRecord": "Buka rekod",
+  "all": "Semua",
+  "showMore": "Tunjukkan lagi",
+  "notSet": "Tidak ditetapkan"
 }

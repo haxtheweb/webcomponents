@@ -17,5 +17,8 @@
   "noResultsFound": "ไม่พบผลลัพธ์",
   "refreshView": "รีเฟรชมุมมอง",
   "breakIntoStaticContent": "แยกเป็นเนื้อหาคงที่",
-  "viewsOpenRecord": "เปิดระเบียน"
+  "viewsOpenRecord": "เปิดระเบียน",
+  "all": "ทั้งหมด",
+  "showMore": "แสดงเพิ่มเติม",
+  "notSet": "ไม่ได้ตั้งค่า"
 }

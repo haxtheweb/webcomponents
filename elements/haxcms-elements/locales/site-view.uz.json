@@ -17,5 +17,8 @@
   "noResultsFound": "Hech narsa topilmadi.",
   "refreshView": "Koʻrinishni yangilash",
   "breakIntoStaticContent": "Statik kontentga aylantirish",
-  "viewsOpenRecord": "Yozuvni ochish"
+  "viewsOpenRecord": "Yozuvni ochish",
+  "all": "Hammasi",
+  "showMore": "Koʻproq koʻrsatish",
+  "notSet": "Belgilanmagan"
 }

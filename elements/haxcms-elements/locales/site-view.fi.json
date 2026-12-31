@@ -17,5 +17,8 @@
   "noResultsFound": "Tuloksia ei löytynyt.",
   "refreshView": "Päivitä näkymä",
   "breakIntoStaticContent": "Muunna staattiseksi sisällöksi",
-  "viewsOpenRecord": "Avaa tietue"
+  "viewsOpenRecord": "Avaa tietue",
+  "all": "Kaikki",
+  "showMore": "Näytä lisää",
+  "notSet": "Ei asetettu"
 }

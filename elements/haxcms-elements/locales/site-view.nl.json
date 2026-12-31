@@ -17,5 +17,8 @@
   "noResultsFound": "Geen resultaten gevonden.",
   "refreshView": "Weergave vernieuwen",
   "breakIntoStaticContent": "Omzetten naar statische inhoud",
-  "viewsOpenRecord": "Record openen"
+  "viewsOpenRecord": "Record openen",
+  "all": "Alle",
+  "showMore": "Meer tonen",
+  "notSet": "Niet ingesteld"
 }

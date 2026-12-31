@@ -17,5 +17,8 @@
   "noResultsFound": "Үр дүн олдсонгүй.",
   "refreshView": "Харагдацыг шинэчлэх",
   "breakIntoStaticContent": "Статик агуулга болгон задлах",
-  "viewsOpenRecord": "Бичлэгийг нээх"
+  "viewsOpenRecord": "Бичлэгийг нээх",
+  "all": "Бүгд",
+  "showMore": "Илүүг харуулах",
+  "notSet": "Тохируулаагүй"
 }

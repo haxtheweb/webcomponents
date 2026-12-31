@@ -17,5 +17,8 @@
   "noResultsFound": "No s'han trobat resultats.",
   "refreshView": "Actualitza la vista",
   "breakIntoStaticContent": "Converteix en contingut estàtic",
-  "viewsOpenRecord": "Obre el registre"
+  "viewsOpenRecord": "Obre el registre",
+  "all": "Tot",
+  "showMore": "Mostra'n més",
+  "notSet": "No definit"
 }

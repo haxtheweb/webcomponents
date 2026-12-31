@@ -17,5 +17,8 @@
   "noResultsFound": "Эч нерсе табылган жок.",
   "refreshView": "Көрүнүштү жаңылоо",
   "breakIntoStaticContent": "Статикалык мазмунга бөлүү",
-  "viewsOpenRecord": "Жазууну ачуу"
+  "viewsOpenRecord": "Жазууну ачуу",
+  "all": "Баары",
+  "showMore": "Көбүрөөк көрсөтүү",
+  "notSet": "Коюлган эмес"
 }

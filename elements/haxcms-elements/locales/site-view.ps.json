@@ -17,5 +17,8 @@
   "noResultsFound": "هېڅ پایله ونه موندل شوه.",
   "refreshView": "لید تازه کړئ",
   "breakIntoStaticContent": "په ثابته منځپانګه یې بدل کړئ",
-  "viewsOpenRecord": "ریکارډ پرانیزئ"
+  "viewsOpenRecord": "ریکارډ پرانیزئ",
+  "all": "ټول",
+  "showMore": "نور وښیئ",
+  "notSet": "نه دی ټاکل شوی"
 }

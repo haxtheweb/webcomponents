@@ -17,5 +17,8 @@
   "noResultsFound": "Nebyly nalezeny žádné výsledky.",
   "refreshView": "Obnovit zobrazení",
   "breakIntoStaticContent": "Rozdělit na statický obsah",
-  "viewsOpenRecord": "Otevřít záznam"
+  "viewsOpenRecord": "Otevřít záznam",
+  "all": "Vše",
+  "showMore": "Zobrazit více",
+  "notSet": "Nenastaveno"
 }

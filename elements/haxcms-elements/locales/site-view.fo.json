@@ -17,5 +17,8 @@
   "noResultsFound": "Eingi úrslit funnin.",
   "refreshView": "Endurnýggja vísing",
   "breakIntoStaticContent": "Bróta sundur í støðugt innihald",
-  "viewsOpenRecord": "Opna skráseting"
+  "viewsOpenRecord": "Opna skráseting",
+  "all": "Alt",
+  "showMore": "Vís meira",
+  "notSet": "Ikki ásett"
 }

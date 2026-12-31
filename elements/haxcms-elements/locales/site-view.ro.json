@@ -17,5 +17,8 @@
   "noResultsFound": "Nu s-au găsit rezultate.",
   "refreshView": "Reîmprospătează vizualizarea",
   "breakIntoStaticContent": "Transformă în conținut static",
-  "viewsOpenRecord": "Deschide înregistrarea"
+  "viewsOpenRecord": "Deschide înregistrarea",
+  "all": "Toate",
+  "showMore": "Arată mai multe",
+  "notSet": "Nesetată"
 }

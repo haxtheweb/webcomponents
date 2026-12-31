@@ -17,5 +17,8 @@
   "noResultsFound": "Sonuç bulunamadı.",
   "refreshView": "Görünümü yenile",
   "breakIntoStaticContent": "Statik içeriğe dönüştür",
-  "viewsOpenRecord": "Kaydı aç"
+  "viewsOpenRecord": "Kaydı aç",
+  "all": "Tümü",
+  "showMore": "Daha fazla göster",
+  "notSet": "Ayarlanmadı"
 }

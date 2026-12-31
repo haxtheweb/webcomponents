@@ -17,5 +17,8 @@
   "noResultsFound": "Tidak ada hasil ditemukan.",
   "refreshView": "Segarkan tampilan",
   "breakIntoStaticContent": "Pecah menjadi konten statis",
-  "viewsOpenRecord": "Buka rekaman"
+  "viewsOpenRecord": "Buka rekaman",
+  "all": "Semua",
+  "showMore": "Tampilkan lebih banyak",
+  "notSet": "Belum diatur"
 }

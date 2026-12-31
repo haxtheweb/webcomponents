@@ -17,5 +17,8 @@
   "noResultsFound": "未找到结果。",
   "refreshView": "刷新视图",
   "breakIntoStaticContent": "拆分为静态内容",
-  "viewsOpenRecord": "打开记录"
+  "viewsOpenRecord": "打开记录",
+  "all": "全部",
+  "showMore": "显示更多",
+  "notSet": "未设置"
 }

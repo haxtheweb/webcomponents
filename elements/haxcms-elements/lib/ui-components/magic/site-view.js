@@ -101,6 +101,41 @@ const asResults = (data) =>
     ? data
     : null;
 
+/** the page someone is on, by id, for a view about "this page" */
+const pageHere = () =>
+  globalThis.HAXCMS?.requestAvailability?.()?.store?.activeId || "";
+
+const lower = (value) => String(value).toLowerCase();
+/** every value a record has in a field, a date as its month */
+const valuesOf = (record, field) => {
+  const value = record[field.name];
+  return (Array.isArray(value) ? value : [value])
+    .filter((v) => v !== null && v !== undefined && v !== "")
+    .map((v) => (field.type === "date" ? String(v).slice(0, 7) : String(v)));
+};
+
+/**
+ * How many records have each value of a field, as the views plugin counts
+ * them, for a static copy that has no plugin to ask.
+ */
+const tally = (records, field, rest) => {
+  const counts = new Map();
+  let none = 0;
+  records.forEach((record) => {
+    const values = new Set(valuesOf(record, field));
+    none += values.size ? 0 : 1;
+    values.forEach((v) => counts.set(v, (counts.get(v) || 0) + 1));
+  });
+  const all = [...counts].map(([value, count]) => ({ value, count }));
+  all.sort((a, b) => {
+    if (field.type === "date") {
+      return a.value < b.value ? 1 : -1;
+    }
+    return b.count - a.count || (lower(a.value) < lower(b.value) ? -1 : 1);
+  });
+  return rest && none ? [...all, { value: "", count: none }] : all;
+};
+
 /**
  * `site-view`
  * Shows a list of records from the site. With `view`, the uuid of a view
@@ -112,6 +147,10 @@ const asResults = (data) =>
  * A saved view that is gone, or whose plugin is off, shows visitors nothing
  * at all; someone signed in sees a note saying why. A private view answers
  * only people who can edit the site, with a note that visitors don't see it.
+ *
+ * A view can say which fields visitors filter by, that they can ask for more
+ * than it shows at first, and how its records are grouped. A view about "this
+ * page" follows the page it is on.
  *
  * A view can be drawn by an element of another plugin, such as a calendar. It
  * gets the results in its `results` property. Where it can't load, the view is
@@ -190,6 +229,93 @@ export class SiteView extends I18NMixin(DDD) {
           margin: 0 0 var(--ddd-spacing-4);
           font-size: var(--ddd-font-size-4xs);
         }
+        .filters {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0 var(--ddd-spacing-4);
+        }
+        .filters .search {
+          flex: 1 1 200px;
+          min-width: 0;
+        }
+        .group {
+          margin: 0 0 var(--ddd-spacing-6);
+        }
+        .group h3 {
+          margin: 0 0 var(--ddd-spacing-3);
+          font-size: var(--ddd-font-size-s);
+        }
+        .group h3 span {
+          font-weight: var(--ddd-font-weight-regular);
+          font-size: var(--ddd-font-size-4xs);
+        }
+        .more {
+          font: inherit;
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          min-height: 44px;
+          margin: var(--ddd-spacing-4) 0 0;
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-4);
+          color: inherit;
+          background: transparent;
+          border: var(--ddd-border-size-sm) solid currentColor;
+          border-radius: var(--ddd-radius-sm);
+          cursor: pointer;
+        }
+        .more:hover {
+          text-decoration: underline;
+        }
+        .more:focus-visible,
+        .count:focus-visible {
+          outline: var(--ddd-border-size-md) solid currentColor;
+          outline-offset: 2px;
+        }
+        .downloads {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+        .downloads li {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-1) var(--ddd-spacing-3);
+          padding: var(--ddd-spacing-3) 0;
+          border-bottom: var(--ddd-border-size-xs) solid
+            light-dark(
+              var(--ddd-theme-default-limestoneGray),
+              var(--ddd-theme-default-slateGray)
+            );
+        }
+        .downloads a,
+        .downloads li > span:first-of-type {
+          overflow-wrap: anywhere;
+        }
+        .downloads .facts {
+          font-size: var(--ddd-font-size-4xs);
+        }
+        .numbers {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-6);
+          margin: 0;
+        }
+        .numbers div {
+          display: flex;
+          flex-direction: column-reverse;
+          justify-content: flex-end;
+        }
+        .numbers dd {
+          margin: 0;
+          font-size: var(--ddd-font-size-xl);
+          font-weight: var(--ddd-font-weight-bold);
+          line-height: 1.1;
+        }
+        .numbers dt {
+          font-size: var(--ddd-font-size-4xs);
+          overflow-wrap: anywhere;
+        }
         /* only someone signed in sees it: why nothing is here */
         .note {
           padding: var(--ddd-spacing-4);
@@ -255,6 +381,9 @@ export class SiteView extends I18NMixin(DDD) {
       viewsOpenRecord: "Open record",
       search: "Search",
       loading: "Loading",
+      all: "All",
+      showMore: "Show more",
+      notSet: "Not set",
       resultsCount: "{count} results",
       oneResult: "1 result",
       noSavedView: "None, use the settings below",
@@ -277,6 +406,7 @@ export class SiteView extends I18NMixin(DDD) {
     this._saved = null;
     this._missing = "";
     this._query = "";
+    this._picks = {};
     this._displays = {};
     this.src = "";
     this.renderer = "collection";
@@ -288,6 +418,13 @@ export class SiteView extends I18NMixin(DDD) {
     this.breakSiteView = false;
     this.__fetchDebounce = null;
     this.__request = 0;
+    this.__page = "";
+    this.__followPage = () => {
+      // only a view about "this page" changes with the page
+      if (this._saved?.view.here && pageHere() !== this.__page) {
+        this._fetchData();
+      }
+    };
     this.__drawn = null;
     this.__answered = false;
   }
@@ -302,6 +439,8 @@ export class SiteView extends I18NMixin(DDD) {
       _saved: { state: true },
       _missing: { state: true },
       _query: { state: true },
+      /** by field: what the visitor filters by */
+      _picks: { state: true },
       /** by tag: "loading", "ready" or "failed" */
       _displays: { state: true },
       src: { type: String },
@@ -317,6 +456,14 @@ export class SiteView extends I18NMixin(DDD) {
         attribute: "break-site-view",
       },
     };
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    globalThis.document?.body?.addEventListener(
+      "json-outline-schema-active-item-changed",
+      this.__followPage,
+    );
   }
 
   createRenderRoot() {
@@ -362,12 +509,15 @@ export class SiteView extends I18NMixin(DDD) {
       // another view: nothing of the last one stays while this one loads
       this._saved = null;
       this._query = "";
+      this._picks = {};
     }
     if (isServer && this.view && !this._saved) {
       const uuid = this.view.trim().toLowerCase();
       const views = globalThis.HAXCMSSavedViews;
       const kept = views && UUID.test(uuid) ? asResults(views[uuid]) : null;
-      this._saved = kept ? this._searchKept(kept, "") : null;
+      // what draws the page may not say which one it is
+      this._saved =
+        kept && (!kept.pages || pageHere()) ? this._searchKept(kept) : null;
     }
     if (changedProperties.has("preview") || changedProperties.has("_saved")) {
       this._askForDisplay();
@@ -380,6 +530,10 @@ export class SiteView extends I18NMixin(DDD) {
 
   disconnectedCallback() {
     clearTimeout(this.__fetchDebounce);
+    globalThis.document?.body?.removeEventListener(
+      "json-outline-schema-active-item-changed",
+      this.__followPage,
+    );
     super.disconnectedCallback();
   }
 
@@ -413,19 +567,30 @@ export class SiteView extends I18NMixin(DDD) {
 
   /**
    * Load a saved view: the plugin's answer, or in a copy of the site with no
-   * server the file written beside its pages.
+   * server the file written beside its pages. With `more`, what comes after
+   * the records already here is added to them.
    */
-  async _fetchSaved() {
+  async _fetchSaved(more = false) {
     const request = ++this.__request;
     const uuid = this.view.trim().toLowerCase();
     const stale = () => request !== this.__request;
+    const before = more && this._saved ? this._saved.records : [];
     let results = null;
     this._missing = "";
+    this.__page = pageHere();
     if (UUID.test(uuid)) {
       this.loading = true;
       const q = this._query.trim();
       const api = resolveSiteApiBasePath();
-      const search = q ? `?${new URLSearchParams({ q })}` : "";
+      const wanted = new URLSearchParams({
+        ...(q ? { q } : {}),
+        ...(Object.keys(this._picks).length
+          ? { pick: JSON.stringify(this._picks) }
+          : {}),
+        ...(before.length ? { offset: before.length } : {}),
+        ...(this.__page ? { page: this.__page } : {}),
+      }).toString();
+      const search = wanted ? `?${wanted}` : "";
       // a static copy has no plugin to ask, only the files
       const staticCopy =
         ["published", "11ty"].includes(globalThis.HAXCMSContext) &&
@@ -438,11 +603,29 @@ export class SiteView extends I18NMixin(DDD) {
             }),
           ),
         );
+        if (results && before.length) {
+          // a record that moved meanwhile is not shown twice
+          const had = new Set(before.map((record) => record.id));
+          results = {
+            ...results,
+            records: [
+              ...before,
+              ...results.records.filter((record) => !had.has(record.id)),
+            ],
+          };
+        }
       }
       if (!results && !stale()) {
         const file = `${api.replace(/x\/api$/, "")}views-${uuid}.json`;
         const kept = asResults(await this._json(fetch(file)));
-        results = kept ? this._searchKept(kept, q) : null;
+        results = kept
+          ? this._searchKept(kept, {
+              q,
+              picks: this._picks,
+              page: this.__page,
+              had: before.length,
+            })
+          : null;
       }
     }
     if (stale()) {
@@ -467,25 +650,51 @@ export class SiteView extends I18NMixin(DDD) {
     }
   }
 
-  /** Search the records a static copy carries, the way the server does. */
-  _searchKept(kept, q) {
+  /** Pick from the records a static copy carries, the way the server does. */
+  _searchKept(kept, { q = "", picks = {}, page = pageHere(), had = 0 } = {}) {
+    // for a view about "this page" the file says which records each one shows
+    const mine = kept.pages
+      ? (kept.pages[page] || []).map((at) => kept.records[at]).filter(Boolean)
+      : kept.records;
+    const field = (name) => kept.fields.find((f) => f.name === name);
+    const picked = Object.entries(picks).filter(
+      ([name, value]) => value && field(name),
+    );
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const names = kept.fields
-      .filter((field) => ["text", "tags"].includes(field.type))
-      .map((field) => field.name);
+      .filter((f) => f.show !== false && ["text", "tags"].includes(f.type))
+      .map((f) => f.name);
+    const chosen = mine.filter((record) =>
+      picked.every(([name, value]) =>
+        valuesOf(record, field(name)).some((v) => lower(v) === lower(value)),
+      ),
+    );
     const found = words.length
-      ? kept.records.filter((record) => {
+      ? chosen.filter((record) => {
           const text = names
             .flatMap((name) => record[name] || [])
             .join(" ")
             .toLowerCase();
           return words.every((word) => text.includes(word));
         })
-      : kept.records;
+      : chosen;
+    const all = !kept.pages && !words.length && !picked.length;
+    const group = field(kept.view.group);
     return {
       ...kept,
-      total: words.length ? found.length : kept.total,
-      records: found.slice(0, kept.view.limit),
+      total: all ? kept.total : found.length,
+      ...(kept.pages && kept.choices
+        ? {
+            choices: kept.choices.map((choice) => ({
+              ...choice,
+              values: tally(mine, field(choice.name)),
+            })),
+          }
+        : {}),
+      ...(group && !all ? { groups: tally(found, group, true) } : {}),
+      // whether the file has more to show than this
+      ends: had + kept.view.limit >= found.length,
+      records: found.slice(0, had + kept.view.limit),
     };
   }
 
@@ -524,6 +733,33 @@ export class SiteView extends I18NMixin(DDD) {
     if (value !== this._query) {
       this._query = value;
       this._fetchData(300);
+    }
+  }
+
+  /** A visitor filters by one more value, or by none. */
+  _onPick(name, e) {
+    const value = e.detail ? String(e.detail.value || "") : "";
+    // also fires for the value it was drawn with
+    if (value !== (this._picks[name] || "")) {
+      const picks = { ...this._picks, [name]: value };
+      if (!value) {
+        delete picks[name];
+      }
+      this._picks = picks;
+      this._fetchData(0);
+    }
+  }
+
+  async _showMore() {
+    if (this.loading) {
+      return;
+    }
+    const at = this.shadowRoot.activeElement;
+    await this._fetchSaved(true);
+    await this.updateComplete;
+    // the button goes with the last of them; whoever pressed it stays here
+    if (at && !at.isConnected) {
+      this.shadowRoot.querySelector(".count")?.focus();
     }
   }
 
@@ -673,14 +909,16 @@ export class SiteView extends I18NMixin(DDD) {
     }
     return tag && state !== "failed"
       ? this._renderLoading()
-      : renderPreview(records, renderer, options);
+      : this._drawRecords(results, { records, renderer, options });
   }
 
   /** What a saved view draws: its records, its display and the renderer's options. */
   _savedParts(results) {
     const { view, fields } = results;
     const dates = fields.filter((f) => f.type === "date").map((f) => f.name);
-    const columns = fields.filter((f) => !["link", "image"].includes(f.type));
+    const columns = fields.filter(
+      (f) => f.show !== false && !["link", "image"].includes(f.type),
+    );
     const table = view.display === "table";
     const lang = this.lang || globalThis.document.documentElement.lang || "en";
     const day = (value) => {
@@ -702,14 +940,96 @@ export class SiteView extends I18NMixin(DDD) {
       options: {
         selectedEntity: view.title,
         selectedFields: columns.map((f) => f.name),
+        columnTitles: Object.fromEntries(columns.map((f) => [f.name, f.title])),
+        lang,
         t: this.t,
       },
     };
   }
 
+  /** What a group is called: its value, a date's month, or that there is none. */
+  _groupName(field, value) {
+    if (!value) {
+      return this.t.notSet;
+    }
+    const month = field.type === "date" ? new Date(`${value}-01`) : null;
+    return month && !Number.isNaN(month.getTime())
+      ? month.toLocaleDateString(
+          this.lang || globalThis.document?.documentElement.lang || "en",
+          { year: "numeric", month: "long", timeZone: "UTC" },
+        )
+      : value;
+  }
+
+  /** The records drawn by one of core's displays, in their groups if they have any. */
+  _drawRecords(results, { records, renderer, options }) {
+    const field = results.fields.find((f) => f.name === results.view.group);
+    const groups =
+      field && Array.isArray(results.groups)
+        ? results.groups.map((group) => ({
+            ...group,
+            label: this._groupName(field, group.value),
+          }))
+        : null;
+    if (renderer === "number") {
+      return renderPreview(records, renderer, {
+        ...options,
+        numbers: groups || [
+          { label: results.view.title, count: results.total },
+        ],
+      });
+    }
+    if (!groups) {
+      return renderPreview(records, renderer, options);
+    }
+    if (renderer === "chart") {
+      // a chart of groups is of how many each has, shown here or not; its
+      // caption names what they are grouped by
+      const by = field.title.replaceAll(".", " ") || field.name;
+      const inOrder =
+        field.type === "date"
+          ? [
+              ...groups.filter(({ value }) => value).reverse(),
+              ...groups.filter(({ value }) => !value),
+            ]
+          : groups;
+      return renderPreview(
+        inOrder.map(({ label, count }) => ({ [by]: label, count })),
+        renderer,
+        { ...options, selectedFields: [by, "count"] },
+      );
+    }
+    // a table writes its dates out, so a record's group is read from its own
+    const raw = new Map(results.records.map((record) => [record.id, record]));
+    const inGroup = (record, { value }) => {
+      const values = valuesOf(raw.get(record.id), field);
+      return value ? values.includes(value) : !values.length;
+    };
+    return groups
+      .map((group) => ({
+        group,
+        its: records.filter((record) => inGroup(record, group)),
+      }))
+      .filter(({ its }) => its.length)
+      .map(
+        ({ group, its }) =>
+          html`<section class="group">
+            <h3>${group.label} <span>(${group.count})</span></h3>
+            ${renderPreview(its, renderer, options)}
+          </section>`,
+      );
+  }
+
   _renderSaved(results) {
     const parts = this._savedParts(results);
     const { records } = parts;
+    const { search, paging } = results.view;
+    const choices = Array.isArray(results.choices) ? results.choices : [];
+    const more =
+      paging &&
+      !this.preview &&
+      records.length > 0 &&
+      !(results.ends ?? records.length >= results.total);
     return html`
       ${
         results.view.private
@@ -719,34 +1039,69 @@ export class SiteView extends I18NMixin(DDD) {
           : ""
       }
       ${
-        results.view.search
+        search
           ? html`<simple-fields-field
-                class="search"
-                type="text"
-                label="${this.t.search}"
-                .value="${this._query}"
-                @value-changed="${this._onSearch}"
-              ></simple-fields-field>
-              <p class="count" role="status">
-                ${
-                  results.total === 1
-                    ? this.t.oneResult
-                    : this.t.resultsCount.replace(
-                        "{count}",
-                        () => results.total,
-                      )
-                }
-              </p>`
+              class="search"
+              type="text"
+              label="${this.t.search}"
+              .value="${this._query}"
+              @value-changed="${this._onSearch}"
+            ></simple-fields-field>`
           : ""
       }
       ${
-        records.length
+        choices.length
+          ? html`<div class="filters">
+              ${choices.map(
+                (choice) =>
+                  html`<simple-fields-field
+                    class="search"
+                    type="select"
+                    label="${choice.title}"
+                    .itemsList="${[
+                      { value: "", text: this.t.all },
+                      ...choice.values.map(({ value, count }) => ({
+                        value,
+                        text: `${value} (${count})`,
+                      })),
+                    ]}"
+                    .value="${this._picks[choice.name] || ""}"
+                    @value-changed="${(e) => this._onPick(choice.name, e)}"
+                  ></simple-fields-field>`,
+              )}
+            </div>`
+          : ""
+      }
+      ${
+        search || paging || choices.length
+          ? html`<p class="count" role="status" tabindex="-1">
+              ${
+                results.total === 1
+                  ? this.t.oneResult
+                  : this.t.resultsCount.replace("{count}", () => results.total)
+              }
+            </p>`
+          : ""
+      }
+      ${
+        records.length || parts.renderer === "number"
           ? this._renderRecords(results, parts)
-          : results.view.search
+          : search || choices.length
             ? ""
             : html`<div class="empty" role="status">
                 ${this.t.noResultsFound}
               </div>`
+      }
+      ${
+        more
+          ? html`<button class="more" type="button" @click="${this._showMore}">
+              <simple-icon-lite
+                icon="icons:expand-more"
+                aria-hidden="true"
+              ></simple-icon-lite>
+              ${this.t.showMore}
+            </button>`
+          : ""
       }
     `;
   }
@@ -811,14 +1166,15 @@ export class SiteView extends I18NMixin(DDD) {
       return;
     }
     const container = globalThis.document.createElement("div");
-    const { records, renderer, options } = this.view
-      ? this._savedParts(this._saved)
-      : {
-          records: this.results,
-          renderer: this.renderer,
-          options: { selectedEntity: this.entity, t: this.t },
-        };
-    render(renderPreview(records, renderer, options), container);
+    render(
+      this.view
+        ? this._drawRecords(this._saved, this._savedParts(this._saved))
+        : renderPreview(this.results, this.renderer, {
+            selectedEntity: this.entity,
+            t: this.t,
+          }),
+      container,
+    );
     const parent = this.parentNode;
     if (parent) {
       while (container.firstChild) {

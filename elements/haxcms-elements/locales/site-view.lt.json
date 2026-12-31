@@ -17,5 +17,8 @@
   "noResultsFound": "Rezultatų nerasta.",
   "refreshView": "Atnaujinti rodinį",
   "breakIntoStaticContent": "Paversti statiniu turiniu",
-  "viewsOpenRecord": "Atidaryti įrašą"
+  "viewsOpenRecord": "Atidaryti įrašą",
+  "all": "Visi",
+  "showMore": "Rodyti daugiau",
+  "notSet": "Nenustatyta"
 }

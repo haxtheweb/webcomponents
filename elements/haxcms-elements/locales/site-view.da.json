@@ -17,5 +17,8 @@
   "noResultsFound": "Ingen resultater fundet.",
   "refreshView": "Opdater visning",
   "breakIntoStaticContent": "Omdan til statisk indhold",
-  "viewsOpenRecord": "Åbn post"
+  "viewsOpenRecord": "Åbn post",
+  "all": "Alle",
+  "showMore": "Vis mere",
+  "notSet": "Ikke angivet"
 }

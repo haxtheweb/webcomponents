@@ -17,5 +17,8 @@
   "noResultsFound": "לא נמצאו תוצאות.",
   "refreshView": "רענון התצוגה",
   "breakIntoStaticContent": "פירוק לתוכן סטטי",
-  "viewsOpenRecord": "פתיחת רשומה"
+  "viewsOpenRecord": "פתיחת רשומה",
+  "all": "הכול",
+  "showMore": "הצגת עוד",
+  "notSet": "לא הוגדר"
 }

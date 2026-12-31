@@ -17,5 +17,8 @@
   "noResultsFound": "لم يتم العثور على نتائج.",
   "refreshView": "تحديث العرض",
   "breakIntoStaticContent": "تحويل إلى محتوى ثابت",
-  "viewsOpenRecord": "فتح السجل"
+  "viewsOpenRecord": "فتح السجل",
+  "all": "الكل",
+  "showMore": "عرض المزيد",
+  "notSet": "غير معيّنة"
 }

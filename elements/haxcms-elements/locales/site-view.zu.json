@@ -17,5 +17,8 @@
   "noResultsFound": "Ayikho imiphumela etholakele.",
   "refreshView": "Vuselela ukubuka",
   "breakIntoStaticContent": "Hlukanisa kube okuqukethwe okungashintshi",
-  "viewsOpenRecord": "Vula irekhodi"
+  "viewsOpenRecord": "Vula irekhodi",
+  "all": "Konke",
+  "showMore": "Bonisa okwengeziwe",
+  "notSet": "Akusethiwe"
 }

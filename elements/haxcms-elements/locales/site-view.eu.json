@@ -17,5 +17,8 @@
   "noResultsFound": "Ez da emaitzarik aurkitu.",
   "refreshView": "Freskatu ikuspegia",
   "breakIntoStaticContent": "Bihurtu eduki estatiko",
-  "viewsOpenRecord": "Ireki erregistroa"
+  "viewsOpenRecord": "Ireki erregistroa",
+  "all": "Guztiak",
+  "showMore": "Erakutsi gehiago",
+  "notSet": "Ezarri gabe"
 }

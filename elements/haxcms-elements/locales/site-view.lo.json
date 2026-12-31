@@ -17,5 +17,8 @@
   "noResultsFound": "ບໍ່ພົບຜົນລັບ.",
   "refreshView": "ໂຫຼດມຸມມອງຄືນໃໝ່",
   "breakIntoStaticContent": "ແຍກເປັນເນື້ອຫາຄົງທີ່",
-  "viewsOpenRecord": "ເປີດບັນທຶກ"
+  "viewsOpenRecord": "ເປີດບັນທຶກ",
+  "all": "ທັງໝົດ",
+  "showMore": "ສະແດງເພີ່ມເຕີມ",
+  "notSet": "ບໍ່ໄດ້ຕັ້ງ"
 }

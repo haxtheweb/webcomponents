@@ -17,5 +17,8 @@
   "noResultsFound": "Hapana mhinduro dzawanikwa.",
   "refreshView": "Vandudza maonero",
   "breakIntoStaticContent": "Shandura kuita zvirimo zvisingachinji",
-  "viewsOpenRecord": "Vhura rekodhi"
+  "viewsOpenRecord": "Vhura rekodhi",
+  "all": "Zvose",
+  "showMore": "Ratidza zvimwe",
+  "notSet": "Hazvina kuiswa"
 }

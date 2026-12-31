@@ -17,5 +17,8 @@
   "noResultsFound": "ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല.",
   "refreshView": "വ്യൂ പുതുക്കുക",
   "breakIntoStaticContent": "സ്ഥിര ഉള്ളടക്കമായി വിഭജിക്കുക",
-  "viewsOpenRecord": "രേഖ തുറക്കുക"
+  "viewsOpenRecord": "രേഖ തുറക്കുക",
+  "all": "എല്ലാം",
+  "showMore": "കൂടുതൽ കാണിക്കുക",
+  "notSet": "സജ്ജമാക്കിയിട്ടില്ല"
 }

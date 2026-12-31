@@ -248,6 +248,174 @@ describe("site-view with a saved view", () => {
     expect(asked).to.deep.equal([]);
   });
 
+  const pick = (el, at, value) =>
+    el.shadowRoot
+      .querySelectorAll(".filters simple-fields-field")
+      [at].dispatchEvent(
+        new CustomEvent("value-changed", { detail: { value } }),
+      );
+
+  it("lets visitors filter by what the view offers, and asks the server", async () => {
+    answers["/results"] = {
+      ...results(),
+      choices: [
+        { name: "tags", title: "Tags", values: [{ value: "Ice", count: 1 }] },
+      ],
+    };
+    const el = await fixture(html`<site-view view="${UUID}"></site-view>`);
+    await settled(el);
+    pick(el, 0, "Ice");
+    await waitUntil(() => asked.length === 2);
+    const query = new URL(asked[1], globalThis.location.href).searchParams;
+    expect(JSON.parse(query.get("pick"))).to.deep.equal({ tags: "Ice" });
+    await settled(el);
+    pick(el, 0, "");
+    await waitUntil(() => asked.length === 3);
+    expect(asked[2]).to.not.contain("pick");
+    await expect(el).to.be.accessible();
+  });
+
+  it("adds more records when asked, once each, and keeps its place", async () => {
+    answers["offset=1"] = results({ paging: true, limit: 1 });
+    answers["/results"] = {
+      ...results({ paging: true, limit: 1 }),
+      records: results().records.slice(0, 1),
+    };
+    const el = await fixture(html`<site-view view="${UUID}"></site-view>`);
+    await settled(el);
+    const button = el.shadowRoot.querySelector(".more");
+    button.focus();
+    button.click();
+    await waitUntil(() => !el.shadowRoot.querySelector(".more"));
+    expect(el.shadowRoot.querySelectorAll(".result-list-item")).to.have.length(
+      2,
+    );
+    await waitUntil(() => el.shadowRoot.activeElement?.matches(".count"));
+  });
+
+  it("filters, groups and pages the file of a static copy the way the server does", async () => {
+    answers[`views-${UUID}.json`] = {
+      ...results({ paging: true, limit: 1, group: "tags" }),
+      choices: [
+        {
+          name: "tags",
+          title: "Tags",
+          values: [
+            { value: "Ice", count: 1 },
+            { value: "Science", count: 1 },
+          ],
+        },
+      ],
+      groups: [
+        { value: "Ice", count: 1 },
+        { value: "Science", count: 1 },
+      ],
+    };
+    const el = await fixture(html`<site-view view="${UUID}"></site-view>`);
+    await settled(el);
+    expect(text(el)).to.contain("Caves").and.not.contain("Glaciers");
+    el.shadowRoot.querySelector(".more").click();
+    await waitUntil(() => text(el).includes("Glaciers"));
+    expect(el.shadowRoot.querySelector(".more")).to.equal(null);
+    expect(
+      [...el.shadowRoot.querySelectorAll(".group h3")].map((h) =>
+        h.textContent.trim(),
+      ),
+    ).to.deep.equal(["Ice (1)", "Science (1)"]);
+    pick(el, 0, "ice");
+    await waitUntil(() => text(el).includes("1 result"));
+    expect(text(el)).to.contain("Glaciers").and.not.contain("Caves");
+    await expect(el).to.be.accessible();
+  });
+
+  it("follows the page it is on, live and from the file", async () => {
+    const was = globalThis.HAXCMS;
+    const store = { activeId: "p1" };
+    globalThis.HAXCMS = { requestAvailability: () => ({ store }) };
+    const moved = () =>
+      globalThis.document.body.dispatchEvent(
+        new CustomEvent("json-outline-schema-active-item-changed"),
+      );
+    answers["/results"] = results({ here: true });
+    const el = await fixture(html`<site-view view="${UUID}"></site-view>`);
+    await settled(el);
+    expect(asked[0]).to.contain("page=p1");
+    moved();
+    store.activeId = "p2";
+    moved();
+    await waitUntil(() => asked.length === 2);
+    expect(asked[1]).to.contain("page=p2");
+    el.remove();
+
+    asked.length = 0;
+    answers = {
+      [`views-${UUID}.json`]: {
+        ...results({ here: true }),
+        pages: { p1: [1], p2: [0] },
+      },
+    };
+    const still = await fixture(html`<site-view view="${UUID}"></site-view>`);
+    await waitUntil(() => text(still).includes("Caves"));
+    expect(text(still)).to.not.contain("Glaciers");
+    store.activeId = "p1";
+    moved();
+    await waitUntil(() => text(still).includes("Glaciers"));
+    expect(text(still)).to.not.contain("Caves");
+    store.activeId = "p9";
+    moved();
+    await waitUntil(() => text(still) === "No results found.");
+    globalThis.HAXCMS = was;
+  });
+
+  it("draws files to download, one number, and numbers and charts of groups", async () => {
+    const file = {
+      id: "f",
+      title: "Syllabus",
+      kind: "document",
+      size: 2048,
+      url: "files/a%20b.pdf",
+    };
+    const el = await fixture(
+      html`<site-view
+        .preview="${{
+          view: { title: "Files", display: "downloads" },
+          fields: [],
+          total: 1,
+          records: [file],
+        }}"
+      ></site-view>`,
+    );
+    const link = el.shadowRoot.querySelector(".downloads a");
+    expect(link.getAttribute("href")).to.equal("files/a%20b.pdf");
+    expect(link.hasAttribute("download")).to.equal(true);
+    expect(text(el)).to.contain("PDF · 2 MB");
+    await expect(el).to.be.accessible();
+
+    const count = { ...results({ display: "number" }), total: 0, records: [] };
+    el.preview = count;
+    await el.updateComplete;
+    expect(text(el)).to.equal("Field trips 0");
+
+    const groups = [
+      { value: "2026-01", count: 1200 },
+      { value: "", count: 1 },
+    ];
+    el.preview = {
+      ...results({ display: "number", group: "updated" }),
+      groups,
+    };
+    await el.updateComplete;
+    expect(text(el)).to.equal("January 2026 1,200 Not set 1");
+    await expect(el).to.be.accessible();
+
+    el.preview = { ...results({ display: "chart", group: "updated" }), groups };
+    await el.updateComplete;
+    expect(
+      JSON.stringify(el.shadowRoot.querySelector("lrndesign-bar").data),
+    ).to.equal('[["Updated","January 2026","Not set"],["Count",1200,1]]');
+    expect(text(el)).to.contain("Charting Count by Updated");
+  });
+
   it("keeps what a static page was drawn with until the view has loaded", async () => {
     let answer;
     const waiting = new Promise((resolve) => (answer = resolve));

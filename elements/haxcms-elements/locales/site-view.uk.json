@@ -17,5 +17,8 @@
   "noResultsFound": "Результатів не знайдено.",
   "refreshView": "Оновити подання",
   "breakIntoStaticContent": "Перетворити на статичний вміст",
-  "viewsOpenRecord": "Відкрити запис"
+  "viewsOpenRecord": "Відкрити запис",
+  "all": "Усе",
+  "showMore": "Показати більше",
+  "notSet": "Не задано"
 }

@@ -17,5 +17,8 @@
   "noResultsFound": "Нәтиҗәләр табылмады.",
   "refreshView": "Күренешне яңарту",
   "breakIntoStaticContent": "Статик эчтәлеккә әйләндерү",
-  "viewsOpenRecord": "Язманы ачу"
+  "viewsOpenRecord": "Язманы ачу",
+  "all": "Барысы",
+  "showMore": "Күбрәк күрсәтү",
+  "notSet": "Куелмаган"
 }

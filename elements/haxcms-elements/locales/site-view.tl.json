@@ -17,5 +17,8 @@
   "noResultsFound": "Walang nahanap na resulta.",
   "refreshView": "I-refresh ang view",
   "breakIntoStaticContent": "Gawing static na nilalaman",
-  "viewsOpenRecord": "Buksan ang record"
+  "viewsOpenRecord": "Buksan ang record",
+  "all": "Lahat",
+  "showMore": "Ipakita pa",
+  "notSet": "Hindi nakatakda"
 }
