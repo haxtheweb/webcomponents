@@ -44,6 +44,8 @@
   "themesPanel": "Þemu",
   "integrationsPanel": "Samþættingar",
   "configurationPanel": "Stillingar",
+  "mailPanel": "Tölvupóstur",
+  "schedulesPanel": "Tímasett verk",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Opna falda eiginleika",
   "showTerribleThemes": "Sýna hræðileg þemu",

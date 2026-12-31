@@ -44,6 +44,8 @@
   "themesPanel": "Motivy",
   "integrationsPanel": "Integrace",
   "configurationPanel": "Konfigurace",
+  "mailPanel": "E-mail",
+  "schedulesPanel": "Naplánované úlohy",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Odemknout skryté funkce",
   "showTerribleThemes": "Zobrazit příšerné motivy",

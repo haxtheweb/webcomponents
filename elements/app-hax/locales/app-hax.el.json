@@ -44,6 +44,8 @@
   "themesPanel": "Θέματα",
   "integrationsPanel": "Ενσωματώσεις",
   "configurationPanel": "Διαμόρφωση",
+  "mailPanel": "Email",
+  "schedulesPanel": "Προγραμματισμένες εργασίες",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Ξεκλείδωμα κρυφών λειτουργιών",
   "showTerribleThemes": "Εμφάνιση απαίσιων θεμάτων",

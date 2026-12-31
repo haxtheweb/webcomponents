@@ -17,6 +17,7 @@ import { fetchAppHAXAccount } from "../app-hax-system-api-registry.js";
 
 const PATH = "configuration/mail";
 const FIELDS = [
+  "transport",
   "host",
   "port",
   "security",
@@ -28,10 +29,14 @@ const FIELDS = [
   "address",
 ];
 
+// what the list calls the mail server; the backend's word for it is ""
+const SMTP = "smtp";
+
 /**
  * `haxcms-system-mail`
- * System Settings: Email. The SMTP server HAXcms sends mail through, and a
- * test message (haxtheweb/issues#3579). The backend checks every field, asks
+ * System Settings: Email. The SMTP server HAXcms sends mail through, or the
+ * plugin that sends instead where one is on that can, and a test message
+ * (haxtheweb/issues#3579). The backend checks every field, asks
  * for a fresh sign-in check before it changes anything, and never sends the
  * password back: the field stays empty and says one is saved.
  *
@@ -53,6 +58,11 @@ export class HAXCMSSystemMail extends I18NMixin(LitElement) {
       unavailable:
         "Email can't be set up here. Whoever hosts this HAX decides that.",
       loading: "Loading",
+      transport: "Send through",
+      transportSmtp: "A mail server (SMTP)",
+      transportHelp: "The plugin's key and other settings are under Plugins.",
+      transportOff:
+        "The plugin that sent email is turned off, so nothing is sent. Turn it on, or choose another way.",
       server: "Mail server",
       host: "Server",
       port: "Port",
@@ -84,6 +94,7 @@ export class HAXCMSSystemMail extends I18NMixin(LitElement) {
       turnedOff: "Email is turned off.",
       cancel: "Cancel",
       failed: "That could not be done. Try again.",
+      wrong_transport: "Choose one from the list.",
       wrong_host: "Enter the server's name, such as smtp.example.com.",
       wrong_port: "Enter a port between 1 and 65535.",
       wrong_security:
@@ -215,6 +226,7 @@ export class HAXCMSSystemMail extends I18NMixin(LitElement) {
     this._saved = data;
     this._values = {
       ...Object.fromEntries(FIELDS.map((f) => [f, data[f] ?? ""])),
+      transport: data.transport || SMTP,
       port: String(data.port || 587),
       security: data.security || "starttls",
       password: "",
@@ -227,6 +239,32 @@ export class HAXCMSSystemMail extends I18NMixin(LitElement) {
     return (
       globalThis.location.origin +
       (base.replace(/system\/api(\/v1)?\/?$/, "") || "/")
+    );
+  }
+  /** whether a plugin sends, by what is in the fields */
+  get _plugin() {
+    return this._values.transport !== SMTP;
+  }
+  // the mail server, and each plugin that can send; the one that was picked
+  // stays in the list when it is off
+  _transports() {
+    const plugins = (this._saved.transports || []).map(({ id, title }) => ({
+      value: id,
+      text: title,
+    }));
+    const picked = this._saved.transport;
+    if (picked && !plugins.some(({ value }) => value === picked)) {
+      plugins.push({ value: picked, text: picked });
+    }
+    return plugins.length
+      ? [{ value: SMTP, text: this.t.transportSmtp }, ...plugins]
+      : [];
+  }
+  _isOff() {
+    const picked = this._values.transport;
+    return (
+      this._plugin &&
+      !(this._saved.transports || []).some(({ id }) => id === picked)
     );
   }
   _set(field, value) {
@@ -265,6 +303,7 @@ export class HAXCMSSystemMail extends I18NMixin(LitElement) {
     return this._run("save", async () => {
       const mailSettings = {
         ...this._values,
+        transport: this._plugin ? this._values.transport : "",
         port: Number(this._values.port) || 0,
       };
       if (mailSettings.password === "") {
@@ -361,6 +400,29 @@ export class HAXCMSSystemMail extends I18NMixin(LitElement) {
       }}"
     ></simple-fields-field>`;
   }
+  _server() {
+    return html`<section aria-labelledby="server-heading">
+      <h3 id="server-heading">${this.t.server}</h3>
+      <div class="pair">
+        ${this._field("host", { required: true })}
+        ${this._field("port", { required: true })}
+      </div>
+      ${this._field("security", {
+        type: "select",
+        items: [
+          { value: "starttls", text: this.t.securityStarttls },
+          { value: "tls", text: this.t.securityTls },
+          { value: "none", text: this.t.securityNone },
+        ],
+      })}
+      ${this._field("username", { help: this.t.usernameHelp })}
+      ${this._field("password", {
+        type: "password",
+        autocomplete: "new-password",
+        help: this._saved.hasPassword ? this.t.passwordSaved : "",
+      })}
+    </section>`;
+  }
   render() {
     if (this._state === "loading") {
       return html`<p role="status">${this.t.loading}</p>`;
@@ -369,6 +431,7 @@ export class HAXCMSSystemMail extends I18NMixin(LitElement) {
       return html`<p>${this.t.unavailable}</p>`;
     }
     const ready = this._saved.ready;
+    const transports = this._transports();
     return html`<form @submit="${this._save}">
       <section>
         <p>${this.t.intro}</p>
@@ -376,28 +439,21 @@ export class HAXCMSSystemMail extends I18NMixin(LitElement) {
           ${this._icon(ready ? "check" : "info")}
           <span>${ready ? this.t.ready : this.t.notReady}</span>
         </p>
+        ${
+          transports.length
+            ? this._field("transport", {
+                type: "select",
+                items: transports,
+                help: this._isOff()
+                  ? this.t.transportOff
+                  : this._plugin
+                    ? this.t.transportHelp
+                    : "",
+              })
+            : nothing
+        }
       </section>
-      <section aria-labelledby="server-heading">
-        <h3 id="server-heading">${this.t.server}</h3>
-        <div class="pair">
-          ${this._field("host", { required: true })}
-          ${this._field("port", { required: true })}
-        </div>
-        ${this._field("security", {
-          type: "select",
-          items: [
-            { value: "starttls", text: this.t.securityStarttls },
-            { value: "tls", text: this.t.securityTls },
-            { value: "none", text: this.t.securityNone },
-          ],
-        })}
-        ${this._field("username", { help: this.t.usernameHelp })}
-        ${this._field("password", {
-          type: "password",
-          autocomplete: "new-password",
-          help: this._saved.hasPassword ? this.t.passwordSaved : "",
-        })}
-      </section>
+      ${this._plugin ? nothing : this._server()}
       <section aria-labelledby="message-heading">
         <h3 id="message-heading">${this.t.message}</h3>
         ${this._field("fromAddress", { required: true })}

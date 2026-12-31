@@ -44,6 +44,8 @@
   "themesPanel": "Témák",
   "integrationsPanel": "Integrációk",
   "configurationPanel": "Konfiguráció",
+  "mailPanel": "E-mail",
+  "schedulesPanel": "Ütemezett feladatok",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Rejtett funkciók feloldása",
   "showTerribleThemes": "Borzalmas témák megjelenítése",

@@ -33,6 +33,7 @@
   "MAIL_TLS": "Nie udało się bezpiecznie połączyć z serwerem poczty. Sprawdź port i zabezpieczenia.",
   "MAIL_REFUSED": "Serwer poczty odrzucił wiadomość. Sprawdź adres nadawcy.",
   "MAIL_CONNECT": "Nie udało się połączyć z serwerem poczty. Sprawdź serwer i port.",
+  "MAIL_SERVICE": "Wtyczka wysyłająca pocztę nie mogła jej wysłać. Sprawdź jej ustawienia, na przykład klucz.",
   "EMAIL_CODE_INVALID": "Ten kod jest nieprawidłowy lub wygasł.",
   "MAIL_SETTING_INVALID": "Sprawdź to ustawienie poczty: {field}.",
   "SIGN_IN_LINK_ASKED": "Jeśli to konto ma potwierdzony adres e-mail, link do logowania jest już w drodze.",

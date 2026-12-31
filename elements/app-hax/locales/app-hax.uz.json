@@ -44,6 +44,8 @@
   "themesPanel": "Mavzular",
   "integrationsPanel": "Integratsiyalar",
   "configurationPanel": "Konfiguratsiya",
+  "mailPanel": "Elektron pochta",
+  "schedulesPanel": "Rejalashtirilgan ishlar",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Yashirin imkoniyatlarni ochish",
   "showTerribleThemes": "Dahshatli mavzularni koʻrsatish",

@@ -44,6 +44,8 @@
   "themesPanel": "தீம்கள்",
   "integrationsPanel": "ஒருங்கிணைப்புகள்",
   "configurationPanel": "உள்ளமைவு",
+  "mailPanel": "மின்னஞ்சல்",
+  "schedulesPanel": "திட்டமிட்ட பணிகள்",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "மறைக்கப்பட்ட அம்சங்களைத் திறக்கவும்",
   "showTerribleThemes": "மோசமான தீம்களைக் காட்டு",

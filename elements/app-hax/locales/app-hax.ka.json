@@ -44,6 +44,8 @@
   "themesPanel": "თემები",
   "integrationsPanel": "ინტეგრაციები",
   "configurationPanel": "კონფიგურაცია",
+  "mailPanel": "ელფოსტა",
+  "schedulesPanel": "დაგეგმილი სამუშაოები",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "ფარული ფუნქციების განბლოკვა",
   "showTerribleThemes": "საშინელი თემების ჩვენება",

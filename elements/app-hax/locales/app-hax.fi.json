@@ -44,6 +44,8 @@
   "themesPanel": "Teemat",
   "integrationsPanel": "Integraatiot",
   "configurationPanel": "Määritykset",
+  "mailPanel": "Sähköposti",
+  "schedulesPanel": "Ajoitetut työt",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Avaa piilotetut ominaisuudet",
   "showTerribleThemes": "Näytä kamalat teemat",

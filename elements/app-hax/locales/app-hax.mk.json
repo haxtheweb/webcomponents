@@ -44,6 +44,8 @@
   "themesPanel": "Теми",
   "integrationsPanel": "Интеграции",
   "configurationPanel": "Конфигурација",
+  "mailPanel": "Е-пошта",
+  "schedulesPanel": "Закажани задачи",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Отклучи скриени функции",
   "showTerribleThemes": "Прикажи ужасни теми",

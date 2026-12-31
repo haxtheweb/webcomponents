@@ -33,6 +33,7 @@
   "MAIL_TLS": "Không thể kết nối an toàn với máy chủ email. Hãy kiểm tra cổng và bảo mật.",
   "MAIL_REFUSED": "Máy chủ email từ chối thư. Hãy kiểm tra địa chỉ người gửi.",
   "MAIL_CONNECT": "Không thể kết nối với máy chủ email. Hãy kiểm tra máy chủ và cổng.",
+  "MAIL_SERVICE": "Plugin gửi email không gửi được thư. Hãy kiểm tra cài đặt của plugin, chẳng hạn như khóa.",
   "EMAIL_CODE_INVALID": "Mã đó không đúng hoặc đã hết hạn.",
   "MAIL_SETTING_INVALID": "Hãy kiểm tra cài đặt email này: {field}.",
   "SIGN_IN_LINK_ASKED": "Nếu tài khoản đó có địa chỉ email đã xác nhận, liên kết đăng nhập đang được gửi đến.",

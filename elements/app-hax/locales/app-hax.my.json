@@ -44,6 +44,8 @@
   "themesPanel": "အပြင်အဆင်များ",
   "integrationsPanel": "ချိတ်ဆက်မှုများ",
   "configurationPanel": "ဖွဲ့စည်းမှု",
+  "mailPanel": "အီးမေးလ်",
+  "schedulesPanel": "အချိန်ဇယားအလုပ်များ",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "ဝှက်ထားသော လုပ်ဆောင်ချက်များကို ဖွင့်ရန်",
   "showTerribleThemes": "ဆိုးရွားသော အပြင်အဆင်များကို ပြရန်",

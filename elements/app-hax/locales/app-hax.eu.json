@@ -44,6 +44,8 @@
   "themesPanel": "Gaiak",
   "integrationsPanel": "Integrazioak",
   "configurationPanel": "Konfigurazioa",
+  "mailPanel": "Helbide elektronikoa",
+  "schedulesPanel": "Programatutako lanak",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Desblokeatu ezkutuko eginbideak",
   "showTerribleThemes": "Erakutsi gai izugarriak",

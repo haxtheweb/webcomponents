@@ -44,6 +44,8 @@
   "themesPanel": "Загварууд",
   "integrationsPanel": "Холболтууд",
   "configurationPanel": "Тохиргоо",
+  "mailPanel": "Имэйл",
+  "schedulesPanel": "Төлөвлөсөн ажлууд",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Нуугдсан боломжуудыг нээх",
   "showTerribleThemes": "Аймаар загваруудыг харуулах",

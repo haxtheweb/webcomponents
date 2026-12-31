@@ -44,6 +44,8 @@
   "themesPanel": "Madingindira",
   "integrationsPanel": "Kubatanidza",
   "configurationPanel": "Marongerwo",
+  "mailPanel": "Email",
+  "schedulesPanel": "Mabasa akarongwa",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Vhura zvinhu zvakavanzika",
   "showTerribleThemes": "Ratidza madingindira akaipa",

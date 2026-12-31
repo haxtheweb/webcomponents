@@ -44,6 +44,8 @@
   "themesPanel": "Թեմաներ",
   "integrationsPanel": "Ինտեգրումներ",
   "configurationPanel": "Կազմաձևում",
+  "mailPanel": "Էլ. փոստ",
+  "schedulesPanel": "Պլանավորված աշխատանքներ",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Բացել թաքնված հնարավորությունները",
   "showTerribleThemes": "Ցույց տալ սարսափելի թեմաները",

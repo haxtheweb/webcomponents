@@ -44,6 +44,8 @@
   "themesPanel": "Themes",
   "integrationsPanel": "Integratiounen",
   "configurationPanel": "Konfiguratioun",
+  "mailPanel": "E-Mail",
+  "schedulesPanel": "Geplangten Aufgaben",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Verstoppt Funktiounen fräischalten",
   "showTerribleThemes": "Schrecklech Themes weisen",

@@ -44,6 +44,8 @@
   "themesPanel": "Mga tema",
   "integrationsPanel": "Mga integrasyon",
   "configurationPanel": "Pagsasaayos",
+  "mailPanel": "Email",
+  "schedulesPanel": "Mga nakaiskedyul na gawain",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "I-unlock ang mga nakatagong feature",
   "showTerribleThemes": "Ipakita ang mga pangit na tema",

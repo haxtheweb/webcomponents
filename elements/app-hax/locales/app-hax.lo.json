@@ -44,6 +44,8 @@
   "themesPanel": "ຊຸດຮູບແບບ",
   "integrationsPanel": "ການເຊື່ອມຕໍ່",
   "configurationPanel": "ການກຳນົດຄ່າ",
+  "mailPanel": "ອີເມວ",
+  "schedulesPanel": "ວຽກຕາມກຳນົດເວລາ",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "ປົດລັອກຄຸນສົມບັດທີ່ເຊື່ອງໄວ້",
   "showTerribleThemes": "ສະແດງຊຸດຮູບແບບທີ່ຂີ້ຮ້າຍ",

@@ -33,6 +33,7 @@
   "MAIL_TLS": "No se pudo conectar con el servidor de correo de forma segura. Revisa el puerto y la seguridad.",
   "MAIL_REFUSED": "El servidor de correo rechazó el mensaje. Revisa la dirección del remitente.",
   "MAIL_CONNECT": "No se pudo conectar con el servidor de correo. Revisa el servidor y el puerto.",
+  "MAIL_SERVICE": "El complemento que envía el correo no pudo enviarlo. Revisa sus ajustes, como la clave.",
   "EMAIL_CODE_INVALID": "Ese código no es correcto o ha caducado.",
   "MAIL_SETTING_INVALID": "Revisa este ajuste del correo: {field}.",
   "SIGN_IN_LINK_ASKED": "Si esa cuenta tiene una dirección de correo confirmada, el enlace de acceso va de camino.",

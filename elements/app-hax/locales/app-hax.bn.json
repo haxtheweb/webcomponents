@@ -44,6 +44,8 @@
   "themesPanel": "থিম",
   "integrationsPanel": "ইন্টিগ্রেশন",
   "configurationPanel": "কনফিগারেশন",
+  "mailPanel": "ইমেল",
+  "schedulesPanel": "নির্ধারিত কাজ",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "লুকানো ফিচার আনলক করুন",
   "showTerribleThemes": "বাজে থিমগুলো দেখান",

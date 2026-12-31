@@ -65,6 +65,68 @@ describe("haxcms-system-mail", () => {
     expect(el.shadowRoot.textContent).to.contain("Email is not set up.");
   });
 
+  const POSTIE = { id: "postie", title: "Postie" };
+  const pick = async (el, value) => {
+    await waitUntil(() => $(el, "#mail-transport").field);
+    const { field } = $(el, "#mail-transport");
+    field.value = value;
+    field.dispatchEvent(new Event("change", { bubbles: true }));
+    await el.updateComplete;
+  };
+
+  it("offers a plugin to send through only where one can", async () => {
+    const { el } = await make({ "GET configuration/mail": ok(SAVED) });
+    expect($(el, "#mail-transport")).to.equal(null);
+    const none = await make({
+      "GET configuration/mail": ok({ ...SAVED, transport: "", transports: [] }),
+    });
+    expect($(none.el, "#mail-transport")).to.equal(null);
+  });
+
+  for (const scheme of ["light", "dark"]) {
+    it(`leaves the mail server out when a plugin sends, and keeps it (${scheme})`, async () => {
+      const { el, asked } = await make({
+        "GET configuration/mail": ok({
+          ...SAVED,
+          transport: "",
+          transports: [POSTIE],
+        }),
+        "PATCH configuration/mail": ok({
+          ...SAVED,
+          transport: "postie",
+          transports: [POSTIE],
+        }),
+      });
+      el.style.colorScheme = scheme;
+      expect($(el, "#mail-host")).to.not.equal(null);
+      await pick(el, "postie");
+      expect($(el, "#mail-host")).to.equal(null);
+      expect($(el, "#mail-transport").description).to.contain("under Plugins");
+      await expect(el).shadowDom.to.be.accessible();
+      press(el, "save");
+      await waitUntil(() => $(el, ".note.good"));
+      expect(asked[1][2].mailSettings.transport).to.equal("postie");
+      await pick(el, "smtp");
+      expect($(el, "#mail-host").value).to.equal("smtp.x.test");
+      press(el, "save");
+      await waitUntil(() => asked.length === 3);
+      expect(asked[2][2].mailSettings.transport).to.equal("");
+    });
+  }
+
+  it("says when the plugin that was picked is off", async () => {
+    const { el } = await make({
+      "GET configuration/mail": ok({
+        ...SAVED,
+        ready: false,
+        transport: "postie",
+        transports: [],
+      }),
+    });
+    expect($(el, "#mail-transport").value).to.equal("postie");
+    expect($(el, "#mail-transport").description).to.contain("turned off");
+  });
+
   it("saves what is in the fields, and a password only when one is typed", async () => {
     const { el, asked } = await make({
       "GET configuration/mail": ok(SAVED),

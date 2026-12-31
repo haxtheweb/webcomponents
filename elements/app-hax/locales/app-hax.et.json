@@ -44,6 +44,8 @@
   "themesPanel": "Teemad",
   "integrationsPanel": "Integratsioonid",
   "configurationPanel": "Seadistus",
+  "mailPanel": "E-post",
+  "schedulesPanel": "Ajastatud tööd",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Ava peidetud funktsioonid",
   "showTerribleThemes": "Näita kohutavaid teemasid",

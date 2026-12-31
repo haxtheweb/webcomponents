@@ -44,6 +44,8 @@
   "themesPanel": "Temu",
   "integrationsPanel": "Samantengingar",
   "configurationPanel": "Uppsetan",
+  "mailPanel": "Teldupostur",
+  "schedulesPanel": "Skrásett arbeiði",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Lat upp fjaldar funktiónir",
   "showTerribleThemes": "Vís ræðulig temu",

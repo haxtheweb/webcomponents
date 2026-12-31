@@ -44,6 +44,8 @@
   "themesPanel": "Temas",
   "integrationsPanel": "Integrasies",
   "configurationPanel": "Konfigurasie",
+  "mailPanel": "E-pos",
+  "schedulesPanel": "Geskeduleerde take",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Ontsluit versteekte funksies",
   "showTerribleThemes": "Wys aaklige temas",

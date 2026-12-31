@@ -33,6 +33,7 @@
   "MAIL_TLS": "Le serveur de messagerie n'a pas pu être joint par une connexion sécurisée. Vérifiez le port et la sécurité.",
   "MAIL_REFUSED": "Le serveur de messagerie a refusé le message. Vérifiez l'adresse d'expédition.",
   "MAIL_CONNECT": "Le serveur de messagerie n'a pas pu être joint. Vérifiez le serveur et le port.",
+  "MAIL_SERVICE": "Le plugin qui envoie les e-mails n'a pas pu l'envoyer. Vérifiez ses réglages, par exemple sa clé.",
   "EMAIL_CODE_INVALID": "Ce code est incorrect ou a expiré.",
   "MAIL_SETTING_INVALID": "Vérifiez ce réglage de l'e-mail : {field}.",
   "SIGN_IN_LINK_ASKED": "Si ce compte a une adresse e-mail confirmée, un lien de connexion est en route.",

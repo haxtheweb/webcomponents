@@ -44,6 +44,8 @@
   "themesPanel": "Temes",
   "integrationsPanel": "Integracions",
   "configurationPanel": "Configuració",
+  "mailPanel": "Correu electrònic",
+  "schedulesPanel": "Tasques programades",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Desbloqueja funcions ocultes",
   "showTerribleThemes": "Mostra temes horribles",

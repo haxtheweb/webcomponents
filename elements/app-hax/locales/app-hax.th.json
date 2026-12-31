@@ -44,6 +44,8 @@
   "themesPanel": "ธีม",
   "integrationsPanel": "การเชื่อมต่อ",
   "configurationPanel": "การกำหนดค่า",
+  "mailPanel": "อีเมล",
+  "schedulesPanel": "งานตามกำหนดเวลา",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "ปลดล็อกฟีเจอร์ลับ",
   "showTerribleThemes": "แสดงธีมสุดแย่",

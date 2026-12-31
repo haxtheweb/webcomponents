@@ -44,6 +44,8 @@
   "themesPanel": "Temos",
   "integrationsPanel": "Integracijos",
   "configurationPanel": "Konfigūracija",
+  "mailPanel": "El. paštas",
+  "schedulesPanel": "Suplanuotos užduotys",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Atrakinti paslėptas funkcijas",
   "showTerribleThemes": "Rodyti siaubingas temas",

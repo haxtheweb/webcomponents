@@ -44,6 +44,8 @@
   "themesPanel": "Témy",
   "integrationsPanel": "Integrácie",
   "configurationPanel": "Konfigurácia",
+  "mailPanel": "E-mail",
+  "schedulesPanel": "Naplánované úlohy",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Odomknúť skryté funkcie",
   "showTerribleThemes": "Zobraziť príšerné témy",

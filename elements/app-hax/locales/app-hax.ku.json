@@ -44,6 +44,8 @@
   "themesPanel": "Tema",
   "integrationsPanel": "Entegrasyon",
   "configurationPanel": "Veavakirin",
+  "mailPanel": "E-name",
+  "schedulesPanel": "Karên plankirî",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Taybetmendiyên veşartî veke",
   "showTerribleThemes": "Temayên xerab nîşan bide",

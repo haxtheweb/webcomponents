@@ -44,6 +44,8 @@
   "themesPanel": "Motīvi",
   "integrationsPanel": "Integrācijas",
   "configurationPanel": "Konfigurācija",
+  "mailPanel": "E-pasts",
+  "schedulesPanel": "Ieplānotie darbi",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Atbloķēt slēptās funkcijas",
   "showTerribleThemes": "Rādīt briesmīgos motīvus",
