@@ -269,4 +269,80 @@ describe("site-view with a saved view", () => {
     expect(el.shadowRoot.textContent).to.contain("Caves");
     expect(el.shadowRoot.textContent).to.contain("Glaciers");
   });
+
+  describe("drawn by a plugin's element", () => {
+    const own = (tag, attributes = []) =>
+      results({ display: "events.month", element: { tag, attributes } });
+    const wasAutoload = globalThis.WCAutoload;
+    // the site's registry, and an import that defines the element, or fails
+    const registry = (tag, works = true) => {
+      globalThis.WCAutoload = {
+        requestAvailability: () => ({
+          registry: {
+            list: { [tag]: "./x.js" },
+            loadDefinition: async () => {
+              if (!works) {
+                return false;
+              }
+              globalThis.customElements.define(
+                tag,
+                class extends HTMLElement {},
+              );
+              return {};
+            },
+          },
+        }),
+      };
+    };
+    afterEach(() => {
+      globalThis.WCAutoload = wasAutoload;
+    });
+
+    it("loads it, hands it the results and keeps it as they change", async () => {
+      registry("test-month");
+      const first = own("test-month", [
+        { name: "layout", value: "month" },
+        { name: "onclick", value: "alert(1)" },
+      ]);
+      const el = await fixture(
+        html`<site-view .preview="${first}"></site-view>`,
+      );
+      await waitUntil(() => el.shadowRoot.querySelector("test-month"));
+      const drawn = el.shadowRoot.querySelector("test-month");
+      expect(drawn.results).to.equal(first);
+      expect(drawn.getAttribute("layout")).to.equal("month");
+      expect(drawn.hasAttribute("onclick")).to.equal(false);
+      const next = own("test-month");
+      el.preview = next;
+      await el.updateComplete;
+      expect(el.shadowRoot.querySelector("test-month")).to.equal(drawn);
+      expect(drawn.results).to.equal(next);
+      expect(drawn.hasAttribute("layout")).to.equal(false);
+      el.preview = results();
+      await el.updateComplete;
+      expect(el.shadowRoot.querySelector("test-month")).to.equal(null);
+      expect(text(el)).to.contain("Glaciers");
+    });
+
+    it("is a list when it can't load, or the site doesn't know it", async () => {
+      registry("test-broken", false);
+      for (const tag of ["test-broken", "test-unknown"]) {
+        const el = await fixture(
+          html`<site-view .preview="${own(tag)}"></site-view>`,
+        );
+        await waitUntil(() => el.shadowRoot.querySelector(".result-list"));
+        expect(text(el)).to.contain("Glaciers");
+        expect(el.shadowRoot.querySelector(tag)).to.equal(null);
+        await expect(el).to.be.accessible();
+      }
+    });
+
+    it("never makes an element of a tag that is no custom element", async () => {
+      const el = await fixture(
+        html`<site-view .preview="${own("script")}"></site-view>`,
+      );
+      expect(el.shadowRoot.querySelector("script")).to.equal(null);
+      expect(text(el)).to.contain("Glaciers");
+    });
+  });
 });
