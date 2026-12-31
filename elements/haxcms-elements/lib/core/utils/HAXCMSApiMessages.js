@@ -56,6 +56,8 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   MAIL_REFUSED: "The mail server refused the message. Check the From address.",
   MAIL_CONNECT:
     "The mail server could not be reached. Check the server and port.",
+  MAIL_SERVICE:
+    "The plugin that sends email could not send it. Check its settings, such as its key.",
   EMAIL_CODE_INVALID: "That code is not correct or has expired.",
   MAIL_SETTING_INVALID: "Check this mail setting: {field}.",
   SIGN_IN_LINK_ASKED:
