@@ -42,9 +42,8 @@
   "statusPanel": "Durum",
   "skeletonsPanel": "Kitler",
   "themesPanel": "Temalar",
-  "integrationsPanel": "Entegrasyonlar",
   "configurationPanel": "Yapılandırma",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "E-posta",
   "unlockHiddenFeatures": "Gizli özelliklerin kilidini aç",
   "showTerribleThemes": "Berbat temaları göster",
   "showHiddenTemplates": "Gizli Kitleri göster",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". Yanlış yazılmış olabilir ya da site arşivlenmiş olabilir. Siteleriniz aşağıda.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "Sitenin adresini değiştir…",
-  "changeASiteAddressName": "Sitenin adresini değiştir"
+  "changeASiteAddressName": "Sitenin adresini değiştir",
+  "integrationsPanel": "Entegrasyonlar",
+  "customCodePanel": "JS/CSS"
 }

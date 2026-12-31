@@ -42,9 +42,8 @@
   "statusPanel": "Status",
   "skeletonsPanel": "Kit",
   "themesPanel": "Tema",
-  "integrationsPanel": "Integrasi",
   "configurationPanel": "Konfigurasi",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "Email",
   "unlockHiddenFeatures": "Buka fitur tersembunyi",
   "showTerribleThemes": "Tampilkan tema buruk",
   "showHiddenTemplates": "Tampilkan Kit tersembunyi",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". Mungkin salah ketik, atau situsnya diarsipkan. Situs Anda ada di bawah.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "Ubah alamat situs…",
-  "changeASiteAddressName": "Ubah alamat situs"
+  "changeASiteAddressName": "Ubah alamat situs",
+  "integrationsPanel": "Integrasi",
+  "customCodePanel": "JS/CSS"
 }

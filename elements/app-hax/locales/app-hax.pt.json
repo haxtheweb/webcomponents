@@ -42,9 +42,8 @@
   "statusPanel": "Status",
   "skeletonsPanel": "Kits",
   "themesPanel": "Temas",
-  "integrationsPanel": "Integrações",
   "configurationPanel": "Configuração",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "E-mail",
   "unlockHiddenFeatures": "Desbloquear recursos ocultos",
   "showTerribleThemes": "Mostrar temas terríveis",
   "showHiddenTemplates": "Mostrar kits ocultos",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". Pode ter sido digitado errado, ou o site pode estar arquivado. Seus sites estão abaixo.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "Mudar o endereço de um site…",
-  "changeASiteAddressName": "Mudar o endereço de um site"
+  "changeASiteAddressName": "Mudar o endereço de um site",
+  "integrationsPanel": "Integrações",
+  "customCodePanel": "JS/CSS"
 }

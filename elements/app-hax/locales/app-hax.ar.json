@@ -42,9 +42,8 @@
   "statusPanel": "الحالة",
   "skeletonsPanel": "الحزم",
   "themesPanel": "السمات",
-  "integrationsPanel": "التكاملات",
   "configurationPanel": "الإعدادات",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "البريد الإلكتروني",
   "unlockHiddenFeatures": "فتح الميزات المخفية",
   "showTerribleThemes": "إظهار السمات الرديئة",
   "showHiddenTemplates": "إظهار الحزم المخفية",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". ربما كُتب العنوان خطأً، أو ربما أُرشف الموقع. مواقعك أدناه.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "تغيير عنوان موقع…",
-  "changeASiteAddressName": "تغيير عنوان موقع"
+  "changeASiteAddressName": "تغيير عنوان موقع",
+  "integrationsPanel": "التكاملات",
+  "customCodePanel": "JS/CSS"
 }

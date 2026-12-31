@@ -42,9 +42,8 @@
   "statusPanel": "Статус",
   "skeletonsPanel": "Набори",
   "themesPanel": "Теми",
-  "integrationsPanel": "Інтеграції",
   "configurationPanel": "Конфігурація",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "Ел. пошта",
   "unlockHiddenFeatures": "Розблокувати приховані функції",
   "showTerribleThemes": "Показати жахливі теми",
   "showHiddenTemplates": "Показати приховані набори",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". Можливо, адресу введено з помилкою або сайт архівовано. Ваші сайти нижче.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "Змінити адресу сайту…",
-  "changeASiteAddressName": "Змінити адресу сайту"
+  "changeASiteAddressName": "Змінити адресу сайту",
+  "integrationsPanel": "Інтеграції",
+  "customCodePanel": "JS/CSS"
 }

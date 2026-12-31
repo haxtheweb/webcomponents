@@ -42,9 +42,8 @@
   "statusPanel": "Statut",
   "skeletonsPanel": "Kits",
   "themesPanel": "Thèmes",
-  "integrationsPanel": "Intégrations",
   "configurationPanel": "Configuration",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "E-mail",
   "unlockHiddenFeatures": "Débloquer les fonctionnalités cachées",
   "showTerribleThemes": "Afficher les thèmes affreux",
   "showHiddenTemplates": "Afficher les kits cachés",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". L’adresse est peut-être mal saisie, ou le site est peut-être archivé. Vos sites sont ci-dessous.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "Changer l’adresse d’un site…",
-  "changeASiteAddressName": "Changer l’adresse d’un site"
+  "changeASiteAddressName": "Changer l’adresse d’un site",
+  "integrationsPanel": "Intégrations",
+  "customCodePanel": "JS/CSS"
 }

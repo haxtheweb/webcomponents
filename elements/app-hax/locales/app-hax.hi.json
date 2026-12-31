@@ -42,9 +42,8 @@
   "statusPanel": "स्थिति",
   "skeletonsPanel": "किट",
   "themesPanel": "थीम",
-  "integrationsPanel": "इंटीग्रेशन",
   "configurationPanel": "कॉन्फ़िगरेशन",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "ईमेल",
   "unlockHiddenFeatures": "छिपी सुविधाएँ अनलॉक करें",
   "showTerribleThemes": "भयानक थीम दिखाएँ",
   "showHiddenTemplates": "छिपी हुई किट दिखाएँ",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": "। हो सकता है यह गलत टाइप हुआ हो, या साइट संग्रहीत हो। आपकी साइटें नीचे हैं।",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "साइट का पता बदलें…",
-  "changeASiteAddressName": "साइट का पता बदलें"
+  "changeASiteAddressName": "साइट का पता बदलें",
+  "integrationsPanel": "इंटीग्रेशन",
+  "customCodePanel": "JS/CSS"
 }

@@ -42,9 +42,8 @@
   "statusPanel": "状态",
   "skeletonsPanel": "套件",
   "themesPanel": "主题",
-  "integrationsPanel": "集成",
   "configurationPanel": "配置",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "电子邮件",
   "unlockHiddenFeatures": "解锁隐藏功能",
   "showTerribleThemes": "显示糟糕的主题",
   "showHiddenTemplates": "显示隐藏的套件",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": "。可能输入有误，或该站点已归档。你的站点列在下方。",
   "haxFutureTraveler": "HAX 未来旅行者",
   "changeASiteAddress": "更改站点地址…",
-  "changeASiteAddressName": "更改站点地址"
+  "changeASiteAddressName": "更改站点地址",
+  "integrationsPanel": "集成",
+  "customCodePanel": "JS/CSS"
 }
