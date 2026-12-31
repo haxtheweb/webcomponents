@@ -1692,7 +1692,7 @@
         },
         {
           "id": "new-0",
-          "title": "Copy of Top First",
+          "title": "Top First (copy)",
           "parent": null,
           "order": 1,
           "indent": 0,
@@ -1705,7 +1705,7 @@
         },
         {
           "id": "new-1",
-          "title": "Copy of Child First",
+          "title": "Child First (copy)",
           "parent": "new-0",
           "order": 0,
           "indent": 1,
@@ -1719,7 +1719,7 @@
         },
         {
           "id": "new-2",
-          "title": "Copy of Grandchild Only",
+          "title": "Grandchild Only (copy)",
           "parent": "new-1",
           "order": 0,
           "indent": 2,
@@ -1732,7 +1732,7 @@
         },
         {
           "id": "new-3",
-          "title": "Copy of Child Locked",
+          "title": "Child Locked (copy)",
           "parent": "new-0",
           "order": 1,
           "indent": 1,
@@ -1745,7 +1745,7 @@
         },
         {
           "id": "new-4",
-          "title": "Copy of Child Last Empty",
+          "title": "Child Last Empty (copy)",
           "parent": "new-0",
           "order": 2,
           "indent": 1,
@@ -3618,7 +3618,7 @@
         },
         {
           "id": "new-0",
-          "title": "Copy of Child First",
+          "title": "Child First (copy)",
           "parent": "p1",
           "order": 1,
           "indent": 1,
@@ -3632,7 +3632,7 @@
         },
         {
           "id": "new-1",
-          "title": "Copy of Grandchild Only",
+          "title": "Grandchild Only (copy)",
           "parent": "new-0",
           "order": 0,
           "indent": 2,
@@ -7417,7 +7417,7 @@
         },
         {
           "id": "new-0",
-          "title": "Copy of Child Last Empty",
+          "title": "Child Last Empty (copy)",
           "parent": "p1",
           "order": 3,
           "indent": 1,
@@ -9342,7 +9342,7 @@
         },
         {
           "id": "new-0",
-          "title": "Copy of Top Deleted",
+          "title": "Top Deleted (copy)",
           "parent": null,
           "order": 3,
           "indent": 0,

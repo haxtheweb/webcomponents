@@ -481,9 +481,9 @@ describe("outline-designer item operations", () => {
     expect(element.items.length).to.equal(before + 3);
     const titles = element.items.filter((i) => i.duplicate).map((i) => i.title);
     expect(titles).to.deep.equal([
-      "Copy of Page One",
-      "Copy of Child One",
-      "Copy of Child Two",
+      "Page One (copy)",
+      "Child One (copy)",
+      "Child Two (copy)",
     ]);
     // duplicated children point at the new duplicate parent
     const dupParent = element.items.find((i) => i.duplicate === "p1");
@@ -744,7 +744,7 @@ describe("outline-designer item operations", () => {
     await settle(element);
     expect(element.items.length).to.equal(before + 1);
     expect(
-      element.items.filter((i) => i.title === "Copy of Page Two").length,
+      element.items.filter((i) => i.title === "Page Two (copy)").length,
     ).to.equal(1);
   });
 
