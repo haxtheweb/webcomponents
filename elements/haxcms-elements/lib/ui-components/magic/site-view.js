@@ -5,7 +5,10 @@
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { html, css, render } from "lit";
-import { renderPreview } from "../../core/utils/haxcms-views-render-utility.js";
+import {
+  renderPreview,
+  safeRecordAttributeName,
+} from "../../core/utils/haxcms-views-render-utility.js";
 import {
   extractViewsRecords,
   resolveSiteApiBasePath,
@@ -54,6 +57,44 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** the views plugin's routes (haxtheweb/issues#2958), under the site's API */
 const VIEWS_ROUTE = "/v1/plugins/views/";
 
+// Security (plugin display): results name an element only by a custom element's
+// tag, never one the browser gives a meaning of its own (script, iframe)
+const CUSTOM_TAG = /^[a-z][a-z0-9]*(-[a-z0-9]+)+$/;
+/** how long a plugin's own display may take to load before the view is a list */
+const DISPLAY_WAIT = 10000;
+
+/**
+ * Load the element a plugin draws a view with (haxtheweb/issues#3595), which
+ * the autoloader can't see inside a shadow root. Only a tag the site's own
+ * element registry knows is loaded. True once it is defined.
+ */
+const loadDisplay = async (tag) => {
+  if (globalThis.customElements.get(tag)) {
+    return true;
+  }
+  const loader = globalThis.WCAutoload?.requestAvailability?.();
+  if (!loader?.registry?.list?.[tag]) {
+    return false;
+  }
+  let timer;
+  const late = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(false), DISPLAY_WAIT);
+  });
+  const loaded = await Promise.race([
+    late,
+    // another block may be loading it already; a failed import answers false
+    loader.registry
+      .loadDefinition(tag)
+      .then((module) =>
+        module === false
+          ? false
+          : globalThis.customElements.whenDefined(tag).then(() => true),
+      ),
+  ]);
+  clearTimeout(timer);
+  return loaded;
+};
+
 /** What the views plugin answers for a view, or null for anything else. */
 const asResults = (data) =>
   data && data.view && Array.isArray(data.records) && Array.isArray(data.fields)
@@ -71,6 +112,10 @@ const asResults = (data) =>
  * A saved view that is gone, or whose plugin is off, shows visitors nothing
  * at all; someone signed in sees a note saying why. A private view answers
  * only people who can edit the site, with a note that visitors don't see it.
+ *
+ * A view can be drawn by an element of another plugin, such as a calendar. It
+ * gets the results in its `results` property. Where it can't load, the view is
+ * a list, so nobody loses what it shows.
  * @element site-view
  */
 export class SiteView extends I18NMixin(DDD) {
@@ -221,6 +266,7 @@ export class SiteView extends I18NMixin(DDD) {
     this._saved = null;
     this._missing = "";
     this._query = "";
+    this._displays = {};
     this.src = "";
     this.renderer = "collection";
     this.entity = "";
@@ -243,6 +289,8 @@ export class SiteView extends I18NMixin(DDD) {
       _saved: { state: true },
       _missing: { state: true },
       _query: { state: true },
+      /** by tag: "loading", "ready" or "failed" */
+      _displays: { state: true },
       src: { type: String },
       renderer: { type: String },
       entity: { type: String },
@@ -278,6 +326,9 @@ export class SiteView extends I18NMixin(DDD) {
       // another view: nothing of the last one stays while this one loads
       this._saved = null;
       this._query = "";
+    }
+    if (changedProperties.has("preview") || changedProperties.has("_saved")) {
+      this._askForDisplay();
     }
   }
 
@@ -512,6 +563,71 @@ export class SiteView extends I18NMixin(DDD) {
     }
   }
 
+  /** The tag of the plugin element that draws these results, or "". */
+  _ownDisplay(results) {
+    const tag = results?.view.element?.tag;
+    return CUSTOM_TAG.test(String(tag || "")) ? tag : "";
+  }
+
+  _askForDisplay() {
+    const tag = this._ownDisplay(asResults(this.preview) || this._saved);
+    if (!tag || this._displays[tag]) {
+      return;
+    }
+    const ready = !!globalThis.customElements.get(tag);
+    this._displays = { ...this._displays, [tag]: ready ? "ready" : "loading" };
+    if (!ready) {
+      loadDisplay(tag)
+        .catch(() => false)
+        .then((ok) => {
+          this._displays = {
+            ...this._displays,
+            [tag]: ok ? "ready" : "failed",
+          };
+        });
+    }
+  }
+
+  /** The plugin's element with these results, kept from one draw to the next. */
+  _drawnBy(tag, results) {
+    if (this.__drawn?.localName !== tag) {
+      this.__drawn = globalThis.document.createElement(tag);
+    }
+    const el = this.__drawn;
+    const given = Array.isArray(results.view.element.attributes)
+      ? results.view.element.attributes
+      : [];
+    const wanted = new Map(
+      given.map(({ name, value }) => [
+        safeRecordAttributeName(name),
+        String(value),
+      ]),
+    );
+    wanted.delete("");
+    for (const name of this.__given || []) {
+      if (!wanted.has(name)) {
+        el.removeAttribute(name);
+      }
+    }
+    this.__given = [...wanted.keys()];
+    wanted.forEach((value, name) => el.setAttribute(name, value));
+    if (el.results !== results) {
+      el.results = results;
+    }
+    return el;
+  }
+
+  _renderRecords(results, { records, renderer, options }) {
+    const tag = this._ownDisplay(results);
+    const state = tag ? this._displays[tag] : "";
+    if (state === "ready") {
+      return this._drawnBy(tag, results);
+    }
+    return tag && state !== "failed"
+      ? this._renderLoading()
+      : renderPreview(records, renderer, options);
+  }
+
   /** What a saved view draws: its records, its display and the renderer's options. */
   _savedParts(results) {
     const { view, fields } = results;
@@ -533,7 +649,8 @@ export class SiteView extends I18NMixin(DDD) {
             ...Object.fromEntries(dates.map((n) => [n, day(record[n])])),
           }))
         : results.records,
-      renderer: view.display,
+      // a plugin's own display, when its element can't draw it
+      renderer: view.display.includes(".") ? "list" : view.display,
       options: {
         selectedEntity: view.title,
         selectedFields: columns.map((f) => f.name),
@@ -543,7 +660,8 @@ export class SiteView extends I18NMixin(DDD) {
   }
 
   _renderSaved(results) {
-    const { records, renderer, options } = this._savedParts(results);
+    const parts = this._savedParts(results);
+    const { records } = parts;
     return html`
       ${
         results.view.private
@@ -575,7 +693,7 @@ export class SiteView extends I18NMixin(DDD) {
       }
       ${
         records.length
-          ? renderPreview(records, renderer, options)
+          ? this._renderRecords(results, parts)
           : results.view.search
             ? ""
             : html`<div class="empty" role="status">
@@ -601,15 +719,7 @@ export class SiteView extends I18NMixin(DDD) {
       }
     }
     if (this.loading) {
-      return html`
-        <div class="loading">
-          <simple-icon-lite
-            icon="hax:loading"
-            role="img"
-            aria-label="${this.t.loading}"
-          ></simple-icon-lite>
-        </div>
-      `;
+      return this._renderLoading();
     }
     if (this.error && (!this.results || this.results.length < 1)) {
       return html`
@@ -628,6 +738,18 @@ export class SiteView extends I18NMixin(DDD) {
         selectedEntity: this.entity,
         t: this.t,
       })}
+    `;
+  }
+
+  _renderLoading() {
+    return html`
+      <div class="loading">
+        <simple-icon-lite
+          icon="hax:loading"
+          role="img"
+          aria-label="${this.t.loading}"
+        ></simple-icon-lite>
+      </div>
     `;
   }
 
