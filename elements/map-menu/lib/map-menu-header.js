@@ -17,7 +17,8 @@ class MapMenuHeader extends I18NMixin(LitElement) {
         :host {
           display: block;
           position: relative;
-          transition: var(--ddd-duration-normal, 0.3s) ease-in all;
+          transition: var(--ddd-duration-normal, 0.3s) ease-in;
+          transition-property: opacity, color;
           /* optional rule above each row (USWDS side navigation); off unless
              a theme sets --map-menu-item-divider, e.g. 1px solid <color> */
           border-top: var(--map-menu-item-divider, none);
@@ -137,7 +138,9 @@ class MapMenuHeader extends I18NMixin(LitElement) {
           font-size: 13.3333px;
           font-weight: normal;
           letter-spacing: normal;
-          transition: var(--ddd-duration-normal, 0.3s) ease-in all;
+          /* colors only, as in map-menu-item */
+          transition: var(--ddd-duration-normal, 0.3s) ease-in;
+          transition-property: color, background-color, box-shadow;
           cursor: pointer;
           font-family: inherit;
           color: inherit;

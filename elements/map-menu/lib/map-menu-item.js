@@ -126,7 +126,10 @@ class MapMenuItem extends I18NMixin(LitElement) {
           letter-spacing: normal;
           cursor: pointer;
           color: inherit;
-          transition: var(--ddd-duration-normal, 0.3s) ease-in all;
+          /* colors only: with "all", every row also animates the visibility and
+             weight it takes on, and the menu is laid out on every frame */
+          transition: var(--ddd-duration-normal, 0.3s) ease-in;
+          transition-property: color, background-color, box-shadow;
           display: flex;
           font-family: inherit;
           background-color: transparent;

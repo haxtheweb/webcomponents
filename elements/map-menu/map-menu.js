@@ -58,8 +58,11 @@ class MapMenu extends SchemaBehaviors(LitElement) {
         }
         #activeindicator {
           background: var(--map-menu-item-active-item-color);
-          transition: all var(--ddd-duration-normal, 0.3s) ease-in-out;
+          /* moved with transform: sliding "top" lays the menu out every frame */
+          transition: var(--ddd-duration-normal, 0.3s) ease-in-out;
+          transition-property: transform, height;
           position: absolute;
+          top: 0;
           pointer-events: none;
           z-index: -1;
           width: calc(100% + (2 * var(--map-menu-gap)));
@@ -721,11 +724,7 @@ class MapMenu extends SchemaBehaviors(LitElement) {
       // if auto scroll enabled then scroll element into view
       if (this.autoScroll) {
         // kick off smooth scroll
-        this.__scrollHandler(newValue, {
-          duration: 50,
-          delay: 0,
-          scrollElement: this,
-        });
+        this.__scrollWhenShown(newValue);
       }
     }
 
@@ -739,6 +738,27 @@ class MapMenu extends SchemaBehaviors(LitElement) {
       }
       this.__updateActiveIndicator(newValue);
     }
+  }
+  /**
+   * Scroll to the active item once it is on screen. The section it sits in
+   * opens after it becomes active; measured before that, the item has no
+   * position and the menu scrolls to the wrong place.
+   */
+  __scrollWhenShown(item, framesLeft = 30) {
+    requestAnimationFrame(() => {
+      if (!this.isConnected || item !== this.activeItem) {
+        return;
+      }
+      if (item.getClientRects().length > 0) {
+        this.__scrollHandler(item, {
+          duration: 50,
+          delay: 0,
+          scrollElement: this,
+        });
+      } else if (framesLeft > 0) {
+        this.__scrollWhenShown(item, framesLeft - 1);
+      }
+    });
   }
   __scrollHandler(target, options) {
     // define default options
@@ -787,7 +807,9 @@ class MapMenu extends SchemaBehaviors(LitElement) {
     // internal animation function
     function animation(currentTime) {
       if (startTime === null) startTime = currentTime;
-      let timeElapsed = currentTime - startTime;
+      // a late frame ends on the target: past its duration the easing swings
+      // back and throws the menu far beyond it
+      const timeElapsed = Math.min(currentTime - startTime, _options.duration);
       let run = ease(timeElapsed, startPosition, distance, _options.duration);
       _options.scrollElement.scrollTop = run;
       if (timeElapsed < _options.duration) requestAnimationFrame(animation);
@@ -940,7 +962,10 @@ class MapMenu extends SchemaBehaviors(LitElement) {
       const top = element.offsetTop;
       // if the element is hidden the set the indicator height to zero to make it disapear
       const height = !hidden ? element.offsetHeight : 0;
-      activeindicator.setAttribute("style", `height:${height}px;top:${top}px;`);
+      activeindicator.setAttribute(
+        "style",
+        `height:${height}px;transform:translateY(${top}px);`,
+      );
     }, 200);
   }
   /**

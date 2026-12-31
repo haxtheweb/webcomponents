@@ -392,9 +392,7 @@ class A11yCollapse extends I18NMixin(DDD) {
             transition:
               visibility var(--a11y-collapse-transition-duration, 0.6s)
                 ease-in-out,
-              opacity var(--a11y-collapse-transition-duration, 0.6s) ease-in-out,
-              max-height var(--a11y-collapse-transition-duration, 0.6s)
-                ease-in-out;
+              opacity var(--a11y-collapse-transition-duration, 0.6s) ease-in-out;
             overflow-y: hidden;
             opacity: 1;
             visibility: visible;
@@ -437,13 +435,15 @@ class A11yCollapse extends I18NMixin(DDD) {
               --a11y-collapse-border-color,
               var(--a11y-collapse-_line)
             );
-            max-height: 200000000000vh; /* why is this needed? */
+            /* none, not a very large height: that opened at once too, but was
+               a transition, and laid the page out on every frame of it */
+            max-height: none;
             /* open, a form inside may let a dropdown list hang past the
                bottom (--a11y-collapse-expanded-overflow: visible) */
             overflow-y: var(--a11y-collapse-expanded-overflow, hidden);
           }
           :host([expanded]) #content-inner {
-            max-height: var(--a11y-collapse-max-height, 200000000000vh);
+            max-height: var(--a11y-collapse-max-height, none);
             overflow-y: var(
               --a11y-collapse-expanded-overflow,
               var(--a11y-collapse-overflow-y, hidden)

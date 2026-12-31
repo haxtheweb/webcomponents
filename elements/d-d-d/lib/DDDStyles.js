@@ -3191,7 +3191,9 @@ const DDDResetEnd = css`
   div[slot="citation"] {
     font-size: var(--ddd-font-size-4xs);
   }
-  *::selection {
+  /* never on the root: Chrome then restyles the whole page, twice, each time a
+     view transition starts (every page change in a HAXcms site) */
+  *:where(:not(:root))::selection {
     background-color: var(--ddd-theme-default-linkLight);
     color: black;
   }

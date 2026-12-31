@@ -136,6 +136,14 @@
  *     it; admin UI follows HAX UI with
  *     color-scheme: var(--hax-ui-color-scheme, inherit).
  *
+ *   node scripts/rule-checks.mjs root-highlight
+ *     No ::selection, ::highlight(), ::target-text, ::spelling-error or
+ *     ::grammar-error rule that matches the root element (a bare one, *, html
+ *     or :root). They inherit from it, so Chrome restyles every element on the
+ *     page twice each time a view transition starts, which is every page
+ *     change in a HAXcms site. Write *:where(:not(:root))::selection, which
+ *     looks the same and keeps the selector's specificity.
+ *
  *   Browser Support (non-Baseline APIs) is compared per changed file by
  *   scripts/baseline-apis-check.mjs, which needs ESLint, in the build workflow.
  *
@@ -429,11 +437,30 @@ export function colorSchemeFindings(sources) {
         text.lastIndexOf("`", open),
       );
       const selector = text.slice(start + 1, open);
-      if (/:root\b|(^|[\s,])html(\s*[,{]|\s*$)/.test(selector.trim()))
-        continue;
+      if (/:root\b|(^|[\s,])html(\s*[,{]|\s*$)/.test(selector.trim())) continue;
       const line = text.slice(0, at).split("\n").length;
       out.push(
         `${file}:${line}: color-scheme: ${m[2]} on an element follows the system, not the site; leave it out so the page's scheme is inherited (admin UI: var(--hax-ui-color-scheme, inherit))`,
+      );
+    }
+  }
+  return out;
+}
+
+/* ---------- Highlight styles stay off the root element ---------- */
+export function rootHighlightFindings(sources) {
+  const out = [];
+  for (const [file, text] of Object.entries(sources)) {
+    for (const m of text.matchAll(
+      /(^|[\s,{}`"'/])(\*|html|:root)?::(-moz-selection|selection|highlight\(|target-text|spelling-error|grammar-error)/gm,
+    )) {
+      const at = m.index + m[1].length;
+      // the rest of the selector: only a real rule opens a block
+      if (!/^[^;`"'}]*\{/.test(text.slice(at).replace(/\$\{[^}]*\}/g, "x")))
+        continue;
+      const name = `::${m[3]}${m[3].endsWith("(") ? "…)" : ""}`;
+      out.push(
+        `${file}:${text.slice(0, at).split("\n").length}: ${m[2] || ""}${name} matches the root element, so every view transition restyles the whole page; write *:where(:not(:root))${name}`,
       );
     }
   }
@@ -541,7 +568,8 @@ export const DEMO_MEDIA_EMBEDS = {
   },
   "media-playlist": {
     hosts: ["www.youtube.com", "youtube.com", "i.ytimg.com"],
-    reason: "a playlist of video-player items; YouTube items and their thumbnails",
+    reason:
+      "a playlist of video-player items; YouTube items and their thumbnails",
   },
   "spotify-embed": {
     hosts: ["open.spotify.com"],
@@ -562,7 +590,8 @@ export const DEMO_MEDIA_EMBEDS = {
   },
   "lti-launch": {
     hosts: ["tool.example"],
-    reason: "beta; the tool URL is a reserved example domain the author replaces",
+    reason:
+      "beta; the tool URL is a reserved example domain the author replaces",
   },
 };
 // Hosts whose whole job is serving stand-in images or sounds.
@@ -1129,7 +1158,7 @@ function run(check, args, root = ROOT) {
     }
     return blockFindings(schemas, sources);
   }
-  if (check === "color-scheme") {
+  if (check === "color-scheme" || check === "root-highlight") {
     const sources = {};
     for (const f of tracked(root, [
       "elements/*/*.js",
@@ -1138,14 +1167,17 @@ function run(check, args, root = ROOT) {
       if (/\/test\/|\/demo\/|\.min\.js$/.test(f)) continue;
       sources[f] = fs.readFileSync(path.join(root, f), "utf8");
     }
-    return colorSchemeFindings(sources);
+    return check === "root-highlight"
+      ? rootHighlightFindings(sources)
+      : colorSchemeFindings(sources);
   }
   if (check === "demo-media") {
     const items = [];
     for (const f of tracked(root, ["elements/*/lib/*.haxProperties.json"])) {
       try {
         const schema = JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
-        for (const item of schema.demoSchema || []) items.push({ file: f, item });
+        for (const item of schema.demoSchema || [])
+          items.push({ file: f, item });
       } catch {
         // not JSON: other checks report it
       }
@@ -1273,12 +1305,13 @@ if (isMain) {
           "test-ids",
           "demo-media",
           "color-scheme",
+          "root-highlight",
           ...Object.keys(COUNTED),
         ]
       : [check];
   if (!check) {
     console.error(
-      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|whats-new|ddd-block|test-ids|demo-media|color-scheme|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
+      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|whats-new|ddd-block|test-ids|demo-media|color-scheme|root-highlight|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
     );
     process.exit(2);
   }
