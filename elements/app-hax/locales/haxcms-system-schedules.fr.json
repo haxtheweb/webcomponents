@@ -9,7 +9,7 @@
   "zone": "Les heures sont dans le fuseau horaire de ce serveur, {zone}.",
   "behind": "Les tâches ont du retard, certaines de plus d'une heure.",
   "cronHeading": "Lancer les tâches depuis cron",
-  "cronHelp": "Ajoutez cette ligne à la crontab de l'utilisateur sous lequel ce serveur fonctionne. N'utilisez pas root.",
+  "cronHelp": "Ajoutez cette ligne à la crontab de l'utilisateur sous lequel ce serveur fonctionne. N'utilisez pas root. Remplacez /path/to/haxcms par le dossier où se trouve HAX.",
   "copy": "Copier",
   "copied": "Copié",
   "notCopied": "La copie a échoué. Sélectionnez la ligne et copiez-la.",

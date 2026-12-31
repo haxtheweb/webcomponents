@@ -9,7 +9,7 @@
   "zone": "Saatler bu sunucunun saat dilimindedir: {zone}.",
   "behind": "İşler gecikiyor, bazıları bir saatten fazla.",
   "cronHeading": "İşleri cron ile çalıştırma",
-  "cronHelp": "Bu satırı, bu sunucunun çalıştığı kullanıcının crontab dosyasına ekleyin. root kullanmayın.",
+  "cronHelp": "Bu satırı, bu sunucunun çalıştığı kullanıcının crontab dosyasına ekleyin. root kullanmayın. /path/to/haxcms yerine HAX'in bulunduğu klasörü yazın.",
   "copy": "Kopyala",
   "copied": "Kopyalandı",
   "notCopied": "Kopyalanamadı. Satırı seçip kopyalayın.",

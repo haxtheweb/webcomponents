@@ -9,7 +9,7 @@
   "zone": "Waktu memakai zona waktu server ini, {zone}.",
   "behind": "Tugas terlambat, beberapa lebih dari satu jam.",
   "cronHeading": "Jalankan tugas dari cron",
-  "cronHelp": "Tambahkan baris ini ke crontab pengguna yang menjalankan server ini. Jangan gunakan root.",
+  "cronHelp": "Tambahkan baris ini ke crontab pengguna yang menjalankan server ini. Jangan gunakan root. Ganti /path/to/haxcms dengan folder tempat HAX berada.",
   "copy": "Salin",
   "copied": "Tersalin",
   "notCopied": "Tidak dapat disalin. Pilih baris itu lalu salin.",

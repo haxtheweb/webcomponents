@@ -52,7 +52,7 @@ export class HAXCMSSystemSchedules extends I18NMixin(LitElement) {
       behind: "Jobs are running late, some by more than an hour.",
       cronHeading: "Run jobs from cron",
       cronHelp:
-        "Add this line to the crontab of the user this server runs as. Don't use root.",
+        "Add this line to the crontab of the user this server runs as. Don't use root. Change /path/to/haxcms to the folder HAX is in.",
       copy: "Copy",
       copied: "Copied",
       notCopied: "That could not be copied. Select the line and copy it.",

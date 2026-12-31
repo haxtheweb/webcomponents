@@ -9,7 +9,7 @@
   "zone": "时间采用此服务器的时区：{zone}。",
   "behind": "任务运行滞后，有些已晚了一个多小时。",
   "cronHeading": "通过 cron 运行任务",
-  "cronHelp": "将此行添加到运行此服务器的用户的 crontab 中。不要使用 root。",
+  "cronHelp": "将此行添加到运行此服务器的用户的 crontab 中。不要使用 root。将 /path/to/haxcms 改为 HAX 所在的文件夹。",
   "copy": "复制",
   "copied": "已复制",
   "notCopied": "无法复制。请选中该行并复制。",

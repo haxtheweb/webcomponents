@@ -9,7 +9,7 @@
   "zone": "Godziny podano w strefie czasowej tego serwera, {zone}.",
   "behind": "Zadania są opóźnione, niektóre o ponad godzinę.",
   "cronHeading": "Uruchamianie zadań przez cron",
-  "cronHelp": "Dodaj ten wiersz do crontaba użytkownika, na którym działa ten serwer. Nie używaj roota.",
+  "cronHelp": "Dodaj ten wiersz do crontaba użytkownika, na którym działa ten serwer. Nie używaj roota. Zamień /path/to/haxcms na folder, w którym jest HAX.",
   "copy": "Kopiuj",
   "copied": "Skopiowano",
   "notCopied": "Nie udało się skopiować. Zaznacz wiersz i go skopiuj.",

@@ -9,7 +9,7 @@
   "zone": "Thời gian theo múi giờ của máy chủ này, {zone}.",
   "behind": "Các tác vụ đang bị trễ, một số trễ hơn một giờ.",
   "cronHeading": "Chạy tác vụ từ cron",
-  "cronHelp": "Thêm dòng này vào crontab của người dùng chạy máy chủ này. Đừng dùng root.",
+  "cronHelp": "Thêm dòng này vào crontab của người dùng chạy máy chủ này. Đừng dùng root. Thay /path/to/haxcms bằng thư mục chứa HAX.",
   "copy": "Sao chép",
   "copied": "Đã sao chép",
   "notCopied": "Không thể sao chép. Hãy chọn dòng đó rồi sao chép.",

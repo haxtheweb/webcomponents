@@ -9,7 +9,7 @@
   "zone": "Die Zeiten gelten in der Zeitzone dieses Servers, {zone}.",
   "behind": "Aufgaben sind verspätet, manche um mehr als eine Stunde.",
   "cronHeading": "Aufgaben über Cron starten",
-  "cronHelp": "Fügen Sie diese Zeile in die Crontab des Benutzers ein, unter dem dieser Server läuft. Verwenden Sie nicht root.",
+  "cronHelp": "Fügen Sie diese Zeile in die Crontab des Benutzers ein, unter dem dieser Server läuft. Verwenden Sie nicht root. Ersetzen Sie /path/to/haxcms durch den Ordner, in dem HAX liegt.",
   "copy": "Kopieren",
   "copied": "Kopiert",
   "notCopied": "Das konnte nicht kopiert werden. Markieren Sie die Zeile und kopieren Sie sie.",

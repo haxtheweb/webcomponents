@@ -9,7 +9,7 @@
   "zone": "Os horários estão no fuso horário deste servidor, {zone}.",
   "behind": "As tarefas estão atrasadas, algumas há mais de uma hora.",
   "cronHeading": "Executar tarefas pelo cron",
-  "cronHelp": "Adicione esta linha ao crontab do usuário com o qual este servidor funciona. Não use root.",
+  "cronHelp": "Adicione esta linha ao crontab do usuário com o qual este servidor funciona. Não use root. Troque /path/to/haxcms pela pasta onde está o HAX.",
   "copy": "Copiar",
   "copied": "Copiado",
   "notCopied": "Não foi possível copiar. Selecione a linha e copie.",

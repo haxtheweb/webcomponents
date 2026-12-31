@@ -9,7 +9,7 @@
   "zone": "Tijden zijn in de tijdzone van deze server, {zone}.",
   "behind": "Taken lopen achter, sommige meer dan een uur.",
   "cronHeading": "Taken via cron uitvoeren",
-  "cronHelp": "Voeg deze regel toe aan de crontab van de gebruiker waaronder deze server draait. Gebruik niet root.",
+  "cronHelp": "Voeg deze regel toe aan de crontab van de gebruiker waaronder deze server draait. Gebruik niet root. Vervang /path/to/haxcms door de map waarin HAX staat.",
   "copy": "Kopiëren",
   "copied": "Gekopieerd",
   "notCopied": "Kopiëren is niet gelukt. Selecteer de regel en kopieer die.",
