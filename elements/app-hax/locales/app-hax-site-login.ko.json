@@ -13,5 +13,8 @@
   "enterYourPassword": "비밀번호를 입력하세요",
   "password": "비밀번호",
   "togglePasswordDisplay": "비밀번호 표시 전환",
-  "login": "로그인"
+  "login": "로그인",
+  "emailLink": "로그인 링크를 이메일로 받기",
+  "emailLinkSent": "{username}에 확인된 이메일 주소가 있으면 로그인 링크가 전송됩니다. 이 브라우저에서 여세요.",
+  "emailLinkFailed": "링크를 요청하지 못했습니다. 다시 시도하세요."
 }

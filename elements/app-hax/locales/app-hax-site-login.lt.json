@@ -13,5 +13,8 @@
   "enterYourPassword": "Įveskite savo slaptažodį",
   "password": "Slaptažodis",
   "togglePasswordDisplay": "Perjungti slaptažodžio rodymą",
-  "login": "Prisijungti"
+  "login": "Prisijungti",
+  "emailLink": "Atsiųsti man prisijungimo nuorodą",
+  "emailLinkSent": "Jei {username} turi patvirtintą el. pašto adresą, prisijungimo nuoroda jau siunčiama. Atidarykite ją šioje naršyklėje.",
+  "emailLinkFailed": "Nepavyko paprašyti nuorodos. Bandykite dar kartą."
 }

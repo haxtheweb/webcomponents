@@ -13,5 +13,8 @@
   "enterYourPassword": "Add meg a jelszavad",
   "password": "Jelszó",
   "togglePasswordDisplay": "Jelszó megjelenítésének váltása",
-  "login": "Bejelentkezés"
+  "login": "Bejelentkezés",
+  "emailLink": "Bejelentkezési hivatkozás küldése e-mailben",
+  "emailLinkSent": "Ha {username} rendelkezik megerősített e-mail-címmel, a bejelentkezési hivatkozás úton van. Ebben a böngészőben nyissa meg.",
+  "emailLinkFailed": "A hivatkozást nem sikerült kérni. Próbálja újra."
 }

@@ -13,5 +13,8 @@
   "enterYourPassword": "Isa pasiwedhi yako",
   "password": "Pasiwedhi",
   "togglePasswordDisplay": "Ratidza/vanza pasiwedhi",
-  "login": "Pinda"
+  "login": "Pinda",
+  "emailLink": "Nditumire chinongedzo chekupinda",
+  "emailLinkSent": "Kana {username} aine kero yeemail yakasimbiswa, chinongedzo chekupinda chiri munzira. Chivhure mubrowser ino.",
+  "emailLinkFailed": "Chinongedzo hachina kukwanisa kukumbirwa. Edza zvakare."
 }

@@ -13,5 +13,8 @@
   "enterYourPassword": "Sláðu inn lykilorðið þitt",
   "password": "Lykilorð",
   "togglePasswordDisplay": "Víxla birtingu lykilorðs",
-  "login": "Innskráning"
+  "login": "Innskráning",
+  "emailLink": "Senda mér innskráningartengil",
+  "emailLinkSent": "Ef {username} er með staðfest netfang er innskráningartengill á leiðinni. Opnaðu hann í þessum vafra.",
+  "emailLinkFailed": "Ekki tókst að biðja um tengilinn. Reyndu aftur."
 }

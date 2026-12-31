@@ -13,5 +13,8 @@
   "enterYourPassword": "Introduce tu contraseña",
   "password": "Contraseña",
   "togglePasswordDisplay": "Mostrar u ocultar la contraseña",
-  "login": "Iniciar sesión"
+  "login": "Iniciar sesión",
+  "emailLink": "Envíame un enlace para entrar",
+  "emailLinkSent": "Si {username} tiene una dirección de correo confirmada, el enlace para entrar va de camino. Ábrelo en este navegador.",
+  "emailLinkFailed": "No se pudo pedir el enlace. Inténtalo de nuevo."
 }

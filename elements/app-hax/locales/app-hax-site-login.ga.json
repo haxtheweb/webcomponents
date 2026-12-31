@@ -13,5 +13,8 @@
   "enterYourPassword": "Cuir isteach do phasfhocal",
   "password": "Pasfhocal",
   "togglePasswordDisplay": "Scoránaigh taispeáint an phasfhocail",
-  "login": "Logáil isteach"
+  "login": "Logáil isteach",
+  "emailLink": "Seol nasc sínithe isteach chugam",
+  "emailLinkSent": "Má tá seoladh ríomhphoist dearbhaithe ag {username}, tá nasc sínithe isteach ar an mbealach. Oscail é sa bhrabhsálaí seo.",
+  "emailLinkFailed": "Níorbh fhéidir an nasc a iarraidh. Bain triail eile as."
 }

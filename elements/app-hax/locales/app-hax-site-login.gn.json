@@ -13,5 +13,8 @@
   "enterYourPassword": "Ehai nde ñe'ẽñemi",
   "password": "Ñe'ẽñemi",
   "togglePasswordDisplay": "Ehechauka/emokañy ñe'ẽñemi",
-  "login": "Eike"
+  "login": "Eike",
+  "emailLink": "Emondo chéve joaju jeikerã",
+  "emailLinkSent": "{username} oguerekóramo correo moañetepyre, joaju jeikerã oúma. Embojuruja ko kundahárape.",
+  "emailLinkFailed": "Ndaikatúi ojejerure joaju. Eha'ã jey."
 }

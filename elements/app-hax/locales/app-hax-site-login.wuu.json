@@ -13,5 +13,8 @@
   "enterYourPassword": "输入侬个密码",
   "password": "密码",
   "togglePasswordDisplay": "切换密码显示",
-  "login": "登录"
+  "login": "登录",
+  "emailLink": "拿登录链接发到我邮箱",
+  "emailLinkSent": "假使 {username} 有确认过个邮箱地址，登录链接已经勒路浪。请勒迭个浏览器里打开。",
+  "emailLinkFailed": "呒没办法请求链接，请再试一趟。"
 }

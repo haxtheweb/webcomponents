@@ -13,5 +13,8 @@
   "enterYourPassword": "Inserisci la tua password",
   "password": "Password",
   "togglePasswordDisplay": "Mostra/nascondi password",
-  "login": "Accedi"
+  "login": "Accedi",
+  "emailLink": "Inviami un link di accesso",
+  "emailLinkSent": "Se {username} ha un indirizzo email confermato, un link di accesso è in arrivo. Aprilo in questo browser.",
+  "emailLinkFailed": "Non è stato possibile richiedere il link. Riprova."
 }

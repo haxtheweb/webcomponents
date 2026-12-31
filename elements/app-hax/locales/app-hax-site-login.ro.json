@@ -13,5 +13,8 @@
   "enterYourPassword": "Introdu parola",
   "password": "Parolă",
   "togglePasswordDisplay": "Comută afișarea parolei",
-  "login": "Autentificare"
+  "login": "Autentificare",
+  "emailLink": "Trimite-mi un link de conectare",
+  "emailLinkSent": "Dacă {username} are o adresă de e-mail confirmată, un link de conectare este pe drum. Deschide-l în acest browser.",
+  "emailLinkFailed": "Linkul nu a putut fi cerut. Încearcă din nou."
 }

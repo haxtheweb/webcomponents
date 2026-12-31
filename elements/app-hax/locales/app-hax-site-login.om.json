@@ -13,5 +13,8 @@
   "enterYourPassword": "Jecha icciitii kee galchi",
   "password": "Jecha icciitii",
   "togglePasswordDisplay": "Agarsiisa jecha icciitii jijjiiri",
-  "login": "Seeni"
+  "login": "Seeni",
+  "emailLink": "Geessituu seensaa imeeliin naa ergi",
+  "emailLinkSent": "{username} teessoo imeelii mirkanaa'e yoo qabaate, geessituun seensaa karaa irra jira. Sakattaa kana keessatti banaa.",
+  "emailLinkFailed": "Geessituu gaafachuun hin danda'amne. Irra deebi'aa yaalaa."
 }

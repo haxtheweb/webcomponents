@@ -13,5 +13,8 @@
   "enterYourPassword": "Ilagay ang iyong password",
   "password": "Password",
   "togglePasswordDisplay": "I-toggle ang pagpapakita ng password",
-  "login": "Mag-login"
+  "login": "Mag-login",
+  "emailLink": "I-email sa akin ang link sa pag-sign in",
+  "emailLinkSent": "Kung may nakumpirmang email address si {username}, parating na ang link sa pag-sign in. Buksan ito sa browser na ito.",
+  "emailLinkFailed": "Hindi mahiling ang link. Subukang muli."
 }

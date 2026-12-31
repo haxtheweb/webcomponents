@@ -13,5 +13,8 @@
   "enterYourPassword": "Fier jo wachtwurd yn",
   "password": "Wachtwurd",
   "togglePasswordDisplay": "Wachtwurd toane/ferbergje",
-  "login": "Oanmelde"
+  "login": "Oanmelde",
+  "emailLink": "E-mail my in oanmeldkeppeling",
+  "emailLinkSent": "As {username} in befêstige e-mailadres hat, is der in oanmeldkeppeling ûnderweis. Iepenje dy yn dizze browser.",
+  "emailLinkFailed": "De keppeling koe net oanfrege wurde. Besykje it nochris."
 }

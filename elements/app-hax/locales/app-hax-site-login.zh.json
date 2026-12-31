@@ -13,5 +13,8 @@
   "enterYourPassword": "输入你的密码",
   "password": "密码",
   "togglePasswordDisplay": "切换密码显示",
-  "login": "登录"
+  "login": "登录",
+  "emailLink": "通过电子邮件发送登录链接",
+  "emailLinkSent": "如果 {username} 有已确认的电子邮件地址，登录链接正在发送。请在此浏览器中打开。",
+  "emailLinkFailed": "无法请求链接。请重试。"
 }

@@ -13,5 +13,8 @@
   "enterYourPassword": "הזינו את הסיסמה שלכם",
   "password": "סיסמה",
   "togglePasswordDisplay": "הצגה/הסתרה של הסיסמה",
-  "login": "התחברות"
+  "login": "התחברות",
+  "emailLink": "שלחו לי קישור כניסה באימייל",
+  "emailLinkSent": "אם ל-{username} יש כתובת אימייל מאושרת, קישור כניסה בדרך. יש לפתוח אותו בדפדפן הזה.",
+  "emailLinkFailed": "לא ניתן היה לבקש את הקישור. נסה שוב."
 }

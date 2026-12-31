@@ -13,5 +13,8 @@
   "enterYourPassword": "Introduce o teu contrasinal",
   "password": "Contrasinal",
   "togglePasswordDisplay": "Mostrar/ocultar o contrasinal",
-  "login": "Iniciar sesión"
+  "login": "Iniciar sesión",
+  "emailLink": "Envíame unha ligazón para entrar",
+  "emailLinkSent": "Se {username} ten un enderezo de correo confirmado, a ligazón para entrar vai de camiño. Ábrea neste navegador.",
+  "emailLinkFailed": "Non se puido pedir a ligazón. Téntao de novo."
 }

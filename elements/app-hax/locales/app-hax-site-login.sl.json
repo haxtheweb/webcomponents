@@ -13,5 +13,8 @@
   "enterYourPassword": "Vnesite svoje geslo",
   "password": "Geslo",
   "togglePasswordDisplay": "Preklopi prikaz gesla",
-  "login": "Prijava"
+  "login": "Prijava",
+  "emailLink": "Pošlji mi povezavo za prijavo",
+  "emailLinkSent": "Če ima {username} potrjen e-poštni naslov, je povezava za prijavo na poti. Odprite jo v tem brskalniku.",
+  "emailLinkFailed": "Povezave ni bilo mogoče zahtevati. Poskusite znova."
 }

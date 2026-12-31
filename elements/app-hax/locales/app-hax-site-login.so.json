@@ -13,5 +13,8 @@
   "enterYourPassword": "Geli furahaaga sirta ah",
   "password": "Furaha sirta ah",
   "togglePasswordDisplay": "Beddel muujinta furaha sirta ah",
-  "login": "Gal"
+  "login": "Gal",
+  "emailLink": "Ii soo dir xiriirka gelitaanka",
+  "emailLinkSent": "Haddii {username} uu leeyahay cinwaan iimayl oo la xaqiijiyay, xiriirka gelitaanku wuu soo socdaa. Ku fur biraawsarkan.",
+  "emailLinkFailed": "Xiriirka lama codsan karin. Isku day mar kale."
 }

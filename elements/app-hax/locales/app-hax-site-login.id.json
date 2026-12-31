@@ -13,5 +13,8 @@
   "enterYourPassword": "Masukkan kata sandi Anda",
   "password": "Kata sandi",
   "togglePasswordDisplay": "Tampilkan/sembunyikan kata sandi",
-  "login": "Masuk"
+  "login": "Masuk",
+  "emailLink": "Kirim tautan masuk ke email saya",
+  "emailLinkSent": "Jika {username} memiliki alamat email yang sudah dikonfirmasi, tautan masuk sedang dikirim. Buka di browser ini.",
+  "emailLinkFailed": "Tautan tidak dapat diminta. Coba lagi."
 }

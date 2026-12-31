@@ -13,5 +13,8 @@
   "enterYourPassword": "Daħħal il-password tiegħek",
   "password": "Password",
   "togglePasswordDisplay": "Aqleb il-wiri tal-password",
-  "login": "Idħol"
+  "login": "Idħol",
+  "emailLink": "Ibgħatli link tad-dħul",
+  "emailLinkSent": "Jekk {username} għandu indirizz tal-email ikkonfermat, link tad-dħul tinsab fi triqitha. Iftaħha f'dan il-browser.",
+  "emailLinkFailed": "Il-link ma setgħetx tintalab. Erġa' pprova."
 }

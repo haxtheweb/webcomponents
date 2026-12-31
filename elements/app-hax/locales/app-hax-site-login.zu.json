@@ -13,5 +13,8 @@
   "enterYourPassword": "Faka iphasiwedi yakho",
   "password": "Iphasiwedi",
   "togglePasswordDisplay": "Shintsha ukubonakala kwephasiwedi",
-  "login": "Ngena"
+  "login": "Ngena",
+  "emailLink": "Ngithumelele isixhumanisi sokungena",
+  "emailLinkSent": "Uma u-{username} enekheli le-imeyili eliqinisekisiwe, isixhumanisi sokungena sisendleleni. Sivule kule bhrawuza.",
+  "emailLinkFailed": "Isixhumanisi asikwazanga ukucelwa. Zama futhi."
 }

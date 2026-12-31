@@ -13,5 +13,8 @@
   "enterYourPassword": "Ievadiet savu paroli",
   "password": "Parole",
   "togglePasswordDisplay": "Pārslēgt paroles rādīšanu",
-  "login": "Pieteikties"
+  "login": "Pieteikties",
+  "emailLink": "Atsūtīt man pierakstīšanās saiti",
+  "emailLinkSent": "Ja lietotājam {username} ir apstiprināta e-pasta adrese, pierakstīšanās saite ir ceļā. Atveriet to šajā pārlūkā.",
+  "emailLinkFailed": "Saiti neizdevās pieprasīt. Mēģiniet vēlreiz."
 }

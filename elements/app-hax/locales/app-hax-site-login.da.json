@@ -13,5 +13,8 @@
   "enterYourPassword": "Indtast din adgangskode",
   "password": "Adgangskode",
   "togglePasswordDisplay": "Vis/skjul adgangskode",
-  "login": "Log ind"
+  "login": "Log ind",
+  "emailLink": "Send mig et login-link",
+  "emailLinkSent": "Hvis {username} har en bekræftet e-mailadresse, er et login-link på vej. Åbn det i denne browser.",
+  "emailLinkFailed": "Der kunne ikke bedes om linket. Prøv igen."
 }

@@ -13,5 +13,8 @@
   "enterYourPassword": "Parolingizni kiriting",
   "password": "Parol",
   "togglePasswordDisplay": "Parolni koʻrsatish/yashirish",
-  "login": "Kirish"
+  "login": "Kirish",
+  "emailLink": "Menga kirish havolasini yuborish",
+  "emailLinkSent": "{username} foydalanuvchisining tasdiqlangan pochta manzili bo'lsa, kirish havolasi yo'lda. Uni shu brauzerda oching.",
+  "emailLinkFailed": "Havolani so'rab bo'lmadi. Qayta urinib ko'ring."
 }

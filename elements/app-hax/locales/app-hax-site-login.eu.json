@@ -13,5 +13,8 @@
   "enterYourPassword": "Idatzi zure pasahitza",
   "password": "Pasahitza",
   "togglePasswordDisplay": "Erakutsi/ezkutatu pasahitza",
-  "login": "Hasi saioa"
+  "login": "Hasi saioa",
+  "emailLink": "Bidali sartzeko esteka bat",
+  "emailLinkSent": "{username} erabiltzaileak helbide elektroniko berretsia badu, sartzeko esteka bidean da. Ireki nabigatzaile honetan.",
+  "emailLinkFailed": "Ezin izan da esteka eskatu. Saiatu berriro."
 }

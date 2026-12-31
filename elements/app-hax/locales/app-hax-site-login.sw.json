@@ -13,5 +13,8 @@
   "enterYourPassword": "Ingiza nenosiri lako",
   "password": "Nenosiri",
   "togglePasswordDisplay": "Onyesha/ficha nenosiri",
-  "login": "Ingia"
+  "login": "Ingia",
+  "emailLink": "Nitumie kiungo cha kuingia",
+  "emailLinkSent": "Ikiwa {username} ana anwani ya barua pepe iliyothibitishwa, kiungo cha kuingia kiko njiani. Kifungue kwenye kivinjari hiki.",
+  "emailLinkFailed": "Kiungo hakikuweza kuombwa. Jaribu tena."
 }

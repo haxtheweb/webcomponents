@@ -13,5 +13,8 @@
   "enterYourPassword": "Şîfreya xwe binivîse",
   "password": "Şîfre",
   "togglePasswordDisplay": "Nîşandana şîfreyê veguherîne",
-  "login": "Têkeve"
+  "login": "Têkeve",
+  "emailLink": "Girêdana têketinê ji min re bişîne",
+  "emailLinkSent": "Ger navnîşana e-nameyê ya piştrastkirî ya {username} hebe, girêdana têketinê di rê de ye. Wê di vê gerokê de veke.",
+  "emailLinkFailed": "Girêdan nehat xwestin. Dîsa biceribîne."
 }

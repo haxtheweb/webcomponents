@@ -13,5 +13,8 @@
   "enterYourPassword": "Fut fjalëkalimin tënd",
   "password": "Fjalëkalimi",
   "togglePasswordDisplay": "Shfaq/fshih fjalëkalimin",
-  "login": "Hyr"
+  "login": "Hyr",
+  "emailLink": "Më dërgo një lidhje hyrjeje",
+  "emailLinkSent": "Nëse {username} ka një adresë email-i të konfirmuar, një lidhje hyrjeje është rrugës. Hapeni në këtë shfletues.",
+  "emailLinkFailed": "Lidhja nuk mund të kërkohej. Provoni përsëri."
 }

@@ -13,5 +13,8 @@
   "enterYourPassword": "Kirjoita salasanasi",
   "password": "Salasana",
   "togglePasswordDisplay": "Näytä/piilota salasana",
-  "login": "Kirjaudu"
+  "login": "Kirjaudu",
+  "emailLink": "Lähetä minulle kirjautumislinkki",
+  "emailLinkSent": "Jos käyttäjällä {username} on vahvistettu sähköpostiosoite, kirjautumislinkki on matkalla. Avaa se tässä selaimessa.",
+  "emailLinkFailed": "Linkkiä ei voitu pyytää. Yritä uudelleen."
 }

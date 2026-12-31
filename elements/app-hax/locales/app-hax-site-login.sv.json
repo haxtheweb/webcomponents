@@ -13,5 +13,8 @@
   "enterYourPassword": "Ange ditt lösenord",
   "password": "Lösenord",
   "togglePasswordDisplay": "Visa/dölj lösenord",
-  "login": "Logga in"
+  "login": "Logga in",
+  "emailLink": "Mejla mig en inloggningslänk",
+  "emailLinkSent": "Om {username} har en bekräftad e-postadress är en inloggningslänk på väg. Öppna den i den här webbläsaren.",
+  "emailLinkFailed": "Det gick inte att be om länken. Försök igen."
 }

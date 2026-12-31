@@ -13,5 +13,8 @@
   "enterYourPassword": "Şifrənizi daxil edin",
   "password": "Şifrə",
   "togglePasswordDisplay": "Şifrəni göstər/gizlət",
-  "login": "Daxil ol"
+  "login": "Daxil ol",
+  "emailLink": "Mənə giriş keçidi göndər",
+  "emailLinkSent": "{username} üçün təsdiqlənmiş e-poçt ünvanı varsa, giriş keçidi yoldadır. Onu bu brauzerdə açın.",
+  "emailLinkFailed": "Keçid istənilə bilmədi. Yenidən cəhd edin."
 }

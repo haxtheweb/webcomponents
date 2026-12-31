@@ -13,5 +13,8 @@
   "enterYourPassword": "Parolyňyzy giriziň",
   "password": "Parol",
   "togglePasswordDisplay": "Paroly görkez/gizle",
-  "login": "Giriş"
+  "login": "Giriş",
+  "emailLink": "Maňa giriş baglanyşygyny iber",
+  "emailLinkSent": "{username} ulanyjynyň tassyklanan e-poçta salgysy bar bolsa, giriş baglanyşygy ýolda. Ony şu brauzerde açyň.",
+  "emailLinkFailed": "Baglanyşygy sorap bolmady. Täzeden synanyşyň."
 }

@@ -13,5 +13,8 @@
   "enterYourPassword": "Lowetsani mawu anu achinsinsi",
   "password": "Mawu achinsinsi",
   "togglePasswordDisplay": "Onetsani kapena bisani mawu achinsinsi",
-  "login": "Lowani"
+  "login": "Lowani",
+  "emailLink": "Nditumizireni ulalo wolowera",
+  "emailLinkSent": "Ngati {username} ali ndi adiresi ya imelo yotsimikizika, ulalo wolowera uli m'njira. Tsegulani mu msakatuli uno.",
+  "emailLinkFailed": "Ulalo sunathe kupemphedwa. Yesaninso."
 }

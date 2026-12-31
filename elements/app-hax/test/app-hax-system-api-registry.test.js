@@ -9,6 +9,7 @@ const {
   waitForAppHAXSystemApiRegistryReady,
   registerAppHAXPluginOperations,
   fetchAppHAXSystemOperation,
+  fetchAppHAXAccount,
   reauthenticateAppHAXSession,
 } = await import("../lib/v2/app-hax-system-api-registry.js");
 const { MicroFrontendRegistry } =
@@ -425,6 +426,23 @@ describe("app-hax-system-api-registry", () => {
       });
       return MicroFrontendRegistry.authProvider;
     }
+
+    it("account requests say which language the screen is in", async () => {
+      await bootstrappedProvider();
+      const root = globalThis.document.documentElement;
+      const before = root.getAttribute("lang");
+      const seen = [];
+      globalThis.fetch = async (url, options) => {
+        seen.push(options.headers["Accept-Language"]);
+        return { status: 202, headers: new Headers(), json: async () => ({}) };
+      };
+      root.setAttribute("lang", "pt-BR");
+      await fetchAppHAXAccount("POST", "session/magic-link/request", {});
+      root.removeAttribute("lang");
+      await fetchAppHAXAccount("POST", "session/magic-link/request", {});
+      if (before !== null) root.setAttribute("lang", before);
+      expect(seen).to.deep.equal(["pt-BR", undefined]);
+    });
 
     it("passes non-system operations through untouched", async () => {
       const provider = await bootstrappedProvider();

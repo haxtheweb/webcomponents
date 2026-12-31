@@ -13,5 +13,8 @@
   "enterYourPassword": "Wpisz hasło",
   "password": "Hasło",
   "togglePasswordDisplay": "Przełącz widoczność hasła",
-  "login": "Zaloguj"
+  "login": "Zaloguj",
+  "emailLink": "Wyślij mi link do logowania",
+  "emailLinkSent": "Jeśli {username} ma potwierdzony adres e-mail, link do logowania jest już w drodze. Otwórz go w tej przeglądarce.",
+  "emailLinkFailed": "Nie udało się poprosić o link. Spróbuj ponownie."
 }
