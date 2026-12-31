@@ -221,6 +221,9 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
           color: var(--hax-ui-text);
           background: var(--hax-ui-surface);
         }
+        .controls simple-icon-button-lite::part(button) {
+          font-family: inherit;
+        }
         .note {
           margin: var(--hax-ui-gap-md) 0 var(--hax-ui-gap-lg);
         }
