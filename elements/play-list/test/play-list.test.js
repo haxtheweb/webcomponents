@@ -2,6 +2,7 @@ import { fixture, expect, html } from "@open-wc/testing";
 import { PlayList } from "../play-list.js";
 import "../play-list.js";
 import "../lib/play-list-slide.js";
+import "@haxtheweb/d-d-d/lib/ddd-hero.js";
 
 describe("play-list test", () => {
   let element;
@@ -1157,5 +1158,39 @@ describe("play-list full screen", () => {
     expect(button.hasAttribute("toggled")).to.be.true;
     button.click();
     expect(exits).to.equal(1);
+  });
+});
+
+describe("play-list hero slides", () => {
+  it("fill the slide, with or without full-width", async () => {
+    const wrap = await fixture(
+      html`<div style="width: 900px">
+        <play-list navigation pagination>
+          <ddd-hero heading="Short"><p>Words</p></ddd-hero>
+          <ddd-hero heading="Wide" full-width><p>Words</p></ddd-hero>
+        </play-list>
+      </div>`,
+    );
+    const list = wrap.querySelector("play-list");
+    await list.mirrorLightDomToItems();
+    await list.updateComplete;
+    const slides = [...list.shadowRoot.querySelectorAll("play-list-slide")];
+    expect(slides.length).to.equal(2);
+    for (const slide of slides) {
+      const hero = slide.querySelector("ddd-hero");
+      await hero.updateComplete;
+      const style = getComputedStyle(slide);
+      const room =
+        slide.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      const box = hero.getBoundingClientRect();
+      expect(room).to.be.above(800);
+      expect(box.width).to.be.closeTo(room, 1);
+      expect(box.left - slide.getBoundingClientRect().left).to.be.closeTo(
+        parseFloat(style.paddingLeft),
+        1,
+      );
+    }
   });
 });

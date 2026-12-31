@@ -42,6 +42,7 @@
  *   --ddd-table-font-size, --ddd-table-divider (row dividers and borders),
  *   --ddd-table-header-background, --ddd-table-header-color,
  *   --ddd-table-header-link-color (links in header cells),
+ *   --ddd-table-link-color (links in every other cell and the caption),
  *   --ddd-table-row-header-color, --ddd-table-stripe-background,
  *   --ddd-table-caption-color, --ddd-table-cell-padding-block,
  *   --ddd-table-cell-padding-inline, --ddd-table-cell-padding-block-condensed,
@@ -131,6 +132,53 @@ export const DDDTableStyles = css`
           var(--ddd-theme-default-slateGray)
         )
       );
+  }
+  /* links in the other cells: the page's DDD link color does not reach into
+     a shadow root, so they kept the browser's own blue. A table given its
+     own text color passes it to its links, like the header does. No
+     specificity, so an element's own link style wins. */
+  :where(.ddd-table a:any-link) {
+    color: var(
+      --ddd-table-link-color,
+      var(
+        --ddd-table-color,
+        light-dark(
+          var(--ddd-theme-default-link),
+          var(--ddd-theme-default-linkLight)
+        )
+      )
+    );
+  }
+  /* a striped row is lighter than the dark page, so its links are too: a
+     bridge's dark link color can sit right at 4.5:1 on the page (Primer's
+     came to 4.04:1 on a stripe) */
+  :where(
+    .ddd-table:is(.striped, [striped]) tbody tr:nth-child(even) a:any-link,
+    .ddd-table:is(.column-striped, [column-striped])
+      :is(tbody, tfoot)
+      tr
+      > :nth-child(even)
+      a:any-link
+  ) {
+    color: var(
+      --ddd-table-link-color,
+      var(
+        --ddd-table-color,
+        light-dark(
+          var(--ddd-theme-default-link),
+          color-mix(
+            in srgb,
+            var(--ddd-theme-default-linkLight) 80%,
+            var(--ddd-theme-default-white)
+          )
+        )
+      )
+    );
+  }
+  /* underlined: DDD's dark link color is close to the text's, and its reset
+     takes the underline off */
+  :where(.ddd-table) a:any-link {
+    text-decoration: underline;
   }
   /* links in header cells: a shadow root does not get the page's DDD link
      color, so they kept the browser's own (3.69:1 on the dark header).

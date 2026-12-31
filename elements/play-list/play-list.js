@@ -332,6 +332,13 @@ class PlayList extends I18NMixin(DDD) {
           justify-content: center;
           min-height: 0;
         }
+        /* a hero fills the slide. The slide centers what it holds, and a hero
+           has no width of its own, so it was as narrow as its words. A
+           full-width one spans the slide, not the page behind it */
+        .carousel-item > ddd-hero {
+          width: 100%;
+          margin: var(--ddd-spacing-0);
+        }
         .carousel-nav {
           display: inline-flex;
           align-items: center;
