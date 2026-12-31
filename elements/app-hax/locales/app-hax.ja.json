@@ -42,9 +42,8 @@
   "statusPanel": "ステータス",
   "skeletonsPanel": "キット",
   "themesPanel": "テーマ",
-  "integrationsPanel": "連携",
   "configurationPanel": "構成",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "メール",
   "unlockHiddenFeatures": "隠し機能を解除",
   "showTerribleThemes": "ひどいテーマを表示",
   "showHiddenTemplates": "非表示のキットを表示",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": "。入力ミスか、サイトがアーカイブされている可能性があります。あなたのサイトは下にあります。",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "サイトのアドレスを変更…",
-  "changeASiteAddressName": "サイトのアドレスを変更"
+  "changeASiteAddressName": "サイトのアドレスを変更",
+  "integrationsPanel": "連携",
+  "customCodePanel": "JS/CSS"
 }

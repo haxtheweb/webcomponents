@@ -42,9 +42,8 @@
   "statusPanel": "Статус",
   "skeletonsPanel": "Наборы",
   "themesPanel": "Темы",
-  "integrationsPanel": "Интеграции",
   "configurationPanel": "Конфигурация",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "Эл. почта",
   "unlockHiddenFeatures": "Открыть скрытые функции",
   "showTerribleThemes": "Показать ужасные темы",
   "showHiddenTemplates": "Показать скрытые наборы",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". Возможно, адрес набран с ошибкой или сайт в архиве. Ваши сайты ниже.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "Изменить адрес сайта…",
-  "changeASiteAddressName": "Изменить адрес сайта"
+  "changeASiteAddressName": "Изменить адрес сайта",
+  "integrationsPanel": "Интеграции",
+  "customCodePanel": "JS/CSS"
 }

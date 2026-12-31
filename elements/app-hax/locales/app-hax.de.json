@@ -42,9 +42,8 @@
   "statusPanel": "Status",
   "skeletonsPanel": "Kits",
   "themesPanel": "Themes",
-  "integrationsPanel": "Integrationen",
   "configurationPanel": "Konfiguration",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "E-Mail",
   "unlockHiddenFeatures": "Versteckte Funktionen freischalten",
   "showTerribleThemes": "Schreckliche Themes anzeigen",
   "showHiddenTemplates": "Versteckte Kits anzeigen",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". Möglicherweise ist die Adresse falsch geschrieben oder die Website wurde archiviert. Deine Websites findest du unten.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "Adresse einer Website ändern…",
-  "changeASiteAddressName": "Adresse einer Website ändern"
+  "changeASiteAddressName": "Adresse einer Website ändern",
+  "integrationsPanel": "Integrationen",
+  "customCodePanel": "JS/CSS"
 }

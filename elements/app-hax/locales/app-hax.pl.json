@@ -42,9 +42,8 @@
   "statusPanel": "Stan",
   "skeletonsPanel": "Zestawy",
   "themesPanel": "Motywy",
-  "integrationsPanel": "Integracje",
   "configurationPanel": "Konfiguracja",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "E-mail",
   "unlockHiddenFeatures": "Odblokuj ukryte funkcje",
   "showTerribleThemes": "Pokaż okropne motywy",
   "showHiddenTemplates": "Pokaż ukryte zestawy",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". Adres mógł zostać błędnie wpisany lub witryna jest zarchiwizowana. Twoje witryny znajdziesz poniżej.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "Zmień adres witryny…",
-  "changeASiteAddressName": "Zmień adres witryny"
+  "changeASiteAddressName": "Zmień adres witryny",
+  "integrationsPanel": "Integracje",
+  "customCodePanel": "JS/CSS"
 }

@@ -42,9 +42,8 @@
   "statusPanel": "상태",
   "skeletonsPanel": "키트",
   "themesPanel": "테마",
-  "integrationsPanel": "통합",
   "configurationPanel": "구성",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "이메일",
   "unlockHiddenFeatures": "숨겨진 기능 잠금 해제",
   "showTerribleThemes": "끔찍한 테마 보기",
   "showHiddenTemplates": "숨겨진 키트 표시",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". 잘못 입력했거나 사이트가 보관되었을 수 있습니다. 내 사이트는 아래에 있습니다.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "사이트 주소 변경…",
-  "changeASiteAddressName": "사이트 주소 변경"
+  "changeASiteAddressName": "사이트 주소 변경",
+  "integrationsPanel": "통합",
+  "customCodePanel": "JS/CSS"
 }

@@ -42,9 +42,8 @@
   "statusPanel": "Status",
   "skeletonsPanel": "Kits",
   "themesPanel": "Thema's",
-  "integrationsPanel": "Integraties",
   "configurationPanel": "Configuratie",
-  "customCodePanel": "JS/CSS",
+  "mailPanel": "E-mail",
   "unlockHiddenFeatures": "Verborgen functies ontgrendelen",
   "showTerribleThemes": "Vreselijke thema's tonen",
   "showHiddenTemplates": "Verborgen kits tonen",
@@ -190,5 +189,7 @@
   "nothingAtAddressAfter": ". Misschien is het verkeerd getypt, of is de site gearchiveerd. Je sites staan hieronder.",
   "haxFutureTraveler": "HAX Future Traveler",
   "changeASiteAddress": "Adres van een site wijzigen…",
-  "changeASiteAddressName": "Adres van een site wijzigen"
+  "changeASiteAddressName": "Adres van een site wijzigen",
+  "integrationsPanel": "Integraties",
+  "customCodePanel": "JS/CSS"
 }

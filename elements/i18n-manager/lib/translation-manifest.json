@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "elementsScanned": 279,
+    "elementsScanned": 272,
     "elementsWithTranslations": 196,
-    "translationFilesFound": 57865,
+    "translationFilesFound": 57899,
     "languagesSupported": [
       "af",
       "am",
@@ -327,7 +327,27 @@
       "zh",
       "zu"
     ],
-    ["en"]
+    ["en"],
+    [
+      "ar",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pl",
+      "pt",
+      "ru",
+      "tr",
+      "uk",
+      "vi",
+      "zh"
+    ]
   ],
   "manifest": {
     "a.haxProperties": 0,
@@ -579,7 +599,7 @@
     "haxcms-plugin-multi-select": 2,
     "haxcms-plugin-webmcp": 1,
     "haxcms-seo-admin-dialog": 1,
-    "haxcms-sign-in-settings": 2,
+    "haxcms-sign-in-settings": 3,
     "haxcms-site-admin": 1,
     "haxcms-site-audits": 1,
     "haxcms-site-dashboard": 1,
@@ -593,7 +613,7 @@
     "haxcms-site-settings-dashboard": 1,
     "haxcms-slide-theme": 1,
     "haxcms-system-extend": 1,
-    "haxcms-system-mail": 2,
+    "haxcms-system-mail": 3,
     "haxcms-system-plugin-page": 1,
     "haxcms-system-settings": 1,
     "haxcms-theme-browser": 1,
