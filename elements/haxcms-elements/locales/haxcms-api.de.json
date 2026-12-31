@@ -26,6 +26,8 @@
   "EMAIL_INVALID": "Das ist keine E-Mail-Adresse.",
   "EMAIL_LIST_INVALID": "{address} ist keine E-Mail-Adresse.",
   "EMAIL_LIST_TOO_LONG": "Verwenden Sie höchstens {max} E-Mail-Adressen.",
+  "SCHEDULE_BUSY": "Eine andere geplante Aufgabe läuft gerade. Versuchen Sie es in einer Minute noch einmal.",
+  "SCHEDULE_NOT_FOUND": "Diese geplante Aufgabe wurde nicht gefunden.",
   "MAIL_LIMIT": "Es wurden zu viele Nachrichten gesendet. Versuchen Sie es in 15 Minuten noch einmal.",
   "MAIL_AUTH": "Der Mailserver hat den Benutzernamen oder das Passwort abgelehnt.",
   "MAIL_TLS": "Der Mailserver war über eine sichere Verbindung nicht erreichbar. Prüfen Sie Port und Sicherheit.",

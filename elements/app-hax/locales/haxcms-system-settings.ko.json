@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "이 서버의 HAXCMS_PAGE_CACHE 설정 때문에 여기 설정과 관계없이 페이지 캐시가 꺼져 있습니다.",
   "mailPanel": "이메일",
   "mailPanelDescription": "HAX가 이메일을 보낼 때 사용하는 서버",
+  "schedulesPanel": "예약된 작업",
+  "schedulesPanelDescription": "HAX와 플러그인이 정해진 시간에 하는 일",
   "runtimeAndUpdateStatus": "런타임 및 업데이트 상태",
   "availableStarterStructures": "사용 가능한 키트",
   "availableThemes": "사용 가능한 테마",

@@ -160,6 +160,12 @@ const SYSTEM_SETTINGS_PANELS = {
     icon: "hax:admin-mail",
     route: "email",
   },
+  schedules: {
+    label: "Scheduled jobs",
+    tKey: "schedulesPanel",
+    icon: "hax:admin-history",
+    route: "scheduled-jobs",
+  },
 };
 
 // "dashboard" was the launcher; old links to it now open Status
@@ -178,6 +184,8 @@ const SYSTEM_SETTINGS_ROUTE_ALIASES = {
   configuration: "configuration",
   mail: "mail",
   email: "mail",
+  schedules: "schedules",
+  "scheduled-jobs": "schedules",
   // CSS and JS are written per site, with the custom-code plugin
   "custom-code": "plugins",
   "js-css": "plugins",
@@ -642,6 +650,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       themesPanel: "Themes",
       configurationPanel: "Configuration",
       mailPanel: "Email",
+      schedulesPanel: "Scheduled jobs",
       unlockHiddenFeatures: "Unlock hidden features",
       showTerribleThemes: "Show terrible themes",
       showHiddenTemplates: "Show hidden Kits",

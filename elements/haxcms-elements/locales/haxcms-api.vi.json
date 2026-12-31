@@ -26,6 +26,8 @@
   "EMAIL_INVALID": "Đó không phải là địa chỉ email.",
   "EMAIL_LIST_INVALID": "{address} không phải là địa chỉ email.",
   "EMAIL_LIST_TOO_LONG": "Dùng tối đa {max} địa chỉ email.",
+  "SCHEDULE_BUSY": "Một tác vụ theo lịch khác đang chạy. Hãy thử lại sau một phút.",
+  "SCHEDULE_NOT_FOUND": "Không tìm thấy tác vụ theo lịch đó.",
   "MAIL_LIMIT": "Đã gửi quá nhiều thư. Hãy thử lại sau 15 phút.",
   "MAIL_AUTH": "Máy chủ email từ chối tên người dùng hoặc mật khẩu.",
   "MAIL_TLS": "Không thể kết nối an toàn với máy chủ email. Hãy kiểm tra cổng và bảo mật.",

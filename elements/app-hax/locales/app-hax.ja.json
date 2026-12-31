@@ -44,6 +44,7 @@
   "themesPanel": "テーマ",
   "configurationPanel": "構成",
   "mailPanel": "メール",
+  "schedulesPanel": "スケジュールされたジョブ",
   "unlockHiddenFeatures": "隠し機能を解除",
   "showTerribleThemes": "ひどいテーマを表示",
   "showHiddenTemplates": "非表示のキットを表示",

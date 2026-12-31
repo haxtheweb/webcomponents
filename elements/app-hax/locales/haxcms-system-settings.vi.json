@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "Cài đặt HAXCMS_PAGE_CACHE của máy chủ này giữ bộ nhớ đệm trang ở trạng thái tắt, bất kể cài đặt ở đây.",
   "mailPanel": "Email",
   "mailPanelDescription": "Máy chủ mà HAX dùng để gửi email",
+  "schedulesPanel": "Tác vụ theo lịch",
+  "schedulesPanelDescription": "Những việc HAX và các plugin làm theo lịch",
   "runtimeAndUpdateStatus": "Môi trường chạy và trạng thái cập nhật",
   "availableStarterStructures": "Bộ mẫu có sẵn",
   "availableThemes": "Các giao diện có sẵn",

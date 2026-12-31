@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "El ajuste HAXCMS_PAGE_CACHE de este servidor mantiene la caché de páginas desactivada, independientemente de lo que se configure aquí.",
   "mailPanel": "Correo electrónico",
   "mailPanelDescription": "El servidor con el que HAX envía correo",
+  "schedulesPanel": "Tareas programadas",
+  "schedulesPanelDescription": "Lo que HAX y sus complementos hacen de forma programada",
   "runtimeAndUpdateStatus": "Estado del entorno de ejecución y de las actualizaciones",
   "availableStarterStructures": "Kits disponibles",
   "availableThemes": "Temas disponibles",

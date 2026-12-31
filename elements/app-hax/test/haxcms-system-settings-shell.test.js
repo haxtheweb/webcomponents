@@ -48,7 +48,12 @@ describe("haxcms-system-settings HAX UI shell", () => {
       "blocks",
       "suppliers",
     ]);
-    expect(keys("advanced")).to.deep.equal(["media", "configuration", "mail"]);
+    expect(keys("advanced")).to.deep.equal([
+      "media",
+      "configuration",
+      "mail",
+      "schedules",
+    ]);
   });
 
   it("every panel has its own address in app-hax", async () => {

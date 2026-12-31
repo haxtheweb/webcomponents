@@ -26,6 +26,8 @@
   "EMAIL_INVALID": "Itu bukan alamat email.",
   "EMAIL_LIST_INVALID": "{address} bukan alamat email.",
   "EMAIL_LIST_TOO_LONG": "Gunakan paling banyak {max} alamat email.",
+  "SCHEDULE_BUSY": "Tugas terjadwal lain sedang berjalan. Coba lagi dalam satu menit.",
+  "SCHEDULE_NOT_FOUND": "Tugas terjadwal itu tidak ditemukan.",
   "MAIL_LIMIT": "Terlalu banyak pesan dikirim. Coba lagi dalam 15 menit.",
   "MAIL_AUTH": "Server email menolak nama pengguna atau kata sandi.",
   "MAIL_TLS": "Server email tidak dapat dihubungi melalui koneksi aman. Periksa port dan keamanan.",

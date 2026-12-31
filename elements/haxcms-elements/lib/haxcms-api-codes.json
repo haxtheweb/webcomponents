@@ -1,6 +1,6 @@
 {
   "$comment": "Shared HAXcms API message codes. Both backends add `code` and `params` next to the English `message` they already send; front ends and the CLI translate by code using locales/haxcms-api.<lang>.json and fall back to the English message. Source of truth: @haxtheweb/haxcms-elements/lib/haxcms-api-codes.json. Each `match` is a regular expression for the whole message, case-insensitive; named groups become params. Entries are tried in order. Messages on successful (2xx) responses only get a code when the entry has kind \"info\".",
-  "version": 7,
+  "version": 8,
   "codes": [
     {
       "code": "AUTH_RATE_LIMITED",
@@ -160,6 +160,16 @@
       "code": "EMAIL_LIST_TOO_LONG",
       "en": "Use at most {max} email addresses.",
       "match": ["use at most (?<max>\\d+) email addresses"]
+    },
+    {
+      "code": "SCHEDULE_BUSY",
+      "en": "Another scheduled job is running. Try again in a minute.",
+      "match": ["another scheduled job is running\\. try again in a minute"]
+    },
+    {
+      "code": "SCHEDULE_NOT_FOUND",
+      "en": "That scheduled job was not found.",
+      "match": ["scheduled job not found"]
     },
     {
       "code": "MAIL_LIMIT",

@@ -26,6 +26,8 @@
   "EMAIL_INVALID": "Dat is geen e-mailadres.",
   "EMAIL_LIST_INVALID": "{address} is geen e-mailadres.",
   "EMAIL_LIST_TOO_LONG": "Gebruik hoogstens {max} e-mailadressen.",
+  "SCHEDULE_BUSY": "Er loopt al een andere geplande taak. Probeer het over een minuut opnieuw.",
+  "SCHEDULE_NOT_FOUND": "Die geplande taak is niet gevonden.",
   "MAIL_LIMIT": "Er zijn te veel berichten verstuurd. Probeer het over 15 minuten opnieuw.",
   "MAIL_AUTH": "De mailserver weigerde de gebruikersnaam of het wachtwoord.",
   "MAIL_TLS": "De mailserver was niet bereikbaar via een beveiligde verbinding. Controleer de poort en de beveiliging.",

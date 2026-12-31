@@ -18,6 +18,8 @@
   "pageCacheEnvironmentOff": "ここでの設定に関係なく、このサーバーの HAXCMS_PAGE_CACHE 設定によりページキャッシュはオフになっています。",
   "mailPanel": "メール",
   "mailPanelDescription": "HAX がメールの送信に使うサーバー",
+  "schedulesPanel": "スケジュールされたジョブ",
+  "schedulesPanelDescription": "HAX とプラグインが決まった時刻に行う作業",
   "runtimeAndUpdateStatus": "ランタイムと更新の状態",
   "availableStarterStructures": "利用できるキット",
   "availableThemes": "利用可能なテーマ",

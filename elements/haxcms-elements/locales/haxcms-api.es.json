@@ -26,6 +26,8 @@
   "EMAIL_INVALID": "Eso no es una dirección de correo.",
   "EMAIL_LIST_INVALID": "{address} no es una dirección de correo.",
   "EMAIL_LIST_TOO_LONG": "Usa como máximo {max} direcciones de correo.",
+  "SCHEDULE_BUSY": "Ya se está ejecutando otra tarea programada. Inténtalo de nuevo en un minuto.",
+  "SCHEDULE_NOT_FOUND": "No se encontró esa tarea programada.",
   "MAIL_LIMIT": "Se enviaron demasiados mensajes. Inténtalo de nuevo en 15 minutos.",
   "MAIL_AUTH": "El servidor de correo rechazó el nombre de usuario o la contraseña.",
   "MAIL_TLS": "No se pudo conectar con el servidor de correo de forma segura. Revisa el puerto y la seguridad.",

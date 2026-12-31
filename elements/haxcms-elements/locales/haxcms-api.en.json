@@ -26,6 +26,8 @@
   "EMAIL_INVALID": "That is not an email address.",
   "EMAIL_LIST_INVALID": "{address} is not an email address.",
   "EMAIL_LIST_TOO_LONG": "Use at most {max} email addresses.",
+  "SCHEDULE_BUSY": "Another scheduled job is running. Try again in a minute.",
+  "SCHEDULE_NOT_FOUND": "That scheduled job was not found.",
   "MAIL_LIMIT": "Too many messages were sent. Try again in 15 minutes.",
   "MAIL_AUTH": "The mail server refused the user name or password.",
   "MAIL_TLS": "The mail server could not be reached over a secure connection. Check the port and security setting.",

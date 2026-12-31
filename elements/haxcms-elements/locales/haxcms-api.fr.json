@@ -26,6 +26,8 @@
   "EMAIL_INVALID": "Ce n'est pas une adresse e-mail.",
   "EMAIL_LIST_INVALID": "{address} n'est pas une adresse e-mail.",
   "EMAIL_LIST_TOO_LONG": "Utilisez au plus {max} adresses e-mail.",
+  "SCHEDULE_BUSY": "Une autre tâche planifiée est en cours. Réessayez dans une minute.",
+  "SCHEDULE_NOT_FOUND": "Cette tâche planifiée est introuvable.",
   "MAIL_LIMIT": "Trop de messages ont été envoyés. Réessayez dans 15 minutes.",
   "MAIL_AUTH": "Le serveur de messagerie a refusé le nom d'utilisateur ou le mot de passe.",
   "MAIL_TLS": "Le serveur de messagerie n'a pas pu être joint par une connexion sécurisée. Vérifiez le port et la sécurité.",

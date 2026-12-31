@@ -31,6 +31,7 @@ import { waitForAppHAXSystemApiRegistryReady } from "../app-hax-system-api-regis
 import "./haxcms-system-allowed-blocks.js";
 import "./haxcms-system-extend.js";
 import "./haxcms-system-mail.js";
+import "./haxcms-system-schedules.js";
 // imported here rather than left to simple-fields' dynamic import, whose
 // base path only resolves in the published node_modules layout
 // (https://github.com/haxtheweb/issues/issues/3208)
@@ -192,6 +193,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         "This server's HAXCMS_PAGE_CACHE setting keeps the page cache off, whatever is set here.",
       mailPanel: "Email",
       mailPanelDescription: "The server HAX sends email through",
+      schedulesPanel: "Scheduled jobs",
+      schedulesPanelDescription: "Work HAX and its plugins do on a schedule",
       runtimeAndUpdateStatus: "Runtime and update status",
       availableStarterStructures: "Available Kits",
       availableThemes: "Available themes",
@@ -1381,6 +1384,14 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         description: this.t.mailPanelDescription,
         panelType: "mail",
       },
+      {
+        key: "schedules",
+        label: this.t.schedulesPanel,
+        icon: HaxUiAdminIcons.history,
+        group: "advanced",
+        description: this.t.schedulesPanelDescription,
+        panelType: "schedules",
+      },
     ];
   }
 
@@ -1876,10 +1887,10 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (!panel) {
       return false;
     }
-    // the Extend panels and Email keep their own actions
+    // the Extend panels, Email and Scheduled jobs keep their own actions
     return (
       !["status", "blocks"].includes(panel.key) &&
-      !["extend", "mail"].includes(panel.panelType)
+      !["extend", "mail", "schedules"].includes(panel.panelType)
     );
   }
 
@@ -5339,6 +5350,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     }
     if (panel.panelType === "mail") {
       return html`<haxcms-system-mail></haxcms-system-mail>`;
+    }
+    if (panel.panelType === "schedules") {
+      return html`<haxcms-system-schedules></haxcms-system-schedules>`;
     }
     if (panel.key === "media") {
       return this._renderMediaPanel();
