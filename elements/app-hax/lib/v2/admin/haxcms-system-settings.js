@@ -1376,7 +1376,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       {
         key: "mail",
         label: this.t.mailPanel,
-        icon: HaxUiAdminIcons.enter,
+        icon: HaxUiAdminIcons.mail,
         group: "advanced",
         description: this.t.mailPanelDescription,
         panelType: "mail",

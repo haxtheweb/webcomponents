@@ -69,6 +69,7 @@ export const HaxUiAdminIcons = Object.freeze({
   language: "hax:admin-language",
   link: "hax:admin-links",
   lock: "hax:admin-lock",
+  mail: "hax:admin-mail",
   metadata: "hax:admin-metadata",
   more: "hax:admin-more",
   moveDown: "hax:admin-move-down",

@@ -242,6 +242,27 @@ describe("HAXCMSPluginWebMCP", () => {
       expect(names()).to.deep.equal(["glossary_terms"]);
     });
 
+    it("waits for the site API to have the editor's token", async () => {
+      let token = "";
+      let looked = 0;
+      Object.defineProperty(globalThis[SITE_API_STATE_KEY].auth, "jwt", {
+        get: () => {
+          looked += 1;
+          return token;
+        },
+      });
+      runInAction(() => {
+        store.isLoggedIn = true;
+      });
+      stop = initPluginWebMCP(store);
+      await waitUntil(() => looked > 2);
+      expect(requests).to.have.length(0);
+      token = "LATE";
+      await waitUntil(() => registered.size === 2);
+      expect(requests).to.have.length(1);
+      expect(requests[0].init.headers.Authorization).to.equal("Bearer LATE");
+    });
+
     it("reads the list again when a plugin is turned on or off", async () => {
       stop = initPluginWebMCP(store);
       await waitUntil(() => registered.size === 1);

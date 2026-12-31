@@ -146,6 +146,7 @@ export const HaxIconsetManifest = [
       "admin-language",
       "admin-links",
       "admin-lock",
+      "admin-mail",
       "admin-media",
       "admin-metadata",
       "admin-more",

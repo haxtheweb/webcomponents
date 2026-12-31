@@ -28,6 +28,7 @@ import {
   callSitePluginRoute,
   PLUGINS_CHANGED,
 } from "./haxcms-plugin-front-end.js";
+import { getSiteApiJwt } from "./site-api-auth-fetch.js";
 
 const NAME = /^[a-z][a-z0-9_]{0,63}$/;
 const VALUE_MAX = 200;
@@ -245,8 +246,26 @@ async function visitorTools() {
   return ((data && data.tools) || []).filter((tool) => tool.tier === 0);
 }
 
+// The store knows someone is signed in a moment before the site API has their
+// token. A list asked for in between is refused, and the editor would have no
+// plugin tools until the next page load (haxtheweb/issues#3596).
+const TOKEN_CHECK_MS = 100;
+const TOKEN_CHECKS = 150;
+async function hasToken(still) {
+  for (let i = 0; i < TOKEN_CHECKS && still(); i++) {
+    if (getSiteApiJwt() !== "") {
+      return true;
+    }
+    await new Promise((resolve) => setTimeout(resolve, TOKEN_CHECK_MS));
+  }
+  return false;
+}
+
 /** Every tier, from the list the editor's own credentials get. */
-async function editorTools() {
+async function editorTools(still) {
+  if (!(await hasToken(still))) {
+    return [];
+  }
   const answer = await callSitePluginRoute("contributions");
   return (answer && answer.data && answer.data.webmcp) || [];
 }
@@ -282,7 +301,9 @@ export function initPluginWebMCP(store) {
     const editor = who.startsWith("editor");
     let tools = [];
     try {
-      tools = await (editor ? editorTools() : visitorTools());
+      tools = await (editor
+        ? editorTools(() => !mine.signal.aborted)
+        : visitorTools());
     } catch {
       // no plugins here, or not someone who can edit this site
       tools = [];
