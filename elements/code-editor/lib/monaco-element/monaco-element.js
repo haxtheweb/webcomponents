@@ -1,54 +1,15 @@
 import { LitElement, html, css } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
-// hosts the monaco library may load from besides this page's own origin, the
-// host this element itself came from and WCGlobalBasePath / WCGlobalCDNPath
-const MONACO_LIB_HOSTS = ["cdn.hax.cloud", "cdn.webcomponents.psu.edu"];
+import { safeLibraryURL } from "@haxtheweb/utils/lib/url.js";
 
 /**
- * Where the monaco library loads from, or "" when it may not load there.
- * Security (dynamic code): the library runs in a frame with this page's
- * origin, so it only ever comes from this origin, the host this element was
- * loaded from, WCGlobalBasePath / WCGlobalCDNPath or the HAX CDN, over
- * http(s); never a data:, blob: or javascript: URL or another host.
+ * Where the monaco library loads from, or "" when it may not load there: it
+ * runs in a frame with this page's origin (see safeLibraryURL).
  * @param {string} libPath
  * @returns {string} the absolute library folder, without a trailing slash
  */
 export function safeMonacoLibPath(libPath) {
-  if (typeof libPath !== "string" || libPath.trim() === "") {
-    return "";
-  }
-  const base = globalThis.location ? globalThis.location.href : undefined;
-  let url;
-  try {
-    url = new URL(libPath.trim(), base);
-  } catch {
-    return "";
-  }
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    return "";
-  }
-  const out = url.href.replace(/\/+$/, "");
-  if (globalThis.location && url.origin === globalThis.location.origin) {
-    return out;
-  }
-  const origins = [new URL(import.meta.url).origin];
-  [globalThis.WCGlobalBasePath, globalThis.WCGlobalCDNPath].forEach((b) => {
-    if (typeof b === "string" && b !== "") {
-      try {
-        origins.push(new URL(b, base).origin);
-      } catch {
-        // not a URL: a same-origin path, already allowed
-      }
-    }
-  });
-  if (origins.includes(url.origin)) {
-    return out;
-  }
-  const host = url.hostname.toLowerCase();
-  return url.protocol === "https:" &&
-    MONACO_LIB_HOSTS.some((h) => host === h || host.endsWith("." + h))
-    ? out
-    : "";
+  return safeLibraryURL(libPath, import.meta.url);
 }
 
 /**

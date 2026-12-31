@@ -16,6 +16,7 @@
 import { LitElement, html, css } from "lit";
 import { dddFramePadding } from "@haxtheweb/d-d-d/lib/DDDFrame.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { safeLibraryURL } from "@haxtheweb/utils/lib/url.js";
 import "@haxtheweb/es-global-bridge/es-global-bridge.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
@@ -519,8 +520,11 @@ class H5PElement extends I18NMixin(LitElement) {
    * explicit h5pLibPath for on-prem/custom serving.
    */
   get h5pStandaloneBase() {
-    if (this.h5pLibPath) {
-      return this.h5pLibPath.replace(/\/$/, "") + "/";
+    // security (dynamic code): page content can set this, and main.bundle.js
+    // from it runs with the page's origin, so another host's is not used
+    const own = safeLibraryURL(this.h5pLibPath, import.meta.url);
+    if (own) {
+      return own + "/";
     }
     const here = import.meta.url;
     // published @haxtheweb layout: node_modules/@haxtheweb/h5p-element/../../h5p-standalone/dist/

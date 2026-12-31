@@ -145,10 +145,24 @@ describe("h5p-element with a source", () => {
 
   it("honors an explicit h5p lib path for the standalone base", async () => {
     const el = await fixture(html`<h5p-element></h5p-element>`);
-    el.h5pLibPath = "https://example.com/h5p/dist";
-    expect(el.h5pStandaloneBase).to.equal("https://example.com/h5p/dist/");
-    el.h5pLibPath = "https://example.com/h5p/dist/";
-    expect(el.h5pStandaloneBase).to.equal("https://example.com/h5p/dist/");
+    const own = new URL("/h5p/dist/", globalThis.location.href).href;
+    for (const path of ["/h5p/dist", "/h5p/dist/", own]) {
+      el.h5pLibPath = path;
+      expect(el.h5pStandaloneBase).to.equal(own);
+    }
+  });
+
+  it("does not load the player from another host", async () => {
+    const usual = (await fixture(html`<h5p-element></h5p-element>`))
+      .h5pStandaloneBase;
+    const el = await fixture(
+      html`<h5p-element h5plibpath="https://elsewhere.example/"></h5p-element>`,
+    );
+    expect(el.h5pLibPath).to.equal("https://elsewhere.example/");
+    expect(el.h5pStandaloneBase).to.equal(usual);
+    expect(
+      globalThis.document.querySelector('script[src*="elsewhere.example"]'),
+    ).to.equal(null);
   });
 
   it("defaults the standalone base to the co-installed package", async () => {

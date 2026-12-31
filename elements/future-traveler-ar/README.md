@@ -27,18 +27,18 @@ Frames are read in the browser and dropped: nothing is stored or sent. Nothing l
 
 In HAX it runs from Merlin: _Developer mode: goggles by camera_ (`>developer/goggles-camera`). On any other page it puts on HAX's real goggles itself (the lenses that show how the page is made and who made it) when `@haxtheweb/haxcms-elements` is installed, and draws goggle rims around the page when it is not.
 
-| Attribute         | What it does                                                                                  |
-| ----------------- | --------------------------------------------------------------------------------------------- |
-| `detect`          | `auto` (default), `gear` (hat and goggles), `goggles`, `glasses`                              |
-| `era`             | Future Traveler era to draw; follows the one HAX is on                                        |
-| `inline`          | sit in the page instead of floating in the corner                                             |
-| `show-tracking`   | draw the face points and the places the detectors read                                        |
-| `look`            | `traveler` (default) or `pixel`                                                               |
-| `scene`           | `off` (default) or `era`                                                                      |
-| `scene-model-src` | the MediaPipe selfie segmenter model, for scenes                                              |
-| `rims-only`       | goggles mode as rims around the page only, never HAX's real goggles                           |
-| `model-src`       | the MediaPipe face landmarker model file                                                      |
-| `wasm-path`       | the folder holding MediaPipe's wasm files (defaults to the one beside the bundle that loaded) |
+| Attribute         | What it does                                                                                                                                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `detect`          | `auto` (default), `gear` (hat and goggles), `goggles`, `glasses`                                                                                                                                                                     |
+| `era`             | Future Traveler era to draw; follows the one HAX is on                                                                                                                                                                               |
+| `inline`          | sit in the page instead of floating in the corner                                                                                                                                                                                    |
+| `show-tracking`   | draw the face points and the places the detectors read                                                                                                                                                                               |
+| `look`            | `traveler` (default) or `pixel`                                                                                                                                                                                                      |
+| `scene`           | `off` (default) or `era`                                                                                                                                                                                                             |
+| `scene-model-src` | the MediaPipe selfie segmenter model, for scenes                                                                                                                                                                                     |
+| `rims-only`       | goggles mode as rims around the page only, never HAX's real goggles                                                                                                                                                                  |
+| `model-src`       | the MediaPipe face landmarker model file                                                                                                                                                                                             |
+| `wasm-path`       | the folder holding MediaPipe's wasm files (defaults to the one beside the bundle that loaded). Used from this site, the host the element came from, `WCGlobalBasePath` / `WCGlobalCDNPath` or the HAX CDN; another host's is ignored |
 
 ### Events
 
