@@ -101,7 +101,13 @@ describe("haxcms-system-mail", () => {
       expect($(el, "#mail-host")).to.not.equal(null);
       await pick(el, "postie");
       expect($(el, "#mail-host")).to.equal(null);
-      expect($(el, "#mail-transport").description).to.contain("under Plugins");
+      const send = $(el, "#mail-transport");
+      expect(send.description).to.contain("under Plugins");
+      // the help bubble is new with the choice: let it draw before the audit
+      await waitUntil(() => {
+        const tip = send.shadowRoot.querySelector("simple-tooltip");
+        return tip && tip.shadowRoot && tip.shadowRoot.querySelector("slot");
+      });
       await expect(el).shadowDom.to.be.accessible();
       press(el, "save");
       await waitUntil(() => $(el, ".note.good"));
