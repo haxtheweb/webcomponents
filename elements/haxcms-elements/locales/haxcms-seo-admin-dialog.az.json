@@ -57,5 +57,7 @@
   "hasChanges": "dəyişikliklər var",
   "off": "Söndürülüb",
   "on": "Yandırılıb",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Giriş keçidini göstər",
+  "loginLinkDescription": "Ziyarətçilər hər səhifənin sonunda daxil olmaq üçün kiçik keçid görür. Saytın statik nüsxəsi onu heç vaxt göstərmir."
 }

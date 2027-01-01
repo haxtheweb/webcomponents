@@ -57,5 +57,7 @@
   "hasChanges": "módosítások vannak",
   "off": "Ki",
   "on": "Be",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Bejelentkezési hivatkozás megjelenítése",
+  "loginLinkDescription": "A látogatók minden oldal végén egy kis bejelentkezési hivatkozást látnak. A webhely statikus másolata soha nem mutatja."
 }

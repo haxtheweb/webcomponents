@@ -57,5 +57,7 @@
   "hasChanges": "aldaketak ditu",
   "off": "Desaktibatuta",
   "on": "Aktibatuta",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Erakutsi saioa hasteko esteka",
+  "loginLinkDescription": "Bisitariek saioa hasteko esteka txiki bat ikusten dute orri bakoitzaren amaieran. Gunearen kopia estatiko batek ez du inoiz erakusten."
 }

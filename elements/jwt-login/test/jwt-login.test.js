@@ -266,6 +266,21 @@ describe("jwt-login behavior", () => {
     expect(element.jwt).to.equal("stub-jwt");
   });
 
+  // a GET would drop the password, and the backends refuse it
+  // (haxtheweb/issues#2345)
+  it("a login with a name and password is a POST, whatever the method", async () => {
+    element.url = "/login";
+    element.loginRequest({ detail: { username: "u", password: "p" } });
+    await sleep(0);
+    expect(element.method).to.equal("GET");
+    expect(fetchCalls[0].init.method).to.equal("POST");
+    expect(JSON.parse(fetchCalls[0].init.body)).to.deep.equal({
+      username: "u",
+      password: "p",
+    });
+    expect(fetchCalls[0].url).to.equal("/login");
+  });
+
   it("toggleLogin logs in when logged out", async () => {
     globalThis.dispatchEvent(new CustomEvent("jwt-login-toggle"));
     await sleep(20);

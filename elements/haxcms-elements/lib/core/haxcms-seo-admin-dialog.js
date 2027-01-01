@@ -85,6 +85,9 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       privateSite: "Private site",
       privateSiteDescription:
         "Prevent indexing and require authentication to access content",
+      loginLink: "Show a login link",
+      loginLinkDescription:
+        "Visitors see a small link to log in at the end of each page. A static copy of the site never shows it.",
       canonical: "Canonical",
       canonicalDescription:
         "Treat domain as canonical to improve SEO consistency",
@@ -354,6 +357,13 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
             property: "manifest-metadata-site-settings-private",
             title: this.t.privateSite,
             description: this.t.privateSiteDescription,
+            inputMethod: "boolean",
+            required: false,
+          },
+          {
+            property: "manifest-metadata-site-settings-loginLink",
+            title: this.t.loginLink,
+            description: this.t.loginLinkDescription,
             inputMethod: "boolean",
             required: false,
           },
@@ -637,6 +647,10 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       privateSite,
       false,
     );
+    values["manifest-metadata-site-settings-loginLink"] = this._toBoolValue(
+      siteSettings.loginLink,
+      false,
+    );
     values["manifest-metadata-site-settings-canonical"] = this._toBoolValue(
       canonical,
       true,
@@ -798,6 +812,10 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
         : "",
       private: this._toBoolValue(
         this.values["manifest-metadata-site-settings-private"],
+        false,
+      ),
+      loginLink: this._toBoolValue(
+        this.values["manifest-metadata-site-settings-loginLink"],
         false,
       ),
       canonical: this._toBoolValue(

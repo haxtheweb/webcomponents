@@ -53,6 +53,8 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     };
     this.registerLocalization({
       context: this,
+      // a page of a site extends this form (haxcms-site-login)
+      namespace: "app-hax-site-login",
       localesPath:
         new URL("../../locales/app-hax-site-login.en.json", import.meta.url)
           .href + "/../",
@@ -213,7 +215,7 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     this.hidePassword = false;
     this.errorMSG = "";
     this.username = value;
-    store.appEl.playSound("click2");
+    this._sound("click2");
     // the password step: its field, not the first input (the hidden
     // username for password managers came first and took the focus call,
     // leaving focus on the page body; WCAG 2.4.3)
@@ -240,7 +242,7 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   async checkPassword() {
-    store.appEl.playSound("click2");
+    this._sound("click2");
 
     const value = this.shadowRoot.querySelector("#password").value;
     // attempt login and wait for response from the jwt-login tag via
@@ -266,9 +268,31 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     this._linkAsked = false;
   }
 
+  // where the form is: the workbench here, a page of a site in
+  // haxcms-site-login
+  get _settings() {
+    return toJS(store.appSettings) || globalThis.appSettings;
+  }
+  _sound(name) {
+    store.appEl.playSound(name);
+  }
+  // calls back with whether someone is signed in, now and on each change;
+  // answers what stops it
+  _whenSignedIn(signedIn) {
+    return autorun(() => signedIn(toJS(store.isLoggedIn)));
+  }
+  _signedIn() {
+    return toJS(store.user);
+  }
+  _greet(message) {
+    store.toast(message, 5000, { hat: "construction" });
+    // just to be safe
+    store.appEl.reset();
+  }
+
   // only where the backend says a link can be sent (haxtheweb/issues#3335)
   get _offersLink() {
-    const settings = toJS(store.appSettings) || globalThis.appSettings;
+    const settings = this._settings;
     return !!(settings && settings.emailSignIn === true);
   }
 
@@ -277,7 +301,7 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
       return;
     }
     this._linkAsked = true;
-    store.appEl.playSound("click2");
+    this._sound("click2");
     const answer = await this.request("POST", "session/magic-link/request", {
       username: this.username,
     });
@@ -323,8 +347,8 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     );
     // a token alone isn't a session: welcome the user only once app-hax has
     // validated it (haxtheweb/issues#3209 item 6)
-    this.__validationDisposer = autorun(() => {
-      if (toJS(store.isLoggedIn) && this.__awaitingValidation) {
+    this.__validationDisposer = this._whenSignedIn((signedIn) => {
+      if (signedIn && this.__awaitingValidation) {
         this.__awaitingValidation = false;
         Promise.resolve().then(() => this._welcome());
       }
@@ -354,19 +378,19 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     } else if (detail.status === 0) {
       // keep the username so the retry is one click
       this.errorMSG = this.t.cannotReachServer;
-      store.appEl.playSound("error");
+      this._sound("error");
       return;
     } else {
       this.errorMSG = this.t.invalidUsernameOrPassword;
     }
     this._backToUsername();
-    store.appEl.playSound("error");
+    this._sound("error");
   }
   _loginUnverified() {
     this.__awaitingValidation = false;
     this._backToUsername();
     this.errorMSG = this.t.sessionNotVerified;
-    store.appEl.playSound("error");
+    this._sound("error");
   }
   _jwtLoggedIn(e) {
     if (e.detail) {
@@ -375,9 +399,9 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     }
   }
   _welcome() {
-    const user = toJS(store.user);
+    const user = this._signedIn();
     const name = user && user.name ? user.name : this.username;
-    store.appEl.playSound("success");
+    this._sound("success");
     this.dispatchEvent(
       new CustomEvent("simple-modal-hide", {
         bubbles: true,
@@ -386,15 +410,7 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
         detail: {},
       }),
     );
-    store.toast(
-      this.t.welcomeLetsGo.replace("{username}", () => name),
-      5000,
-      {
-        hat: "construction",
-      },
-    );
-    // just to be safe
-    store.appEl.reset();
+    this._greet(this.t.welcomeLetsGo.replace("{username}", () => name));
   }
 
   passChange(_e) {

@@ -57,5 +57,7 @@
   "hasChanges": "yra pakeitimų",
   "off": "Išjungta",
   "on": "Įjungta",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Rodyti prisijungimo nuorodą",
+  "loginLinkDescription": "Lankytojai kiekvieno puslapio pabaigoje mato mažą prisijungimo nuorodą. Statinė svetainės kopija jos niekada nerodo."
 }

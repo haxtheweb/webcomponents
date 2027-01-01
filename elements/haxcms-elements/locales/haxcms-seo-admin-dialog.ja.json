@@ -57,5 +57,7 @@
   "hasChanges": "変更あり",
   "off": "オフ",
   "on": "オン",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "ログインリンクを表示",
+  "loginLinkDescription": "訪問者には各ページの最後に小さなログインリンクが表示されます。サイトの静的コピーには表示されません。"
 }

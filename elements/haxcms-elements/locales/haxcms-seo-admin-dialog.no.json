@@ -57,5 +57,7 @@
   "hasChanges": "har endringer",
   "off": "Av",
   "on": "På",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Vis en innloggingslenke",
+  "loginLinkDescription": "Besøkende ser en liten lenke for å logge inn nederst på hver side. En statisk kopi av nettstedet viser den aldri."
 }

@@ -57,5 +57,7 @@
   "hasChanges": "are modificări",
   "off": "Dezactivat",
   "on": "Activat",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Arată un link de conectare",
+  "loginLinkDescription": "Vizitatorii văd un mic link de conectare la sfârșitul fiecărei pagini. O copie statică a site-ului nu îl arată niciodată."
 }

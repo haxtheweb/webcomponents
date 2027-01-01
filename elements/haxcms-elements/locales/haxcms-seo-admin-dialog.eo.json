@@ -57,5 +57,7 @@
   "hasChanges": "havas ŝanĝojn",
   "off": "Malŝaltita",
   "on": "Ŝaltita",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Montri ensalutan ligilon",
+  "loginLinkDescription": "Vizitantoj vidas malgrandan ligilon por ensaluti ĉe la fino de ĉiu paĝo. Statika kopio de la retejo neniam montras ĝin."
 }

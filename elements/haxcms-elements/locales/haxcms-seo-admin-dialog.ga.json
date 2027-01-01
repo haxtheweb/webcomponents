@@ -57,5 +57,7 @@
   "hasChanges": "tá athruithe ann",
   "off": "Múchta",
   "on": "Ar siúl",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Taispeáin nasc logála isteach",
+  "loginLinkDescription": "Feiceann cuairteoirí nasc beag chun logáil isteach ag deireadh gach leathanaigh. Ní thaispeánann cóip statach den suíomh é riamh."
 }

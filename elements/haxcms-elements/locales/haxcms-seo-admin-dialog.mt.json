@@ -57,5 +57,7 @@
   "hasChanges": "għandu bidliet",
   "off": "Mitfi",
   "on": "Mixgħul",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Uri link tad-dħul",
+  "loginLinkDescription": "Il-viżitaturi jaraw link żgħir biex jidħlu fi tmiem kull paġna. Kopja statika tas-sit qatt ma turih."
 }

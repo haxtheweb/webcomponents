@@ -57,5 +57,7 @@
   "hasChanges": "ir izmaiņas",
   "off": "Izslēgts",
   "on": "Ieslēgts",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Rādīt pierakstīšanās saiti",
+  "loginLinkDescription": "Apmeklētāji katras lapas beigās redz mazu pierakstīšanās saiti. Vietnes statiskā kopija to nekad nerāda."
 }

@@ -57,5 +57,7 @@
   "hasChanges": "het veranderinge",
   "off": "Af",
   "on": "Aan",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Wys 'n aanmeldskakel",
+  "loginLinkDescription": "Besoekers sien 'n klein skakel om aan te meld aan die einde van elke bladsy. 'n Statiese kopie van die werf wys dit nooit nie."
 }

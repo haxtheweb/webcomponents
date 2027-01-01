@@ -57,5 +57,7 @@
   "hasChanges": "有改动",
   "off": "关",
   "on": "开",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "显示登录链接",
+  "loginLinkDescription": "访客会得辣每只页面个末脚看到一只小个登录链接。网站个静态副本从来勿会显示伊。"
 }

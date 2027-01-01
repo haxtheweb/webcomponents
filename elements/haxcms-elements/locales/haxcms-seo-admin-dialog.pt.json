@@ -57,5 +57,7 @@
   "hasChanges": "tem alterações",
   "off": "Desativado",
   "on": "Ativado",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Mostrar um link para entrar",
+  "loginLinkDescription": "Os visitantes veem um pequeno link para entrar no fim de cada página. Uma cópia estática do site nunca o mostra."
 }

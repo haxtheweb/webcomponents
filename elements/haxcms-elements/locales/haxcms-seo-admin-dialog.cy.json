@@ -57,5 +57,7 @@
   "hasChanges": "mae newidiadau",
   "off": "I ffwrdd",
   "on": "Ymlaen",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Dangos dolen mewngofnodi",
+  "loginLinkDescription": "Mae ymwelwyr yn gweld dolen fach i fewngofnodi ar ddiwedd pob tudalen. Nid yw copi statig o'r wefan byth yn ei dangos."
 }

@@ -57,5 +57,7 @@
   "hasChanges": "contient des modifications",
   "off": "Désactivé",
   "on": "Activé",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Afficher un lien de connexion",
+  "loginLinkDescription": "Les visiteurs voient un petit lien de connexion à la fin de chaque page. Une copie statique du site ne l'affiche jamais."
 }

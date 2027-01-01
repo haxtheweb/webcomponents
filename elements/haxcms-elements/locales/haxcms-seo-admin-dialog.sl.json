@@ -57,5 +57,7 @@
   "hasChanges": "ima spremembe",
   "off": "Izklopljeno",
   "on": "Vklopljeno",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Pokaži povezavo za prijavo",
+  "loginLinkDescription": "Obiskovalci na koncu vsake strani vidijo majhno povezavo za prijavo. Statična kopija spletnega mesta je nikoli ne pokaže."
 }

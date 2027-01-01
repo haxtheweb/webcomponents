@@ -57,5 +57,7 @@
   "hasChanges": "hefur breytingar",
   "off": "Slökkt",
   "on": "Kveikt",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Sýna innskráningartengil",
+  "loginLinkDescription": "Gestir sjá lítinn tengil til að skrá sig inn neðst á hverri síðu. Kyrrstætt afrit af vefsvæðinu sýnir hann aldrei."
 }

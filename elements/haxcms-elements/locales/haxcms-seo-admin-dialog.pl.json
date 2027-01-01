@@ -57,5 +57,7 @@
   "hasChanges": "ma zmiany",
   "off": "Wyłączone",
   "on": "Włączone",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Pokaż link do logowania",
+  "loginLinkDescription": "Odwiedzający widzą mały link do logowania na końcu każdej strony. Statyczna kopia witryny nigdy go nie pokazuje."
 }

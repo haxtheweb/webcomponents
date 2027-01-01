@@ -57,5 +57,7 @@
   "hasChanges": "üýtgeşmeler bar",
   "off": "Öçük",
   "on": "Açyk",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Giriş salgysyny görkez",
+  "loginLinkDescription": "Myhmanlar her sahypanyň soňunda girmek üçin kiçijik salgyny görýärler. Saýtyň statik nusgasy ony hiç haçan görkezmeýär."
 }

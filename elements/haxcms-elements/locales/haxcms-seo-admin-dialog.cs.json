@@ -57,5 +57,7 @@
   "hasChanges": "obsahuje změny",
   "off": "Vypnuto",
   "on": "Zapnuto",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Zobrazit odkaz k přihlášení",
+  "loginLinkDescription": "Návštěvníci vidí na konci každé stránky malý odkaz k přihlášení. Statická kopie webu ho nikdy nezobrazuje."
 }

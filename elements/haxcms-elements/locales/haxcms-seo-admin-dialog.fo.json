@@ -57,5 +57,7 @@
   "hasChanges": "hevur broytingar",
   "off": "Sløkt",
   "on": "Tendrað",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Vís eitt innritanarleinki",
+  "loginLinkDescription": "Vitjandi síggja eitt lítið leinki at rita inn við endan á hvørjari síðu. Eitt statiskt avrit av vevstaðnum vísir tað ongantíð."
 }

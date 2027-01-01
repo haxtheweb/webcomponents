@@ -57,5 +57,7 @@
   "hasChanges": "té canvis",
   "off": "Desactivat",
   "on": "Activat",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Mostra un enllaç d'inici de sessió",
+  "loginLinkDescription": "Els visitants veuen un petit enllaç per iniciar la sessió al final de cada pàgina. Una còpia estàtica del lloc no el mostra mai."
 }
