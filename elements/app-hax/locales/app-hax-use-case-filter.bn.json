@@ -68,7 +68,7 @@
   "importedSite": "ইমপোর্ট করা সাইট",
   "enterAUrl": "একটি URL লিখুন",
   "importInvalidStructure": "ইমপোর্ট থেকে বৈধ কাঠামো পাওয়া যায়নি",
-  "importFailed": "ইমপোর্ট ব্যর্থ হয়েছে",
+  "importFailed": "ইমপোর্ট ব্যর্থ হয়েছে। আবার চেষ্টা করুন।",
   "wordDocImportTitle": "Word ডক",
   "wordDocImportDescription": "নতুন HAX সাইটে একটি .docx আউটলাইন ইমপোর্ট করুন",
   "wordDocImportTooltip": "DOCX ইমপোর্ট",

@@ -18,8 +18,7 @@
   "uploadComplete": "Nalaganje dokončano",
   "unableToRunFileOperation": "Operacije z datoteko ni mogoče izvesti.",
   "fileUuidMissing": "Manjka UUID datoteke",
-  "fileOperationEndpointUnavailable": "Končna točka za operacije z datotekami ni na voljo",
-  "fileOperationFailed": "Operacija z datoteko ni uspela",
+  "fileOperationFailed": "Tega ni bilo mogoče narediti. Poskusite znova.",
   "fileOperationComplete": "Operacija z datoteko je dokončana",
   "fileDeleted": "Datoteka izbrisana",
   "fileRenamed": "Datoteka preimenovana",
@@ -199,5 +198,6 @@
   "folderNameOld": "Datotek tukaj ni mogoče dodati, dokler mapa ni preimenovana: ime mape lahko vsebuje samo črke, številke, pike, vezaje in podčrtaje.",
   "dropFilesInFolder": "Spustite datoteke v mapo {folder} ali",
   "renameLinksToo": "Strani, ki jo uporabljajo, se spremenijo na novo ime.",
-  "renameLinksTooMany": "Strani, ki jih uporabljajo, se spremenijo na nova imena."
+  "renameLinksTooMany": "Strani, ki jih uporabljajo, se spremenijo na nova imena.",
+  "notAvailableHere": "Ta HAX tega še ne zmore. Posodobite ga ali vprašajte tistega, ki ga upravlja."
 }

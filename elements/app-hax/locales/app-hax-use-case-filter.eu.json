@@ -68,7 +68,7 @@
   "importedSite": "Inportatutako gunea",
   "enterAUrl": "Idatzi URL bat",
   "importInvalidStructure": "Inportazioak ez du egitura baliozkorik itzuli",
-  "importFailed": "Inportazioak huts egin du",
+  "importFailed": "Inportazioak huts egin du. Saiatu berriro.",
   "wordDocImportTitle": "Word dokumentua",
   "wordDocImportDescription": "Inportatu .docx eskema bat HAX gune berri batera",
   "wordDocImportTooltip": "DOCX inportazioa",

@@ -18,8 +18,7 @@
   "uploadComplete": "An kammala ɗorawa",
   "unableToRunFileOperation": "Ba a iya gudanar da aikin fayil ba.",
   "fileUuidMissing": "Babu UUID na fayil",
-  "fileOperationEndpointUnavailable": "Wurin aikin fayil ba ya samuwa",
-  "fileOperationFailed": "Aikin fayil ya gaza",
+  "fileOperationFailed": "Ba a iya yin hakan ba. Sake gwadawa.",
   "fileOperationComplete": "An kammala aikin fayil",
   "fileDeleted": "An share fayil",
   "fileRenamed": "An sake sunan fayil",
@@ -199,5 +198,6 @@
   "folderNameOld": "Ba za a iya ƙara fayiloli a nan ba sai an sake sunan wannan babban fayil: sunan babban fayil yana ɗauke da haruffa, lambobi, ɗigo, layin haɗi da layin ƙasa kawai.",
   "dropFilesInFolder": "Ajiye fayiloli cikin {folder} ko",
   "renameLinksToo": "Ana canza shafukan da suke amfani da shi zuwa sabon sunan.",
-  "renameLinksTooMany": "Ana canza shafukan da suke amfani da su zuwa sababbin sunayen."
+  "renameLinksTooMany": "Ana canza shafukan da suke amfani da su zuwa sababbin sunayen.",
+  "notAvailableHere": "Wannan HAX ba zai iya yin haka ba tukuna. Sabunta shi, ko tambayi mai gudanar da shi."
 }

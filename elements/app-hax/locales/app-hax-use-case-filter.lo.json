@@ -68,7 +68,7 @@
   "importedSite": "ເວັບໄຊທີ່ນຳເຂົ້າ",
   "enterAUrl": "ໃສ່ URL",
   "importInvalidStructure": "ການນຳເຂົ້າບໍ່ໄດ້ສົ່ງຄືນໂຄງສ້າງທີ່ຖືກຕ້ອງ",
-  "importFailed": "ການນຳເຂົ້າລົ້ມເຫຼວ",
+  "importFailed": "ການນຳເຂົ້າບໍ່ສຳເລັດ. ລອງໃໝ່.",
   "wordDocImportTitle": "ເອກະສານ Word",
   "wordDocImportDescription": "ນຳເຂົ້າໂຄງຮ່າງ .docx ເຂົ້າໃນເວັບໄຊ HAX ໃໝ່",
   "wordDocImportTooltip": "ນຳເຂົ້າ DOCX",

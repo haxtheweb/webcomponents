@@ -18,8 +18,7 @@
   "uploadComplete": "Caricamentu cumpiutu",
   "unableToRunFileOperation": "Impussibule d'eseguisce l'operazione nant'à u schedariu.",
   "fileUuidMissing": "L'UUID di u schedariu manca",
-  "fileOperationEndpointUnavailable": "U puntu d'accessu d'operazione nant'à i schedarii ùn hè micca dispunibule",
-  "fileOperationFailed": "L'operazione nant'à u schedariu hè fallita",
+  "fileOperationFailed": "Què ùn si pò fà. Pruvate torna.",
   "fileOperationComplete": "Operazione nant'à u schedariu cumpiuta",
   "fileDeleted": "Schedariu sguassatu",
   "fileRenamed": "Schedariu rinuminatu",
@@ -199,5 +198,6 @@
   "folderNameOld": "Ùn si ponu micca aghjunghje schedarii quì fin’à chì stu cartulare ùn sia rinuminatu: u nome d’un cartulare cuntene solu lettere, cifre, punti, trattini è trattini bassi.",
   "dropFilesInFolder": "Lasciate cascà schedarii in {folder} o",
   "renameLinksToo": "E pagine chì l’adopranu passanu à u novu nome.",
-  "renameLinksTooMany": "E pagine chì l’adopranu passanu à i novi nomi."
+  "renameLinksTooMany": "E pagine chì l’adopranu passanu à i novi nomi.",
+  "notAvailableHere": "Stu HAX ùn pò ancu fà quessa. Mettitelu à ghjornu, o dumandate à quellu chì u gestisce."
 }

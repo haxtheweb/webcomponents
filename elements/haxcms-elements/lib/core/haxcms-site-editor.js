@@ -121,25 +121,22 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     this.t = {
       ...this.t,
       sessionExpired: "Session expired, please log in again",
-      userDataEndpointUnavailable: "User data endpoint is not available.",
+      notAvailableHere:
+        "This HAX can't do that yet. Update it, or ask whoever runs it.",
       addingPagesDisabled: "Adding pages is disabled for this site",
       finished: "finished!",
       invalidDocxResponse: "Invalid response from DOCX import.",
-      createItemEndpointUnavailable: "Create item endpoint is not available.",
       deleteDisabled: "Delete is disabled for this site",
       unableToDeleteMissingId: "Unable to delete page: missing page id",
-      deleteItemEndpointUnavailable: "Delete item endpoint is not available.",
       revisionRestoredLatest:
         "Restored. It is the latest version now; the one it replaced stays in Page history.",
       unableToSaveMissingSite: "Unable to save page: missing site context",
-      pageSaveEndpointUnavailable: "Page save endpoint is not available.",
       outlineOperationsDisabled:
         "Outline operations are disabled for this site",
       unableToCompleteMissingId:
         "Unable to complete operation: missing page id",
       unableToCompleteMissingOperation:
         "Unable to complete operation: missing operation",
-      itemUpdateEndpointUnavailable: "Item update endpoint is not available.",
       inPlaceSaved: "{field} saved",
       inPlaceRefused: "That value cannot be changed in place.",
       inPlaceWhileEditing:
@@ -161,31 +158,13 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       inPlaceFieldAuthorSocialLink: "Social link",
       inPlaceFieldAuthorSocialLink2: "Second social link",
       inPlaceFieldPageTags: "Page tags",
-      siteDetailsEndpointUnavailable:
-        "Site details update endpoint is not available.",
       unableToCompleteOperation: "Unable to complete operation",
-      outlineSaveEndpointUnavailable: "Outline save endpoint is not available.",
-      siteSaveEndpointUnavailable: "Site save endpoint is not available.",
-      slugNormalizationEndpointUnavailable:
-        "Slug normalization endpoint is not available.",
       slugNormalizationCompleted: "Slug normalization completed.",
       slugNormalizationFailed: "Slug normalization failed.",
-      seoSaveEndpointUnavailable: "SEO save endpoint is not available.",
-      appearanceSaveEndpointUnavailable:
-        "Appearance save endpoint is not available.",
-      platformSettingsSaveEndpointUnavailable:
-        "Platform settings save endpoint is not available.",
-      editorSettingsSaveEndpointUnavailable:
-        "Editor settings save endpoint is not available.",
       editorSettingsInvalid: "Editor settings are invalid.",
-      blocksSaveEndpointUnavailable: "Blocks save endpoint is not available.",
-      contentReplaceEndpointUnavailable:
-        "Content replace endpoint is not available.",
-      contentSearchEndpointUnavailable:
-        "Content search endpoint is not available.",
       useUploadWorkflow: "Use the existing upload workflow to process files.",
-      requestFailed: "Request failed",
-      operationFailed: "Operation failed",
+      requestFailed: "That could not be done. Try again.",
+      operationFailed: "That could not be done. Try again.",
       pageDeletedSelecting: "Page deleted: {title}",
       createdOpenToEdit: "Created {title} — open it to edit",
       page: "page",
@@ -2243,7 +2222,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       endpoint: userDataEndpoint,
       method: "GET",
       headers: userHeaders,
-      unavailableMessage: this.t.userDataEndpointUnavailable,
+      unavailableMessage: this.t.notAvailableHere,
       onSuccess: (response) => {
         this._handleUserDataResponse({
           detail: {
@@ -2342,7 +2321,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           requestId: "createajax",
           operationName: "@site/createItem",
           payload: reqBody,
-          unavailableMessage: this.t.createItemEndpointUnavailable,
+          unavailableMessage: this.t.notAvailableHere,
           onSuccess: (response) => {
             this.__createNodeResponseChanged({
               detail: {
@@ -2438,7 +2417,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           id: itemId,
         },
       },
-      unavailableMessage: this.t.deleteItemEndpointUnavailable,
+      unavailableMessage: this.t.notAvailableHere,
       onSuccess: (response) => {
         this.__deleteNodeResponseChanged({
           detail: {
@@ -3940,7 +3919,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           schema: schema,
         },
       },
-      unavailableMessage: this.t.pageSaveEndpointUnavailable,
+      unavailableMessage: this.t.notAvailableHere,
       // one message, not "500 Operation failed" and then the helpful one
       quiet: true,
       onSuccess: (response) => {
@@ -4134,7 +4113,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       typeof MicroFrontendRegistry.has !== "function" ||
       !MicroFrontendRegistry.has("@site/updateSiteDetails")
     ) {
-      store.toast(this.t.siteDetailsEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -4298,7 +4277,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       typeof MicroFrontendRegistry.has !== "function" ||
       !MicroFrontendRegistry.has("@site/updateItem")
     ) {
-      store.toast(this.t.itemUpdateEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -4363,7 +4342,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   saveOutline(e) {
     const siteName = this._siteName();
     if (!siteName) {
-      store.toast(this.t.outlineSaveEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -4383,7 +4362,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         },
         items: e && e.detail ? e.detail : [],
       },
-      unavailableMessage: this.t.outlineSaveEndpointUnavailable,
+      unavailableMessage: this.t.notAvailableHere,
       // a server that never answers must not leave Structure on Saving with
       // the unsaved outline only a reload away from being lost: after
       // saveTimeout the request is aborted and the save reported as failed,
@@ -4448,7 +4427,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     }
     const siteName = this._siteName();
     if (!siteName) {
-      store.toast(this.t.siteSaveEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -4470,7 +4449,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       requestId: "manifestupdateajax",
       operationName: "@site/updateSiteSummary",
       payload: values,
-      unavailableMessage: this.t.siteSaveEndpointUnavailable,
+      unavailableMessage: this.t.notAvailableHere,
       onSuccess: (response) => {
         this._handleManifestResponse({
           detail: {
@@ -4584,7 +4563,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   async normalizeSlugs(_e) {
     const siteName = this._siteName();
     if (!siteName) {
-      store.toast(this.t.slugNormalizationEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -4597,7 +4576,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       !MicroFrontendRegistry ||
       !MicroFrontendRegistry.has("@site/normalizeSiteSlugs")
     ) {
-      store.toast(this.t.slugNormalizationEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -4683,7 +4662,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   saveSEOSettings(e) {
     const siteName = this._siteName();
     if (!siteName) {
-      store.toast(this.t.seoSaveEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -4937,7 +4916,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       requestId: "seoupdateajax",
       operationName: "@site/updateSiteSeo",
       payload,
-      unavailableMessage: this.t.seoSaveEndpointUnavailable,
+      unavailableMessage: this.t.notAvailableHere,
       onSuccess: (response) => {
         this._handleManifestResponse({
           detail: {
@@ -4951,7 +4930,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   saveAppearanceSettings(e) {
     const siteName = this._siteName();
     if (!siteName) {
-      store.toast(this.t.appearanceSaveEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -4981,7 +4960,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       requestId: "appearancesettingsajax",
       operationName: "@site/updateSiteAppearance",
       payload: values,
-      unavailableMessage: this.t.appearanceSaveEndpointUnavailable,
+      unavailableMessage: this.t.notAvailableHere,
       onSuccess: (response) => {
         this._handleAppearanceSettingsResponse({
           detail: {
@@ -5055,7 +5034,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   savePlatformSettings(e) {
     const siteName = this._siteName();
     if (!siteName) {
-      store.toast(this.t.platformSettingsSaveEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -5073,7 +5052,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         },
         platform: e && e.detail ? e.detail : {},
       },
-      unavailableMessage: this.t.platformSettingsSaveEndpointUnavailable,
+      unavailableMessage: this.t.notAvailableHere,
       onSuccess: (response) => {
         this._handlePlatformSettingsResponse({
           detail: {
@@ -5086,7 +5065,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   saveEditorSettings(e) {
     const siteName = this._siteName();
     if (!siteName) {
-      store.toast(this.t.editorSettingsSaveEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -5120,7 +5099,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
             : {}),
         },
       },
-      unavailableMessage: this.t.editorSettingsSaveEndpointUnavailable,
+      unavailableMessage: this.t.notAvailableHere,
       onSuccess: (response) => {
         this._handleEditorSettingsResponse({
           detail: {
@@ -5133,7 +5112,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   saveAllowedBlocks(e) {
     const siteName = this._siteName();
     if (!siteName) {
-      store.toast(this.t.blocksSaveEndpointUnavailable, 3000, {
+      store.toast(this.t.notAvailableHere, 3000, {
         fire: true,
         tone: "warning",
       });
@@ -5172,7 +5151,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         },
         platform: platform,
       },
-      unavailableMessage: this.t.blocksSaveEndpointUnavailable,
+      unavailableMessage: this.t.notAvailableHere,
       onSuccess: (response) => {
         this._handleAllowedBlocksResponse({
           detail: {
@@ -5339,7 +5318,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           requestId: "contentsearchajax",
           operationName: "@site/replaceContent",
           payload: body,
-          unavailableMessage: this.t.contentReplaceEndpointUnavailable,
+          unavailableMessage: this.t.notAvailableHere,
           onSuccess: (responseData) => {
             this._handleContentSearchResponse({
               detail: {
@@ -5376,7 +5355,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           requestId: "contentsearchajax",
           operationName: "@site/searchContent",
           payload: searchPayload,
-          unavailableMessage: this.t.contentSearchEndpointUnavailable,
+          unavailableMessage: this.t.notAvailableHere,
           onSuccess: (responseData) => {
             this._handleContentSearchResponse({
               detail: {

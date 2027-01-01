@@ -68,7 +68,7 @@
   "importedSite": "インポートしたサイト",
   "enterAUrl": "URL を入力",
   "importInvalidStructure": "インポートで有効な構造が返されませんでした",
-  "importFailed": "インポートに失敗しました",
+  "importFailed": "インポートに失敗しました。もう一度お試しください。",
   "wordDocImportTitle": "Word 文書",
   "wordDocImportDescription": ".docx のアウトラインを新しい HAX サイトにインポート",
   "wordDocImportTooltip": "DOCX インポート",

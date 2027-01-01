@@ -538,6 +538,16 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
         h-a-x table :is(code, kbd, samp) {
           overflow-wrap: break-word;
         }
+        /* a plain table has nothing around it to scroll in, so on a phone its
+           columns give way, down to a readable width, before the page does */
+        @media (max-width: 600px) {
+          haxcms-site-builder table:not(editable-table > table) :is(td, th),
+          h-a-x table:not(editable-table > table) :is(td, th) {
+            overflow-wrap: anywhere;
+            hyphens: auto;
+            min-width: 3em;
+          }
+        }
         /* A page drawing that is unreadable where it lands (hard-coded dark
            ink with no background of its own, on a dark page) is marked by
            haxcms-site-builder after measuring its contrast, and gets a

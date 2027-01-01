@@ -900,6 +900,14 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       this.renderInternalRoute();
       this.loading = false;
       this._runPendingPageLoad(requestedLocation, requestedItemId);
+    } else if (requestedLocation === "hax-fake-404.html") {
+      // the store's stand-in for an address with no page: there is no such
+      // file to ask for. Someone signing in gets their unpublished pages a
+      // moment later, and this is then drawn over
+      this.__lastPageRequest = null;
+      this.display404Error();
+      this.loading = false;
+      this._runPendingPageLoad(requestedLocation, requestedItemId);
     } else {
       // what this request is, so a load queued behind it that would ask
       // for the very same thing is not sent again (_runPendingPageLoad)

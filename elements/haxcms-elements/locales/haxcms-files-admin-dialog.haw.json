@@ -18,8 +18,7 @@
   "uploadComplete": "Ua pau ka hoʻouka",
   "unableToRunFileOperation": "ʻAʻole hiki ke holo i ka hana faila.",
   "fileUuidMissing": "Nele ka UUID faila",
-  "fileOperationEndpointUnavailable": "ʻAʻole loaʻa ka wēlau hana faila",
-  "fileOperationFailed": "Ua hāʻule ka hana faila",
+  "fileOperationFailed": "ʻAʻole hiki ke hana i kēlā. E hoʻāʻo hou.",
   "fileOperationComplete": "Ua pau ka hana faila",
   "fileDeleted": "Ua holoi ʻia ka faila",
   "fileRenamed": "Ua kapa hou ʻia ka faila",
@@ -199,5 +198,6 @@
   "folderNameOld": "ʻAʻole hiki ke hoʻohui i nā faila ma ʻaneʻi a kapa hou ʻia kēia waihona: loaʻa i ka inoa waihona nā hua palapala, nā helu, nā kiko, nā kaʻi a me nā kaha lalo wale nō.",
   "dropFilesInFolder": "E hoʻokuʻu i nā faila i loko o {folder} a i ʻole",
   "renameLinksToo": "Hoʻololi ʻia nā ʻaoʻao e hoʻohana ana iā ia i ka inoa hou.",
-  "renameLinksTooMany": "Hoʻololi ʻia nā ʻaoʻao e hoʻohana ana iā lākou i nā inoa hou."
+  "renameLinksTooMany": "Hoʻololi ʻia nā ʻaoʻao e hoʻohana ana iā lākou i nā inoa hou.",
+  "notAvailableHere": "ʻAʻole hiki i kēia HAX ke hana i kēlā i kēia manawa. Hōʻano hou iā ia, a i ʻole e nīnau i ka mea mālama."
 }

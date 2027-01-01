@@ -68,7 +68,7 @@
   "importedSite": "Trang web đã nhập",
   "enterAUrl": "Nhập một URL",
   "importInvalidStructure": "Kết quả nhập không trả về cấu trúc hợp lệ",
-  "importFailed": "Nhập thất bại",
+  "importFailed": "Nhập không thành công. Hãy thử lại.",
   "wordDocImportTitle": "Tài liệu Word",
   "wordDocImportDescription": "Nhập dàn ý .docx vào trang HAX mới",
   "wordDocImportTooltip": "Nhập DOCX",

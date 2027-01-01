@@ -68,7 +68,7 @@
   "importedSite": "درآمد ٿيل سائيٽ",
   "enterAUrl": "URL داخل ڪريو",
   "importInvalidStructure": "درآمد صحيح ڍانچو واپس نه ڪيو",
-  "importFailed": "درآمد ناڪام",
+  "importFailed": "امپورٽ ناڪام ٿيو. ٻيهر ڪوشش ڪريو.",
   "wordDocImportTitle": "Word دستاويز",
   "wordDocImportDescription": ".docx خاڪو نئين HAX سائيٽ ۾ درآمد ڪريو",
   "wordDocImportTooltip": "DOCX درآمد",

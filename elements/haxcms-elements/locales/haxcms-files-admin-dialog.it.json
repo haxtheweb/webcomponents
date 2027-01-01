@@ -18,8 +18,7 @@
   "uploadComplete": "Caricamento completato",
   "unableToRunFileOperation": "Impossibile eseguire l'operazione sul file.",
   "fileUuidMissing": "UUID del file mancante",
-  "fileOperationEndpointUnavailable": "Endpoint per le operazioni sui file non disponibile",
-  "fileOperationFailed": "Operazione sul file non riuscita",
+  "fileOperationFailed": "Operazione non riuscita. Riprova.",
   "fileOperationComplete": "Operazione sul file completata",
   "fileDeleted": "File eliminato",
   "fileRenamed": "File rinominato",
@@ -199,5 +198,6 @@
   "folderNameOld": "Non puoi aggiungere file qui finché la cartella non viene rinominata: il nome di una cartella contiene solo lettere, numeri, punti, trattini e trattini bassi.",
   "dropFilesInFolder": "Trascina i file in {folder} oppure",
   "renameLinksToo": "Le pagine che lo usano vengono aggiornate al nuovo nome.",
-  "renameLinksTooMany": "Le pagine che li usano vengono aggiornate ai nuovi nomi."
+  "renameLinksTooMany": "Le pagine che li usano vengono aggiornate ai nuovi nomi.",
+  "notAvailableHere": "Questo HAX non può ancora farlo. Aggiornalo o chiedi a chi lo gestisce."
 }

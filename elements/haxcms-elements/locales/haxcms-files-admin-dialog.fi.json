@@ -18,8 +18,7 @@
   "uploadComplete": "Lataus valmis",
   "unableToRunFileOperation": "Tiedostotoimintoa ei voitu suorittaa.",
   "fileUuidMissing": "Tiedoston UUID puuttuu",
-  "fileOperationEndpointUnavailable": "Tiedostotoimintojen päätepiste ei ole käytettävissä",
-  "fileOperationFailed": "Tiedostotoiminto epäonnistui",
+  "fileOperationFailed": "Se ei onnistunut. Yritä uudelleen.",
   "fileOperationComplete": "Tiedostotoiminto valmis",
   "fileDeleted": "Tiedosto poistettu",
   "fileRenamed": "Tiedosto nimetty uudelleen",
@@ -199,5 +198,6 @@
   "folderNameOld": "Tiedostoja ei voi lisätä tänne ennen kuin kansio on nimetty uudelleen: kansion nimessä voi olla vain kirjaimia, numeroita, pisteitä, yhdysviivoja ja alaviivoja.",
   "dropFilesInFolder": "Pudota tiedostoja kansioon {folder} tai",
   "renameLinksToo": "Sitä käyttävät sivut muutetaan käyttämään uutta nimeä.",
-  "renameLinksTooMany": "Niitä käyttävät sivut muutetaan käyttämään uusia nimiä."
+  "renameLinksTooMany": "Niitä käyttävät sivut muutetaan käyttämään uusia nimiä.",
+  "notAvailableHere": "Tämä HAX ei osaa sitä vielä. Päivitä se tai kysy sen ylläpitäjältä."
 }

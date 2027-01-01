@@ -68,7 +68,7 @@
   "importedSite": "Importerad webbplats",
   "enterAUrl": "Ange en URL",
   "importInvalidStructure": "Importen returnerade ingen giltig struktur",
-  "importFailed": "Importen misslyckades",
+  "importFailed": "Importen misslyckades. Försök igen.",
   "wordDocImportTitle": "Word-dokument",
   "wordDocImportDescription": "Importera en .docx-struktur till en ny HAX-webbplats",
   "wordDocImportTooltip": "DOCX-import",

@@ -68,7 +68,7 @@
   "importedSite": "ಆಮದು ಮಾಡಿದ ಸೈಟ್",
   "enterAUrl": "URL ನಮೂದಿಸಿ",
   "importInvalidStructure": "ಆಮದು ಮಾನ್ಯ ರಚನೆಯನ್ನು ಹಿಂತಿರುಗಿಸಲಿಲ್ಲ",
-  "importFailed": "ಆಮದು ವಿಫಲವಾಗಿದೆ",
+  "importFailed": "ಆಮದು ವಿಫಲವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "wordDocImportTitle": "Word ದಾಖಲೆ",
   "wordDocImportDescription": ".docx ರೂಪರೇಖೆಯನ್ನು ಹೊಸ HAX ಸೈಟ್‌ಗೆ ಆಮದು ಮಾಡಿ",
   "wordDocImportTooltip": "DOCX ಆಮದು",

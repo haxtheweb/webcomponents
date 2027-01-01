@@ -68,7 +68,7 @@
   "importedSite": "درآمد شدہ سائٹ",
   "enterAUrl": "URL درج کریں",
   "importInvalidStructure": "درآمد نے درست ڈھانچہ واپس نہیں کیا",
-  "importFailed": "درآمد ناکام",
+  "importFailed": "امپورٹ ناکام ہو گیا۔ دوبارہ کوشش کریں۔",
   "wordDocImportTitle": "Word دستاویز",
   "wordDocImportDescription": "ایک .docx خاکہ نئی HAX سائٹ میں درآمد کریں",
   "wordDocImportTooltip": "DOCX درآمد",

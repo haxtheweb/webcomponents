@@ -68,7 +68,7 @@
   "importedSite": "Import edilen saýt",
   "enterAUrl": "URL giriziň",
   "importInvalidStructure": "Import dogry gurluşy gaýtarmady",
-  "importFailed": "Import şowsuz boldy",
+  "importFailed": "Import şowsuz boldy. Gaýtadan synanyşyň.",
   "wordDocImportTitle": "Word resminamasy",
   "wordDocImportDescription": ".docx meýilnamasyny täze HAX saýtyna import et",
   "wordDocImportTooltip": "DOCX importy",

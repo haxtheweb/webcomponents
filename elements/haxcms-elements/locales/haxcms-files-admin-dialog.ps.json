@@ -18,8 +18,7 @@
   "uploadComplete": "پورته کول بشپړ شول",
   "unableToRunFileOperation": "د فایل عملیات نه شي ترسره کېدای.",
   "fileUuidMissing": "د فایل UUID نشته",
-  "fileOperationEndpointUnavailable": "د فایل عملیاتو پای ټکی شتون نه لري",
-  "fileOperationFailed": "د فایل عملیات ناکام شول",
+  "fileOperationFailed": "دا ونه شول. بیا هڅه وکړئ.",
   "fileOperationComplete": "د فایل عملیات بشپړ شول",
   "fileDeleted": "فایل ړنګ شو",
   "fileRenamed": "د فایل نوم بدل شو",
@@ -199,5 +198,6 @@
   "folderNameOld": "تر هغې چې د دې فولډر نوم بدل نه شي دلته فایلونه نشي ورزیاتېدای: د فولډر نوم یوازې توري، شمېرې، ټکي، ډشونه او انډرسکورونه لري.",
   "dropFilesInFolder": "فایلونه {folder} ته پرېږدئ یا",
   "renameLinksToo": "هغه پاڼې چې دا کاروي نوي نوم ته بدلېږي.",
-  "renameLinksTooMany": "هغه پاڼې چې دا کاروي نویو نومونو ته بدلېږي."
+  "renameLinksTooMany": "هغه پاڼې چې دا کاروي نویو نومونو ته بدلېږي.",
+  "notAvailableHere": "دا HAX لا دا نشي کولای. تازه یې کړئ، یا له هغه چا وپوښتئ چې چلوي یې."
 }

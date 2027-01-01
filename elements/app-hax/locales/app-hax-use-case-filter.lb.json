@@ -68,7 +68,7 @@
   "importedSite": "Importéiert Site",
   "enterAUrl": "Gitt eng URL an",
   "importInvalidStructure": "Den Import huet keng gëlteg Struktur zréckginn",
-  "importFailed": "Import feelgeschloen",
+  "importFailed": "Den Import ass feelgeschloen. Probéiert nach eng Kéier.",
   "wordDocImportTitle": "Word-Dokument",
   "wordDocImportDescription": "Eng .docx-Struktur an eng nei HAX-Site importéieren",
   "wordDocImportTooltip": "DOCX-Import",

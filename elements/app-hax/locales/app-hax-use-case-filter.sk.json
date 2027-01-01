@@ -68,7 +68,7 @@
   "importedSite": "Importovaný web",
   "enterAUrl": "Zadajte URL",
   "importInvalidStructure": "Import nevrátil platnú štruktúru",
-  "importFailed": "Import zlyhal",
+  "importFailed": "Import zlyhal. Skúste to znova.",
   "wordDocImportTitle": "Dokument Word",
   "wordDocImportDescription": "Importovať osnovu .docx do nového webu HAX",
   "wordDocImportTooltip": "Import DOCX",

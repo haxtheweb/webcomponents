@@ -1177,7 +1177,6 @@ class HaxViewSource extends I18NMixin(LitElement) {
       copiedToClipboard: "Copied to clipboard",
       prettifyHtml: "Prettify HTML",
       cleanFormatting: "Clean Formatting",
-      haxSchema: "HAX schema JSON",
       revisionHistory: "Revision history",
       scrubbedContentUpdated: "Scrubbed. Content updated.",
       formattingUpdated: "Formatting updated. Content updated.",

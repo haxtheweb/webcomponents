@@ -18,8 +18,7 @@
   "uploadComplete": "Igoera osatu da",
   "unableToRunFileOperation": "Ezin da fitxategi-eragiketa exekutatu.",
   "fileUuidMissing": "Fitxategiaren UUIDa falta da",
-  "fileOperationEndpointUnavailable": "Fitxategi-eragiketen amaiera-puntua ez dago erabilgarri",
-  "fileOperationFailed": "Fitxategi-eragiketak huts egin du",
+  "fileOperationFailed": "Ezin izan da egin. Saiatu berriro.",
   "fileOperationComplete": "Fitxategi-eragiketa osatu da",
   "fileDeleted": "Fitxategia ezabatu da",
   "fileRenamed": "Fitxategiaren izena aldatu da",
@@ -199,5 +198,6 @@
   "folderNameOld": "Ezin da fitxategirik gehitu hemen karpeta honen izena aldatu arte: karpeta-izen batek letrak, zenbakiak, puntuak, marratxoak eta azpimarrak soilik ditu.",
   "dropFilesInFolder": "Jaregin fitxategiak {folder} karpetan edo",
   "renameLinksToo": "Hura erabiltzen duten orriak izen berrira aldatzen dira.",
-  "renameLinksTooMany": "Horiek erabiltzen dituzten orriak izen berrietara aldatzen dira."
+  "renameLinksTooMany": "Horiek erabiltzen dituzten orriak izen berrietara aldatzen dira.",
+  "notAvailableHere": "HAX honek ezin du hori oraindik egin. Eguneratu, edo galdetu kudeatzen duenari."
 }

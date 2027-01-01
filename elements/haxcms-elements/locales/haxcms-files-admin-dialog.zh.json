@@ -18,8 +18,7 @@
   "uploadComplete": "上传完成",
   "unableToRunFileOperation": "无法执行文件操作。",
   "fileUuidMissing": "缺少文件 UUID",
-  "fileOperationEndpointUnavailable": "文件操作端点不可用",
-  "fileOperationFailed": "文件操作失败",
+  "fileOperationFailed": "无法完成。请重试。",
   "fileOperationComplete": "文件操作完成",
   "fileDeleted": "文件已删除",
   "fileRenamed": "文件已重命名",
@@ -199,5 +198,6 @@
   "folderNameOld": "在重命名此文件夹之前，无法向其中添加文件：文件夹名称只能包含字母、数字、点、短横线和下划线。",
   "dropFilesInFolder": "将文件拖到 {folder}，或",
   "renameLinksToo": "使用它的页面会改为新名称。",
-  "renameLinksTooMany": "使用它们的页面会改为新名称。"
+  "renameLinksTooMany": "使用它们的页面会改为新名称。",
+  "notAvailableHere": "此 HAX 尚不支持该操作。请更新，或询问其管理者。"
 }

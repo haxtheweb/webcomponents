@@ -18,8 +18,7 @@
   "uploadComplete": "अपलोड पूर्ण",
   "unableToRunFileOperation": "फाइल क्रिया चालवता आली नाही.",
   "fileUuidMissing": "फाइल UUID नाही",
-  "fileOperationEndpointUnavailable": "फाइल क्रिया एंडपॉइंट उपलब्ध नाही",
-  "fileOperationFailed": "फाइल क्रिया अयशस्वी",
+  "fileOperationFailed": "ते करता आले नाही. पुन्हा प्रयत्न करा.",
   "fileOperationComplete": "फाइल क्रिया पूर्ण",
   "fileDeleted": "फाइल हटवली",
   "fileRenamed": "फाइलचे नाव बदलले",
@@ -199,5 +198,6 @@
   "folderNameOld": "या फोल्डरचे नाव बदलेपर्यंत येथे फाइल्स जोडता येत नाहीत: फोल्डरच्या नावात फक्त अक्षरे, अंक, बिंदू, डॅश आणि अंडरस्कोर असतात.",
   "dropFilesInFolder": "{folder} मध्ये फाइल्स टाका किंवा",
   "renameLinksToo": "ती वापरणारी पृष्ठे नवीन नावानुसार बदलली जातात.",
-  "renameLinksTooMany": "त्या वापरणारी पृष्ठे नवीन नावांनुसार बदलली जातात."
+  "renameLinksTooMany": "त्या वापरणारी पृष्ठे नवीन नावांनुसार बदलली जातात.",
+  "notAvailableHere": "हे HAX अजून ते करू शकत नाही. ते अद्ययावत करा, किंवा ते चालवणाऱ्याला विचारा."
 }

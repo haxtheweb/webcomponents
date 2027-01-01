@@ -68,7 +68,7 @@
   "importedSite": "وارد شوی سایټ",
   "enterAUrl": "یو URL ولیکئ",
   "importInvalidStructure": "واردولو سم جوړښت ونه راګرځاوه",
-  "importFailed": "واردول ناکام شول",
+  "importFailed": "واردول ناکام شول. بیا هڅه وکړئ.",
   "wordDocImportTitle": "Word سند",
   "wordDocImportDescription": "د .docx خاکه په نوي HAX سایټ کې وارده کړئ",
   "wordDocImportTooltip": "د DOCX واردول",

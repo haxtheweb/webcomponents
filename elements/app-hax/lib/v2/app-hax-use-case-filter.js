@@ -135,7 +135,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       enterAUrl: "Enter a URL",
       cancel: "Cancel",
       importInvalidStructure: "Import did not return a valid structure",
-      importFailed: "Import failed",
+      importFailed: "The import failed. Try again.",
       wordDocImportTitle: "Word Doc",
       wordDocImportDescription: "Import a .docx outline into a new HAX site",
       wordDocImportTooltip: "DOCX import",

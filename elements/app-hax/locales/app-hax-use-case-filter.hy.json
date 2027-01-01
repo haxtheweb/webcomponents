@@ -68,7 +68,7 @@
   "importedSite": "Ներմուծված կայք",
   "enterAUrl": "Մուտքագրեք URL",
   "importInvalidStructure": "Ներմուծումը վավեր կառուցվածք չվերադարձրեց",
-  "importFailed": "Ներմուծումը ձախողվեց",
+  "importFailed": "Ներմուծումը ձախողվեց։ Կրկին փորձեք։",
   "wordDocImportTitle": "Word փաստաթուղթ",
   "wordDocImportDescription": "Ներմուծել .docx ուրվագիծ նոր HAX կայքում",
   "wordDocImportTooltip": "DOCX ներմուծում",

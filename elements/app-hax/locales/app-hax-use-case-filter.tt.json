@@ -68,7 +68,7 @@
   "importedSite": "Импортланган сайт",
   "enterAUrl": "URL кертегез",
   "importInvalidStructure": "Импорт дөрес структура кайтармады",
-  "importFailed": "Импорт уңышсыз",
+  "importFailed": "Импорт барып чыкмады. Кабатлап карагыз.",
   "wordDocImportTitle": "Word документы",
   "wordDocImportDescription": ".docx структурасын яңа HAX сайтына импортлау",
   "wordDocImportTooltip": "DOCX импорты",

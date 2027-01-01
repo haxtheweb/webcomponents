@@ -13,7 +13,7 @@ import { toJS } from "mobx";
 // the context element's this.t (haxcms-site-editor-ui, haxcms namespace)
 const EDIT_SLUG_T = {
   noActivePageFound: "No active page found",
-  saveSlugValue: "Save slug: {slug}",
+  saveSlugValue: "New address: {slug}",
 };
 const _t = (context, key) =>
   context && context.t && context.t[key] ? context.t[key] : EDIT_SLUG_T[key];

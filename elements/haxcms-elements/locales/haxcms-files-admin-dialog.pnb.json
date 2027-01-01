@@ -18,8 +18,7 @@
   "uploadComplete": "اپ لوڈ پورا",
   "unableToRunFileOperation": "فائل کارروائی نئیں چل سکی۔",
   "fileUuidMissing": "فائل UUID غائب اے",
-  "fileOperationEndpointUnavailable": "فائل کارروائی ایںڈ پوائنٹ دستیاب نئیں",
-  "fileOperationFailed": "فائل کارروائی ناکام",
+  "fileOperationFailed": "ایہ نہیں ہو سکیا۔ فیر کوشش کرو۔",
   "fileOperationComplete": "فائل کارروائی پوری",
   "fileDeleted": "فائل مٹ گئی",
   "fileRenamed": "فائل دا ناں بدل گیا",
@@ -199,5 +198,6 @@
   "folderNameOld": "جدوں تیکر ایس فولڈر دا ناں نہیں بدلیا جاندا، ایتھے فائلاں نہیں پائیاں جا سکدیاں: فولڈر دے ناں وچ صرف اکھر، ہندسے، ٹِبکے، ڈیش تے انڈرسکور ہوندے نیں۔",
   "dropFilesInFolder": "فائلاں {folder} وچ سُٹو یا",
   "renameLinksToo": "ایہنوں ورتن والے صفحے نویں ناں تے بدل دتے جاندے نیں۔",
-  "renameLinksTooMany": "ایہناں نوں ورتن والے صفحے نویں ناواں تے بدل دتے جاندے نیں۔"
+  "renameLinksTooMany": "ایہناں نوں ورتن والے صفحے نویں ناواں تے بدل دتے جاندے نیں۔",
+  "notAvailableHere": "ایہ HAX ہجے ایہ نئیں کر سکدا۔ ایہنوں اپڈیٹ کرو، یا چلان والے نوں پچھو۔"
 }

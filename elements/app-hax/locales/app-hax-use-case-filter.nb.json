@@ -68,7 +68,7 @@
   "importedSite": "Importert nettsted",
   "enterAUrl": "Skriv inn en URL",
   "importInvalidStructure": "Importen returnerte ikke en gyldig struktur",
-  "importFailed": "Importen mislyktes",
+  "importFailed": "Importen mislyktes. Prøv igjen.",
   "wordDocImportTitle": "Word-dokument",
   "wordDocImportDescription": "Importer en .docx-disposisjon til et nytt HAX-nettsted",
   "wordDocImportTooltip": "DOCX-import",

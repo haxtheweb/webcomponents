@@ -18,8 +18,7 @@
   "uploadComplete": "Oplade foltôge",
   "unableToRunFileOperation": "Kin triemoperaasje net útfiere.",
   "fileUuidMissing": "Triem-UUID ûntbrekt",
-  "fileOperationEndpointUnavailable": "Einpunt foar triemoperaasjes is net beskikber",
-  "fileOperationFailed": "Triemoperaasje mislearre",
+  "fileOperationFailed": "Dat koe net dien wurde. Besykje it nochris.",
   "fileOperationComplete": "Triemoperaasje foltôge",
   "fileDeleted": "Triem wiske",
   "fileRenamed": "Triem omneamd",
@@ -199,5 +198,6 @@
   "folderNameOld": "Hjir kinne gjin bestannen tafoege wurde oant dizze map omneamd is: in mapnamme hat allinnich letters, sifers, punten, streepkes en ûnderstreekjes.",
   "dropFilesInFolder": "Sleep bestannen nei {folder} of",
   "renameLinksToo": "Siden dy't it brûke, wurde oanpast oan de nije namme.",
-  "renameLinksTooMany": "Siden dy't se brûke, wurde oanpast oan de nije nammen."
+  "renameLinksTooMany": "Siden dy't se brûke, wurde oanpast oan de nije nammen.",
+  "notAvailableHere": "Dizze HAX kin dat noch net. Wurkje it by, of freegje wa't it beheart."
 }

@@ -18,8 +18,7 @@
   "uploadComplete": "Barkirin qediya",
   "unableToRunFileOperation": "Kiryara pelê nayê meşandin.",
   "fileUuidMissing": "UUID a pelê tune ye",
-  "fileOperationEndpointUnavailable": "Endpointa kiryara pelê berdest nîne",
-  "fileOperationFailed": "Kiryara pelê bi ser neket",
+  "fileOperationFailed": "Ew nehat kirin. Dîsa biceribîne.",
   "fileOperationComplete": "Kiryara pelê qediya",
   "fileDeleted": "Pel hat jêbirin",
   "fileRenamed": "Navê pelê hat guhertin",
@@ -199,5 +198,6 @@
   "folderNameOld": "Heta ku navê vê peldankê neyê guhertin pel li vir nayên zêdekirin: navê peldankê tenê tîp, hejmar, xal, xêzik û binxêzan dihewîne.",
   "dropFilesInFolder": "Pelan berde nav {folder} an",
   "renameLinksToo": "Rûpelên ku wê bi kar tînin li gorî navê nû têne guhertin.",
-  "renameLinksTooMany": "Rûpelên ku wan bi kar tînin li gorî navên nû têne guhertin."
+  "renameLinksTooMany": "Rûpelên ku wan bi kar tînin li gorî navên nû têne guhertin.",
+  "notAvailableHere": "Ev HAX hîn nikare wê bike. Wê nûve bike, an ji kesê ku wê dimeşîne bipirse."
 }

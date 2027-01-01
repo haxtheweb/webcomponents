@@ -18,8 +18,7 @@
   "uploadComplete": "Muat naik selesai",
   "unableToRunFileOperation": "Tidak dapat menjalankan operasi fail.",
   "fileUuidMissing": "UUID fail tiada",
-  "fileOperationEndpointUnavailable": "Titik akhir operasi fail tidak tersedia",
-  "fileOperationFailed": "Operasi fail gagal",
+  "fileOperationFailed": "Itu tidak dapat dilakukan. Cuba lagi.",
   "fileOperationComplete": "Operasi fail selesai",
   "fileDeleted": "Fail dipadam",
   "fileRenamed": "Fail dinamakan semula",
@@ -199,5 +198,6 @@
   "folderNameOld": "Fail tidak boleh ditambah di sini sehingga folder ini dinamakan semula: nama folder hanya mengandungi huruf, nombor, titik, sempang dan garis bawah.",
   "dropFilesInFolder": "Lepaskan fail ke dalam {folder} atau",
   "renameLinksToo": "Halaman yang menggunakannya ditukar kepada nama baharu.",
-  "renameLinksTooMany": "Halaman yang menggunakannya ditukar kepada nama-nama baharu."
+  "renameLinksTooMany": "Halaman yang menggunakannya ditukar kepada nama-nama baharu.",
+  "notAvailableHere": "HAX ini belum boleh melakukannya. Kemas kini, atau tanya pengendalinya."
 }

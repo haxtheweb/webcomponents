@@ -205,29 +205,17 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       acceptedFileFormats: "Accepted file formats",
       systemWideDefaults: "System-wide defaults",
       defaultLanguageForNewSites: "Default language for new sites",
-      statusPanelIntro:
-        "System health report modeled after the admin status table, using backend-friendly keys for both PHP and NodeJS deployments.",
-      skeletonsPanelIntro:
-        "Enable or disable the Kits discovered from the Kit listing endpoint.",
       themesPanelIntro:
         "Enable or disable installable themes discovered from the theme listing source.",
       blocksPanelIntro:
         "Choose which blocks people can add in the editor, on every site. A site can narrow this list for itself.",
       mediaPanelIntro:
         "Set image quality, upload constraints, and transformation behavior defaults.",
-      mediaPolicySectionDescription:
-        "Media policy values are stored in system-level media settings.",
       configurationPanelIntro:
         "Set the default language for new sites and system-wide settings like the page cache.",
-      performanceSectionDescription:
-        "Performance settings are stored in the system config performance block.",
-      localizationSectionDescription:
-        "Localization defaults are stored in the system config localization block.",
-      schemaEndpointUnavailable:
-        "Schema file operation endpoint is unavailable.",
       networkRequestFailed: "Network request failed.",
       schemaOperationFailed: "Schema file operation failed.",
-      requestFailed: "Request failed.",
+      requestFailed: "That could not be done. Try again.",
       uploadingSkeleton: "Uploading Kit…",
       uploadedSkeleton: "Uploaded Kit: {machineName}",
       skeletonUploaded: "Kit uploaded.",
@@ -237,10 +225,11 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       unableToSaveSkeletonOptions: "Unable to save Kit options",
       themeOptionsSaved: "{count} theme options saved",
       unableToSaveThemeOptions: "Unable to save theme options",
+      notAvailableHere:
+        "This HAX can't do that yet. Update it, or ask whoever runs it.",
+
       panelSaved: "{panel} saved",
       unableToSavePanel: "Unable to save {panel}",
-      panelSavedLocallyPending:
-        "{panel} saved locally (backend wiring pending)",
       enabledBlocksSaved: "Enabled blocks saved",
       unableToSaveEnabledBlocks: "Unable to save enabled blocks",
       savedMediaSettingsLoadFailed:
@@ -275,8 +264,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         "System-level controls for runtime status, Kits, themes, allowed blocks, media defaults, configuration defaults, and global custom code.",
       loadingSkeletonOptions: "Loading Kit options…",
       dragDropSkeleton: "Drag and drop a Kit JSON file to add it to user Kits.",
-      uploadEndpointUnavailable:
-        "Upload endpoint unavailable for this backend.",
       enabled: "Enabled",
       skeleton: "Kit",
       actions: "Actions",
@@ -291,13 +278,11 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       skeletonNameRequired: "Kit name is required.",
       skeletonNameNeedsAlphanumeric:
         "Kit name must include letters or numbers.",
-      renameEndpointUnavailable: "Rename endpoint is unavailable.",
       renamedSkeleton: "Renamed Kit to {machineName}.",
       unableToRenameSkeleton: "Unable to rename Kit.",
       deleteConfirmationUnavailable: "Delete confirmation is unavailable.",
       deleteSkeletonConfirm:
         'Delete Kit "{machineName}"? This cannot be undone.',
-      deleteEndpointUnavailable: "Delete endpoint is unavailable.",
       deletedSkeleton: "Deleted Kit {machineName}.",
       unableToDeleteSkeleton: "Unable to delete Kit.",
       renameSkeletonNamed: "Rename Kit {machineName}",
@@ -376,8 +361,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       installUnknown: "Unknown",
       updatesManagedByHost:
         "Updates for this install are managed by your host.",
-      updateChecksOff:
-        "Update checks are turned off (updates.check in config.json).",
+      updateChecksOff: "Update checks are turned off.",
       releaseNotes: "Release notes",
       releasedOn: "Released {date}",
       downloadZip: "Download zip",
@@ -1297,7 +1281,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
             key: "media-policy",
             label: this.t.mediaPolicy,
             icon: HaxUiAdminIcons.image,
-            description: this.t.mediaPolicySectionDescription,
             fields: [
               {
                 property: "jpegQuality",
@@ -1336,7 +1319,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
             key: "localization",
             label: this.t.localization,
             icon: HaxUiAdminIcons.language,
-            description: this.t.localizationSectionDescription,
             fields: [
               {
                 property: "defaultLanguage",
@@ -1351,7 +1333,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
             key: "performance",
             label: this.t.performance,
             icon: HaxUiAdminIcons.freshness,
-            description: this.t.performanceSectionDescription,
             fields: [
               {
                 property: "pageCacheEnabled",
@@ -1991,9 +1972,10 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
             this._panelLabel(panelKey).toLowerCase(),
           );
     } else {
-      this.statusMessage = this.t.panelSavedLocallyPending.replace(
-        "{panel}",
-        () => this._panelLabel(panelKey),
+      // a panel nothing here saves: never say that it was
+      saved = false;
+      this.statusMessage = this.t.unableToSavePanel.replace("{panel}", () =>
+        this._panelLabel(panelKey).toLowerCase(),
       );
     }
     this._saveTone = saved ? "saved" : "error";
@@ -3365,7 +3347,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       return;
     }
     if (!this._hasSkeletonRenameEndpoint()) {
-      this.statusMessage = this.t.renameEndpointUnavailable;
+      this.statusMessage = this.t.notAvailableHere;
       return;
     }
     this.skeletonActionBusy = true;
@@ -3426,7 +3408,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       return;
     }
     if (!this._hasSkeletonDeleteEndpoint()) {
-      this.statusMessage = this.t.deleteEndpointUnavailable;
+      this.statusMessage = this.t.notAvailableHere;
       return;
     }
     this.skeletonActionBusy = true;
@@ -4913,7 +4895,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
                 aria-hidden="true"
               ></hax-upload-field>
             `
-          : html`<p class="hax-ui-note">${this.t.uploadEndpointUnavailable}</p>`
+          : html`<p class="hax-ui-note">${this.t.notAvailableHere}</p>`
       }
       ${
         options.length === 0 && !this.loadingSkeletons
@@ -5302,7 +5284,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       <div class="hax-ui-field-row" id="group-${section.key}">
         <div class="hax-ui-field-label">
           <span class="name">${section.label}</span>
-          <p>${section.description}</p>
+          ${section.description ? html`<p>${section.description}</p>` : nothing}
         </div>
         <div class="hax-ui-field-control">
           <simple-fields

@@ -18,8 +18,7 @@
   "uploadComplete": "Nahrávání dokončeno",
   "unableToRunFileOperation": "Operaci se souborem nelze spustit.",
   "fileUuidMissing": "Chybí UUID souboru",
-  "fileOperationEndpointUnavailable": "Koncový bod operací se soubory není k dispozici",
-  "fileOperationFailed": "Operace se souborem selhala",
+  "fileOperationFailed": "To se nepodařilo. Zkuste to znovu.",
   "fileOperationComplete": "Operace se souborem dokončena",
   "fileDeleted": "Soubor smazán",
   "fileRenamed": "Soubor přejmenován",
@@ -199,5 +198,6 @@
   "folderNameOld": "Dokud se tato složka nepřejmenuje, nelze sem přidávat soubory: název složky smí obsahovat jen písmena, číslice, tečky, pomlčky a podtržítka.",
   "dropFilesInFolder": "Přetáhněte soubory do složky {folder} nebo",
   "renameLinksToo": "Stránky, které jej používají, se změní na nový název.",
-  "renameLinksTooMany": "Stránky, které je používají, se změní na nové názvy."
+  "renameLinksTooMany": "Stránky, které je používají, se změní na nové názvy.",
+  "notAvailableHere": "Tento HAX to zatím neumí. Aktualizujte ho, nebo se zeptejte toho, kdo ho spravuje."
 }

@@ -18,8 +18,7 @@
   "uploadComplete": "Wichachiy tukusqa",
   "unableToRunFileOperation": "Mana atikunchu willañiqi rurayta.",
   "fileUuidMissing": "Willañiqip UUID-nin mana kanchu",
-  "fileOperationEndpointUnavailable": "Willañiqi ruray endpoint mana kanchu",
-  "fileOperationFailed": "Willañiqi ruray pantarqan",
+  "fileOperationFailed": "Chayqa mana atikurqanchu. Yapamanta kallpachakuy.",
   "fileOperationComplete": "Willañiqi ruray tukusqa",
   "fileDeleted": "Willañiqi qullusqa",
   "fileRenamed": "Willañiqip sutin tikrasqa",
@@ -199,5 +198,6 @@
   "folderNameOld": "Kay carpetapa sutin tikranaykikama kayman willañiqikunata mana yapayta atikunchu: carpetapa sutinqa sanampakunata, yupaykunata, puntokunata, guionkunata, uraypi guionkunatallam hap'in.",
   "dropFilesInFolder": "Willañiqikunata {folder}-man kachariy utaq",
   "renameLinksToo": "Llamk'achiq panqakunaqa musuq sutiman tikrasqa.",
-  "renameLinksTooMany": "Llamk'achiq panqakunaqa musuq sutikunaman tikrasqa."
+  "renameLinksTooMany": "Llamk'achiq panqakunaqa musuq sutikunaman tikrasqa.",
+  "notAvailableHere": "Kay HAXqa manaraqmi chayta ruwayta atinchu. Musuqyachiy, utaq apaqninta tapuy."
 }

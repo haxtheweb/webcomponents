@@ -6,6 +6,7 @@ import {
   apiMessageParts,
   translateApiCode,
   haxcmsApiMessage,
+  haxcmsJobError,
   isHardDenial,
   REFRESHABLE_AUTH_CODES,
 } from "../lib/core/utils/HAXCMSApiMessages.js";
@@ -274,5 +275,23 @@ describe("isHardDenial (no refresh can fix it)", () => {
     expect(isHardDenial({ status: 403 })).to.equal(false);
     expect(isHardDenial({ status: 403, message: "expired" })).to.equal(false);
     expect(isHardDenial(null)).to.equal(false);
+  });
+
+  it("says why a background job failed in the user's language", () => {
+    const job = {
+      error: 'Unsupported export format "odt"',
+      errorCode: "EXPORT_FORMAT_UNSUPPORTED",
+      errorParams: { format: "odt" },
+    };
+    HAXCMSApiMessages.t = { ...HAXCMS_API_MESSAGES_EN };
+    expect(haxcmsJobError(job)).to.equal(job.error);
+    HAXCMSApiMessages.t = {
+      ...HAXCMS_API_MESSAGES_EN,
+      EXPORT_FORMAT_UNSUPPORTED: "Kein Export als {format}.",
+    };
+    expect(haxcmsJobError(job)).to.equal("Kein Export als odt.");
+    // a backend that sends no code, and a job that says nothing
+    expect(haxcmsJobError({ error: "Disk full" })).to.equal("Disk full");
+    expect(haxcmsJobError(null, "It failed")).to.equal("It failed");
   });
 });

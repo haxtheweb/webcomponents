@@ -31,7 +31,7 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
       enterUserName: "Enter User name",
       invalidUsernameOrPassword: "Invalid Username or Password",
       tooManyAttempts:
-        "Too many failed login attempts. Try again in {minutes} minute(s).",
+        "Too many failed sign-in attempts. Try again in {minutes} minute(s).",
       cannotReachServer:
         "Can't reach the server. Check your connection and try again.",
       sessionNotVerified:

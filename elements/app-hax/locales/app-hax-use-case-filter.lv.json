@@ -68,7 +68,7 @@
   "importedSite": "Importēta vietne",
   "enterAUrl": "Ievadiet URL",
   "importInvalidStructure": "Importēšana neatgrieza derīgu struktūru",
-  "importFailed": "Importēšana neizdevās",
+  "importFailed": "Importēšana neizdevās. Mēģiniet vēlreiz.",
   "wordDocImportTitle": "Word dokuments",
   "wordDocImportDescription": "Importēt .docx struktūru jaunā HAX vietnē",
   "wordDocImportTooltip": "DOCX importēšana",

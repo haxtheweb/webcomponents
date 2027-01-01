@@ -55,7 +55,7 @@ export class AppHaxSiteDetails extends I18NMixin(SimpleColors) {
       siteOperationConfirmTitle: "{operationName} {siteName}?",
       siteOperationConfirmMessage:
         "Are you sure you want to {operation} {siteName}?",
-      siteOperationSuccessful: "{siteName} {operation} successful!",
+      siteOperationSuccessful: "{siteName} {operation} successful",
       siteOperationFailed: "{siteName} {operation} failed",
       downloadPreparing: "Getting {siteName} ready to download",
     };

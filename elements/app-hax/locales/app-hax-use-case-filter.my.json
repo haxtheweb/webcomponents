@@ -68,7 +68,7 @@
   "importedSite": "တင်သွင်းထားသော ဆိုက်",
   "enterAUrl": "URL တစ်ခု ထည့်ပါ",
   "importInvalidStructure": "တင်သွင်းမှုက မှန်ကန်သော ဖွဲ့စည်းပုံကို ပြန်မပေးပါ",
-  "importFailed": "တင်သွင်းမှု မအောင်မြင်ပါ",
+  "importFailed": "တင်သွင်းမှု မအောင်မြင်ပါ။ ထပ်ကြိုးစားပါ။",
   "wordDocImportTitle": "Word စာရွက်",
   "wordDocImportDescription": ".docx အကြမ်းဖျင်းကို HAX ဆိုက်အသစ်သို့ တင်သွင်းရန်",
   "wordDocImportTooltip": "DOCX တင်သွင်းမှု",

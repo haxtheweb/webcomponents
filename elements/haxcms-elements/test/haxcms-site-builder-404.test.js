@@ -45,4 +45,22 @@ describe("haxcms-site-builder 404", () => {
     );
     await waitUntil(() => view.shadowRoot, "the lost page draws");
   });
+
+  it("asks for no file for an address with no page", async () => {
+    const asked = [];
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = (url) => {
+      asked.push(String(url));
+      return Promise.resolve(new Response("", { status: 404 }));
+    };
+    try {
+      builder.activeItemLocation = "hax-fake-404.html";
+      await builder.loadPageData();
+      expect(asked).to.deep.equal([]);
+      expect(theme.querySelector("site-lost-page")).to.exist;
+      expect(builder.loading).to.equal(false);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
 });

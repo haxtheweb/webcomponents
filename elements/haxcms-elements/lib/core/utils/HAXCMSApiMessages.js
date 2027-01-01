@@ -137,7 +137,7 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
     "The number of pages changed unexpectedly, so nothing was saved.",
   ITEM_NOT_FOUND: "Page not found.",
   ITEM_UPDATE_FAILED: "Unable to update the page.",
-  OUTLINE_INVALID: "The outline is invalid.",
+  OUTLINE_INVALID: "The outline is invalid. Reload the page and try again.",
   OUTLINE_TOO_DEEP: "Pages can be nested at most {max} levels deep.",
   SITE_BUSY: "This site is busy saving another change. Try again in a moment.",
   TRASH_ENTRY_NOT_FOUND: "That page is no longer in the trash.",
@@ -145,7 +145,22 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   TRASH_RESTORE_FAILED: "The page could not be restored from the trash.",
   PAGE_BREAK_REQUIRED:
     "The content must include a page break. Only content after it is saved.",
-  CONTENT_INVALID: "The page content is invalid.",
+  PAGE_ADDRESS_TAKEN: "Another page already has this address.",
+  PAGE_UNDER_ITSELF: "A page can't be placed under itself or a page below it.",
+  PAGE_PARENT_INVALID: "The parent page must be a page in this site.",
+  PAGE_ADDRESS_REQUIRED: "The address can't be blank.",
+  PAGE_POSITION_INVALID: "The position must be a whole number, 0 or more.",
+  HOME_PAGE_INVALID: "The home page must be a page in this site.",
+  LICENSE_INVALID: "The license must be one on the list.",
+  LOGO_INVALID: "The logo must be a file in this site or a web address.",
+  DOMAIN_INVALID: "The domain must be a web address.",
+  ATTRIBUTION_REQUIRED:
+    "This site credits work it was remixed from, so attribution stays on.",
+  VALUE_NOT_FLAG: "{name} must be true or false.",
+  VALUE_NOT_TEXT: "{name} must be text.",
+  ONE_SITE_ONLY: "This HAXcms holds one site, and it already has it.",
+  CONTENT_INVALID:
+    "The page content is invalid. Reload the page and try again.",
   REVISION_NOT_FOUND: "Revision not found.",
   REVISION_LOAD_FAILED: "Unable to load the page history.",
   REVISION_RESTORE_FAILED: "Unable to restore that version of the page.",
@@ -181,7 +196,7 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   FILE_NAME_INVALID: "That file name can't be used.",
   FILE_PATH_INVALID: "Invalid file path.",
   FILE_OP_UNSUPPORTED: "Unsupported file operation.",
-  FILE_OP_FAILED: "The file operation failed.",
+  FILE_OP_FAILED: "The file operation failed. Try again.",
   UPLOAD_MISSING: "No file was uploaded.",
   UPLOAD_READ_FAILED: "Unable to read the uploaded file.",
   UPLOAD_WRONG_TYPE: "Wrong file type. Expected {expected}.",
@@ -224,12 +239,12 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   IMPORT_EMPTY: "The import didn't find any pages.",
   IMPORT_SOURCE_INVALID: "The import source couldn't be found or read.",
   IMPORT_FETCH_FAILED: "Unable to fetch the import source.",
-  IMPORT_FAILED: "The import failed.",
+  IMPORT_FAILED: "The import failed. Try again.",
   IMPORT_RIGHTS_RESERVED:
     "This source is marked all rights reserved, so it wasn't imported. Ask the owner for permission or for a license that allows reuse.",
   EXPORT_FORMAT_UNSUPPORTED: 'Export format "{format}" isn\'t supported.',
-  EXPORT_FAILED: "The export failed.",
-  CONVERSION_FAILED: "The conversion failed.",
+  EXPORT_FAILED: "The export failed. Try again.",
+  CONVERSION_FAILED: "The conversion failed. Try again.",
   PARAM_REQUIRED: "A required value is missing: {param}.",
   INVALID_REQUEST: "Invalid request.",
   PARAM_INVALID: "Invalid value: {param}.",
@@ -486,4 +501,21 @@ export function haxcmsApiMessage(response, fallback = "") {
     return parts.message;
   }
   return fallback;
+}
+
+/**
+ * Text to show people for why a background job failed.
+ * @param {object} job a job as the API sends it: `error`, and `errorCode`
+ *   with `errorParams` when the message has a code
+ * @param {string} fallback text when the job says nothing
+ */
+export function haxcmsJobError(job, fallback = "") {
+  return haxcmsApiMessage(
+    {
+      message: job && typeof job.error === "string" ? job.error : "",
+      code: job && job.errorCode,
+      params: job && job.errorParams,
+    },
+    fallback,
+  );
 }

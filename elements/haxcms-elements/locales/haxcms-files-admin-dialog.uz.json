@@ -18,8 +18,7 @@
   "uploadComplete": "Yuklash tugallandi",
   "unableToRunFileOperation": "Fayl amalini bajarib boʻlmadi.",
   "fileUuidMissing": "Fayl UUID si yoʻq",
-  "fileOperationEndpointUnavailable": "Fayl amali endpointi mavjud emas",
-  "fileOperationFailed": "Fayl amali muvaffaqiyatsiz",
+  "fileOperationFailed": "Buni bajarib bo'lmadi. Qayta urinib ko'ring.",
   "fileOperationComplete": "Fayl amali bajarildi",
   "fileDeleted": "Fayl oʻchirildi",
   "fileRenamed": "Fayl nomi oʻzgartirildi",
@@ -199,5 +198,6 @@
   "folderNameOld": "Bu papka nomi oʻzgartirilmaguncha bu yerga fayl qoʻshib boʻlmaydi: papka nomi faqat harflar, raqamlar, nuqtalar, defislar va pastki chiziqlardan iborat boʻladi.",
   "dropFilesInFolder": "Fayllarni {folder} papkasiga tashlang yoki",
   "renameLinksToo": "Undan foydalanadigan sahifalar yangi nomga moslab oʻzgartiriladi.",
-  "renameLinksTooMany": "Ulardan foydalanadigan sahifalar yangi nomlarga moslab oʻzgartiriladi."
+  "renameLinksTooMany": "Ulardan foydalanadigan sahifalar yangi nomlarga moslab oʻzgartiriladi.",
+  "notAvailableHere": "Bu HAX buni hali qila olmaydi. Uni yangilang yoki boshqaruvchisidan so'rang."
 }

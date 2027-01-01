@@ -18,8 +18,7 @@
   "uploadComplete": "Otpremanje završeno",
   "unableToRunFileOperation": "Nije moguće izvršiti operaciju s datotekom.",
   "fileUuidMissing": "Nedostaje UUID datoteke",
-  "fileOperationEndpointUnavailable": "Krajnja tačka za operacije s datotekama nije dostupna",
-  "fileOperationFailed": "Operacija s datotekom nije uspjela",
+  "fileOperationFailed": "To nije uspjelo. Pokušajte ponovo.",
   "fileOperationComplete": "Operacija s datotekom završena",
   "fileDeleted": "Datoteka izbrisana",
   "fileRenamed": "Datoteka preimenovana",
@@ -199,5 +198,6 @@
   "folderNameOld": "Datoteke se ne mogu dodati ovdje dok se ovaj folder ne preimenuje: naziv foldera sadrži samo slova, brojeve, tačke, crtice i donje crte.",
   "dropFilesInFolder": "Prevucite datoteke u {folder} ili",
   "renameLinksToo": "Stranice koje je koriste mijenjaju se na novi naziv.",
-  "renameLinksTooMany": "Stranice koje ih koriste mijenjaju se na nove nazive."
+  "renameLinksTooMany": "Stranice koje ih koriste mijenjaju se na nove nazive.",
+  "notAvailableHere": "Ovaj HAX to još ne može. Ažurirajte ga ili pitajte onoga ko ga održava."
 }

@@ -68,7 +68,7 @@
   "importedSite": "موقع مستورد",
   "enterAUrl": "أدخل URL",
   "importInvalidStructure": "لم يُرجع الاستيراد بنية صالحة",
-  "importFailed": "فشل الاستيراد",
+  "importFailed": "فشل الاستيراد. حاول مرة أخرى.",
   "wordDocImportTitle": "مستند Word",
   "wordDocImportDescription": "استيراد مخطط .docx إلى موقع HAX جديد",
   "wordDocImportTooltip": "استيراد DOCX",

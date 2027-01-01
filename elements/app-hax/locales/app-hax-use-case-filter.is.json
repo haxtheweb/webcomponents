@@ -68,7 +68,7 @@
   "importedSite": "Innfluttur vefur",
   "enterAUrl": "Sláðu inn URL-slóð",
   "importInvalidStructure": "Innflutningur skilaði ekki gildri uppbyggingu",
-  "importFailed": "Innflutningur mistókst",
+  "importFailed": "Innflutningurinn mistókst. Reyndu aftur.",
   "wordDocImportTitle": "Word-skjal",
   "wordDocImportDescription": "Flytja .docx-efnisyfirlit inn í nýjan HAX-vef",
   "wordDocImportTooltip": "DOCX-innflutningur",

@@ -68,7 +68,7 @@
   "importedSite": "Сомонаи воридшуда",
   "enterAUrl": "URL ворид кунед",
   "importInvalidStructure": "Воридот сохтори дуруст барнагардонд",
-  "importFailed": "Воридот муяссар нашуд",
+  "importFailed": "Воридот ноком шуд. Бори дигар кӯшиш кунед.",
   "wordDocImportTitle": "Ҳуҷҷати Word",
   "wordDocImportDescription": "Воридоти нақшаи .docx ба сомонаи нави HAX",
   "wordDocImportTooltip": "Воридоти DOCX",

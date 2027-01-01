@@ -68,7 +68,7 @@
   "importedSite": "Lloc importat",
   "enterAUrl": "Introdueix un URL",
   "importInvalidStructure": "La importació no ha retornat una estructura vàlida",
-  "importFailed": "Ha fallat la importació",
+  "importFailed": "La importació ha fallat. Torneu-ho a provar.",
   "wordDocImportTitle": "Document de Word",
   "wordDocImportDescription": "Importa un esquema .docx a un lloc HAX nou",
   "wordDocImportTooltip": "Importació DOCX",

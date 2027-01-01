@@ -68,7 +68,7 @@
   "importedSite": "Импортированный сайт",
   "enterAUrl": "Введите URL",
   "importInvalidStructure": "Импорт не вернул допустимую структуру",
-  "importFailed": "Сбой импорта",
+  "importFailed": "Не удалось выполнить импорт. Попробуйте ещё раз.",
   "wordDocImportTitle": "Документ Word",
   "wordDocImportDescription": "Импортировать план из .docx в новый сайт HAX",
   "wordDocImportTooltip": "Импорт DOCX",

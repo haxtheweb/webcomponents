@@ -18,8 +18,7 @@
   "uploadComplete": "Téléversement terminé",
   "unableToRunFileOperation": "Impossible d'exécuter l'opération sur le fichier.",
   "fileUuidMissing": "L'UUID du fichier est manquant",
-  "fileOperationEndpointUnavailable": "Le point de terminaison des opérations sur les fichiers n'est pas disponible",
-  "fileOperationFailed": "L'opération sur le fichier a échoué",
+  "fileOperationFailed": "Cela n'a pas pu être fait. Réessayez.",
   "fileOperationComplete": "Opération sur le fichier terminée",
   "fileDeleted": "Fichier supprimé",
   "fileRenamed": "Fichier renommé",
@@ -199,5 +198,6 @@
   "folderNameOld": "Impossible d’ajouter des fichiers ici tant que ce dossier n’est pas renommé : un nom de dossier ne contient que des lettres, des chiffres, des points, des tirets et des traits de soulignement.",
   "dropFilesInFolder": "Déposez des fichiers dans {folder} ou",
   "renameLinksToo": "Les pages qui l’utilisent prennent le nouveau nom.",
-  "renameLinksTooMany": "Les pages qui les utilisent prennent les nouveaux noms."
+  "renameLinksTooMany": "Les pages qui les utilisent prennent les nouveaux noms.",
+  "notAvailableHere": "Ce HAX ne sait pas encore faire cela. Mettez-le à jour ou demandez à la personne qui le gère."
 }

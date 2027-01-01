@@ -18,8 +18,7 @@
   "uploadComplete": "اپ لوڈ مکمل",
   "unableToRunFileOperation": "فائل آپریشن نہیں چل سکا۔",
   "fileUuidMissing": "فائل UUID موجود نہیں",
-  "fileOperationEndpointUnavailable": "فائل آپریشن اینڈپوائنٹ دستیاب نہیں",
-  "fileOperationFailed": "فائل آپریشن ناکام",
+  "fileOperationFailed": "یہ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
   "fileOperationComplete": "فائل آپریشن مکمل",
   "fileDeleted": "فائل حذف ہو گئی",
   "fileRenamed": "فائل کا نام بدل گیا",
@@ -199,5 +198,6 @@
   "folderNameOld": "جب تک اس فولڈر کا نام نہ بدلا جائے یہاں فائلیں شامل نہیں کی جا سکتیں: فولڈر کے نام میں صرف حروف، اعداد، نقطے، ڈیش اور انڈر اسکور ہوتے ہیں۔",
   "dropFilesInFolder": "فائلیں {folder} میں چھوڑیں یا",
   "renameLinksToo": "اسے استعمال کرنے والے صفحات نئے نام کے مطابق بدل دیے جاتے ہیں۔",
-  "renameLinksTooMany": "انہیں استعمال کرنے والے صفحات نئے ناموں کے مطابق بدل دیے جاتے ہیں۔"
+  "renameLinksTooMany": "انہیں استعمال کرنے والے صفحات نئے ناموں کے مطابق بدل دیے جاتے ہیں۔",
+  "notAvailableHere": "یہ HAX ابھی ایسا نہیں کر سکتا۔ اسے اپ ڈیٹ کریں، یا اسے چلانے والے سے پوچھیں۔"
 }

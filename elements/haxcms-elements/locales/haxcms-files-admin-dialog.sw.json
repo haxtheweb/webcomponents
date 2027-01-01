@@ -18,8 +18,7 @@
   "uploadComplete": "Upakiaji umekamilika",
   "unableToRunFileOperation": "Imeshindwa kutekeleza operesheni ya faili.",
   "fileUuidMissing": "UUID ya faili haipo",
-  "fileOperationEndpointUnavailable": "Sehemu ya mwisho ya operesheni ya faili haipatikani",
-  "fileOperationFailed": "Operesheni ya faili imeshindwa",
+  "fileOperationFailed": "Hilo halikuweza kufanyika. Jaribu tena.",
   "fileOperationComplete": "Operesheni ya faili imekamilika",
   "fileDeleted": "Faili imefutwa",
   "fileRenamed": "Jina la faili limebadilishwa",
@@ -199,5 +198,6 @@
   "folderNameOld": "Faili haziwezi kuongezwa hapa hadi jina la folda hii libadilishwe: jina la folda lina herufi, nambari, nukta, vistari na mistari ya chini pekee.",
   "dropFilesInFolder": "Dondosha faili ndani ya {folder} au",
   "renameLinksToo": "Kurasa zinazoitumia zinabadilishwa ili kutumia jina jipya.",
-  "renameLinksTooMany": "Kurasa zinazozitumia zinabadilishwa ili kutumia majina mapya."
+  "renameLinksTooMany": "Kurasa zinazozitumia zinabadilishwa ili kutumia majina mapya.",
+  "notAvailableHere": "HAX hii bado haiwezi kufanya hivyo. Isasishe, au muulize anayeiendesha."
 }

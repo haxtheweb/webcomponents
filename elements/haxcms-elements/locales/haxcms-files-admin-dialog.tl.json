@@ -18,8 +18,7 @@
   "uploadComplete": "Kumpleto ang pag-upload",
   "unableToRunFileOperation": "Hindi mapatakbo ang operasyon sa file.",
   "fileUuidMissing": "Nawawala ang UUID ng file",
-  "fileOperationEndpointUnavailable": "Hindi available ang endpoint ng operasyon sa file",
-  "fileOperationFailed": "Nabigo ang operasyon sa file",
+  "fileOperationFailed": "Hindi iyon nagawa. Subukan muli.",
   "fileOperationComplete": "Kumpleto ang operasyon sa file",
   "fileDeleted": "Nabura ang file",
   "fileRenamed": "Napalitan ang pangalan ng file",
@@ -199,5 +198,6 @@
   "folderNameOld": "Hindi makakapagdagdag ng file dito hangga't hindi pinapalitan ang pangalan ng folder na ito: mga titik, numero, tuldok, gitling at underscore lang ang laman ng pangalan ng folder.",
   "dropFilesInFolder": "I-drop ang mga file sa {folder} o",
   "renameLinksToo": "Pinapalitan sa bagong pangalan ang mga pahinang gumagamit nito.",
-  "renameLinksTooMany": "Pinapalitan sa mga bagong pangalan ang mga pahinang gumagamit ng mga ito."
+  "renameLinksTooMany": "Pinapalitan sa mga bagong pangalan ang mga pahinang gumagamit ng mga ito.",
+  "notAvailableHere": "Hindi pa ito magagawa ng HAX na ito. I-update ito, o magtanong sa nagpapatakbo nito."
 }

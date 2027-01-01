@@ -18,8 +18,7 @@
   "uploadComplete": "Przesyłanie zakończone",
   "unableToRunFileOperation": "Nie można wykonać operacji na pliku.",
   "fileUuidMissing": "Brak UUID pliku",
-  "fileOperationEndpointUnavailable": "Punkt końcowy operacji na plikach jest niedostępny",
-  "fileOperationFailed": "Operacja na pliku nie powiodła się",
+  "fileOperationFailed": "Nie udało się tego zrobić. Spróbuj ponownie.",
   "fileOperationComplete": "Operacja na pliku zakończona",
   "fileDeleted": "Plik usunięty",
   "fileRenamed": "Zmieniono nazwę pliku",
@@ -199,5 +198,6 @@
   "folderNameOld": "Nie można tu dodawać plików, dopóki nazwa folderu nie zostanie zmieniona: nazwa folderu może zawierać tylko litery, cyfry, kropki, łączniki i podkreślenia.",
   "dropFilesInFolder": "Upuść pliki do folderu {folder} lub",
   "renameLinksToo": "Strony, które z niego korzystają, zostaną zaktualizowane do nowej nazwy.",
-  "renameLinksTooMany": "Strony, które z nich korzystają, zostaną zaktualizowane do nowych nazw."
+  "renameLinksTooMany": "Strony, które z nich korzystają, zostaną zaktualizowane do nowych nazw.",
+  "notAvailableHere": "Ten HAX jeszcze tego nie potrafi. Zaktualizuj go lub zapytaj osobę, która nim zarządza."
 }

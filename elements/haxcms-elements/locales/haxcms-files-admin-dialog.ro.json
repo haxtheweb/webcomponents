@@ -18,8 +18,7 @@
   "uploadComplete": "Încărcare finalizată",
   "unableToRunFileOperation": "Nu se poate executa operațiunea cu fișierul.",
   "fileUuidMissing": "Lipsește UUID-ul fișierului",
-  "fileOperationEndpointUnavailable": "Endpointul pentru operațiuni cu fișiere nu este disponibil",
-  "fileOperationFailed": "Operațiunea cu fișierul a eșuat",
+  "fileOperationFailed": "Nu s-a putut face. Încearcă din nou.",
   "fileOperationComplete": "Operațiunea cu fișierul s-a finalizat",
   "fileDeleted": "Fișier șters",
   "fileRenamed": "Fișier redenumit",
@@ -199,5 +198,6 @@
   "folderNameOld": "Nu se pot adăuga fișiere aici până când folderul nu este redenumit: numele unui folder conține doar litere, cifre, puncte, cratime și liniuțe de subliniere.",
   "dropFilesInFolder": "Trage fișiere în {folder} sau",
   "renameLinksToo": "Paginile care îl folosesc trec la noul nume.",
-  "renameLinksTooMany": "Paginile care le folosesc trec la noile nume."
+  "renameLinksTooMany": "Paginile care le folosesc trec la noile nume.",
+  "notAvailableHere": "Acest HAX nu poate face asta încă. Actualizați-l sau întrebați persoana care îl administrează."
 }

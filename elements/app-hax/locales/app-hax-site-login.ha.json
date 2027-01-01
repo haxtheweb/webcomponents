@@ -1,7 +1,7 @@
 {
   "enterUserName": "Shigar da sunan Mai amfani",
   "invalidUsernameOrPassword": "Sunan mai amfani ko Kalmar sirri ba daidai ba ce",
-  "tooManyAttempts": "Yunkurin shiga da ya gaza ya yi yawa. Sake gwadawa bayan minti {minutes}.",
+  "tooManyAttempts": "Ƙoƙarin shiga da ya gaza sun yi yawa. Sake gwadawa bayan minti {minutes}.",
   "cannotReachServer": "Ba a iya isa ga sabar ba. Duba haɗin ku kuma sake gwadawa.",
   "sessionNotVerified": "An shiga, amma HAX bai iya tabbatar da zaman ku ba. Duba cewa wannan burauza tana ba da izinin kukis don wannan shafin, sannan sake gwadawa.",
   "welcomeLetsGo": "Barka da zuwa {username}! Mu tafi!",

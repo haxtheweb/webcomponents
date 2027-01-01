@@ -117,12 +117,12 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       done: "done",
       noFileUuid: "File reference unavailable; re-upload to enable actions.",
       fileOpsUnavailable: "File operations are not available for this site.",
-      fileOpFailed: "File operation failed.",
+      fileOpFailed: "That could not be done. Try again.",
       fileExtensionNotAllowed:
         "This field only accepts the following file types:",
       fileTypeNotAllowed: "This field only accepts the following media types:",
       transformFailed:
-        "Post-upload transform failed; the original file was kept.",
+        "The file could not be converted, so the original was kept.",
       imageGalleryCreated: "Image gallery created successfully!",
       updated: "Updated",
       kindImage: "Image",

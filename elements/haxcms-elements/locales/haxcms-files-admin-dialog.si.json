@@ -18,8 +18,7 @@
   "uploadComplete": "උඩුගත කිරීම සම්පූර්ණයි",
   "unableToRunFileOperation": "ගොනු මෙහෙයුම ක්‍රියාත්මක කළ නොහැක.",
   "fileUuidMissing": "ගොනු UUID නොමැත",
-  "fileOperationEndpointUnavailable": "ගොනු මෙහෙයුම් අන්ත ලක්ෂ්‍යය ලබා ගත නොහැක",
-  "fileOperationFailed": "ගොනු මෙහෙයුම අසාර්ථක විය",
+  "fileOperationFailed": "එය කළ නොහැකි විය. නැවත උත්සාහ කරන්න.",
   "fileOperationComplete": "ගොනු මෙහෙයුම සම්පූර්ණයි",
   "fileDeleted": "ගොනුව මකා දමන ලදී",
   "fileRenamed": "ගොනුව නැවත නම් කරන ලදී",
@@ -199,5 +198,6 @@
   "folderNameOld": "මෙම ෆෝල්ඩරය නැවත නම් කරන තුරු මෙහි ගොනු එක් කළ නොහැක: ෆෝල්ඩර නමක අකුරු, අංක, තිත්, ඉරි සහ යටි ඉරි පමණක් ඇත.",
   "dropFilesInFolder": "{folder} තුළට ගොනු දමන්න හෝ",
   "renameLinksToo": "එය භාවිත කරන පිටු නව නමට වෙනස් කෙරේ.",
-  "renameLinksTooMany": "ඒවා භාවිත කරන පිටු නව නම්වලට වෙනස් කෙරේ."
+  "renameLinksTooMany": "ඒවා භාවිත කරන පිටු නව නම්වලට වෙනස් කෙරේ.",
+  "notAvailableHere": "මෙම HAX හට එය තවම කළ නොහැක. එය යාවත්කාලීන කරන්න, නැතහොත් පවත්වාගෙන යන අයගෙන් අසන්න."
 }

@@ -18,8 +18,7 @@
   "uploadComplete": "ອັບໂຫຼດສຳເລັດ",
   "unableToRunFileOperation": "ບໍ່ສາມາດດຳເນີນການໄຟລ໌ໄດ້.",
   "fileUuidMissing": "ບໍ່ມີ UUID ຂອງໄຟລ໌",
-  "fileOperationEndpointUnavailable": "endpoint ການດຳເນີນການໄຟລ໌ບໍ່ພ້ອມໃຊ້ງານ",
-  "fileOperationFailed": "ການດຳເນີນການໄຟລ໌ລົ້ມເຫຼວ",
+  "fileOperationFailed": "ເຮັດບໍ່ສຳເລັດ. ລອງໃໝ່.",
   "fileOperationComplete": "ການດຳເນີນການໄຟລ໌ສຳເລັດ",
   "fileDeleted": "ລຶບໄຟລ໌ແລ້ວ",
   "fileRenamed": "ປ່ຽນຊື່ໄຟລ໌ແລ້ວ",
@@ -199,5 +198,6 @@
   "folderNameOld": "ເພີ່ມໄຟລ໌ໃສ່ນີ້ບໍ່ໄດ້ຈົນກວ່າຈະປ່ຽນຊື່ໂຟນເດີນີ້: ຊື່ໂຟນເດີມີໄດ້ສະເພາະຕົວອັກສອນ, ຕົວເລກ, ຈຸດ, ຂີດຕໍ່ ແລະ ຂີດກ້ອງ.",
   "dropFilesInFolder": "ວາງໄຟລ໌ໃສ່ {folder} ຫຼື",
   "renameLinksToo": "ໜ້າທີ່ໃຊ້ມັນຈະຖືກປ່ຽນໄປໃຊ້ຊື່ໃໝ່.",
-  "renameLinksTooMany": "ໜ້າທີ່ໃຊ້ພວກມັນຈະຖືກປ່ຽນໄປໃຊ້ຊື່ໃໝ່."
+  "renameLinksTooMany": "ໜ້າທີ່ໃຊ້ພວກມັນຈະຖືກປ່ຽນໄປໃຊ້ຊື່ໃໝ່.",
+  "notAvailableHere": "HAX ນີ້ຍັງເຮັດບໍ່ໄດ້. ອັບເດດມັນ ຫຼືຖາມຜູ້ທີ່ດູແລມັນ."
 }

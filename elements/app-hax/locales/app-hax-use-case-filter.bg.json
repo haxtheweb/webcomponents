@@ -68,7 +68,7 @@
   "importedSite": "Импортиран сайт",
   "enterAUrl": "Въведете URL",
   "importInvalidStructure": "Импортът не върна валидна структура",
-  "importFailed": "Импортът е неуспешен",
+  "importFailed": "Импортирането е неуспешно. Опитайте отново.",
   "wordDocImportTitle": "Word документ",
   "wordDocImportDescription": "Импортиране на структура от .docx в нов HAX сайт",
   "wordDocImportTooltip": "Импорт на DOCX",

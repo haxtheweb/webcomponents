@@ -18,8 +18,7 @@
   "uploadComplete": "Kua oti te tukuake",
   "unableToRunFileOperation": "Kāore e taea te whakahaere i te mahi kōnae.",
   "fileUuidMissing": "Kua ngaro te UUID kōnae",
-  "fileOperationEndpointUnavailable": "Kāore te pito mahi kōnae i te wātea",
-  "fileOperationFailed": "I rahua te mahi kōnae",
+  "fileOperationFailed": "Kāore i taea tērā. Whakamātau anō.",
   "fileOperationComplete": "Kua oti te mahi kōnae",
   "fileDeleted": "Kua mukua te kōnae",
   "fileRenamed": "Kua whakaingoatia anōtia te kōnae",
@@ -199,5 +198,6 @@
   "folderNameOld": "Kāore e taea te tāpiri kōnae ki konei kia whakaingoatia anōtia rā anō tēnei kōpaki: he pū, he tau, he ira, he tohuhono me ngā tohuraro anake o te ingoa kōpaki.",
   "dropFilesInFolder": "Tukuna ngā kōnae ki {folder}, rānei",
   "renameLinksToo": "Ka hurihia ngā whārangi e whakamahi ana i tēnei ki te ingoa hou.",
-  "renameLinksTooMany": "Ka hurihia ngā whārangi e whakamahi ana i ēnei ki ngā ingoa hou."
+  "renameLinksTooMany": "Ka hurihia ngā whārangi e whakamahi ana i ēnei ki ngā ingoa hou.",
+  "notAvailableHere": "Kāore anō tēnei HAX kia taea tērā. Whakahōungia, pātai rānei ki tōna kaiwhakahaere."
 }

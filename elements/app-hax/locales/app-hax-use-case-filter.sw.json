@@ -68,7 +68,7 @@
   "importedSite": "Tovuti iliyoingizwa",
   "enterAUrl": "Ingiza URL",
   "importInvalidStructure": "Uingizaji haukurudisha muundo halali",
-  "importFailed": "Uingizaji umeshindwa",
+  "importFailed": "Uingizaji umeshindwa. Jaribu tena.",
   "wordDocImportTitle": "Hati ya Word",
   "wordDocImportDescription": "Ingiza muhtasari wa .docx kwenye tovuti mpya ya HAX",
   "wordDocImportTooltip": "Uingizaji wa DOCX",

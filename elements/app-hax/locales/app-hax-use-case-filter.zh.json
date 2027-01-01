@@ -68,7 +68,7 @@
   "importedSite": "导入的站点",
   "enterAUrl": "输入 URL",
   "importInvalidStructure": "导入未返回有效的结构",
-  "importFailed": "导入失败",
+  "importFailed": "导入失败。请重试。",
   "wordDocImportTitle": "Word 文档",
   "wordDocImportDescription": "将 .docx 大纲导入新的 HAX 站点",
   "wordDocImportTooltip": "DOCX 导入",

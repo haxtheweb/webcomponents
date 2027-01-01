@@ -18,8 +18,7 @@
   "uploadComplete": "上传好了",
   "unableToRunFileOperation": "文件操作运行勿起来。",
   "fileUuidMissing": "缺文件 UUID",
-  "fileOperationEndpointUnavailable": "文件操作端点用勿着",
-  "fileOperationFailed": "文件操作失败",
+  "fileOperationFailed": "迭个呒没做成功。请再试一趟。",
   "fileOperationComplete": "文件操作完成",
   "fileDeleted": "文件删脱了",
   "fileRenamed": "文件改名了",
@@ -199,5 +198,6 @@
   "folderNameOld": "搿个文件夹改名之前，勿好往里向加文件：文件夹名字只好有字母、数字、点、短横线搭下划线。",
   "dropFilesInFolder": "拿文件拖到 {folder}，或者",
   "renameLinksToo": "用仔伊个页面会改成新名字。",
-  "renameLinksTooMany": "用仔伊拉个页面会改成新名字。"
+  "renameLinksTooMany": "用仔伊拉个页面会改成新名字。",
+  "notAvailableHere": "搿个 HAX 还做勿到。更新一下，或者问问管伊个人。"
 }

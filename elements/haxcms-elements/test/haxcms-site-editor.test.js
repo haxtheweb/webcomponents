@@ -255,7 +255,9 @@ describe("haxcms-site-editor response helpers", () => {
 
   describe("_responseStatusText", () => {
     it("returns fallback for null or non-object response", () => {
-      expect(element._responseStatusText(null)).to.equal("Request failed");
+      expect(element._responseStatusText(null)).to.equal(
+        "That could not be done. Try again.",
+      );
       expect(element._responseStatusText(null, "Custom fallback")).to.equal(
         "Custom fallback",
       );
@@ -290,7 +292,9 @@ describe("haxcms-site-editor response helpers", () => {
     });
 
     it("returns fallback when no message fields are present", () => {
-      expect(element._responseStatusText({})).to.equal("Request failed");
+      expect(element._responseStatusText({})).to.equal(
+        "That could not be done. Try again.",
+      );
     });
   });
 

@@ -68,7 +68,7 @@
   "importedSite": "Isayithi engenisiweyo",
   "enterAUrl": "Faka i-URL",
   "importInvalidStructure": "Ukungenisa akubuyisanga ulwakhiwo olusebenzayo",
-  "importFailed": "Ukungenisa akuphumelelanga",
+  "importFailed": "Ukungenisa akuphumelelanga. Zama kwakhona.",
   "wordDocImportTitle": "Uxwebhu lwe-Word",
   "wordDocImportDescription": "Ngenisa ulwandlalo lwe-.docx kwisayithi entsha ye-HAX",
   "wordDocImportTooltip": "Ukungenisa i-DOCX",

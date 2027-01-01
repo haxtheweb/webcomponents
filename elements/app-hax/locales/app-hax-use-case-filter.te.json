@@ -68,7 +68,7 @@
   "importedSite": "దిగుమతి చేసిన సైట్",
   "enterAUrl": "URLను నమోదు చేయండి",
   "importInvalidStructure": "దిగుమతి చెల్లుబాటు అయ్యే నిర్మాణాన్ని తిరిగి ఇవ్వలేదు",
-  "importFailed": "దిగుమతి విఫలమైంది",
+  "importFailed": "దిగుమతి విఫలమైంది. మళ్లీ ప్రయత్నించండి.",
   "wordDocImportTitle": "Word డాక్",
   "wordDocImportDescription": ".docx అవుట్‌లైన్‌ను కొత్త HAX సైట్‌లోకి దిగుమతి చేయండి",
   "wordDocImportTooltip": "DOCX దిగుమతి",

@@ -18,8 +18,7 @@
   "uploadComplete": "Envio concluído",
   "unableToRunFileOperation": "Não foi possível executar a operação no arquivo.",
   "fileUuidMissing": "O UUID do arquivo está ausente",
-  "fileOperationEndpointUnavailable": "O endpoint de operações de arquivo não está disponível",
-  "fileOperationFailed": "A operação no arquivo falhou",
+  "fileOperationFailed": "Não foi possível fazer isso. Tente de novo.",
   "fileOperationComplete": "Operação no arquivo concluída",
   "fileDeleted": "Arquivo excluído",
   "fileRenamed": "Arquivo renomeado",
@@ -199,5 +198,6 @@
   "folderNameOld": "Não é possível adicionar arquivos aqui até que esta pasta seja renomeada: o nome de uma pasta tem apenas letras, números, pontos, hifens e sublinhados.",
   "dropFilesInFolder": "Solte arquivos em {folder} ou",
   "renameLinksToo": "As páginas que o usam são alteradas para o novo nome.",
-  "renameLinksTooMany": "As páginas que os usam são alteradas para os novos nomes."
+  "renameLinksTooMany": "As páginas que os usam são alteradas para os novos nomes.",
+  "notAvailableHere": "Este HAX ainda não consegue fazer isso. Atualize-o ou pergunte a quem o gere."
 }

@@ -204,7 +204,7 @@ describe("Merlin page detail programs", () => {
       const results = await createEditSlugProgram({ t: {} })("new-slug");
       expect(results.length).to.equal(1);
       expectSaveResult(results[0], "CMS/edit/slug/confirm");
-      expect(results[0].title).to.equal("Save slug: new-slug");
+      expect(results[0].title).to.equal("New address: new-slug");
       expect(runResult(results[0])).to.deep.equal([
         {
           id: "item-1",

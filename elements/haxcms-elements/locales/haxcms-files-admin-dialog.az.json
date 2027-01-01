@@ -18,8 +18,7 @@
   "uploadComplete": "Yükləmə tamamlandı",
   "unableToRunFileOperation": "Fayl əməliyyatını icra etmək mümkün olmadı.",
   "fileUuidMissing": "Faylın UUID-i yoxdur",
-  "fileOperationEndpointUnavailable": "Fayl əməliyyatı son nöqtəsi mövcud deyil",
-  "fileOperationFailed": "Fayl əməliyyatı alınmadı",
+  "fileOperationFailed": "Bunu etmək alınmadı. Yenidən cəhd edin.",
   "fileOperationComplete": "Fayl əməliyyatı tamamlandı",
   "fileDeleted": "Fayl silindi",
   "fileRenamed": "Faylın adı dəyişdirildi",
@@ -199,5 +198,6 @@
   "folderNameOld": "Bu qovluğun adı dəyişdirilməyincə buraya fayl əlavə etmək olmaz: qovluq adı yalnız hərflər, rəqəmlər, nöqtələr, defislər və alt xətlərdən ibarət olur.",
   "dropFilesInFolder": "Faylları {folder} qovluğuna atın və ya",
   "renameLinksToo": "Ondan istifadə edən səhifələr yeni ada uyğun dəyişdirilir.",
-  "renameLinksTooMany": "Onlardan istifadə edən səhifələr yeni adlara uyğun dəyişdirilir."
+  "renameLinksTooMany": "Onlardan istifadə edən səhifələr yeni adlara uyğun dəyişdirilir.",
+  "notAvailableHere": "Bu HAX hələ bunu edə bilmir. Onu yeniləyin və ya idarə edəndən soruşun."
 }

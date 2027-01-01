@@ -18,8 +18,7 @@
   "uploadComplete": "Ngarkimi përfundoi",
   "unableToRunFileOperation": "Veprimi me skedarin nuk mund të kryhet.",
   "fileUuidMissing": "Mungon UUID-ja e skedarit",
-  "fileOperationEndpointUnavailable": "Pika fundore e veprimeve me skedarë nuk është e disponueshme",
-  "fileOperationFailed": "Veprimi me skedarin dështoi",
+  "fileOperationFailed": "Kjo nuk u krye dot. Provoni përsëri.",
   "fileOperationComplete": "Veprimi me skedarin përfundoi",
   "fileDeleted": "Skedari u fshi",
   "fileRenamed": "Skedari u riemërtua",
@@ -199,5 +198,6 @@
   "folderNameOld": "Këtu nuk mund të shtohen skedarë derisa kjo dosje të riemërtohet: emri i dosjes ka vetëm shkronja, numra, pika, viza dhe nënvija.",
   "dropFilesInFolder": "Lëshoni skedarët në {folder} ose",
   "renameLinksToo": "Faqet që e përdorin ndryshohen me emrin e ri.",
-  "renameLinksTooMany": "Faqet që i përdorin ndryshohen me emrat e rinj."
+  "renameLinksTooMany": "Faqet që i përdorin ndryshohen me emrat e rinj.",
+  "notAvailableHere": "Ky HAX nuk mund ta bëjë ende këtë. Përditësojeni ose pyesni atë që e administron."
 }

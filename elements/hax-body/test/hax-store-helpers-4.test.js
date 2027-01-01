@@ -870,7 +870,7 @@ describe("hax-store helpers round 4 (gizmo matching + insertion logic)", () => {
       );
       expect(urlEl.value).to.equal("files/deck.pptx");
       expect(HAXStore.activePlaceHolderOperationType).to.equal("document");
-      expect(toasts[0]).to.contain("transform failed");
+      expect(toasts[0]).to.contain("could not be converted");
     });
 
     it("leaves #url alone when the transform result cannot be mapped", async () => {

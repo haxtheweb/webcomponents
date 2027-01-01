@@ -18,8 +18,7 @@
   "uploadComplete": "Upload complete",
   "unableToRunFileOperation": "Unable to run file operation.",
   "fileUuidMissing": "File UUID is missing",
-  "fileOperationEndpointUnavailable": "File operation endpoint is not available",
-  "fileOperationFailed": "File operation failed",
+  "fileOperationFailed": "That could not be done. Try again.",
   "fileOperationComplete": "File operation complete",
   "fileDeleted": "File deleted",
   "fileRenamed": "File renamed",
@@ -199,5 +198,6 @@
   "folderNameOld": "Files can't be added here until this folder is renamed: a folder name has only letters, numbers, dots, dashes and underscores.",
   "dropFilesInFolder": "Drop files into {folder} or",
   "renameLinksToo": "Pages that use it are changed to the new name.",
-  "renameLinksTooMany": "Pages that use them are changed to the new names."
+  "renameLinksTooMany": "Pages that use them are changed to the new names.",
+  "notAvailableHere": "This HAX can't do that yet. Update it, or ask whoever runs it."
 }

@@ -18,8 +18,7 @@
   "uploadComplete": "Feltöltés kész",
   "unableToRunFileOperation": "Nem sikerült végrehajtani a fájlműveletet.",
   "fileUuidMissing": "Hiányzik a fájl UUID-je",
-  "fileOperationEndpointUnavailable": "A fájlműveleti végpont nem érhető el",
-  "fileOperationFailed": "A fájlművelet sikertelen",
+  "fileOperationFailed": "Ez nem sikerült. Próbálja újra.",
   "fileOperationComplete": "Fájlművelet kész",
   "fileDeleted": "Fájl törölve",
   "fileRenamed": "Fájl átnevezve",
@@ -199,5 +198,6 @@
   "folderNameOld": "Ide nem adhatók fájlok, amíg a mappát át nem nevezik: a mappa neve csak betűket, számokat, pontokat, kötőjeleket és aláhúzásjeleket tartalmazhat.",
   "dropFilesInFolder": "Húzza a fájlokat ide: {folder}, vagy",
   "renameLinksToo": "Az azt használó oldalak az új névre módosulnak.",
-  "renameLinksTooMany": "Az azokat használó oldalak az új nevekre módosulnak."
+  "renameLinksTooMany": "Az azokat használó oldalak az új nevekre módosulnak.",
+  "notAvailableHere": "Ez a HAX erre még nem képes. Frissítse, vagy kérdezze meg az üzemeltetőjét."
 }
