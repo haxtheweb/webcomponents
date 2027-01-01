@@ -303,6 +303,42 @@ export function serverShellTheme(builder) {
   return null;
 }
 
+/**
+ * Where the closing tag of an element starts, counting the elements of the
+ * same kind inside it.
+ * @param {String} html
+ * @param {String} tag name of the element
+ * @param {Number} from where its opening tag starts
+ * @returns {Number} -1 when it is never closed
+ */
+export function closingTagAt(html, tag, from) {
+  const opening = "<" + tag;
+  const closing = "</" + tag + ">";
+  let depth = 0;
+  let at = from;
+  while (at !== -1) {
+    const close = html.indexOf(closing, at);
+    if (close === -1) {
+      return -1;
+    }
+    let open = html.indexOf(opening, at);
+    while (open !== -1 && !/[\s/>]/.test(html.charAt(open + opening.length))) {
+      open = html.indexOf(opening, open + 1);
+    }
+    if (open !== -1 && open < close) {
+      depth++;
+      at = open + opening.length;
+    } else {
+      depth--;
+      if (depth === 0) {
+        return close;
+      }
+      at = close + closing.length;
+    }
+  }
+  return -1;
+}
+
 class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
   static get styles() {
     return [
@@ -2223,6 +2259,15 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
           at = html.indexOf(opening, at + 1);
         }
         if (at !== -1) {
+          // its own closing tag, not the first one: an element inside another
+          // of the same kind (an accordion in an accordion) closes before it
+          const end = closingTagAt(html, tag, at);
+          if (end !== -1) {
+            html =
+              html.slice(0, end) +
+              "</replace-tag>" +
+              html.slice(end + tag.length + 3);
+          }
           html =
             html.slice(0, at) +
             '<replace-tag with="' +
@@ -2230,8 +2275,6 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
             '" ' +
             html.slice(at + opening.length);
         }
-        // ensure a matching closing tag is also updated
-        html = html.replace("</" + tag + ">", "</replace-tag>");
       }
       // execute again, which processes the next tag
       match = myRegexp.exec(html);
