@@ -1,4 +1,4 @@
-import { expect, fixture, html, waitUntil } from "@open-wc/testing";
+import { expect, fixture, html, nextFrame, waitUntil } from "@open-wc/testing";
 import { store } from "../lib/core/haxcms-site-store.js";
 import {
   loginLinkOn,
@@ -12,7 +12,8 @@ import "../lib/core/ui/haxcms-site-login.js";
 // A site's "Log in" link (haxtheweb/issues#2345)
 const CAMPUS =
   "https://hax.example.edu/login.php?return=%2Fbto108%2Fsites%2Fdemo%2F";
-const settle = (ms = 50) => new Promise((r) => setTimeout(r, ms));
+// what a change sets off is done by the next frame
+const settle = () => nextFrame();
 const links = () => [
   ...globalThis.document.querySelectorAll("haxcms-login-link"),
 ];
@@ -79,7 +80,7 @@ describe("when a login link shows", () => {
   it("never on a static copy, whatever the site says", async () => {
     site({ loginLink: true });
     await fixture(html`<site-region name="footerPrimary"></site-region>`);
-    await settle(100);
+    await settle();
     expect(links().length).to.equal(0);
   });
 
