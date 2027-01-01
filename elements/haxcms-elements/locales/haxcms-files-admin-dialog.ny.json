@@ -18,8 +18,7 @@
   "uploadComplete": "Kukweza kwatha",
   "unableToRunFileOperation": "Sitinathe kuchita ntchito pa fayilo.",
   "fileUuidMissing": "UUID ya fayilo ikusowa",
-  "fileOperationEndpointUnavailable": "Malo ogwirira ntchito pa fayilo sakupezeka",
-  "fileOperationFailed": "Ntchito pa fayilo yalephera",
+  "fileOperationFailed": "Zimenezo sizinatheke. Yesaninso.",
   "fileOperationComplete": "Ntchito pa fayilo yatha",
   "fileDeleted": "Fayilo yachotsedwa",
   "fileRenamed": "Dzina la fayilo lasinthidwa",
@@ -199,5 +198,6 @@
   "folderNameOld": "Mafayilo sangawonjezedwe pano mpaka dzina la foda iyi litasinthidwa: dzina la foda lili ndi zilembo, manambala, madontho, madashi ndi mizere ya pansi zokha.",
   "dropFilesInFolder": "Ponyani mafayilo mu {folder} kapena",
   "renameLinksToo": "Masamba amene amaligwiritsa ntchito asinthidwa ku dzina latsopano.",
-  "renameLinksTooMany": "Masamba amene amawagwiritsa ntchito asinthidwa ku mayina atsopano."
+  "renameLinksTooMany": "Masamba amene amawagwiritsa ntchito asinthidwa ku mayina atsopano.",
+  "notAvailableHere": "HAX iyi singachite zimenezo pakali pano. Isintheni, kapena funsani amene amaiyendetsa."
 }

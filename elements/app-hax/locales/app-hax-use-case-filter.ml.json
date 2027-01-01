@@ -68,7 +68,7 @@
   "importedSite": "ഇമ്പോർട്ട് ചെയ്ത സൈറ്റ്",
   "enterAUrl": "ഒരു URL നൽകുക",
   "importInvalidStructure": "ഇമ്പോർട്ട് സാധുവായ ഘടന നൽകിയില്ല",
-  "importFailed": "ഇമ്പോർട്ട് പരാജയപ്പെട്ടു",
+  "importFailed": "ഇമ്പോർട്ട് പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.",
   "wordDocImportTitle": "Word ഡോക്",
   "wordDocImportDescription": "ഒരു .docx ഔട്ട്‌ലൈൻ പുതിയ HAX സൈറ്റിലേക്ക് ഇമ്പോർട്ട് ചെയ്യുക",
   "wordDocImportTooltip": "DOCX ഇമ്പോർട്ട്",

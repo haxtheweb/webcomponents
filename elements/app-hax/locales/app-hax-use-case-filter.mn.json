@@ -68,7 +68,7 @@
   "importedSite": "Импортолсон сайт",
   "enterAUrl": "URL оруулна уу",
   "importInvalidStructure": "Импорт хүчинтэй бүтэц буцаасангүй",
-  "importFailed": "Импорт амжилтгүй боллоо",
+  "importFailed": "Импорт амжилтгүй боллоо. Дахин оролдоно уу.",
   "wordDocImportTitle": "Word баримт",
   "wordDocImportDescription": ".docx бүтцийг шинэ HAX сайт руу импортлох",
   "wordDocImportTooltip": "DOCX импорт",

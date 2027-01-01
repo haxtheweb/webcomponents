@@ -18,8 +18,7 @@
   "uploadComplete": "Tải lên hoàn tất",
   "unableToRunFileOperation": "Không thể thực hiện thao tác với tệp.",
   "fileUuidMissing": "Thiếu UUID của tệp",
-  "fileOperationEndpointUnavailable": "Điểm cuối thao tác tệp không khả dụng",
-  "fileOperationFailed": "Thao tác với tệp thất bại",
+  "fileOperationFailed": "Không thực hiện được. Hãy thử lại.",
   "fileOperationComplete": "Đã hoàn tất thao tác với tệp",
   "fileDeleted": "Đã xóa tệp",
   "fileRenamed": "Đã đổi tên tệp",
@@ -199,5 +198,6 @@
   "folderNameOld": "Không thể thêm tệp vào đây cho đến khi đổi tên thư mục này: tên thư mục chỉ gồm chữ cái, chữ số, dấu chấm, dấu gạch ngang và dấu gạch dưới.",
   "dropFilesInFolder": "Thả tệp vào {folder} hoặc",
   "renameLinksToo": "Các trang dùng tệp này được đổi sang tên mới.",
-  "renameLinksTooMany": "Các trang dùng các tệp này được đổi sang các tên mới."
+  "renameLinksTooMany": "Các trang dùng các tệp này được đổi sang các tên mới.",
+  "notAvailableHere": "HAX này chưa làm được việc đó. Hãy cập nhật, hoặc hỏi người vận hành nó."
 }

@@ -18,8 +18,7 @@
   "uploadComplete": "It-tlugħ tlesta",
   "unableToRunFileOperation": "Ma setgħetx titħaddem l-operazzjoni tal-fajl.",
   "fileUuidMissing": "L-UUID tal-fajl huwa nieqes",
-  "fileOperationEndpointUnavailable": "L-endpoint tal-operazzjonijiet tal-fajls mhuwiex disponibbli",
-  "fileOperationFailed": "L-operazzjoni tal-fajl falliet",
+  "fileOperationFailed": "Dan ma setax isir. Erġa' pprova.",
   "fileOperationComplete": "L-operazzjoni tal-fajl tlestiet",
   "fileDeleted": "Il-fajl tħassar",
   "fileRenamed": "Il-fajl issemma mill-ġdid",
@@ -199,5 +198,6 @@
   "folderNameOld": "Ma jistgħux jiżdiedu fajls hawn sakemm dan il-folder jingħata isem ġdid: isem ta’ folder fih biss ittri, numri, tikek, sing u underscores.",
   "dropFilesInFolder": "Itlaq fajls ġo {folder} jew",
   "renameLinksToo": "Il-paġni li jużawh jinbidlu għall-isem il-ġdid.",
-  "renameLinksTooMany": "Il-paġni li jużawhom jinbidlu għall-ismijiet il-ġodda."
+  "renameLinksTooMany": "Il-paġni li jużawhom jinbidlu għall-ismijiet il-ġodda.",
+  "notAvailableHere": "Dan il-HAX għadu ma jistax jagħmel dan. Aġġornah, jew staqsi lil min imexxih."
 }

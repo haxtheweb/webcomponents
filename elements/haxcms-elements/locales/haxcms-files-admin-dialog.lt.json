@@ -18,8 +18,7 @@
   "uploadComplete": "Įkėlimas baigtas",
   "unableToRunFileOperation": "Nepavyko atlikti failo operacijos.",
   "fileUuidMissing": "Trūksta failo UUID",
-  "fileOperationEndpointUnavailable": "Failų operacijų galinis taškas nepasiekiamas",
-  "fileOperationFailed": "Failo operacija nepavyko",
+  "fileOperationFailed": "Nepavyko to padaryti. Bandykite dar kartą.",
   "fileOperationComplete": "Failo operacija baigta",
   "fileDeleted": "Failas ištrintas",
   "fileRenamed": "Failas pervadintas",
@@ -199,5 +198,6 @@
   "folderNameOld": "Failų čia pridėti negalima, kol aplankas nepervadintas: aplanko pavadinime būna tik raidės, skaičiai, taškai, brūkšneliai ir pabraukimo ženklai.",
   "dropFilesInFolder": "Numeskite failus į {folder} arba",
   "renameLinksToo": "Jį naudojantys puslapiai pakeičiami į naują pavadinimą.",
-  "renameLinksTooMany": "Juos naudojantys puslapiai pakeičiami į naujus pavadinimus."
+  "renameLinksTooMany": "Juos naudojantys puslapiai pakeičiami į naujus pavadinimus.",
+  "notAvailableHere": "Šis HAX to dar negali. Atnaujinkite jį arba paklauskite jį prižiūrinčio asmens."
 }

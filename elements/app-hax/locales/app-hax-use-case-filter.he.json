@@ -68,7 +68,7 @@
   "importedSite": "אתר מיובא",
   "enterAUrl": "הזינו כתובת URL",
   "importInvalidStructure": "הייבוא לא החזיר מבנה תקין",
-  "importFailed": "הייבוא נכשל",
+  "importFailed": "הייבוא נכשל. נסו שוב.",
   "wordDocImportTitle": "מסמך Word",
   "wordDocImportDescription": "ייבוא מתווה .docx לאתר HAX חדש",
   "wordDocImportTooltip": "ייבוא DOCX",

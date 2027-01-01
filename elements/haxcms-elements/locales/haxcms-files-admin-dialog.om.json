@@ -18,8 +18,7 @@
   "uploadComplete": "Ol fe'iinsi xumurameera",
   "unableToRunFileOperation": "Hojii faayilii raawwachuu hin dandeenye.",
   "fileUuidMissing": "UUID faayilii dhabameera",
-  "fileOperationEndpointUnavailable": "Qabduun hojii faayilii hin jiru",
-  "fileOperationFailed": "Hojiin faayilii hin milkoofne",
+  "fileOperationFailed": "Sun hin danda'amne. Irra deebi'ii yaalaa.",
   "fileOperationComplete": "Hojiin faayilii xumurameera",
   "fileDeleted": "Faayiliin haqameera",
   "fileRenamed": "Maqaan faayilii jijjiirameera",
@@ -199,5 +198,6 @@
   "folderNameOld": "Hanga maqaan foldara kanaa jijjiiramutti faayiloonni asitti dabalamuu hin danda'an: maqaan foldaraa qubee, lakkoofsa, tuqaa, sarara xiqqaa fi sarara jalaa qofa qaba.",
   "dropFilesInFolder": "Faayiloota gara {folder} tti gad dhiisi ykn",
   "renameLinksToo": "Fuulonni itti fayyadaman gara maqaa haaraatti jijjiiramu.",
-  "renameLinksTooMany": "Fuulonni isaanitti fayyadaman gara maqaalee haaraatti jijjiiramu."
+  "renameLinksTooMany": "Fuulonni isaanitti fayyadaman gara maqaalee haaraatti jijjiiramu.",
+  "notAvailableHere": "HAX kun ammatti sana hojjechuu hin danda'u. Haaromsi, yookaan nama bulchu gaafadhu."
 }

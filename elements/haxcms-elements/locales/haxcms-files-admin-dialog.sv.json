@@ -18,8 +18,7 @@
   "uploadComplete": "Uppladdningen är klar",
   "unableToRunFileOperation": "Det gick inte att utföra filåtgärden.",
   "fileUuidMissing": "Filens UUID saknas",
-  "fileOperationEndpointUnavailable": "Slutpunkten för filåtgärder är inte tillgänglig",
-  "fileOperationFailed": "Filåtgärden misslyckades",
+  "fileOperationFailed": "Det gick inte att göra. Försök igen.",
   "fileOperationComplete": "Filåtgärden är klar",
   "fileDeleted": "Filen raderad",
   "fileRenamed": "Filen har bytt namn",
@@ -199,5 +198,6 @@
   "folderNameOld": "Filer kan inte läggas till här förrän mappen har bytt namn: ett mappnamn får bara innehålla bokstäver, siffror, punkter, bindestreck och understreck.",
   "dropFilesInFolder": "Släpp filer i {folder} eller",
   "renameLinksToo": "Sidor som använder den ändras till det nya namnet.",
-  "renameLinksTooMany": "Sidor som använder dem ändras till de nya namnen."
+  "renameLinksTooMany": "Sidor som använder dem ändras till de nya namnen.",
+  "notAvailableHere": "Den här HAX kan inte det än. Uppdatera den, eller fråga den som driver den."
 }

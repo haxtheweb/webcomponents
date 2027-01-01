@@ -1,7 +1,7 @@
 {
   "enterUserName": "Maqaa Fayyadamaa galchi",
   "invalidUsernameOrPassword": "Maqaa Fayyadamaa yookaan Jecha Icciitii Sirrii Hin Taane",
-  "tooManyAttempts": "Yaaliin seenuu kufaatii baay'ee heddu. Daqiiqaa {minutes} booda irra deebi'ii yaali.",
+  "tooManyAttempts": "Yaaliin seenuu baay'een milkaa'uu dideera. Daqiiqaa {minutes} booda irra deebi'ii yaali.",
   "cannotReachServer": "Sarvarii qaqqabuun hin danda'amne. Walqunnamtii kee mirkaneessiitii irra deebi'ii yaali.",
   "sessionNotVerified": "Seenteetta, garuu HAX yeroo hojii kee mirkaneessuu hin dandeenye. Barbaadaan kun saayitii kanaaf kuukii akka hayyamu mirkaneessiitii irra deebi'ii yaali.",
   "welcomeLetsGo": "Baga nagaan dhufte {username}! Haa deemnu!",

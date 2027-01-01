@@ -68,7 +68,7 @@
   "importedSite": "가져온 사이트",
   "enterAUrl": "URL을 입력하세요",
   "importInvalidStructure": "가져오기가 유효한 구조를 반환하지 않았습니다",
-  "importFailed": "가져오기 실패",
+  "importFailed": "가져오기에 실패했습니다. 다시 시도하세요.",
   "wordDocImportTitle": "Word 문서",
   "wordDocImportDescription": ".docx 개요를 새 HAX 사이트로 가져오기",
   "wordDocImportTooltip": "DOCX 가져오기",

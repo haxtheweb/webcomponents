@@ -32,7 +32,10 @@ import {
 } from "@haxtheweb/rpg-character/lib/rpg-character-avatar.js";
 import { store } from "./AppHaxStore.js";
 import { toJS } from "mobx";
-import { haxcmsApiMessage } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
+import {
+  haxcmsApiMessage,
+  haxcmsJobError,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
 import { trimChars } from "@haxtheweb/utils/lib/safe-html.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import {
@@ -2566,9 +2569,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     }
     set({
       state: "failed",
-      error:
-        (typeof job.error === "string" ? job.error.trim() : "") ||
-        this.t.waypointFailed,
+      error: haxcmsJobError(job, this.t.waypointFailed),
       report,
     });
   }

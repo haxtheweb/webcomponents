@@ -18,8 +18,7 @@
   "uploadComplete": "Upphleðslu lokið",
   "unableToRunFileOperation": "Ekki tókst að framkvæma skráaraðgerð.",
   "fileUuidMissing": "UUID skráar vantar",
-  "fileOperationEndpointUnavailable": "Endapunktur skráaraðgerða er ekki tiltækur",
-  "fileOperationFailed": "Skráaraðgerð mistókst",
+  "fileOperationFailed": "Það tókst ekki. Reyndu aftur.",
   "fileOperationComplete": "Skráaraðgerð lokið",
   "fileDeleted": "Skrá eytt",
   "fileRenamed": "Skrá endurnefnd",
@@ -199,5 +198,6 @@
   "folderNameOld": "Ekki er hægt að bæta skrám hér við fyrr en mappan hefur verið endurnefnd: möppuheiti inniheldur aðeins bókstafi, tölustafi, punkta, bandstrik og undirstrik.",
   "dropFilesInFolder": "Slepptu skrám í {folder} eða",
   "renameLinksToo": "Síðum sem nota hana er breytt í nýja heitið.",
-  "renameLinksTooMany": "Síðum sem nota þær er breytt í nýju heitin."
+  "renameLinksTooMany": "Síðum sem nota þær er breytt í nýju heitin.",
+  "notAvailableHere": "Þetta HAX getur það ekki enn. Uppfærðu það eða spurðu þann sem rekur það."
 }

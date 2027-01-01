@@ -18,8 +18,7 @@
   "uploadComplete": "Pujada completada",
   "unableToRunFileOperation": "No s'ha pogut executar l'operació amb fitxers.",
   "fileUuidMissing": "Falta l'UUID del fitxer",
-  "fileOperationEndpointUnavailable": "El punt final d'operacions amb fitxers no està disponible",
-  "fileOperationFailed": "Ha fallat l'operació amb el fitxer",
+  "fileOperationFailed": "No s'ha pogut fer. Torneu-ho a provar.",
   "fileOperationComplete": "Operació amb el fitxer completada",
   "fileDeleted": "Fitxer suprimit",
   "fileRenamed": "S'ha canviat el nom del fitxer",
@@ -199,5 +198,6 @@
   "folderNameOld": "No es poden afegir fitxers aquí fins que no es canviï el nom d'aquesta carpeta: el nom d'una carpeta només té lletres, números, punts, guions i guions baixos.",
   "dropFilesInFolder": "Deixa anar fitxers a {folder} o",
   "renameLinksToo": "Les pàgines que el fan servir es canvien al nom nou.",
-  "renameLinksTooMany": "Les pàgines que els fan servir es canvien als noms nous."
+  "renameLinksTooMany": "Les pàgines que els fan servir es canvien als noms nous.",
+  "notAvailableHere": "Aquest HAX encara no pot fer això. Actualitzeu-lo o pregunteu a qui el gestiona."
 }

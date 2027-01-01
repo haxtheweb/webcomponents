@@ -68,7 +68,7 @@
   "importedSite": "İdxal edilmiş sayt",
   "enterAUrl": "URL daxil edin",
   "importInvalidStructure": "İdxal etibarlı struktur qaytarmadı",
-  "importFailed": "İdxal alınmadı",
+  "importFailed": "İdxal uğursuz oldu. Yenidən cəhd edin.",
   "wordDocImportTitle": "Word sənədi",
   "wordDocImportDescription": ".docx strukturunu yeni HAX saytına idxal edin",
   "wordDocImportTooltip": "DOCX idxalı",

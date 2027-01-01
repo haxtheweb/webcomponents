@@ -68,7 +68,7 @@
   "importedSite": "Laman diimport",
   "enterAUrl": "Masukkan URL",
   "importInvalidStructure": "Import tidak mengembalikan struktur yang sah",
-  "importFailed": "Import gagal",
+  "importFailed": "Import gagal. Cuba lagi.",
   "wordDocImportTitle": "Dokumen Word",
   "wordDocImportDescription": "Import rangka .docx ke dalam laman HAX baharu",
   "wordDocImportTooltip": "Import DOCX",

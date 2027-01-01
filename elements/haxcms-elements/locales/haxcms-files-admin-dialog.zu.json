@@ -18,8 +18,7 @@
   "uploadComplete": "Ukulayisha kuqediwe",
   "unableToRunFileOperation": "Ayikwazi ukwenza ukusebenza kwefayela.",
   "fileUuidMissing": "I-UUID yefayela ayikho",
-  "fileOperationEndpointUnavailable": "Indawo yokugcina yokusebenza kwefayela ayitholakali",
-  "fileOperationFailed": "Ukusebenza kwefayela kwehlulekile",
+  "fileOperationFailed": "Lokho akukwazanga ukwenziwa. Zama futhi.",
   "fileOperationComplete": "Ukusebenza kwefayela kuqediwe",
   "fileDeleted": "Ifayela lisusiwe",
   "fileRenamed": "Ifayela liqanjwe kabusha",
@@ -199,5 +198,6 @@
   "folderNameOld": "Amafayela awakwazi ukwengezwa lapha kuze kube yilapho le folda iqanjwa kabusha: igama lefolda linezinhlamvu, izinombolo, amachashazi, amadeshi nama-underscore kuphela.",
   "dropFilesInFolder": "Phonsa amafayela ku-{folder} noma",
   "renameLinksToo": "Amakhasi alisebenzisayo ashintshelwa egameni elisha.",
-  "renameLinksTooMany": "Amakhasi awasebenzisayo ashintshelwa emagameni amasha."
+  "renameLinksTooMany": "Amakhasi awasebenzisayo ashintshelwa emagameni amasha.",
+  "notAvailableHere": "Le HAX ayikakwazi ukwenza lokho. Yibuyekeze, noma ubuze lowo oyiphethe."
 }

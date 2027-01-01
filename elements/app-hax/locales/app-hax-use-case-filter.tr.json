@@ -68,7 +68,7 @@
   "importedSite": "İçe aktarılan site",
   "enterAUrl": "Bir URL girin",
   "importInvalidStructure": "İçe aktarma geçerli bir yapı döndürmedi",
-  "importFailed": "İçe aktarma başarısız",
+  "importFailed": "İçe aktarma başarısız oldu. Yeniden deneyin.",
   "wordDocImportTitle": "Word Belgesi",
   "wordDocImportDescription": "Bir .docx ana hattını yeni bir HAX sitesine aktarın",
   "wordDocImportTooltip": "DOCX içe aktarma",

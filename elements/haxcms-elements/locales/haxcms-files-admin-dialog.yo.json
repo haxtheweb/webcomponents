@@ -18,8 +18,7 @@
   "uploadComplete": "Ìgbéjáde ti parí",
   "unableToRunFileOperation": "Kò ṣeé ṣe láti ṣe iṣẹ́ fáìlì.",
   "fileUuidMissing": "UUID fáìlì kò sí",
-  "fileOperationEndpointUnavailable": "Ibi iṣẹ́ fáìlì kò sí",
-  "fileOperationFailed": "Iṣẹ́ fáìlì kùnà",
+  "fileOperationFailed": "Ìyẹn kò ṣeé ṣe. Gbìyànjú lẹ́ẹ̀kansí.",
   "fileOperationComplete": "Iṣẹ́ fáìlì ti parí",
   "fileDeleted": "A ti pa fáìlì rẹ́",
   "fileRenamed": "A ti yí orúkọ fáìlì padà",
@@ -199,5 +198,6 @@
   "folderNameOld": "A kò lè fi fáìlì kún un níbí títí a ó fi yí orúkọ fódà yìí padà: orúkọ fódà ní lẹ́tà, nọ́mbà, àmì ìdánudúró, àmì ìdábùú àti àmì ìlà-ìsàlẹ̀ nìkan.",
   "dropFilesInFolder": "Ju àwọn fáìlì sínú {folder} tàbí",
   "renameLinksToo": "A yí àwọn ojú-ìwé tí ó ń lò ó padà sí orúkọ tuntun.",
-  "renameLinksTooMany": "A yí àwọn ojú-ìwé tí ó ń lò wọ́n padà sí àwọn orúkọ tuntun."
+  "renameLinksTooMany": "A yí àwọn ojú-ìwé tí ó ń lò wọ́n padà sí àwọn orúkọ tuntun.",
+  "notAvailableHere": "HAX yìí kò tíì lè ṣe ìyẹn. Ṣe ìmúdójúìwọ̀n rẹ̀, tàbí béèrè lọ́wọ́ ẹni tí ó ń bójú tó o."
 }

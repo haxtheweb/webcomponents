@@ -18,8 +18,7 @@
   "uploadComplete": "Augšupielāde pabeigta",
   "unableToRunFileOperation": "Nevar izpildīt faila operāciju.",
   "fileUuidMissing": "Trūkst faila UUID",
-  "fileOperationEndpointUnavailable": "Faila operāciju galapunkts nav pieejams",
-  "fileOperationFailed": "Faila operācija neizdevās",
+  "fileOperationFailed": "To neizdevās izdarīt. Mēģiniet vēlreiz.",
   "fileOperationComplete": "Faila operācija pabeigta",
   "fileDeleted": "Fails izdzēsts",
   "fileRenamed": "Fails pārdēvēts",
@@ -199,5 +198,6 @@
   "folderNameOld": "Šeit nevar pievienot failus, kamēr šī mape nav pārdēvēta: mapes nosaukumā ir tikai burti, cipari, punkti, domuzīmes un pasvītras.",
   "dropFilesInFolder": "Nometiet failus mapē {folder} vai",
   "renameLinksToo": "Lapas, kas to izmanto, tiek mainītas uz jauno nosaukumu.",
-  "renameLinksTooMany": "Lapas, kas tos izmanto, tiek mainītas uz jaunajiem nosaukumiem."
+  "renameLinksTooMany": "Lapas, kas tos izmanto, tiek mainītas uz jaunajiem nosaukumiem.",
+  "notAvailableHere": "Šis HAX to vēl nevar. Atjauniniet to vai jautājiet tam, kas to uztur."
 }

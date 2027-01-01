@@ -68,7 +68,7 @@
   "importedSite": "ไซต์ที่นำเข้า",
   "enterAUrl": "ป้อน URL",
   "importInvalidStructure": "การนำเข้าไม่ได้ส่งคืนโครงสร้างที่ถูกต้อง",
-  "importFailed": "นำเข้าไม่สำเร็จ",
+  "importFailed": "การนำเข้าล้มเหลว โปรดลองอีกครั้ง",
   "wordDocImportTitle": "เอกสาร Word",
   "wordDocImportDescription": "นำเข้าโครงร่าง .docx เป็นไซต์ HAX ใหม่",
   "wordDocImportTooltip": "นำเข้า DOCX",

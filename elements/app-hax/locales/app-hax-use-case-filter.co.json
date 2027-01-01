@@ -68,7 +68,7 @@
   "importedSite": "Situ impurtatu",
   "enterAUrl": "Scrivite un URL",
   "importInvalidStructure": "L'impurtazione ùn hà micca resu una struttura valida",
-  "importFailed": "Impurtazione fallita",
+  "importFailed": "L'impurtazione hè fiascata. Pruvate torna.",
   "wordDocImportTitle": "Ducumentu Word",
   "wordDocImportDescription": "Impurtà un schema .docx in un novu situ HAX",
   "wordDocImportTooltip": "Impurtazione DOCX",

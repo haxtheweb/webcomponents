@@ -18,8 +18,7 @@
   "uploadComplete": "Llwytho i fyny wedi'i gwblhau",
   "unableToRunFileOperation": "Methu rhedeg y gweithrediad ffeil.",
   "fileUuidMissing": "Mae UUID y ffeil ar goll",
-  "fileOperationEndpointUnavailable": "Nid yw pwynt terfyn gweithrediadau ffeil ar gael",
-  "fileOperationFailed": "Methodd y gweithrediad ffeil",
+  "fileOperationFailed": "Nid oedd modd gwneud hynny. Rhowch gynnig arall arni.",
   "fileOperationComplete": "Gweithrediad ffeil wedi'i gwblhau",
   "fileDeleted": "Ffeil wedi'i dileu",
   "fileRenamed": "Ffeil wedi'i hailenwi",
@@ -199,5 +198,6 @@
   "folderNameOld": "Does dim modd ychwanegu ffeiliau yma nes ailenwi'r ffolder hon: dim ond llythrennau, rhifau, dotiau, llinellau toriad a thanlinellau sydd mewn enw ffolder.",
   "dropFilesInFolder": "Gollyngwch ffeiliau i {folder} neu",
   "renameLinksToo": "Caiff tudalennau sy'n ei defnyddio eu newid i'r enw newydd.",
-  "renameLinksTooMany": "Caiff tudalennau sy'n eu defnyddio eu newid i'r enwau newydd."
+  "renameLinksTooMany": "Caiff tudalennau sy'n eu defnyddio eu newid i'r enwau newydd.",
+  "notAvailableHere": "Ni all yr HAX hwn wneud hynny eto. Diweddarwch ef, neu gofynnwch i bwy bynnag sy'n ei redeg."
 }

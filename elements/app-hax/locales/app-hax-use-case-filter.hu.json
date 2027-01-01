@@ -68,7 +68,7 @@
   "importedSite": "Importált webhely",
   "enterAUrl": "Adj meg egy URL-t",
   "importInvalidStructure": "Az importálás nem adott vissza érvényes struktúrát",
-  "importFailed": "Az importálás sikertelen",
+  "importFailed": "Az importálás sikertelen. Próbálja újra.",
   "wordDocImportTitle": "Word-dokumentum",
   "wordDocImportDescription": ".docx vázlat importálása új HAX webhelybe",
   "wordDocImportTooltip": "DOCX importálás",

@@ -68,7 +68,7 @@
   "importedSite": "Situs sing diimpor",
   "enterAUrl": "Lebokake URL",
   "importInvalidStructure": "Impor ora ngasilake struktur sing valid",
-  "importFailed": "Impor gagal",
+  "importFailed": "Impor gagal. Coba maneh.",
   "wordDocImportTitle": "Dokumen Word",
   "wordDocImportDescription": "Impor garis gedhe .docx menyang situs HAX anyar",
   "wordDocImportTooltip": "Impor DOCX",

@@ -18,8 +18,7 @@
   "uploadComplete": "Ñehupi opáma",
   "unableToRunFileOperation": "Ndaikatúi ojejapo marandurenda rembiapo.",
   "fileUuidMissing": "Marandurenda UUID ndaipóri",
-  "fileOperationEndpointUnavailable": "Marandurenda rembiapo rape ndaipóri",
-  "fileOperationFailed": "Marandurenda rembiapo ndoikói",
+  "fileOperationFailed": "Upéva ndaikatúi ojejapo. Eha'ã jey.",
   "fileOperationComplete": "Marandurenda rembiapo opáma",
   "fileDeleted": "Marandurenda oñembogue",
   "fileRenamed": "Marandurenda oñembohéra pyahu",
@@ -199,5 +198,6 @@
   "folderNameOld": "Ndaikatúi oñembojoapy marandurenda ko'ápe oñembohéra pyahu peve ko ñongatuha: ñongatuha réra oguereko tai, papapy, kyta, guyrapa'ũ ha guyrapa'ũ yvyguy añoite.",
   "dropFilesInFolder": "Eity marandurenda {folder}-pe térã",
   "renameLinksToo": "Kuatiarogue oipurúva oñemoambue téra pyahúpe.",
-  "renameLinksTooMany": "Kuatiarogue oipurúva umíva oñemoambue téra pyahúpe."
+  "renameLinksTooMany": "Kuatiarogue oipurúva umíva oñemoambue téra pyahúpe.",
+  "notAvailableHere": "Ko HAX ndaikatúi gueteri ojapo upéva. Embohekopyahu, térã eporandu omboguatávape."
 }

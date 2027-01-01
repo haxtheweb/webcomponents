@@ -18,8 +18,7 @@
   "uploadComplete": "Carga completada",
   "unableToRunFileOperation": "Non se puido executar a operación co ficheiro.",
   "fileUuidMissing": "Falta o UUID do ficheiro",
-  "fileOperationEndpointUnavailable": "O punto final de operacións con ficheiros non está dispoñible",
-  "fileOperationFailed": "Fallou a operación co ficheiro",
+  "fileOperationFailed": "Non se puido facer. Téntao de novo.",
   "fileOperationComplete": "Operación co ficheiro completada",
   "fileDeleted": "Ficheiro eliminado",
   "fileRenamed": "Ficheiro renomeado",
@@ -199,5 +198,6 @@
   "folderNameOld": "Non se poden engadir ficheiros aquí ata que se renomee este cartafol: o nome dun cartafol só ten letras, números, puntos, guións e guións baixos.",
   "dropFilesInFolder": "Solta ficheiros en {folder} ou",
   "renameLinksToo": "As páxinas que o usan cambian ao nome novo.",
-  "renameLinksTooMany": "As páxinas que os usan cambian aos nomes novos."
+  "renameLinksTooMany": "As páxinas que os usan cambian aos nomes novos.",
+  "notAvailableHere": "Este HAX aínda non pode facer iso. Actualízao ou pregúntalle a quen o xestiona."
 }

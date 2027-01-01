@@ -68,7 +68,7 @@
   "importedSite": "Importuota svetainė",
   "enterAUrl": "Įveskite URL",
   "importInvalidStructure": "Importavimas negrąžino tinkamos struktūros",
-  "importFailed": "Importuoti nepavyko",
+  "importFailed": "Importuoti nepavyko. Bandykite dar kartą.",
   "wordDocImportTitle": "Word dokumentas",
   "wordDocImportDescription": "Importuoti .docx struktūrą į naują HAX svetainę",
   "wordDocImportTooltip": "DOCX importas",

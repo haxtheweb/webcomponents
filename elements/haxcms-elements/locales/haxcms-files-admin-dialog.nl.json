@@ -18,8 +18,7 @@
   "uploadComplete": "Uploaden voltooid",
   "unableToRunFileOperation": "Kan bestandsbewerking niet uitvoeren.",
   "fileUuidMissing": "Bestands-UUID ontbreekt",
-  "fileOperationEndpointUnavailable": "Eindpunt voor bestandsbewerkingen is niet beschikbaar",
-  "fileOperationFailed": "Bestandsbewerking mislukt",
+  "fileOperationFailed": "Dat is niet gelukt. Probeer het opnieuw.",
   "fileOperationComplete": "Bestandsbewerking voltooid",
   "fileDeleted": "Bestand verwijderd",
   "fileRenamed": "Bestand hernoemd",
@@ -199,5 +198,6 @@
   "folderNameOld": "Hier kunnen geen bestanden worden toegevoegd totdat deze map is hernoemd: een mapnaam bevat alleen letters, cijfers, punten, streepjes en onderstrepingstekens.",
   "dropFilesInFolder": "Sleep bestanden naar {folder} of",
   "renameLinksToo": "Pagina's die het gebruiken, worden aangepast aan de nieuwe naam.",
-  "renameLinksTooMany": "Pagina's die ze gebruiken, worden aangepast aan de nieuwe namen."
+  "renameLinksTooMany": "Pagina's die ze gebruiken, worden aangepast aan de nieuwe namen.",
+  "notAvailableHere": "Deze HAX kan dat nog niet. Werk hem bij, of vraag het aan wie hem beheert."
 }

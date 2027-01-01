@@ -1,6 +1,6 @@
 {
   "$comment": "Shared HAXcms API message codes. Both backends add `code` and `params` next to the English `message` they already send; front ends and the CLI translate by code using locales/haxcms-api.<lang>.json and fall back to the English message. Source of truth: @haxtheweb/haxcms-elements/lib/haxcms-api-codes.json. Each `match` is a regular expression for the whole message, case-insensitive; named groups become params. Entries are tried in order. Messages on successful (2xx) responses only get a code when the entry has kind \"info\".",
-  "version": 9,
+  "version": 10,
   "codes": [
     {
       "code": "AUTH_RATE_LIMITED",
@@ -149,7 +149,7 @@
     {
       "code": "EMAIL_INVALID",
       "en": "That is not an email address.",
-      "match": ["that is not an email address"]
+      "match": ["that is not an email address", "\\w+ must be an email address"]
     },
     {
       "code": "EMAIL_LIST_INVALID",
@@ -513,7 +513,8 @@
         "site does not exist",
         "invalid site",
         "source site path could not be resolved",
-        "unable to resolve site path"
+        "unable to resolve site path",
+        "this site could not be found"
       ]
     },
     {
@@ -635,7 +636,7 @@
     },
     {
       "code": "OUTLINE_INVALID",
-      "en": "The outline is invalid.",
+      "en": "The outline is invalid. Reload the page and try again.",
       "match": [
         "outline payload requires an items array",
         "each outline item requires an id",
@@ -678,8 +679,83 @@
       "match": ["body must contain a <page-break> element.*"]
     },
     {
+      "code": "PAGE_ADDRESS_TAKEN",
+      "en": "Another page already has this address.",
+      "match": ["another page already has this address"]
+    },
+    {
+      "code": "PAGE_UNDER_ITSELF",
+      "en": "A page can't be placed under itself or a page below it.",
+      "match": ["a page can't be placed under itself or a page below it"]
+    },
+    {
+      "code": "PAGE_PARENT_INVALID",
+      "en": "The parent page must be a page in this site.",
+      "match": [
+        "the parent page must be a page in this site",
+        "parent must be (?:a page in this site|the id of a page, or null)"
+      ]
+    },
+    {
+      "code": "PAGE_ADDRESS_REQUIRED",
+      "en": "The address can't be blank.",
+      "match": ["the address can't be blank", "slug can't be blank"]
+    },
+    {
+      "code": "PAGE_POSITION_INVALID",
+      "en": "The position must be a whole number, 0 or more.",
+      "match": ["(?:the position|order) must be a whole number, 0 or more"]
+    },
+    {
+      "code": "HOME_PAGE_INVALID",
+      "en": "The home page must be a page in this site.",
+      "match": ["(?:the home page|homePageId) must be a page in this site"]
+    },
+    {
+      "code": "LICENSE_INVALID",
+      "en": "The license must be one on the list.",
+      "match": [
+        "the license must be one on the list",
+        "license must be a license on the list"
+      ]
+    },
+    {
+      "code": "LOGO_INVALID",
+      "en": "The logo must be a file in this site or a web address.",
+      "match": [
+        "(?:the )?logo must be a file in (?:this|the) site or a web address"
+      ]
+    },
+    {
+      "code": "DOMAIN_INVALID",
+      "en": "The domain must be a web address.",
+      "match": ["(?:the )?domain must be a web address"]
+    },
+    {
+      "code": "ATTRIBUTION_REQUIRED",
+      "en": "This site credits work it was remixed from, so attribution stays on.",
+      "match": [
+        "this site credits work it was remixed from, so attribution stays on"
+      ]
+    },
+    {
+      "code": "VALUE_NOT_FLAG",
+      "en": "{name} must be true or false.",
+      "match": ["(?<name>\\w+) must be true or false"]
+    },
+    {
+      "code": "VALUE_NOT_TEXT",
+      "en": "{name} must be text.",
+      "match": ["(?<name>\\w+) must be text(?: or a list of text)?"]
+    },
+    {
+      "code": "ONE_SITE_ONLY",
+      "en": "This HAXcms holds one site, and it already has it.",
+      "match": ["this haxcms holds one site, and it already has it"]
+    },
+    {
       "code": "CONTENT_INVALID",
-      "en": "The page content is invalid.",
+      "en": "The page content is invalid. Reload the page and try again.",
       "match": [
         "content must be a string",
         "content cannot be empty",
@@ -896,7 +972,7 @@
     },
     {
       "code": "FILE_OP_FAILED",
-      "en": "The file operation failed.",
+      "en": "The file operation failed. Try again.",
       "match": [
         "failed to (?:write|delete|rename file|delete file|save uploaded file|prepare schema directory)",
         "unable to (?:save file(?: to target location)?|complete file operation|delete file|rename file|duplicate file|replace file content)",
@@ -1211,7 +1287,7 @@
     },
     {
       "code": "IMPORT_FAILED",
-      "en": "The import failed.",
+      "en": "The import failed. Try again.",
       "match": [
         "error processing (?<format>.+?)(?: import| document)?: (?<detail>.+)",
         "unable to import (?:site|the vitepress site|the quarto project|this openstax book)",
@@ -1235,19 +1311,21 @@
     },
     {
       "code": "EXPORT_FAILED",
-      "en": "The export failed.",
+      "en": "The export failed. Try again.",
       "match": [
         "unable to build (?:site|item) export \\w+(?:: (?<detail>.+))?",
         "export conversion (?:failed|returned empty output)",
         "unable to complete (?:\\w+ )?export conversion",
         "(?<format>pdf|epub|docx) export conversion returned empty output",
         "(?<format>pdf|epub|docx) export requires a writable temp directory",
-        "unable to create epub archive"
+        "unable to create epub archive",
+        "the export came back empty",
+        "the export could not be saved"
       ]
     },
     {
       "code": "CONVERSION_FAILED",
-      "en": "The conversion failed.",
+      "en": "The conversion failed. Try again.",
       "match": [
         "error converting .+?(?:: (?<detail>.+))?",
         ".+ conversion failed(?:: (?<detail>.+))?",

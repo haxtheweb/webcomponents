@@ -18,8 +18,7 @@
   "uploadComplete": "Oplaai voltooi",
   "unableToRunFileOperation": "Kan nie lêerbewerking uitvoer nie.",
   "fileUuidMissing": "Lêer-UUID ontbreek",
-  "fileOperationEndpointUnavailable": "Eindpunt vir lêerbewerkings is nie beskikbaar nie",
-  "fileOperationFailed": "Lêerbewerking het misluk",
+  "fileOperationFailed": "Dit kon nie gedoen word nie. Probeer weer.",
   "fileOperationComplete": "Lêerbewerking voltooi",
   "fileDeleted": "Lêer uitgevee",
   "fileRenamed": "Lêer hernoem",
@@ -199,5 +198,6 @@
   "folderNameOld": "Lêers kan nie hier bygevoeg word totdat hierdie gids hernoem is nie: ’n gidsnaam het net letters, syfers, punte, koppeltekens en onderstrepe.",
   "dropFilesInFolder": "Los lêers in {folder} of",
   "renameLinksToo": "Bladsye wat dit gebruik, word na die nuwe naam verander.",
-  "renameLinksTooMany": "Bladsye wat hulle gebruik, word na die nuwe name verander."
+  "renameLinksTooMany": "Bladsye wat hulle gebruik, word na die nuwe name verander.",
+  "notAvailableHere": "Hierdie HAX kan dit nog nie doen nie. Werk dit by, of vra wie dit ook al bestuur."
 }

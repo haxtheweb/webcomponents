@@ -18,8 +18,7 @@
   "uploadComplete": "Nahrávanie dokončené",
   "unableToRunFileOperation": "Operáciu so súborom sa nepodarilo vykonať.",
   "fileUuidMissing": "Chýba UUID súboru",
-  "fileOperationEndpointUnavailable": "Koncový bod operácií so súbormi nie je dostupný",
-  "fileOperationFailed": "Operácia so súborom zlyhala",
+  "fileOperationFailed": "To sa nepodarilo. Skúste to znova.",
   "fileOperationComplete": "Operácia so súborom dokončená",
   "fileDeleted": "Súbor odstránený",
   "fileRenamed": "Súbor premenovaný",
@@ -199,5 +198,6 @@
   "folderNameOld": "Kým sa tento priečinok nepremenuje, nemožno sem pridávať súbory: názov priečinka smie obsahovať len písmená, číslice, bodky, spojovníky a podčiarkovníky.",
   "dropFilesInFolder": "Pretiahnite súbory do priečinka {folder} alebo",
   "renameLinksToo": "Stránky, ktoré ho používajú, sa zmenia na nový názov.",
-  "renameLinksTooMany": "Stránky, ktoré ich používajú, sa zmenia na nové názvy."
+  "renameLinksTooMany": "Stránky, ktoré ich používajú, sa zmenia na nové názvy.",
+  "notAvailableHere": "Tento HAX to zatiaľ nedokáže. Aktualizujte ho alebo sa spýtajte toho, kto ho spravuje."
 }

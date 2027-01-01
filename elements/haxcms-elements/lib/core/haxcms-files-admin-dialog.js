@@ -240,9 +240,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       uploadComplete: "Upload complete",
       unableToRunFileOperation: "Unable to run file operation.",
       fileUuidMissing: "File UUID is missing",
-      fileOperationEndpointUnavailable:
-        "File operation endpoint is not available",
-      fileOperationFailed: "File operation failed",
+      notAvailableHere:
+        "This HAX can't do that yet. Update it, or ask whoever runs it.",
+      fileOperationFailed: "That could not be done. Try again.",
       fileOperationComplete: "File operation complete",
       fileDeleted: "File deleted",
       fileRenamed: "File renamed",
@@ -2037,7 +2037,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     try {
       await waitForHAXCMSSiteApiRegistryReady();
       if (!MicroFrontendRegistry.has(name)) {
-        return { ok: false, message: this.t.fileOperationEndpointUnavailable };
+        return { ok: false, message: this.t.notAvailableHere };
       }
       const response = await MicroFrontendRegistry.call(
         name,
@@ -2763,7 +2763,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         typeof MicroFrontendRegistry.has !== "function" ||
         !MicroFrontendRegistry.has(operationName)
       ) {
-        this.errorMessage = this.t.fileOperationEndpointUnavailable;
+        this.errorMessage = this.t.notAvailableHere;
         if (!silent) this._msg(this.errorMessage, true);
         return { ok: false, message: this.errorMessage };
       }
@@ -4350,7 +4350,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         typeof MicroFrontendRegistry.has !== "function" ||
         !MicroFrontendRegistry.has(name)
       ) {
-        return { ok: false, message: this.t.fileOperationEndpointUnavailable };
+        return { ok: false, message: this.t.notAvailableHere };
       }
       const form = new FormData();
       form.append("fileUuid", fileUuid);

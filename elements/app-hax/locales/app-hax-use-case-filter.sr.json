@@ -68,7 +68,7 @@
   "importedSite": "Увезени сајт",
   "enterAUrl": "Унесите URL",
   "importInvalidStructure": "Увоз није вратио важећу структуру",
-  "importFailed": "Увоз није успео",
+  "importFailed": "Увоз није успео. Покушајте поново.",
   "wordDocImportTitle": "Word документ",
   "wordDocImportDescription": "Увезите .docx структуру у нови HAX сајт",
   "wordDocImportTooltip": "DOCX увоз",

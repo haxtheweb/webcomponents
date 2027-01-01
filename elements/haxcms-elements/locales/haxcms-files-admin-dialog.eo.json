@@ -18,8 +18,7 @@
   "uploadComplete": "Alŝuto finita",
   "unableToRunFileOperation": "Ne eblas plenumi dosieran operacion.",
   "fileUuidMissing": "Mankas dosiera UUID",
-  "fileOperationEndpointUnavailable": "Finpunkto por dosieraj operacioj ne disponeblas",
-  "fileOperationFailed": "Dosiera operacio malsukcesis",
+  "fileOperationFailed": "Tio ne povis esti farita. Provu denove.",
   "fileOperationComplete": "Dosiera operacio finita",
   "fileDeleted": "Dosiero forigita",
   "fileRenamed": "Dosiero renomita",
@@ -199,5 +198,6 @@
   "folderNameOld": "Dosieroj ne povas esti aldonitaj ĉi tie, ĝis ĉi tiu dosierujo estos renomita: nomo de dosierujo havas nur literojn, ciferojn, punktojn, streketojn kaj substrekojn.",
   "dropFilesInFolder": "Faligu dosierojn en {folder} aŭ",
   "renameLinksToo": "Paĝoj, kiuj uzas ĝin, estas ŝanĝitaj al la nova nomo.",
-  "renameLinksTooMany": "Paĝoj, kiuj uzas ilin, estas ŝanĝitaj al la novaj nomoj."
+  "renameLinksTooMany": "Paĝoj, kiuj uzas ilin, estas ŝanĝitaj al la novaj nomoj.",
+  "notAvailableHere": "Ĉi tiu HAX ankoraŭ ne povas fari tion. Ĝisdatigu ĝin, aŭ demandu tiun, kiu prizorgas ĝin."
 }

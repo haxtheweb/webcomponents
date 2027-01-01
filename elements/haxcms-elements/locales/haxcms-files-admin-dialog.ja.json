@@ -18,8 +18,7 @@
   "uploadComplete": "アップロードが完了しました",
   "unableToRunFileOperation": "ファイル操作を実行できません。",
   "fileUuidMissing": "ファイルの UUID がありません",
-  "fileOperationEndpointUnavailable": "ファイル操作のエンドポイントを利用できません",
-  "fileOperationFailed": "ファイル操作に失敗しました",
+  "fileOperationFailed": "実行できませんでした。もう一度お試しください。",
   "fileOperationComplete": "ファイル操作が完了しました",
   "fileDeleted": "ファイルを削除しました",
   "fileRenamed": "ファイル名を変更しました",
@@ -199,5 +198,6 @@
   "folderNameOld": "このフォルダーの名前を変更するまで、ここにファイルを追加できません。フォルダー名に使えるのは英字、数字、ドット、ハイフン、アンダースコアのみです。",
   "dropFilesInFolder": "{folder} にファイルをドロップするか",
   "renameLinksToo": "このファイルを使用しているページは、新しい名前に変更されます。",
-  "renameLinksTooMany": "これらのファイルを使用しているページは、新しい名前に変更されます。"
+  "renameLinksTooMany": "これらのファイルを使用しているページは、新しい名前に変更されます。",
+  "notAvailableHere": "この HAX ではまだできません。更新するか、運用している人に問い合わせてください。"
 }

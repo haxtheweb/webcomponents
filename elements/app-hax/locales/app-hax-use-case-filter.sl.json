@@ -68,7 +68,7 @@
   "importedSite": "Uvoženo spletno mesto",
   "enterAUrl": "Vnesite URL",
   "importInvalidStructure": "Uvoz ni vrnil veljavne strukture",
-  "importFailed": "Uvoz ni uspel",
+  "importFailed": "Uvoz ni uspel. Poskusite znova.",
   "wordDocImportTitle": "Dokument Word",
   "wordDocImportDescription": "Uvozi oris .docx v novo spletno mesto HAX",
   "wordDocImportTooltip": "Uvoz DOCX",

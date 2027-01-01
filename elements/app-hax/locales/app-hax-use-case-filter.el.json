@@ -68,7 +68,7 @@
   "importedSite": "Εισαγόμενος ιστότοπος",
   "enterAUrl": "Εισαγάγετε ένα URL",
   "importInvalidStructure": "Η εισαγωγή δεν επέστρεψε έγκυρη δομή",
-  "importFailed": "Η εισαγωγή απέτυχε",
+  "importFailed": "Η εισαγωγή απέτυχε. Δοκιμάστε ξανά.",
   "wordDocImportTitle": "Έγγραφο Word",
   "wordDocImportDescription": "Εισαγωγή περιγράμματος .docx σε νέο ιστότοπο HAX",
   "wordDocImportTooltip": "Εισαγωγή DOCX",

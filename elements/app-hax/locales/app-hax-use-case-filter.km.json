@@ -68,7 +68,7 @@
   "importedSite": "គេហទំព័របាននាំចូល",
   "enterAUrl": "បញ្ចូល URL",
   "importInvalidStructure": "ការនាំចូលមិនបានបញ្ជូនរចនាសម្ព័ន្ធត្រឹមត្រូវមកវិញទេ",
-  "importFailed": "ការនាំចូលបានបរាជ័យ",
+  "importFailed": "ការនាំចូលបានបរាជ័យ។ សូមព្យាយាមម្តងទៀត។",
   "wordDocImportTitle": "ឯកសារ Word",
   "wordDocImportDescription": "នាំចូលគ្រោង .docx ទៅក្នុងគេហទំព័រ HAX ថ្មី",
   "wordDocImportTooltip": "នាំចូល DOCX",

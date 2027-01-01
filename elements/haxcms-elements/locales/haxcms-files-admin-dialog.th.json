@@ -18,8 +18,7 @@
   "uploadComplete": "อัปโหลดเสร็จสมบูรณ์",
   "unableToRunFileOperation": "ไม่สามารถดำเนินการกับไฟล์ได้",
   "fileUuidMissing": "ไม่มี UUID ของไฟล์",
-  "fileOperationEndpointUnavailable": "ปลายทางการดำเนินการกับไฟล์ไม่พร้อมใช้งาน",
-  "fileOperationFailed": "การดำเนินการกับไฟล์ล้มเหลว",
+  "fileOperationFailed": "ทำรายการไม่สำเร็จ โปรดลองอีกครั้ง",
   "fileOperationComplete": "ดำเนินการกับไฟล์เสร็จสมบูรณ์",
   "fileDeleted": "ลบไฟล์แล้ว",
   "fileRenamed": "เปลี่ยนชื่อไฟล์แล้ว",
@@ -199,5 +198,6 @@
   "folderNameOld": "เพิ่มไฟล์ที่นี่ไม่ได้จนกว่าจะเปลี่ยนชื่อโฟลเดอร์นี้: ชื่อโฟลเดอร์มีได้เฉพาะตัวอักษร ตัวเลข จุด ขีดกลาง และขีดล่าง",
   "dropFilesInFolder": "วางไฟล์ลงใน {folder} หรือ",
   "renameLinksToo": "หน้าที่ใช้ไฟล์นี้จะเปลี่ยนไปใช้ชื่อใหม่",
-  "renameLinksTooMany": "หน้าที่ใช้ไฟล์เหล่านี้จะเปลี่ยนไปใช้ชื่อใหม่"
+  "renameLinksTooMany": "หน้าที่ใช้ไฟล์เหล่านี้จะเปลี่ยนไปใช้ชื่อใหม่",
+  "notAvailableHere": "HAX นี้ยังทำสิ่งนั้นไม่ได้ อัปเดตหรือสอบถามผู้ที่ดูแล"
 }

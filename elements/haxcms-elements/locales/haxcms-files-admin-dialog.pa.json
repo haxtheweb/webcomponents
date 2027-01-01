@@ -18,8 +18,7 @@
   "uploadComplete": "ਅੱਪਲੋਡ ਪੂਰਾ",
   "unableToRunFileOperation": "ਫ਼ਾਈਲ ਕਾਰਵਾਈ ਨਹੀਂ ਚਲਾਈ ਜਾ ਸਕੀ।",
   "fileUuidMissing": "ਫ਼ਾਈਲ UUID ਗੁੰਮ ਹੈ",
-  "fileOperationEndpointUnavailable": "ਫ਼ਾਈਲ ਕਾਰਵਾਈ ਐਂਡਪੁਆਇੰਟ ਉਪਲਬਧ ਨਹੀਂ ਹੈ",
-  "fileOperationFailed": "ਫ਼ਾਈਲ ਕਾਰਵਾਈ ਅਸਫਲ",
+  "fileOperationFailed": "ਇਹ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "fileOperationComplete": "ਫ਼ਾਈਲ ਕਾਰਵਾਈ ਪੂਰੀ",
   "fileDeleted": "ਫ਼ਾਈਲ ਮਿਟਾਈ ਗਈ",
   "fileRenamed": "ਫ਼ਾਈਲ ਦਾ ਨਾਮ ਬਦਲਿਆ ਗਿਆ",
@@ -199,5 +198,6 @@
   "folderNameOld": "ਇਸ ਫੋਲਡਰ ਦਾ ਨਾਮ ਬਦਲਣ ਤੱਕ ਇੱਥੇ ਫ਼ਾਈਲਾਂ ਨਹੀਂ ਜੋੜੀਆਂ ਜਾ ਸਕਦੀਆਂ: ਫੋਲਡਰ ਦੇ ਨਾਮ ਵਿੱਚ ਸਿਰਫ਼ ਅੱਖਰ, ਅੰਕ, ਬਿੰਦੀਆਂ, ਡੈਸ਼ ਅਤੇ ਅੰਡਰਸਕੋਰ ਹੁੰਦੇ ਹਨ।",
   "dropFilesInFolder": "{folder} ਵਿੱਚ ਫ਼ਾਈਲਾਂ ਸੁੱਟੋ ਜਾਂ",
   "renameLinksToo": "ਇਸਨੂੰ ਵਰਤਣ ਵਾਲੇ ਪੰਨਿਆਂ ਵਿੱਚ ਨਵਾਂ ਨਾਮ ਪਾ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।",
-  "renameLinksTooMany": "ਇਨ੍ਹਾਂ ਨੂੰ ਵਰਤਣ ਵਾਲੇ ਪੰਨਿਆਂ ਵਿੱਚ ਨਵੇਂ ਨਾਮ ਪਾ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ।"
+  "renameLinksTooMany": "ਇਨ੍ਹਾਂ ਨੂੰ ਵਰਤਣ ਵਾਲੇ ਪੰਨਿਆਂ ਵਿੱਚ ਨਵੇਂ ਨਾਮ ਪਾ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ।",
+  "notAvailableHere": "ਇਹ HAX ਹਾਲੇ ਇਹ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਇਸਨੂੰ ਅੱਪਡੇਟ ਕਰੋ, ਜਾਂ ਚਲਾਉਣ ਵਾਲੇ ਨੂੰ ਪੁੱਛੋ।"
 }

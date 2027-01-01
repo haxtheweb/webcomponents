@@ -18,8 +18,7 @@
   "uploadComplete": "Üleslaadimine lõpetatud",
   "unableToRunFileOperation": "Failitoimingut ei õnnestunud käivitada.",
   "fileUuidMissing": "Faili UUID puudub",
-  "fileOperationEndpointUnavailable": "Failitoimingu lõpp-punkt pole saadaval",
-  "fileOperationFailed": "Failitoiming ebaõnnestus",
+  "fileOperationFailed": "Seda ei õnnestunud teha. Proovige uuesti.",
   "fileOperationComplete": "Failitoiming lõpetatud",
   "fileDeleted": "Fail kustutatud",
   "fileRenamed": "Fail ümber nimetatud",
@@ -199,5 +198,6 @@
   "folderNameOld": "Siia ei saa faile lisada enne, kui kaust on ümber nimetatud: kausta nimes on ainult tähed, numbrid, punktid, sidekriipsud ja alakriipsud.",
   "dropFilesInFolder": "Lohista failid kausta {folder} või",
   "renameLinksToo": "Seda kasutavatel lehtedel võetakse kasutusele uus nimi.",
-  "renameLinksTooMany": "Neid kasutavatel lehtedel võetakse kasutusele uued nimed."
+  "renameLinksTooMany": "Neid kasutavatel lehtedel võetakse kasutusele uued nimed.",
+  "notAvailableHere": "See HAX ei oska seda veel. Uuendage seda või küsige selle haldajalt."
 }

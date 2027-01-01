@@ -18,8 +18,7 @@
   "uploadComplete": "Opplastingen er fullført",
   "unableToRunFileOperation": "Kan ikke kjøre filoperasjonen.",
   "fileUuidMissing": "Filens UUID mangler",
-  "fileOperationEndpointUnavailable": "Endepunktet for filoperasjoner er ikke tilgjengelig",
-  "fileOperationFailed": "Filoperasjonen mislyktes",
+  "fileOperationFailed": "Det kunne ikke gjøres. Prøv igjen.",
   "fileOperationComplete": "Filoperasjonen er fullført",
   "fileDeleted": "Filen er slettet",
   "fileRenamed": "Filen har fått nytt navn",
@@ -199,5 +198,6 @@
   "folderNameOld": "Filer kan ikke legges til her før mappen får nytt navn: et mappenavn kan bare inneholde bokstaver, tall, punktum, bindestreker og understreker.",
   "dropFilesInFolder": "Slipp filer i {folder} eller",
   "renameLinksToo": "Sider som bruker den, endres til det nye navnet.",
-  "renameLinksTooMany": "Sider som bruker dem, endres til de nye navnene."
+  "renameLinksTooMany": "Sider som bruker dem, endres til de nye navnene.",
+  "notAvailableHere": "Denne HAX-en kan ikke det ennå. Oppdater den, eller spør den som drifter den."
 }

@@ -18,8 +18,7 @@
   "uploadComplete": "Eroplueden ofgeschloss",
   "unableToRunFileOperation": "Fichiersoperatioun konnt net ausgefouert ginn.",
   "fileUuidMissing": "Fichiers-UUID feelt",
-  "fileOperationEndpointUnavailable": "Endpunkt fir Fichiersoperatiounen ass net disponibel",
-  "fileOperationFailed": "Fichiersoperatioun feelgeschloen",
+  "fileOperationFailed": "Dat konnt net gemaach ginn. Probéiert nach eng Kéier.",
   "fileOperationComplete": "Fichiersoperatioun ofgeschloss",
   "fileDeleted": "Fichier geläscht",
   "fileRenamed": "Fichier ëmbenannt",
@@ -199,5 +198,6 @@
   "folderNameOld": "Hei kënne keng Fichieren derbäigesat ginn, bis dësen Dossier ëmbenannt ass: den Numm vun engem Dossier huet nëmme Buschtawen, Zuelen, Punkten, Bindestricher an Ënnerstricher.",
   "dropFilesInFolder": "Leet Fichieren an {folder} of oder",
   "renameLinksToo": "Säiten, déi en benotzen, ginn op den neien Numm geännert.",
-  "renameLinksTooMany": "Säiten, déi se benotzen, ginn op déi nei Nimm geännert."
+  "renameLinksTooMany": "Säiten, déi se benotzen, ginn op déi nei Nimm geännert.",
+  "notAvailableHere": "Dësen HAX kann dat nach net. Aktualiséiert en oder frot deen, deen e bedreift."
 }

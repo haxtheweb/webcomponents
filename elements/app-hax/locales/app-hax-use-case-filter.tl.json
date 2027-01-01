@@ -68,7 +68,7 @@
   "importedSite": "Na-import na site",
   "enterAUrl": "Maglagay ng URL",
   "importInvalidStructure": "Hindi nagbalik ng wastong istruktura ang import",
-  "importFailed": "Nabigo ang pag-import",
+  "importFailed": "Nabigo ang pag-import. Subukan muli.",
   "wordDocImportTitle": "Word Doc",
   "wordDocImportDescription": "Mag-import ng .docx na balangkas sa isang bagong HAX site",
   "wordDocImportTooltip": "Pag-import ng DOCX",

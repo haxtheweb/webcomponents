@@ -18,7 +18,7 @@ import { toJS } from "mobx";
 import { SITE_EXPORT_FORMATS } from "./import-export-options.js";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { waitForAppHAXSystemApiRegistryReady } from "@haxtheweb/app-hax/lib/v2/app-hax-system-api-registry.js";
-import { haxcmsApiMessage } from "./HAXCMSApiMessages.js";
+import { haxcmsApiMessage, haxcmsJobError } from "./HAXCMSApiMessages.js";
 import { siteApiFetch } from "./site-api-auth-fetch.js";
 import { exportFileName } from "./export-file-name.js";
 import {
@@ -319,7 +319,7 @@ export async function _exportSiteAsDOCX(manifest, title, baseUrl) {
     this.clearProcessingVisual();
     HAXStore.toast(
       error && error.job && error.job.error
-        ? String(error.job.error)
+        ? haxcmsJobError(error.job)
         : _t(this, "siteFormatExportServiceNotAvailable").replace(
             "{format}",
             "DOCX",
@@ -383,7 +383,7 @@ export async function _exportSiteAsEPUB(manifest, title, baseUrl) {
     this.clearProcessingVisual();
     HAXStore.toast(
       error && error.job && error.job.error
-        ? String(error.job.error)
+        ? haxcmsJobError(error.job)
         : _t(this, "siteFormatExportServiceNotAvailable").replace(
             "{format}",
             "EPUB",

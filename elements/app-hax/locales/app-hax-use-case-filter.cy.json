@@ -68,7 +68,7 @@
   "importedSite": "Gwefan wedi'i mewnforio",
   "enterAUrl": "Rhowch URL",
   "importInvalidStructure": "Ni ddychwelodd y mewnforio strwythur dilys",
-  "importFailed": "Methodd y mewnforio",
+  "importFailed": "Methodd y mewnforio. Rhowch gynnig arall arni.",
   "wordDocImportTitle": "Dogfen Word",
   "wordDocImportDescription": "Mewnforio amlinelliad .docx i wefan HAX newydd",
   "wordDocImportTooltip": "Mewnforio DOCX",

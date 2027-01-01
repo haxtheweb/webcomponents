@@ -68,7 +68,7 @@
   "importedSite": "Imported site",
   "enterAUrl": "Enter a URL",
   "importInvalidStructure": "Import did not return a valid structure",
-  "importFailed": "Import failed",
+  "importFailed": "The import failed. Try again.",
   "wordDocImportTitle": "Word Doc",
   "wordDocImportDescription": "Import a .docx outline into a new HAX site",
   "wordDocImportTooltip": "DOCX import",

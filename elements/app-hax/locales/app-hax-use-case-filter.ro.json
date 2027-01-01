@@ -68,7 +68,7 @@
   "importedSite": "Site importat",
   "enterAUrl": "Introdu un URL",
   "importInvalidStructure": "Importul nu a returnat o structură validă",
-  "importFailed": "Importul a eșuat",
+  "importFailed": "Importul a eșuat. Încearcă din nou.",
   "wordDocImportTitle": "Document Word",
   "wordDocImportDescription": "Importă o structură .docx într-un site HAX nou",
   "wordDocImportTooltip": "Import DOCX",

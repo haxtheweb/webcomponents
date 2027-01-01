@@ -68,7 +68,7 @@
   "importedSite": "Import qilingan sayt",
   "enterAUrl": "URL kiriting",
   "importInvalidStructure": "Import yaroqli tuzilmani qaytarmadi",
-  "importFailed": "Import muvaffaqiyatsiz",
+  "importFailed": "Import bajarilmadi. Qayta urinib ko'ring.",
   "wordDocImportTitle": "Word hujjati",
   "wordDocImportDescription": ".docx tuzilmasini yangi HAX saytiga import qilish",
   "wordDocImportTooltip": "DOCX import",

@@ -18,8 +18,7 @@
   "uploadComplete": "Yükleme tamamlandı",
   "unableToRunFileOperation": "Dosya işlemi çalıştırılamadı.",
   "fileUuidMissing": "Dosya UUID'si eksik",
-  "fileOperationEndpointUnavailable": "Dosya işlemi uç noktası kullanılamıyor",
-  "fileOperationFailed": "Dosya işlemi başarısız oldu",
+  "fileOperationFailed": "Bu yapılamadı. Yeniden deneyin.",
   "fileOperationComplete": "Dosya işlemi tamamlandı",
   "fileDeleted": "Dosya silindi",
   "fileRenamed": "Dosya yeniden adlandırıldı",
@@ -199,5 +198,6 @@
   "folderNameOld": "Bu klasör yeniden adlandırılana kadar buraya dosya eklenemez: klasör adı yalnızca harf, rakam, nokta, kısa çizgi ve alt çizgi içerir.",
   "dropFilesInFolder": "Dosyaları {folder} klasörüne bırakın veya",
   "renameLinksToo": "Onu kullanan sayfalar yeni ada göre değiştirilir.",
-  "renameLinksTooMany": "Onları kullanan sayfalar yeni adlara göre değiştirilir."
+  "renameLinksTooMany": "Onları kullanan sayfalar yeni adlara göre değiştirilir.",
+  "notAvailableHere": "Bu HAX bunu henüz yapamıyor. Güncelleyin veya yöneten kişiye sorun."
 }

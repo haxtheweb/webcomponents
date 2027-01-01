@@ -68,7 +68,7 @@
   "importedSite": "امپورٹ کیتی سائٹ",
   "enterAUrl": "URL لکھو",
   "importInvalidStructure": "امپورٹ نے ٹھیک ڈھانچہ واپس نئیں کیتا",
-  "importFailed": "امپورٹ ناکام",
+  "importFailed": "امپورٹ ناکام ہو گیا۔ فیر کوشش کرو۔",
   "wordDocImportTitle": "Word دستاویز",
   "wordDocImportDescription": "اک .docx خاکہ نویں HAX سائٹ وچ امپورٹ کرو",
   "wordDocImportTooltip": "DOCX امپورٹ",

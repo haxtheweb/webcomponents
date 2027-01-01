@@ -68,7 +68,7 @@
   "importedSite": "იმპორტირებული საიტი",
   "enterAUrl": "შეიყვანეთ URL",
   "importInvalidStructure": "იმპორტმა სწორი სტრუქტურა არ დააბრუნა",
-  "importFailed": "იმპორტი ვერ მოხერხდა",
+  "importFailed": "იმპორტი ვერ შესრულდა. სცადეთ ხელახლა.",
   "wordDocImportTitle": "Word დოკუმენტი",
   "wordDocImportDescription": ".docx სტრუქტურის იმპორტი ახალ HAX საიტში",
   "wordDocImportTooltip": "DOCX იმპორტი",

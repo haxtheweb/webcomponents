@@ -4323,7 +4323,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         "Sorry, HAX doesn't know how to handle that type of link yet.",
       pickHowToPresent: "Pick how to present this {type}",
       transformFailedFileLink:
-        "Post-upload transform failed; inserted a file link.",
+        "The file could not be converted, so a link to it was added.",
       imageReplaced: "Image replaced",
       imageReplacedCheckAlt:
         "Image replaced. Check that its alternative text still fits.",
@@ -4386,10 +4386,10 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       termsOfService: "Terms of service:",
       searchApp: "Search {title}",
       insertEmoji: "Insert emoji",
-      insertEmojiInline: "Insert emoji (inline token)",
+      insertEmojiInline: "Insert emoji",
       searchForEmoji: "Search for an emoji",
       insertSymbol: "Insert symbol",
-      insertSymbolInline: "Insert symbol (inline token)",
+      insertSymbolInline: "Insert symbol",
       searchForSymbol: "Search for a symbol",
       joinHaxCommunity: "Join HAX community",
       userTutorials: "User Tutorials",

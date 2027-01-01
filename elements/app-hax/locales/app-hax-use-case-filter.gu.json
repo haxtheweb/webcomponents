@@ -68,7 +68,7 @@
   "importedSite": "આયાત કરેલી સાઇટ",
   "enterAUrl": "URL દાખલ કરો",
   "importInvalidStructure": "આયાતે માન્ય માળખું પરત કર્યું નથી",
-  "importFailed": "આયાત નિષ્ફળ",
+  "importFailed": "આયાત નિષ્ફળ થઈ. ફરી પ્રયાસ કરો.",
   "wordDocImportTitle": "Word દસ્તાવેજ",
   "wordDocImportDescription": ".docx રૂપરેખાને નવી HAX સાઇટમાં આયાત કરો",
   "wordDocImportTooltip": "DOCX આયાત",

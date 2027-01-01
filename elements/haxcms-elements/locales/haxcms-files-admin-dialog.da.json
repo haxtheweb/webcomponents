@@ -18,8 +18,7 @@
   "uploadComplete": "Upload fuldført",
   "unableToRunFileOperation": "Kan ikke udføre filhandling.",
   "fileUuidMissing": "Filens UUID mangler",
-  "fileOperationEndpointUnavailable": "Endpoint til filhandlinger er ikke tilgængeligt",
-  "fileOperationFailed": "Filhandling mislykkedes",
+  "fileOperationFailed": "Det kunne ikke gøres. Prøv igen.",
   "fileOperationComplete": "Filhandling fuldført",
   "fileDeleted": "Fil slettet",
   "fileRenamed": "Fil omdøbt",
@@ -199,5 +198,6 @@
   "folderNameOld": "Der kan ikke tilføjes filer her, før denne mappe omdøbes: et mappenavn må kun indeholde bogstaver, tal, punktummer, bindestreger og understregninger.",
   "dropFilesInFolder": "Slip filer i {folder} eller",
   "renameLinksToo": "Sider, der bruger den, ændres til det nye navn.",
-  "renameLinksTooMany": "Sider, der bruger dem, ændres til de nye navne."
+  "renameLinksTooMany": "Sider, der bruger dem, ændres til de nye navne.",
+  "notAvailableHere": "Denne HAX kan ikke det endnu. Opdater den, eller spørg den, der driver den."
 }

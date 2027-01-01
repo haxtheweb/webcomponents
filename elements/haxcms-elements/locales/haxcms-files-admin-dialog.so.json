@@ -18,8 +18,7 @@
   "uploadComplete": "Soo rarku wuu dhammaaday",
   "unableToRunFileOperation": "Hawlgalka faylka lama fulin karo.",
   "fileUuidMissing": "UUID-ga faylka ayaa maqan",
-  "fileOperationEndpointUnavailable": "Barta hawlgalka faylka lama heli karo",
-  "fileOperationFailed": "Hawlgalka faylka wuu fashilmay",
+  "fileOperationFailed": "Taas lama samayn karin. Isku day mar kale.",
   "fileOperationComplete": "Hawlgalka faylka wuu dhammaaday",
   "fileDeleted": "Faylka waa la tirtiray",
   "fileRenamed": "Faylka magac cusub ayaa loo bixiyay",
@@ -199,5 +198,6 @@
   "folderNameOld": "Faylal halkan laguma dari karo ilaa galkan magaciisa la beddelo: magaca galku wuxuu leeyahay oo keliya xarfo, tirooyin, dhibco, xariiqyo iyo hoos-xariiqyo.",
   "dropFilesInFolder": "Faylasha ku rid {folder} ama",
   "renameLinksToo": "Bogagga isticmaala waxaa loo beddelayaa magaca cusub.",
-  "renameLinksTooMany": "Bogagga isticmaala waxaa loo beddelayaa magacyada cusub."
+  "renameLinksTooMany": "Bogagga isticmaala waxaa loo beddelayaa magacyada cusub.",
+  "notAvailableHere": "HAX-kani weli taas ma samayn karo. Cusboonaysii, ama weydii qofka maamula."
 }

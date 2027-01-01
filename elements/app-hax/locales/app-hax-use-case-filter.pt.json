@@ -68,7 +68,7 @@
   "importedSite": "Site importado",
   "enterAUrl": "Digite uma URL",
   "importInvalidStructure": "A importação não retornou uma estrutura válida",
-  "importFailed": "Falha na importação",
+  "importFailed": "A importação falhou. Tente de novo.",
   "wordDocImportTitle": "Documento do Word",
   "wordDocImportDescription": "Importar um esboço .docx para um novo site HAX",
   "wordDocImportTooltip": "Importação de DOCX",

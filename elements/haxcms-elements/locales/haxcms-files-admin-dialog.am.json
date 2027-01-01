@@ -18,8 +18,7 @@
   "uploadComplete": "መስቀል ተጠናቋል",
   "unableToRunFileOperation": "የፋይል ክዋኔውን ማስኬድ አልተቻለም።",
   "fileUuidMissing": "የፋይል UUID ይጎድላል",
-  "fileOperationEndpointUnavailable": "የፋይል ክዋኔ የመጨረሻ ነጥብ አይገኝም",
-  "fileOperationFailed": "የፋይል ክዋኔ አልተሳካም",
+  "fileOperationFailed": "ያንን ማድረግ አልተቻለም። እንደገና ይሞክሩ።",
   "fileOperationComplete": "የፋይል ክዋኔ ተጠናቋል",
   "fileDeleted": "ፋይሉ ተሰርዟል",
   "fileRenamed": "ፋይሉ እንደገና ተሰይሟል",
@@ -199,5 +198,6 @@
   "folderNameOld": "ይህ አቃፊ እንደገና እስኪሰየም ድረስ ፋይሎች እዚህ ሊታከሉ አይችሉም፦ የአቃፊ ስም ፊደላትን፣ ቁጥሮችን፣ ነጥቦችን፣ ሰረዞችንና የታች ሰረዞችን ብቻ ይይዛል።",
   "dropFilesInFolder": "ፋይሎችን ወደ {folder} ይጣሉ ወይም",
   "renameLinksToo": "የሚጠቀሙበት ገጾች ወደ አዲሱ ስም ይቀየራሉ።",
-  "renameLinksTooMany": "የሚጠቀሙባቸው ገጾች ወደ አዲሶቹ ስሞች ይቀየራሉ።"
+  "renameLinksTooMany": "የሚጠቀሙባቸው ገጾች ወደ አዲሶቹ ስሞች ይቀየራሉ።",
+  "notAvailableHere": "ይህ HAX ያንን ገና ማድረግ አይችልም። ያዘምኑት ወይም የሚያስተዳድረውን ይጠይቁ።"
 }

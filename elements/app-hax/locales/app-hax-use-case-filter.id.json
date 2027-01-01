@@ -68,7 +68,7 @@
   "importedSite": "Situs impor",
   "enterAUrl": "Masukkan URL",
   "importInvalidStructure": "Impor tidak menghasilkan struktur yang valid",
-  "importFailed": "Impor gagal",
+  "importFailed": "Impor gagal. Coba lagi.",
   "wordDocImportTitle": "Dokumen Word",
   "wordDocImportDescription": "Impor kerangka .docx ke situs HAX baru",
   "wordDocImportTooltip": "Impor DOCX",

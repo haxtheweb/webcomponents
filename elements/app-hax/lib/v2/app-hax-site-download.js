@@ -7,7 +7,10 @@ import {
   dismissNotification,
   NOTIFICATIONS_REFRESH_EVENT,
 } from "./app-hax-notifications.js";
-import { haxcmsApiMessage } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
+import {
+  haxcmsApiMessage,
+  haxcmsJobError,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 /**
@@ -160,7 +163,7 @@ export async function confirmSiteDownload(site, t, verb) {
     return outcome;
   }
   if (outcome.job && outcome.job.error) {
-    store.toast(outcome.job.error, 5000, { hat: "random" });
+    store.toast(haxcmsJobError(outcome.job), 5000, { hat: "random" });
   } else {
     store.toast(haxcmsApiMessage(outcome.response, fallback), 5000, {
       hat: "random",

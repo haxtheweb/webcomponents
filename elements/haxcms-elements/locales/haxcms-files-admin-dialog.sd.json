@@ -18,8 +18,7 @@
   "uploadComplete": "اپلوڊ مڪمل",
   "unableToRunFileOperation": "فائل جو عمل هلائي نه سگهيا.",
   "fileUuidMissing": "فائل UUID غائب آهي",
-  "fileOperationEndpointUnavailable": "فائل عمل جو اينڊ پوائنٽ موجود ناهي",
-  "fileOperationFailed": "فائل جو عمل ناڪام ٿيو",
+  "fileOperationFailed": "اهو نه ٿي سگهيو. ٻيهر ڪوشش ڪريو.",
   "fileOperationComplete": "فائل جو عمل مڪمل",
   "fileDeleted": "فائل ختم ٿي وئي",
   "fileRenamed": "فائل جو نالو بدلجي ويو",
@@ -199,5 +198,6 @@
   "folderNameOld": "جيستائين هن فولڊر جو نالو نٿو بدلجي تيستائين هتي فائلون شامل نٿيون ڪري سگهجن: فولڊر جي نالي ۾ صرف اکر، انگ، نقطا، ڊيش ۽ انڊر اسڪور هوندا آهن.",
   "dropFilesInFolder": "فائلون {folder} ۾ ڇڏيو يا",
   "renameLinksToo": "ان کي استعمال ڪندڙ صفحا نئين نالي تي بدلايا ويندا.",
-  "renameLinksTooMany": "انهن کي استعمال ڪندڙ صفحا نون نالن تي بدلايا ويندا."
+  "renameLinksTooMany": "انهن کي استعمال ڪندڙ صفحا نون نالن تي بدلايا ويندا.",
+  "notAvailableHere": "هي HAX اڃا اهو نٿو ڪري سگهي. ان کي اپڊيٽ ڪريو، يا هلائڻ واري کان پڇو."
 }

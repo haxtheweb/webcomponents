@@ -68,7 +68,7 @@
   "importedSite": "Importita retejo",
   "enterAUrl": "Enigu URL",
   "importInvalidStructure": "Importo ne redonis validan strukturon",
-  "importFailed": "Importo malsukcesis",
+  "importFailed": "La importo malsukcesis. Provu denove.",
   "wordDocImportTitle": "Word-dokumento",
   "wordDocImportDescription": "Importi .docx-skizon en novan HAX-retejon",
   "wordDocImportTooltip": "DOCX-importo",

@@ -18,8 +18,7 @@
   "uploadComplete": "Ýükleme tamamlandy",
   "unableToRunFileOperation": "Faýl amalyny ýerine ýetirip bolmady.",
   "fileUuidMissing": "Faýlyň UUID-i ýok",
-  "fileOperationEndpointUnavailable": "Faýl amalynyň ahyrky nokady elýeterli däl",
-  "fileOperationFailed": "Faýl amaly şowsuz boldy",
+  "fileOperationFailed": "Ony edip bolmady. Gaýtadan synanyşyň.",
   "fileOperationComplete": "Faýl amaly tamamlandy",
   "fileDeleted": "Faýl pozuldy",
   "fileRenamed": "Faýlyň ady üýtgedildi",
@@ -199,5 +198,6 @@
   "folderNameOld": "Bu bukjanyň ady üýtgedilýänçä bu ýere faýl goşup bolmaýar: bukjanyň ady diňe harplardan, sanlardan, nokatlardan, defislerden we aşaky çyzyklardan ybarat bolýar.",
   "dropFilesInFolder": "Faýllary {folder} bukjasyna taşlaň ýa-da",
   "renameLinksToo": "Ony ulanýan sahypalar täze ada görä üýtgedilýär.",
-  "renameLinksTooMany": "Olary ulanýan sahypalar täze atlara görä üýtgedilýär."
+  "renameLinksTooMany": "Olary ulanýan sahypalar täze atlara görä üýtgedilýär.",
+  "notAvailableHere": "Bu HAX muny heniz edip bilmeýär. Ony täzeläň ýa-da dolandyrýandan soraň."
 }

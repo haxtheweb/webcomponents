@@ -3,6 +3,7 @@
 // register a thin test subclass and fixture that. This exercises the real
 // mobx autoruns (editMode / trayStatus / activeItemContent), the theme-ready
 // gate, the WCAG skip-link, and disconnect cleanup.
+import { setViewport } from "@web/test-runner-commands";
 import { sendKeys } from "@web/test-runner-commands";
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { css } from "lit";
@@ -537,6 +538,55 @@ describe("HAXCMSLitElementTheme long code on a phone", () => {
       "break-word",
     );
     site.remove();
+  });
+});
+
+// haxtheweb/issues#3599: a plain table ran off the page's right edge
+describe("HAXCMSLitElementTheme plain table on a phone", () => {
+  const table = `<table><thead><tr><th scope="col">Date</th><th scope="col">Town</th><th scope="col">Venue</th><th scope="col">Tickets</th></tr></thead>
+    <tbody><tr><td>March 13</td><td>Philadelphia</td><td>Side Door (21+)</td><td><a href="#">Philadelphia tickets</a></td></tr></tbody></table>`;
+  const show = async (width) => {
+    await setViewport({ width, height: 800 });
+    await fixture(html`<test-haxcms-lit-theme></test-haxcms-lit-theme>`);
+    const site = document.createElement("haxcms-site-builder");
+    site.style.cssText = `display:block;width:${width - 32}px;font-size:20px;`;
+    site.innerHTML = table;
+    site
+      .querySelectorAll("th, td")
+      .forEach((cell) => (cell.style.padding = "8px"));
+    document.body.append(site);
+    return site;
+  };
+  afterEach(async () => {
+    document
+      .querySelectorAll("body > haxcms-site-builder")
+      .forEach((el) => el.remove());
+    await setViewport({ width: 1280, height: 800 });
+  });
+
+  for (const width of [390, 360]) {
+    it(`fits a ${width}px screen`, async () => {
+      const site = await show(width);
+      expect(site.scrollWidth).to.be.at.most(width - 32);
+      site.querySelectorAll("td").forEach((cell) => {
+        expect(cell.getBoundingClientRect().width).to.be.at.least(64);
+      });
+    });
+  }
+
+  it("leaves a wide screen and a table that scrolls alone", async () => {
+    const wide = await show(1280);
+    expect(getComputedStyle(wide.querySelector("td")).minWidth).to.not.equal(
+      "80px",
+    );
+    wide.remove();
+    const site = await show(390);
+    const scroller = document.createElement("editable-table");
+    scroller.append(site.querySelector("table"));
+    site.append(scroller);
+    expect(
+      getComputedStyle(site.querySelector("td")).overflowWrap,
+    ).to.not.equal("anywhere");
   });
 });
 

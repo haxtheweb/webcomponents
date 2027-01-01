@@ -18,8 +18,7 @@
   "uploadComplete": "Unggahan selesai",
   "unableToRunFileOperation": "Tidak dapat menjalankan operasi file.",
   "fileUuidMissing": "UUID file tidak ada",
-  "fileOperationEndpointUnavailable": "Endpoint operasi file tidak tersedia",
-  "fileOperationFailed": "Operasi file gagal",
+  "fileOperationFailed": "Itu tidak dapat dilakukan. Coba lagi.",
   "fileOperationComplete": "Operasi file selesai",
   "fileDeleted": "File dihapus",
   "fileRenamed": "File diganti namanya",
@@ -199,5 +198,6 @@
   "folderNameOld": "File tidak dapat ditambahkan ke sini sampai folder ini diganti namanya: nama folder hanya berisi huruf, angka, titik, tanda hubung, dan garis bawah.",
   "dropFilesInFolder": "Letakkan file ke {folder} atau",
   "renameLinksToo": "Halaman yang memakainya diubah ke nama baru.",
-  "renameLinksTooMany": "Halaman yang memakai file-file itu diubah ke nama-nama baru."
+  "renameLinksTooMany": "Halaman yang memakai file-file itu diubah ke nama-nama baru.",
+  "notAvailableHere": "HAX ini belum bisa melakukannya. Perbarui, atau tanyakan kepada pengelolanya."
 }

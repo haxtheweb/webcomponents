@@ -68,7 +68,7 @@
   "importedSite": "ਆਯਾਤ ਕੀਤੀ ਸਾਈਟ",
   "enterAUrl": "URL ਦਰਜ ਕਰੋ",
   "importInvalidStructure": "ਆਯਾਤ ਨੇ ਵੈਧ ਢਾਂਚਾ ਨਹੀਂ ਦਿੱਤਾ",
-  "importFailed": "ਆਯਾਤ ਅਸਫਲ",
+  "importFailed": "ਇੰਪੋਰਟ ਅਸਫਲ ਰਿਹਾ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "wordDocImportTitle": "Word ਦਸਤਾਵੇਜ਼",
   "wordDocImportDescription": "ਨਵੀਂ HAX ਸਾਈਟ ਵਿੱਚ .docx ਰੂਪ-ਰੇਖਾ ਆਯਾਤ ਕਰੋ",
   "wordDocImportTooltip": "DOCX ਆਯਾਤ",

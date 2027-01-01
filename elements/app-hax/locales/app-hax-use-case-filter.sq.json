@@ -68,7 +68,7 @@
   "importedSite": "Sajt i importuar",
   "enterAUrl": "Fut një URL",
   "importInvalidStructure": "Importi nuk ktheu një strukturë të vlefshme",
-  "importFailed": "Importi dështoi",
+  "importFailed": "Importi dështoi. Provoni përsëri.",
   "wordDocImportTitle": "Dokument Word",
   "wordDocImportDescription": "Importo një strukturë .docx në një sajt të ri HAX",
   "wordDocImportTooltip": "Import DOCX",

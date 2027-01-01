@@ -68,7 +68,7 @@
   "importedSite": "Ingevoerde webwerf",
   "enterAUrl": "Voer 'n URL in",
   "importInvalidStructure": "Invoer het nie 'n geldige struktuur teruggegee nie",
-  "importFailed": "Invoer het misluk",
+  "importFailed": "Die invoer het misluk. Probeer weer.",
   "wordDocImportTitle": "Word-dokument",
   "wordDocImportDescription": "Voer 'n .docx-raamwerk in 'n nuwe HAX-webwerf in",
   "wordDocImportTooltip": "DOCX-invoer",

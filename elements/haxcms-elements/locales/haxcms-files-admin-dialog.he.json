@@ -18,8 +18,7 @@
   "uploadComplete": "ההעלאה הושלמה",
   "unableToRunFileOperation": "לא ניתן להפעיל את פעולת הקובץ.",
   "fileUuidMissing": "חסר UUID של הקובץ",
-  "fileOperationEndpointUnavailable": "נקודת הקצה לפעולות קבצים אינה זמינה",
-  "fileOperationFailed": "פעולת הקובץ נכשלה",
+  "fileOperationFailed": "זה לא הצליח. נסו שוב.",
   "fileOperationComplete": "פעולת הקובץ הושלמה",
   "fileDeleted": "הקובץ נמחק",
   "fileRenamed": "שם הקובץ שונה",
@@ -199,5 +198,6 @@
   "folderNameOld": "אי אפשר להוסיף לכאן קבצים עד ששם התיקייה ישונה: שם תיקייה מכיל רק אותיות, ספרות, נקודות, מקפים וקווים תחתונים.",
   "dropFilesInFolder": "גררו קבצים אל {folder} או",
   "renameLinksToo": "דפים שמשתמשים בו יעודכנו לשם החדש.",
-  "renameLinksTooMany": "דפים שמשתמשים בהם יעודכנו לשמות החדשים."
+  "renameLinksTooMany": "דפים שמשתמשים בהם יעודכנו לשמות החדשים.",
+  "notAvailableHere": "ה-HAX הזה עדיין לא יכול לעשות זאת. עדכנו אותו, או שאלו את מי שמפעיל אותו."
 }

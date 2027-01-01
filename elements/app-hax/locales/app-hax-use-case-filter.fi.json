@@ -68,7 +68,7 @@
   "importedSite": "Tuotu sivusto",
   "enterAUrl": "Anna URL",
   "importInvalidStructure": "Tuonti ei palauttanut kelvollista rakennetta",
-  "importFailed": "Tuonti epäonnistui",
+  "importFailed": "Tuonti epäonnistui. Yritä uudelleen.",
   "wordDocImportTitle": "Word-asiakirja",
   "wordDocImportDescription": "Tuo .docx-jäsennys uudeksi HAX-sivustoksi",
   "wordDocImportTooltip": "DOCX-tuonti",

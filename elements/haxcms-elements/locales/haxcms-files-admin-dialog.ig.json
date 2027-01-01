@@ -18,8 +18,7 @@
   "uploadComplete": "Ibulite agwụla",
   "unableToRunFileOperation": "Enweghị ike ịrụ ọrụ faịlụ.",
   "fileUuidMissing": "UUID faịlụ adịghị",
-  "fileOperationEndpointUnavailable": "Njedebe ọrụ faịlụ adịghị",
-  "fileOperationFailed": "Ọrụ faịlụ dara",
+  "fileOperationFailed": "Enweghị ike ime nke ahụ. Nwaa ọzọ.",
   "fileOperationComplete": "Ọrụ faịlụ agwụla",
   "fileDeleted": "Ehichapụla faịlụ",
   "fileRenamed": "Agụgharịala aha faịlụ",
@@ -199,5 +198,6 @@
   "folderNameOld": "Enweghị ike itinye faịlụ ebe a ruo mgbe agụgharịrị aha folda a: aha folda nwere naanị mkpụrụedemede, ọnụọgụ, ntụpọ, dash na underscore.",
   "dropFilesInFolder": "Dọba faịlụ n'ime {folder} ma ọ bụ",
   "renameLinksToo": "A na-agbanwe ibe ndị na-eji ya gaa n'aha ọhụrụ.",
-  "renameLinksTooMany": "A na-agbanwe ibe ndị na-eji ha gaa n'aha ọhụrụ."
+  "renameLinksTooMany": "A na-agbanwe ibe ndị na-eji ha gaa n'aha ọhụrụ.",
+  "notAvailableHere": "HAX a enweghị ike ime nke ahụ ugbu a. Melite ya, ma ọ bụ jụọ onye na-elekọta ya."
 }

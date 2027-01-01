@@ -18,8 +18,7 @@
   "uploadComplete": "अपलोड पूरा भयो",
   "unableToRunFileOperation": "फाइल सञ्चालन चलाउन सकिएन।",
   "fileUuidMissing": "फाइल UUID छैन",
-  "fileOperationEndpointUnavailable": "फाइल सञ्चालन endpoint उपलब्ध छैन",
-  "fileOperationFailed": "फाइल सञ्चालन असफल भयो",
+  "fileOperationFailed": "त्यो गर्न सकिएन। फेरि प्रयास गर्नुहोस्।",
   "fileOperationComplete": "फाइल सञ्चालन पूरा भयो",
   "fileDeleted": "फाइल मेटाइयो",
   "fileRenamed": "फाइलको नाम बदलियो",
@@ -199,5 +198,6 @@
   "folderNameOld": "यो फोल्डरको नाम नबदलेसम्म यहाँ फाइल थप्न सकिँदैन: फोल्डरको नाममा अक्षर, अङ्क, थोप्ला, ड्यास र अन्डरस्कोर मात्र हुन्छन्।",
   "dropFilesInFolder": "{folder} मा फाइल छोड्नुहोस् वा",
   "renameLinksToo": "यसलाई प्रयोग गर्ने पृष्ठहरू नयाँ नाममा बदलिन्छन्।",
-  "renameLinksTooMany": "तिनलाई प्रयोग गर्ने पृष्ठहरू नयाँ नामहरूमा बदलिन्छन्।"
+  "renameLinksTooMany": "तिनलाई प्रयोग गर्ने पृष्ठहरू नयाँ नामहरूमा बदलिन्छन्।",
+  "notAvailableHere": "यो HAX ले अझै त्यो गर्न सक्दैन। यसलाई अद्यावधिक गर्नुहोस्, वा चलाउने व्यक्तिलाई सोध्नुहोस्।"
 }

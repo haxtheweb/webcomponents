@@ -18,8 +18,7 @@
   "uploadComplete": "Kuisa kwapera",
   "unableToRunFileOperation": "Hazvigoneke kuita basa refaira.",
   "fileUuidMissing": "UUID yefaira haipo",
-  "fileOperationEndpointUnavailable": "Endpoint yebasa refaira haiwanikwi",
-  "fileOperationFailed": "Basa refaira rakundikana",
+  "fileOperationFailed": "Izvozvo hazvina kukwanisa kuitwa. Edza zvakare.",
   "fileOperationComplete": "Basa refaira rapera",
   "fileDeleted": "Faira radzimwa",
   "fileRenamed": "Faira ratumidzwa zita idzva",
@@ -199,5 +198,6 @@
   "folderNameOld": "Mafaira haagoni kuwedzerwa pano kusvikira folda iyi yatumidzwa zita idzva: zita refolda rine mavara, nhamba, madoti, madhishi nema underscore chete.",
   "dropFilesInFolder": "Donhedzera mafaira mu{folder} kana",
   "renameLinksToo": "Mapeji anorishandisa anochinjirwa kuzita idzva.",
-  "renameLinksTooMany": "Mapeji anoashandisa anochinjirwa kumazita matsva."
+  "renameLinksTooMany": "Mapeji anoashandisa anochinjirwa kumazita matsva.",
+  "notAvailableHere": "HAX iyi haisati yakwanisa kuita izvozvo. Ivandudze, kana bvunza anoitarisira."
 }

@@ -68,7 +68,7 @@
   "importedSite": "आयातित साइट",
   "enterAUrl": "एक URL दर्ज करें",
   "importInvalidStructure": "आयात ने मान्य संरचना नहीं लौटाई",
-  "importFailed": "आयात विफल",
+  "importFailed": "आयात विफल रहा। फिर से कोशिश करें।",
   "wordDocImportTitle": "Word दस्तावेज़",
   "wordDocImportDescription": "एक .docx रूपरेखा को नई HAX साइट में आयात करें",
   "wordDocImportTooltip": "DOCX आयात",

@@ -2756,7 +2756,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       excelConvertedToTable: "Excel converted to table successfully!",
       excelConvertedToCsv: "Excel converted to CSV text!",
       errorConvertingExcelFile: "Error converting Excel file: {error}",
-      unknownError: "Unknown error",
+      unknownError: "That could not be done. Try again.",
       errorProcessingExcelFile: "Error processing Excel file: {error}",
       noValidItemsFoundInImportResponse:
         "No valid items found in import response.",
@@ -2956,7 +2956,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       saveSiteBannerAltEmpty: "Save an empty alt text (decorative banner)",
       noSiteBanner:
         "This site has no banner yet. Add one with Update site banner.",
-      updatePageUrlSlug: "Update page URL (slug)",
+      updatePageUrlSlug: "Change address",
       updatePageTags: "Update page tags",
       updatePageIcon: "Update page icon",
       viewPageRevisions: "View page revisions",
@@ -2966,7 +2966,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       viewKeyboardShortcuts: "View keyboard shortcuts",
       enterNewTitle: "Enter new title",
       enterNewDescription: "Enter new description",
-      enterNewSlug: "Enter new slug (URL path)",
+      enterNewSlug: "Type a new address",
       enterTagsSeparatedByCommas: "Enter tags separated by commas",
       typeToSearchIconsByName: "Type to search icons by name",
       openRevisionHistoryForCurrentPage:

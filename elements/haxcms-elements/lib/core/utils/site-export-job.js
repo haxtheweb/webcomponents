@@ -12,6 +12,7 @@
  * A backend without jobs ignores the flag and answers with the file, which
  * comes back as a blob, as before.
  */
+import { haxcmsJobError } from "./HAXCMSApiMessages.js";
 import { siteApiFetch } from "./site-api-auth-fetch.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
@@ -110,9 +111,7 @@ export async function fetchSiteExportFile(url, options = {}) {
       ? sanitizeURLValue(job.result.link, "")
       : "";
   if (!link) {
-    const failed = new Error(
-      job.error ? String(job.error) : "Site export failed",
-    );
+    const failed = new Error(haxcmsJobError(job, "Site export failed"));
     failed.job = job;
     throw failed;
   }

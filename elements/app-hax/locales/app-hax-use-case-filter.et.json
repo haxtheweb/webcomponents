@@ -68,7 +68,7 @@
   "importedSite": "Imporditud sait",
   "enterAUrl": "Sisesta URL",
   "importInvalidStructure": "Import ei tagastanud sobivat struktuuri",
-  "importFailed": "Import ebaõnnestus",
+  "importFailed": "Import ebaõnnestus. Proovige uuesti.",
   "wordDocImportTitle": "Wordi dokument",
   "wordDocImportDescription": "Impordi .docx-struktuur uude HAX-i saiti",
   "wordDocImportTooltip": "DOCX-import",

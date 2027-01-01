@@ -68,7 +68,7 @@
   "importedSite": "Innfluttur vevstaður",
   "enterAUrl": "Skriva ein URL",
   "importInvalidStructure": "Innflutningurin gav ikki ein gyldugan bygnað",
-  "importFailed": "Innflutningur miseydnaðist",
+  "importFailed": "Innflutningurin miseydnaðist. Royn aftur.",
   "wordDocImportTitle": "Word-skjal",
   "wordDocImportDescription": "Flyt eitt .docx-yvirlit inn í ein nýggjan HAX-vevstað",
   "wordDocImportTooltip": "DOCX-innflutningur",

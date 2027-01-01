@@ -18,8 +18,7 @@
   "uploadComplete": "Upplegging liðug",
   "unableToRunFileOperation": "Kundi ikki koyra fíluviðgerð.",
   "fileUuidMissing": "UUID hjá fíluni manglar",
-  "fileOperationEndpointUnavailable": "Endapunkt til fíluviðgerð er ikki tøkt",
-  "fileOperationFailed": "Fíluviðgerð miseydnaðist",
+  "fileOperationFailed": "Tað bar ikki til. Royn aftur.",
   "fileOperationComplete": "Fíluviðgerð liðug",
   "fileDeleted": "Fíla strikað",
   "fileRenamed": "Fíla fekk nýtt navn",
@@ -199,5 +198,6 @@
   "folderNameOld": "Fílur kunnu ikki leggjast afturat her, fyrr enn mappan hevur fingið nýtt navn: eitt mappunavn hevur bert bókstavir, tøl, punktum, bindistrikur og undirstrikur.",
   "dropFilesInFolder": "Slepp fílur í {folder} ella",
   "renameLinksToo": "Síður, sum nýta hana, verða broyttar til nýggja navnið.",
-  "renameLinksTooMany": "Síður, sum nýta tær, verða broyttar til nýggju nøvnini."
+  "renameLinksTooMany": "Síður, sum nýta tær, verða broyttar til nýggju nøvnini.",
+  "notAvailableHere": "Hetta HAX kann ikki gera tað enn. Dagfør tað, ella spyr tann, sum rekur tað."
 }

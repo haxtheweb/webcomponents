@@ -68,7 +68,7 @@
   "importedSite": "የገባ ድረ-ገጽ",
   "enterAUrl": "URL ያስገቡ",
   "importInvalidStructure": "ማስመጣቱ ትክክለኛ መዋቅር አልመለሰም",
-  "importFailed": "ማስመጣት አልተሳካም",
+  "importFailed": "ማስመጣቱ አልተሳካም። እንደገና ይሞክሩ።",
   "wordDocImportTitle": "Word ሰነድ",
   "wordDocImportDescription": "የ.docx ዝርዝር ንድፍን ወደ አዲስ የHAX ድረ-ገጽ አስመጣ",
   "wordDocImportTooltip": "DOCX ማስመጣት",

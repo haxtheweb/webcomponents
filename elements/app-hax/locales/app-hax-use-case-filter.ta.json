@@ -68,7 +68,7 @@
   "importedSite": "இறக்குமதி செய்யப்பட்ட தளம்",
   "enterAUrl": "ஒரு URL ஐ உள்ளிடவும்",
   "importInvalidStructure": "இறக்குமதி சரியான கட்டமைப்பைத் தரவில்லை",
-  "importFailed": "இறக்குமதி தோல்வியடைந்தது",
+  "importFailed": "இறக்குமதி தோல்வியடைந்தது. மீண்டும் முயலவும்.",
   "wordDocImportTitle": "Word ஆவணம்",
   "wordDocImportDescription": "ஒரு .docx வெளிவரைவைப் புதிய HAX தளத்தில் இறக்குமதி செய்",
   "wordDocImportTooltip": "DOCX இறக்குமதி",

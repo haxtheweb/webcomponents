@@ -18,8 +18,7 @@
   "uploadComplete": "Upload abgeschlossen",
   "unableToRunFileOperation": "Dateioperation konnte nicht ausgeführt werden.",
   "fileUuidMissing": "Datei-UUID fehlt",
-  "fileOperationEndpointUnavailable": "Endpunkt für Dateioperationen ist nicht verfügbar",
-  "fileOperationFailed": "Dateioperation fehlgeschlagen",
+  "fileOperationFailed": "Das hat nicht geklappt. Versuchen Sie es noch einmal.",
   "fileOperationComplete": "Dateioperation abgeschlossen",
   "fileDeleted": "Datei gelöscht",
   "fileRenamed": "Datei umbenannt",
@@ -199,5 +198,6 @@
   "folderNameOld": "Hier können keine Dateien hinzugefügt werden, bis dieser Ordner umbenannt ist: Ein Ordnername enthält nur Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche.",
   "dropFilesInFolder": "Ziehe Dateien in {folder} oder",
   "renameLinksToo": "Seiten, die sie verwenden, werden auf den neuen Namen geändert.",
-  "renameLinksTooMany": "Seiten, die sie verwenden, werden auf die neuen Namen geändert."
+  "renameLinksTooMany": "Seiten, die sie verwenden, werden auf die neuen Namen geändert.",
+  "notAvailableHere": "Dieses HAX kann das noch nicht. Aktualisieren Sie es oder fragen Sie, wer es betreibt."
 }

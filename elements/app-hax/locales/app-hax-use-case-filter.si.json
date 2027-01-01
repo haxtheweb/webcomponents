@@ -68,7 +68,7 @@
   "importedSite": "ආයාත කළ අඩවිය",
   "enterAUrl": "URL එකක් ඇතුළු කරන්න",
   "importInvalidStructure": "ආයාතය වලංගු ව්‍යුහයක් ලබා දුන්නේ නැත",
-  "importFailed": "ආයාතය අසාර්ථක විය",
+  "importFailed": "ආයාතය අසාර්ථක විය. නැවත උත්සාහ කරන්න.",
   "wordDocImportTitle": "Word ලේඛනය",
   "wordDocImportDescription": "නව HAX අඩවියකට .docx දළ සටහනක් ආයාත කරන්න",
   "wordDocImportTooltip": "DOCX ආයාතය",

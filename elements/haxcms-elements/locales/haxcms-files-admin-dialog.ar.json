@@ -18,8 +18,7 @@
   "uploadComplete": "اكتمل الرفع",
   "unableToRunFileOperation": "تعذّر تنفيذ عملية الملف.",
   "fileUuidMissing": "UUID الملف مفقود",
-  "fileOperationEndpointUnavailable": "نقطة نهاية عمليات الملفات غير متاحة",
-  "fileOperationFailed": "فشلت عملية الملف",
+  "fileOperationFailed": "تعذر تنفيذ ذلك. حاول مرة أخرى.",
   "fileOperationComplete": "اكتملت عملية الملف",
   "fileDeleted": "تم حذف الملف",
   "fileRenamed": "تمت إعادة تسمية الملف",
@@ -199,5 +198,6 @@
   "folderNameOld": "لا يمكن إضافة ملفات هنا حتى تُعاد تسمية هذا المجلد: يتكون اسم المجلد من أحرف وأرقام ونقاط وشرطات وشرطات سفلية فقط.",
   "dropFilesInFolder": "أفلت الملفات في {folder} أو",
   "renameLinksToo": "تُغيَّر الصفحات التي تستخدمه إلى الاسم الجديد.",
-  "renameLinksTooMany": "تُغيَّر الصفحات التي تستخدمها إلى الأسماء الجديدة."
+  "renameLinksTooMany": "تُغيَّر الصفحات التي تستخدمها إلى الأسماء الجديدة.",
+  "notAvailableHere": "لا يستطيع HAX هذا فعل ذلك بعد. حدّثه أو اسأل من يديره."
 }

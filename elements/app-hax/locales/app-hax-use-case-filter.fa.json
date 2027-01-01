@@ -68,7 +68,7 @@
   "importedSite": "سایت واردشده",
   "enterAUrl": "یک URL وارد کنید",
   "importInvalidStructure": "واردسازی ساختار معتبری برنگرداند",
-  "importFailed": "واردسازی ناموفق بود",
+  "importFailed": "درون‌بری ناموفق بود. دوباره تلاش کنید.",
   "wordDocImportTitle": "سند Word",
   "wordDocImportDescription": "واردسازی طرح کلی .docx در یک سایت HAX جدید",
   "wordDocImportTooltip": "واردسازی DOCX",

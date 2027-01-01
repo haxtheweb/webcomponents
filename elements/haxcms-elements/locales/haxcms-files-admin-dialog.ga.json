@@ -18,8 +18,7 @@
   "uploadComplete": "Uaslódáil críochnaithe",
   "unableToRunFileOperation": "Ní féidir an oibríocht chomhaid a rith.",
   "fileUuidMissing": "Tá UUID an chomhaid ar iarraidh",
-  "fileOperationEndpointUnavailable": "Níl críochphointe oibríochta comhad ar fáil",
-  "fileOperationFailed": "Theip ar an oibríocht chomhaid",
+  "fileOperationFailed": "Níorbh fhéidir é sin a dhéanamh. Bain triail eile as.",
   "fileOperationComplete": "Oibríocht chomhaid críochnaithe",
   "fileDeleted": "Comhad scriosta",
   "fileRenamed": "Comhad athainmnithe",
@@ -199,5 +198,6 @@
   "folderNameOld": "Ní féidir comhaid a chur leis anseo go dtí go n-athainmneofar an fillteán seo: níl in ainm fillteáin ach litreacha, uimhreacha, poncanna, daiseanna agus fostríocanna.",
   "dropFilesInFolder": "Scaoil comhaid isteach in {folder} nó",
   "renameLinksToo": "Athraítear na leathanaigh a úsáideann é go dtí an t-ainm nua.",
-  "renameLinksTooMany": "Athraítear na leathanaigh a úsáideann iad go dtí na hainmneacha nua."
+  "renameLinksTooMany": "Athraítear na leathanaigh a úsáideann iad go dtí na hainmneacha nua.",
+  "notAvailableHere": "Ní féidir leis an HAX seo é sin a dhéanamh fós. Nuashonraigh é, nó fiafraigh den té a ritheann é."
 }

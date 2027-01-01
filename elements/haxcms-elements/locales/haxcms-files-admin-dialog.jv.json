@@ -18,8 +18,7 @@
   "uploadComplete": "Unggahan rampung",
   "unableToRunFileOperation": "Ora bisa nglakokake operasi berkas.",
   "fileUuidMissing": "UUID berkas ilang",
-  "fileOperationEndpointUnavailable": "Endpoint operasi berkas ora kasedhiya",
-  "fileOperationFailed": "Operasi berkas gagal",
+  "fileOperationFailed": "Iku ora bisa ditindakake. Coba maneh.",
   "fileOperationComplete": "Operasi berkas rampung",
   "fileDeleted": "Berkas dibusak",
   "fileRenamed": "Berkas dijenengi ulang",
@@ -199,5 +198,6 @@
   "folderNameOld": "Berkas ora bisa ditambahake mrene nganti folder iki diganti jenenge: jeneng folder mung ngemot aksara, angka, titik, tandha hubung lan garis ngisor.",
   "dropFilesInFolder": "Selehake berkas menyang {folder} utawa",
   "renameLinksToo": "Kaca sing nganggo berkas iki diganti menyang jeneng anyar.",
-  "renameLinksTooMany": "Kaca sing nganggo berkas-berkas iki diganti menyang jeneng-jeneng anyar."
+  "renameLinksTooMany": "Kaca sing nganggo berkas-berkas iki diganti menyang jeneng-jeneng anyar.",
+  "notAvailableHere": "HAX iki durung bisa nindakaké kuwi. Anyari, utawa takon marang sing ngurus."
 }
