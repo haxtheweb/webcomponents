@@ -153,5 +153,8 @@
   "tipBooksTitle": "Bøker og dokumentasjon kan også importeres",
   "tipBooks": "Åpne lærebøker og docs-as-code-repoer blir et HAX-nettsted med disposisjonen intakt.",
   "tipPasswordTitle": "Passordet ditt vises én gang",
-  "tipPassword": "Det siste trinnet viser den nye innloggingen din én gang. Lagre den i en passordbehandler før du starter HAXcms."
+  "tipPassword": "Det siste trinnet viser den nye innloggingen din én gang. Lagre den i en passordbehandler før du starter HAXcms.",
+  "emailAddress": "E-postadresse",
+  "emailHelp": "Valgfritt. Da kan HAX sende deg en innloggingslenke hvis du glemmer passordet. Du bekrefter den etter at du har logget inn.",
+  "emailInvalid": "Det er ikke en e-postadresse."
 }

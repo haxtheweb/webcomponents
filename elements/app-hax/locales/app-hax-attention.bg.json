@@ -30,5 +30,9 @@
   "stalePages": "{count} страници не са запазвани от {days} дни",
   "stalePagesOne": "1 страница не е запазвана от {days} дни",
   "brokenLinks": "{count} външни връзки спряха да работят",
-  "brokenLinksOne": "1 външна връзка спря да работи"
+  "brokenLinksOne": "1 външна връзка спря да работи",
+  "setUpEmail": "Настройте имейла",
+  "confirmYourEmail": "Потвърдете имейл адреса си",
+  "addYourEmail": "Добавете имейл адреса си",
+  "yourEmailDescription": "Тогава HAX може да ви изпрати връзка за вход, ако забравите паролата си."
 }

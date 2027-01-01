@@ -153,5 +153,8 @@
   "tipBooksTitle": "Bicher an Dokumentatioun kommen och eran",
   "tipBooks": "Oppe Léierbicher an Docs-as-Code-Repositorië ginn eng HAX-Websäit, mat hirer Struktur intakt.",
   "tipPasswordTitle": "Äert Passwuert gëtt eemol gewisen",
-  "tipPassword": "De leschte Schrëtt weist Är nei Umeldung eng eenzeg Kéier. Späichert se an engem Passwuertmanager, ier Dir HAXcms start."
+  "tipPassword": "De leschte Schrëtt weist Är nei Umeldung eng eenzeg Kéier. Späichert se an engem Passwuertmanager, ier Dir HAXcms start.",
+  "emailAddress": "E-Mail-Adress",
+  "emailHelp": "Fakultativ. Da kann HAX Iech en Umeldlink schécken, wann Dir Äert Passwuert vergiesst. Dir bestätegt se nom Umellen.",
+  "emailInvalid": "Dat ass keng E-Mail-Adress."
 }

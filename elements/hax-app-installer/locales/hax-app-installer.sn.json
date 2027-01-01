@@ -153,5 +153,8 @@
   "tipBooksTitle": "Mabhuku nemagwaro anopindawo",
   "tipBooks": "Mabhuku akavhurika nemarepo emagwaro-sekodhi anova saiti yeHAX ine rondedzero yawo yakakwana.",
   "tipPasswordTitle": "Pasiwedhi yako inoratidzwa kamwe chete",
-  "tipPassword": "Nhanho yekupedzisira inoratidza kupinda kwako kutsva kamwe chete. Kuchengete mupasiwedhi maneja usati watanga HAXcms."
+  "tipPassword": "Nhanho yekupedzisira inoratidza kupinda kwako kutsva kamwe chete. Kuchengete mupasiwedhi maneja usati watanga HAXcms.",
+  "emailAddress": "Kero yeemail",
+  "emailHelp": "Hazvimanikidzwi. Ipapo HAX inogona kukutumira chinongedzo chekupinda kana wakanganwa pasiwedhi. Unoisimbisa wapinda.",
+  "emailInvalid": "Iyoyo haisi kero yeemail."
 }

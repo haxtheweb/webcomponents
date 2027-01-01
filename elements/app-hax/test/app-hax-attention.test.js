@@ -165,6 +165,33 @@ describe("notifications data (haxtheweb/issues#3172)", () => {
     }
   });
 
+  it("opens My Settings and System Settings where an item says", () => {
+    const opened = [];
+    const app = {
+      openMySettings: (view) => opened.push(["my", view]),
+      openSystemSettings: (fromMerlin, { panel }) =>
+        opened.push(["system", panel]),
+      _systemSettingsGuard: (proceed) => {
+        opened.push("asked first");
+        proceed();
+      },
+    };
+    const run = (program, args) =>
+      notify.runNotificationAction(
+        item("core.account-email/address", {
+          action: { type: "program", program, args },
+        }),
+        app,
+      );
+    expect(run("systemSettings", { panel: "mail" })).to.equal(true);
+    expect(run("mySettings", { view: "signin" })).to.equal(true);
+    expect(opened).to.deep.equal([
+      ["system", "mail"],
+      "asked first",
+      ["my", "signin"],
+    ]);
+  });
+
   it("runs only known programs", () => {
     const opened = [];
     const app = {

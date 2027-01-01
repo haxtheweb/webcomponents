@@ -153,5 +153,8 @@
   "tipBooksTitle": "Books and docs come in too",
   "tipBooks": "Open textbooks and docs-as-code repos become a HAX site with their outline intact.",
   "tipPasswordTitle": "Your password shows once",
-  "tipPassword": "The last step shows your new login one time. Keep it in a password manager before you start HAXcms."
+  "tipPassword": "The last step shows your new login one time. Keep it in a password manager before you start HAXcms.",
+  "emailAddress": "Email address",
+  "emailHelp": "Optional. HAX can then send you a sign-in link if you forget your password. You confirm it after you sign in.",
+  "emailInvalid": "That is not an email address."
 }

@@ -153,5 +153,8 @@
   "tipBooksTitle": "Książki i dokumentacja też",
   "tipBooks": "Otwarte podręczniki i repozytoria docs-as-code stają się witryną HAX z zachowanym konspektem.",
   "tipPasswordTitle": "Hasło pokazuje się tylko raz",
-  "tipPassword": "Ostatni krok pokazuje nowe dane logowania jeden raz. Zapisz je w menedżerze haseł, zanim uruchomisz HAXcms."
+  "tipPassword": "Ostatni krok pokazuje nowe dane logowania jeden raz. Zapisz je w menedżerze haseł, zanim uruchomisz HAXcms.",
+  "emailAddress": "Adres e-mail",
+  "emailHelp": "Opcjonalnie. HAX może wtedy wysłać Ci link do logowania, gdy zapomnisz hasła. Potwierdzisz go po zalogowaniu.",
+  "emailInvalid": "To nie jest adres e-mail."
 }

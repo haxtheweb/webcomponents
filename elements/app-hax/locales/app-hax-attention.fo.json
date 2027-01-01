@@ -30,5 +30,9 @@
   "stalePages": "{count} síður ikki goymdar í {days} dagar",
   "stalePagesOne": "1 síða ikki goymd í {days} dagar",
   "brokenLinks": "{count} uttanhýsis leinki virka ikki longur",
-  "brokenLinksOne": "1 uttanhýsis leinki virkar ikki longur"
+  "brokenLinksOne": "1 uttanhýsis leinki virkar ikki longur",
+  "setUpEmail": "Set teldupost upp",
+  "confirmYourEmail": "Vátta tína teldupostadressu",
+  "addYourEmail": "Legg tína teldupostadressu afturat",
+  "yourEmailDescription": "So kann HAX senda tær eitt innritanarleinki, um tú gloymir loyniorðið."
 }

@@ -153,5 +153,8 @@
   "tipBooksTitle": "Àwọn ìwé àti ìwé-àlàyé náà ń wọlé",
   "tipBooks": "Àwọn ìwé-ẹ̀kọ́ ṣíṣí àti àwọn ibi-ìpamọ́ docs-as-code di ojú-òpó HAX pẹ̀lú ìlapa wọn ní pípé.",
   "tipPasswordTitle": "Ọ̀rọ̀ aṣínà rẹ yóò hàn lẹ́ẹ̀kan ṣoṣo",
-  "tipPassword": "Ìgbésẹ̀ tó kẹ́yìn yóò fi ìwọlé tuntun rẹ hàn lẹ́ẹ̀kan. Fi í pamọ́ sínú olùṣàkóso ọ̀rọ̀ aṣínà kí o tó bẹ̀rẹ̀ HAXcms."
+  "tipPassword": "Ìgbésẹ̀ tó kẹ́yìn yóò fi ìwọlé tuntun rẹ hàn lẹ́ẹ̀kan. Fi í pamọ́ sínú olùṣàkóso ọ̀rọ̀ aṣínà kí o tó bẹ̀rẹ̀ HAXcms.",
+  "emailAddress": "Àdírẹ́sì ímeèlì",
+  "emailHelp": "Kò pọndandan. Nígbà náà HAX lè fi ìjápọ̀ ìwọlé ránṣẹ́ sí ọ bí o bá gbàgbé ọ̀rọ̀ aṣínà rẹ. Ìwọ yóò jẹ́rìísí i lẹ́yìn tí o bá wọlé.",
+  "emailInvalid": "Ìyẹn kì í ṣe àdírẹ́sì ímeèlì."
 }

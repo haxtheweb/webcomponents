@@ -153,5 +153,8 @@
   "tipBooksTitle": "Přijdou i knihy a dokumentace",
   "tipBooks": "Otevřené učebnice a repozitáře docs-as-code se stanou webem HAX s neporušenou osnovou.",
   "tipPasswordTitle": "Heslo se zobrazí jen jednou",
-  "tipPassword": "Poslední krok vám jednou ukáže nové přihlašovací údaje. Uložte je do správce hesel, než spustíte HAXcms."
+  "tipPassword": "Poslední krok vám jednou ukáže nové přihlašovací údaje. Uložte je do správce hesel, než spustíte HAXcms.",
+  "emailAddress": "E-mailová adresa",
+  "emailHelp": "Nepovinné. HAX vám pak může poslat přihlašovací odkaz, když zapomenete heslo. Potvrdíte ji po přihlášení.",
+  "emailInvalid": "To není e-mailová adresa."
 }

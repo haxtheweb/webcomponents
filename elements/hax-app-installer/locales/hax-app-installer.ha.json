@@ -153,5 +153,8 @@
   "tipBooksTitle": "Littattafai da takardu ma suna shigowa",
   "tipBooks": "Buɗaɗɗun littattafan karatu da rumbunan docs-as-code za su zama shafin HAX tare da tsarinsu ba tare da canji ba.",
   "tipPasswordTitle": "Kalmar sirrinka tana bayyana sau ɗaya",
-  "tipPassword": "Mataki na ƙarshe yana nuna sabon bayanan shigarka sau ɗaya kawai. Ajiye shi a mai sarrafa kalmomin sirri kafin ka fara HAXcms."
+  "tipPassword": "Mataki na ƙarshe yana nuna sabon bayanan shigarka sau ɗaya kawai. Ajiye shi a mai sarrafa kalmomin sirri kafin ka fara HAXcms.",
+  "emailAddress": "Adireshin imel",
+  "emailHelp": "Na zaɓi. Sannan HAX zai iya aika muku hanyar shiga idan kun manta kalmar sirri. Za ku tabbatar da shi bayan kun shiga.",
+  "emailInvalid": "Wannan ba adireshin imel ba ne."
 }

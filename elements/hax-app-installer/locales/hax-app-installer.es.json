@@ -153,5 +153,8 @@
   "tipBooksTitle": "También llegan libros y documentación",
   "tipBooks": "Los libros de texto abiertos y los repositorios de documentación como código se convierten en un sitio HAX con su esquema intacto.",
   "tipPasswordTitle": "Tu contraseña se muestra una vez",
-  "tipPassword": "El último paso muestra tu nuevo inicio de sesión una sola vez. Guárdalo en un gestor de contraseñas antes de iniciar HAXcms."
+  "tipPassword": "El último paso muestra tu nuevo inicio de sesión una sola vez. Guárdalo en un gestor de contraseñas antes de iniciar HAXcms.",
+  "emailAddress": "Dirección de correo",
+  "emailHelp": "Opcional. Así HAX puede enviarte un enlace para entrar si olvidas la contraseña. La confirmas después de entrar.",
+  "emailInvalid": "Eso no es una dirección de correo."
 }

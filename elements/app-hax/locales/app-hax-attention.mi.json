@@ -30,5 +30,9 @@
   "stalePages": "Kāore e {count} ngā whārangi i tiakina i ngā rā {days}",
   "stalePagesOne": "Kāore e 1 whārangi i tiakina i ngā rā {days}",
   "brokenLinks": "Kua mutu te mahi a ngā hononga ā-waho e {count}",
-  "brokenLinksOne": "Kua mutu te mahi a tētahi hononga ā-waho"
+  "brokenLinksOne": "Kua mutu te mahi a tētahi hononga ā-waho",
+  "setUpEmail": "Whakaritea te īmēra",
+  "confirmYourEmail": "Whakaūngia tō wāhitau īmēra",
+  "addYourEmail": "Tāpirihia tō wāhitau īmēra",
+  "yourEmailDescription": "Kātahi ka taea e HAX te tuku hononga takiuru ki a koe mēnā ka wareware tō kupuhipa."
 }

@@ -30,5 +30,9 @@
   "stalePages": "{count} kaca ora disimpen sajrone {days} dina",
   "stalePagesOne": "1 kaca ora disimpen sajrone {days} dina",
   "brokenLinks": "{count} pranala njaba ora mlaku maneh",
-  "brokenLinksOne": "1 pranala njaba ora mlaku maneh"
+  "brokenLinksOne": "1 pranala njaba ora mlaku maneh",
+  "setUpEmail": "Atur email",
+  "confirmYourEmail": "Konfirmasi alamat email sampeyan",
+  "addYourEmail": "Tambahna alamat email sampeyan",
+  "yourEmailDescription": "Banjur HAX bisa ngirim pranala mlebu yen sampeyan lali sandhi."
 }

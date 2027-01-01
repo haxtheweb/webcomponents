@@ -153,5 +153,8 @@
   "tipBooksTitle": "书搭文档也好进来",
   "tipBooks": "开放教材搭 docs-as-code 仓库会变成 HAX 网站，大纲保持原样。",
   "tipPasswordTitle": "侬个密码只显示一趟",
-  "tipPassword": "最后一步只显示一趟侬个新登录信息。启动 HAXcms 之前，先存到密码管理器里。"
+  "tipPassword": "最后一步只显示一趟侬个新登录信息。启动 HAXcms 之前，先存到密码管理器里。",
+  "emailAddress": "电子邮件地址",
+  "emailHelp": "可以勿填。葛末侬忘记密码个辰光，HAX 好拨侬发登录链接。登录以后再确认。",
+  "emailInvalid": "迭个勿是电子邮件地址。"
 }

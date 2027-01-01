@@ -153,5 +153,8 @@
   "tipBooksTitle": "Dolaze i knjige i dokumentacija",
   "tipBooks": "Otvoreni udžbenici i repozitoriji dokumentacije kao koda postaju HAX stranica s netaknutom strukturom.",
   "tipPasswordTitle": "Vaša lozinka se prikazuje jednom",
-  "tipPassword": "Posljednji korak jednom prikazuje vaše nove podatke za prijavu. Sačuvajte ih u menadžeru lozinki prije nego pokrenete HAXcms."
+  "tipPassword": "Posljednji korak jednom prikazuje vaše nove podatke za prijavu. Sačuvajte ih u menadžeru lozinki prije nego pokrenete HAXcms.",
+  "emailAddress": "Adresa e-pošte",
+  "emailHelp": "Neobavezno. HAX vam tada može poslati link za prijavu ako zaboravite lozinku. Potvrđujete je nakon prijave.",
+  "emailInvalid": "To nije adresa e-pošte."
 }

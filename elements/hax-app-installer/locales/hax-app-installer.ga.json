@@ -153,5 +153,8 @@
   "tipBooksTitle": "Tagann leabhair agus doiciméid isteach freisin",
   "tipBooks": "Déantar suíomh HAX de théacsleabhair oscailte agus de stórtha docs-as-code agus a n-imlíne slán.",
   "tipPasswordTitle": "Taispeántar do phasfhocal uair amháin",
-  "tipPassword": "Taispeánann an chéim dheireanach do logáil isteach nua uair amháin. Coinnigh i mbainisteoir pasfhocal é sula dtosaíonn tú HAXcms."
+  "tipPassword": "Taispeánann an chéim dheireanach do logáil isteach nua uair amháin. Coinnigh i mbainisteoir pasfhocal é sula dtosaíonn tú HAXcms.",
+  "emailAddress": "Seoladh ríomhphoist",
+  "emailHelp": "Roghnach. Ansin is féidir le HAX nasc sínithe isteach a sheoladh chugat má dhéanann tú dearmad ar do phasfhocal. Deimhníonn tú é tar éis duit síniú isteach.",
+  "emailInvalid": "Ní seoladh ríomhphoist é sin."
 }

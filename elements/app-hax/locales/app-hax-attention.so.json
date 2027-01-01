@@ -30,5 +30,9 @@
   "stalePages": "{count} bog oo aan la kaydin {days} maalmood",
   "stalePagesOne": "1 bog oo aan la kaydin {days} maalmood",
   "brokenLinks": "{count} xiriiriye oo dibadda ah ayaa shaqada joojiyay",
-  "brokenLinksOne": "1 xiriiriye oo dibadda ah ayaa shaqada joojiyay"
+  "brokenLinksOne": "1 xiriiriye oo dibadda ah ayaa shaqada joojiyay",
+  "setUpEmail": "Deji iimaylka",
+  "confirmYourEmail": "Xaqiiji cinwaankaaga iimaylka",
+  "addYourEmail": "Ku dar cinwaankaaga iimaylka",
+  "yourEmailDescription": "Markaas HAX wuxuu kuu soo diri karaa xiriirka gelitaanka haddii aad illowdo furaha sirta ah."
 }

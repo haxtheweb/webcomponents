@@ -30,5 +30,9 @@
   "stalePages": "{count} rûpel {days} roj in nehatine tomarkirin",
   "stalePagesOne": "1 rûpel {days} roj in nehatiye tomarkirin",
   "brokenLinks": "{count} girêdanên derve êdî naxebitin",
-  "brokenLinksOne": "1 girêdana derve êdî naxebite"
+  "brokenLinksOne": "1 girêdana derve êdî naxebite",
+  "setUpEmail": "E-nameyê saz bike",
+  "confirmYourEmail": "Navnîşana xwe ya e-nameyê piştrast bike",
+  "addYourEmail": "Navnîşana xwe ya e-nameyê lê zêde bike",
+  "yourEmailDescription": "Wê demê HAX dikare girêdana têketinê ji te re bişîne heke şîfreya xwe ji bîr bikî."
 }

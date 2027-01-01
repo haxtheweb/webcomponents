@@ -153,5 +153,8 @@
   "tipBooksTitle": "Auch Bücher und Dokumentationen lassen sich importieren",
   "tipBooks": "Offene Lehrbücher und Docs-as-Code-Repos werden zu einer HAX-Website mit intakter Gliederung.",
   "tipPasswordTitle": "Dein Passwort wird einmal angezeigt",
-  "tipPassword": "Der letzte Schritt zeigt deine neuen Anmeldedaten ein einziges Mal. Speichere sie in einem Passwortmanager, bevor du HAXcms startest."
+  "tipPassword": "Der letzte Schritt zeigt deine neuen Anmeldedaten ein einziges Mal. Speichere sie in einem Passwortmanager, bevor du HAXcms startest.",
+  "emailAddress": "E-Mail-Adresse",
+  "emailHelp": "Optional. Dann kann HAX Ihnen einen Anmeldelink schicken, wenn Sie Ihr Passwort vergessen. Sie bestätigen sie nach dem Anmelden.",
+  "emailInvalid": "Das ist keine E-Mail-Adresse."
 }

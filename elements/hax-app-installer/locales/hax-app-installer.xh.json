@@ -153,5 +153,8 @@
   "tipBooksTitle": "Iincwadi namaxwebhu nazo ziyangena",
   "tipBooks": "Iincwadi zokufunda ezivulekileyo noovimba be-docs-as-code baba yisayithi ye-HAX umgca wesiqulatho wazo ungaphazamiseki.",
   "tipPasswordTitle": "Igama lokugqitha liboniswa kanye",
-  "tipPassword": "Inyathelo lokugqibela libonisa ukungena kwakho okutsha kube kanye. Kugcine kumlawuli wamagama okugqitha ngaphambi kokuba uqalise i-HAXcms."
+  "tipPassword": "Inyathelo lokugqibela libonisa ukungena kwakho okutsha kube kanye. Kugcine kumlawuli wamagama okugqitha ngaphambi kokuba uqalise i-HAXcms.",
+  "emailAddress": "Idilesi ye-imeyile",
+  "emailHelp": "Ayinyanzelekanga. Emva koko i-HAX ingakuthumelela ikhonkco lokungena ukuba uyalibala iphasiwedi yakho. Uyayiqinisekisa emva kokungena.",
+  "emailInvalid": "Leyo ayiyodilesi ye-imeyile."
 }

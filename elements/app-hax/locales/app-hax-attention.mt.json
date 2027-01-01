@@ -30,5 +30,9 @@
   "stalePages": "{count} paġni ma ġewx issejvjati f’{days} jum",
   "stalePagesOne": "Paġna 1 ma ġietx issejvjata f’{days} jum",
   "brokenLinks": "{count} links esterni waqfu jaħdmu",
-  "brokenLinksOne": "Link estern 1 waqaf jaħdem"
+  "brokenLinksOne": "Link estern 1 waqaf jaħdem",
+  "setUpEmail": "Issettja l-email",
+  "confirmYourEmail": "Ikkonferma l-indirizz elettroniku tiegħek",
+  "addYourEmail": "Żid l-indirizz elettroniku tiegħek",
+  "yourEmailDescription": "Imbagħad HAX jista' jibgħatlek link tad-dħul jekk tinsa l-password."
 }

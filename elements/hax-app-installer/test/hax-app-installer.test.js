@@ -1687,6 +1687,49 @@ describe("HaxAppInstaller HAX UI, HAX TV and keyboard", () => {
     expect(btn.getAttribute("aria-disabled")).to.equal("true");
   });
 
+  it("step 3 takes an email address, and a wrong one holds the install", async () => {
+    element._passwordInput = element._confirmPasswordInput = "Good-Passw0rd!x";
+    element.step = 3;
+    await element.updateComplete;
+    const field = element.shadowRoot.querySelector("#email-input");
+    const message = () =>
+      element.shadowRoot.querySelector("#email-feedback").textContent.trim();
+    const type = async (value, leave = true) => {
+      field.value = value;
+      field.dispatchEvent(new Event("input"));
+      if (leave) {
+        field.dispatchEvent(new Event("change"));
+      }
+      await element.updateComplete;
+    };
+    expect(element._step3CanSubmit(), "it is optional").to.be.true;
+    // nothing is said while they are still typing
+    await type("jo@", false);
+    expect(element._step3CanSubmit()).to.be.false;
+    expect(message()).to.equal("");
+    await type("jo@");
+    expect(message()).to.equal(element.t.emailInvalid);
+    expect(field.getAttribute("aria-invalid")).to.equal("true");
+    // the step buttons show their shortcut (⇧1), which is not in their name
+    await expect(element).shadowDom.to.be.accessible({
+      ignoredRules: ["label-content-name-mismatch"],
+    });
+    const sent = [];
+    element.advanceStep = async (body) => {
+      sent.push(body);
+      return {};
+    };
+    const form = element.shadowRoot.querySelector("#step-form");
+    form.dispatchEvent(new Event("submit", { cancelable: true }));
+    expect(sent.length).to.equal(0);
+    expect(element.shadowRoot.activeElement.id).to.equal("email-input");
+    // right again as soon as it is, without leaving the field
+    await type(" jo@example.test ", false);
+    expect(message()).to.equal("");
+    form.dispatchEvent(new Event("submit", { cancelable: true }));
+    expect(sent[0].email).to.equal("jo@example.test");
+  });
+
   it("Ctrl+Shift+/ toggles the shortcuts list and Esc closes it", async () => {
     globalThis.dispatchEvent(
       new KeyboardEvent("keydown", {

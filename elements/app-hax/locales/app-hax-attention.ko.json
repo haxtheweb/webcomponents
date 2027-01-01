@@ -30,5 +30,9 @@
   "stalePages": "{days}일 동안 저장되지 않은 페이지 {count}개",
   "stalePagesOne": "{days}일 동안 저장되지 않은 페이지 1개",
   "brokenLinks": "외부 링크 {count}개가 작동하지 않습니다",
-  "brokenLinksOne": "외부 링크 1개가 작동하지 않습니다"
+  "brokenLinksOne": "외부 링크 1개가 작동하지 않습니다",
+  "setUpEmail": "이메일을 설정하세요",
+  "confirmYourEmail": "이메일 주소를 확인하세요",
+  "addYourEmail": "이메일 주소를 추가하세요",
+  "yourEmailDescription": "그러면 비밀번호를 잊었을 때 HAX가 로그인 링크를 보내 드릴 수 있습니다."
 }

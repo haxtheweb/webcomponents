@@ -153,5 +153,8 @@
   "tipBooksTitle": "Les livres et la documentation aussi",
   "tipBooks": "Les manuels libres et les dépôts de docs-as-code deviennent un site HAX avec leur plan intact.",
   "tipPasswordTitle": "Votre mot de passe ne s'affiche qu'une fois",
-  "tipPassword": "La dernière étape affiche vos nouveaux identifiants une seule fois. Conservez-les dans un gestionnaire de mots de passe avant de lancer HAXcms."
+  "tipPassword": "La dernière étape affiche vos nouveaux identifiants une seule fois. Conservez-les dans un gestionnaire de mots de passe avant de lancer HAXcms.",
+  "emailAddress": "Adresse e-mail",
+  "emailHelp": "Facultatif. HAX pourra alors vous envoyer un lien de connexion si vous oubliez votre mot de passe. Vous la confirmez après vous être connecté.",
+  "emailInvalid": "Ce n'est pas une adresse e-mail."
 }

@@ -153,5 +153,8 @@
   "tipBooksTitle": "Myös kirjat ja dokumentaatio käyvät",
   "tipBooks": "Avoimista oppikirjoista ja docs-as-code-repoista tulee HAX-sivusto rakenne säilyttäen.",
   "tipPasswordTitle": "Salasanasi näytetään kerran",
-  "tipPassword": "Viimeinen vaihe näyttää uudet kirjautumistietosi yhden kerran. Tallenna ne salasanojen hallintaan ennen kuin käynnistät HAXcms:n."
+  "tipPassword": "Viimeinen vaihe näyttää uudet kirjautumistietosi yhden kerran. Tallenna ne salasanojen hallintaan ennen kuin käynnistät HAXcms:n.",
+  "emailAddress": "Sähköpostiosoite",
+  "emailHelp": "Valinnainen. Silloin HAX voi lähettää sinulle kirjautumislinkin, jos unohdat salasanasi. Vahvistat sen kirjautumisen jälkeen.",
+  "emailInvalid": "Tuo ei ole sähköpostiosoite."
 }

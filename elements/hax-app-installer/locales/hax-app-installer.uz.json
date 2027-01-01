@@ -153,5 +153,8 @@
   "tipBooksTitle": "Kitoblar va hujjatlar ham kiradi",
   "tipBooks": "Ochiq darsliklar va kod sifatidagi hujjat repolari rejasi saqlangan holda HAX saytiga aylanadi.",
   "tipPasswordTitle": "Parolingiz bir marta ko‘rsatiladi",
-  "tipPassword": "Oxirgi bosqich yangi login ma’lumotlaringizni bir marta ko‘rsatadi. HAXcms ni ishga tushirishdan oldin uni parol menejerida saqlang."
+  "tipPassword": "Oxirgi bosqich yangi login ma’lumotlaringizni bir marta ko‘rsatadi. HAXcms ni ishga tushirishdan oldin uni parol menejerida saqlang.",
+  "emailAddress": "Elektron pochta manzili",
+  "emailHelp": "Ixtiyoriy. Shunda parolni unutsangiz, HAX sizga kirish havolasini yubora oladi. Uni kirganingizdan keyin tasdiqlaysiz.",
+  "emailInvalid": "Bu elektron pochta manzili emas."
 }

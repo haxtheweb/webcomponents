@@ -153,5 +153,8 @@
   "tipBooksTitle": "Atkeliauja ir knygos bei dokumentacija",
   "tipBooks": "Atvirieji vadovėliai ir docs-as-code saugyklos tampa HAX svetaine su nepakitusia struktūra.",
   "tipPasswordTitle": "Slaptažodis rodomas vieną kartą",
-  "tipPassword": "Paskutiniame žingsnyje jūsų nauji prisijungimo duomenys parodomi vieną kartą. Išsaugokite juos slaptažodžių tvarkyklėje prieš paleisdami HAXcms."
+  "tipPassword": "Paskutiniame žingsnyje jūsų nauji prisijungimo duomenys parodomi vieną kartą. Išsaugokite juos slaptažodžių tvarkyklėje prieš paleisdami HAXcms.",
+  "emailAddress": "El. pašto adresas",
+  "emailHelp": "Neprivaloma. Tada HAX galės atsiųsti prisijungimo nuorodą, jei pamiršite slaptažodį. Patvirtinsite jį prisijungę.",
+  "emailInvalid": "Tai ne el. pašto adresas."
 }

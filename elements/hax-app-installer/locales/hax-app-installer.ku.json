@@ -153,5 +153,8 @@
   "tipBooksTitle": "Pirtûk û belge jî tên",
   "tipBooks": "Pirtûkên dersê yên vekirî û depoyên docs-as-code bi xêzeya xwe ya saxlem dibin malpereke HAX.",
   "tipPasswordTitle": "Şîfreya te carekê xuya dibe",
-  "tipPassword": "Gava dawî têketina te ya nû carekê nîşan dide. Berî ku HAXcms dest pê bikî, wê di rêveberekî şîfreyan de biparêze."
+  "tipPassword": "Gava dawî têketina te ya nû carekê nîşan dide. Berî ku HAXcms dest pê bikî, wê di rêveberekî şîfreyan de biparêze.",
+  "emailAddress": "Navnîşana e-nameyê",
+  "emailHelp": "Ne mecbûrî. Wê demê HAX dikare girêdana têketinê ji te re bişîne heke şîfreya xwe ji bîr bikî. Piştî têketinê tu wê piştrast dikî.",
+  "emailInvalid": "Ew ne navnîşana e-nameyê ye."
 }

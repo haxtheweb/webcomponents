@@ -153,5 +153,8 @@
   "tipBooksTitle": "Komo pū mai nā puke a me nā palapala",
   "tipBooks": "Lilo nā puke aʻo hāmama a me nā waihona docs-as-code i kahua HAX me ko lākou kiʻi kumu paʻa.",
   "tipPasswordTitle": "Hōʻike ʻia kāu ʻōlelo huna hoʻokahi wale nō manawa",
-  "tipPassword": "Hōʻike ka ʻanuʻu hope i kou komo hou hoʻokahi manawa. E mālama iā ia ma kahi luna ʻōlelo huna ma mua o kou hoʻomaka ʻana iā HAXcms."
+  "tipPassword": "Hōʻike ka ʻanuʻu hope i kou komo hou hoʻokahi manawa. E mālama iā ia ma kahi luna ʻōlelo huna ma mua o kou hoʻomaka ʻana iā HAXcms.",
+  "emailAddress": "Helu wahi leka uila",
+  "emailHelp": "He koho. A laila hiki iā HAX ke hoʻouna iā ʻoe i ka loulou ʻeʻe inā poina kāu ʻōlelo huna. E hōʻoia ʻoe ma hope o ka ʻeʻe ʻana.",
+  "emailInvalid": "ʻAʻole kēlā he helu wahi leka uila."
 }

@@ -153,5 +153,8 @@
   "tipBooksTitle": "Entrenu dinò libri è documentazioni",
   "tipBooks": "I libri di scola aperti è i dipositi docs-as-code diventanu un situ HAX cù u so pianu intattu.",
   "tipPasswordTitle": "A vostra parolla d'intesa si mostra una volta",
-  "tipPassword": "L'ultimu passu mostra una sola volta i vostri novi identificativi. Teneteli in un gestore di parolle d'intesa nanzu di lancià HAXcms."
+  "tipPassword": "L'ultimu passu mostra una sola volta i vostri novi identificativi. Teneteli in un gestore di parolle d'intesa nanzu di lancià HAXcms.",
+  "emailAddress": "Indirizzu elettronicu",
+  "emailHelp": "Facultativu. Cusì HAX vi pò mandà un ligame di cunnessione s'è vo vi scurdate di a parolla d'intesa. U cunfirmate dopu a cunnessione.",
+  "emailInvalid": "Què ùn hè micca un indirizzu elettronicu."
 }

@@ -153,5 +153,8 @@
   "tipBooksTitle": "书籍和文档也能导入",
   "tipBooks": "开放教材和文档即代码仓库会变成 HAX 网站，并保留原有大纲。",
   "tipPasswordTitle": "您的密码只显示一次",
-  "tipPassword": "最后一步会显示一次您的新登录信息。启动 HAXcms 之前，请将其保存在密码管理器中。"
+  "tipPassword": "最后一步会显示一次您的新登录信息。启动 HAXcms 之前，请将其保存在密码管理器中。",
+  "emailAddress": "电子邮件地址",
+  "emailHelp": "选填。这样，如果您忘记密码，HAX 可以给您发送登录链接。登录后再确认。",
+  "emailInvalid": "这不是电子邮件地址。"
 }

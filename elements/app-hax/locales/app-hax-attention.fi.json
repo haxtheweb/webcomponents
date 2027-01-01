@@ -30,5 +30,9 @@
   "stalePages": "{count} sivua ei ole tallennettu {days} päivään",
   "stalePagesOne": "1 sivua ei ole tallennettu {days} päivään",
   "brokenLinks": "{count} ulkoista linkkiä lakkasi toimimasta",
-  "brokenLinksOne": "1 ulkoinen linkki lakkasi toimimasta"
+  "brokenLinksOne": "1 ulkoinen linkki lakkasi toimimasta",
+  "setUpEmail": "Määritä sähköposti",
+  "confirmYourEmail": "Vahvista sähköpostiosoitteesi",
+  "addYourEmail": "Lisää sähköpostiosoitteesi",
+  "yourEmailDescription": "Silloin HAX voi lähettää sinulle kirjautumislinkin, jos unohdat salasanasi."
 }

@@ -153,5 +153,8 @@
   "tipBooksTitle": "Kitaabileen fi sanadoonnis ni galu",
   "tipBooks": "Kitaabileen barnootaa banaa fi kuusaawwan docs-as-code qabiyyee isaanii osoo hin jijjiirin marsariitii HAX ta'u.",
   "tipPasswordTitle": "Jechi darbii kee al tokko qofa mul'ata",
-  "tipPassword": "Tarkaanfiin dhumaa seensa kee haaraa al tokko qofa agarsiisa. Osoo HAXcms hin jalqabin dura bulchaa jecha darbii keessatti kuusi."
+  "tipPassword": "Tarkaanfiin dhumaa seensa kee haaraa al tokko qofa agarsiisa. Osoo HAXcms hin jalqabin dura bulchaa jecha darbii keessatti kuusi.",
+  "emailAddress": "Teessoo imeelii",
+  "emailHelp": "Filannoo. Sana booda yoo jecha icciitii dagattan HAX geessituu seensaa isiniif erguu danda'a. Erga seentanii booda mirkaneessitu.",
+  "emailInvalid": "Sun teessoo imeelii miti."
 }

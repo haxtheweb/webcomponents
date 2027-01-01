@@ -25,6 +25,10 @@ import {
 // Tips: stacked stop-notes
 import "@haxtheweb/stop-note/lib/stop-note-group.js";
 
+// what both backends take (haxcms-nodejs src/lib/mail.js)
+const EMAIL_PATTERN =
+  /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
+
 /**
  * HAX TV (the set, its programs and the kit) is not on the critical path:
  * it loads after the installer's form has painted, so the page is usable
@@ -107,6 +111,8 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
     this._passwordRevealed = false;
     this._celebrate = false;
     this._confirmPasswordInput = "";
+    this._emailInput = "";
+    this._emailWrong = false;
     this._passwordMismatch = false;
     this._serverErrors = [];
     this._preparePermissionCommand = "";
@@ -193,6 +199,10 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
       language: "Language",
       languageHelp: "Type a name, native name or code.",
       usernameHelp: "Letters, numbers, dot, dash and underscore.",
+      emailAddress: "Email address",
+      emailHelp:
+        "Optional. HAX can then send you a sign-in link if you forget your password. You confirm it after you sign in.",
+      emailInvalid: "That is not an email address.",
       metCount: "{met} of {total} met",
       met: "met",
       notYetMet: "not yet met",
@@ -2057,6 +2067,7 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
       language: this.language,
       username: this._usernameInput,
       password: this._passwordInput,
+      email: this._emailInput.trim(),
     });
     this._tvDone();
     // The backend rejects a password that fails the minimum policy
@@ -2098,12 +2109,18 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
       if (this._step3CanSubmit()) {
         this._handleStep3Submit();
       } else {
+        this._checkEmail();
         // send people to the field that still needs work
         const c = this._computePasswordCriteria(this._passwordInput);
         const ok =
           c.length && c.uppercase && c.lowercase && c.number && c.symbol;
+        const confirmed = this._confirmPasswordInput === this._passwordInput;
         const field = this.shadowRoot.querySelector(
-          ok ? "#confirm-password-input" : "#password-input",
+          !ok
+            ? "#password-input"
+            : confirmed
+              ? "#email-input"
+              : "#confirm-password-input",
         );
         if (field) {
           field.focus();
@@ -2168,6 +2185,35 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
   }
 
   /**
+   * Handle email input change.
+   * @param {Event} e - input event
+   */
+  _handleEmailChange(e) {
+    this._emailInput = e.target.value;
+    this._emailWrong = this._emailWrong && !this._emailOk();
+    this._serverErrors = [];
+    this.requestUpdate();
+  }
+
+  /**
+   * Say so once they leave the field, not while they are still typing.
+   */
+  _checkEmail() {
+    this._emailWrong = !this._emailOk();
+    this.requestUpdate();
+  }
+
+  /**
+   * Whether the email address is one the backend will take. Empty is fine:
+   * it can be added later in My Settings.
+   * @returns {Boolean}
+   */
+  _emailOk() {
+    const email = this._emailInput.trim();
+    return email === "" || (email.length <= 254 && EMAIL_PATTERN.test(email));
+  }
+
+  /**
    * Compute per-criterion booleans for the password checklist. Mirrors the
    * backend haxcmsInstallerPasswordMeetsPolicy so the front-end only enables
    * submit when the backend will accept the password.
@@ -2198,7 +2244,7 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
     const confirmed =
       this._confirmPasswordInput !== "" &&
       this._confirmPasswordInput === this._passwordInput;
-    return !!(criteriaMet && confirmed);
+    return !!(criteriaMet && confirmed && this._emailOk());
   }
 
   /**
@@ -2346,6 +2392,9 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
       )}`;
       if (this._passwordMismatch) {
         text += ` · ${this.t.passwordsDoNotMatch}`;
+      }
+      if (this._emailWrong) {
+        text += ` · ${this.t.emailInvalid}`;
       }
       return { text, tone: "" };
     }
@@ -3408,6 +3457,43 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
                           ? this.t.passwordsMatch
                           : this.t.passwordsDoNotMatch
                       }
+                    </div>
+                  `
+                : ""
+            }
+          </div>
+        </div>
+      </div>
+      <div class="hax-ui-field-row">
+        <div class="hax-ui-field-label">
+          <label for="email-input">${this.t.emailAddress}</label>
+          <p id="email-help">${this.t.emailHelp}</p>
+        </div>
+        <div class="hax-ui-field-control">
+          <input
+            id="email-input"
+            class="hax-ui-input"
+            type="text"
+            inputmode="email"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="254"
+            .value="${this._emailInput}"
+            @input="${this._handleEmailChange}"
+            @change="${this._checkEmail}"
+            autocomplete="email"
+            aria-invalid="${this._emailWrong ? "true" : "false"}"
+            aria-describedby="email-help email-feedback"
+          />
+          <div id="email-feedback">
+            ${
+              this._emailWrong
+                ? html`
+                    <div class="hax-ui-message confirm-feedback mismatch">
+                      <simple-icon-lite
+                        icon="${HaxUiAdminIcons.close}"
+                      ></simple-icon-lite>
+                      ${this.t.emailInvalid}
                     </div>
                   `
                 : ""

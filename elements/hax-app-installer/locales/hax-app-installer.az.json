@@ -153,5 +153,8 @@
   "tipBooksTitle": "Kitablar və sənədlər də gəlir",
   "tipBooks": "Açıq dərsliklər və docs-as-code repoları strukturunu qoruyaraq HAX saytına çevrilir.",
   "tipPasswordTitle": "Parolunuz bir dəfə göstərilir",
-  "tipPassword": "Son addım yeni giriş məlumatınızı bir dəfə göstərir. HAXcms-i başlatmazdan əvvəl onu parol menecerində saxlayın."
+  "tipPassword": "Son addım yeni giriş məlumatınızı bir dəfə göstərir. HAXcms-i başlatmazdan əvvəl onu parol menecerində saxlayın.",
+  "emailAddress": "E-poçt ünvanı",
+  "emailHelp": "İstəyə bağlı. Onda şifrənizi unutsanız, HAX sizə giriş keçidi göndərə bilər. Daxil olduqdan sonra onu təsdiqləyirsiniz.",
+  "emailInvalid": "Bu, e-poçt ünvanı deyil."
 }

@@ -270,6 +270,10 @@ export class HAXCMSSignInSettings extends I18NMixin(DDDSuper(LitElement)) {
     }
     const email = await this.account.accountEmail();
     this._email = email.status === 200 ? email.data : null;
+    // the address given while installing, to confirm or change
+    if (this._email && !this._email.pending && this._newEmail === "") {
+      this._newEmail = this._email.suggested || "";
+    }
     const list = await this.account.listPasskeys();
     if (list.status === 200) {
       this._show(list);
@@ -366,6 +370,10 @@ export class HAXCMSSignInSettings extends I18NMixin(DDDSuper(LitElement)) {
       this._email = answer.data;
       this._newEmail = "";
       this._code = "";
+      // the workbench's bell may have been asking for this
+      globalThis.dispatchEvent(
+        new CustomEvent("app-hax-notifications-refresh"),
+      );
       if (message) {
         this._saved(message);
       }

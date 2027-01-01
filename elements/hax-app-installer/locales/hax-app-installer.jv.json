@@ -153,5 +153,8 @@
   "tipBooksTitle": "Buku lan dokumen uga bisa mlebu",
   "tipBooks": "Buku teks terbuka lan repo docs-as-code dadi situs HAX kanthi kerangka sing utuh.",
   "tipPasswordTitle": "Sandhi panjenengan katon sapisan",
-  "tipPassword": "Langkah pungkasan nampilake login anyar panjenengan mung sapisan. Simpen ing pangatur sandhi sadurunge miwiti HAXcms."
+  "tipPassword": "Langkah pungkasan nampilake login anyar panjenengan mung sapisan. Simpen ing pangatur sandhi sadurunge miwiti HAXcms.",
+  "emailAddress": "Alamat email",
+  "emailHelp": "Opsional. Banjur HAX bisa ngirim pranala mlebu yen sampeyan lali sandhi. Sampeyan ngonfirmasi sawise mlebu.",
+  "emailInvalid": "Iku dudu alamat email."
 }

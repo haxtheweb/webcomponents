@@ -30,5 +30,9 @@
   "stalePages": "{count} sahypa {days} günüň dowamynda ýatda saklanmady",
   "stalePagesOne": "1 sahypa {days} günüň dowamynda ýatda saklanmady",
   "brokenLinks": "{count} daşky baglanyşyk işlemegini bes etdi",
-  "brokenLinksOne": "1 daşky baglanyşyk işlemegini bes etdi"
+  "brokenLinksOne": "1 daşky baglanyşyk işlemegini bes etdi",
+  "setUpEmail": "E-poçtany sazlaň",
+  "confirmYourEmail": "E-poçta salgyňyzy tassyklaň",
+  "addYourEmail": "E-poçta salgyňyzy goşuň",
+  "yourEmailDescription": "Şonda paroly unutsaňyz, HAX size giriş salgysyny iberip biler."
 }

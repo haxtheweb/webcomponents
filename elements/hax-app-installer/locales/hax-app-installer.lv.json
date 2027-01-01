@@ -153,5 +153,8 @@
   "tipBooksTitle": "Var ievest arī grāmatas un dokumentāciju",
   "tipBooks": "Atvērtās mācību grāmatas un docs-as-code repozitoriji kļūst par HAX vietni ar nemainītu struktūru.",
   "tipPasswordTitle": "Jūsu parole tiek parādīta vienreiz",
-  "tipPassword": "Pēdējais solis vienu reizi parāda jūsu jaunos pieteikšanās datus. Saglabājiet tos paroļu pārvaldniekā, pirms palaižat HAXcms."
+  "tipPassword": "Pēdējais solis vienu reizi parāda jūsu jaunos pieteikšanās datus. Saglabājiet tos paroļu pārvaldniekā, pirms palaižat HAXcms.",
+  "emailAddress": "E-pasta adrese",
+  "emailHelp": "Nav obligāti. Tad HAX var atsūtīt pierakstīšanās saiti, ja aizmirstat paroli. Jūs to apstiprināt pēc pierakstīšanās.",
+  "emailInvalid": "Tā nav e-pasta adrese."
 }

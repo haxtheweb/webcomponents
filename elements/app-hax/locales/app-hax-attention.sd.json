@@ -30,5 +30,9 @@
   "stalePages": "{count} صفحا {days} ڏينهن کان محفوظ نه ٿيا آهن",
   "stalePagesOne": "1 صفحو {days} ڏينهن کان محفوظ نه ٿيو آهي",
   "brokenLinks": "{count} ٻاهرين لنڪن ڪم ڪرڻ ڇڏي ڏنو",
-  "brokenLinksOne": "1 ٻاهرين لنڪ ڪم ڪرڻ ڇڏي ڏنو"
+  "brokenLinksOne": "1 ٻاهرين لنڪ ڪم ڪرڻ ڇڏي ڏنو",
+  "setUpEmail": "اي ميل سيٽ ڪريو",
+  "confirmYourEmail": "پنهنجي اي ميل پتي جي تصديق ڪريو",
+  "addYourEmail": "پنهنجو اي ميل پتو شامل ڪريو",
+  "yourEmailDescription": "پوءِ جيڪڏهن توهان کان پاسورڊ وسري وڃي ته HAX توهان کي سائن اِن لنڪ موڪلي سگهي ٿو."
 }

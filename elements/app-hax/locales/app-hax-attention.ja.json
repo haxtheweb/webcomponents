@@ -30,5 +30,9 @@
   "stalePages": "{days}日間保存されていないページが{count}件あります",
   "stalePagesOne": "{days}日間保存されていないページが1件あります",
   "brokenLinks": "{count}件の外部リンクが機能しなくなりました",
-  "brokenLinksOne": "1件の外部リンクが機能しなくなりました"
+  "brokenLinksOne": "1件の外部リンクが機能しなくなりました",
+  "setUpEmail": "メールを設定してください",
+  "confirmYourEmail": "メールアドレスを確認してください",
+  "addYourEmail": "メールアドレスを追加してください",
+  "yourEmailDescription": "パスワードを忘れたときに、HAX からサインインリンクを送れるようになります。"
 }

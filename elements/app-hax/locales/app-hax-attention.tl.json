@@ -30,5 +30,9 @@
   "stalePages": "{count} pahina ang hindi na-save sa loob ng {days} araw",
   "stalePagesOne": "1 pahina ang hindi na-save sa loob ng {days} araw",
   "brokenLinks": "{count} panlabas na link ang tumigil sa paggana",
-  "brokenLinksOne": "1 panlabas na link ang tumigil sa paggana"
+  "brokenLinksOne": "1 panlabas na link ang tumigil sa paggana",
+  "setUpEmail": "I-set up ang email",
+  "confirmYourEmail": "Kumpirmahin ang iyong email address",
+  "addYourEmail": "Idagdag ang iyong email address",
+  "yourEmailDescription": "Maaari ka nang padalhan ng HAX ng link sa pag-sign in kung makalimutan mo ang iyong password."
 }

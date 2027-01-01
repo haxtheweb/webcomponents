@@ -30,5 +30,9 @@
   "stalePages": "{count} 个页面已有 {days} 天未保存",
   "stalePagesOne": "1 个页面已有 {days} 天未保存",
   "brokenLinks": "{count} 个外部链接已失效",
-  "brokenLinksOne": "1 个外部链接已失效"
+  "brokenLinksOne": "1 个外部链接已失效",
+  "setUpEmail": "设置电子邮件",
+  "confirmYourEmail": "确认您的电子邮件地址",
+  "addYourEmail": "添加您的电子邮件地址",
+  "yourEmailDescription": "这样，如果您忘记密码，HAX 可以给您发送登录链接。"
 }

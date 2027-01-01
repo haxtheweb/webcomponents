@@ -30,5 +30,9 @@
   "stalePages": "{count} lehte pole {days} päeva jooksul salvestatud",
   "stalePagesOne": "1 lehte pole {days} päeva jooksul salvestatud",
   "brokenLinks": "{count} välislinki lakkas töötamast",
-  "brokenLinksOne": "1 välislink lakkas töötamast"
+  "brokenLinksOne": "1 välislink lakkas töötamast",
+  "setUpEmail": "Seadistage e-post",
+  "confirmYourEmail": "Kinnitage oma e-posti aadress",
+  "addYourEmail": "Lisage oma e-posti aadress",
+  "yourEmailDescription": "Siis saab HAX saata teile sisselogimislingi, kui unustate parooli."
 }

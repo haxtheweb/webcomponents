@@ -153,5 +153,8 @@
   "tipBooksTitle": "Jidħlu wkoll kotba u dokumenti",
   "tipBooks": "Kotba tat-test miftuħa u repos docs-as-code isiru sit HAX bl-iskema tagħhom intatta.",
   "tipPasswordTitle": "Il-password tiegħek tidher darba biss",
-  "tipPassword": "L-aħħar pass juri l-login ġdid tiegħek darba waħda. Żommha f'password manager qabel ma tibda HAXcms."
+  "tipPassword": "L-aħħar pass juri l-login ġdid tiegħek darba waħda. Żommha f'password manager qabel ma tibda HAXcms.",
+  "emailAddress": "Indirizz elettroniku",
+  "emailHelp": "Mhux obbligatorju. Imbagħad HAX jista' jibgħatlek link tad-dħul jekk tinsa l-password. Tikkonfermah wara li tidħol.",
+  "emailInvalid": "Dak mhuwiex indirizz elettroniku."
 }

@@ -153,5 +153,8 @@
   "tipBooksTitle": "Kitaplar we resminamalar hem gelýär",
   "tipBooks": "Açyk okuw kitaplary we docs-as-code ammarlary meýilnamasy saklanyp HAX saýtyna öwrülýär.",
   "tipPasswordTitle": "Parolyňyz bir gezek görkezilýär",
-  "tipPassword": "Soňky ädim täze giriş maglumatlaryňyzy diňe bir gezek görkezýär. HAXcms-i başlamazdan öň ony parol dolandyryjysynda saklaň."
+  "tipPassword": "Soňky ädim täze giriş maglumatlaryňyzy diňe bir gezek görkezýär. HAXcms-i başlamazdan öň ony parol dolandyryjysynda saklaň.",
+  "emailAddress": "E-poçta salgysy",
+  "emailHelp": "Hökman däl. Şonda paroly unutsaňyz, HAX size giriş salgysyny iberip biler. Ony gireniňizden soň tassyklaýarsyňyz.",
+  "emailInvalid": "Ol e-poçta salgysy däl."
 }

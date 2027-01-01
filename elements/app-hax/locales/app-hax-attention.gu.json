@@ -30,5 +30,9 @@
   "stalePages": "{count} પાનાં {days} દિવસથી સાચવાયાં નથી",
   "stalePagesOne": "1 પાનું {days} દિવસથી સાચવાયું નથી",
   "brokenLinks": "{count} બહારની લિંક કામ કરતી બંધ થઈ",
-  "brokenLinksOne": "1 બહારની લિંક કામ કરતી બંધ થઈ"
+  "brokenLinksOne": "1 બહારની લિંક કામ કરતી બંધ થઈ",
+  "setUpEmail": "ઇમેઇલ સેટ કરો",
+  "confirmYourEmail": "તમારા ઇમેઇલ સરનામાની પુષ્ટિ કરો",
+  "addYourEmail": "તમારું ઇમેઇલ સરનામું ઉમેરો",
+  "yourEmailDescription": "પછી તમે પાસવર્ડ ભૂલી જાઓ તો HAX તમને સાઇન-ઇન લિંક મોકલી શકે છે."
 }

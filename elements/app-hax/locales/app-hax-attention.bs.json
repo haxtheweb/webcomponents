@@ -30,5 +30,9 @@
   "stalePages": "Stranice koje nisu sačuvane {days} dana: {count}",
   "stalePagesOne": "1 stranica nije sačuvana {days} dana",
   "brokenLinks": "Vanjski linkovi koji su prestali raditi: {count}",
-  "brokenLinksOne": "1 vanjski link je prestao raditi"
+  "brokenLinksOne": "1 vanjski link je prestao raditi",
+  "setUpEmail": "Postavite e-poštu",
+  "confirmYourEmail": "Potvrdite svoju adresu e-pošte",
+  "addYourEmail": "Dodajte svoju adresu e-pošte",
+  "yourEmailDescription": "HAX vam tada može poslati link za prijavu ako zaboravite lozinku."
 }

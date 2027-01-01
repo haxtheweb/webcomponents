@@ -30,5 +30,9 @@
   "stalePages": "{count} پاڼې په {days} ورځو کې نه دي خوندي شوې",
   "stalePagesOne": "۱ پاڼه په {days} ورځو کې نه ده خوندي شوې",
   "brokenLinks": "{count} بهرني لینکونو کار پرېښی دی",
-  "brokenLinksOne": "۱ بهرني لینک کار پرېښی دی"
+  "brokenLinksOne": "۱ بهرني لینک کار پرېښی دی",
+  "setUpEmail": "برېښنالیک تنظیم کړئ",
+  "confirmYourEmail": "خپل برېښنالیک پته تایید کړئ",
+  "addYourEmail": "خپل برېښنالیک پته ورزیاته کړئ",
+  "yourEmailDescription": "بیا که پټنوم مو هېر شي، HAX کولای شي د ننوتلو لېنک درولېږي."
 }

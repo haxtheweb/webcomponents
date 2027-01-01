@@ -30,5 +30,9 @@
   "stalePages": "{count} sidor har inte sparats på {days} dagar",
   "stalePagesOne": "1 sida har inte sparats på {days} dagar",
   "brokenLinks": "{count} externa länkar har slutat fungera",
-  "brokenLinksOne": "1 extern länk har slutat fungera"
+  "brokenLinksOne": "1 extern länk har slutat fungera",
+  "setUpEmail": "Ställ in e-post",
+  "confirmYourEmail": "Bekräfta din e-postadress",
+  "addYourEmail": "Lägg till din e-postadress",
+  "yourEmailDescription": "Då kan HAX skicka en inloggningslänk till dig om du glömmer lösenordet."
 }

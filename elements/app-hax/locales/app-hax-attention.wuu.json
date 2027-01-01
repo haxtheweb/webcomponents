@@ -30,5 +30,9 @@
   "stalePages": "{count} 只页面有 {days} 天呒没保存了",
   "stalePagesOne": "1 只页面有 {days} 天呒没保存了",
   "brokenLinks": "{count} 个外部链接勿好用了",
-  "brokenLinksOne": "1 个外部链接勿好用了"
+  "brokenLinksOne": "1 个外部链接勿好用了",
+  "setUpEmail": "设置邮件",
+  "confirmYourEmail": "确认侬个邮箱地址",
+  "addYourEmail": "添加侬个邮箱地址",
+  "yourEmailDescription": "葛末侬忘记密码个辰光，HAX 好拨侬发登录链接。"
 }

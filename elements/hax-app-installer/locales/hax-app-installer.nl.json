@@ -153,5 +153,8 @@
   "tipBooksTitle": "Boeken en documentatie kunnen ook mee",
   "tipBooks": "Open lesboeken en docs-as-code-repo's worden een HAX-site met hun structuur intact.",
   "tipPasswordTitle": "Je wachtwoord wordt één keer getoond",
-  "tipPassword": "De laatste stap toont je nieuwe inloggegevens één keer. Bewaar ze in een wachtwoordbeheerder voordat je HAXcms start."
+  "tipPassword": "De laatste stap toont je nieuwe inloggegevens één keer. Bewaar ze in een wachtwoordbeheerder voordat je HAXcms start.",
+  "emailAddress": "E-mailadres",
+  "emailHelp": "Optioneel. HAX kan je dan een inloglink sturen als je je wachtwoord vergeet. Je bevestigt het nadat je bent ingelogd.",
+  "emailInvalid": "Dat is geen e-mailadres."
 }

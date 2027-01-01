@@ -30,5 +30,9 @@
   "stalePages": "{count} ta sahifa {days} kundan beri saqlanmagan",
   "stalePagesOne": "1 ta sahifa {days} kundan beri saqlanmagan",
   "brokenLinks": "{count} ta tashqi havola ishlamay qoldi",
-  "brokenLinksOne": "1 ta tashqi havola ishlamay qoldi"
+  "brokenLinksOne": "1 ta tashqi havola ishlamay qoldi",
+  "setUpEmail": "Emailni sozlang",
+  "confirmYourEmail": "Email manzilingizni tasdiqlang",
+  "addYourEmail": "Email manzilingizni qo'shing",
+  "yourEmailDescription": "Shunda parolni unutsangiz, HAX sizga kirish havolasini yubora oladi."
 }

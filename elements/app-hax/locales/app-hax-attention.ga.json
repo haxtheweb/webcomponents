@@ -30,5 +30,9 @@
   "stalePages": "{count} leathanach nár sábháladh le {days} lá",
   "stalePagesOne": "1 leathanach nár sábháladh le {days} lá",
   "brokenLinks": "Stop {count} nasc seachtrach d'obair",
-  "brokenLinksOne": "Stop 1 nasc seachtrach d'obair"
+  "brokenLinksOne": "Stop 1 nasc seachtrach d'obair",
+  "setUpEmail": "Socraigh ríomhphost",
+  "confirmYourEmail": "Deimhnigh do sheoladh ríomhphoist",
+  "addYourEmail": "Cuir do sheoladh ríomhphoist leis",
+  "yourEmailDescription": "Ansin is féidir le HAX nasc sínithe isteach a sheoladh chugat má dhéanann tú dearmad ar do phasfhocal."
 }

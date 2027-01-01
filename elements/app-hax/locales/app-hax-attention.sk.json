@@ -30,5 +30,9 @@
   "stalePages": "Stránky neuložené {days} dní: {count}",
   "stalePagesOne": "1 stránka neuložená {days} dní",
   "brokenLinks": "Nefunkčné externé odkazy: {count}",
-  "brokenLinksOne": "1 externý odkaz prestal fungovať"
+  "brokenLinksOne": "1 externý odkaz prestal fungovať",
+  "setUpEmail": "Nastavte e-mail",
+  "confirmYourEmail": "Potvrďte svoju e-mailovú adresu",
+  "addYourEmail": "Pridajte svoju e-mailovú adresu",
+  "yourEmailDescription": "HAX vám potom môže poslať prihlasovací odkaz, keď zabudnete heslo."
 }

@@ -30,5 +30,9 @@
   "stalePages": "{count} paĝoj ne konservitaj dum {days} tagoj",
   "stalePagesOne": "1 paĝo ne konservita dum {days} tagoj",
   "brokenLinks": "{count} eksteraj ligiloj ĉesis funkcii",
-  "brokenLinksOne": "1 ekstera ligilo ĉesis funkcii"
+  "brokenLinksOne": "1 ekstera ligilo ĉesis funkcii",
+  "setUpEmail": "Agordu retpoŝton",
+  "confirmYourEmail": "Konfirmu vian retpoŝtadreson",
+  "addYourEmail": "Aldonu vian retpoŝtadreson",
+  "yourEmailDescription": "Tiam HAX povas sendi al vi ensalutan ligilon, se vi forgesas vian pasvorton."
 }

@@ -30,5 +30,9 @@
   "stalePages": "{count} sayfa {days} gündür kaydedilmedi",
   "stalePagesOne": "1 sayfa {days} gündür kaydedilmedi",
   "brokenLinks": "{count} dış bağlantı çalışmaz oldu",
-  "brokenLinksOne": "1 dış bağlantı çalışmaz oldu"
+  "brokenLinksOne": "1 dış bağlantı çalışmaz oldu",
+  "setUpEmail": "E-postayı ayarlayın",
+  "confirmYourEmail": "E-posta adresinizi onaylayın",
+  "addYourEmail": "E-posta adresinizi ekleyin",
+  "yourEmailDescription": "Böylece parolanızı unutursanız HAX size giriş bağlantısı gönderebilir."
 }
