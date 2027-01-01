@@ -44,6 +44,8 @@
   "themesPanel": "Temalar",
   "integrationsPanel": "İnteqrasiyalar",
   "configurationPanel": "Konfiqurasiya",
+  "mailPanel": "E-poçt",
+  "schedulesPanel": "Planlaşdırılmış işlər",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Gizli funksiyaları aç",
   "showTerribleThemes": "Dəhşətli temaları göstər",

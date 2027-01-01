@@ -44,6 +44,8 @@
   "themesPanel": "រចនាប័ទ្ម",
   "integrationsPanel": "ការរួមបញ្ចូល",
   "configurationPanel": "ការកំណត់រចនាសម្ព័ន្ធ",
+  "mailPanel": "អ៊ីមែល",
+  "schedulesPanel": "ការងារតាមកាលវិភាគ",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "ដោះសោមុខងារលាក់",
   "showTerribleThemes": "បង្ហាញរចនាប័ទ្មអាក្រក់",

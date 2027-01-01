@@ -33,6 +33,7 @@
   "MAIL_TLS": "Der Mailserver war über eine sichere Verbindung nicht erreichbar. Prüfen Sie Port und Sicherheit.",
   "MAIL_REFUSED": "Der Mailserver hat die Nachricht abgelehnt. Prüfen Sie die Absenderadresse.",
   "MAIL_CONNECT": "Der Mailserver war nicht erreichbar. Prüfen Sie Server und Port.",
+  "MAIL_SERVICE": "Das Plugin, das E-Mails sendet, konnte sie nicht senden. Prüfen Sie seine Einstellungen, zum Beispiel den Schlüssel.",
   "EMAIL_CODE_INVALID": "Dieser Code ist falsch oder abgelaufen.",
   "MAIL_SETTING_INVALID": "Prüfen Sie diese E-Mail-Einstellung: {field}.",
   "SIGN_IN_LINK_ASKED": "Wenn dieses Konto eine bestätigte E-Mail-Adresse hat, ist ein Anmeldelink unterwegs.",

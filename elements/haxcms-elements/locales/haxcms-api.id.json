@@ -33,6 +33,7 @@
   "MAIL_TLS": "Server email tidak dapat dihubungi melalui koneksi aman. Periksa port dan keamanan.",
   "MAIL_REFUSED": "Server email menolak pesan. Periksa alamat pengirim.",
   "MAIL_CONNECT": "Server email tidak dapat dihubungi. Periksa server dan port.",
+  "MAIL_SERVICE": "Plugin yang mengirim email tidak dapat mengirimnya. Periksa setelannya, misalnya kuncinya.",
   "EMAIL_CODE_INVALID": "Kode itu tidak benar atau sudah kedaluwarsa.",
   "MAIL_SETTING_INVALID": "Periksa pengaturan email ini: {field}.",
   "SIGN_IN_LINK_ASKED": "Jika akun itu memiliki alamat email yang sudah dikonfirmasi, tautan masuk sedang dikirim.",

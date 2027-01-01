@@ -33,6 +33,7 @@
   "MAIL_TLS": "Posta sunucusuna güvenli bağlantıyla ulaşılamadı. Bağlantı noktasını ve güvenliği kontrol edin.",
   "MAIL_REFUSED": "Posta sunucusu iletiyi reddetti. Gönderen adresini kontrol edin.",
   "MAIL_CONNECT": "Posta sunucusuna ulaşılamadı. Sunucuyu ve bağlantı noktasını kontrol edin.",
+  "MAIL_SERVICE": "E-posta gönderen eklenti iletiyi gönderemedi. Anahtarı gibi ayarlarını kontrol edin.",
   "EMAIL_CODE_INVALID": "Bu kod doğru değil veya süresi doldu.",
   "MAIL_SETTING_INVALID": "Bu e-posta ayarını kontrol edin: {field}.",
   "SIGN_IN_LINK_ASKED": "Bu hesabın onaylanmış bir e-posta adresi varsa oturum açma bağlantısı yolda.",

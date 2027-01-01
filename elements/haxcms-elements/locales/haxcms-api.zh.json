@@ -33,6 +33,7 @@
   "MAIL_TLS": "无法通过安全连接访问邮件服务器。请检查端口和安全设置。",
   "MAIL_REFUSED": "邮件服务器拒绝了邮件。请检查发件地址。",
   "MAIL_CONNECT": "无法访问邮件服务器。请检查服务器和端口。",
+  "MAIL_SERVICE": "发送邮件的插件未能发送。请检查其设置，例如密钥。",
   "EMAIL_CODE_INVALID": "该验证码不正确或已过期。",
   "MAIL_SETTING_INVALID": "请检查此邮件设置：{field}。",
   "SIGN_IN_LINK_ASKED": "如果该账户有已确认的电子邮件地址，登录链接正在发送。",

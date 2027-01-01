@@ -44,6 +44,8 @@
   "themesPanel": "थिमहरू",
   "integrationsPanel": "एकीकरणहरू",
   "configurationPanel": "कन्फिगरेसन",
+  "mailPanel": "इमेल",
+  "schedulesPanel": "तालिकाबद्ध कामहरू",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "लुकेका सुविधाहरू अनलक गर्नुहोस्",
   "showTerribleThemes": "भयानक थिमहरू देखाउनुहोस्",

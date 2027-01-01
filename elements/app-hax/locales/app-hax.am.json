@@ -44,6 +44,8 @@
   "themesPanel": "ገጽታዎች",
   "integrationsPanel": "ውህደቶች",
   "configurationPanel": "ውቅረት",
+  "mailPanel": "ኢሜይል",
+  "schedulesPanel": "የታቀዱ ሥራዎች",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "የተደበቁ ባህሪያትን ክፈት",
   "showTerribleThemes": "አስከፊ ገጽታዎችን አሳይ",

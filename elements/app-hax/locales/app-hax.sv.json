@@ -44,6 +44,8 @@
   "themesPanel": "Teman",
   "integrationsPanel": "Integrationer",
   "configurationPanel": "Konfiguration",
+  "mailPanel": "E-post",
+  "schedulesPanel": "Schemalagda jobb",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Lås upp dolda funktioner",
   "showTerribleThemes": "Visa hemska teman",

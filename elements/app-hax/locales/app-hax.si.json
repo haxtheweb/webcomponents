@@ -44,6 +44,8 @@
   "themesPanel": "තේමා",
   "integrationsPanel": "ඒකාබද්ධ කිරීම්",
   "configurationPanel": "වින්‍යාසය",
+  "mailPanel": "ඊමේල්",
+  "schedulesPanel": "කාලසටහන්ගත කාර්ය",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "සැඟවුණු විශේෂාංග අගුළු හරින්න",
   "showTerribleThemes": "භයානක තේමා පෙන්වන්න",

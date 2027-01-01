@@ -44,6 +44,8 @@
   "themesPanel": "Temaer",
   "integrationsPanel": "Integrasjoner",
   "configurationPanel": "Konfigurasjon",
+  "mailPanel": "E-post",
+  "schedulesPanel": "Planlagte jobber",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Lås opp skjulte funksjoner",
   "showTerribleThemes": "Vis forferdelige temaer",

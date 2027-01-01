@@ -44,6 +44,8 @@
   "themesPanel": "Teme",
   "integrationsPanel": "Integrări",
   "configurationPanel": "Configurare",
+  "mailPanel": "E-mail",
+  "schedulesPanel": "Sarcini programate",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Deblochează funcțiile ascunse",
   "showTerribleThemes": "Arată temele groaznice",

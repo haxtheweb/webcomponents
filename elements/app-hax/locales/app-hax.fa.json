@@ -44,6 +44,8 @@
   "themesPanel": "پوسته‌ها",
   "integrationsPanel": "یکپارچه‌سازی‌ها",
   "configurationPanel": "پیکربندی",
+  "mailPanel": "ایمیل",
+  "schedulesPanel": "کارهای زمان‌بندی‌شده",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "باز کردن قابلیت‌های پنهان",
   "showTerribleThemes": "نمایش پوسته‌های افتضاح",

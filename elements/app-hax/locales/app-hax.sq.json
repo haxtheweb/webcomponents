@@ -44,6 +44,8 @@
   "themesPanel": "Temat",
   "integrationsPanel": "Integrimet",
   "configurationPanel": "Konfigurimi",
+  "mailPanel": "Email",
+  "schedulesPanel": "Punë të planifikuara",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Zhblloko veçoritë e fshehura",
   "showTerribleThemes": "Shfaq temat e tmerrshme",

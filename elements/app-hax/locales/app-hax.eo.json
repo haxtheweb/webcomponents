@@ -44,6 +44,8 @@
   "themesPanel": "Etosoj",
   "integrationsPanel": "Integriĝoj",
   "configurationPanel": "Agordo",
+  "mailPanel": "Retpoŝto",
+  "schedulesPanel": "Planitaj taskoj",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Malŝlosi kaŝitajn funkciojn",
   "showTerribleThemes": "Montri terurajn etosojn",

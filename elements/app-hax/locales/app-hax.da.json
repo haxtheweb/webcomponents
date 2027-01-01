@@ -44,6 +44,8 @@
   "themesPanel": "Temaer",
   "integrationsPanel": "Integrationer",
   "configurationPanel": "Konfiguration",
+  "mailPanel": "E-mail",
+  "schedulesPanel": "Planlagte job",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Lås skjulte funktioner op",
   "showTerribleThemes": "Vis forfærdelige temaer",

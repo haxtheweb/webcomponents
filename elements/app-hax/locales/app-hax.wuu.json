@@ -44,6 +44,8 @@
   "themesPanel": "主题",
   "integrationsPanel": "集成",
   "configurationPanel": "配置",
+  "mailPanel": "电子邮件",
+  "schedulesPanel": "计划任务",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "解锁隐藏功能",
   "showTerribleThemes": "显示难看个主题",

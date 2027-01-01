@@ -33,6 +33,7 @@
   "MAIL_TLS": "Não foi possível acessar o servidor de e-mail por uma conexão segura. Verifique a porta e a segurança.",
   "MAIL_REFUSED": "O servidor de e-mail recusou a mensagem. Verifique o endereço do remetente.",
   "MAIL_CONNECT": "Não foi possível acessar o servidor de e-mail. Verifique o servidor e a porta.",
+  "MAIL_SERVICE": "O plugin que envia e-mail não conseguiu enviá-lo. Verifique as configurações dele, como a chave.",
   "EMAIL_CODE_INVALID": "Esse código não está correto ou expirou.",
   "MAIL_SETTING_INVALID": "Verifique esta configuração de e-mail: {field}.",
   "SIGN_IN_LINK_ASKED": "Se essa conta tiver um endereço de e-mail confirmado, um link de acesso está a caminho.",

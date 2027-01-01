@@ -33,6 +33,7 @@
   "MAIL_TLS": "De mailserver was niet bereikbaar via een beveiligde verbinding. Controleer de poort en de beveiliging.",
   "MAIL_REFUSED": "De mailserver weigerde het bericht. Controleer het afzenderadres.",
   "MAIL_CONNECT": "De mailserver was niet bereikbaar. Controleer de server en de poort.",
+  "MAIL_SERVICE": "De plug-in die e-mail verstuurt kon het bericht niet versturen. Controleer de instellingen, zoals de sleutel.",
   "EMAIL_CODE_INVALID": "Die code is niet juist of is verlopen.",
   "MAIL_SETTING_INVALID": "Controleer deze e-mailinstelling: {field}.",
   "SIGN_IN_LINK_ASKED": "Als dat account een bevestigd e-mailadres heeft, is er een inloglink onderweg.",

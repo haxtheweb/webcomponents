@@ -44,6 +44,8 @@
   "themesPanel": "Téamaí",
   "integrationsPanel": "Comhtháthuithe",
   "configurationPanel": "Cumraíocht",
+  "mailPanel": "Ríomhphost",
+  "schedulesPanel": "Poist sceidealta",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Díghlasáil gnéithe ceilte",
   "showTerribleThemes": "Taispeáin téamaí uafásacha",

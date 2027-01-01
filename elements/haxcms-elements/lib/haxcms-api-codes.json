@@ -1,6 +1,6 @@
 {
   "$comment": "Shared HAXcms API message codes. Both backends add `code` and `params` next to the English `message` they already send; front ends and the CLI translate by code using locales/haxcms-api.<lang>.json and fall back to the English message. Source of truth: @haxtheweb/haxcms-elements/lib/haxcms-api-codes.json. Each `match` is a regular expression for the whole message, case-insensitive; named groups become params. Entries are tried in order. Messages on successful (2xx) responses only get a code when the entry has kind \"info\".",
-  "version": 8,
+  "version": 9,
   "codes": [
     {
       "code": "AUTH_RATE_LIMITED",
@@ -195,6 +195,11 @@
       "code": "MAIL_CONNECT",
       "en": "The mail server could not be reached. Check the server and port.",
       "match": ["the mail server could not be reached"]
+    },
+    {
+      "code": "MAIL_SERVICE",
+      "en": "The plugin that sends email could not send it. Check its settings, such as its key.",
+      "match": ["the plugin that sends mail could not send it"]
     },
     {
       "code": "EMAIL_CODE_INVALID",

@@ -33,6 +33,7 @@
   "MAIL_TLS": "Il server di posta non è raggiungibile con una connessione sicura. Controlla la porta e la sicurezza.",
   "MAIL_REFUSED": "Il server di posta ha rifiutato il messaggio. Controlla l'indirizzo del mittente.",
   "MAIL_CONNECT": "Il server di posta non è raggiungibile. Controlla il server e la porta.",
+  "MAIL_SERVICE": "Il plugin che invia le email non è riuscito a inviarla. Controlla le sue impostazioni, ad esempio la chiave.",
   "EMAIL_CODE_INVALID": "Il codice non è corretto o è scaduto.",
   "MAIL_SETTING_INVALID": "Controlla questa impostazione email: {field}.",
   "SIGN_IN_LINK_ASKED": "Se l'account ha un indirizzo email confermato, un link di accesso è in arrivo.",

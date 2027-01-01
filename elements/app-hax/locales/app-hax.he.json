@@ -44,6 +44,8 @@
   "themesPanel": "ערכות נושא",
   "integrationsPanel": "שילובים",
   "configurationPanel": "תצורה",
+  "mailPanel": "דוא\"ל",
+  "schedulesPanel": "משימות מתוזמנות",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "פתיחת תכונות נסתרות",
   "showTerribleThemes": "הצגת ערכות נושא איומות",

@@ -44,6 +44,8 @@
   "themesPanel": "Themâu",
   "integrationsPanel": "Integreiddiadau",
   "configurationPanel": "Ffurfweddiad",
+  "mailPanel": "E-bost",
+  "schedulesPanel": "Tasgau wedi'u trefnu",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Datgloi nodweddion cudd",
   "showTerribleThemes": "Dangos themâu ofnadwy",

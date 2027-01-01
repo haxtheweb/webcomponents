@@ -44,6 +44,8 @@
   "themesPanel": "Tema",
   "integrationsPanel": "Integrasi",
   "configurationPanel": "Konfigurasi",
+  "mailPanel": "Email",
+  "schedulesPanel": "Tugas kajadwal",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Bukak fitur sing didhelikake",
   "showTerribleThemes": "Tampilake tema sing elek banget",

@@ -44,6 +44,8 @@
   "themesPanel": "Tema's",
   "integrationsPanel": "Yntegraasjes",
   "configurationPanel": "Konfiguraasje",
+  "mailPanel": "E-mail",
+  "schedulesPanel": "Plande taken",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Ferburgen funksjes ûntskoattelje",
   "showTerribleThemes": "Ferskriklike tema's toane",

@@ -44,6 +44,8 @@
   "themesPanel": "Teme",
   "integrationsPanel": "Integracije",
   "configurationPanel": "Konfiguracija",
+  "mailPanel": "E-pošta",
+  "schedulesPanel": "Zakazani poslovi",
   "customCodePanel": "JS/CSS",
   "unlockHiddenFeatures": "Otključaj skrivene funkcije",
   "showTerribleThemes": "Prikaži užasne teme",
