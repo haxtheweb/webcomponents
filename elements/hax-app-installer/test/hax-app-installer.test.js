@@ -1,4 +1,4 @@
-import { html, fixture, expect } from "@open-wc/testing";
+import { html, fixture, expect, waitUntil } from "@open-wc/testing";
 import {
   readPreference,
   clearPreference,
@@ -1835,5 +1835,53 @@ describe("HaxAppInstaller HAX UI, HAX TV and keyboard", () => {
     const card = element.shadowRoot.querySelector(".forever");
     expect(card).to.exist;
     expect(card.textContent).to.contain("Your HAX is yours, forever");
+  });
+});
+
+// one site at the address of HAXcms, or many (haxtheweb/issues#2910)
+describe("HaxAppInstaller how many sites", () => {
+  const realFetch = globalThis.fetch;
+  let sent;
+  let element;
+
+  beforeEach(async () => {
+    sent = [];
+    globalThis.fetch = (url, options) => {
+      if (options && options.body) {
+        sent.push(JSON.parse(options.body));
+      }
+      const data = { step: 3, language: "en", username: "admin", sites: "one" };
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: () => Promise.resolve(data),
+      });
+    };
+    element = await fixture(
+      html`<hax-app-installer api-endpoint="mock://test"></hax-app-installer>`,
+    );
+    await waitUntil(() => element._sites === "one", "the server's answer");
+    await element.updateComplete;
+  });
+
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+  });
+
+  it("shows what was picked before a reload", () => {
+    const field = element.shadowRoot.querySelector("#sites-input");
+    expect(field.value).to.equal("one");
+    expect(Object.keys(field.options)).to.deep.equal(["many", "one"]);
+    expect(field.getAttribute("aria-label")).to.equal(element.t.sitesLabel);
+  });
+
+  it("sends the choice with the install", async () => {
+    element._handleSitesChange({ target: { value: "many" } });
+    element._passwordInput = element._confirmPasswordInput = "Abcdefghij1!";
+    await element._handleStep3Submit();
+    expect(sent[sent.length - 1].sites).to.equal("many");
+    // the server's answer is what shows, and nothing else changes it
+    element._handleSitesChange({ target: { value: undefined } });
+    expect(element._sites).to.equal("one");
   });
 });
