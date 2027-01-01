@@ -57,5 +57,7 @@
   "hasChanges": "ten cambios",
   "off": "Desactivado",
   "on": "Activado",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Mostrar unha ligazón para iniciar sesión",
+  "loginLinkDescription": "Os visitantes ven unha pequena ligazón para iniciar sesión ao final de cada páxina. Unha copia estática do sitio nunca a mostra."
 }

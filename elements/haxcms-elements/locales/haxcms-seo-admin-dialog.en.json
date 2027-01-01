@@ -57,5 +57,7 @@
   "hasChanges": "has changes",
   "off": "Off",
   "on": "On",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Show a login link",
+  "loginLinkDescription": "Visitors see a small link to log in at the end of each page. A static copy of the site never shows it."
 }

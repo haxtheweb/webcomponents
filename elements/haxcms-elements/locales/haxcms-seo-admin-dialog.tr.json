@@ -57,5 +57,7 @@
   "hasChanges": "değişiklik var",
   "off": "Kapalı",
   "on": "Açık",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Giriş bağlantısı göster",
+  "loginLinkDescription": "Ziyaretçiler her sayfanın sonunda giriş yapmak için küçük bir bağlantı görür. Sitenin statik kopyası bunu hiç göstermez."
 }

@@ -57,5 +57,7 @@
   "hasChanges": "heeft wijzigingen",
   "off": "Uit",
   "on": "Aan",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Een inloglink tonen",
+  "loginLinkDescription": "Bezoekers zien onderaan elke pagina een kleine link om in te loggen. Een statische kopie van de site toont die nooit."
 }

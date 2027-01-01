@@ -22,6 +22,7 @@ import {
   hasAttribution,
   ATTRIBUTION_REGION,
 } from "@haxtheweb/haxcms-elements/lib/core/utils/site-lineage.js";
+import { footerDrawn, footerGone } from "../../core/utils/site-login-link.js";
 
 // the page's content (the theme's own light DOM, outside named slots)
 // steps back while a region is open, with the same look a theme gives its
@@ -76,6 +77,8 @@ function dimPageContent(on) {
  * lineage ends with its attribution notice (haxtheweb/issues#2743), after the records, unless
  * the page already has one (a static page has it stamped), so it is never
  * shown twice. It is built from the stored lineage, never edited here.
+ * A visitor's "Log in" link, on a site that shows one, comes last
+ * (haxtheweb/issues#2345, site-login-link.js).
  */
 class SiteRegion extends I18NMixin(LitElement) {
   static get tag() {
@@ -454,6 +457,7 @@ class SiteRegion extends I18NMixin(LitElement) {
   disconnectedCallback() {
     this.__disposer.forEach((dispose) => dispose());
     this.__disposer = [];
+    footerGone(this);
     super.disconnectedCallback();
   }
 
@@ -583,6 +587,7 @@ class SiteRegion extends I18NMixin(LitElement) {
         this.empty = stamped.length === 0;
         this._hydrateRegionContent(this);
         this._addAttribution(build);
+        footerDrawn(this);
         return;
       }
     }
@@ -607,6 +612,7 @@ class SiteRegion extends I18NMixin(LitElement) {
     });
     this.empty = this.children.length === 0;
     this._addAttribution(build);
+    footerDrawn(this);
     // <site-region> lives inside the host theme's shadow root, so content we
     // just inserted is never seen by wc-autoload's document-level
     // MutationObserver (it does not cross shadow boundaries) nor by its
@@ -634,6 +640,7 @@ class SiteRegion extends I18NMixin(LitElement) {
     const notice = attributionNotice(entries);
     if (notice) {
       this.appendChild(notice);
+      footerDrawn(this);
     }
   }
 

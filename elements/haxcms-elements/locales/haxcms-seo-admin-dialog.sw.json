@@ -57,5 +57,7 @@
   "hasChanges": "ina mabadiliko",
   "off": "Imezimwa",
   "on": "Imewashwa",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Onyesha kiungo cha kuingia",
+  "loginLinkDescription": "Wageni huona kiungo kidogo cha kuingia mwishoni mwa kila ukurasa. Nakala tuli ya tovuti haikionyeshi kamwe."
 }

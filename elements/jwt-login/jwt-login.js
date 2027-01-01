@@ -241,13 +241,19 @@ class JwtLogin extends LitElement {
     const element = meta.element || null;
     const proactive = meta.proactive || false;
     const redirect = meta.redirect || false;
+    // a name and password go in the body, never in an address: a GET would
+    // drop them, and both HAXcms backends only take a login as a POST
+    const method =
+      ctx === "login" && body && Object.keys(body).length > 0
+        ? "POST"
+        : this.method;
     let data = {
-      method: this.method,
+      method: method,
       headers: {
         "Content-Type": "application/json",
       },
     };
-    if (this.method != "GET") {
+    if (method != "GET") {
       data.body = JSON.stringify(body);
     }
     return fetch(url, data)

@@ -4811,6 +4811,13 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
             manifestSiteSettings ? manifestSiteSettings.private : undefined,
             false,
           );
+    // the "Log in" link is opt in (haxtheweb/issues#2345)
+    const loginLink = toBoolValue(
+      typeof detail.loginLink !== typeof undefined
+        ? detail.loginLink
+        : manifestSiteSettings?.loginLink,
+      false,
+    );
     const canonical =
       typeof detail.canonical !== typeof undefined
         ? toBoolValue(detail.canonical, true)
@@ -4871,6 +4878,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       lang,
       gaID,
       private: privateSite,
+      loginLink,
       canonical,
       pathauto,
       publishPagesOn,
@@ -4917,6 +4925,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           "manifest.metadata.site.settings.lang": lang,
           "manifest.metadata.site.settings.gaID": gaID,
           "manifest.metadata.site.settings.private": privateSite,
+          "manifest.metadata.site.settings.loginLink": loginLink,
           "manifest.metadata.site.settings.canonical": canonical,
           "manifest.metadata.site.settings.pathauto": pathauto,
           "manifest.metadata.site.settings.publishPagesOn": publishPagesOn,

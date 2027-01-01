@@ -57,5 +57,7 @@
   "hasChanges": "oʻzgarishlar bor",
   "off": "Oʻchiq",
   "on": "Yoqilgan",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Kirish havolasini ko'rsatish",
+  "loginLinkDescription": "Mehmonlar har bir sahifa oxirida kirish uchun kichik havolani ko'radi. Saytning statik nusxasi uni hech qachon ko'rsatmaydi."
 }

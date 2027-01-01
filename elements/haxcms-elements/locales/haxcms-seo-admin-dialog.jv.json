@@ -57,5 +57,7 @@
   "hasChanges": "ana owahan",
   "off": "Mati",
   "on": "Urip",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Tuduhake pranala mlebu",
+  "loginLinkDescription": "Pengunjung ndeleng pranala cilik kanggo mlebu ing pungkasan saben kaca. Salinan statis situs ora tau nuduhake."
 }

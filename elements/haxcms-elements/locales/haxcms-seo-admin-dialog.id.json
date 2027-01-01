@@ -57,5 +57,7 @@
   "hasChanges": "ada perubahan",
   "off": "Nonaktif",
   "on": "Aktif",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Tampilkan tautan masuk",
+  "loginLinkDescription": "Pengunjung melihat tautan kecil untuk masuk di akhir setiap halaman. Salinan statis situs tidak pernah menampilkannya."
 }

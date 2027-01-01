@@ -57,5 +57,7 @@
   "hasChanges": "변경 사항 있음",
   "off": "끄기",
   "on": "켜기",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "로그인 링크 표시",
+  "loginLinkDescription": "방문자에게 각 페이지 끝에 작은 로그인 링크가 보입니다. 사이트의 정적 사본에는 표시되지 않습니다."
 }

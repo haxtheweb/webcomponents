@@ -57,5 +57,7 @@
   "hasChanges": "sisältää muutoksia",
   "off": "Pois",
   "on": "Käytössä",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Näytä kirjautumislinkki",
+  "loginLinkDescription": "Kävijät näkevät pienen kirjautumislinkin jokaisen sivun lopussa. Sivuston staattinen kopio ei näytä sitä koskaan."
 }

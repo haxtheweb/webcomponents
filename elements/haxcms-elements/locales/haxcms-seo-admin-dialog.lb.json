@@ -57,5 +57,7 @@
   "hasChanges": "huet Ännerungen",
   "off": "Aus",
   "on": "Un",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "En Umeldlink weisen",
+  "loginLinkDescription": "Visiteure gesinn um Enn vun all Säit e klenge Link fir sech unzemellen. Eng statesch Kopie vum Site weist en ni."
 }

@@ -57,5 +57,7 @@
   "hasChanges": "có thay đổi",
   "off": "Tắt",
   "on": "Bật",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Hiện liên kết đăng nhập",
+  "loginLinkDescription": "Khách truy cập thấy một liên kết nhỏ để đăng nhập ở cuối mỗi trang. Bản sao tĩnh của trang web không bao giờ hiện liên kết này."
 }

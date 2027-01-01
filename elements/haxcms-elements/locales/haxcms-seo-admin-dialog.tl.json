@@ -57,5 +57,7 @@
   "hasChanges": "may mga pagbabago",
   "off": "Naka-off",
   "on": "Naka-on",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Magpakita ng link sa pag-log in",
+  "loginLinkDescription": "Nakikita ng mga bisita ang isang maliit na link para mag-log in sa dulo ng bawat pahina. Hindi ito kailanman ipinapakita ng static na kopya ng site."
 }

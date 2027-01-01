@@ -57,5 +57,7 @@
   "hasChanges": "ada perubahan",
   "off": "Mati",
   "on": "Hidup",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Tunjukkan pautan log masuk",
+  "loginLinkDescription": "Pelawat melihat pautan kecil untuk log masuk di hujung setiap halaman. Salinan statik laman tidak pernah menunjukkannya."
 }

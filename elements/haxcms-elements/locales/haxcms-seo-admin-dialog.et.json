@@ -57,5 +57,7 @@
   "hasChanges": "on muudatusi",
   "off": "Väljas",
   "on": "Sees",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Näita sisselogimislinki",
+  "loginLinkDescription": "Külastajad näevad iga lehe lõpus väikest sisselogimislinki. Saidi staatiline koopia ei näita seda kunagi."
 }

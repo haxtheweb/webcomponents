@@ -57,5 +57,7 @@
   "hasChanges": "ine shanduko",
   "off": "Zvakadzimwa",
   "on": "Zvakabatidzwa",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Ratidza chinongedzo chekupinda",
+  "loginLinkDescription": "Vashanyi vanoona chinongedzo chidiki chekupinda kumagumo epeji yega yega. Kopi yesaiti isingachinji haimboiratidze."
 }

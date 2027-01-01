@@ -57,5 +57,7 @@
   "hasChanges": "he panonitanga",
   "off": "Weto",
   "on": "Kā",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Whakaaturia he hononga takiuru",
+  "loginLinkDescription": "Ka kite ngā manuhiri i tētahi hononga iti hei takiuru i te mutunga o ia whārangi. Kāore te kape pateko o te pae e whakaatu."
 }

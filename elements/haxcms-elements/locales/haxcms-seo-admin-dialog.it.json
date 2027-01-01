@@ -57,5 +57,7 @@
   "hasChanges": "ha modifiche",
   "off": "Disattivato",
   "on": "Attivato",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Mostra un link di accesso",
+  "loginLinkDescription": "I visitatori vedono un piccolo link per accedere alla fine di ogni pagina. Una copia statica del sito non lo mostra mai."
 }

@@ -27,6 +27,7 @@ import {
   applySiteColorScheme,
 } from "./haxcms-site-store.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
+import { watchLoginLink } from "./utils/site-login-link.js";
 import {
   adoptHeldIframes,
   gateIframes,
@@ -1658,6 +1659,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     this.__activeItemId = null;
     this.__pendingPageLoad = false;
     this.windowControllers = new AbortController();
+    watchLoginLink();
     // page bodies fetched ahead of a visit (hover, focus, next/previous),
     // keyed by the exact URL loadPageData asks for
     this.__warmPages = new Map();

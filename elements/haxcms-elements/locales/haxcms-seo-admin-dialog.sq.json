@@ -57,5 +57,7 @@
   "hasChanges": "ka ndryshime",
   "off": "Joaktiv",
   "on": "Aktiv",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Shfaq një lidhje hyrjeje",
+  "loginLinkDescription": "Vizitorët shohin një lidhje të vogël për të hyrë në fund të çdo faqeje. Një kopje statike e sajtit nuk e shfaq kurrë."
 }

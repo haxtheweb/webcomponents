@@ -57,5 +57,7 @@
   "hasChanges": "hà cambiamenti",
   "off": "Disattivatu",
   "on": "Attivatu",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Mustrà un ligame di cunnessione",
+  "loginLinkDescription": "I visitatori vedenu un picculu ligame per cunnettesi à a fine di ogni pagina. Una copia statica di u situ ùn u mostra mai."
 }

@@ -57,5 +57,7 @@
   "hasChanges": "hat Änderungen",
   "off": "Aus",
   "on": "An",
-  "seo": "SEO"
+  "seo": "SEO",
+  "loginLink": "Anmeldelink anzeigen",
+  "loginLinkDescription": "Besucher sehen am Ende jeder Seite einen kleinen Link zum Anmelden. Eine statische Kopie der Website zeigt ihn nie."
 }
