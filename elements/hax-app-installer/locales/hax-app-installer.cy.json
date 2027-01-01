@@ -153,5 +153,8 @@
   "tipBooksTitle": "Mae llyfrau a dogfennau'n dod i mewn hefyd",
   "tipBooks": "Mae gwerslyfrau agored a storfeydd docs-as-code yn dod yn wefan HAX gyda'u hamlinelliad yn gyfan.",
   "tipPasswordTitle": "Dim ond unwaith y dangosir eich cyfrinair",
-  "tipPassword": "Mae'r cam olaf yn dangos eich manylion mewngofnodi newydd unwaith. Cadwch nhw mewn rheolwr cyfrineiriau cyn i chi ddechrau HAXcms."
+  "tipPassword": "Mae'r cam olaf yn dangos eich manylion mewngofnodi newydd unwaith. Cadwch nhw mewn rheolwr cyfrineiriau cyn i chi ddechrau HAXcms.",
+  "emailAddress": "Cyfeiriad e-bost",
+  "emailHelp": "Dewisol. Yna gall HAX anfon dolen mewngofnodi atoch os byddwch yn anghofio'ch cyfrinair. Byddwch yn ei gadarnhau ar ôl mewngofnodi.",
+  "emailInvalid": "Nid cyfeiriad e-bost yw hwnnw."
 }

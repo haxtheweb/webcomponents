@@ -30,5 +30,9 @@
   "stalePages": "{count} tudalen heb eu cadw ers {days} diwrnod",
   "stalePagesOne": "1 dudalen heb ei chadw ers {days} diwrnod",
   "brokenLinks": "Mae {count} dolen allanol wedi stopio gweithio",
-  "brokenLinksOne": "Mae 1 ddolen allanol wedi stopio gweithio"
+  "brokenLinksOne": "Mae 1 ddolen allanol wedi stopio gweithio",
+  "setUpEmail": "Gosodwch e-bost",
+  "confirmYourEmail": "Cadarnhewch eich cyfeiriad e-bost",
+  "addYourEmail": "Ychwanegwch eich cyfeiriad e-bost",
+  "yourEmailDescription": "Yna gall HAX anfon dolen mewngofnodi atoch os byddwch yn anghofio'ch cyfrinair."
 }

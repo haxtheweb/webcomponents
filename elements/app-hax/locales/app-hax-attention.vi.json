@@ -30,5 +30,9 @@
   "stalePages": "{count} trang chưa được lưu trong {days} ngày",
   "stalePagesOne": "1 trang chưa được lưu trong {days} ngày",
   "brokenLinks": "{count} liên kết ngoài đã ngừng hoạt động",
-  "brokenLinksOne": "1 liên kết ngoài đã ngừng hoạt động"
+  "brokenLinksOne": "1 liên kết ngoài đã ngừng hoạt động",
+  "setUpEmail": "Thiết lập email",
+  "confirmYourEmail": "Xác nhận địa chỉ email của bạn",
+  "addYourEmail": "Thêm địa chỉ email của bạn",
+  "yourEmailDescription": "Khi đó HAX có thể gửi cho bạn liên kết đăng nhập nếu bạn quên mật khẩu."
 }

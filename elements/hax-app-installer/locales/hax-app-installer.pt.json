@@ -153,5 +153,8 @@
   "tipBooksTitle": "Livros e documentações também entram",
   "tipBooks": "Livros didáticos abertos e repositórios de docs-as-code viram um site HAX com o roteiro intacto.",
   "tipPasswordTitle": "Sua senha aparece uma vez",
-  "tipPassword": "O último passo mostra seu novo login uma única vez. Guarde-o em um gerenciador de senhas antes de iniciar o HAXcms."
+  "tipPassword": "O último passo mostra seu novo login uma única vez. Guarde-o em um gerenciador de senhas antes de iniciar o HAXcms.",
+  "emailAddress": "Endereço de e-mail",
+  "emailHelp": "Opcional. Assim o HAX pode enviar um link para entrar se você esquecer a senha. Você o confirma depois de entrar.",
+  "emailInvalid": "Isso não é um endereço de e-mail."
 }

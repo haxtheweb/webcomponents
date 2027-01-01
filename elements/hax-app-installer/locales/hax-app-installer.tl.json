@@ -153,5 +153,8 @@
   "tipBooksTitle": "Pumapasok din ang mga libro at docs",
   "tipBooks": "Ang mga open textbook at docs-as-code na repo ay nagiging HAX site nang buo ang outline.",
   "tipPasswordTitle": "Isang beses lang ipapakita ang iyong password",
-  "tipPassword": "Ipinapakita ng huling hakbang ang iyong bagong login nang isang beses. Itago ito sa password manager bago mo simulan ang HAXcms."
+  "tipPassword": "Ipinapakita ng huling hakbang ang iyong bagong login nang isang beses. Itago ito sa password manager bago mo simulan ang HAXcms.",
+  "emailAddress": "Email address",
+  "emailHelp": "Opsyonal. Maaari ka nang padalhan ng HAX ng link sa pag-sign in kung makalimutan mo ang iyong password. Kukumpirmahin mo ito pagkatapos mong mag-sign in.",
+  "emailInvalid": "Hindi iyon email address."
 }

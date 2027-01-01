@@ -31,5 +31,9 @@
   "stalePages": "{count} pages not saved in {days} days",
   "stalePagesOne": "1 page not saved in {days} days",
   "brokenLinks": "{count} outside links stopped working",
-  "brokenLinksOne": "1 outside link stopped working"
+  "brokenLinksOne": "1 outside link stopped working",
+  "setUpEmail": "Set up email",
+  "confirmYourEmail": "Confirm your email address",
+  "addYourEmail": "Add your email address",
+  "yourEmailDescription": "HAX can then send you a sign-in link if you forget your password."
 }

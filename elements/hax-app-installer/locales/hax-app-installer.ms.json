@@ -153,5 +153,8 @@
   "tipBooksTitle": "Buku dan dokumen juga boleh dimasukkan",
   "tipBooks": "Buku teks terbuka dan repo docs-as-code menjadi laman HAX dengan rangkanya kekal utuh.",
   "tipPasswordTitle": "Kata laluan anda dipaparkan sekali sahaja",
-  "tipPassword": "Langkah terakhir menunjukkan log masuk baharu anda sekali sahaja. Simpan dalam pengurus kata laluan sebelum anda memulakan HAXcms."
+  "tipPassword": "Langkah terakhir menunjukkan log masuk baharu anda sekali sahaja. Simpan dalam pengurus kata laluan sebelum anda memulakan HAXcms.",
+  "emailAddress": "Alamat e-mel",
+  "emailHelp": "Pilihan. HAX kemudian boleh menghantar pautan log masuk kepada anda jika anda terlupa kata laluan. Anda mengesahkannya selepas log masuk.",
+  "emailInvalid": "Itu bukan alamat e-mel."
 }

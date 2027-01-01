@@ -153,5 +153,8 @@
   "tipBooksTitle": "Vijnë edhe librat dhe dokumentet",
   "tipBooks": "Tekstet e hapura dhe repot docs-as-code bëhen sajt HAX me strukturën e tyre të paprekur.",
   "tipPasswordTitle": "Fjalëkalimi yt shfaqet një herë",
-  "tipPassword": "Hapi i fundit e shfaq hyrjen tënde të re vetëm një herë. Ruaje në një menaxher fjalëkalimesh para se të nisësh HAXcms."
+  "tipPassword": "Hapi i fundit e shfaq hyrjen tënde të re vetëm një herë. Ruaje në një menaxher fjalëkalimesh para se të nisësh HAXcms.",
+  "emailAddress": "Adresa e emailit",
+  "emailHelp": "Opsionale. Atëherë HAX mund t'ju dërgojë një lidhje hyrjeje nëse harroni fjalëkalimin. E konfirmoni pasi të hyni.",
+  "emailInvalid": "Kjo nuk është adresë emaili."
 }

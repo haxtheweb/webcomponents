@@ -153,5 +153,8 @@
   "tipBooksTitle": "Sách và tài liệu cũng vào được",
   "tipBooks": "Sách giáo khoa mở và kho tài liệu dạng mã trở thành trang HAX với dàn ý được giữ nguyên.",
   "tipPasswordTitle": "Mật khẩu của bạn chỉ hiện một lần",
-  "tipPassword": "Bước cuối hiển thị thông tin đăng nhập mới của bạn một lần duy nhất. Hãy lưu nó vào trình quản lý mật khẩu trước khi khởi động HAXcms."
+  "tipPassword": "Bước cuối hiển thị thông tin đăng nhập mới của bạn một lần duy nhất. Hãy lưu nó vào trình quản lý mật khẩu trước khi khởi động HAXcms.",
+  "emailAddress": "Địa chỉ email",
+  "emailHelp": "Không bắt buộc. Khi đó HAX có thể gửi cho bạn liên kết đăng nhập nếu bạn quên mật khẩu. Bạn xác nhận sau khi đăng nhập.",
+  "emailInvalid": "Đó không phải là địa chỉ email."
 }

@@ -153,5 +153,8 @@
   "tipBooksTitle": "Ka uru mai hoki ngā pukapuka me ngā tuhinga",
   "tipBooks": "Ka huri ngā pukapuka ako tuwhera me ngā pūtahi docs-as-code hei pae HAX, ā, ka mau tonu tō rātou hanganga.",
   "tipPasswordTitle": "Kotahi noa te whakaaturanga o tō kupuhipa",
-  "tipPassword": "Ka whakaatu te hipanga whakamutunga i tō takiuru hou kotahi noa te wā. Tiakina ki tētahi kaiwhakahaere kupuhipa i mua i tō tīmata i a HAXcms."
+  "tipPassword": "Ka whakaatu te hipanga whakamutunga i tō takiuru hou kotahi noa te wā. Tiakina ki tētahi kaiwhakahaere kupuhipa i mua i tō tīmata i a HAXcms.",
+  "emailAddress": "Wāhitau īmēra",
+  "emailHelp": "He kōwhiringa. Kātahi ka taea e HAX te tuku hononga takiuru ki a koe mēnā ka wareware tō kupuhipa. Ka whakaūngia e koe i muri i te takiuru.",
+  "emailInvalid": "Ehara tēnā i te wāhitau īmēra."
 }

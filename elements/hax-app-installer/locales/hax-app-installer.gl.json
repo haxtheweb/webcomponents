@@ -153,5 +153,8 @@
   "tipBooksTitle": "Tamén entran libros e documentación",
   "tipBooks": "Os libros de texto abertos e os repositorios docs-as-code convértense nun sitio HAX co esquema intacto.",
   "tipPasswordTitle": "O teu contrasinal móstrase unha vez",
-  "tipPassword": "O último paso mostra o teu novo acceso unha soa vez. Gárdao nun xestor de contrasinais antes de iniciar HAXcms."
+  "tipPassword": "O último paso mostra o teu novo acceso unha soa vez. Gárdao nun xestor de contrasinais antes de iniciar HAXcms.",
+  "emailAddress": "Enderezo de correo",
+  "emailHelp": "Opcional. Así HAX pode enviarche unha ligazón para entrar se esqueces o contrasinal. Confírmalo despois de entrar.",
+  "emailInvalid": "Iso non é un enderezo de correo."
 }

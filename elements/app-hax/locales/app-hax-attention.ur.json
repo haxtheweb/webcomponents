@@ -30,5 +30,9 @@
   "stalePages": "{days} دنوں سے محفوظ نہ ہونے والے صفحات: {count}",
   "stalePagesOne": "1 صفحہ {days} دنوں سے محفوظ نہیں ہوا",
   "brokenLinks": "کام کرنا بند کر دینے والے بیرونی لنکس: {count}",
-  "brokenLinksOne": "1 بیرونی لنک نے کام کرنا بند کر دیا"
+  "brokenLinksOne": "1 بیرونی لنک نے کام کرنا بند کر دیا",
+  "setUpEmail": "ای میل سیٹ اپ کریں",
+  "confirmYourEmail": "اپنے ای میل پتے کی تصدیق کریں",
+  "addYourEmail": "اپنا ای میل پتہ شامل کریں",
+  "yourEmailDescription": "پھر اگر آپ پاس ورڈ بھول جائیں تو HAX آپ کو سائن اِن لنک بھیج سکتا ہے۔"
 }

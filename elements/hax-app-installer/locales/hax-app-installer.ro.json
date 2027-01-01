@@ -153,5 +153,8 @@
   "tipBooksTitle": "Intră și cărți și documentații",
   "tipBooks": "Manualele deschise și depozitele docs-as-code devin un site HAX cu structura intactă.",
   "tipPasswordTitle": "Parola apare o singură dată",
-  "tipPassword": "Ultimul pas vă arată noile date de conectare o singură dată. Păstrați-le într-un manager de parole înainte de a porni HAXcms."
+  "tipPassword": "Ultimul pas vă arată noile date de conectare o singură dată. Păstrați-le într-un manager de parole înainte de a porni HAXcms.",
+  "emailAddress": "Adresă de e-mail",
+  "emailHelp": "Opțional. Astfel HAX îți poate trimite un link de conectare dacă uiți parola. O confirmi după ce te conectezi.",
+  "emailInvalid": "Aceasta nu este o adresă de e-mail."
 }

@@ -30,5 +30,9 @@
   "stalePages": "{count} Seiten seit {days} Tagen nicht gespeichert",
   "stalePagesOne": "1 Seite seit {days} Tagen nicht gespeichert",
   "brokenLinks": "{count} externe Links funktionieren nicht mehr",
-  "brokenLinksOne": "1 externer Link funktioniert nicht mehr"
+  "brokenLinksOne": "1 externer Link funktioniert nicht mehr",
+  "setUpEmail": "E-Mail einrichten",
+  "confirmYourEmail": "E-Mail-Adresse bestätigen",
+  "addYourEmail": "E-Mail-Adresse hinzufügen",
+  "yourEmailDescription": "Dann kann HAX Ihnen einen Anmeldelink schicken, wenn Sie Ihr Passwort vergessen."
 }

@@ -30,5 +30,9 @@
   "stalePages": "{count} sider er ikke lagret på {days} dager",
   "stalePagesOne": "1 side er ikke lagret på {days} dager",
   "brokenLinks": "{count} eksterne lenker har sluttet å virke",
-  "brokenLinksOne": "1 ekstern lenke har sluttet å virke"
+  "brokenLinksOne": "1 ekstern lenke har sluttet å virke",
+  "setUpEmail": "Sett opp e-post",
+  "confirmYourEmail": "Bekreft e-postadressen din",
+  "addYourEmail": "Legg til e-postadressen din",
+  "yourEmailDescription": "Da kan HAX sende deg en innloggingslenke hvis du glemmer passordet."
 }

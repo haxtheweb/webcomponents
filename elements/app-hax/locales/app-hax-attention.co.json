@@ -30,5 +30,9 @@
   "stalePages": "{count} pagine micca arregistrate dapoi {days} ghjorni",
   "stalePagesOne": "1 pagina micca arregistrata dapoi {days} ghjorni",
   "brokenLinks": "{count} ligami esterni ùn funzionanu più",
-  "brokenLinksOne": "1 ligame esternu ùn funziona più"
+  "brokenLinksOne": "1 ligame esternu ùn funziona più",
+  "setUpEmail": "Cunfigurate a posta elettronica",
+  "confirmYourEmail": "Cunfirmate u vostru indirizzu elettronicu",
+  "addYourEmail": "Aghjunghjite u vostru indirizzu elettronicu",
+  "yourEmailDescription": "Cusì HAX vi pò mandà un ligame di cunnessione s'è vo vi scurdate di a parolla d'intesa."
 }

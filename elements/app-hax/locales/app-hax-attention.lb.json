@@ -30,5 +30,9 @@
   "stalePages": "{count} Säite säit {days} Deeg net gespäichert",
   "stalePagesOne": "1 Säit säit {days} Deeg net gespäichert",
   "brokenLinks": "{count} extern Linke funktionéieren net méi",
-  "brokenLinksOne": "1 externe Link funktionéiert net méi"
+  "brokenLinksOne": "1 externe Link funktionéiert net méi",
+  "setUpEmail": "Riicht E-Mail an",
+  "confirmYourEmail": "Bestätegt Är E-Mail-Adress",
+  "addYourEmail": "Setzt Är E-Mail-Adress derbäi",
+  "yourEmailDescription": "Da kann HAX Iech en Umeldlink schécken, wann Dir Äert Passwuert vergiesst."
 }

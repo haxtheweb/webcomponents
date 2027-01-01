@@ -153,5 +153,8 @@
   "tipBooksTitle": "Pridejo tudi knjige in dokumentacija",
   "tipBooks": "Odprti učbeniki in repozitoriji docs-as-code postanejo spletišče HAX z ohranjenim orisom.",
   "tipPasswordTitle": "Geslo se prikaže samo enkrat",
-  "tipPassword": "Zadnji korak enkrat prikaže vaše nove prijavne podatke. Shranite jih v upravitelja gesel, preden zaženete HAXcms."
+  "tipPassword": "Zadnji korak enkrat prikaže vaše nove prijavne podatke. Shranite jih v upravitelja gesel, preden zaženete HAXcms.",
+  "emailAddress": "E-poštni naslov",
+  "emailHelp": "Neobvezno. HAX vam lahko nato pošlje povezavo za prijavo, če pozabite geslo. Potrdite ga po prijavi.",
+  "emailInvalid": "To ni e-poštni naslov."
 }

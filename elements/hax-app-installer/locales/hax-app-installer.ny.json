@@ -153,5 +153,8 @@
   "tipBooksTitle": "Mabuku ndi zolemba zimalowanso",
   "tipBooks": "Mabuku otseguka ndi malo osungira a docs-as-code amakhala tsamba la HAX ndi ndondomeko yawo yosasinthika.",
   "tipPasswordTitle": "Mawu anu achinsinsi amawonetsedwa kamodzi",
-  "tipPassword": "Sitepe yomaliza imawonetsa zolowera zanu zatsopano kamodzi kokha. Zisungeni mu chosungira mawu achinsinsi musanayambitse HAXcms."
+  "tipPassword": "Sitepe yomaliza imawonetsa zolowera zanu zatsopano kamodzi kokha. Zisungeni mu chosungira mawu achinsinsi musanayambitse HAXcms.",
+  "emailAddress": "Adilesi ya imelo",
+  "emailHelp": "Zosankha. Kenako HAX ingakutumizireni ulalo wolowera mukaiwala mawu achinsinsi. Mudzaitsimikizira mukalowa.",
+  "emailInvalid": "Imeneyo si adilesi ya imelo."
 }

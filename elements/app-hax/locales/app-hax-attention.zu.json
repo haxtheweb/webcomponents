@@ -30,5 +30,9 @@
   "stalePages": "Amakhasi angu-{count} awalondoloziwe ezinsukwini ezingu-{days}",
   "stalePagesOne": "Ikhasi eli-1 alilondoloziwe ezinsukwini ezingu-{days}",
   "brokenLinks": "Izixhumanisi zangaphandle ezingu-{count} ziyekile ukusebenza",
-  "brokenLinksOne": "Isixhumanisi sangaphandle esi-1 siyekile ukusebenza"
+  "brokenLinksOne": "Isixhumanisi sangaphandle esi-1 siyekile ukusebenza",
+  "setUpEmail": "Setha i-imeyili",
+  "confirmYourEmail": "Qinisekisa ikheli lakho le-imeyili",
+  "addYourEmail": "Engeza ikheli lakho le-imeyili",
+  "yourEmailDescription": "Bese i-HAX ingakuthumelela isixhumanisi sokungena uma ukhohlwa iphasiwedi yakho."
 }

@@ -153,5 +153,8 @@
   "tipBooksTitle": "Boeke en dokumente kom ook in",
   "tipBooks": "Oop handboeke en docs-as-code-bewaarplekke word 'n HAX-webwerf met hul raamwerk ongeskonde.",
   "tipPasswordTitle": "Jou wagwoord wys een keer",
-  "tipPassword": "Die laaste stap wys jou nuwe aanmelding een keer. Hou dit in 'n wagwoordbestuurder voordat jy HAXcms begin."
+  "tipPassword": "Die laaste stap wys jou nuwe aanmelding een keer. Hou dit in 'n wagwoordbestuurder voordat jy HAXcms begin.",
+  "emailAddress": "E-posadres",
+  "emailHelp": "Opsioneel. HAX kan dan vir jou 'n aanmeldskakel stuur as jy jou wagwoord vergeet. Jy bevestig dit nadat jy aangemeld het.",
+  "emailInvalid": "Dit is nie 'n e-posadres nie."
 }

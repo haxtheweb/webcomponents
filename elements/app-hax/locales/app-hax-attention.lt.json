@@ -30,5 +30,9 @@
   "stalePages": "Neišsaugotų puslapių (dienų: {days}): {count}",
   "stalePagesOne": "1 puslapis neišsaugotas (dienų: {days})",
   "brokenLinks": "Nustojusių veikti išorinių nuorodų: {count}",
-  "brokenLinksOne": "Nustojo veikti 1 išorinė nuoroda"
+  "brokenLinksOne": "Nustojo veikti 1 išorinė nuoroda",
+  "setUpEmail": "Nustatykite el. paštą",
+  "confirmYourEmail": "Patvirtinkite savo el. pašto adresą",
+  "addYourEmail": "Pridėkite savo el. pašto adresą",
+  "yourEmailDescription": "Tada HAX galės atsiųsti prisijungimo nuorodą, jei pamiršite slaptažodį."
 }

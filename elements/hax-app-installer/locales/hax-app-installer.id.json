@@ -153,5 +153,8 @@
   "tipBooksTitle": "Buku dan dokumen juga bisa masuk",
   "tipBooks": "Buku teks terbuka dan repositori docs-as-code menjadi situs HAX dengan kerangka tetap utuh.",
   "tipPasswordTitle": "Kata sandi Anda ditampilkan sekali",
-  "tipPassword": "Langkah terakhir menampilkan login baru Anda satu kali. Simpan di pengelola kata sandi sebelum Anda memulai HAXcms."
+  "tipPassword": "Langkah terakhir menampilkan login baru Anda satu kali. Simpan di pengelola kata sandi sebelum Anda memulai HAXcms.",
+  "emailAddress": "Alamat email",
+  "emailHelp": "Opsional. HAX lalu dapat mengirimi Anda tautan masuk jika Anda lupa kata sandi. Anda mengonfirmasinya setelah masuk.",
+  "emailInvalid": "Itu bukan alamat email."
 }

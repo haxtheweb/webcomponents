@@ -111,6 +111,11 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       releaseWelcome: "Welcome to HAX {version}",
       releaseWelcomeNoVersion: "Welcome to HAX",
       releaseWelcomeDescription: "See what's new in this release",
+      setUpEmail: "Set up email",
+      confirmYourEmail: "Confirm your email address",
+      addYourEmail: "Add your email address",
+      yourEmailDescription:
+        "HAX can then send you a sign-in link if you forget your password.",
       tipOfTheDay: "Tip of the day",
       dismiss: "Dismiss {title}",
       snooze: "Hide {title} for a week",

@@ -30,5 +30,9 @@
   "stalePages": "{count} דפים לא נשמרו {days} ימים",
   "stalePagesOne": "דף אחד לא נשמר {days} ימים",
   "brokenLinks": "{count} קישורים חיצוניים הפסיקו לעבוד",
-  "brokenLinksOne": "קישור חיצוני אחד הפסיק לעבוד"
+  "brokenLinksOne": "קישור חיצוני אחד הפסיק לעבוד",
+  "setUpEmail": "הגדרת דוא\"ל",
+  "confirmYourEmail": "אימות כתובת הדוא\"ל שלך",
+  "addYourEmail": "הוספת כתובת הדוא\"ל שלך",
+  "yourEmailDescription": "כך HAX יוכל לשלוח לך קישור כניסה אם הסיסמה נשכחה."
 }

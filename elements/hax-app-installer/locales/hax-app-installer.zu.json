@@ -153,5 +153,8 @@
   "tipBooksTitle": "Nezincwadi nemibhalo nakho kuyangena",
   "tipBooks": "Izincwadi zokufunda ezivulekile nama-repo e-docs-as-code aba yisayithi ye-HAX uhlaka lwazo lungaphazamiseki.",
   "tipPasswordTitle": "Iphasiwedi yakho iboniswa kanye",
-  "tipPassword": "Isinyathelo sokugcina sibonisa ukungena kwakho okusha kanye kuphela. Kugcine kumphathi wamaphasiwedi ngaphambi kokuqala i-HAXcms."
+  "tipPassword": "Isinyathelo sokugcina sibonisa ukungena kwakho okusha kanye kuphela. Kugcine kumphathi wamaphasiwedi ngaphambi kokuqala i-HAXcms.",
+  "emailAddress": "Ikheli le-imeyili",
+  "emailHelp": "Akuphoqelekile. Bese i-HAX ingakuthumelela isixhumanisi sokungena uma ukhohlwa iphasiwedi yakho. Uyiqinisekisa ngemva kokungena.",
+  "emailInvalid": "Lelo akulona ikheli le-imeyili."
 }

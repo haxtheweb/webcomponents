@@ -30,5 +30,9 @@
   "stalePages": "{count} panqakuna {days} p'unchawpi mana waqaychasqachu",
   "stalePagesOne": "1 panqa {days} p'unchawpi mana waqaychasqachu",
   "brokenLinks": "{count} hawa t'inkikuna manañam llamk'anchu",
-  "brokenLinksOne": "1 hawa t'inki manañam llamk'anchu"
+  "brokenLinksOne": "1 hawa t'inki manañam llamk'anchu",
+  "setUpEmail": "Correota allichay",
+  "confirmYourEmail": "Correo direccionniykita takyachiy",
+  "addYourEmail": "Correo direccionniykita yapay",
+  "yourEmailDescription": "Chaymanta yaykuna simita qunqaptiyki HAX yaykuna t'inkita apachisunkiman."
 }

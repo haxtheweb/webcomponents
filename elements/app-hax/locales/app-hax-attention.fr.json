@@ -30,5 +30,9 @@
   "stalePages": "{count} pages non enregistrées depuis {days} jours",
   "stalePagesOne": "1 page non enregistrée depuis {days} jours",
   "brokenLinks": "{count} liens externes ne fonctionnent plus",
-  "brokenLinksOne": "1 lien externe ne fonctionne plus"
+  "brokenLinksOne": "1 lien externe ne fonctionne plus",
+  "setUpEmail": "Configurez l'e-mail",
+  "confirmYourEmail": "Confirmez votre adresse e-mail",
+  "addYourEmail": "Ajoutez votre adresse e-mail",
+  "yourEmailDescription": "HAX pourra alors vous envoyer un lien de connexion si vous oubliez votre mot de passe."
 }

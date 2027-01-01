@@ -153,5 +153,8 @@
   "tipBooksTitle": "També hi entren llibres i documentació",
   "tipBooks": "Els llibres de text oberts i els repositoris de documentació com a codi es converteixen en un lloc HAX amb l'estructura intacta.",
   "tipPasswordTitle": "La contrasenya es mostra una sola vegada",
-  "tipPassword": "L'últim pas mostra les teves noves dades d'accés una sola vegada. Desa-les en un gestor de contrasenyes abans d'iniciar HAXcms."
+  "tipPassword": "L'últim pas mostra les teves noves dades d'accés una sola vegada. Desa-les en un gestor de contrasenyes abans d'iniciar HAXcms.",
+  "emailAddress": "Adreça electrònica",
+  "emailHelp": "Opcional. Així HAX us pot enviar un enllaç per entrar si oblideu la contrasenya. La confirmeu després d'iniciar la sessió.",
+  "emailInvalid": "Això no és una adreça electrònica."
 }

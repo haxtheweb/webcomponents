@@ -153,5 +153,8 @@
   "tipBooksTitle": "Bøkur og skjøl koma eisini inn",
   "tipBooks": "Opnar lærubøkur og docs-as-code-goymslur verða ein HAX-síða við yvirlitinum óskaddum.",
   "tipPasswordTitle": "Loyniorðið hjá tær verður víst eina ferð",
-  "tipPassword": "Seinasta stigið vísir nýggju innritanina hjá tær eina einastu ferð. Goym hana í einum loyniorðsstjóra, áðrenn tú byrjar HAXcms."
+  "tipPassword": "Seinasta stigið vísir nýggju innritanina hjá tær eina einastu ferð. Goym hana í einum loyniorðsstjóra, áðrenn tú byrjar HAXcms.",
+  "emailAddress": "Teldupostadressa",
+  "emailHelp": "Valfrítt. So kann HAX senda tær eitt innritanarleinki, um tú gloymir loyniorðið. Tú váttar hana, tá tú hevur ritað inn.",
+  "emailInvalid": "Hatta er ikki ein teldupostadressa."
 }

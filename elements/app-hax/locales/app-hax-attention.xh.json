@@ -30,5 +30,9 @@
   "stalePages": "Amaphepha angu-{count} akagcinwanga kwiintsuku ezingu-{days}",
   "stalePagesOne": "Iphepha eli-1 alikagcinwa kwiintsuku ezingu-{days}",
   "brokenLinks": "Amakhonkco angaphandle angu-{count} ayekile ukusebenza",
-  "brokenLinksOne": "Ikhonkco langaphandle eli-1 liyekile ukusebenza"
+  "brokenLinksOne": "Ikhonkco langaphandle eli-1 liyekile ukusebenza",
+  "setUpEmail": "Cwangcisa i-imeyile",
+  "confirmYourEmail": "Qinisekisa idilesi yakho ye-imeyile",
+  "addYourEmail": "Yongeza idilesi yakho ye-imeyile",
+  "yourEmailDescription": "Emva koko i-HAX ingakuthumelela ikhonkco lokungena ukuba uyalibala iphasiwedi yakho."
 }

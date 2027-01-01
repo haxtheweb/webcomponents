@@ -153,5 +153,8 @@
   "tipBooksTitle": "Akwụkwọ na akwụkwọ ntụziaka na-abatakwa",
   "tipBooks": "Akwụkwọ ọgụgụ mepere emepe na ebe nchekwa docs-as-code na-aghọ saịtị HAX nwere usoro ha n'ụzọ zuru oke.",
   "tipPasswordTitle": "Okwuntughe gị na-egosi otu ugboro",
-  "tipPassword": "Nzọụkwụ ikpeazụ na-egosi nbanye ọhụrụ gị otu ugboro. Debe ya n'ihe njikwa okwuntughe tupu ịmalite HAXcms."
+  "tipPassword": "Nzọụkwụ ikpeazụ na-egosi nbanye ọhụrụ gị otu ugboro. Debe ya n'ihe njikwa okwuntughe tupu ịmalite HAXcms.",
+  "emailAddress": "Adreesị email",
+  "emailHelp": "Nhọrọ. Mgbe ahụ HAX nwere ike izitere gị njikọ nbanye ma ọ bụrụ na i chefuo okwuntughe gị. Ị ga-akwado ya mgbe i banyechara.",
+  "emailInvalid": "Nke ahụ abụghị adreesị email."
 }

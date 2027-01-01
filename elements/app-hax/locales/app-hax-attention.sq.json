@@ -30,5 +30,9 @@
   "stalePages": "{count} faqe të paruajtura për {days} ditë",
   "stalePagesOne": "1 faqe e paruajtur për {days} ditë",
   "brokenLinks": "{count} lidhje të jashtme nuk punojnë më",
-  "brokenLinksOne": "1 lidhje e jashtme nuk punon më"
+  "brokenLinksOne": "1 lidhje e jashtme nuk punon më",
+  "setUpEmail": "Konfiguroni emailin",
+  "confirmYourEmail": "Konfirmoni adresën tuaj të emailit",
+  "addYourEmail": "Shtoni adresën tuaj të emailit",
+  "yourEmailDescription": "Atëherë HAX mund t'ju dërgojë një lidhje hyrjeje nëse harroni fjalëkalimin."
 }

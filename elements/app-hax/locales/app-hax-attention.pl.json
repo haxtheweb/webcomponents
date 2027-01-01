@@ -30,5 +30,9 @@
   "stalePages": "Strony niezapisywane od {days} dni: {count}",
   "stalePagesOne": "1 strona niezapisywana od {days} dni",
   "brokenLinks": "Niedziałające linki zewnętrzne: {count}",
-  "brokenLinksOne": "1 link zewnętrzny przestał działać"
+  "brokenLinksOne": "1 link zewnętrzny przestał działać",
+  "setUpEmail": "Skonfiguruj e-mail",
+  "confirmYourEmail": "Potwierdź swój adres e-mail",
+  "addYourEmail": "Dodaj swój adres e-mail",
+  "yourEmailDescription": "HAX może wtedy wysłać Ci link do logowania, gdy zapomnisz hasła."
 }

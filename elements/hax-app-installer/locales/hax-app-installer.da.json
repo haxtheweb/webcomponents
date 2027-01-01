@@ -153,5 +153,8 @@
   "tipBooksTitle": "Bøger og dokumentation kan også komme ind",
   "tipBooks": "Åbne lærebøger og docs-as-code-repos bliver til et HAX-websted med dispositionen intakt.",
   "tipPasswordTitle": "Din adgangskode vises én gang",
-  "tipPassword": "Det sidste trin viser dit nye login én gang. Gem det i en adgangskodeadministrator, før du starter HAXcms."
+  "tipPassword": "Det sidste trin viser dit nye login én gang. Gem det i en adgangskodeadministrator, før du starter HAXcms.",
+  "emailAddress": "E-mailadresse",
+  "emailHelp": "Valgfrit. Så kan HAX sende dig et login-link, hvis du glemmer din adgangskode. Du bekræfter den, når du har logget ind.",
+  "emailInvalid": "Det er ikke en e-mailadresse."
 }

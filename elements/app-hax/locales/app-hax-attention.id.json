@@ -30,5 +30,9 @@
   "stalePages": "{count} halaman tidak disimpan selama {days} hari",
   "stalePagesOne": "1 halaman tidak disimpan selama {days} hari",
   "brokenLinks": "{count} tautan luar berhenti berfungsi",
-  "brokenLinksOne": "1 tautan luar berhenti berfungsi"
+  "brokenLinksOne": "1 tautan luar berhenti berfungsi",
+  "setUpEmail": "Siapkan email",
+  "confirmYourEmail": "Konfirmasi alamat email Anda",
+  "addYourEmail": "Tambahkan alamat email Anda",
+  "yourEmailDescription": "HAX lalu dapat mengirimi Anda tautan masuk jika Anda lupa kata sandi."
 }

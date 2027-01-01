@@ -153,5 +153,8 @@
   "tipBooksTitle": "Könyvek és dokumentációk is jöhetnek",
   "tipBooks": "A nyílt tankönyvekből és a docs-as-code tárolókból HAX webhely lesz, a szerkezetük megmarad.",
   "tipPasswordTitle": "A jelszava egyszer jelenik meg",
-  "tipPassword": "Az utolsó lépés egyszer mutatja meg az új bejelentkezési adatait. Mentse el egy jelszókezelőbe, mielőtt elindítja a HAXcms-et."
+  "tipPassword": "Az utolsó lépés egyszer mutatja meg az új bejelentkezési adatait. Mentse el egy jelszókezelőbe, mielőtt elindítja a HAXcms-et.",
+  "emailAddress": "E-mail-cím",
+  "emailHelp": "Nem kötelező. Így a HAX bejelentkezési hivatkozást küldhet, ha elfelejti a jelszavát. Bejelentkezés után erősíti meg.",
+  "emailInvalid": "Ez nem e-mail-cím."
 }

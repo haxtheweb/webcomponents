@@ -153,5 +153,8 @@
   "tipBooksTitle": "Vitabu na nyaraka pia zinaingia",
   "tipBooks": "Vitabu huria vya kiada na hazina za docs-as-code zinakuwa tovuti ya HAX huku muundo wake ukibaki kamili.",
   "tipPasswordTitle": "Nenosiri lako linaonyeshwa mara moja",
-  "tipPassword": "Hatua ya mwisho inaonyesha taarifa zako mpya za kuingia mara moja. Zihifadhi kwenye kidhibiti cha manenosiri kabla ya kuanzisha HAXcms."
+  "tipPassword": "Hatua ya mwisho inaonyesha taarifa zako mpya za kuingia mara moja. Zihifadhi kwenye kidhibiti cha manenosiri kabla ya kuanzisha HAXcms.",
+  "emailAddress": "Anwani ya barua pepe",
+  "emailHelp": "Hiari. Kisha HAX inaweza kukutumia kiungo cha kuingia ukisahau nenosiri lako. Utaithibitisha baada ya kuingia.",
+  "emailInvalid": "Hiyo si anwani ya barua pepe."
 }

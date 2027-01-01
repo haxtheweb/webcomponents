@@ -30,5 +30,9 @@
   "stalePages": "{count} bladsye is in {days} dae nie gestoor nie",
   "stalePagesOne": "1 bladsy is in {days} dae nie gestoor nie",
   "brokenLinks": "{count} eksterne skakels werk nie meer nie",
-  "brokenLinksOne": "1 eksterne skakel werk nie meer nie"
+  "brokenLinksOne": "1 eksterne skakel werk nie meer nie",
+  "setUpEmail": "Stel e-pos op",
+  "confirmYourEmail": "Bevestig jou e-posadres",
+  "addYourEmail": "Voeg jou e-posadres by",
+  "yourEmailDescription": "HAX kan dan vir jou 'n aanmeldskakel stuur as jy jou wagwoord vergeet."
 }

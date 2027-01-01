@@ -30,5 +30,9 @@
   "stalePages": "Masamba {count} sanasungidwe m'masiku {days}",
   "stalePagesOne": "Tsamba 1 silinasungidwe m'masiku {days}",
   "brokenLinks": "Maulalo akunja {count} asiya kugwira ntchito",
-  "brokenLinksOne": "Ulalo wakunja 1 wasiya kugwira ntchito"
+  "brokenLinksOne": "Ulalo wakunja 1 wasiya kugwira ntchito",
+  "setUpEmail": "Konzani imelo",
+  "confirmYourEmail": "Tsimikizirani adilesi yanu ya imelo",
+  "addYourEmail": "Onjezani adilesi yanu ya imelo",
+  "yourEmailDescription": "Kenako HAX ingakutumizireni ulalo wolowera mukaiwala mawu achinsinsi."
 }

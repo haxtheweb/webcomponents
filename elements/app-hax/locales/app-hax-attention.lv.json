@@ -30,5 +30,9 @@
   "stalePages": "Lapas, kas nav saglabātas (dienas: {days}): {count}",
   "stalePagesOne": "1 lapa nav saglabāta (dienas: {days})",
   "brokenLinks": "Ārējās saites, kas pārstājušas darboties: {count}",
-  "brokenLinksOne": "1 ārējā saite pārstāja darboties"
+  "brokenLinksOne": "1 ārējā saite pārstāja darboties",
+  "setUpEmail": "Iestatiet e-pastu",
+  "confirmYourEmail": "Apstipriniet savu e-pasta adresi",
+  "addYourEmail": "Pievienojiet savu e-pasta adresi",
+  "yourEmailDescription": "Tad HAX var atsūtīt pierakstīšanās saiti, ja aizmirstat paroli."
 }

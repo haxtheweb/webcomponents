@@ -37,6 +37,14 @@ const SEVERITY_RANK = { error: 0, warning: 1, info: 2 };
 const PROGRAMS = {
   whatsNew: (app) => app.openWhatsNew && app.openWhatsNew(),
   tips: (app, args) => app.openTips && app.openTips(args && args.uuid),
+  // System Settings asks about unsaved changes before it makes way
+  mySettings: (app, args) => {
+    const open = () => app.openMySettings && app.openMySettings(args.view);
+    return app._systemSettingsGuard ? app._systemSettingsGuard(open) : open();
+  },
+  systemSettings: (app, args) =>
+    app.openSystemSettings &&
+    app.openSystemSettings(false, { panel: args.panel, historyMode: "push" }),
 };
 
 function api() {

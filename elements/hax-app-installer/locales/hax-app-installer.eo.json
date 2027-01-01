@@ -153,5 +153,8 @@
   "tipBooksTitle": "Ankaŭ libroj kaj dokumentaro venas",
   "tipBooks": "Malfermaj lernolibroj kaj deponejoj de dokumentaro-kiel-kodo fariĝas HAX-retejo kun sia skizo netuŝita.",
   "tipPasswordTitle": "Via pasvorto montriĝas unufoje",
-  "tipPassword": "La lasta paŝo montras vian novan ensaluton unu fojon. Konservu ĝin en pasvortadministrilo antaŭ ol lanĉi HAXcms."
+  "tipPassword": "La lasta paŝo montras vian novan ensaluton unu fojon. Konservu ĝin en pasvortadministrilo antaŭ ol lanĉi HAXcms.",
+  "emailAddress": "Retpoŝtadreso",
+  "emailHelp": "Nedeviga. Tiam HAX povas sendi al vi ensalutan ligilon, se vi forgesas vian pasvorton. Vi konfirmas ĝin post ensaluto.",
+  "emailInvalid": "Tio ne estas retpoŝtadreso."
 }

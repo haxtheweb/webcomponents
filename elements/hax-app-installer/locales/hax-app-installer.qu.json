@@ -153,5 +153,8 @@
   "tipBooksTitle": "Librokunapas qillqakunapas hamunmi",
   "tipBooks": "Kichasqa yachay librokuna, docs-as-code repositoriokunapas HAX kitiman tikrakunku siq'inkuna hunt'alla.",
   "tipPasswordTitle": "Pakasqa siminiyki huk kutillam rikhurin",
-  "tipPassword": "Qhipa thatkiqa musuq yaykuyniykita huk kutillam rikuchin. HAXcms qallarichinaykipaq ñawpaqta pakasqa simi kamachiqpi waqaychay."
+  "tipPassword": "Qhipa thatkiqa musuq yaykuyniykita huk kutillam rikuchin. HAXcms qallarichinaykipaq ñawpaqta pakasqa simi kamachiqpi waqaychay.",
+  "emailAddress": "Correo direccion",
+  "emailHelp": "Munaspalla. Chaymanta yaykuna simita qunqaptiyki HAX yaykuna t'inkita apachisunkiman. Yaykuspa takyachinki.",
+  "emailInvalid": "Chayqa manam correo direccionchu."
 }

@@ -196,6 +196,32 @@ describe("haxcms-sign-in-settings", () => {
     expect(el.shadowRoot.textContent).to.not.contain("links go to");
   });
 
+  it("suggests the address given while installing, and tells the bell once confirmed", async () => {
+    const account = backend({
+      accountEmail: async () => ({
+        status: 200,
+        data: {
+          email: "",
+          pending: "",
+          suggested: "me@x.test",
+          mailReady: true,
+        },
+      }),
+    });
+    const el = await make(account);
+    let told = 0;
+    const listen = () => told++;
+    globalThis.addEventListener("app-hax-notifications-refresh", listen);
+    expect(el._newEmail).to.equal("me@x.test");
+    expect(account.asked).to.deep.equal([]);
+    await el._sendCode(new Event("submit"));
+    expect(account.asked[0]).to.deep.equal(["setEmail", "me@x.test"]);
+    await el._confirmEmail(new Event("submit"));
+    globalThis.removeEventListener("app-hax-notifications-refresh", listen);
+    expect(told).to.equal(2);
+    expect(el._newEmail).to.equal("");
+  });
+
   it("says where email is set up, and leaves it out on an older backend", async () => {
     const el = await make(
       backend({

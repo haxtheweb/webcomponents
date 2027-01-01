@@ -153,5 +153,8 @@
   "tipBooksTitle": "Buugaagta iyo dukumentiyadana way soo galaan",
   "tipBooks": "Buugaag furan iyo repo-yada docs-as-code waxay noqdaan goob HAX ah oo qorshahoodu dhammaystiran yahay.",
   "tipPasswordTitle": "Furahaaga sirta ah hal mar ayuu muuqdaa",
-  "tipPassword": "Tallaabada ugu dambeysa waxay hal mar muujinaysaa galitaankaaga cusub. Ku kaydi maareeye furayaal sir ah ka hor intaadan bilaabin HAXcms."
+  "tipPassword": "Tallaabada ugu dambeysa waxay hal mar muujinaysaa galitaankaaga cusub. Ku kaydi maareeye furayaal sir ah ka hor intaadan bilaabin HAXcms.",
+  "emailAddress": "Cinwaanka iimaylka",
+  "emailHelp": "Ikhtiyaari. Markaas HAX wuxuu kuu soo diri karaa xiriirka gelitaanka haddii aad illowdo furaha sirta ah. Waxaad xaqiijinaysaa markaad gasho ka dib.",
+  "emailInvalid": "Taasi maaha cinwaan iimayl."
 }

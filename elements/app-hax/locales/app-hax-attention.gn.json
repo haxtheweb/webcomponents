@@ -30,5 +30,9 @@
   "stalePages": "{count} kuatiarogue noñeñongatúi {days} árape",
   "stalePagesOne": "1 kuatiarogue noñeñongatúi {days} árape",
   "brokenLinks": "{count} joaju okapegua ndoikovéima",
-  "brokenLinksOne": "1 joaju okapegua ndoikovéima"
+  "brokenLinksOne": "1 joaju okapegua ndoikovéima",
+  "setUpEmail": "Embosako'i ñanduti veve",
+  "confirmYourEmail": "Emoañete ne ñanduti veve kundaharape",
+  "addYourEmail": "Embojuaju ne ñanduti veve kundaharape",
+  "yourEmailDescription": "Upéicharõ HAX ikatu omondo ndéve joaju jeikerã nderesaráirõ ne ñe'ẽñemígui."
 }

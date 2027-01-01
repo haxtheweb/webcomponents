@@ -30,5 +30,9 @@
   "stalePages": "{count} pàgines sense desar des de fa {days} dies",
   "stalePagesOne": "1 pàgina sense desar des de fa {days} dies",
   "brokenLinks": "{count} enllaços externs han deixat de funcionar",
-  "brokenLinksOne": "1 enllaç extern ha deixat de funcionar"
+  "brokenLinksOne": "1 enllaç extern ha deixat de funcionar",
+  "setUpEmail": "Configureu el correu",
+  "confirmYourEmail": "Confirmeu la vostra adreça electrònica",
+  "addYourEmail": "Afegiu la vostra adreça electrònica",
+  "yourEmailDescription": "Així HAX us pot enviar un enllaç per entrar si oblideu la contrasenya."
 }

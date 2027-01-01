@@ -30,5 +30,9 @@
   "stalePages": "A kò fi ojú-ìwé {count} pamọ́ láàárín ọjọ́ {days}",
   "stalePagesOne": "A kò fi ojú-ìwé 1 pamọ́ láàárín ọjọ́ {days}",
   "brokenLinks": "Ìjápọ̀ òde {count} ti dẹ́kun iṣẹ́",
-  "brokenLinksOne": "Ìjápọ̀ òde 1 ti dẹ́kun iṣẹ́"
+  "brokenLinksOne": "Ìjápọ̀ òde 1 ti dẹ́kun iṣẹ́",
+  "setUpEmail": "Ṣètò ímeèlì",
+  "confirmYourEmail": "Jẹ́rìísí àdírẹ́sì ímeèlì rẹ",
+  "addYourEmail": "Fi àdírẹ́sì ímeèlì rẹ kún un",
+  "yourEmailDescription": "Nígbà náà HAX lè fi ìjápọ̀ ìwọlé ránṣẹ́ sí ọ bí o bá gbàgbé ọ̀rọ̀ aṣínà rẹ."
 }

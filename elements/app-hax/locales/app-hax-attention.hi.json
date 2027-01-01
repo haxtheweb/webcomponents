@@ -30,5 +30,9 @@
   "stalePages": "{count} पेज {days} दिनों से सहेजे नहीं गए",
   "stalePagesOne": "1 पेज {days} दिनों से सहेजा नहीं गया",
   "brokenLinks": "{count} बाहरी लिंक काम करना बंद कर चुके हैं",
-  "brokenLinksOne": "1 बाहरी लिंक काम करना बंद कर चुका है"
+  "brokenLinksOne": "1 बाहरी लिंक काम करना बंद कर चुका है",
+  "setUpEmail": "ईमेल सेट अप करें",
+  "confirmYourEmail": "अपने ईमेल पते की पुष्टि करें",
+  "addYourEmail": "अपना ईमेल पता जोड़ें",
+  "yourEmailDescription": "तब पासवर्ड भूलने पर HAX आपको साइन-इन लिंक भेज सकता है।"
 }

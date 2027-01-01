@@ -153,5 +153,8 @@
   "tipBooksTitle": "Boeken en dokumintaasje kinne ek",
   "tipBooks": "Iepen learboeken en docs-as-code-repo's wurde in HAX-side mei harren oersjoch yntakt.",
   "tipPasswordTitle": "Jo wachtwurd wurdt ien kear toand",
-  "tipPassword": "De lêste stap lit jo nije oanmeldgegevens ien kear sjen. Bewarje se yn in wachtwurdbehearder foardat jo HAXcms starte."
+  "tipPassword": "De lêste stap lit jo nije oanmeldgegevens ien kear sjen. Bewarje se yn in wachtwurdbehearder foardat jo HAXcms starte.",
+  "emailAddress": "E-mailadres",
+  "emailHelp": "Opsjoneel. Dan kin HAX jo in oanmeldkeppeling stjoere as jo jo wachtwurd ferjitte. Jo befêstigje it nei it oanmelden.",
+  "emailInvalid": "Dat is gjin e-mailadres."
 }

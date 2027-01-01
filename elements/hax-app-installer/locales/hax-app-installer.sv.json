@@ -153,5 +153,8 @@
   "tipBooksTitle": "Böcker och dokumentation kommer också in",
   "tipBooks": "Öppna läroböcker och docs-as-code-repon blir en HAX-webbplats med strukturen intakt.",
   "tipPasswordTitle": "Ditt lösenord visas en gång",
-  "tipPassword": "Det sista steget visar din nya inloggning en gång. Spara den i en lösenordshanterare innan du startar HAXcms."
+  "tipPassword": "Det sista steget visar din nya inloggning en gång. Spara den i en lösenordshanterare innan du startar HAXcms.",
+  "emailAddress": "E-postadress",
+  "emailHelp": "Valfritt. Då kan HAX skicka en inloggningslänk till dig om du glömmer lösenordet. Du bekräftar den när du har loggat in.",
+  "emailInvalid": "Det är inte en e-postadress."
 }

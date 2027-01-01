@@ -30,5 +30,9 @@
   "stalePages": "Shafuka {count} ba a ajiye su ba cikin kwanaki {days}",
   "stalePagesOne": "Shafi 1 ba a ajiye shi ba cikin kwanaki {days}",
   "brokenLinks": "Hanyoyin haɗi na waje {count} sun daina aiki",
-  "brokenLinksOne": "Hanyar haɗi ta waje 1 ta daina aiki"
+  "brokenLinksOne": "Hanyar haɗi ta waje 1 ta daina aiki",
+  "setUpEmail": "Saita imel",
+  "confirmYourEmail": "Tabbatar da adireshin imel ɗinku",
+  "addYourEmail": "Ƙara adireshin imel ɗinku",
+  "yourEmailDescription": "Sannan HAX zai iya aika muku hanyar shiga idan kun manta kalmar sirri."
 }

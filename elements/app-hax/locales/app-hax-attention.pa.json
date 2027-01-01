@@ -30,5 +30,9 @@
   "stalePages": "{count} ਪੰਨੇ {days} ਦਿਨਾਂ ਤੋਂ ਸੰਭਾਲੇ ਨਹੀਂ ਗਏ",
   "stalePagesOne": "1 ਪੰਨਾ {days} ਦਿਨਾਂ ਤੋਂ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ",
   "brokenLinks": "{count} ਬਾਹਰੀ ਲਿੰਕ ਕੰਮ ਕਰਨੇ ਬੰਦ ਹੋ ਗਏ",
-  "brokenLinksOne": "1 ਬਾਹਰੀ ਲਿੰਕ ਕੰਮ ਕਰਨਾ ਬੰਦ ਹੋ ਗਿਆ"
+  "brokenLinksOne": "1 ਬਾਹਰੀ ਲਿੰਕ ਕੰਮ ਕਰਨਾ ਬੰਦ ਹੋ ਗਿਆ",
+  "setUpEmail": "ਈਮੇਲ ਸੈੱਟ ਕਰੋ",
+  "confirmYourEmail": "ਆਪਣੇ ਈਮੇਲ ਪਤੇ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+  "addYourEmail": "ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਜੋੜੋ",
+  "yourEmailDescription": "ਫਿਰ ਪਾਸਵਰਡ ਭੁੱਲ ਜਾਣ 'ਤੇ HAX ਤੁਹਾਨੂੰ ਸਾਈਨ-ਇਨ ਲਿੰਕ ਭੇਜ ਸਕਦਾ ਹੈ।"
 }

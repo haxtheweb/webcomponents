@@ -30,5 +30,9 @@
   "stalePages": "Echekwabeghị ibe {count} n'ime ụbọchị {days}",
   "stalePagesOne": "Echekwabeghị ibe 1 n'ime ụbọchị {days}",
   "brokenLinks": "Njikọ n'èzí {count} akwụsịla ịrụ ọrụ",
-  "brokenLinksOne": "Njikọ n'èzí 1 akwụsịla ịrụ ọrụ"
+  "brokenLinksOne": "Njikọ n'èzí 1 akwụsịla ịrụ ọrụ",
+  "setUpEmail": "Hazie email",
+  "confirmYourEmail": "Kwado adreesị email gị",
+  "addYourEmail": "Tinye adreesị email gị",
+  "yourEmailDescription": "Mgbe ahụ HAX nwere ike izitere gị njikọ nbanye ma ọ bụrụ na i chefuo okwuntughe gị."
 }

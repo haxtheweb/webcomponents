@@ -153,5 +153,8 @@
   "tipBooksTitle": "Ka raamatud ja dokumentatsioon tulevad kaasa",
   "tipBooks": "Avatud õpikutest ja dokumentatsioon-koodina hoidlatest saab HAX-i sait, mille liigendus jääb puutumata.",
   "tipPasswordTitle": "Sinu parooli näidatakse üks kord",
-  "tipPassword": "Viimane samm näitab sinu uusi sisselogimisandmeid ainult ühe korra. Salvesta need paroolihaldurisse enne HAXcms-i käivitamist."
+  "tipPassword": "Viimane samm näitab sinu uusi sisselogimisandmeid ainult ühe korra. Salvesta need paroolihaldurisse enne HAXcms-i käivitamist.",
+  "emailAddress": "E-posti aadress",
+  "emailHelp": "Valikuline. Siis saab HAX saata teile sisselogimislingi, kui unustate parooli. Kinnitate selle pärast sisselogimist.",
+  "emailInvalid": "See pole e-posti aadress."
 }

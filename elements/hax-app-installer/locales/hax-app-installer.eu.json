@@ -153,5 +153,8 @@
   "tipBooksTitle": "Liburuak eta dokumentuak ere sartzen dira",
   "tipBooks": "Testuliburu irekiak eta docs-as-code biltegiak HAX gune bihurtzen dira, eskema osorik mantenduta.",
   "tipPasswordTitle": "Zure pasahitza behin bakarrik erakusten da",
-  "tipPassword": "Azken urratsak zure saio-datu berriak behin bakarrik erakusten ditu. Gorde itzazu pasahitz-kudeatzaile batean HAXcms abiarazi aurretik."
+  "tipPassword": "Azken urratsak zure saio-datu berriak behin bakarrik erakusten ditu. Gorde itzazu pasahitz-kudeatzaile batean HAXcms abiarazi aurretik.",
+  "emailAddress": "Helbide elektronikoa",
+  "emailHelp": "Aukerakoa. Orduan HAXek sartzeko esteka bat bidal diezazuke pasahitza ahazten baduzu. Saioa hasi ondoren berretsiko duzu.",
+  "emailInvalid": "Hori ez da helbide elektroniko bat."
 }

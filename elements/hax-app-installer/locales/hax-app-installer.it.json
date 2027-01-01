@@ -153,5 +153,8 @@
   "tipBooksTitle": "Anche libri e documentazione",
   "tipBooks": "Libri di testo aperti e repository docs-as-code diventano un sito HAX con la struttura intatta.",
   "tipPasswordTitle": "La tua password viene mostrata una sola volta",
-  "tipPassword": "L'ultimo passaggio mostra i tuoi nuovi dati di accesso una sola volta. Salvali in un gestore di password prima di avviare HAXcms."
+  "tipPassword": "L'ultimo passaggio mostra i tuoi nuovi dati di accesso una sola volta. Salvali in un gestore di password prima di avviare HAXcms.",
+  "emailAddress": "Indirizzo email",
+  "emailHelp": "Facoltativo. Così HAX può inviarti un link di accesso se dimentichi la password. Lo confermi dopo aver effettuato l'accesso.",
+  "emailInvalid": "Questo non è un indirizzo email."
 }

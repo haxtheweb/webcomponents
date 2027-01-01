@@ -30,5 +30,9 @@
   "stalePages": "{count} ገጾች ለ{days} ቀናት አልተቀመጡም",
   "stalePagesOne": "1 ገጽ ለ{days} ቀናት አልተቀመጠም",
   "brokenLinks": "{count} ውጫዊ አገናኞች መሥራት አቁመዋል",
-  "brokenLinksOne": "1 ውጫዊ አገናኝ መሥራት አቁሟል"
+  "brokenLinksOne": "1 ውጫዊ አገናኝ መሥራት አቁሟል",
+  "setUpEmail": "ኢሜይል ያዋቅሩ",
+  "confirmYourEmail": "የኢሜይል አድራሻዎን ያረጋግጡ",
+  "addYourEmail": "የኢሜይል አድራሻዎን ያክሉ",
+  "yourEmailDescription": "ከዚያ የይለፍ ቃልዎን ከረሱ HAX የመግቢያ አገናኝ ሊልክልዎ ይችላል።"
 }

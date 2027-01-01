@@ -30,5 +30,9 @@
   "stalePages": "{count} siden al {days} dagen net bewarre",
   "stalePagesOne": "1 side al {days} dagen net bewarre",
   "brokenLinks": "{count} eksterne keppelings wurkje net mear",
-  "brokenLinksOne": "1 eksterne keppeling wurket net mear"
+  "brokenLinksOne": "1 eksterne keppeling wurket net mear",
+  "setUpEmail": "Stel e-mail yn",
+  "confirmYourEmail": "Befêstigje jo e-mailadres",
+  "addYourEmail": "Foegje jo e-mailadres ta",
+  "yourEmailDescription": "Dan kin HAX jo in oanmeldkeppeling stjoere as jo jo wachtwurd ferjitte."
 }

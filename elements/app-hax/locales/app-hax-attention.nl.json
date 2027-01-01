@@ -30,5 +30,9 @@
   "stalePages": "{count} pagina's al {days} dagen niet opgeslagen",
   "stalePagesOne": "1 pagina al {days} dagen niet opgeslagen",
   "brokenLinks": "{count} externe links werken niet meer",
-  "brokenLinksOne": "1 externe link werkt niet meer"
+  "brokenLinksOne": "1 externe link werkt niet meer",
+  "setUpEmail": "Stel e-mail in",
+  "confirmYourEmail": "Bevestig je e-mailadres",
+  "addYourEmail": "Voeg je e-mailadres toe",
+  "yourEmailDescription": "HAX kan je dan een inloglink sturen als je je wachtwoord vergeet."
 }

@@ -30,5 +30,9 @@
   "stalePages": "Mapeji {count} haana kuchengetwa mumazuva {days}",
   "stalePagesOne": "Peji 1 harina kuchengetwa mumazuva {days}",
   "brokenLinks": "Zvinongedzo zvekunze {count} zvakamira kushanda",
-  "brokenLinksOne": "Chinongedzo chekunze 1 chakamira kushanda"
+  "brokenLinksOne": "Chinongedzo chekunze 1 chakamira kushanda",
+  "setUpEmail": "Gadzira email",
+  "confirmYourEmail": "Simbisa kero yako yeemail",
+  "addYourEmail": "Wedzera kero yako yeemail",
+  "yourEmailDescription": "Ipapo HAX inogona kukutumira chinongedzo chekupinda kana wakanganwa pasiwedhi."
 }

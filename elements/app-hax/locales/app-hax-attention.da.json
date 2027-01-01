@@ -30,5 +30,9 @@
   "stalePages": "{count} sider ikke gemt i {days} dage",
   "stalePagesOne": "1 side ikke gemt i {days} dage",
   "brokenLinks": "{count} eksterne links er holdt op med at virke",
-  "brokenLinksOne": "1 eksternt link er holdt op med at virke"
+  "brokenLinksOne": "1 eksternt link er holdt op med at virke",
+  "setUpEmail": "Sæt e-mail op",
+  "confirmYourEmail": "Bekræft din e-mailadresse",
+  "addYourEmail": "Tilføj din e-mailadresse",
+  "yourEmailDescription": "Så kan HAX sende dig et login-link, hvis du glemmer din adgangskode."
 }

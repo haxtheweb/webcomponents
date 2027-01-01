@@ -30,5 +30,9 @@
   "stalePages": "ʻAʻole i mālama ʻia nā ʻaoʻao {count} i loko o {days} lā",
   "stalePagesOne": "ʻAʻole i mālama ʻia 1 ʻaoʻao i loko o {days} lā",
   "brokenLinks": "Ua pau ka hana ʻana o nā loulou o waho he {count}",
-  "brokenLinksOne": "Ua pau ka hana ʻana o 1 loulou o waho"
+  "brokenLinksOne": "Ua pau ka hana ʻana o 1 loulou o waho",
+  "setUpEmail": "Hoʻonohonoho i ka leka uila",
+  "confirmYourEmail": "E hōʻoia i kāu helu wahi leka uila",
+  "addYourEmail": "E hoʻohui i kāu helu wahi leka uila",
+  "yourEmailDescription": "A laila hiki iā HAX ke hoʻouna iā ʻoe i ka loulou ʻeʻe inā poina kāu ʻōlelo huna."
 }

@@ -30,5 +30,9 @@
   "stalePages": "Fuulonni {count} guyyoota {days} keessatti hin olkaa'amne",
   "stalePagesOne": "Fuulli 1 guyyoota {days} keessatti hin olkaa'amne",
   "brokenLinks": "Geessituuwwan alaa {count} hojjechuu dhaabaniiru",
-  "brokenLinksOne": "Geessituun alaa 1 hojjechuu dhaabeera"
+  "brokenLinksOne": "Geessituun alaa 1 hojjechuu dhaabeera",
+  "setUpEmail": "Imeelii qindeessaa",
+  "confirmYourEmail": "Teessoo imeelii keessan mirkaneessaa",
+  "addYourEmail": "Teessoo imeelii keessan dabalaa",
+  "yourEmailDescription": "Sana booda yoo jecha icciitii dagattan HAX geessituu seensaa isiniif erguu danda'a."
 }

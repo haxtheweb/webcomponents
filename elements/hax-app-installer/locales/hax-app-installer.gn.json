@@ -153,5 +153,8 @@
   "tipBooksTitle": "Kuatiañe'ẽ ha documento oike avei",
   "tipBooks": "Kuatiañe'ẽ ijurujáva ha docs-as-code ñongatuha oiko peteĩ tenda HAX-pe iapopyrã oĩporãme.",
   "tipPasswordTitle": "Ne ñe'ẽñemi ojehechauka peteĩ jey",
-  "tipPassword": "Jehasa paha ohechauka ne jeike pyahu peteĩ jey añoite. Eñongatu peteĩ ñe'ẽñemi ñangarekohápe eñepyrũ mboyve HAXcms."
+  "tipPassword": "Jehasa paha ohechauka ne jeike pyahu peteĩ jey añoite. Eñongatu peteĩ ñe'ẽñemi ñangarekohápe eñepyrũ mboyve HAXcms.",
+  "emailAddress": "Ñanduti veve kundaharape",
+  "emailHelp": "Ndaha'éi tekotevẽtéva. Upéicharõ HAX ikatu omondo ndéve joaju jeikerã nderesaráirõ ne ñe'ẽñemígui. Emoañetéta reike rire.",
+  "emailInvalid": "Upéva ndaha'éi ñanduti veve kundaharape."
 }

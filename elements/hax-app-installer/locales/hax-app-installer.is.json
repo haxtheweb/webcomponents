@@ -153,5 +153,8 @@
   "tipBooksTitle": "Bækur og skjölun koma líka inn",
   "tipBooks": "Opnar kennslubækur og docs-as-code-geymslur verða að HAX-vef með efnisskipan óbreytta.",
   "tipPasswordTitle": "Lykilorðið þitt birtist einu sinni",
-  "tipPassword": "Síðasta skrefið sýnir nýju innskráninguna þína einu sinni. Geymdu hana í lykilorðastjóra áður en þú ræsir HAXcms."
+  "tipPassword": "Síðasta skrefið sýnir nýju innskráninguna þína einu sinni. Geymdu hana í lykilorðastjóra áður en þú ræsir HAXcms.",
+  "emailAddress": "Netfang",
+  "emailHelp": "Valfrjálst. Þá getur HAX sent þér innskráningartengil ef þú gleymir lykilorðinu. Þú staðfestir það eftir innskráningu.",
+  "emailInvalid": "Þetta er ekki netfang."
 }

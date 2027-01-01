@@ -153,5 +153,8 @@
   "tipBooksTitle": "Kitaplar ve belgeler de gelir",
   "tipBooks": "Açık ders kitapları ve kod olarak belge depoları, ana hatları korunarak bir HAX sitesine dönüşür.",
   "tipPasswordTitle": "Parolanız bir kez gösterilir",
-  "tipPassword": "Son adım yeni giriş bilgilerinizi bir kez gösterir. HAXcms'i başlatmadan önce bir parola yöneticisine kaydedin."
+  "tipPassword": "Son adım yeni giriş bilgilerinizi bir kez gösterir. HAXcms'i başlatmadan önce bir parola yöneticisine kaydedin.",
+  "emailAddress": "E-posta adresi",
+  "emailHelp": "İsteğe bağlı. Böylece parolanızı unutursanız HAX size giriş bağlantısı gönderebilir. Giriş yaptıktan sonra onaylarsınız.",
+  "emailInvalid": "Bu bir e-posta adresi değil."
 }
