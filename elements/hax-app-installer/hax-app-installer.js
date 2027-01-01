@@ -18,6 +18,7 @@ import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 // the shared, searchable language list (reads the canonical language registry)
 import "@haxtheweb/haxcms-elements/lib/core/haxcms-language-picker.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import {
   retroKitKey,
   retroKitInField,
@@ -112,6 +113,7 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
     this._celebrate = false;
     this._confirmPasswordInput = "";
     this._emailInput = "";
+    this._sites = "many";
     this._emailWrong = false;
     this._passwordMismatch = false;
     this._serverErrors = [];
@@ -156,6 +158,11 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
       configureSystem: "Configure system",
       configureSystemDescription:
         "Set up your administrator account for the new HAX site.",
+      sitesLabel: "How many sites?",
+      sitesHelp:
+        "One site is at this address. Many sites are listed in a workbench.",
+      sitesOne: "One site",
+      sitesMany: "Many sites",
       adminUsername: "Admin username",
       adminPassword: "Admin password",
       passwordHelp:
@@ -1881,6 +1888,9 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
     if (typeof data.username === "string") {
       this._usernameInput = data.username;
     }
+    if (typeof data.sites === "string") {
+      this._sites = data.sites === "one" ? "one" : "many";
+    }
     this.stateData = data;
     if (this.step !== prevStep) {
       this.__focusHeading = true;
@@ -1972,6 +1982,7 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
       toStep: target,
       language: this.language,
       username: this._usernameInput,
+      sites: this._sites,
     });
   }
 
@@ -2068,6 +2079,7 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
       username: this._usernameInput,
       password: this._passwordInput,
       email: this._emailInput.trim(),
+      sites: this._sites,
     });
     this._tvDone();
     // The backend rejects a password that fails the minimum policy
@@ -2137,6 +2149,17 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
     const target = e.target;
     this._selectedLanguage = target.value;
     this.requestUpdate();
+  }
+
+  /**
+   * One site at the address of HAXcms, or many (haxtheweb/issues#2910).
+   * @param {Event} e - value-changed event from the field
+   */
+  _handleSitesChange(e) {
+    const value = e.target.value;
+    if (value === "one" || value === "many") {
+      this._sites = value;
+    }
   }
 
   /**
@@ -3313,6 +3336,27 @@ export class HaxAppInstaller extends I18NMixin(LitElement) {
             `
           : ""
       }
+      <div class="hax-ui-field-row">
+        <div class="hax-ui-field-label">
+          <!-- the field carries the same words as its name -->
+          <span class="name" aria-hidden="true">${this.t.sitesLabel}</span>
+          <p>${this.t.sitesHelp}</p>
+        </div>
+        <div class="hax-ui-field-control">
+          <simple-fields-field
+            id="sites-input"
+            class="hax-ui-simple-field"
+            type="select"
+            aria-label="${this.t.sitesLabel}"
+            .options="${{
+              many: this.t.sitesMany,
+              one: this.t.sitesOne,
+            }}"
+            .value="${this._sites}"
+            @value-changed="${this._handleSitesChange}"
+          ></simple-fields-field>
+        </div>
+      </div>
       <div class="hax-ui-field-row">
         <div class="hax-ui-field-label">
           <label for="username-input">${this.t.adminUsername}</label>

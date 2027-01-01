@@ -138,6 +138,20 @@ class Store {
           title: "home",
         },
       },
+      // the page a HAXcms with one site has for its System Settings
+      // (haxtheweb/issues#2910)
+      {
+        path: "system/workbench",
+        component: "fake",
+        name: "home",
+        label: "System Settings",
+        statement: "",
+        title: "System Settings",
+        tKeys: {
+          label: "systemSettings",
+          title: "systemSettings",
+        },
+      },
       {
         path: "search",
         component: "fake",

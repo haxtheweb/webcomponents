@@ -4103,6 +4103,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       previewDialogOpen: "Close the open dialog to preview the site",
       shortcutPreview: "Preview the site as a visitor sees it",
       siteDashboard: "My Workbench",
+      systemSettings: "System Settings",
       menuViewing: "Viewing",
       menuEditing: "Editing",
       cancel: "Cancel",
@@ -4175,6 +4176,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     };
     // falls back to this.t.siteDashboard in render so it can be translated
     this.backText = null;
+    // a HAXcms that holds one site has no list of sites to go back to: the
+    // same link opens its System Settings (haxtheweb/issues#2910)
+    this.oneSite = !!(
+      globalThis.appSettings && globalThis.appSettings.singleSite
+    );
     this.merlinPhoneOpen = false;
     this.painting = true;
     this.pageAllowed = false;
@@ -4791,8 +4797,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               @click="${this._sitesDashboardLinkClick}"
             >
               <app-hax-user-menu-button
-                icon="hax:workbench"
-                label="${this.backText || this.t.siteDashboard}"
+                icon="${
+                  this.oneSite ? "icons:settings-applications" : "hax:workbench"
+                }"
+                label="${this.backText || this._backLabel()}"
                 part="mysitesbtn"
               ></app-hax-user-menu-button>
             </a>
@@ -6074,9 +6082,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // back to My Workbench: the generic workbench icon, never the era one,
     // and through the same link as the user menu so leave checks still run
     SuperDaemonInstance.defineOption({
-      i18n: { context: this, title: "siteDashboard" },
-      title: this.t.siteDashboard,
-      icon: "hax:workbench",
+      i18n: {
+        context: this,
+        title: this.oneSite ? "systemSettings" : "siteDashboard",
+      },
+      title: this._backLabel(),
+      icon: this.oneSite ? "icons:settings-applications" : "hax:workbench",
       tags: ["CMS", "user", "workbench", "my sites", "sites", "home"],
       value: {
         target: this,
@@ -12447,6 +12458,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
   }
 
+  _backLabel() {
+    return this.oneSite ? this.t.systemSettings : this.t.siteDashboard;
+  }
   _sitesDashboardLinkClick(e) {
     if (this.__sitesLinkAllowed) {
       // the guard let the link through: it clicked when it was first pressed

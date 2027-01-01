@@ -44,6 +44,7 @@ import {
 } from "./lib/v2/app-hax-dashboard-programs.js";
 import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import { ResponsiveUtilityBehaviors } from "@haxtheweb/responsive-utility/lib/responsive-utility-behaviors.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import "./lib/v2/AppHaxRouter.js";
 import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-top-bar.js";
 import "./lib/v2/app-hax-use-case.js";
@@ -284,7 +285,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
    * site name, admin link or a Kit's create dialog opens that instead)
    */
   async _maybeShowGettingStarted() {
-    if (this.__gettingStartedChecked || !this.isConnected) {
+    if (this.__gettingStartedChecked || !this.isConnected || this.singleSite) {
       return;
     }
     this.__gettingStartedChecked = true;
@@ -1084,6 +1085,9 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     };
     this.isNewUser = null;
     this.basePath = "/";
+    // the address of the one site of a HAXcms that holds one: this page is
+    // then only where its System Settings are (haxtheweb/issues#2910)
+    this.singleSite = "";
     this.searchTerm = "";
     this.appMode = "";
     this.soundIcon = "";
@@ -1300,6 +1304,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       /** The sign-in dialog is open: everything behind it is inert. */
       signInOpen: { type: Boolean, attribute: false },
       basePath: { type: String, attribute: "base-path" },
+      singleSite: { type: String, attribute: "single-site" },
       token: { type: String },
       /**
        * A file is being dragged over the dashboard: Merlin's field and the
@@ -1476,6 +1481,29 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           font-size: var(--ddd-font-size-4xs, 16px);
           line-height: 1.5;
           overflow-wrap: anywhere;
+        }
+        .single-site {
+          margin: var(--ddd-spacing-10, 40px) 0 0;
+          text-align: center;
+        }
+        .single-site a {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-2, 8px);
+          min-height: 44px;
+          padding: 0 var(--ddd-spacing-5, 20px);
+          border: 1px solid var(--hax-ui-line-strong);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-surface);
+          color: var(--hax-ui-text);
+          font-size: var(--ddd-font-size-4xs, 16px);
+          font-weight: var(--ddd-font-weight-bold, 700);
+          text-decoration: none;
+        }
+        .single-site a:focus-visible,
+        .single-site a:hover {
+          outline: 2px solid currentcolor;
+          outline-offset: 2px;
         }
         .not-found code {
           font-family: var(--ddd-font-secondary, monospace);
@@ -2694,7 +2722,9 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   _applyInitialAdminRoutePath() {
-    const routePath = this._getAdminRoutePathFromLocation();
+    // with one site there is nothing else on this page
+    const routePath =
+      this._getAdminRoutePathFromLocation() || (this.singleSite ? "admin" : "");
     if (routePath) {
       this._applyAdminRoutePath(routePath);
     }
@@ -2750,6 +2780,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         return;
       }
       const routePath = this._getAdminRoutePathFromLocation();
+      const wasOpen = this.__systemSettingsModalOpen;
       this.__systemSettingsModalOpen = false;
       this.__systemSettingsDialog = null;
       this.__systemSettingsActivePanel = "status";
@@ -2758,7 +2789,17 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       } else {
         this.__currentAdminRoutePath = null;
       }
+      // the settings were all this page had: back to the one site
+      if (this.singleSite && wasOpen) {
+        this._goToSingleSite();
+      }
     }, 40);
+  }
+
+  _goToSingleSite() {
+    globalThis.location.assign(
+      sanitizeURLValue(this.singleSite, this.basePath || "/"),
+    );
   }
 
   _systemSettingsPanelChanged(e) {
@@ -3079,6 +3120,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     return !!(
       SuperDaemonInstance.allowedCallback() &&
       !SuperDaemonInstance.opened &&
+      // a dropped file makes a site, and the one site is there already
+      !this.singleSite &&
       !this.adminDocked &&
       !this._isDashboardModalOpen()
     );
@@ -3289,7 +3332,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
               align="start"
               label="${displayUserName}"
               doing="${this.t.menuDreaming}"
-              where="${this.t.myWorkbench}"
+              where="${this.singleSite ? this.t.systemSettings : this.t.myWorkbench}"
               ?is-open="${this.userMenuOpen}"
               @is-open-changed="${this._userMenuOpenChanged}"
               @pointerenter="${this._menuPointerEnter}"
@@ -3427,11 +3470,13 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         @click="${this.closeMenu}"
         ?inert="${this.adminDocked || this.signInOpen}"
       >
-        <h1 class="visually-hidden">${this.t.myWorkbench}</h1>
+        <h1 class="visually-hidden">
+          ${this.singleSite ? this.t.systemSettings : this.t.myWorkbench}
+        </h1>
         <confetti-container id="confetti">
           <section class="content">
             ${
-              this.appMode === "404"
+              this.appMode === "404" && !this.singleSite
                 ? html`<p class="not-found" role="status">
                     ${this.t.nothingAtAddressBefore}
                     <code>${globalThis.location.pathname}</code>${
@@ -3440,9 +3485,21 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
                   </p>`
                 : ""
             }
-            <div class="start-journey">
-              <app-hax-use-case-filter></app-hax-use-case-filter>
-            </div>
+            ${
+              this.singleSite
+                ? html`<p class="single-site">
+                    <a href="${sanitizeURLValue(this.singleSite, "")}"
+                      ><simple-icon-lite
+                        icon="icons:arrow-back"
+                        aria-hidden="true"
+                      ></simple-icon-lite
+                      >${this.t.goToSite}</a
+                    >
+                  </p>`
+                : html`<div class="start-journey">
+                    <app-hax-use-case-filter></app-hax-use-case-filter>
+                  </div>`
+            }
           </section>
         </confetti-container>
       </main>
