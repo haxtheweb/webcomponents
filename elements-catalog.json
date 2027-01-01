@@ -3204,6 +3204,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-login-link",
+      "title": "",
+      "description": "A site's \"Log in\" link (haxtheweb/issues#2345), in the words and colors of the footer around it. Where the site has its own backend it opens the sign-in dialog on this page; where people sign in elsewhere (HAXiam) it is a link there that comes back to this page. core/utils/site-login-link.js deci...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/ui-components/site/haxcms-login-link.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-my-settings",
       "title": "",
       "description": "My Settings: what HAX keeps about the person using it, in one place. Character is their avatar (rpg-character-builder; Save stores it and every menu toggle for them updates); Sign-in is their password and passkeys (haxcms-sign-in-settings), there only when the backend says it keeps them: not on H...",
@@ -3434,6 +3444,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-site-login",
+      "title": "",
+      "description": "The workbench's sign-in form on a page of a site (haxtheweb/issues#2345): the same steps, words and emailed link. Signing in here opens the editor on the page the person is reading, with no reload.",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-site-login.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-site-platform-ui",
       "title": "",
       "description": "UI for selecting platformConfig settings and exporting a skeleton. Two uses: - the Features admin section (platformSettingsMode, saves haxcms-save-platform-settings). Inside the one admin dialog (haxcms-site-admin, inShell) it implements the form section contract: it stages edits, reports them wi...",
@@ -3526,7 +3546,7 @@
     {
       "tag": "haxcms-system-mail",
       "title": "",
-      "description": "System Settings: Email. The SMTP server HAXcms sends mail through, and a test message (haxtheweb/issues#3579). The backend checks every field, asks for a fresh sign-in check before it changes anything, and never sends the password back: the field stays empty and says one is saved.",
+      "description": "System Settings: Email. The SMTP server HAXcms sends mail through, or the plugin that sends instead where one is on that can, and a test message (haxtheweb/issues#3579). The backend checks every field, asks for a fresh sign-in check before it changes anything, and never sends the password back: t...",
       "package": "@haxtheweb/app-hax",
       "import": "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-mail.js",
       "type": "element",
